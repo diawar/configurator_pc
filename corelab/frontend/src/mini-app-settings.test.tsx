@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MiniAppSettings } from './mini-app-settings'
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
@@ -20,10 +20,12 @@ it('saves the HTTPS origin and new token without putting it back into the input'
   render(<MiniAppSettings />)
   const address = await screen.findByLabelText('HTTPS-адрес Mini App')
   const token = screen.getByLabelText('Новый токен бота')
+  const save = screen.getByRole('button', { name: 'Сохранить подключение' })
+  await waitFor(() => expect(save).toBeEnabled())
   expect(token).toHaveAttribute('type','password')
   fireEvent.change(address,{target:{value:'https://app.example.kz'}})
   fireEvent.change(token,{target:{value:'123456:token-for-form-regression'}})
-  fireEvent.click(screen.getByRole('button',{name:'Сохранить подключение'}))
+  fireEvent.click(save)
   expect(await screen.findByText('Настройки сохранены.')).toBeInTheDocument()
   expect(put).toHaveBeenCalledWith({public_url:'https://app.example.kz',token:'123456:token-for-form-regression'})
   expect(token).toHaveValue('')
