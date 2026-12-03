@@ -18,7 +18,7 @@ quote_ref — непрозрачная строка из 32 строчных ш�
 4. Проверить в существующих настройках GA4/GTM, что переход из pc_configurator отмечается указанными UTM, а успешное оформление попадает в существующее событие сайта. Если сайт уже отправляет purchase, сохранить один вызов и текущий transaction_id. Придерживаться текущего определения момента покупки на сайте.
 
 Контракт уведомления
-POST https://<публичный-домен-mini-app>/mini-app/api/orders/over-shop-confirmation
+POST https://pc-configurator.overclockers.kz/mini-app/api/orders/over-shop-confirmation
 
 Content-Type: application/json
 X-Over-Shop-Timestamp: текущее время Unix в секундах, 10 цифр
