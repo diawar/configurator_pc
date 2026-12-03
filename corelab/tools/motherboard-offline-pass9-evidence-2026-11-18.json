@@ -1,0 +1,351 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 275,
+      "expected_article": "B550MT",
+      "expected_name": "Материнская плата Biostar B550MT",
+      "expected_sku": "p1:88938042",
+      "properties": {
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. memory_type: DDR4."
+        },
+        "motherboard_socket": {
+          "value": "AM4",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. socket: AM4."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B550",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. chipset: AMD B550."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. form_factor: Micro-ATX."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. max_memory_gb: 64."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. memory_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2M_CPU: 2242/2260/2280 SATA3 or PCIe 4.0 x4 (Ryzen 5000/3000), PCIe 3.0 x4 (Ryzen 5000G/4000G)"
+          ],
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. m2_interfaces: ['M2M_CPU: 2242/2260/2280 SATA3 or PCIe 4.0 x4 (Ryzen 5000/3000), PCIe 3.0 x4 (Ryzen 5000G/4000G)']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16 (Ryzen 5000/3000) or PCIe 3.0 x16 (Ryzen 5000G/4000G); bifurcation supported",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, Manufacturer B550MT datasheet specification tables for platform, RAM, storage and expansion slot. pcie_x16: PCIe 4.0 x16 (Ryzen 5000/3000) or PCIe 3.0 x16 (Ryzen 5000G/4000G); bifurcation supported."
+        }
+      }
+    },
+    {
+      "product_id": 4006,
+      "expected_article": "A620AM PRO-A",
+      "expected_name": "Материнская плата ASRock A620AM PRO-A",
+      "expected_sku": "p1:88945215",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/A620AM%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620AM PRO-A, Board diagram, power connector, internal fan and SSD installation sections. Primary CPU connector accepts four contacts. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3 4-pin PWM DC 3 A",
+            "1 x AIO_PUMP 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/A620AM%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620AM PRO-A, Board diagram, power connector, internal fan and SSD installation sections. Primary CPU connector accepts four contacts. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '3 x CHA_FAN1~3 4-pin PWM DC 3 A', '1 x AIO_PUMP 4-pin PWM DC 3 A']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/A620AM%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620AM PRO-A, Board diagram, power connector, internal fan and SSD installation sections. Primary CPU connector accepts four contacts. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2260/2280 PCIe 4.0 x4",
+            "M2_2: 2260/2280 PCIe 4.0 x4 (Ryzen 9000/7000 and Phoenix 1), x2 with Phoenix 2",
+            "M2_3: 2260/2280 PCIe 3.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Manual/A620AM%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620AM PRO-A, Board diagram, power connector, internal fan and SSD installation sections. Primary CPU connector accepts four contacts. m2_interfaces: ['M2_1: 2260/2280 PCIe 4.0 x4', 'M2_2: 2260/2280 PCIe 4.0 x4 (Ryzen 9000/7000 and Phoenix 1), x2 with Phoenix 2', 'M2_3: 2260/2280 PCIe 3.0 x4']."
+        }
+      }
+    },
+    {
+      "product_id": 7682,
+      "expected_article": "B550GTQ",
+      "expected_name": "Материнская плата Biostar B550GTQ",
+      "expected_sku": "p1:88943981",
+      "properties": {
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16 (Ryzen 5000/3000) or PCIe 3.0 x16 (Ryzen 5000G/4000G); bifurcation supported",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550GTQ, Manufacturer B550GTQ datasheet expansion slot section. pcie_x16: PCIe 4.0 x16 (Ryzen 5000/3000) or PCIe 3.0 x16 (Ryzen 5000G/4000G); bifurcation supported."
+        }
+      }
+    },
+    {
+      "product_id": 10982,
+      "expected_article": "B760M PRO-A/D4",
+      "expected_name": "Материнская плата ASRock B760M PRO-A/D4",
+      "expected_sku": "p1:88945217",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro-AD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO-A/D4, Onboard connector pinouts and current limits. Conventional component-side board layout. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A', '4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro-AD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO-A/D4, Onboard connector pinouts and current limits. Conventional component-side board layout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 22623,
+      "expected_article": "B650M PG RIPTIDE",
+      "expected_name": "Материнская плата ASRock B650M PG RIPTIDE",
+      "expected_sku": "p1:88951039",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "3 x CHA_FAN1~3/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B650M%20PG%20Riptide.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M PG RIPTIDE, Onboard connector inventory, pinouts and fan current limits. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A', '3 x CHA_FAN1~3/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B650M%20PG%20Riptide.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M PG RIPTIDE, Onboard connector inventory, pinouts and fan current limits. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B650M%20PG%20Riptide.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M PG RIPTIDE, Onboard connector inventory, pinouts and fan current limits. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        }
+      }
+    },
+    {
+      "product_id": 32094,
+      "expected_article": "B860M PRO RS",
+      "expected_name": "Материнская плата ASRock B860M PRO RS",
+      "expected_sku": "p1:88960176",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B860M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M PRO RS, Onboard headers and layout, SSD installation, and power connector sections. Primary ATX12V2 supports four pins. Secondary ATX12V1 is optional. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3 4-pin PWM DC 3 A",
+            "1 x AIO_PUMP 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B860M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M PRO RS, Onboard headers and layout, SSD installation, and power connector sections. Primary ATX12V2 supports four pins. Secondary ATX12V1 is optional. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '3 x CHA_FAN1~3 4-pin PWM DC 3 A', '1 x AIO_PUMP 4-pin PWM DC 3 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B860M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M PRO RS, Onboard headers and layout, SSD installation, and power connector sections. Primary ATX12V2 supports four pins. Secondary ATX12V1 is optional. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B860M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M PRO RS, Onboard headers and layout, SSD installation, and power connector sections. Primary ATX12V2 supports four pins. Secondary ATX12V1 is optional. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B860M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M PRO RS, Onboard headers and layout, SSD installation, and power connector sections. Primary ATX12V2 supports four pins. Secondary ATX12V1 is optional. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2280 PCIe 5.0 x4",
+            "M2_2: 2230/2242/2260/2280 PCIe 4.0 x4",
+            "M2_3: 2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B860M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M PRO RS, Onboard headers and layout, SSD installation, and power connector sections. Primary ATX12V2 supports four pins. Secondary ATX12V1 is optional. m2_interfaces: ['M2_1: 2280 PCIe 5.0 x4', 'M2_2: 2230/2242/2260/2280 PCIe 4.0 x4', 'M2_3: 2280 PCIe 4.0 x4']."
+        }
+      }
+    },
+    {
+      "product_id": 32095,
+      "expected_article": "X870 PRO RS WIFI",
+      "expected_name": "Материнская плата ASRock X870 PRO RS WIFI",
+      "expected_sku": "p1:88960177",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/X870%20Pro%20RS%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 PRO RS WIFI, Onboard connector pinouts and layout, SSD installation and power sections. ATX12V1 supports a four-pin plug, ATX12V2 is optional. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "4 x CHA_FAN1~4 4-pin PWM DC 3 A",
+            "1 x AIO_PUMP 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/X870%20Pro%20RS%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 PRO RS WIFI, Onboard connector pinouts and layout, SSD installation and power sections. ATX12V1 supports a four-pin plug, ATX12V2 is optional. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '4 x CHA_FAN1~4 4-pin PWM DC 3 A', '1 x AIO_PUMP 4-pin PWM DC 3 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.asrock.com/Manual/X870%20Pro%20RS%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 PRO RS WIFI, Onboard connector pinouts and layout, SSD installation and power sections. ATX12V1 supports a four-pin plug, ATX12V2 is optional. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/X870%20Pro%20RS%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 PRO RS WIFI, Onboard connector pinouts and layout, SSD installation and power sections. ATX12V1 supports a four-pin plug, ATX12V2 is optional. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/X870%20Pro%20RS%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 PRO RS WIFI, Onboard connector pinouts and layout, SSD installation and power sections. ATX12V1 supports a four-pin plug, ATX12V2 is optional. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2280 PCIe 5.0 x4 (Ryzen 9000/7000) or PCIe 4.0 x4 (Ryzen 8000 Phoenix 1/2)",
+            "M2_2: 2230/2242/2260/2280 PCIe 4.0 x4; disables PCIE2",
+            "M2_3: 2280 SATA3 or PCIe 3.0 x4; x2 if either SATA port is occupied"
+          ],
+          "source_url": "https://download.asrock.com/Manual/X870%20Pro%20RS%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 PRO RS WIFI, Onboard connector pinouts and layout, SSD installation and power sections. ATX12V1 supports a four-pin plug, ATX12V2 is optional. m2_interfaces: ['M2_1: 2280 PCIe 5.0 x4 (Ryzen 9000/7000) or PCIe 4.0 x4 (Ryzen 8000 Phoenix 1/2)', 'M2_2: 2230/2242/2260/2280 PCIe 4.0 x4; disables PCIE2', 'M2_3: 2280 SATA3 or PCIe 3.0 x4; x2 if either SATA port is occupied']."
+        }
+      }
+    }
+  ]
+}

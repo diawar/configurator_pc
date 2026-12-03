@@ -1,0 +1,631 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "ram",
+  "products": [
+    {
+      "product_id": 3323,
+      "expected_sku": "p1:88942166",
+      "expected_name": "Оперативная память DDR4 3200/16Gb (2x8Gb) Corsair Vengeance RGB RS, CMG16GX4M2E3200C16",
+      "expected_article": "CMG16GX4M2E3200C16",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg16gx4m2e3200c16/vengeancea-rgb-rs-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-cmg16gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG16GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg16gx4m2e3200c16/vengeancea-rgb-rs-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-cmg16gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG16GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg16gx4m2e3200c16/vengeancea-rgb-rs-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-cmg16gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG16GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg16gx4m2e3200c16/vengeancea-rgb-rs-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-cmg16gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG16GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg16gx4m2e3200c16/vengeancea-rgb-rs-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-cmg16gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG16GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg16gx4m2e3200c16/vengeancea-rgb-rs-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-cmg16gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG16GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        }
+      }
+    },
+    {
+      "product_id": 6929,
+      "expected_sku": "p1:88913345",
+      "expected_name": "Оперативная память DDR4 3200/32Gb (2x16Gb) Corsair Vengeance RGB RS, CMG32GX4M2E3200C16",
+      "expected_article": "CMG32GX4M2E3200C16",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg32gx4m2e3200c16/vengeance-rgb-rs-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-cmg32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg32gx4m2e3200c16/vengeance-rgb-rs-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-cmg32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg32gx4m2e3200c16/vengeance-rgb-rs-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-cmg32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg32gx4m2e3200c16/vengeance-rgb-rs-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-cmg32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg32gx4m2e3200c16/vengeance-rgb-rs-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-cmg32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmg32gx4m2e3200c16/vengeance-rgb-rs-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-cmg32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMG32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        }
+      }
+    },
+    {
+      "product_id": 5306,
+      "expected_sku": "p1:88913365",
+      "expected_name": "Оперативная память DDR4 3200/32Gb (2x16Gb) Corsair Vengeance RGB PRO White, CMW32GX4M2E3200C16W",
+      "expected_article": "CMW32GX4M2E3200C16W",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16w/vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-a-white-cmw32gx4m2e3200c16w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16W. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16w/vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-a-white-cmw32gx4m2e3200c16w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16W. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16w/vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-a-white-cmw32gx4m2e3200c16w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16W. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16w/vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-a-white-cmw32gx4m2e3200c16w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16W. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16w/vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-a-white-cmw32gx4m2e3200c16w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16W. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "component_color": {
+          "value": "Белый",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16w/vengeancea-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-a-white-cmw32gx4m2e3200c16w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16W. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        }
+      }
+    },
+    {
+      "product_id": 23949,
+      "expected_sku": "p1:88912143",
+      "expected_name": "Оперативная память DDR4 3200/32Gb (2x16Gb) Corsair Vengeance RGB PRO Black, CMW32GX4M2E3200C16",
+      "expected_article": "CMW32GX4M2E3200C16",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16/vengeance-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmw32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16/vengeance-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmw32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmw32gx4m2e3200c16/vengeance-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmw32gx4m2e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMW32GX4M2E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        }
+      }
+    },
+    {
+      "product_id": 27004,
+      "expected_sku": "p1:88942165",
+      "expected_name": "Оперативная память DDR4 3200/8Gb Corsair Vengeance LPX Black, CMK8GX4M1E3200C16",
+      "expected_article": "CMK8GX4M1E3200C16",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmk8gx4m1e3200c16/vengeancea-lpx-8gb-1-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk8gx4m1e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK8GX4M1E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmk8gx4m1e3200c16/vengeancea-lpx-8gb-1-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk8gx4m1e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK8GX4M1E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmk8gx4m1e3200c16/vengeancea-lpx-8gb-1-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk8gx4m1e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK8GX4M1E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmk8gx4m1e3200c16/vengeancea-lpx-8gb-1-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk8gx4m1e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK8GX4M1E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmk8gx4m1e3200c16/vengeancea-lpx-8gb-1-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk8gx4m1e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK8GX4M1E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/us/en/p/memory/cmk8gx4m1e3200c16/vengeancea-lpx-8gb-1-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk8gx4m1e3200c16",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK8GX4M1E3200C16. Exact Corsair tech specs: capacity includes full kit, tested XMP speed and package type."
+        }
+      }
+    },
+    {
+      "product_id": 14664,
+      "expected_sku": "p1:88933699",
+      "expected_name": "Оперативная память DDR5 6000/32Gb (2x16Gb) Corsair Vengeance RGB White, CMH32GX5M2E6000Z36W",
+      "expected_article": "CMH32GX5M2E6000Z36W",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/CMH32GX5M2E6000Z36W/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-white-cmh32gx5m2e6000z36w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2E6000Z36W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/CMH32GX5M2E6000Z36W/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-white-cmh32gx5m2e6000z36w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2E6000Z36W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/CMH32GX5M2E6000Z36W/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-white-cmh32gx5m2e6000z36w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2E6000Z36W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/CMH32GX5M2E6000Z36W/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-white-cmh32gx5m2e6000z36w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2E6000Z36W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/CMH32GX5M2E6000Z36W/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-white-cmh32gx5m2e6000z36w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2E6000Z36W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "component_color": {
+          "value": "Белый",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/CMH32GX5M2E6000Z36W/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-white-cmh32gx5m2e6000z36w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2E6000Z36W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 3231,
+      "expected_sku": "p1:88942181",
+      "expected_name": "Оперативная память DDR5 5600/32Gb Lexar, LD5U32G56C46ST-BGS",
+      "expected_article": "LD5U32G56C46ST-BGS",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U32G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U32G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U32G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U32G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U32G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        }
+      }
+    },
+    {
+      "product_id": 12212,
+      "expected_sku": "p1:88951419",
+      "expected_name": "Оперативная память DDR5 4800/16Gb Lexar, LD5DU016G-B4800GSST",
+      "expected_article": "LD5DU016G-B4800GSST",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5DU016G-B4800GSST. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5DU016G-B4800GSST. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5DU016G-B4800GSST. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5DU016G-B4800GSST. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_frequency": {
+          "value": 4800,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5DU016G-B4800GSST. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        }
+      }
+    },
+    {
+      "product_id": 25098,
+      "expected_sku": "p1:88950184",
+      "expected_name": "Оперативная память DDR5 5600/8Gb Lexar, LD5U08G56C46ST-BGS",
+      "expected_article": "LD5U08G56C46ST-BGS",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U08G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U08G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U08G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U08G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1446/documents/14772/lexar-setup-ddr5-udimm-en-202508.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U08G56C46ST-BGS. Exact Lexar ordering table specifies a single desktop UDIMM, distinct from the 20-unit carton."
+        }
+      }
+    },
+    {
+      "product_id": 20655,
+      "expected_sku": "p1:88951420",
+      "expected_name": "Оперативная память DDR4 3200/8Gb Lexar, LD4AU008G-B3200GSST",
+      "expected_article": "LD4AU008G-B3200GSST",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://americas.lexar.com/product/lexar-ddr4-3200-udimm-desktop-memory/",
+          "source_kind": "manufacturer_site",
+          "evidence": "LD4AU008G-B3200GSST. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://americas.lexar.com/product/lexar-ddr4-3200-udimm-desktop-memory/",
+          "source_kind": "manufacturer_site",
+          "evidence": "LD4AU008G-B3200GSST. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 4313,
+      "expected_sku": "p1:88926904",
+      "expected_name": "Оперативная память DDR5 5200/16Gb Exascend Essential-X, ES16G5U5200AU",
+      "expected_article": "ES16G5U5200AU",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 5200,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 12268,
+      "expected_sku": "p1:88926902",
+      "expected_name": "Оперативная память DDR5 5200/8Gb Exascend Essential-X, ES08G5U5200AU",
+      "expected_article": "ES08G5U5200AU",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES08G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES08G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES08G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES08G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 5200,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES08G5U5200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 12309,
+      "expected_sku": "p1:88918949",
+      "expected_name": "Оперативная память DDR4 3200/16Gb Exascend Essential-X, ES16G4U3200AU",
+      "expected_article": "ES16G4U3200AU",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G4U3200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G4U3200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G4U3200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G4U3200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://prosumer.exascend.com/products/essential-x/dram-series/",
+          "source_kind": "manufacturer_site",
+          "evidence": "ES16G4U3200AU. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22345,
+      "expected_sku": "p1:88940433",
+      "expected_name": "Оперативная память DDR5 5600/16Gb AGI, AGI560016UD238-ST",
+      "expected_article": "AGI560016UD238-ST",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://agi-gear.com/wp-content/uploads/2025/10/Datasheet_DRAM_UD238_1002-1.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AGI560016UD238-ST. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://agi-gear.com/wp-content/uploads/2025/10/Datasheet_DRAM_UD238_1002-1.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AGI560016UD238-ST. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 2510,
+      "expected_sku": "p1:88938020",
+      "expected_name": "Оперативная память DDR5 5200/48Gb (2x24Gb) G.Skill Ripjaws S5 White, F5-5200J4040A24GX2-RS5W",
+      "expected_article": "F5-5200J4040A24GX2-RS5W",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.gskill.com/specification/165/377/1711955235/F5-5200J4040A24GX2-RS5W-Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "F5-5200J4040A24GX2-RS5W. Ripjaws S5 desktop unbuffered 24GB x2, exact kit tested XMP/EXPO data rate 5200 MT/s."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.gskill.com/specification/165/377/1711955235/F5-5200J4040A24GX2-RS5W-Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "F5-5200J4040A24GX2-RS5W. Ripjaws S5 desktop unbuffered 24GB x2, exact kit tested XMP/EXPO data rate 5200 MT/s."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.gskill.com/specification/165/377/1711955235/F5-5200J4040A24GX2-RS5W-Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "F5-5200J4040A24GX2-RS5W. Ripjaws S5 desktop unbuffered 24GB x2, exact kit tested XMP/EXPO data rate 5200 MT/s."
+        },
+        "capacity": {
+          "value": 48,
+          "expected_before": null,
+          "source_url": "https://www.gskill.com/specification/165/377/1711955235/F5-5200J4040A24GX2-RS5W-Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "F5-5200J4040A24GX2-RS5W. Ripjaws S5 desktop unbuffered 24GB x2, exact kit tested XMP/EXPO data rate 5200 MT/s."
+        },
+        "memory_frequency": {
+          "value": 5200,
+          "expected_before": null,
+          "source_url": "https://www.gskill.com/specification/165/377/1711955235/F5-5200J4040A24GX2-RS5W-Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "F5-5200J4040A24GX2-RS5W. Ripjaws S5 desktop unbuffered 24GB x2, exact kit tested XMP/EXPO data rate 5200 MT/s."
+        }
+      }
+    }
+  ]
+}

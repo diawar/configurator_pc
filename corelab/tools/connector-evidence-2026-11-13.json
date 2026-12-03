@@ -1,0 +1,290 @@
+{
+  "organization_id": 1,
+  "code": "case_fan_connector",
+  "products": [
+    {
+      "id": 18174,
+      "article": "ACFAN00147A",
+      "url": "https://www.arctic.de/en/P8/ACFAN00147A",
+      "value": [
+        "3-pin DC 0.14 A"
+      ],
+      "evidence": "P8: 3-pin motor, 12 V DC, 0.14 A. No lighting connection."
+    },
+    {
+      "id": 18109,
+      "article": "ACFAN00201A",
+      "url": "https://www.arctic.de/media/ec/32/d9/1690270970/Spec_Sheet_F12_BLACK_EN.pdf",
+      "value": [
+        "3-pin DC 0.12 A"
+      ],
+      "evidence": "F12 Black single SKU appears in the sheet; three-pin motor pinout, 12 V, 0.12 A."
+    },
+    {
+      "id": 21958,
+      "article": "NO-8025-SD",
+      "url": "https://www.idcooling.com/product/detail?id=117&name=NO-8025-SD",
+      "value": [
+        "3-pin DC 0.2 A"
+      ],
+      "evidence": "NO-8025-SD: three-pin motor, 12 V DC, rated current 0.2 A (+/-10%)."
+    },
+    {
+      "id": 27144,
+      "article": "BL090",
+      "url": "https://www.bequiet.com/en/casefans/1699",
+      "value": [
+        "3-pin DC 0.3 A"
+      ],
+      "evidence": "Exact BL090: DC 6-12 V, three-pin fan; use published safety current 0.3 A for connection capacity, not nominal input 0.10 A."
+    },
+    {
+      "id": 3016,
+      "article": "Gamma-F12-WH1AM01E-GL",
+      "url": "https://www.ocypus.com/specification/cooling/gamma-f12elite-argb-reverseblade--1.html",
+      "value": [
+        "4-pin PWM 0.1 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "Exact white single P/N. Motor 12 V DC 0.1 A, separate LED three-pin 5 V. LED current is not motor current."
+    },
+    {
+      "id": 17948,
+      "article": "Gamma-F12-BK1AM01E-GL",
+      "url": "https://www.ocypus.com/specification/cooling/gamma-f12elite-argb-reverseblade--0.html",
+      "value": [
+        "4-pin PWM 0.1 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "Exact black single P/N. Motor 12 V DC 0.1 A, separate LED three-pin 5 V."
+    },
+    {
+      "id": 28158,
+      "article": "RF-C12SF-W1",
+      "url": "https://nzxt.com/en-intl/products/f120-core-rgb-1",
+      "value": [
+        "4-pin PWM 0.2 A",
+        "4-pin NZXT RGB"
+      ],
+      "evidence": "Exact white model. Motor 12 V 0.2 A uses a motherboard PWM header; separate proprietary lighting requires an NZXT RGB channel. Neither ordinary ARGB nor motor power from the lighting controller is implied."
+    },
+    {
+      "id": 21939,
+      "article": "AS-120-ARGB-W",
+      "url": "https://www.idcooling.com/product/detail?id=520",
+      "value": [
+        "4-pin PWM 0.15 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "AS-120-ARGB-W single: motor 12 V DC 0.15 A; independent 4Pin PWM and 3Pin 5V ARGB."
+    },
+    {
+      "id": 18543,
+      "article": "TF-12025-PRO-ARGB-REV-BK",
+      "url": "https://www.idcooling.com/product/detail?id=469",
+      "value": [
+        "4-pin PWM 0.25 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "TF-12025-PRO-ARGB REVERSE: motor 12 V DC 0.25 A; separate four-pin PWM and three-pin 5 V ARGB."
+    },
+    {
+      "id": 1817,
+      "article": "TF-9215-ARGB",
+      "url": "https://www.idcooling.com/product/detail?id=317&name=TF-9215+ARGB",
+      "value": [
+        "4-pin PWM 0.16 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "TF-9215 ARGB: motor current 0.16 A (+/-10%); ARGB 0.4-0.5 A is lighting current and must not be used for SYS_FAN demand."
+    },
+    {
+      "id": 17727,
+      "article": "ZF-12025-ARGB-SNOW",
+      "url": "https://www.idcooling.com/product/detail?id=333&name=ZF-12025-ARGB-SNOW",
+      "value": [
+        "4-pin PWM 0.25 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "ZF-12025-ARGB-SNOW single: motor 0.25 A (+/-10%) at 12 V, separate three-pin ARGB at 5 V. Does not establish the wiring of the TRIO SKU."
+    },
+    {
+      "id": 6552,
+      "article": "FR-505W",
+      "url": "https://www.jonsbo.com/en/products/FR505W.html",
+      "value": [
+        "4-pin fan 0.25 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "FR-505W: motor FAN 4P, 12 V, 0.25 A; LED 3P, 5 V, in manufacturer's 5V ARGB category. Page does not explicitly confirm PWM; retain generic four-pin motor and require control verification."
+    },
+    {
+      "id": 23539,
+      "article": "AX120-PWM-W",
+      "url": "https://www.montechpc.com/ax120-pwm",
+      "value": [
+        "4-pin PWM",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "Manufacturer lists single/3-in-1 options, White color, PWM 4Pin and ARGB 5V3Pin. This catalog article is one fan. Motor current is not published and remains unconfirmed."
+    },
+    {
+      "id": 156,
+      "article": "Gamma-F12-BK3AM00E-GL",
+      "url": "https://www.ocypus.com/specification/cooling/gamma-f12elite-argb-3in1--0.html",
+      "value": [
+        "3 x 4-pin PWM 0.1 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "Exact black three-pack P/N; three separate fans, per-fan motor 0.1 A and LED 5 V. Counts describe three direct motor/lighting inputs; no unverified splitter reduction."
+    },
+    {
+      "id": 22598,
+      "article": "AS-120-ARGB-K",
+      "url": "https://www.idcooling.com/product/detail?id=518&name=AS-120-ARGB-K+TRIO",
+      "value": [
+        "4-pin PWM 0.15 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "Manufacturer TRIO page gives constituent AS-120-ARGB-K fan specifications, explicitly net weight of fan only; use per-fan connector and motor current for the single-fan catalog article, not kit contents."
+    },
+    {
+      "id": 4547,
+      "article": "ZG-120BR-3IN1",
+      "url": "https://www.jonsbo.com/en/products/ZG120BR%283in1%29.html",
+      "value": [
+        "3 x 4-pin fan 0.16 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "Exact 3-in-1 model. FAN 4P 12 V 0.16 A and LED 3P 5 V; three fan inputs. Manufacturer text does not specify PWM, so retain generic four-pin motor and require control verification."
+    },
+    {
+      "id": 13634,
+      "article": "ACFAN00328A",
+      "url": "https://www.arctic.de/en/P14-Pro-Reverse-A-RGB-White-3-Pack/ACFAN00328A",
+      "value": [
+        "3 x 4-pin PWM 0.4 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "Exact white three-pack. Each motor 0.4 A with 4-pin plug/socket, LEDs separate 3-pin at 5 V. Represent direct connections for all three fans; do not reduce motherboard demand based only on existence of daisy-chain sockets."
+    },
+    {
+      "id": 24255,
+      "article": "DPGS-FMF120S-M-3P",
+      "url": "https://www.deepcool.com/products/Cooling/fans/MF120-S-RGB-PWM-Fan/2021/144.shtml",
+      "value": [
+        "3 x 4-pin PWM 0.17 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "Exact three-pack P/N; each motor PWM 4-pin 0.17 A, LED 3-pin +5V-D-G. Included RGB hub is lighting equipment, not motor power. Direct three-fan wiring is represented; hub wiring not assumed."
+    },
+    {
+      "id": 15175,
+      "article": "Gamma-F12-WH3AM01E-GL",
+      "url": "https://www.ocypus.com/specification/cooling/gamma-f12elite-argb-reverseblade-3in1--1.html",
+      "value": [
+        "3 x 4-pin PWM 0.1 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "Exact reverse white three-pack P/N, per-fan motor 0.1 A; LEDs 3-pin 5 V. Three direct inputs are counted separately."
+    },
+    {
+      "id": 18331,
+      "article": "ACFAN00347A",
+      "url": "https://www.arctic.de/media/f6/08/d5/1771239441/Spec_Sheet_P12_Pro_A-RGB_LN_EN.pdf",
+      "value": [
+        "3 x 4-pin PWM 0.11 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "Spec sheet identifies exact ACFAN00347A and box content three P12 Pro A-RGB LN fans; each motor 0.11 A, LED 5 V 3-pin, separate PWM and lighting paths. Direct wiring of three fans, no assumed splitter capacity."
+    },
+    {
+      "id": 20879,
+      "article": "ZF-12025-ARGB-TRIO-SNOW",
+      "url": "https://www.idcooling.com/product/detail?id=333&name=ZF-12025-ARGB-SNOW",
+      "value": [
+        "3 x 4-pin PWM 0.25 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "Existing catalog identifies TRIO of ZF-12025-ARGB-SNOW. Manufacturer gives per-fan 0.25 A PWM motor and 5 V 3-pin LEDs. Count three independent direct fan inputs; do not transfer any single-pack accessories."
+    },
+    {
+      "id": 23601,
+      "article": "RX120-3IN1-B",
+      "url": "https://www.montechpc.com/rx120-pwm",
+      "value": [
+        "3 x 4-pin PWM",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "RX120 PWM black three-pack option explicitly listed, EAN for 3-in-1/B. Three PWM motors and three 5V3Pin ARGB inputs. No motor current published; electrical capacity remains unconfirmed."
+    },
+    {
+      "id": 18105,
+      "article": "FN12A-C8I-R-W",
+      "url": "https://gamemaxpc.com/fan-In-kit/1442.html",
+      "value": [
+        "4-pin PWM 0.18 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "Kit source explicitly identifies constituent model FN12A-C8I-R-W and gives its own fan specifications, 4pin PWM/3pin 5V ARGB, motor maximum 0.18 A. Single fan gets no assumed kit hub or controller."
+    },
+    {
+      "id": 18141,
+      "article": "FN12A-C8I",
+      "url": "https://gamemaxpc.com/argb-force/1460.html",
+      "value": [
+        "4-pin PWM 0.18 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "Manufacturer technical table names exact base FN12A-C8I and black frame; page heading adds -B color suffix. PWM motor max 0.18 A and independent 3-pin 5V ARGB."
+    },
+    {
+      "id": 3140,
+      "article": "ACFAN00335A",
+      "url": "https://www.arctic.de/en/BioniX-P12-A-RGB/ACFAN00335A",
+      "value": [
+        "4-pin PWM 0.34 A",
+        "3-pin 5V ARGB"
+      ],
+      "evidence": "Manufacturer exact-article URL currently identifies BioniX P12 A-RGB; motor current 0.34 A at 12 V, 4-pin PWM; separate ARGB 3-pin 5 V. LED 0.6 A is not motor current."
+    },
+    {
+      "id": 17327,
+      "article": "EF120-ARGB-BK-3IN1",
+      "url": "https://old.pccooler.com/Uploads/products/64bbb79e86889.jpg",
+      "value": [
+        "3 x 4-pin PWM 0.12 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "Original manufacturer specification image identifies EF120 ARGB BK, four-pin PWM motor 12 V, 0.12 +/-0.03 A and separate 3-pin +5V-D-G LED. Existing catalog is three-pack of this model; count three direct motor inputs and three lighting inputs. Retailer small-6-pin statement is not used: it contradicts the primary diagram. Controller reduction is not assumed."
+    },
+    {
+      "id": 6781,
+      "article": "PRIME-MR120-WHITE-3IN1",
+      "url": "https://www.asus.com/ca-en/motherboards-components/cooling/prime/asus-prime-mr120-argb-fan-triple-pack/techspec/",
+      "value": [
+        "3 x 4-pin PWM 0.18 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "ASUS product specification confirms motor 12 V, 0.18 A per fan and PWM control. ASUS MR120 family installation guide Q26047 revised V2 February 2025 (pages 1-2) identifies three fans and shows standard keyed three-pin motherboard ARGB connectors, separate from the motor PWM path. Represent three direct fan/LED inputs; supplied 1-to-3 PWM cable and ARGB daisy chain are documented alternatives, not an assumed extra motor or power source. Guide: https://objects.icecat.biz/objects/mmo_131239145_1751548625_9704_801233.pdf"
+    },
+    {
+      "id": 3642,
+      "article": "PRIME-MR120-REV-WHITE-3IN1",
+      "url": "https://www.asus.com/ca-en/motherboards-components/cooling/prime/asus-prime-mr120-argb-reverse-fan-triple-pack/techspec/",
+      "value": [
+        "3 x 4-pin PWM 0.18 A",
+        "3 x 3-pin 5V ARGB"
+      ],
+      "evidence": "ASUS product specification confirms motor 12 V, 0.18 A per fan and PWM control. ASUS MR120 family installation guide Q26047 revised V2 February 2025 (pages 1-2) identifies three fans and shows standard keyed three-pin motherboard ARGB connectors, separate from the motor PWM path. Represent three direct fan/LED inputs; supplied 1-to-3 PWM cable and ARGB daisy chain are documented alternatives, not an assumed extra motor or power source. Guide: https://objects.icecat.biz/objects/mmo_131239145_1751548625_9704_801233.pdf"
+    }
+  ],
+  "review_notes": [
+    {
+      "ids": [
+        28851
+      ],
+      "reason": "Exact FX-120-3 overview confirms standard three-pin motor OR D-type four-pin Molex as alternative power inputs and fixed-color lighting, not ARGB. The same manufacturer site Specification link incorrectly shows a different FX120 ARGB BK PWM model (F3-C120BKAM1-GL); do not transfer its PWM, LED or current data to FX-120-3. Existing motor+Molex is retained as alternatives requiring a selected verified power path; motor current is not filled from the wrong model."
+    }
+  ]
+}

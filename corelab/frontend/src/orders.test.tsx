@@ -1,0 +1,75 @@
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+import { OrdersPage } from './orders'
+afterEach(()=>{cleanup();vi.unstubAllGlobals();sessionStorage.clear();document.cookie='corelab_csrf=; Max-Age=0; path=/'})
+it('shows pickup terms in the queue and reveals the customer only after claiming with CSRF',async()=>{
+ let status='new';const calls:{url:string;init?:RequestInit}[]=[]
+ document.cookie='corelab_csrf=csrf; path=/'
+ const item=()=>({id:7,status,urgent:true,created_at:'2026-11-16T10:00:00Z',total:167784,city:'Алматы',pickup_branch:'OVER AS',ready_date:'2026-11-20',payment_method:'Удалённая оплата Kaspi',assigned_user_id:status==='new'?null:1,assigned_to_me:status==='in_progress',can_release:status==='in_progress'})
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL,init?:RequestInit)=>{
+  const url=String(input);calls.push({url,init})
+  if(init?.method==='PATCH'){status=JSON.parse(String(init.body)).status;return {ok:true,json:async()=>item()}}
+  if(url.endsWith('/7'))return {ok:true,json:async()=>({...item(),can_view_customer:status==='in_progress',customer:status==='new'?null:{name:'Проверочный клиент',contact:'test@example.invalid'},snapshot:{parts:[{skuOver:'1',name:'CPU',quantity:1,price:167784}],pickupBranch:{name:'OVER AS'}}})}
+  return {ok:true,json:async()=>({items:[item()]})}
+ }))
+ render(<OrdersPage/>);const order=await screen.findByText('№7')
+ expect(screen.getByText('OVER AS')).toBeInTheDocument()
+ expect(screen.getByText('20.11.2026')).toBeInTheDocument()
+ expect(screen.getByText(/167\s*784 ₸/)).toBeInTheDocument()
+ fireEvent.click(order)
+ expect(await screen.findByText('Скачать PDF без контактов')).toBeInTheDocument()
+ expect(screen.getByText(/чтобы открыть контакты/)).toBeInTheDocument()
+ expect(screen.queryByText(/test@example\.invalid/)).not.toBeInTheDocument()
+ expect(screen.getAllByText('Срочно')).toHaveLength(2)
+ fireEvent.click(screen.getByText('Взять в работу'))
+ await waitFor(()=>expect(calls.some(c=>c.init?.method==='PATCH')).toBe(true))
+ const patch=calls.find(c=>c.init?.method==='PATCH')!;expect(JSON.parse(String(patch.init?.body))).toEqual({status:'in_progress'});expect(new Headers(patch.init?.headers).get('X-CSRF-Token')).toBe('csrf')
+ await screen.findByText('Завершить')
+ expect(screen.getByText('Скачать PDF')).toBeInTheDocument()
+ expect(screen.getByText(/test@example\.invalid/)).toBeInTheDocument()
+ fireEvent.click(screen.getByText('Вернуть в очередь'))
+ await screen.findByText('Скачать PDF без контактов')
+ expect(screen.queryByText(/test@example\.invalid/)).not.toBeInTheDocument()
+})
+it('lists automatic stages and shows the website order number without manager controls',async()=>{
+ const ref='a'.repeat(32)
+ const row={id:9,status:'new',tracking_status:'website_order_placed',website_order_number:'OVER-5042',
+  created_at:'2026-12-03T08:00:00Z',total:400000,city:'Павлодар',payment_method:'Оплата на сайте OVER',assigned_user_id:null}
+ const fetcher=vi.fn(async(input:RequestInfo|URL)=>String(input).endsWith('/9')?
+  {ok:true,json:async()=>({...row,quote_ref:ref,customer:null,snapshot:{parts:[],pickupBranch:{name:'OVER PAV'},journey:{firstOfferMs:23000,totalMs:112000}}})}:
+  {ok:true,json:async()=>({items:[row]})})
+ vi.stubGlobal('fetch',fetcher)
+ render(<OrdersPage/>)
+ expect(await screen.findByText('Заказ №OVER-5042')).toBeInTheDocument()
+ expect(screen.getByRole('option',{name:'Только расчёт'})).toBeInTheDocument()
+ expect(screen.getByRole('option',{name:'Переход на сайт OVER'})).toBeInTheDocument()
+ expect(screen.queryByText('Без ответственного')).not.toBeInTheDocument()
+ fireEvent.click(screen.getByText('№9'))
+ expect(await screen.findByText('OVER-5042')).toBeInTheDocument()
+ expect(screen.getByText(ref)).toBeInTheDocument()
+ expect(screen.getByText('23 с')).toBeInTheDocument()
+ expect(screen.getByText('1 мин 52 с')).toBeInTheDocument()
+ expect(screen.queryByText('Взять в работу')).not.toBeInTheDocument()
+ fireEvent.change(screen.getByLabelText('Статус'),{target:{value:'website_order_placed'}})
+ await waitFor(()=>expect(fetcher.mock.calls.some(([url])=>String(url).includes('status=website_order_placed'))).toBe(true))
+})
+it('reports a failed request instead of claiming successful creation',async()=>{
+ vi.stubGlobal('fetch',vi.fn(async()=>({ok:false})));render(<OrdersPage/>);expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось загрузить заявки')
+})
+
+it('keeps the last opened order when an earlier detail arrives late',async()=>{
+ const row=(id:number)=>({id,status:'new',created_at:'2026-11-20',total:100,city:'Алматы',payment_method:'В рассрочку',assigned_user_id:null})
+ const detail=(id:number)=>({...row(id),customer:null,snapshot:{parts:[],pickupBranch:{name:'Филиал',readyDate:'2026-11-20'}}})
+ let resolveFirst!:(r:unknown)=>void
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>{
+  const url=String(input)
+  if(url.endsWith('/1'))return new Promise(resolve=>{resolveFirst=resolve})
+  if(url.endsWith('/2'))return {ok:true,json:async()=>detail(2)}
+  return {ok:true,json:async()=>({items:[row(1),row(2)]})}
+ }))
+ render(<OrdersPage/>)
+ fireEvent.click(await screen.findByText('№1'));fireEvent.click(screen.getByText('№2'))
+ await screen.findByRole('heading',{name:'Заявка №2'})
+ await act(async()=>resolveFirst({ok:true,json:async()=>detail(1)}))
+ expect(screen.getByRole('heading',{name:'Заявка №2'})).toBeInTheDocument()
+})

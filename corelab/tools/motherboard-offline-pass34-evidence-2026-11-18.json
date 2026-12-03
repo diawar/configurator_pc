@@ -1,0 +1,136 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 888,
+      "expected_article": "ROG STRIX Z690-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z690-E GAMING WIFI",
+      "expected_sku": "p1:55291",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "5 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2, CHA_FAN3, CHA_FAN4, CHA_FAN5]",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-E_GAMING_WIFI/E18785_ROG_STRIX_Z690-E_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-E GAMING WIFI, Model-specific Fan and Pump headers table lists 1 A per header and shared CPU_FAN/CPU_OPT control. ASUS ROG STRIX Z690-series BIOS guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-E_GAMING_WIFI/E19568_ROG_STRIX_Z690_SERIES_BIOS_Manual_EM_WEB.pdf pp. 73–78 confirms DC/PWM modes for CPU, chassis and AIO. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 1 A', '1 x CPU_OPT 4-pin PWM DC 1 A', '5 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2, CHA_FAN3, CHA_FAN4, CHA_FAN5]', '1 x AIO_PUMP 4-pin PWM DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 1275,
+      "expected_article": "ROG STRIX Z690-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z690-F GAMING WIFI",
+      "expected_sku": "p1:54199",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "5 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2, CHA_FAN3, CHA_FAN4, CHA_FAN5]",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-F_GAMING_WIFI/E19165_ROG_STRIX_Z690-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-F GAMING WIFI, Model-specific Fan and Pump headers table lists 1 A per header and shared CPU_FAN/CPU_OPT control. ASUS ROG STRIX Z690-series BIOS guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-E_GAMING_WIFI/E19568_ROG_STRIX_Z690_SERIES_BIOS_Manual_EM_WEB.pdf pp. 73–78 confirms DC/PWM modes for CPU, chassis and AIO. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 1 A', '1 x CPU_OPT 4-pin PWM DC 1 A', '5 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2, CHA_FAN3, CHA_FAN4, CHA_FAN5]', '1 x AIO_PUMP 4-pin PWM DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 4088,
+      "expected_article": "ROG STRIX Z690-G GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z690-G GAMING WIFI",
+      "expected_sku": "p1:55290",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "3 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2, CHA_FAN3]",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/G18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Model-specific Fan and Pump headers table lists 1 A per header and shared CPU_FAN/CPU_OPT control. ASUS ROG STRIX Z690-series BIOS guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-E_GAMING_WIFI/E19568_ROG_STRIX_Z690_SERIES_BIOS_Manual_EM_WEB.pdf pp. 73–78 confirms DC/PWM modes for CPU, chassis and AIO. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 1 A', '1 x CPU_OPT 4-pin PWM DC 1 A', '3 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2, CHA_FAN3]', '1 x AIO_PUMP 4-pin PWM DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 13788,
+      "expected_article": "B860 GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI B860 GAMING PLUS WIFI",
+      "expected_sku": "p1:88935151",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B860-GAMING-PLUS-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B860 GAMING PLUS WIFI, Exact ATX B860 GAMING PLUS WIFI. JUSB sections of MSI manual archived at https://www.manualslib.com/products/Msi-B860-Gaming-Plus-Wifi-14421697.html show 4-pin-pair USB 2.0, paired 5 Gbps connectors and JUSBC1 10 Gbps, confirmed by MSI front I/O specs. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/B860-GAMING-PLUS-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B860 GAMING PLUS WIFI, Exact ATX B860 GAMING PLUS WIFI. JUSB sections of MSI manual archived at https://www.manualslib.com/products/Msi-B860-Gaming-Plus-Wifi-14421697.html show 4-pin-pair USB 2.0, paired 5 Gbps connectors and JUSBC1 10 Gbps, confirmed by MSI front I/O specs. rear_connector: False."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.msi.com/Motherboard/B860-GAMING-PLUS-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B860 GAMING PLUS WIFI, Exact ATX B860 GAMING PLUS WIFI. JUSB sections of MSI manual archived at https://www.manualslib.com/products/Msi-B860-Gaming-Plus-Wifi-14421697.html show 4-pin-pair USB 2.0, paired 5 Gbps connectors and JUSBC1 10 Gbps, confirmed by MSI front I/O specs. form_factor: ATX."
+        }
+      }
+    },
+    {
+      "product_id": 14739,
+      "expected_article": "B850 GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI B850 GAMING PLUS WIFI",
+      "expected_sku": "p1:88935150",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen1 Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B850GAMINGPLUSWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850 GAMING PLUS WIFI, Exact non-MAX, non-PZ manual. JUSB1–2 2.0, JUSB3–4 5 Gbps, and JUSBC5 Type-C 5 Gbps. JRGB1 and JARGB_V2_1–3, with component-side connectors. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen1 Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 4-pin 12V RGB",
+            "3 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B850GAMINGPLUSWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850 GAMING PLUS WIFI, Exact non-MAX, non-PZ manual. JUSB1–2 2.0, JUSB3–4 5 Gbps, and JUSBC5 Type-C 5 Gbps. JRGB1 and JARGB_V2_1–3, with component-side connectors. lighting_headers: ['1 x 4-pin 12V RGB', '3 x 3-pin 5V ARGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B850GAMINGPLUSWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850 GAMING PLUS WIFI, Exact non-MAX, non-PZ manual. JUSB1–2 2.0, JUSB3–4 5 Gbps, and JUSBC5 Type-C 5 Gbps. JRGB1 and JARGB_V2_1–3, with component-side connectors. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

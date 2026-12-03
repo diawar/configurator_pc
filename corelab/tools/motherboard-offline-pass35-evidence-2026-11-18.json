@@ -1,0 +1,112 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3158,
+      "expected_article": "ROG STRIX B760-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B760-A GAMING WIFI",
+      "expected_sku": "p1:88917279",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "4 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1, CHA_FAN2, CHA_FAN3, CHA_FAN4]",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_B760-A_GAMING_WIFI/E21494_ROG_STRIX_B760-A_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B760-A GAMING WIFI, ASUS model-specific Fan and Pump headers table and pin diagrams. CPU_OPT shares CPU_FAN control. Applicable ROG STRIX series BIOS guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_B760-I_GAMING_WIFI/E21631_ROG_STRIX_B760_series_BIOS_EM_WEB.pdf documents PWM/DC modes under Q-Fan for CPU, chassis and AIO. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 1 A', '1 x CPU_OPT 4-pin PWM DC 1 A', '4 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1, CHA_FAN2, CHA_FAN3, CHA_FAN4]', '1 x AIO_PUMP 4-pin PWM DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 3953,
+      "expected_article": "ROG STRIX B650E-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B650E-E GAMING WIFI",
+      "expected_sku": "p1:59542",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "5 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1, CHA_FAN2, CHA_FAN3, CHA_FAN4, CHA_FAN5]",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20STRIX%20B650E-E%20GAMING%20WIFI/E20246_ROG_STRIX_B650E-E_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B650E-E GAMING WIFI, ASUS model-specific Fan and Pump headers table and pin diagrams. CPU_OPT shares CPU_FAN control. Applicable ROG STRIX series BIOS guide https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B650E-E_GAMING_WIFI/E22060_ROG_STRIX_B650_Series_BIOS_Manual_EM_WEB.pdf?model=ROG+STRIX+B650E-I+GAMING+WIFI documents PWM/DC modes under Q-Fan for CPU, chassis and AIO. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 1 A', '1 x CPU_OPT 4-pin PWM DC 1 A', '5 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1, CHA_FAN2, CHA_FAN3, CHA_FAN4, CHA_FAN5]', '1 x AIO_PUMP 4-pin PWM DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 5475,
+      "expected_article": "PRO Z890-S WIFI6E",
+      "expected_name": "Материнская плата MSI PRO Z890-S WIFI6E",
+      "expected_sku": "p1:88942139",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/PRO-Z890-S-WIFI6E/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO Z890-S WIFI6E, Exact model without W suffix. USB and Internal IO tables enumerate four 2.0 and two 5 Gbps front ports provided by paired headers and one 20 Gbps Type-C front header. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 7130,
+      "expected_article": "ROG STRIX X670E-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X670E-A GAMING WIFI",
+      "expected_sku": "p1:59064",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "5 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2, CHA_FAN3, CHA_FAN4, CHA_FAN5]",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20STRIX%20X670E-A%20GAMING%20WIFI/E20271_ROG_STRIX_X670E-A_GAMING_WIFI_UM_WEB.pdf?model=ROG+STRIX+X670E-A+GAMING+WIFI",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX X670E-A GAMING WIFI, ASUS model-specific Fan and Pump headers table and pin diagrams. CPU_OPT shares CPU_FAN control. Applicable ROG STRIX series BIOS guide https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG_STRIX_X670E-E_GAMING_WIFI/E20544_ROG_STRIX_X670E_Series_BIOS_manual_EM_WEB.pdf documents PWM/DC modes under Q-Fan for CPU, chassis and AIO. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 1 A', '1 x CPU_OPT 4-pin PWM DC 1 A', '5 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2, CHA_FAN3, CHA_FAN4, CHA_FAN5]', '1 x AIO_PUMP 4-pin PWM DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 11935,
+      "expected_article": "B760 GAMING PLUS WIFI DDR4",
+      "expected_name": "Материнская плата MSI B760 GAMING PLUS WIFI DDR4",
+      "expected_sku": "p1:88935149",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen1 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B760-GAMING-PLUS-WIFI-DDR4/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING PLUS WIFI DDR4, MSI exact DDR4 User Guide https://manualzz.com/doc/90039993/msi-7d98-b760-gaming-plus-wifi-ddr4-bedienungsanleitung pp. 37–38 and component layout. JUSB1 Type-C 5 Gbps, JUSB2 19-pin 5 Gbps, JUSB3–4 9-pin USB 2.0. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen1 Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/B760-GAMING-PLUS-WIFI-DDR4/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING PLUS WIFI DDR4, MSI exact DDR4 User Guide https://manualzz.com/doc/90039993/msi-7d98-b760-gaming-plus-wifi-ddr4-bedienungsanleitung pp. 37–38 and component layout. JUSB1 Type-C 5 Gbps, JUSB2 19-pin 5 Gbps, JUSB3–4 9-pin USB 2.0. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

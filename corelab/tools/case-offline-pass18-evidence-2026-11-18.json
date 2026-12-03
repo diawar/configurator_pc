@@ -1,0 +1,477 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1725,
+      "expected_sku": "p1:52223",
+      "expected_name": "Корпус DeepCool CL500 4F R-CL500-BKNMA4N-A-1 Black",
+      "expected_article": "R-CL500-BKNMA4N-A-1",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.deepcool.com/products/Cases/2020/4664.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CL500-BKNMA4N-A-1. Exact CL500 4F technical specification specifies two 2.5-inch drive bays."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2020/4664.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CL500-BKNMA4N-A-1. Exact 4F has front and rear fan positions occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 11060,
+      "expected_sku": "p1:58238",
+      "expected_name": "Корпус Deepcool CH370 R-CH370-BKNAM1-G-1 Black",
+      "expected_article": "R-CH370-BKNAM1-G-1",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.deepcool.com/products/Cases/CH370-Micro-ATX-Case/2022/15949.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH370-BKNAM1-G-1. Exact CH370: storage listed as 2+1."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 320,
+          "source_url": "https://www.deepcool.com/products/Cases/CH370-Micro-ATX-Case/2022/15949.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH370-BKNAM1-G-1. Exact CH370 technical table: 320 mm with front radiator, 378 mm without. Use the manufacturer-confirmed conservative value for both layouts."
+        }
+      }
+    },
+    {
+      "product_id": 20451,
+      "expected_sku": "p1:88910163",
+      "expected_name": "Корпус Deepcool CC360 ARGB R-CC360-WHAPM3-G-1 White",
+      "expected_article": "R-CC360-WHAPM3-G-1",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.deepcool.com/products/Cases/CC360-WH-ARGB-M-ATX-Airflow-Case/2023/16792.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CC360-WHAPM3-G-1. Exact White ARGB: 2+1 for 2.5-inch positions."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.deepcool.com/products/Cases/CC360-WH-ARGB-M-ATX-Airflow-Case/2023/16792.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CC360-WHAPM3-G-1. Exact White ARGB: two 3.5-inch positions."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CC360-WH-ARGB-M-ATX-Airflow-Case/2023/16792.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CC360-WHAPM3-G-1. Exact White ARGB: ATX PS2 up to 160 mm."
+        }
+      }
+    },
+    {
+      "product_id": 9552,
+      "expected_sku": "p1:88941973",
+      "expected_name": "Корпус Deepcool CL660 R-CL660-BKNNA0-G-1 Black",
+      "expected_article": "R-CL660-BKNNA0-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CL660-Optimized-ATX-Case-with-an-Innovative-Compartmentalized-Design/2025/22173.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CL660-BKNNA0-G-1. Exact CL660 variant: standard board formats and rear-connector ATX and Micro-ATX appear in the specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "Bottom: 2 x 120 mm ARGB Reverse",
+          "source_url": "https://www.deepcool.com/products/Cases/CL660-Optimized-ATX-Case-with-an-Innovative-Compartmentalized-Design/2025/22173.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CL660-BKNNA0-G-1. Exact CL660 variant. Front fans are possible with GPU length at most 388 mm. Preserve the catalog 413 mm limit by recording only top and rear positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CL660-Optimized-ATX-Case-with-an-Innovative-Compartmentalized-Design/2025/22173.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CL660-BKNNA0-G-1. Exact CL660 variant. Front fans are possible with GPU length at most 388 mm. Preserve the catalog 413 mm limit by recording only top and rear positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12314,
+      "expected_sku": "p1:88941974",
+      "expected_name": "Корпус Deepcool CL660 R-CL660-WHNNA0-G-1 White",
+      "expected_article": "R-CL660-WHNNA0-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CL660-WH-Optimized-ATX-Case-with-an-Innovative-Compartmentalized-Design/2025/22174.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CL660-WHNNA0-G-1. Exact CL660 variant: standard board formats and rear-connector ATX and Micro-ATX appear in the specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "Bottom: 2 x 120 mm ARGB Reverse",
+          "source_url": "https://global.deepcool.com/products/Cases/CL660-WH-Optimized-ATX-Case-with-an-Innovative-Compartmentalized-Design/2025/22174.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CL660-WHNNA0-G-1. Exact CL660 variant. Front fans are possible with GPU length at most 388 mm. Preserve the catalog 413 mm limit by recording only top and rear positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CL660-WH-Optimized-ATX-Case-with-an-Innovative-Compartmentalized-Design/2025/22174.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CL660-WHNNA0-G-1. Exact CL660 variant. Front fans are possible with GPU length at most 388 mm. Preserve the catalog 413 mm limit by recording only top and rear positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1742,
+      "expected_sku": "p1:88949080",
+      "expected_name": "Корпус Deepcool CH260 R-CH260-WHNGM0-G-1 White",
+      "expected_article": "R-CH260-WHNGM0-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-WH-High-Airflow-M-ATX-Compact-Case-Supports-Rear-Connector-Motherboards/2025/20088.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-WHNGM0-G-1. Exact CH260 variant standard Mini-ITX/Micro-ATX and Micro-ATX rear connector."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-WH-High-Airflow-M-ATX-Compact-Case-Supports-Rear-Connector-Motherboards/2025/20088.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-WHNGM0-G-1. Exact CH260 vendor lists ATX PS2."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-WH-High-Airflow-M-ATX-Compact-Case-Supports-Rear-Connector-Motherboards/2025/20088.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-WHNGM0-G-1. Exact CH260 variant. Catalog GPU clearance is already 388 mm with front fans fitted. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "Front: 2 x 120 mm"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-WH-High-Airflow-M-ATX-Compact-Case-Supports-Rear-Connector-Motherboards/2025/20088.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-WHNGM0-G-1. Exact CH260 variant. Catalog GPU clearance is already 388 mm with front fans fitted. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4205,
+      "expected_sku": "p1:88951192",
+      "expected_name": "Корпус Deepcool CH260 R-CH260-BKNGM0-G-1 Black",
+      "expected_article": "R-CH260-BKNGM0-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CH260-High-Airflow-M-ATX-Compact-Case-Supports-Rear-Connector-Motherboards/2025/20030.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-BKNGM0-G-1. Exact CH260 variant standard Mini-ITX/Micro-ATX and Micro-ATX rear connector."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CH260-High-Airflow-M-ATX-Compact-Case-Supports-Rear-Connector-Motherboards/2025/20030.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-BKNGM0-G-1. Exact CH260 vendor lists ATX PS2."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://global.deepcool.com/products/Cases/CH260-High-Airflow-M-ATX-Compact-Case-Supports-Rear-Connector-Motherboards/2025/20030.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-BKNGM0-G-1. Exact CH260 variant. Catalog GPU clearance is already 388 mm with front fans fitted. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "Front: 2 x 120 mm"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CH260-High-Airflow-M-ATX-Compact-Case-Supports-Rear-Connector-Motherboards/2025/20030.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-BKNGM0-G-1. Exact CH260 variant. Catalog GPU clearance is already 388 mm with front fans fitted. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 27292,
+      "expected_sku": "p1:51431",
+      "expected_name": "Корпус Deepcool Matrexx 40 3FS DP-MATX-MATREXX40-3FS Black",
+      "expected_article": "DP-MATX-MATREXX40-3FS",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/fulltowercases/2021/12078.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "DP-MATX-MATREXX40-3FS. Exact 3FS: ATX PS2."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/fulltowercases/2021/12078.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "DP-MATX-MATREXX40-3FS. Current DeepCool technical specification for 3FS, with two of three front 120 mm mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2717,
+      "expected_sku": "p1:59715",
+      "expected_name": "Корпус Thermaltake Versa H17 CA-1J1-00S1WN-00 Black",
+      "expected_article": "CA-1J1-00S1WN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://jp.thermaltake.com/media/productattach/db/support/usermanual/_1f4c14d9634746c8b1d65ff4939e7c29.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1J1-00S1WN-00. Versa H17 manual covers both versions including exact Window model, lists Mini-ITX and Micro-ATX."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm",
+          "source_url": "https://jp.thermaltake.com/media/productattach/db/support/usermanual/_1f4c14d9634746c8b1d65ff4939e7c29.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1J1-00S1WN-00. Exact Window manual. Front positions are conditional since the stored 350 mm GPU clearance is specified without front fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://jp.thermaltake.com/media/productattach/db/support/usermanual/_1f4c14d9634746c8b1d65ff4939e7c29.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1J1-00S1WN-00. Exact Window manual. Front positions are conditional since the stored 350 mm GPU clearance is specified without front fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5830,
+      "expected_sku": "p1:88943215",
+      "expected_name": "Корпус Thermaltake View 170 TG ARGB CA-1Z4-00M1WN-00 Black",
+      "expected_article": "CA-1Z4-00M1WN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/view-170-tg-argb-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M1WN-00. Exact View 170 TG ARGB black technical specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Lite; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-170-tg-argb-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M1WN-00. Thermaltake exact SKU table and cooling section. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-170-tg-argb-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M1WN-00. Thermaltake exact SKU table and cooling section. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9692,
+      "expected_sku": "p1:59862",
+      "expected_name": "Корпус Thermaltake H200 TG CA-1M3-00M6WN-00 White",
+      "expected_article": "CA-1M3-00M6WN-00",
+      "properties": {
+        "case_psu_max_length_mm": {
+          "value": 160,
+          "source_url": "https://thermaltake.com/products/h200-tg-snow-rgb-2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1M3-00M6WN-00. Exact Snow model: 160 mm with 3.5-inch drive, 220 mm without. Store the safe limit valid with the drive installed."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm",
+          "source_url": "https://thermaltake.com/products/h200-tg-snow-rgb-2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1M3-00M6WN-00. Thermaltake exact Snow model factory rear fan and fan table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/h200-tg-snow-rgb-2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1M3-00M6WN-00. Thermaltake exact Snow model factory rear fan and fan table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 13273,
+      "expected_sku": "p1:88908829",
+      "expected_name": "Корпус Thermaltake Divider 500 TG Air CA-1T4-00M1WN-02 Black",
+      "expected_article": "CA-1T4-00M1WN-02",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 7,
+          "source_url": "https://file.thermaltake.com/file/qig/Divider_500_TG_Air_manual_210701.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1T4-00M1WN-02. Exact Divider 500 TG Air manual: seven total 2.5-inch bays or five alongside two 3.5-inch drives. The catalog already tracks the two shared bays."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/divider-500-tg-air-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1T4-00M1WN-02. Exact black article in official specifications, Mini-ITX, Micro-ATX and ATX."
+        }
+      }
+    },
+    {
+      "product_id": 26386,
+      "expected_sku": "p1:88931644",
+      "expected_name": "Корпус Thermaltake Ceres 350 MX CA-1Z3-00M1WN-00 Black",
+      "expected_article": "CA-1Z3-00M1WN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/ceres-350-mx-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00M1WN-00. Exact Ceres 350 MX standard formats, E-ATX up to 12 x 13 inches. Vendor lists hidden connectors by family without a format mapping."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm ARGB; Rear: 1 x 140 mm",
+          "source_url": "https://thermaltake.com/products/ceres-350-mx-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00M1WN-00. Exact Ceres 350 MX. Front 120 mm arrangement replaces stock 140 mm fans and is not counted as free. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/ceres-350-mx-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00M1WN-00. Exact Ceres 350 MX. Front 120 mm arrangement replaces stock 140 mm fans and is not counted as free. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26393,
+      "expected_sku": "p1:88931649",
+      "expected_name": "Корпус Thermaltake Ceres 350 MX CA-1Z3-00M6WN-00 Snow",
+      "expected_article": "CA-1Z3-00M6WN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/ceres-350-mx-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00M6WN-00. Exact Ceres 350 MX standard formats, E-ATX up to 12 x 13 inches. Vendor lists hidden connectors by family without a format mapping."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm ARGB; Rear: 1 x 140 mm",
+          "source_url": "https://thermaltake.com/products/ceres-350-mx-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00M6WN-00. Exact Ceres 350 MX. Front 120 mm arrangement replaces stock 140 mm fans and is not counted as free. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/ceres-350-mx-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00M6WN-00. Exact Ceres 350 MX. Front 120 mm arrangement replaces stock 140 mm fans and is not counted as free. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

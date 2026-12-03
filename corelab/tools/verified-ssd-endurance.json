@@ -1,0 +1,1126 @@
+[
+  [
+    "Kingston",
+    "manufacturer_document",
+    "https://www.kingston.com/datasheets/SA400_en.pdf",
+    {
+      "SA400S37/240G": 80,
+      "SA400S37/480G": 160,
+      "SA400S37/960G": 300
+    }
+  ],
+  [
+    "Kingston",
+    "manufacturer_document",
+    "https://www.kingston.com/datasheets/SEDC2000B_en.pdf",
+    {
+      "SEDC2000BM8/480G": 350,
+      "SEDC2000BM8/960G": 700
+    }
+  ],
+  [
+    "Kingston",
+    "manufacturer_document",
+    "https://www.kingston.com/datasheets/SEDC600M_en.pdf",
+    {
+      "SEDC600M/480G": 876,
+      "SEDC600ME/480G": 876,
+      "SEDC600M/960G": 1752,
+      "SEDC600ME/960G": 1752,
+      "SEDC600M/1920G": 3504,
+      "SEDC600M/3840G": 7008,
+      "SEDC600M/7680G": 14016
+    }
+  ],
+  [
+    "Kingston",
+    "manufacturer_document",
+    "https://www.kingston.com/datasheets/SFYR2S_en.pdf",
+    {
+      "SFYR2S/1T0": 1000,
+      "SFYR2S/2T0": 2000,
+      "SFYR2S/4T0": 4000
+    }
+  ],
+  [
+    "Kingston",
+    "manufacturer_document",
+    "https://www.kingston.com/datasheets/sfyr_en.pdf",
+    {
+      "SFYRSK/1000G": 1000,
+      "SFYRDK/2000G": 2000,
+      "SFYRDK/4000G": 4000
+    }
+  ],
+  [
+    "Kingston",
+    "manufacturer_document",
+    "https://www.kingston.com/datasheets/KC600_en.pdf",
+    {
+      "SKC600/256G": 150,
+      "SKC600MS/256G": 150,
+      "SKC600/512G": 300,
+      "SKC600MS/512G": 300,
+      "SKC600/1024G": 600,
+      "SKC600/2048G": 1200
+    }
+  ],
+  [
+    "Samsung",
+    "manufacturer_site",
+    "https://semiconductor.samsung.com/consumer-storage/support/warranty/",
+    {
+      "MZ-77E1T0BW": 600,
+      "MZ-77E250BW": 150,
+      "MZ-77E2T0B/EU": 1200,
+      "MZ-77E2T0BW": 1200,
+      "MZ-77E500BW": 300,
+      "MZ-V8V500BW": 300,
+      "MZ-V9P1T0BW": 600,
+      "MZ-V9P1T0CW": 600,
+      "MZ-V9P1T0GW": 600,
+      "MZ-V9P2T0BW": 1200,
+      "MZ-V9P2T0GW": 1200,
+      "MZ-V9P4T0BW": 2400,
+      "MZ-V9S1T0BW": 600,
+      "MZ-V9S2T0BW": 1200,
+      "MZ-V9S4T0BW": 2400,
+      "MZ-VAP1T0BW": 600,
+      "MZ-VAP1T0CW": 600,
+      "MZ-VAP2T0BW": 1200,
+      "MZ-VAP2T0CW": 1200,
+      "MZ-VAP4T0CW": 2400
+    }
+  ],
+  [
+    "Samsung",
+    "manufacturer_site",
+    "https://semiconductor.samsung.com/ssd/pc-ssd/",
+    {
+      "MZVLC1T0HFLU-00B07": 600,
+      "MZVMX1T0HCLD-00B00": 300,
+      "MZVMX512HCLV-00B00": 150
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://www.transcend-info.com/product/internal-ssd/mts430s",
+    {
+      "TS512GMTS430S": 280,
+      "TS256GMTS430S": 140
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://www.transcend-info.com/product/internal-ssd/ssd230s",
+    {
+      "TS2TSSD230S": 1120,
+      "TS1TSSD230S": 560,
+      "TS512GSSD230S": 280,
+      "TS256GSSD230S": 140
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://www.transcend-info.com/product/internal-ssd/mts825s",
+    {
+      "TS2TMTS825S": 720,
+      "TS1TMTS825S": 360,
+      "TS500GMTS825S": 180,
+      "TS250GMTS825S": 90
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://www.transcend-info.com/product/internal-ssd/mts830s",
+    {
+      "TS2TMTS830S": 1120,
+      "TS1TMTS830S": 560,
+      "TS512GMTS830S": 280
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://www.transcend-info.com/product/internal-ssd/mte245s",
+    {
+      "TS1TMTE245S": 600,
+      "TS500GMTE245S": 300,
+      "TS250GMTE245S": 150
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://us.transcend-info.com/product/internal-ssd/ssd225s",
+    {
+      "TS500GSSD225S": 180,
+      "TS250GSSD225S": 90
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://us.transcend-info.com/product/internal-ssd/ssd220q",
+    {
+      "TS2TSSD220Q": 400,
+      "TS1TSSD220Q": 200,
+      "TS500GSSD220Q": 100
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://lb.transcend-info.com/product/internal-ssd/mte250s",
+    {
+      "TS2TMTE250S": 1560,
+      "TS1TMTE250S": 780
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://transcend-info.com/product/internal-ssd/mte250h",
+    {
+      "TS1TMTE250H": 780
+    }
+  ],
+  [
+    "Western Digital",
+    "manufacturer_document",
+    "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-green-ssd/data-sheet-wd-green-sn3000-nvme-ssd.pdf",
+    {
+      "WDS100T4G0E": 150,
+      "WDS200T4G0E": 250
+    }
+  ],
+  [
+    "Silicon Power",
+    "manufacturer_document",
+    "https://www.silicon-power.com/support/lang/big5/TBW.pdf",
+    {
+      "SP001TBP34A60M28": 600,
+      "SP001TBSS3A55S25": 500,
+      "SP001TBSS3A56A25": 500,
+      "SP002TBSS3A55S25": 1000,
+      "SP002TBSS3A56A25": 1000,
+      "SP256GBSS3A55S25": 125,
+      "SP256GBSS3A56B25": 125,
+      "SP512GBP34A60M28": 300,
+      "SP512GBSS3A55S25": 250,
+      "SP512GBSS3A56A25": 250
+    }
+  ],
+  [
+    "Lexar",
+    "manufacturer_site",
+    "https://americas.lexar.com/product/ssd-ns100/",
+    {
+      "LNS100-128RB": 64,
+      "LNS100-256RB": 128,
+      "LNS100-512RB": 256,
+      "LNS100-1TRB": 512
+    }
+  ],
+  [
+    "Lexar",
+    "manufacturer_site",
+    "https://americas.lexar.com/product/lexar-nm620-m-2-2280-nvme-ssd/",
+    {
+      "LNM620X001T-RNNNG": 500,
+      "LNM620X256G-RNNNG": 125,
+      "LNM620X512G-RNNNG": 250
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_document",
+    "https://download.gigabyte.com/FileList/Manual/ssd_manual_GIGABYTE-Gen4-4000E-SSD_edm.pdf",
+    {
+      "G440E250G": 150,
+      "G440E500G": 300,
+      "G440E1TB": 320
+    }
+  ],
+  [
+    "Apacer",
+    "manufacturer_document",
+    "https://www.apacer.com/upload/media/support/Warranty/TBW/TBW%E8%A1%A8%EF%BC%8D%E8%8B%B1%E6%96%87%28PC%29%EF%BC%8D0804.pdf",
+    {
+      "AP2TBAS2280Q4U-1": 1500
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_site",
+    "https://www.gigabyte.com/in/SSD/AORUS-Gen4-7000E-SSD-1TB/sp",
+    {
+      "AG470E1TB": 700
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_site",
+    "https://www.gigabyte.com/us/SSD/AORUS-Gen4-7300-SSD-1TB--w-o-heat-spreader/sp",
+    {
+      "AG4731TB-N": 700
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_site",
+    "https://www.gigabyte.com/arabicenglish/SSD/GIGABYTE-NVMe-SSD-512GB/sp",
+    {
+      "G3NVME512G": 160
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_site",
+    "https://www.gigabyte.com/SSD/GIGABYTE-NVMe-SSD-V2-256GB/sp",
+    {
+      "G3NVMEV2256G": 100
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_site",
+    "https://www.gigabyte.com/arabicenglish/SSD/GIGABYTE-SSD-240GB/sp",
+    {
+      "GP-GSTFS31240GNTD": 100
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_document",
+    "https://download.gigabyte.com/FileList/Manual/ssd_manual_aorus_gen5_14000_ssd_edm.pdf",
+    {
+      "AG514K1TB": 700
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_document",
+    "https://download.gigabyte.com/FileList/Manual/ssd_manual_gigabyte-gen3-2500e-ssd_edm_230620.pdf",
+    {
+      "G325E500G": 120,
+      "G325E1TB": 240
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_site",
+    "https://www.gigabyte.com/au/SSD/GIGABYTE-SSD-1TB/sp",
+    {
+      "GP-GSTFS31100TNTD": 600
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_site",
+    "https://www.gigabyte.com/fr/SSD/GIGABYTE-SSD-256GB/sp",
+    {
+      "GP-GSTFS31256GTND": 100
+    }
+  ],
+  [
+    "Gigabyte",
+    "manufacturer_site",
+    "https://www.gigabyte.com/se/SSD/GIGABYTE-SSD-480GB/sp",
+    {
+      "GP-GSTFS31480GNTD": 200
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://rs.transcend-info.com/support/product/ssd/mte115s",
+    {
+      "TS1TMTE115S": 400,
+      "TS250GMTE115S": 100,
+      "TS500GMTE115S": 200
+    }
+  ],
+  [
+    "Netac",
+    "manufacturer_site",
+    "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+    {
+      "NT01SA500-120G-S3X": 60,
+      "NT01SA500-128-S3X": 60,
+      "NT01SA500-1T0-S3X": 480,
+      "NT01SA500-240-S3X": 120,
+      "NT01SA500-256-S3X": 120,
+      "NT01SA500-480-S3X": 240,
+      "NT01SA500-480G-S3X": 240,
+      "NT01SA500-512-S3X": 240,
+      "NT01SA500-512G-S3X": 240,
+      "NT01SA500-960-S3X": 480,
+      "NT01SA500-960G-S3X": 480
+    }
+  ],
+  [
+    "Netac",
+    "manufacturer_site",
+    "https://www.netac.com/en/industrialssd/indm2nvme/168.html",
+    {
+      "NT01NV3000-250-E4X": 150,
+      "NT01NV3000-500-E4X": 300,
+      "NT01NV3000-1T0-E4X": 600
+    }
+  ],
+  [
+    "Netac",
+    "manufacturer_document",
+    "https://www.netac.com/uploads/20260331/50eeb1fbaf091569b391043b11287bd4.pdf",
+    {
+      "NT01NV2000-256-E4X": 150,
+      "NT01NV2000-1T0-E4X": 600
+    }
+  ],
+  [
+    "Netac",
+    "manufacturer_site",
+    "https://www.netac.com/warranty/",
+    {
+      "NT01N535S-120G-S3X": 70,
+      "NT01N535S-240G-S3X": 140,
+      "NT01N600S-001T-S3X": 560,
+      "NT01N600S-256G-S3X": 140,
+      "NT01N600S-512G-S3X": 280
+    }
+  ],
+  [
+    "Hiksemi",
+    "manufacturer_site",
+    "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-p.html",
+    {
+      "HS-SSD-WAVE(P)-128G": 80,
+      "HS-SSD-WAVE(P)-256G": 100,
+      "HS-SSD-WAVE(P) 512G": 120,
+      "HS-SSD-WAVE(P)-1024G": 240
+    }
+  ],
+  [
+    "Hiksemi",
+    "manufacturer_site",
+    "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+    {
+      "HS-SSD-WAVE(N)-1024G": 280,
+      "HS-SSD-WAVE(N)-256G": 70,
+      "HS-SSD-WAVE(N)-512G": 140
+    }
+  ],
+  [
+    "Western Digital",
+    "manufacturer_document",
+    "https://documents.sandisk.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn850x-nvme-ssd.pdf",
+    {
+      "WDS100T2X0E": 600,
+      "WDS100T2XHE": 600,
+      "WDS200T2X0E": 1200,
+      "WDS200T2XHE": 1200
+    }
+  ],
+  [
+    "Western Digital",
+    "manufacturer_document",
+    "https://shop.sandisk.com/cs-cz/tools/documentRequestHandler?docPath=%2Fcontent%2Fdam%2Fdoc-library%2Fen_us%2Fassets%2Fpublic%2Fwestern-digital%2Fproduct%2Finternal-drives%2Fwd-black-ssd%2Fdata-sheet-wd-black-sn7100-nvme-ssd.pdf",
+    {
+      "WDS100T4X0E": 600,
+      "WDS200T4X0E": 1200
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_document",
+    "https://www.transcend-info.com/Files/EDM/SSD_PS_EN-1812.pdf",
+    {
+      "TS240GSSD220S": 80,
+      "TS480GSSD220S": 160
+    }
+  ],
+  [
+    "Crucial",
+    "manufacturer_document",
+    "https://uk.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+    {
+      "CT2000BX500SSD1": 720
+    }
+  ],
+  [
+    "Exascend",
+    "manufacturer_document",
+    "https://exascend.com/wp-content/uploads/dlm_uploads/2023/12/Exascend-PE4-datasheet-General-Common-PN-V16-1.pdf",
+    {
+      "EXPE4M960GB": 1000,
+      "EXPE4M1920GB": 2000,
+      "EXPE4M3840GB": 4000,
+      "EXPE4M7680GB": 8000
+    }
+  ],
+  [
+    "Patriot",
+    "manufacturer_document",
+    "https://assets-global.website-files.com/62d47b34a77cc14cdd139230/6531e337575f247da5f3d8ff_Patriot_Product_Sheet_P400_Lite_SSD.pdf",
+    {
+      "P400LP4KGM28H": 1200
+    }
+  ],
+  [
+    "Netac",
+    "manufacturer_site",
+    "https://www.netac.com/warranty/",
+    {
+      "NT01N930E-001T-E4X": 600,
+      "NT01N930E-128G-E4X": 75,
+      "NT01N930E-256G-E4X": 150,
+      "NT01N930E-512G-E4X": 300
+    }
+  ],
+  [
+    "Netac",
+    "manufacturer_site",
+    "https://ru.netac.com/Support/1597540115484340224.html",
+    {
+      "NT01N600S-002T-S3X": 1120
+    }
+  ],
+  [
+    "Transcend",
+    "manufacturer_site",
+    "https://us.transcend-info.com/supports/service_detail.aspx?catName=internal-ssd&modName=mte110s-112s",
+    {
+      "TS128GMTE110S": 50,
+      "TS256GMTE110S": 100,
+      "TS512GMTE110S": 200
+    }
+  ],
+  [
+    "Crucial",
+    "manufacturer_document",
+    "https://uk.crucial.com/content/dam/crucial/ssd-products/p3-plus/flyers/b2c/crucial-p3plus-productflyer-consumer.pdf",
+    {
+      "CT4000P3PSSD8": 800
+    }
+  ],
+  [
+    "MSI",
+    "manufacturer_document",
+    "https://storage-asset.msi.com/datasheet/storage/tr/SPATIUM-S270-SATA-2.5.pdf",
+    {
+      "S78-440E350-P83": 250,
+      "S78-440N070-P83": 110,
+      "S78-440P130-P83": 500
+    }
+  ],
+  [
+    "MSI",
+    "manufacturer_document",
+    "https://storage-asset.msi.com/datasheet/storage/pl/SPATIUM-M470-PRO-PCIe-4.0-NVMe-M.2.pdf",
+    {
+      "S78-440L0J0-P83": 320
+    }
+  ],
+  [
+    "ADATA",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-4-tb-adata-xpg-gammix-s70-blade-m-2-pcie-4-0/",
+    {
+      "AGAMMIXS70B-4T-CS": 2960
+    }
+  ],
+  [
+    "ADATA",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-adata-ultimate-su650-2-5-sata-iii/",
+    {
+      "ASU650SS-1TT-R": 560
+    }
+  ],
+  [
+    "AGI",
+    "manual",
+    "https://dns-shop.ge/en/product/6055a2f6bf1a2ff4/1000-gb-25-sata-drive-agi-ai178-agi1t0g17ai178/",
+    {
+      "AGI1T0G17AI178": 600
+    }
+  ],
+  [
+    "AGI",
+    "manual",
+    "https://dns-shop.ge/en/product/b9b8b0e431dbed20/1000-gb-m2-nvme-storage-agi-ai818-agi1t0g43ai818/",
+    {
+      "AGI1T0G43AI818": 600
+    }
+  ],
+  [
+    "AGI",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-agi-ai828-m-2-pci-e-4-0/",
+    {
+      "AGI1T0G44AI828-CB": 750
+    }
+  ],
+  [
+    "AGI",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-256-gb-agi-ai238-sata-iii/",
+    {
+      "AGI256G25AI238-CB": 150
+    }
+  ],
+  [
+    "AGI",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-256-gb-agi-ai198r-m-2-pci-e-3-0/",
+    {
+      "AGI256G80AI198R-CB": 150
+    }
+  ],
+  [
+    "Corsair",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-corsair-mp600-elite-with-heatsink-m-2-pcie-4-0/",
+    {
+      "CSSD-F1000GBMP600EHS": 600
+    }
+  ],
+  [
+    "Corsair",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-corsair-mp700-elite-m-2-pcie-5-0/",
+    {
+      "CSSD-F1000GBMP700ENH": 600
+    }
+  ],
+  [
+    "Crucial",
+    "manual",
+    "https://dns-shop.ge/en/product/f3a97372379dd9cb/1000-gb-m2-nvme-storage-crucial-e100-ct1000e100ssd8/",
+    {
+      "CT1000E100SSD8": 80
+    }
+  ],
+  [
+    "Gigabyte",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-gigabyte-aorus-7300-m-2-pcie-4-0/",
+    {
+      "AG4731TB": 700
+    }
+  ],
+  [
+    "MSI",
+    "manual",
+    "https://dns-shop.ge/en/product/2a4f4b0189cced20/500-gb-m2-nvme-storage-msi-spatium-m371-s78-440k160-p83/",
+    {
+      "S78-440K160-P83": 110
+    }
+  ],
+  [
+    "Netac",
+    "manual",
+    "https://dns-shop.ge/en/product/6c0687fe0b5bd582/2000-gb-m2-nvme-storage-netac-nv5000n-nt01nv5000n-2t0-e4x/",
+    {
+      "NT01NV5000N-2T0-E4X": 1280
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-128-gb-patriot-p210-2-5-sata-iii/",
+    {
+      "P210S128G25": 60
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-256-gb-patriot-p210-2-5-sata-iii/",
+    {
+      "P210S256G25": 120
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-512-gb-patriot-p210-2-5-sata-iii/",
+    {
+      "P210S512G25": 240
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-patriot-p220-2-5-sata-iii/",
+    {
+      "P220S1TB25": 480
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-256-gb-patriot-p220-2-5-sata-iii/",
+    {
+      "P220S256G25": 120
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-512-gb-patriot-p220-2-5-sata-iii/",
+    {
+      "P220S512G25": 240
+    }
+  ],
+  [
+    "Patriot",
+    "manual",
+    "https://dns-shop.ge/en/product/b62fcb7e5c173332/128-gb-m2-nvme-storage-patriot-p300-p300p128gm28/",
+    {
+      "P300P128GM28": 60
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-patriot-p300-m-2-pcie-3-0/",
+    {
+      "P300P1TBM28": 480
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-256-gb-patriot-p300-m-2-pcie-3-0/",
+    {
+      "P300P256GM28": 120
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-512-gb-patriot-p300-m-2-pcie-3-0/",
+    {
+      "P300P512GM28": 240
+    }
+  ],
+  [
+    "Patriot",
+    "manual",
+    "https://dns-shop.ge/en/product/b6983b3e441b3332/240-gb-25-sata-drive-patriot-burst-elite-pbe240gs25ssdr/",
+    {
+      "PBE240GS25SSDR": 100
+    }
+  ],
+  [
+    "Patriot",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-480-gb-patriot-burst-elite-2-5-sata-iii/",
+    {
+      "PBE480GS25SSDR": 200
+    }
+  ],
+  [
+    "Solidigm",
+    "manual",
+    "https://dns-shop.ge/en/product/327b42007ac2d9cb/1920-gb-server-ssd-solidigm-d3-s4620-ssdsc2kg019tz1z/",
+    {
+      "SSDSC2KG019TZ1Z": 14000
+    }
+  ],
+  [
+    "Solidigm",
+    "manual",
+    "https://dns-shop.ge/en/product/8782d5bf7ac2d9cb/480-gb-server-ssd-solidigm-d3-s4620-ssdsc2kg480gz1z/",
+    {
+      "SSDSC2KG480GZ1Z": 4000
+    }
+  ],
+  [
+    "WD",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-500-gb-western-digital-blue-sn580-m-2-pcie-4-0/",
+    {
+      "WDS500G3B0E": 300
+    }
+  ],
+  [
+    "Western Digital",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-wd-green-sn3000-m-2-pcie-4-0-oem/",
+    {
+      "WDS100T4G1E": 150
+    }
+  ],
+  [
+    "Western Digital",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-western-digital-blue-sn5100-m-2-pcle-4-0/",
+    {
+      "WDS100T5B0E": 600
+    }
+  ],
+  [
+    "Western Digital",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-1-tb-western-digital-green-2-5-sata-iii/",
+    {
+      "WDS100T5G0A": 80
+    }
+  ],
+  [
+    "Western Digital",
+    "manual",
+    "https://dns-shop.ge/en/product/97235ae37e2cd9cb/2000-gb-m2-nvme-storage-wd-blue-sn5000-wds200t4b0e/",
+    {
+      "WDS200T4B0E": 900
+    }
+  ],
+  [
+    "Western Digital",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-2-tb-western-digital-blue-sn5100-m-2-pcle-4-0/",
+    {
+      "WDS200T5B0E": 900
+    }
+  ],
+  [
+    "Western Digital",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-4-tb-western-digital-blue-sn5000-m-2-pcle-4-0/",
+    {
+      "WDS400T4B0E": 1200
+    }
+  ],
+  [
+    "Western Digital",
+    "retailer_site",
+    "https://shop.kz/offer/ssd-nakopitel-500-gb-western-digital-blue-sn580-m-2-pcie-4-0/",
+    {
+      "WDS500G3B0E": 300
+    }
+  ],
+  [
+    "GoodRAM",
+    "manufacturer_site",
+    "https://www.goodram.com/en/products/goodram-px600-ssd/",
+    {
+      "SSDPR-PX600-500-80": 160
+    }
+  ],
+  [
+    "ADATA",
+    "manufacturer_document",
+    "https://webapi3.adata.com/storage/downloadfile/datasheet_xpg_gammix_s55_pcie_gen4_x4_m2_ssd_20240620.pdf",
+    {
+      "SGAMMIXS55-1T-C": 250
+    }
+  ],
+  [
+    "Hiksemi",
+    "manufacturer_site",
+    "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100n.html",
+    {
+      "HS-SSD-E100N-256G": 70,
+      "HS-SSD-E100N-512G": 140
+    }
+  ],
+  [
+    "Hiksemi",
+    "manufacturer_site",
+    "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100.html",
+    {
+      "HS-SSD-E100-1024G": 480
+    }
+  ],
+  [
+    "Hiksemi",
+    "manufacturer_site",
+    "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e1000.html",
+    {
+      "HS-SSD-E1000-1024G": 730
+    }
+  ],
+  [
+    "Hiksemi",
+    "manufacturer_document",
+    "https://webassets.hiksemitech.com/global/asset/b79189f73a4a4f94b6673bd8a9a56331.pdf",
+    {
+      "HS-SSD-WAVE(S)-1024G": 340,
+      "HS-SSD-WAVE(S)-128G": 40,
+      "HS-SSD-WAVE(S)-240G": 80,
+      "HS-SSD-WAVE(S)-256G": 80,
+      "HS-SSD-WAVE(S)-512G": 170
+    }
+  ],
+  [
+    "Exascend",
+    "manufacturer_document",
+    "https://exascend.com/wp-content/uploads/dlm_uploads/2023/06/Exascend-SE4-datasheet-General-Common-PN-V8.pdf",
+    {
+      "EXSE4A3840GB": 4000
+    }
+  ],
+  [
+    "Indilinx",
+    "manufacturer_site",
+    "https://indilinxtech.com/ssd/ssd/pcie-nvme-ssd-4xn80s/",
+    {
+      "IND-4XN80S001TX": 800,
+      "IND-4XN80S256GX": 200,
+      "IND-4XN80S512GX": 400
+    }
+  ],
+  [
+    "Colorful",
+    "manufacturer_site",
+    "https://www.colorful.com.cn/service/bxtl",
+    {
+      "CN600-256GB-PRO": 80,
+      "CN600-512GB": 160,
+      "SL300-128GB": 40,
+      "SL500 256Gb": 80,
+      "SL500-512GB": 160
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://www.dns-shop.kz/product/characteristics/2bc77ed1dd0e3332/25-sata-nakopitel-amd-radeon-r5-series-r5sl128g/",
+    {
+      "R5SL128G": 40
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://www.dns-shop.ru/product/characteristics/6f6e7920dd0e3332/25-sata-nakopitel-amd-radeon-r5-series-r5sl256g/",
+    {
+      "R5SL256G": 80
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://www.dns-shop.ru/product/characteristics/5502f7b49bfb3330/480-gb-25-sata-nakopitel-amd-radeon-r5-series-r5sl480g/",
+    {
+      "R5SL480G": 150
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://www.dns-shop.ru/product/af49699cdd103332/128-gb-m2-sata-nakopitel-amd-radeon-r5-series-r5m128g8/",
+    {
+      "R5M128G8": 40
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://club.dns-shop.ru/review/t-101-ssd-nakopiteli-2-5/103890-chestnyii-i-podrobnyii-obzor-na-ssd-amd-r5m256g8-na-256-gigabait/",
+    {
+      "R5M256G8": 80
+    }
+  ],
+  [
+    "Solidigm",
+    "manufacturer_document",
+    "https://www.stesz.com/Upload/SOLIDIGM/S4520/IntelSSDS4520-S4620.pdf",
+    {
+      "SSDSC2KB480GZ1Z": 2500
+    }
+  ],
+  [
+    "Indilinx",
+    "manufacturer_document",
+    "https://indilinxtech.com/wp-content/uploads/dae-uploads/Indilinx%20IND-S325S%20Datasheet%20128G-1TB.pdf",
+    {
+      "IND-S325S256GX": 140,
+      "IND-S325S512GX": 280,
+      "IND-S325S001TX": 560
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://www.dns-shop.ru/product/characteristics/b960b5d7dd0e3332/25-sata-nakopitel-amd-radeon-r5-series-r5sl512g/",
+    {
+      "R5SL512G": 150
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://merlion.com/catalog/product/2068222/",
+    {
+      "R3MP30128G8": 40
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://merlion.com/catalog/product/2068224/",
+    {
+      "R3MP30256G8": 80
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://merlion.com/catalog/product/2068223/",
+    {
+      "R3MP30512G8": 150
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://3logic.ru/products/m-2-2280-1024gb-amd-radeon-r5-client-ssd-r5mp1024g8-pcie-gen3x4-with-nvme-3d-tlc-rtl-183481-83093/",
+    {
+      "R5MP1024G8": 300
+    }
+  ],
+  [
+    "AMD",
+    "retailer_site",
+    "https://www.xcom-shop.ru/amd_r3mp44096g8_1184988.html",
+    {
+      "R3MP44096G8": 200
+    }
+  ],
+  [
+    "Afox",
+    "manual",
+    "https://comparema.ru/nakopitel-afox-sd250-sd250-1000gn-ssd-2-5-1-0tb-sata-iii-chtenie-560-mb-sek-zapis-520-mb-sek-3d-nand-800-tbw-372953",
+    {
+      "SD250-1000GN": 800
+    }
+  ],
+  [
+    "Afox",
+    "manual",
+    "https://parser.ua/product/p693956/",
+    {
+      "SD250-512GQN": 240
+    }
+  ],
+  [
+    "Geil",
+    "manual",
+    "https://over-shop.kz/catalog/komplektuyushchie_pk/zhestkie_diski_i_ssd/tverdotelnye_diski_ssd/ssd_2_5_sata/23555/",
+    {
+      "GZ25Z3-1TBP": 500
+    }
+  ],
+  [
+    "Transcend",
+    "manual",
+    "https://over-shop.kz/catalog/komplektuyushchie_pk/zhestkie_diski_i_ssd/tverdotelnye_diski_ssd/43116/",
+    {
+      "TS80GMTS260I": 60
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://www.xcom-shop.ru/amd_r3mp31024g8_1169239.html",
+    {
+      "R3MP31024G8": 240
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://28bit.ru/tverdotelnyy-nakopitel-2048-gb-amd-radeon-r3-series-r3mp42048g8/",
+    {
+      "R3MP42048G8": 60
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://greenprice.kz/128-gb-ssd-disk-amd-radeon-r3-series-r3ms0128g8-chernyj/",
+    {
+      "R3MS0128G8": 60
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://28bit.ru/tverdotelnyy-nakopitel-amd-480-gb-radeon-r3-series-r3ms0480g8/",
+    {
+      "R3MS0480G8": 200
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://greenprice.kz/512-gb-ssd-disk-amd-radeon-r3-r3ms0512g8-chernyj/",
+    {
+      "R3MS0512G8": 200
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://over-shop.kz/catalog/komplektuyushchie_pk/zhestkie_diski_i_ssd/tverdotelnye_diski_ssd/ssd_2_5_sata/66117/",
+    {
+      "R3SL0240G2": 60
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://optima-computers.ru/amd-256gb-radeon-r3-r3sl0256g2/p-121864",
+    {
+      "R3SL0256G2": 60
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://greenprice.kz/480-gb-ssd-disk-amd-radeon-r3-r3sl0480g2-chernyj/",
+    {
+      "R3SL0480G2": 200
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://enko.ua/p/nakopichuvach-ssd-25-512gb-amd-r3sl0512g2",
+    {
+      "R3SL0512G2": 60
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://enko.ua/p/nakopichuvach-ssd-25-960gb-amd-r3sl0960g2",
+    {
+      "R3SL0960G2": 60
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://www.xcom-shop.ru/amd_r3sl1024g2_1179851.html",
+    {
+      "R3SL1024G2": 150
+    }
+  ],
+  [
+    "AMD",
+    "manual",
+    "https://greenprice.kz/2-tb-ssd-disk-amd-radeon-r5-r5sl2048g-chernyj/",
+    {
+      "R5SL2048G": 80
+    }
+  ]
+]

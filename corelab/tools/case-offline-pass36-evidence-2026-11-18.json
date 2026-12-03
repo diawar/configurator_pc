@@ -1,0 +1,249 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3039,
+      "expected_sku": "p1:88941871",
+      "expected_name": "Корпус 1stPlayer Infinity IF8 ARGB IF8-BK-4FO7-14 Black",
+      "expected_article": "IF8-BK-4FO7-14",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm FO7-14 ARGB; Rear: 1 x 140 mm FO7-14 ARGB",
+          "source_url": "https://1stplayer.com/product/pc-case-if8/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IF8-BK-4FO7-14. 1STPLAYER IF8 specification and exact -4FO7-14 variant schedule (manufacturer PDF preserved at manuals.plus/m/de21ff573482b2e2a84d752c531a369fb3ef362022f6d223d21993d8eda2fae5.pdf). Front and rear stock fans fill those zones. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://1stplayer.com/product/pc-case-if8/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IF8-BK-4FO7-14. 1STPLAYER IF8 specification and exact -4FO7-14 variant schedule (manufacturer PDF preserved at manuals.plus/m/de21ff573482b2e2a84d752c531a369fb3ef362022f6d223d21993d8eda2fae5.pdf). Front and rear stock fans fill those zones. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 21726,
+      "expected_sku": "p1:88941870",
+      "expected_name": "Корпус 1stPlayer Infinity IF8 ARGB IF8-WH-4FO7-14-W White",
+      "expected_article": "IF8-WH-4FO7-14-W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm FO7-14 ARGB; Rear: 1 x 140 mm FO7-14 ARGB",
+          "source_url": "https://1stplayer.com/product/pc-case-if8/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IF8-WH-4FO7-14-W. 1STPLAYER IF8 specification and exact -4FO7-14 variant schedule (manufacturer PDF preserved at manuals.plus/m/de21ff573482b2e2a84d752c531a369fb3ef362022f6d223d21993d8eda2fae5.pdf). Front and rear stock fans fill those zones. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://1stplayer.com/product/pc-case-if8/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IF8-WH-4FO7-14-W. 1STPLAYER IF8 specification and exact -4FO7-14 variant schedule (manufacturer PDF preserved at manuals.plus/m/de21ff573482b2e2a84d752c531a369fb3ef362022f6d223d21993d8eda2fae5.pdf). Front and rear stock fans fill those zones. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 8709,
+      "expected_sku": "p1:88941873",
+      "expected_name": "Корпус 1stPlayer WD7 WD7-BK-4FA7-2FA7R Black",
+      "expected_article": "WD7-BK-4FA7-2FA7R",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/WD7-Specs-V260302K.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "WD7-BK-4FA7-2FA7R. Exact WD7 manufacturer engineering sheet."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/WD7-Specs-V260302K.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "WD7-BK-4FA7-2FA7R. Exact WD7 manufacturer engineering sheet."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/WD7-Specs-V260302K.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "WD7-BK-4FA7-2FA7R. Official chassis mounts and exact fitted package. The supplied fronts, bottom, and rear use their listed stock positions."
+        }
+      }
+    },
+    {
+      "product_id": 21734,
+      "expected_sku": "p1:88941874",
+      "expected_name": "Корпус 1stPlayer WD7 WD7-WH-4FA7-W-2FA7R-W White",
+      "expected_article": "WD7-WH-4FA7-W-2FA7R-W",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/WD7-Specs-V260302K.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "WD7-WH-4FA7-W-2FA7R-W. Exact WD7 manufacturer engineering sheet."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/WD7-Specs-V260302K.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "WD7-WH-4FA7-W-2FA7R-W. Exact WD7 manufacturer engineering sheet."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/WD7-Specs-V260302K.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "WD7-WH-4FA7-W-2FA7R-W. Official chassis mounts and exact fitted package. The supplied fronts, bottom, and rear use their listed stock positions."
+        }
+      }
+    },
+    {
+      "product_id": 21867,
+      "expected_sku": "p1:88941867",
+      "expected_name": "Корпус 1stPlayer AU7 AU7-BK-2FA7-14-2FA7R-1FA7 Black",
+      "expected_article": "AU7-BK-2FA7-14-2FA7R-1FA7",
+      "properties": {
+        "case_gpu_max_length_mm": {
+          "value": 390,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/AU7-Specs-V260302K-1.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "AU7-BK-2FA7-14-2FA7R-1FA7. Exact AU7 model engineering sheet confirms a 390 mm GPU limit."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/AU7-Specs-V260302K-1.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "AU7-BK-2FA7-14-2FA7R-1FA7. Manufacturer chassis fan installation table. Exact catalog variant has filled front, bottom, rear."
+        }
+      }
+    },
+    {
+      "product_id": 21868,
+      "expected_sku": "p1:88941868",
+      "expected_name": "Корпус 1stPlayer AU7 AU7-WH-2FA7-14-W-2FA7R-W-1FA7-W White",
+      "expected_article": "AU7-WH-2FA7-14-W-2FA7R-W-1FA7-W",
+      "properties": {
+        "case_gpu_max_length_mm": {
+          "value": 390,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/AU7-Specs-V260302K-1.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "AU7-WH-2FA7-14-W-2FA7R-W-1FA7-W. Exact AU7 model engineering sheet confirms a 390 mm GPU limit."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/AU7-Specs-V260302K-1.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "AU7-WH-2FA7-14-W-2FA7R-W-1FA7-W. Manufacturer chassis fan installation table. Exact catalog variant has filled front, bottom, rear."
+        }
+      }
+    },
+    {
+      "product_id": 24546,
+      "expected_sku": "p1:88940904",
+      "expected_name": "Корпус 1stPlayer UView UV5 UV5-BK-2FC7R-1FC7 Black",
+      "expected_article": "UV5-BK-2FC7R-1FC7",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2026/01/UV5-.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "UV5-BK-2FC7R-1FC7. UV5 installation specification states three SSDs or two SSDs plus one HDD, with one shared position already in the catalog."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/wp-content/uploads/2026/01/UV5-.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "UV5-BK-2FC7R-1FC7. Official fan location table with exact two fitted side fans and one fitted rear fan already in catalog."
+        }
+      }
+    },
+    {
+      "product_id": 21738,
+      "expected_sku": "p1:88941875",
+      "expected_name": "Корпус 1stPlayer UView UV5 UV5-WH-2FC7R-W-1FC7-W White",
+      "expected_article": "UV5-WH-2FC7R-W-1FC7-W",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2026/01/UV5-.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "UV5-WH-2FC7R-W-1FC7-W. UV5 installation specification states three SSDs or two SSDs plus one HDD, with one shared position already in the catalog."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/wp-content/uploads/2026/01/UV5-.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "UV5-WH-2FC7R-W-1FC7-W. Official fan location table with exact two fitted side fans and one fitted rear fan already in catalog."
+        }
+      }
+    },
+    {
+      "product_id": 25962,
+      "expected_sku": "p1:88916089",
+      "expected_name": "Корпус 1stPlayer Miku Mi6 EV Black, Mi6-EV-BK",
+      "expected_article": "Mi6-EV-BK",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://1stplayer.com/product/pc-case-mi6/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Mi6-EV-BK. Exact MI6 manufacturer lists one HDD plus one SSD or two SSDs."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 320,
+          "source_url": "https://1stplayer.com/product/pc-case-mi6/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Mi6-EV-BK. Exact MI6 has 320 mm with 140 mm ATX PSU, 340 mm with the labeled 180 mm ATX placement, and 410 mm with SFX. Use the smallest documented GPU clearance."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://1stplayer.com/product/pc-case-mi6/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Mi6-EV-BK. Exact MI6 installation specification includes a 180 mm ATX PSU configuration. See the documented alternative PSU/GPU configurations."
+        }
+      }
+    }
+  ]
+}

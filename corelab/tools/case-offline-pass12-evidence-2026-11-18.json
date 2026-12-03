@@ -1,0 +1,305 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 6437,
+      "expected_sku": "p1:88951579",
+      "expected_name": "Корпус Ocypus Delta C70 ARGB Delta-C70-BKG400XX-GL Black",
+      "expected_article": "Delta-C70-BKG400XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/delta-c70-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C70-BKG400XX-GL. Exact Delta C70 BK/WH ARGB official SKU specification identifies occupied front and rear positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/delta-c70-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C70-BKG400XX-GL. Exact Delta C70 BK/WH ARGB official SKU specification identifies occupied front and rear positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 28461,
+      "expected_sku": "p1:88941439",
+      "expected_name": "Корпус Ocypus Delta C70 ARGB Delta-C70-WHG400XX-GL White",
+      "expected_article": "Delta-C70-WHG400XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/delta-c70-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C70-WHG400XX-GL. Exact Delta C70 BK/WH ARGB official SKU specification identifies occupied front and rear positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/delta-c70-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C70-WHG400XX-GL. Exact Delta C70 BK/WH ARGB official SKU specification identifies occupied front and rear positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 17818,
+      "expected_sku": "p1:88938153",
+      "expected_name": "Корпус Ocypus Gamma C60 ARGB Gamma-C60-BKG400XX-GL Black",
+      "expected_article": "Gamma-C60-BKG400XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c60-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C60-BKG400XX-GL. Exact Gamma C60 BK/WH ARGB part and official four-fan arrangement. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c60-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C60-BKG400XX-GL. Exact Gamma C60 BK/WH ARGB part and official four-fan arrangement. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22212,
+      "expected_sku": "p1:88938154",
+      "expected_name": "Корпус Ocypus Gamma C60 ARGB Gamma-C60-WHG400XX-GL White",
+      "expected_article": "Gamma-C60-WHG400XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c60-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C60-WHG400XX-GL. Exact Gamma C60 BK/WH ARGB part and official four-fan arrangement. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c60-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C60-WHG400XX-GL. Exact Gamma C60 BK/WH ARGB part and official four-fan arrangement. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22094,
+      "expected_sku": "p1:88938163",
+      "expected_name": "Корпус Ocypus Iota C70 ARGB Iota-C70-BKD600XX-GL Black",
+      "expected_article": "Iota-C70-BKD600XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm PWM ARGB; Side: 2 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/iota-c70-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C70-BKD600XX-GL. Exact Iota C70 BK/WH ARGB six-fan edition; the remaining free zone is the top. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/iota-c70-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C70-BKD600XX-GL. Exact Iota C70 BK/WH ARGB six-fan edition; the remaining free zone is the top. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 11894,
+      "expected_sku": "p1:88938164",
+      "expected_name": "Корпус Ocypus Iota C70 ARGB Iota-C70-WHD600XX-GL White",
+      "expected_article": "Iota-C70-WHD600XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm PWM ARGB; Side: 2 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/iota-c70-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C70-WHD600XX-GL. Exact Iota C70 BK/WH ARGB six-fan edition; the remaining free zone is the top. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/iota-c70-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C70-WHD600XX-GL. Exact Iota C70 BK/WH ARGB six-fan edition; the remaining free zone is the top. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 24549,
+      "expected_sku": "p1:88939924",
+      "expected_name": "Корпус Ocypus Iota C50 Curve ARGB Iota-C50-BKD300CD-GL Black",
+      "expected_article": "Iota-C50-BKD300CD-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/lota-c50-curve-argb-digital--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C50-BKD300CD-GL. Exact Iota C50 Curve ARGB Digital BK/WH spec identifies the stock side and rear zones. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/lota-c50-curve-argb-digital--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C50-BKD300CD-GL. Exact Iota C50 Curve ARGB Digital BK/WH spec identifies the stock side and rear zones. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 24562,
+      "expected_sku": "p1:88939927",
+      "expected_name": "Корпус Ocypus Iota C50 Curve ARGB Iota-C50-WHD300CD-GL White",
+      "expected_article": "Iota-C50-WHD300CD-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/lota-c50-curve-argb-digital--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C50-WHD300CD-GL. Exact Iota C50 Curve ARGB Digital BK/WH spec identifies the stock side and rear zones. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/lota-c50-curve-argb-digital--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C50-WHD300CD-GL. Exact Iota C50 Curve ARGB Digital BK/WH spec identifies the stock side and rear zones. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 28795,
+      "expected_sku": "p1:88952043",
+      "expected_name": "Корпус Ocypus Delta C40 Digital Black, Delta-C40-BKG300XX-GL",
+      "expected_article": "Delta-C40-BKG300XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 120 mm PWM; Rear: 1 x 120 mm PWM",
+          "source_url": "https://www.ocypus.com/specification/case/delta-c40-digital--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C40-BKG300XX-GL. Exact Delta C40 Digital BK/WH article. Both front mounts and the rear mount are occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/delta-c40-digital--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C40-BKG300XX-GL. Exact Delta C40 Digital BK/WH article. Both front mounts and the rear mount are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 28802,
+      "expected_sku": "p1:88952042",
+      "expected_name": "Корпус Ocypus Delta C40 Digital White, Delta-C40-WHG300XX-GL",
+      "expected_article": "Delta-C40-WHG300XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 120 mm PWM; Rear: 1 x 120 mm PWM",
+          "source_url": "https://www.ocypus.com/specification/case/delta-c40-digital--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C40-WHG300XX-GL. Exact Delta C40 Digital BK/WH article. Both front mounts and the rear mount are occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/delta-c40-digital--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C40-WHG300XX-GL. Exact Delta C40 Digital BK/WH article. Both front mounts and the rear mount are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 24650,
+      "expected_sku": "p1:88951583",
+      "expected_name": "Корпус Ocypus Gamma C70 Gamma-C70-BKG000XX-GL Black",
+      "expected_article": "Gamma-C70-BKG000XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c70--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C70-BKG000XX-GL. Exact Gamma-C70-BKG000XX-GL, the standard Gamma C70 without factory fans. Other ARGB bundles are separately specified. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c70--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C70-BKG000XX-GL. Exact Gamma-C70-BKG000XX-GL, the standard Gamma C70 without factory fans. Other ARGB bundles are separately specified. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18679,
+      "expected_sku": "p1:88946461",
+      "expected_name": "Корпус Ocypus Gamma C52 Gamma-C52-BKD000XX-GL Black",
+      "expected_article": "Gamma-C52-BKD000XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD000XX-GL. Exact Gamma-C52-BKD000XX-GL without factory fans. Additional 120 mm bottom mount uses the HDD bracket; it is excluded with existing drive capacity preserved. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD000XX-GL. Exact Gamma-C52-BKD000XX-GL without factory fans. Additional 120 mm bottom mount uses the HDD bracket; it is excluded with existing drive capacity preserved. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

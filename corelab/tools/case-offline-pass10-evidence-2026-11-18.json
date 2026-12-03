@@ -1,0 +1,342 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 23518,
+      "expected_sku": "p1:88948190",
+      "expected_name": "Корпус Montech AIR 100 ARGB (B) Black",
+      "expected_article": "AIR 100 ARGB -B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB DC; Rear: 1 x 120 mm ARGB DC",
+          "source_url": "https://www.montechpc.com/air-100-argb",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 100 ARGB -B. Exact AIR 100 ARGB Black. Full front and rear factory fan zones. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/air-100-argb",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 100 ARGB -B. Exact AIR 100 ARGB Black. Full front and rear factory fan zones. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23519,
+      "expected_sku": "p1:88948182",
+      "expected_name": "Корпус Montech XR (B) Black",
+      "expected_article": "XR -B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm Reverse ARGB PWM; Rear: 1 x 120 mm GF120 ARGB PWM",
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -B. XR Black official cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -B. XR Black official cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23522,
+      "expected_sku": "p1:88948186",
+      "expected_name": "Корпус Montech X2 PLUS (B) Black",
+      "expected_article": "X2-PLUS-B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.montechpc.com/x2-plus",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X2-PLUS-B. X2 Plus Black official cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x2-plus",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X2-PLUS-B. X2 Plus Black official cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23524,
+      "expected_sku": "p1:88948193",
+      "expected_name": "Корпус Montech Heritage PRO (W) White",
+      "expected_article": "Heritage-PRO-W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm Reverse PWM; Rear: 1 x 120 mm PWM",
+          "source_url": "https://www.montechpc.com/heritage-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Heritage-PRO-W. Heritage PRO Black and White official cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/heritage-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Heritage-PRO-W. Heritage PRO Black and White official cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23526,
+      "expected_sku": "p1:88948194",
+      "expected_name": "Корпус Montech Heritage PRO (B) Black",
+      "expected_article": "Heritage-PRO-B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm Reverse PWM; Rear: 1 x 120 mm PWM",
+          "source_url": "https://www.montechpc.com/heritage-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Heritage-PRO-B. Heritage PRO Black and White official cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/heritage-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Heritage-PRO-B. Heritage PRO Black and White official cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23525,
+      "expected_sku": "p1:88948195",
+      "expected_name": "Корпус Montech HS02 PRO (W) White",
+      "expected_article": "HS02-PRO-W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm GF120 V2 ARGB; Rear: 2 x 120 mm GF120 V2 ARGB",
+          "source_url": "https://www.montechpc.com/hs02-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HS02-PRO-W. HS02 PRO Black and White official cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/hs02-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HS02-PRO-W. HS02 PRO Black and White official cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23528,
+      "expected_sku": "p1:88948196",
+      "expected_name": "Корпус Montech HS02 PRO (B) Black",
+      "expected_article": "HS02-PRO-B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm GF120 V2 ARGB; Rear: 2 x 120 mm GF120 V2 ARGB",
+          "source_url": "https://www.montechpc.com/hs02-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HS02-PRO-B. HS02 PRO Black and White official cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/hs02-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HS02-PRO-B. HS02 PRO Black and White official cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23553,
+      "expected_sku": "p1:88948179",
+      "expected_name": "Корпус Montech X5 (W) White",
+      "expected_article": "X5 -W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.montechpc.com/x5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X5 -W. X5 White official cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X5 -W. X5 White official cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23561,
+      "expected_sku": "p1:88948177",
+      "expected_name": "Корпус Montech X3 MESH (W) White",
+      "expected_article": "X3-MESH-W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm RGB Molex; Top: 2 x 120 mm RGB Molex; Rear: 1 x 120 mm RGB Molex",
+          "source_url": "https://www.montechpc.com/x3-mesh",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X3-MESH-W. Exact X3 Mesh White with six fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x3-mesh",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X3-MESH-W. Exact X3 Mesh White with six fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23575,
+      "expected_sku": "p1:88948148",
+      "expected_name": "Корпус Montech KING 15 PRO (W) White",
+      "expected_article": "KING 15 PRO -W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm RX120 PRO; Rear: 1 x 120 mm AX120 PRO",
+          "source_url": "https://www.montechpc.com/king-15-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 15 PRO -W. KING 15 PRO Black and White, bottom and rear mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-15-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 15 PRO -W. KING 15 PRO Black and White, bottom and rear mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23578,
+      "expected_sku": "p1:88948149",
+      "expected_name": "Корпус Montech KING 15 PRO (B) Black",
+      "expected_article": "KING 15 PRO -B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm RX120 PRO; Rear: 1 x 120 mm AX120 PRO",
+          "source_url": "https://www.montechpc.com/king-15-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 15 PRO -B. KING 15 PRO Black and White, bottom and rear mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-15-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 15 PRO -B. KING 15 PRO Black and White, bottom and rear mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23801,
+      "expected_sku": "p1:88938764",
+      "expected_name": "Корпус Deepcool CH690 Digital R-CH690-WHNNA0D-G-1 White",
+      "expected_article": "R-CH690-WHNNA0D-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CH690-DIGITAL-WH-Tempered-Glass-Panels-Single-Chamber-ATX-FISHTANK-Case/2024/19912.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH690-WHNNA0D-G-1. Exact R-CH690-WHNNA0D-G-1 official Motherboard Support sections identify both rear-connector formats."
+        }
+      }
+    },
+    {
+      "product_id": 22042,
+      "expected_sku": "p1:88951186",
+      "expected_name": "Корпус Deepcool CG530U 4F R-CG530U-WHAGA4-G White",
+      "expected_article": "R-CG530U-WHAGA4-G",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CG530U-4F-WH-Panoramic-Curved-Glass-Dual-Chamber-ATX-Fishtank-Case-with-4-ARGB-PWM-Fans/2025/22483.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG530U-WHAGA4-G. Exact CG530U 4F WH. Two bottom fans fit with a lower drive; three require freeing the extra position. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CG530U-4F-WH-Panoramic-Curved-Glass-Dual-Chamber-ATX-Fishtank-Case-with-4-ARGB-PWM-Fans/2025/22483.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/83ae2251c9d1d582/pc-case-deepcool-cg530u-4f-r-cg530u-whaga4-g-white/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:46.339309+00:00"
+          },
+          "evidence": "R-CG530U-WHAGA4-G. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    }
+  ]
+}

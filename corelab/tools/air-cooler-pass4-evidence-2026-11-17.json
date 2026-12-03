@@ -1,0 +1,571 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 585,
+      "expected_sku": "p1:88948165",
+      "expected_name": "Кулер для процессора Montech NX600 ARGB (B) Black",
+      "expected_article": "NX600-ARGB-B",
+      "category_id": 437,
+      "manufacturer": "Montech",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 275.0,
+          "source_url": "https://dns-shop.ge/en/product/266f6f427b7dd9cb/cpu-cooler-montech-nx600-argb-nx600-argb-b-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; MONTECH NX600 ARGB / [NX600 ARGB (B)]. Thermal Design Power 275 W",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 1995,
+      "expected_sku": "p1:88939940",
+      "expected_name": "Кулер для процессора MSI MAG COREFROZR AA13 Black",
+      "expected_article": "MAG COREFROZR AA13",
+      "category_id": 437,
+      "manufacturer": "MSI",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 240.0,
+          "source_url": "https://dns-shop.ge/en/product/3bed479c8160d582/cpu-cooler-msi-mag-corefrozr-aa13-306-7zwha11-l80-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; MSI MAG COREFROZR AA13 / [306-7ZWHA11-L80]. Thermal Design Power 240 W",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 3023,
+      "expected_sku": "p1:88941087",
+      "expected_name": "Кулер для процессора DarkFlash ICE200 PRO DS-ICE200 PRO-HQ1",
+      "expected_article": "DS-ICE200 PRO-HQ1",
+      "category_id": 437,
+      "manufacturer": "DarkFlash",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 132.0,
+          "source_url": "https://dns-shop.ge/en/product/5b282a673dfad21a/cpu-cooler-darkflash-ice200pro-gray/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; Darkflash ICE200PRO / . Height 132 mm",
+          "expected_before": null
+        },
+        "cpu_cooler_tdp_w": {
+          "value": 95.0,
+          "source_url": "https://dns-shop.ge/en/product/5b282a673dfad21a/cpu-cooler-darkflash-ice200pro-gray/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; Darkflash ICE200PRO / . Thermal Design Power 95 W",
+          "expected_before": null
+        },
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "source_url": "https://dns-shop.ge/en/product/5b282a673dfad21a/cpu-cooler-darkflash-ice200pro-gray/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; Darkflash ICE200PRO / . Construction Type tower",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "AM5",
+            "LGA1150",
+            "LGA1700",
+            "LGA1151",
+            "AM2",
+            "LGA1156",
+            "AM4",
+            "LGA775",
+            "AM3",
+            "LGA1155"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/5b282a673dfad21a/cpu-cooler-darkflash-ice200pro-gray/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; Darkflash ICE200PRO / . Explicit socket list AM5, LGA 1150, LGA 1700, LGA 1151, AM2, LGA 1156, AM4, LGA 775, AM2+, AM3+, AM3, LGA 1151-v2, LGA 1155",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Другой",
+          "source_url": "https://dns-shop.ge/en/product/5b282a673dfad21a/cpu-cooler-darkflash-ice200pro-gray/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; Darkflash ICE200PRO / . Exact product heading colour gray",
+          "expected_before": null
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            "1 x 3-pin DC"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/5b282a673dfad21a/cpu-cooler-darkflash-ice200pro-gray/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; Darkflash ICE200PRO / . Exactly one fan, 3 pin, none. No multi-fan Y count inferred.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4907,
+      "expected_sku": "p1:88948168",
+      "expected_name": "Кулер для процессора Montech NX400 ARGB (W) White",
+      "expected_article": "NX400-ARGB-W",
+      "category_id": 437,
+      "manufacturer": "Montech",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 156.0,
+          "source_url": "https://dns-shop.ge/en/product/6dc89d61fe47d9cb/cpu-cooler-montech-nx400-argb-nx400argbwh-white/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; MONTECH NX400 ARGB / [NX400ARGBWH]. Height 156 mm",
+          "expected_before": null
+        },
+        "cpu_cooler_tdp_w": {
+          "value": 220.0,
+          "source_url": "https://dns-shop.ge/en/product/6dc89d61fe47d9cb/cpu-cooler-montech-nx400-argb-nx400argbwh-white/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; MONTECH NX400 ARGB / [NX400ARGBWH]. Thermal Design Power 220 W",
+          "expected_before": null
+        },
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "source_url": "https://dns-shop.ge/en/product/6dc89d61fe47d9cb/cpu-cooler-montech-nx400-argb-nx400argbwh-white/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; MONTECH NX400 ARGB / [NX400ARGBWH]. Construction Type tower",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "AM5",
+            "LGA1150",
+            "LGA1851",
+            "LGA1700",
+            "LGA1151",
+            "LGA1156",
+            "AM4",
+            "LGA1200",
+            "LGA1155"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/6dc89d61fe47d9cb/cpu-cooler-montech-nx400-argb-nx400argbwh-white/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; MONTECH NX400 ARGB / [NX400ARGBWH]. Explicit socket list AM5, LGA 1150, LGA 1851, LGA 1700, LGA 1151, LGA 1156, AM4, LGA 1200, LGA 1151-v2, LGA 1155",
+          "expected_before": null
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            "1 x 4-pin PWM"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/6dc89d61fe47d9cb/cpu-cooler-montech-nx400-argb-nx400argbwh-white/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; MONTECH NX400 ARGB / [NX400ARGBWH]. Exactly one fan, 4 pin, automatic (PWM). No multi-fan Y count inferred.",
+          "expected_before": null
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/6dc89d61fe47d9cb/cpu-cooler-montech-nx400-argb-nx400argbwh-white/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; MONTECH NX400 ARGB / [NX400ARGBWH]. One fan, only light source fan, explicit3pin5V connector.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 6569,
+      "expected_sku": "p1:88942804",
+      "expected_name": "Кулер для процессора PCcooler RZ820 Display Black, RZ820 Display BK",
+      "expected_article": "RZ820 Display BK",
+      "category_id": 437,
+      "manufacturer": "PCCOOLER",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 290.0,
+          "source_url": "https://dns-shop.ge/en/product/e64289404789d582/cpu-cooler-pccooler-rz820-display-rz820-bknwny-gl-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; PCCooler RZ820 Display / [RZ820-BKNWNY-GL]. Thermal Design Power 290 W",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 11223,
+      "expected_sku": "p1:88945671",
+      "expected_name": "Кулер для процессора PCcooler RT620Pro TC ARGB Black, RT620Pro TC ARGB BK",
+      "expected_article": "RT620Pro TC ARGB BK",
+      "category_id": 437,
+      "manufacturer": "PCCOOLER",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 157.5,
+          "source_url": "https://dns-shop.ge/en/product/9ec30d639a9fd582/cpu-cooler-pccooler-rt620pro-tc-argb-rt620protc-bkawyx-gl-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; PCCooler RT620Pro TC ARGB / [RT620ProTC-BKAWYX-GL]. Height 157.5 mm",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 11917,
+      "expected_sku": "p1:88925075",
+      "expected_name": "Кулер для процессора ID-COOLING Frozn A720 Black",
+      "expected_article": "FROZN A720 BLACK",
+      "category_id": 437,
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "source_url": "https://dns-shop.ge/en/product/5f76cb9f84f3ed20/cpu-cooler-id-cooling-frozn-a720-black-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; ID-COOLING FROZN A720 BLACK / . Construction Type tower",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 14867,
+      "expected_sku": "p1:46037",
+      "expected_name": "Кулер для процессора GameMax Gamma 500-Rainbow, 14100900456",
+      "expected_article": "14100900456",
+      "category_id": 437,
+      "manufacturer": "GameMax",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 148.0,
+          "source_url": "https://dns-shop.ge/en/product/019d7038881f5204/cpu-cooler-gamemax-gamma-500-rainbow-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; GameMax Gamma 500 RAINBOW / . Height 148 mm",
+          "expected_before": null
+        },
+        "cpu_cooler_tdp_w": {
+          "value": 187.0,
+          "source_url": "https://dns-shop.ge/en/product/019d7038881f5204/cpu-cooler-gamemax-gamma-500-rainbow-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; GameMax Gamma 500 RAINBOW / . Thermal Design Power 187 W",
+          "expected_before": null
+        },
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "source_url": "https://dns-shop.ge/en/product/019d7038881f5204/cpu-cooler-gamemax-gamma-500-rainbow-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; GameMax Gamma 500 RAINBOW / . Construction Type tower",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "AM5",
+            "LGA1150",
+            "LGA1151",
+            "AM2",
+            "FM1",
+            "LGA1156",
+            "AM4",
+            "LGA1200",
+            "AM3",
+            "FM2",
+            "LGA1155"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/019d7038881f5204/cpu-cooler-gamemax-gamma-500-rainbow-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; GameMax Gamma 500 RAINBOW / . Explicit socket list AM5, LGA 1150, LGA 1151, 939, AM2, FM1, 940, LGA 1156, AM4, AM2+, LGA 1200, AM3+, FM2+, AM3, FM2, LGA 1151-v2, 754, LGA 1155",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/019d7038881f5204/cpu-cooler-gamemax-gamma-500-rainbow-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; GameMax Gamma 500 RAINBOW / . Exact product heading colour black",
+          "expected_before": null
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            "1 x 4-pin PWM"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/019d7038881f5204/cpu-cooler-gamemax-gamma-500-rainbow-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; GameMax Gamma 500 RAINBOW / . Exactly one fan, 4 pin, automatic (PWM). No multi-fan Y count inferred.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 15656,
+      "expected_sku": "p1:58240",
+      "expected_name": "Кулер для процессора Deepcool AG400 LED R-AG400-BKLNMC-G-1",
+      "expected_article": "R-AG400-BKLNMC-G-1",
+      "category_id": 437,
+      "manufacturer": "DeepCool",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 150.0,
+          "source_url": "https://dns-shop.ge/en/product/ce5c1a3c61a6dc0f/cpu-cooler-deepcool-ag400-led-ag400-led-1700-native-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; DEEPCOOL AG400 LED / [AG400 LED 1700 NATIVE]. Height 150 mm",
+          "expected_before": null
+        },
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "source_url": "https://dns-shop.ge/en/product/ce5c1a3c61a6dc0f/cpu-cooler-deepcool-ag400-led-ag400-led-1700-native-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; DEEPCOOL AG400 LED / [AG400 LED 1700 NATIVE]. Construction Type tower",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "AM5",
+            "LGA1150",
+            "LGA1851",
+            "LGA1700",
+            "LGA1151",
+            "LGA1156",
+            "AM4",
+            "LGA1200",
+            "LGA1155"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/ce5c1a3c61a6dc0f/cpu-cooler-deepcool-ag400-led-ag400-led-1700-native-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; DEEPCOOL AG400 LED / [AG400 LED 1700 NATIVE]. Explicit socket list AM5, LGA 1150, LGA 1851, LGA 1700, LGA 1151, LGA 1156, AM4, LGA 1200, LGA 1151-v2, LGA 1155",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/ce5c1a3c61a6dc0f/cpu-cooler-deepcool-ag400-led-ag400-led-1700-native-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; DEEPCOOL AG400 LED / [AG400 LED 1700 NATIVE]. Exact product heading colour black",
+          "expected_before": null
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            "1 x 4-pin PWM"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/ce5c1a3c61a6dc0f/cpu-cooler-deepcool-ag400-led-ag400-led-1700-native-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; DEEPCOOL AG400 LED / [AG400 LED 1700 NATIVE]. Exactly one fan, 4 pin, automatic (PWM). No multi-fan Y count inferred.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 23955,
+      "expected_sku": "p1:88938732",
+      "expected_name": "Кулер для процессора Deepcool AG620 WH ARGB V2 R-AG620-WHAMMN-GJD",
+      "expected_article": "R-AG620-WHAMMN-GJD",
+      "category_id": 437,
+      "manufacturer": "DeepCool",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "source_url": "https://dns-shop.ge/en/product/e219d152d9f4d9cb/cpu-cooler-deepcool-ag620-wh-argb-v2-r-ag620-whammn-gjd-white/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; DEEPCOOL AG620 WH ARGB V2 / [R-AG620-WHAMMN-GJD]. Construction Type tower",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Белый",
+          "source_url": "https://dns-shop.ge/en/product/e219d152d9f4d9cb/cpu-cooler-deepcool-ag620-wh-argb-v2-r-ag620-whammn-gjd-white/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; DEEPCOOL AG620 WH ARGB V2 / [R-AG620-WHAMMN-GJD]. Exact product heading colour white",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 25635,
+      "expected_sku": "p1:88916181",
+      "expected_name": "Кулер для процессора PCcooler R200 Black",
+      "expected_article": "R200",
+      "category_id": 437,
+      "manufacturer": "PCCOOLER",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            "1 x 3-pin DC"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/ac49d1aaecbad582/cpu-cooler-pccooler-r200-r200-xxnwyx-us-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; PCCooler R200 / [R200-XXNWYX-US]. Exactly one fan, 3 pin, none. No multi-fan Y count inferred.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 25870,
+      "expected_sku": "p1:51220",
+      "expected_name": "Кулер для процессора PCCOOLER E80",
+      "expected_article": "PCCooler E80",
+      "category_id": 437,
+      "manufacturer": "PCCOOLER",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Top-flow",
+          "source_url": "https://dns-shop.ge/en/product/333702c7b72d3330/cpu-cooler-pccooler-e80-clpcc_e80-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; PCCooler E80 / [CLPCC_E80]. Construction Type horizontal",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/333702c7b72d3330/cpu-cooler-pccooler-e80-clpcc_e80-black/",
+          "source_kind": "manual",
+          "evidence": "Reviewed exact catalog name/model/variant against DNS specification; PCCooler E80 / [CLPCC_E80]. Exact product heading colour black",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 6043,
+      "expected_sku": "p1:88929751",
+      "expected_name": "Кулер для процессора Zalman CNPS13X Black",
+      "expected_article": "CNPS13X Black",
+      "category_id": 437,
+      "manufacturer": "Zalman",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1507",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official model colour in model name CNPS13X BLACK",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 11837,
+      "expected_sku": "p1:88941349",
+      "expected_name": "Кулер для процессора Zalman CNPS4X Black V2",
+      "expected_article": "CNPS4X Black V2",
+      "category_id": 437,
+      "manufacturer": "Zalman",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 135.0,
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1627",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official Model CNPS4X BLACK V2; explicitly labelled height 95(L) x 75(W) x 135(H)mm",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1851",
+            "LGA1700",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1627",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official socket compatibility Intel : LGA  1851/1700",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1627",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official model colour in model name CNPS4X BLACK V2",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 28879,
+      "expected_sku": "p1:88941351",
+      "expected_name": "Кулер для процессора Zalman CNPS9X Performa Plus ARGB White",
+      "expected_article": "CNPS9X Performa Plus ARGB White",
+      "category_id": 437,
+      "manufacturer": "Zalman",
+      "properties": {
+        "component_color": {
+          "value": "Белый",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1555",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official model colour in model name CNPS9X PERFORMA PLUS WHITE",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 28880,
+      "expected_sku": "p1:88941352",
+      "expected_name": "Кулер для процессора Zalman CNPS9X Performa Plus ARGB Black",
+      "expected_article": "CNPS9X Performa Plus ARGB Black",
+      "category_id": 437,
+      "manufacturer": "Zalman",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1554",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official model colour in model name CNPS9X PERFORMA PLUS BLACK",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 29015,
+      "expected_sku": "p1:88941348",
+      "expected_name": "Кулер для процессора Zalman CNPS13X DS Black",
+      "expected_article": "CNPS13X DS BLACK",
+      "category_id": 437,
+      "manufacturer": "Zalman",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 159.0,
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1688",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official Model CNPS13X DS BLACK; explicitly labelled height 135 x 79 x 159(H)mm",
+          "expected_before": null
+        },
+        "cpu_cooler_tdp_w": {
+          "value": 240.0,
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1688",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official model table TDP/QMax 240W",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1700",
+            "LGA1200",
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1688",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official socket compatibility Intel : LGA1851/1700 / 1200 / 115X",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1688",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact official model colour in model name CNPS13X DS BLACK",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 21670,
+      "category_id": 437,
+      "manufacturer": "1stPlayer",
+      "expected_sku": "p1:88941895",
+      "expected_name": "Кулер для процессора 1stPlayer CY12LD White",
+      "expected_article": "CY12LD-WH",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 275,
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/product/cpu-air-cooler-cryo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official current CRYO table, exact CY12LD variant: dual tower group CY12D/CY12LD275W, CPU cooler height160mm. Source text independently read through public web page; not the single-tower225W/155mm variants."
+        },
+        "cpu_cooler_height_mm": {
+          "value": 160,
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/product/cpu-air-cooler-cryo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official current CRYO table, exact CY12LD variant: dual tower group CY12D/CY12LD275W, CPU cooler height160mm. Source text independently read through public web page; not the single-tower225W/155mm variants."
+        }
+      }
+    }
+  ],
+  "conflicts": []
+}

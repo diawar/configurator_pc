@@ -1,0 +1,1008 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 223,
+      "expected_sku": "p1:88947590",
+      "expected_name": "Корпус MSI MAG PANO 130R PZ White",
+      "expected_article": "MAG PANO 130R PZ WHITE",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-130R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 130R PZ WHITE. Exact MSI specification or engineering datasheet for the model. Exact White SKU. Documented storage combinations use up to two shared positions."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-130R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 130R PZ WHITE. Exact MSI specification or engineering datasheet for the model. Exact White SKU. Documented storage combinations use up to two shared positions."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-130R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 130R PZ WHITE. Exact MSI specification or engineering datasheet for the model. Exact White SKU. Documented storage combinations use up to two shared positions."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-130R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 130R PZ WHITE. Exact MSI specification or engineering datasheet for the model. Exact White SKU. Documented storage combinations use up to two shared positions."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-130R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 130R PZ WHITE. Exact MSI specification or engineering datasheet for the model. Exact White SKU. Documented storage combinations use up to two shared positions."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-130R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 130R PZ WHITE. Exact MSI factory cooling and optional positions. Exact White SKU. Documented storage combinations use up to two shared positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9243,
+      "expected_sku": "p1:88937913",
+      "expected_name": "Корпус MSI MPG VELOX 300R AIRFLOW PZ Black",
+      "expected_article": "MPG VELOX 300R AIRFLOW PZ",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_drive_bays_25": {
+          "value": 5,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Side: 3 x 120 mm",
+            "PSU shroud: 2 x 120 mm",
+            "Bottom: 1 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ. Exact MSI factory cooling and optional positions. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9483,
+      "expected_sku": "p1:88937914",
+      "expected_name": "Корпус MSI MPG VELOX 300R AIRFLOW PZ White",
+      "expected_article": "MPG VELOX 300R AIRFLOW PZ WHITE",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_drive_bays_25": {
+          "value": 5,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI specification or engineering datasheet for the model. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 160 mm ARGB Dual Layer; Rear: 1 x 120 mm Dual Layer",
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI factory cooling and optional positions. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Side: 3 x 120 mm",
+            "PSU shroud: 2 x 120 mm",
+            "Bottom: 1 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-300R-AIRFLOW-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 300R AIRFLOW PZ WHITE. Exact MSI factory cooling and optional positions. Only ATX appears in the explicit rear-connector table. The side and bottom mount capacities are from the exact variant cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9502,
+      "expected_sku": "p1:88937910",
+      "expected_name": "Корпус MSI MAG PANO 110R PZ Black",
+      "expected_article": "MAG PANO 110R PZ",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ. Exact MSI factory cooling and optional positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10946,
+      "expected_sku": "p1:88937911",
+      "expected_name": "Корпус MSI MAG PANO 110R PZ White",
+      "expected_article": "MAG PANO 110R PZ WHITE",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ WHITE. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ WHITE. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ WHITE. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ WHITE. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ WHITE. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-110R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 110R PZ WHITE. Exact MSI factory cooling and optional positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 15110,
+      "expected_sku": "p1:49481",
+      "expected_name": "Корпус MSI MAG FORGE 100M Black",
+      "expected_article": "MAG FORGE 100M",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100M/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100M. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100M/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100M. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100M/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100M. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100M/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100M. Exact MSI factory cooling and optional positions. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4558,
+      "expected_sku": "p1:88914778",
+      "expected_name": "Корпус MSI MAG Forge 100R Black",
+      "expected_article": "MAG FORGE 100R",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 330,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI specification or engineering datasheet for the model. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 120 mm ARGB; Rear: 1 x 120 mm",
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI factory cooling and optional positions. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 100R. Exact MSI factory cooling and optional positions. Exact case has only two 120 mm front fans fitted, with one remaining 120 mm position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23980,
+      "expected_sku": "p1:88914779",
+      "expected_name": "Корпус MSI MAG Forge 112R Black",
+      "expected_article": "MAG FORGE 112R",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-112R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 112R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_25": {
+          "value": 5,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-112R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 112R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-112R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 112R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-112R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 112R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-112R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 112R. Exact MSI factory cooling and optional positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 16964,
+      "expected_sku": "p1:88917091",
+      "expected_name": "Корпус MSI MPG Gungnir 300R Airflow Black",
+      "expected_article": "MPG GUNGNIR 300R AIRFLOW",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300R AIRFLOW. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_25": {
+          "value": 8,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300R AIRFLOW. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300R AIRFLOW. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300R AIRFLOW. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300R AIRFLOW. Exact MSI factory cooling and optional positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5231,
+      "expected_sku": "p1:88914788",
+      "expected_name": "Корпус MSI MPG Gungnir 300P Airflow Black",
+      "expected_article": "MPG GUNGNIR 300P AIRFLOW",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 360,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_drive_bays_25": {
+          "value": 8,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI specification or engineering datasheet for the model. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm; Rear: 1 x 120 mm; Vertical GPU bracket: 2 x 60 mm; Cable cover: 1 x 80 mm",
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI factory cooling and optional positions. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-GUNGNIR-300P-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG GUNGNIR 300P AIRFLOW. Exact MSI factory cooling and optional positions. Manufacturer confirms PSU capacity above 220 mm; 220 is the conservative stored value. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5232,
+      "expected_sku": "p1:88914785",
+      "expected_name": "Корпус MSI MEG Prospect 700R Black",
+      "expected_article": "MEG PROSPECT 700R",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI specification or engineering datasheet for the model. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 185,
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI specification or engineering datasheet for the model. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI specification or engineering datasheet for the model. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI specification or engineering datasheet for the model. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI specification or engineering datasheet for the model. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI specification or engineering datasheet for the model. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI specification or engineering datasheet for the model. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI specification or engineering datasheet for the model. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm ARGB; Rear: 1 x 140 mm ARGB",
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI factory cooling and optional positions. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Side: 3 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MEG-PROSPECT-700R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG PROSPECT 700R. Exact MSI factory cooling and optional positions. Manufacturer gives 220 mm PSU clearance only without HDD tray. Leave the exact clearance open for the storage configuration. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2680,
+      "expected_sku": "p1:57637",
+      "expected_name": "Корпус MSI MPG VELOX 100R Black",
+      "expected_article": "MPG VELOX 100R",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI specification or engineering datasheet for the model. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI factory cooling and optional positions.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MPG-VELOX-100R/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R. Exact MSI factory cooling and optional positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 19805,
+      "expected_sku": "p1:88947589",
+      "expected_name": "Корпус MSI MAG PANO M110R White",
+      "expected_article": "MAG PANO M110R WHITE",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 410,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI specification or engineering datasheet for the model. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 140 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI factory cooling and optional positions. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/uk/MAG-PANO-M110R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M110R WHITE. Exact MSI factory cooling and optional positions. Exact Micro-ATX white M110R datasheet, distinct from the ATX 110R PZ. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

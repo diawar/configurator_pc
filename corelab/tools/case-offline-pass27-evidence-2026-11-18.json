@@ -1,0 +1,1814 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3044,
+      "expected_sku": "p1:88942267",
+      "expected_name": "Корпус FSP S342-WA White",
+      "expected_article": "S342-WA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 410,
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Reverse; Bottom: 3 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact FSP stock and available fan mounts.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S342.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S342-WA. Exact FSP stock and available fan mounts.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4582,
+      "expected_sku": "p1:88934140",
+      "expected_name": "Корпус FSP S380-WA White",
+      "expected_article": "S380-WA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 445,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_psu_max_length_mm": {
+          "value": 240,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact FSP stock and available fan mounts. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-WA. Exact FSP stock and available fan mounts. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 20404,
+      "expected_sku": "p1:88934139",
+      "expected_name": "Корпус FSP S380-BA Black",
+      "expected_article": "S380-BA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 445,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_psu_max_length_mm": {
+          "value": 240,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact FSP stock and available fan mounts. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S380.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S380-BA. Exact FSP stock and available fan mounts. Use two confirmed dedicated SSD positions, while 2+1 is listed without clarifying dual-format storage conflicts. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4587,
+      "expected_sku": "p1:88934138",
+      "expected_name": "Корпус FSP M340-WA White",
+      "expected_article": "M340-WA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The technical table explicitly notes one HDD position shared with the SSD position."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact FSP stock and available fan mounts. The technical table explicitly notes one HDD position shared with the SSD position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M340-WA. Exact FSP stock and available fan mounts. The technical table explicitly notes one HDD position shared with the SSD position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 13035,
+      "expected_sku": "p1:88935093",
+      "expected_name": "Корпус FSP S340-BA Black",
+      "expected_article": "S340-BA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact FSP stock and available fan mounts. Additional fan location on the HDD rack is conditional and omitted. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-BA. Exact FSP stock and available fan mounts. Additional fan location on the HDD rack is conditional and omitted. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 13038,
+      "expected_sku": "p1:88935094",
+      "expected_name": "Корпус FSP S340-WA White",
+      "expected_article": "S340-WA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Additional fan location on the HDD rack is conditional and omitted."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact FSP stock and available fan mounts. Additional fan location on the HDD rack is conditional and omitted. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/S340.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S340-WA. Exact FSP stock and available fan mounts. Additional fan location on the HDD rack is conditional and omitted. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18877,
+      "expected_sku": "p1:88935709",
+      "expected_name": "Корпус FSP M540-WA White",
+      "expected_article": "M540-WA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_psu_max_length_mm": {
+          "value": 250,
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact FSP stock and available fan mounts. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-WA. Exact FSP stock and available fan mounts. Use the lower SSD total in the exact technical table. The HDD positions are explicitly shared. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26587,
+      "expected_sku": "p1:88942248",
+      "expected_name": "Корпус FSP M341-BA Black",
+      "expected_article": "M341-BA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 410,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Reverse; Bottom: 3 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact FSP stock and available fan mounts.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-BA. Exact FSP stock and available fan mounts.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26595,
+      "expected_sku": "p1:88942249",
+      "expected_name": "Корпус FSP M341-WA White",
+      "expected_article": "M341-WA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 410,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Reverse; Bottom: 3 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact FSP stock and available fan mounts.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M341.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M341-WA. Exact FSP stock and available fan mounts.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3049,
+      "expected_sku": "p1:88942247",
+      "expected_name": "Корпус FSP CMT223S Black",
+      "expected_article": "CMT223S",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The exact case has no remaining fan locations. Its empty list cannot be stored as a required field by the current evaluator."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The exact case has no remaining fan locations. Its empty list cannot be stored as a required field by the current evaluator."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 300,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The exact case has no remaining fan locations. Its empty list cannot be stored as a required field by the current evaluator."
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The exact case has no remaining fan locations. Its empty list cannot be stored as a required field by the current evaluator."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The exact case has no remaining fan locations. Its empty list cannot be stored as a required field by the current evaluator."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The exact case has no remaining fan locations. Its empty list cannot be stored as a required field by the current evaluator."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The exact case has no remaining fan locations. Its empty list cannot be stored as a required field by the current evaluator."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The exact case has no remaining fan locations. Its empty list cannot be stored as a required field by the current evaluator."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT223S.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT223S. All manufacturer-listed fan positions in the fitted SKU are occupied."
+        }
+      }
+    },
+    {
+      "product_id": 5321,
+      "expected_sku": "p1:88931346",
+      "expected_name": "Корпус FSP CMT196W White, CMT196 (White)",
+      "expected_article": "CMT196 (White)",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 340,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 170,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact FSP stock and available fan mounts.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT196.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT196 (White). Exact FSP stock and available fan mounts.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1426,
+      "expected_sku": "p1:88939504",
+      "expected_name": "Корпус FSP U580-BA Black",
+      "expected_article": "U580-BA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 415,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 240,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Reverse; Bottom: 3 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact FSP stock and available fan mounts.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-BA. Exact FSP stock and available fan mounts.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18660,
+      "expected_sku": "p1:88939505",
+      "expected_name": "Корпус FSP U580-WA White",
+      "expected_article": "U580-WA White",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 415,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 240,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Reverse; Bottom: 3 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact FSP stock and available fan mounts.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/U580.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U580-WA White. Exact FSP stock and available fan mounts.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 6646,
+      "expected_sku": "p1:88942265",
+      "expected_name": "Корпус FSP S140-WA White",
+      "expected_article": "S140-WA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 155,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 325,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact FSP stock and available fan mounts. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-WA. Exact FSP stock and available fan mounts. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 8060,
+      "expected_sku": "p1:88942264",
+      "expected_name": "Корпус FSP S140-BA Black",
+      "expected_article": "S140-BA",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 155,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 325,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Reverse; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact FSP stock and available fan mounts. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/es/product/S140.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "S140-BA. Exact FSP stock and available fan mounts. The model also supports narrow micro-ATX up to 244 x 185 mm. The catalog board field cannot encode that limit. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 21983,
+      "expected_sku": "p1:88939503",
+      "expected_name": "Корпус FSP U530-BS Black",
+      "expected_article": "U530-BS",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "SSI-EEB"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 375,
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_psu_max_length_mm": {
+          "value": 230,
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact FSP stock and available fan mounts. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U530BS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U530-BS. Exact FSP stock and available fan mounts. Use the lower SSD capacity in the storage description and GPU limit with the installed graphics card holder. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18990,
+      "expected_sku": "p1:88935710",
+      "expected_name": "Корпус FSP M580-BP (Plus) Black",
+      "expected_article": "M580-BP",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 445,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_psu_max_length_mm": {
+          "value": 240,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm Daisy-Chain ARGB Reverse; Rear: 1 x 120 mm Daisy-Chain ARGB with RPM display",
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact FSP stock and available fan mounts. Exact Plus variant datasheet, technical table and mixed storage diagram. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-BP. Exact FSP stock and available fan mounts. Exact Plus variant datasheet, technical table and mixed storage diagram. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22008,
+      "expected_sku": "p1:88939502",
+      "expected_name": "Корпус FSP M580-WP (Plus) White",
+      "expected_article": "M580-WP",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 445,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_psu_max_length_mm": {
+          "value": 240,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact model and FSP product specification with CPU, GPU, PSU, storage and I/O tables. Exact Plus variant datasheet, technical table and mixed storage diagram."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm Daisy-Chain ARGB Reverse; Rear: 1 x 120 mm Daisy-Chain ARGB with RPM display",
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact FSP stock and available fan mounts. Exact Plus variant datasheet, technical table and mixed storage diagram. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M580PLUS.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M580-WP. Exact FSP stock and available fan mounts. Exact Plus variant datasheet, technical table and mixed storage diagram. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

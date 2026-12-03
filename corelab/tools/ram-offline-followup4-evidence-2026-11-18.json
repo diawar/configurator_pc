@@ -1,0 +1,577 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "ram",
+  "products": [
+    {
+      "product_id": 4955,
+      "expected_sku": "p1:42748",
+      "expected_name": "Оперативная память DDR4 2400/16Gb Geil Pristine, GP416GB2400C17SC",
+      "expected_article": "GP416GB2400C17SC",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB2400C17SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB2400C17SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        }
+      }
+    },
+    {
+      "product_id": 9186,
+      "expected_sku": "p1:88935301",
+      "expected_name": "Оперативная память DDR4 2666/32Gb (2x16Gb) Geil Pristine, GP432GB2666C19DC",
+      "expected_article": "GP432GB2666C19DC",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP432GB2666C19DC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP432GB2666C19DC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP432GB2666C19DC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP432GB2666C19DC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP432GB2666C19DC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        }
+      }
+    },
+    {
+      "product_id": 10004,
+      "expected_sku": "p1:88947229",
+      "expected_name": "Оперативная память DDR4 3200/16Gb Geil Pristine, GP416GB3200C22SC",
+      "expected_article": "GP416GB3200C22SC",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB3200C22SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB3200C22SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        }
+      }
+    },
+    {
+      "product_id": 10039,
+      "expected_sku": "p1:88947221",
+      "expected_name": "Оперативная память DDR4 2400/8Gb Geil Pristine, GP48GB2400C17SC",
+      "expected_article": "GP48GB2400C17SC",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP48GB2400C17SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP48GB2400C17SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        }
+      }
+    },
+    {
+      "product_id": 13011,
+      "expected_sku": "p1:49458",
+      "expected_name": "Оперативная память DDR4 2666/4Gb Geil Pristine, GP44GB2666C19SC",
+      "expected_article": "GP44GB2666C19SC",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP44GB2666C19SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP44GB2666C19SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP44GB2666C19SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "capacity": {
+          "value": 4,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP44GB2666C19SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP44GB2666C19SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        }
+      }
+    },
+    {
+      "product_id": 16446,
+      "expected_sku": "p1:88947222",
+      "expected_name": "Оперативная память DDR4 3200/8Gb Geil Pristine, GP48GB3200C22SC",
+      "expected_article": "GP48GB3200C22SC",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP48GB3200C22SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP48GB3200C22SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        }
+      }
+    },
+    {
+      "product_id": 26484,
+      "expected_sku": "p1:49023",
+      "expected_name": "Оперативная память DDR4 2666/16Gb Geil Pristine, GP416GB2666C19SC",
+      "expected_article": "GP416GB2666C19SC",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB2666C19SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10876.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB2666C19SC. GeIL DDR4 PRISTINE manufacturer specification, exact SKU in the Single Channel or Dual Channel table. PDF mirrored by the distributor."
+        }
+      }
+    },
+    {
+      "product_id": 11110,
+      "expected_sku": "p1:88935304",
+      "expected_name": "Оперативная память DDR4 3200/16Gb (2x8Gb) Geil Pristine, GP416GB3200C22DC",
+      "expected_article": "GP416GB3200C22DC",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.1fotrade.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10874.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB3200C22DC. Exact GeIL PRISTINE dual-channel kit SKU in original manufacturer ordering table."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.1fotrade.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10874.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB3200C22DC. Exact GeIL PRISTINE dual-channel kit SKU in original manufacturer ordering table."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fotrade.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10874.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB3200C22DC. Exact GeIL PRISTINE dual-channel kit SKU in original manufacturer ordering table."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://www.1fotrade.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10874.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB3200C22DC. Exact GeIL PRISTINE dual-channel kit SKU in original manufacturer ordering table."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.1fotrade.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10874.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP416GB3200C22DC. Exact GeIL PRISTINE dual-channel kit SKU in original manufacturer ordering table."
+        }
+      }
+    },
+    {
+      "product_id": 13519,
+      "expected_sku": "p1:88935302",
+      "expected_name": "Оперативная память DDR4 3200/32Gb (2x16Gb) Geil Pristine, GP432GB3200C22DC",
+      "expected_article": "GP432GB3200C22DC",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.1fotrade.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10874.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP432GB3200C22DC. Exact GeIL PRISTINE dual-channel kit SKU in original manufacturer ordering table."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fotrade.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10874.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP432GB3200C22DC. Exact GeIL PRISTINE dual-channel kit SKU in original manufacturer ordering table."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.1fotrade.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-pristine_10874.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GP432GB3200C22DC. Exact GeIL PRISTINE dual-channel kit SKU in original manufacturer ordering table."
+        }
+      }
+    },
+    {
+      "product_id": 5141,
+      "expected_sku": "p1:88914827",
+      "expected_name": "Оперативная память DDR5 5600/32Gb (2x16Gb) Geil Polaris RGB White, GOSW532GB5600C46DC",
+      "expected_article": "GOSW532GB5600C46DC",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C46DC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C46DC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C46DC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C46DC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C46DC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "component_color": {
+          "value": "Белый",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C46DC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        }
+      }
+    },
+    {
+      "product_id": 6364,
+      "expected_sku": "p1:88914114",
+      "expected_name": "Оперативная память DDR5 5600/32Gb (2x16Gb) Geil Polaris RGB Grey, GOSG532GB5600C38ADC",
+      "expected_article": "GOSG532GB5600C38ADC",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSG532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSG532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSG532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSG532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSG532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "component_color": {
+          "value": "Другой",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSG532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        }
+      }
+    },
+    {
+      "product_id": 16748,
+      "expected_sku": "p1:88935309",
+      "expected_name": "Оперативная память DDR5 5600/32Gb (2x16Gb) Geil Polaris RGB White, GOSW532GB5600C38ADC",
+      "expected_article": "GOSW532GB5600C38ADC",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        },
+        "component_color": {
+          "value": "Белый",
+          "expected_before": null,
+          "source_url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-memoire-ram-geil-polaris_10888.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GOSW532GB5600C38ADC. GeIL POLARIS RGB official ordering table, exact white or grey desktop kit with two 16GB modules."
+        }
+      }
+    },
+    {
+      "product_id": 467,
+      "expected_sku": "p1:88951425",
+      "expected_name": "Оперативная память DDR4 3200/8Gb Hiksemi Hiker, HSC408U32Z1",
+      "expected_article": "HSC408U32Z1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U32Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U32Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        }
+      }
+    },
+    {
+      "product_id": 19901,
+      "expected_sku": "p1:88947530",
+      "expected_name": "Оперативная память DDR4 3200/16Gb Hiksemi Hiker, HSC416U32Z1",
+      "expected_article": "HSC416U32Z1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U32Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U32Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        }
+      }
+    },
+    {
+      "product_id": 13140,
+      "expected_sku": "p1:88947534",
+      "expected_name": "Оперативная память DDR4 2666/8Gb Hiksemi Hiker, HSC408U26Z1",
+      "expected_article": "HSC408U26Z1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        }
+      }
+    },
+    {
+      "product_id": 20397,
+      "expected_sku": "p1:88948771",
+      "expected_name": "Оперативная память DDR4 2666/16Gb Hiksemi Hiker, HSC416U26Z1",
+      "expected_article": "HSC416U26Z1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-DDR4-DIMM.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U26Z1. Hiksemi HIKER UDIMM DDR4 manufacturer document (260311); exact model in Ordering Information, one module."
+        }
+      }
+    },
+    {
+      "product_id": 19926,
+      "expected_sku": "p1:88947535",
+      "expected_name": "Оперативная память DDR3 1600/8Gb Hiksemi Hiker, HSC308U16Z1",
+      "expected_article": "HSC308U16Z1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-series-DDR3-1600.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC308U16Z1. Original HIKER DDR3 UDIMM 1600 specification, individual 8GB product in the order table."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.computershopping.com.ar/PDF/Productos/Hiksemi-HIKER-series-DDR3-1600.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC308U16Z1. Original HIKER DDR3 UDIMM 1600 specification, individual 8GB product in the order table."
+        }
+      }
+    }
+  ]
+}

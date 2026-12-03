@@ -1,0 +1,141 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1110,
+      "expected_article": "W790 AI TOP",
+      "expected_name": "Материнская плата Gigabyte W790 AI TOP",
+      "expected_sku": "p1:88934287",
+      "properties": {
+        "motherboard_max_memory_gb": {
+          "value": 2048,
+          "source_url": "https://www.gigabyte.com/Motherboard/W790-AI-TOP/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "W790 AI TOP, GIGABYTE specifies up to 2 TB with eight DDR5 ECC registered DIMM sockets and up to 256 GB per RDIMM-3DS. Four sockets are unavailable with Xeon W-2500/W-2400. max_memory_gb: 2048."
+        }
+      }
+    },
+    {
+      "product_id": 2811,
+      "expected_article": "TRX50 AI TOP",
+      "expected_name": "Материнская плата Gigabyte TRX50 AI TOP",
+      "expected_sku": "p1:88949383",
+      "properties": {
+        "motherboard_socket": {
+          "value": "sTR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. socket: sTR5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD TRX50",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. chipset: AMD TRX50."
+        },
+        "motherboard_form_factor": {
+          "value": "E-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. form_factor: E-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 8,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. memory_slots: 8."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (PCIEX16_1)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. pcie_x16: PCIe 5.0 x16 (PCIEX16_1)."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. m2_slots: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU / M2B_CPU / M2C_CPU: 2280, PCIe 5.0 x4/x2 with Threadripper PRO 7000, PCIe 4.0 x4/x2 with Threadripper 7000",
+            "M2D_CPU: 2280 PCIe 5.0 x4/x2 with Threadripper PRO 7000; unavailable with Threadripper 7000"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. m2_interfaces: ['M2A_CPU / M2B_CPU / M2C_CPU: 2280, PCIe 5.0 x4/x2 with Threadripper PRO 7000, PCIe 4.0 x4/x2 with Threadripper 7000', 'M2D_CPU: 2280 PCIe 5.0 x4/x2 with Threadripper PRO 7000; unavailable with Threadripper 7000']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP base-model user manual, verified from manufacturer-authored copy https://manualzz.com/doc/80065272/gigabyte-trx50-ai-top-motherboard-owner-s-manual. This board requires DDR5 ECC RDIMM/RDIMM-3DS. Required CPU power and fan inventory remain open. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 6560,
+      "expected_article": "TUF GAMING B850M-PLUS WIFI7 W",
+      "expected_name": "Материнская плата ASUS TUF GAMING B850M-PLUS WIFI7 W",
+      "expected_sku": "p1:88954838",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "2 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850M-PLUS_WIFI7_W/E28383_TUF_GAMING_B850M-PLUS_WIFI7_W_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B850M-PLUS WIFI7 W, Exact white model hardware manual section Power connectors labels two 8-pin inputs CPU_12V_1 and CPU_12V_2 and instructs connecting the 8-pin plugs in the plural. cpu_power_connectors: ['2 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 24493,
+      "expected_article": "PRIME B850M-A WIFI",
+      "expected_name": "Материнская плата ASUS PRIME B850M-A WIFI",
+      "expected_sku": "p1:88938606",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_B850M-A_Series/C26022_PRIME_B850M-A_SERIES_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME B850M-A WIFI, ASUS manual specifically includes PRIME B850M-A WIFI. Power connector section explicitly permits one 8-pin plug, with optional 4-pin supplement. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    }
+  ]
+}

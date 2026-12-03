@@ -1,0 +1,1540 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "ram",
+  "products": [
+    {
+      "product_id": 406,
+      "expected_sku": "p1:59302",
+      "expected_name": "Оперативная память DDR4 3200/8Gb AMD Radeon R9 Gamer, R948G3206U2S-U",
+      "expected_article": "R948G3206U2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r948g3206u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R948G3206U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r948g3206u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R948G3206U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 3200MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 438,
+      "expected_sku": "p1:88948487",
+      "expected_name": "Оперативная память для ноутбука DDR5 4800/16Gb AMD Radeon R5 Entertainment SO-DIMM, R5516G4800S2S-U",
+      "expected_article": "R5516G4800S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 4800MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 4800MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 4800MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 4800MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 4800,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 4800MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 2196,
+      "expected_sku": "p1:88948315",
+      "expected_name": "Оперативная память DDR4 2133/8Gb AMD Radeon R7 Performance, R748G2133U2S-U",
+      "expected_article": "R748G2133U2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2133u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2133U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2133MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2133u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2133U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2133MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2133u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2133U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2133MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2133u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2133U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2133MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 2133,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2133u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2133U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2133MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 2253,
+      "expected_sku": "p1:88945836",
+      "expected_name": "Оперативная память DDR3 1600/8Gb AMD Radeon R5 Entertainment, R5S38G1601U2S",
+      "expected_article": "R5S38G1601U2S",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s38g1601u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S38G1601U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR3",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s38g1601u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S38G1601U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s38g1601u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S38G1601U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s38g1601u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S38G1601U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 1600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s38g1601u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S38G1601U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 2411,
+      "expected_sku": "p1:88945837",
+      "expected_name": "Оперативная память DDR3L 1600/8Gb AMD Radeon R5 Entertainment, R538G1601U2SL-U",
+      "expected_article": "R538G1601U2SL-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601u2sl-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601U2SL-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3L 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601u2sl-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601U2SL-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3L 8GB 1600MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 2950,
+      "expected_sku": "p1:88948486",
+      "expected_name": "Оперативная память для ноутбука DDR5 5600/16Gb AMD Radeon R5 Entertainment SO-DIMM, R5516G5600S1S-U",
+      "expected_article": "R5516G5600S1S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5600s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5600S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5600MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5600s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5600S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5600MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5600s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5600S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5600MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5600s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5600S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5600MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5600s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5600S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5600MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 4127,
+      "expected_sku": "p1:88948300",
+      "expected_name": "Оперативная память для ноутбука DDR5 5600/32Gb AMD Radeon R5 Entertainment SO-DIMM, R5532G5600S2S-U",
+      "expected_article": "R5532G5600S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5600s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5600S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5600MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5600s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5600S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5600MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5600s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5600S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5600MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5600s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5600S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5600MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5600s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5600S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5600MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 4210,
+      "expected_sku": "p1:88945839",
+      "expected_name": "Оперативная память DDR3L 1600/4Gb AMD Radeon R5 Entertainment, R534G1601U1SL-U",
+      "expected_article": "R534G1601U1SL-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r534g1601u1sl-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R534G1601U1SL-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3L 4GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR3L",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r534g1601u1sl-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R534G1601U1SL-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3L 4GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r534g1601u1sl-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R534G1601U1SL-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3L 4GB 1600MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 4,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r534g1601u1sl-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R534G1601U1SL-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3L 4GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 1600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r534g1601u1sl-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R534G1601U1SL-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3L 4GB 1600MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 4228,
+      "expected_sku": "p1:88948310",
+      "expected_name": "Оперативная память DDR4 3200/8Gb AMD Radeon R9 Gamers RGB, R9S48G3206U2S-RGB",
+      "expected_article": "R9S48G3206U2S-RGB",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s48g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S48G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s48g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S48G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s48g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S48G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 3200MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s48g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S48G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s48g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S48G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 3200MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 4750,
+      "expected_sku": "p1:88948311",
+      "expected_name": "Оперативная память DDR4 2400/16Gb (2x8Gb) AMD Radeon R7 Performance, R7S416G2400U2K",
+      "expected_article": "R7S416G2400U2K",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s416g2400u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S416G2400U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB*2 2400MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s416g2400u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S416G2400U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB*2 2400MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s416g2400u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S416G2400U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB*2 2400MHz Long DIMM in Retail Kit Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s416g2400u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S416G2400U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB*2 2400MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_frequency": {
+          "value": 2400,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s416g2400u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S416G2400U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB*2 2400MHz Long DIMM in Retail Kit Package."
+        }
+      }
+    },
+    {
+      "product_id": 7090,
+      "expected_sku": "p1:49515",
+      "expected_name": "Оперативная память DDR4 2666/16Gb AMD Radeon R7, R7416G2606U2S-U",
+      "expected_article": "R7416G2606U2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 7190,
+      "expected_sku": "p1:88937838",
+      "expected_name": "Оперативная память для ноутбука DDR5 5200/16Gb AMD Radeon R5 SO-DIMM, R5516G5200S1S-U",
+      "expected_article": "R5516G5200S1S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5200s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5200S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5200s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5200S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5200s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5200S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5200s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5200S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 5200,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5200s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5200S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 10084,
+      "expected_sku": "p1:88948304",
+      "expected_name": "Оперативная память DDR4 3200/32Gb AMD Radeon R9 Gamer, R9432G3206U2S-U",
+      "expected_article": "R9432G3206U2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 10085,
+      "expected_sku": "p1:88948323",
+      "expected_name": "Оперативная память для ноутбука DDR4 2400/16Gb AMD Radeon R7 SO-DIMM, R7416G2400S2S-U",
+      "expected_article": "R7416G2400S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 2400,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2400MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 10126,
+      "expected_sku": "p1:88948382",
+      "expected_name": "Оперативная память DDR4 2400/8Gb AMD Radeon R7 Performance, R748G2400U2S-UO",
+      "expected_article": "R748G2400U2S-UO",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400u2s-uo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400U2S-UO. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz Long DIMM in Tray Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400u2s-uo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400U2S-UO. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz Long DIMM in Tray Package."
+        }
+      }
+    },
+    {
+      "product_id": 10213,
+      "expected_sku": "p1:88948312",
+      "expected_name": "Оперативная память DDR4 2666/8Gb AMD Radeon R7 Performance, R7S48G2606U2S",
+      "expected_article": "R7S48G2606U2S",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s48g2606u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S48G2606U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s48g2606u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S48G2606U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s48g2606u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S48G2606U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s48g2606u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S48G2606U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s48g2606u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S48G2606U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 10570,
+      "expected_sku": "p1:88948383",
+      "expected_name": "Оперативная память DDR4 2666/16Gb AMD Radeon R7 Performance, R7416G2606U2S-UO",
+      "expected_article": "R7416G2606U2S-UO",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606u2s-uo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606U2S-UO. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz Long DIMM in Tray Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606u2s-uo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606U2S-UO. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz Long DIMM in Tray Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606u2s-uo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606U2S-UO. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz Long DIMM in Tray Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606u2s-uo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606U2S-UO. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz Long DIMM in Tray Package."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606u2s-uo/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606U2S-UO. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz Long DIMM in Tray Package."
+        }
+      }
+    },
+    {
+      "product_id": 10596,
+      "expected_sku": "p1:88937842",
+      "expected_name": "Оперативная память для ноутбука DDR5 5200/32Gb AMD Radeon R5 SO-DIMM, R5532G5200S2S-U",
+      "expected_article": "R5532G5200S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 5200,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 12226,
+      "expected_sku": "p1:88948318",
+      "expected_name": "Оперативная память DDR4 2400/8Gb AMD Radeon R7 Performance, R748G2400U2S-U",
+      "expected_article": "R748G2400U2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 12282,
+      "expected_sku": "p1:88948316",
+      "expected_name": "Оперативная память для ноутбука DDR4 2666/8Gb AMD Radeon R7 SO-DIMM, R748G2606S2S-U",
+      "expected_article": "R748G2606S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2666MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 12689,
+      "expected_sku": "p1:88948307",
+      "expected_name": "Оперативная память DDR5 5200/32Gb AMD Radeon R5 Entertainment, R5532G5200U2S-U",
+      "expected_article": "R5532G5200U2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 5200,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g5200u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G5200U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 5200MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 13036,
+      "expected_sku": "p1:88948320",
+      "expected_name": "Оперативная память DDR4 2400/4Gb AMD Radeon R7 Performance, R744G2400U1S-U",
+      "expected_article": "R744G2400U1S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 4,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 2400,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 13164,
+      "expected_sku": "p1:88948322",
+      "expected_name": "Оперативная память DDR4 3600/16Gb AMD Radeon R9 Gamer RGB, R9S416G3606U2S-RGB",
+      "expected_article": "R9S416G3606U2S-RGB",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3606u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3606U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3600MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3606u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3606U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3600MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3606u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3606U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3600MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3606u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3606U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3600MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 3600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3606u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3606U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3600MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 13214,
+      "expected_sku": "p1:88948384",
+      "expected_name": "Оперативная память DDR5 5200/16Gb AMD Radeon R5 Entertainment, R5S516G5200U1S",
+      "expected_article": "R5S516G5200U1S",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s516g5200u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S516G5200U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s516g5200u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S516G5200U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 13270,
+      "expected_sku": "p1:88948302",
+      "expected_name": "Оперативная память DDR5 4800/16Gb AMD Radeon R5 Entertainment, R5516G4800U1S-U",
+      "expected_article": "R5516G4800U1S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g4800u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G4800U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 4800MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g4800u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G4800U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 4800MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 13888,
+      "expected_sku": "p1:88948303",
+      "expected_name": "Оперативная память для ноутбука DDR4 3200/32Gb AMD Radeon R7 SO-DIMM, R9432G3206S2S-U",
+      "expected_article": "R9432G3206S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9432g3206s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9432G3206S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB 3200MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 13927,
+      "expected_sku": "p1:88945838",
+      "expected_name": "Оперативная память DDR3 1600/8Gb AMD Radeon R5 Entertainment, R538G1601U2S-U",
+      "expected_article": "R538G1601U2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR3",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 1600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601u2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601U2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 14693,
+      "expected_sku": "p1:88937846",
+      "expected_name": "Оперативная память DDR5 6000/16Gb AMD Radeon R7, R7S516G6000U1S",
+      "expected_article": "R7S516G6000U1S",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s516g6000u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S516G6000U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 6000MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7s516g6000u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7S516G6000U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 6000MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 14756,
+      "expected_sku": "p1:88948309",
+      "expected_name": "Оперативная память DDR4 3200/16Gb AMD Radeon R9 Gamers RGB, R9S416G3206U2S-RGB",
+      "expected_article": "R9S416G3206U2S-RGB",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3200MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3206u2s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3206U2S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3200MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 14820,
+      "expected_sku": "p1:88948308",
+      "expected_name": "Оперативная память DDR5 5200/16Gb AMD Radeon R5 Entertainment, R5516G5200U1S-U",
+      "expected_article": "R5516G5200U1S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5200u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5200U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5516g5200u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5516G5200U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5200MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 14921,
+      "expected_sku": "p1:88949639",
+      "expected_name": "Оперативная память для ноутбука DDR4 2666/16Gb AMD Radeon R7 SO-DIMM, R7416G2606S2S-U",
+      "expected_article": "R7416G2606S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7416g2606s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7416G2606S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 2666MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 15037,
+      "expected_sku": "p1:88948305",
+      "expected_name": "Оперативная память для ноутбука DDR5 4800/32Gb AMD Radeon R5 Entertainment SO-DIMM, R5532G4800S2S-U",
+      "expected_article": "R5532G4800S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 4800MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 4800MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 4800MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 4800MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 4800,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5532g4800s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5532G4800S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 32GB 4800MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 15205,
+      "expected_sku": "p1:88948321",
+      "expected_name": "Оперативная память DDR4 3600/32Gb (2x16Gb) AMD Radeon R9 Gamer, R9S432G3606U2K",
+      "expected_article": "R9S432G3606U2K",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s432g3606u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S432G3606U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB*2 3600MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s432g3606u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S432G3606U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB*2 3600MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s432g3606u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S432G3606U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB*2 3600MHz Long DIMM in Retail Kit Package."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s432g3606u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S432G3606U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB*2 3600MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_frequency": {
+          "value": 3600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s432g3606u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S432G3606U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB*2 3600MHz Long DIMM in Retail Kit Package."
+        }
+      }
+    },
+    {
+      "product_id": 15361,
+      "expected_sku": "p1:88948314",
+      "expected_name": "Оперативная память DDR4 3200/16Gb AMD Radeon R9 Gamers, R9S416G3206U2S",
+      "expected_article": "R9S416G3206U2S",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3206u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3206U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3200MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s416g3206u2s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S416G3206U2S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 16GB 3200MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 15394,
+      "expected_sku": "p1:88948319",
+      "expected_name": "Оперативная память DDR4 2666/4Gb AMD Radeon R7 Performance, R744G2606U1S-U",
+      "expected_article": "R744G2606U1S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2606u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2606U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2666MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2606u1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2606U1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2666MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 15437,
+      "expected_sku": "p1:88948306",
+      "expected_name": "Оперативная память DDR5 5600/8Gb AMD Radeon R5 Entertainment, R5S58G5600U1S",
+      "expected_article": "R5S58G5600U1S",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s58g5600u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S58G5600U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 8GB 5600MHz Long DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s58g5600u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S58G5600U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 8GB 5600MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s58g5600u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S58G5600U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 8GB 5600MHz Long DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s58g5600u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S58G5600U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 8GB 5600MHz Long DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s58g5600u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S58G5600U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 8GB 5600MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 15637,
+      "expected_sku": "p1:88948317",
+      "expected_name": "Оперативная память для ноутбука DDR4 2400/8Gb AMD Radeon R7 SO-DIMM, R748G2400S2S-U",
+      "expected_article": "R748G2400S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 2400,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r748g2400s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R748G2400S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 8GB 2400MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 18045,
+      "expected_sku": "p1:88937848",
+      "expected_name": "Оперативная память DDR5 6000/16Gb AMD Radeon R7 RGB, R7516G6000U1S-RGB",
+      "expected_article": "R7516G6000U1S-RGB",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7516g6000u1s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7516G6000U1S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 6000MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r7516g6000u1s-rgb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R7516G6000U1S-RGB. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 6000MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 18808,
+      "expected_sku": "p1:88945469",
+      "expected_name": "Оперативная память для ноутбука DDR3 1600/8Gb AMD Radeon R5 Entertainment SO-DIMM, R538G1601S2S-U",
+      "expected_article": "R538G1601S2S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR3",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 1600,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r538g1601s2s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R538G1601S2S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR3 8GB 1600MHz SO-DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 25035,
+      "expected_sku": "p1:88926516",
+      "expected_name": "Оперативная память DDR5 5600/16Gb AMD Radeon R5, R5S516G5600U1S",
+      "expected_article": "R5S516G5600U1S",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s516g5600u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S516G5600U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5600MHz Long DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r5s516g5600u1s/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R5S516G5600U1S. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR5 16GB 5600MHz Long DIMM in Retail Package."
+        }
+      }
+    },
+    {
+      "product_id": 25191,
+      "expected_sku": "p1:88926499",
+      "expected_name": "Оперативная память DDR4 3200/64Gb (2x32Gb) AMD Radeon R9 Gamer, R9S464G3206U2K",
+      "expected_article": "R9S464G3206U2K",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s464g3206u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S464G3206U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB*2 3200MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s464g3206u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S464G3206U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB*2 3200MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s464g3206u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S464G3206U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB*2 3200MHz Long DIMM in Retail Kit Package."
+        },
+        "capacity": {
+          "value": 64,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s464g3206u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S464G3206U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB*2 3200MHz Long DIMM in Retail Kit Package."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r9s464g3206u2k/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R9S464G3206U2K. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 32GB*2 3200MHz Long DIMM in Retail Kit Package."
+        }
+      }
+    },
+    {
+      "product_id": 32060,
+      "expected_sku": "p1:88960174",
+      "expected_name": "Оперативная память для ноутбука DDR4 2400/4Gb AMD Radeon R7 SO-DIMM, R744G2400S1S-U",
+      "expected_article": "R744G2400S1S-U",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "capacity": {
+          "value": 4,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz SO-DIMM in Retail Package."
+        },
+        "memory_frequency": {
+          "value": 2400,
+          "expected_before": null,
+          "source_url": "https://amd-memory.com/shop/r744g2400s1s-u/",
+          "source_kind": "manufacturer_site",
+          "evidence": "R744G2400S1S-U. Exact AMD Radeon Memory part number on page. Manufacturer heading: AMD Radeon DDR4 4GB 2400MHz SO-DIMM in Retail Package."
+        }
+      }
+    }
+  ]
+}

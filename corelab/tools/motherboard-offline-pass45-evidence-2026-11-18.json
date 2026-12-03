@@ -1,0 +1,26 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 12523,
+      "expected_article": "MEG X870E GODLIKE",
+      "expected_name": "Материнская плата MSI MEG X870E GODLIKE",
+      "expected_sku": "p1:88935155",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin (JUSB1 and JUSB_BRG_1 on the included EZ BRIDGE)",
+            "2 x USB 3.2 Gen1 19-pin",
+            "2 x USB Type-E (JUSBC1 10 Gbps and JUSBC2 20 Gbps)"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MEGX870EGODLIKE_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MEG X870E GODLIKE, Exact original MEG X870E GODLIKE user guide, pp. 19–20 and 56–57. JUSB1 and JUSB_BRG_1 each have the standard keyed nine-pin USB 2.0 pinout; the onboard Type-A receptacle and proprietary EZ Conn are separate. Headers JUSB2 and JUSB3 are the standard 19-pin pair. The two front Type-E headers differ in speed and only JUSBC2 supports 60 W with supplemental PD_PWR1. internal_usb_headers: ['2 x USB 2.0 9-pin (JUSB1 and JUSB_BRG_1 on the included EZ BRIDGE)', '2 x USB 3.2 Gen1 19-pin', '2 x USB Type-E (JUSBC1 10 Gbps and JUSBC2 20 Gbps)']."
+        }
+      }
+    }
+  ]
+}

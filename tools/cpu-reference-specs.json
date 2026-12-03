@@ -1,0 +1,29 @@
+{
+  "source": "https://www.amd.com/en/newsroom/press-releases/2022-3-15-amd-launches-the-ultimate-gaming-processor-brings.html",
+  "models": {
+    "AMD Ryzen 5 4500": {
+      "architecture": "Zen 2",
+      "totalCacheMB": 11,
+      "maxBoostGHz": 4.1,
+      "pcieGeneration": 3
+    },
+    "AMD Ryzen 5 5500": {
+      "architecture": "Zen 3",
+      "totalCacheMB": 19,
+      "maxBoostGHz": 4.2,
+      "pcieGeneration": 3
+    },
+    "AMD Ryzen 5 5600": {
+      "architecture": "Zen 3",
+      "totalCacheMB": 35,
+      "maxBoostGHz": 4.4,
+      "pcieGeneration": 4
+    },
+    "AMD Ryzen 7 5700X": {
+      "architecture": "Zen 3",
+      "totalCacheMB": 36,
+      "maxBoostGHz": 4.6,
+      "pcieGeneration": 4
+    }
+  }
+}

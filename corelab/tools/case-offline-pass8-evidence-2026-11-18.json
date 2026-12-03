@@ -1,0 +1,231 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 4009,
+      "expected_sku": "p1:88918514",
+      "expected_name": "Корпус ASUS Prime AP201 TG 90DC00G0-B39010 Black",
+      "expected_article": "90DC00G0-B39010",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm",
+          "source_url": "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-tempered-glass-microatx-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00G0-B39010. Exact glass AP201 Black and White. ASUS Tech Specs and official fan diagram identify the rear factory fan and both free areas. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-tempered-glass-microatx-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00G0-B39010. Exact glass AP201 Black and White. ASUS Tech Specs and official fan diagram identify the rear factory fan and both free areas. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4012,
+      "expected_sku": "p1:88918516",
+      "expected_name": "Корпус ASUS Prime AP201 TG 90DC00G3-B39010 White",
+      "expected_article": "90DC00G3-B39010",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm",
+          "source_url": "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-tempered-glass-microatx-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00G3-B39010. Exact glass AP201 Black and White. ASUS Tech Specs and official fan diagram identify the rear factory fan and both free areas. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-tempered-glass-microatx-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00G3-B39010. Exact glass AP201 Black and White. ASUS Tech Specs and official fan diagram identify the rear factory fan and both free areas. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4060,
+      "expected_sku": "p1:88918919",
+      "expected_name": "Корпус ASUS Prime AP201 90DC00G0-B39000 Black",
+      "expected_article": "90DC00G0-B39000",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00G0-B39000. Black AP201 mesh original, Industry-Leading Spatial Efficiency section specifies standard ATX power supplies up to 180 mm."
+        }
+      }
+    },
+    {
+      "product_id": 20473,
+      "expected_sku": "p1:88912775",
+      "expected_name": "Корпус Corsair iCUE 4000X RGB CC-9011204-WW Black",
+      "expected_article": "CC-9011204-WW",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.corsair.com/ww/en/p/pc-cases/cc-9011204-ww/icue-4000x-rgb-tempered-glass-mid-tower-atx-case-black-cc-9011204-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011204-WW. Exact CC-9011204-WW technical table, Case Power Supply ATX."
+        }
+      }
+    },
+    {
+      "product_id": 5734,
+      "expected_sku": "p1:88928062",
+      "expected_name": "Корпус Gigabyte AORUS C450 GLASS GB-AC450G Black",
+      "expected_article": "GB-AC450G",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.gigabyte.com/tr/PC-Case/GB-AC450G/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GB-AC450G. Exact GB-AC450G specifications explicitly list standard ATX power supply."
+        }
+      }
+    },
+    {
+      "product_id": 12014,
+      "expected_sku": "p1:88948178",
+      "expected_name": "Корпус Montech X3 MESH (B) Black",
+      "expected_article": "X3-MESH-B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm RGB Molex; Top: 2 x 120 mm RGB Molex; Rear: 1 x 120 mm RGB Molex",
+          "source_url": "https://www.montechpc.com/x3-mesh",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X3-MESH-B. Exact black X3 MESH and manufacturer six-fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x3-mesh",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X3-MESH-B. Exact black X3 MESH and manufacturer six-fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 975,
+      "expected_sku": "p1:88938157",
+      "expected_name": "Корпус Ocypus Gamma C70 Gamma-C70-WHG000XX-GL White",
+      "expected_article": "Gamma-C70-WHG000XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.ocypus.com/ru/specification/case/gamma-c70--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C70-WHG000XX-GL. Exact non-ARGB Fanless White SKU Gamma-C70-WHG000XX-GL with empty preinstalled count and separate four-fan ARGB version. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/ru/specification/case/gamma-c70--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C70-WHG000XX-GL. Exact non-ARGB Fanless White SKU Gamma-C70-WHG000XX-GL with empty preinstalled count and separate four-fan ARGB version. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 982,
+      "expected_sku": "p1:88938158",
+      "expected_name": "Корпус Ocypus Gamma C70 ARGB Gamma-C70-WHG400XX-GL White",
+      "expected_article": "Gamma-C70-WHG400XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.ocypus.com/es/specification/gabinetes/gamma-c70-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C70-WHG400XX-GL. Exact four-fan ARGB White SKU. The mounting inventory fits all four included fans in front and rear, and the product photographs show no preinstalled top fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.ocypus.com/es/specification/gabinetes/gamma-c70-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C70-WHG400XX-GL. Exact four-fan ARGB White SKU. The mounting inventory fits all four included fans in front and rear, and the product photographs show no preinstalled top fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1726,
+      "expected_sku": "p1:88939925",
+      "expected_name": "Корпус Ocypus Iota C70 Curve ARGB Iota-C70-BKD400CD-GL Black",
+      "expected_article": "Iota-C70-BKD400CD-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/lota-c70-curve-argb-digital--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C70-BKD400CD-GL. Exact Iota C70 Curve ARGB Digital P/N. Manufacturer explicitly marks side and rear entries preinstalled. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/lota-c70-curve-argb-digital--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C70-BKD400CD-GL. Exact Iota C70 Curve ARGB Digital P/N. Manufacturer explicitly marks side and rear entries preinstalled. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5035,
+      "expected_sku": "p1:88939926",
+      "expected_name": "Корпус Ocypus Iota C70 Curve ARGB Iota-C70-WHD400CD-GL White",
+      "expected_article": "Iota-C70-WHD400CD-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/lota-c70-curve-argb-digital--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C70-WHD400CD-GL. Exact Iota C70 Curve ARGB Digital P/N. Manufacturer explicitly marks side and rear entries preinstalled. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/lota-c70-curve-argb-digital--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Iota-C70-WHD400CD-GL. Exact Iota C70 Curve ARGB Digital P/N. Manufacturer explicitly marks side and rear entries preinstalled. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1002 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2131,
+      "expected_article": "B850M FORCE",
+      "expected_name": "Материнская плата Gigabyte B850M FORCE (rev 1.1)",
+      "expected_sku": "p1:88942275",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. chipset: AMD B850."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. m2_slots: 3."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280 PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000",
+            "M2B_CPU: 2280 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2",
+            "M2C_SB: 2280 PCIe 4.0 x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. m2_interfaces: ['M2A_CPU: 2280 PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000', 'M2B_CPU: 2280 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2', 'M2C_SB: 2280 PCIe 4.0 x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x FAN2_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x FAN2_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 3460,
+      "expected_article": "B840M DS3H WiFi6",
+      "expected_name": "Материнская плата Gigabyte B840M DS3H WIFI6",
+      "expected_sku": "p1:88942130",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B840",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. chipset: AMD B840."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. pcie_x16: PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580 PCIe 4.0 x4/x2",
+            "M2B_CPU: 2280/22110 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. m2_interfaces: ['M2A_CPU: 2280/2580 PCIe 4.0 x4/x2', 'M2B_CPU: 2280/22110 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x FAN2_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x FAN2_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M DS3H WiFi6, GIGABYTE exact B840M DS3H WIFI6 family manual with named model and 2 A fan connector table, checked against revisions 1.1 and 1.2 specifications. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 5954,
+      "expected_article": "B650 EAGLE",
+      "expected_name": "Материнская плата Gigabyte B650 EAGLE",
+      "expected_sku": "p1:88928388",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B650",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. chipset: AMD B650."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. form_factor: ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. pcie_x16: PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. m2_slots: 3."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110 PCIe 5.0 x4/x2 (Ryzen 9000/7000), PCIe 4.0 x4/x2 (8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+            "M2P_CPU: 2280/22110 PCIe 4.0 x2",
+            "M2C_SB: 2280/22110 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110 PCIe 5.0 x4/x2 (Ryzen 9000/7000), PCIe 4.0 x4/x2 (8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)', 'M2P_CPU: 2280/22110 PCIe 4.0 x2', 'M2C_SB: 2280/22110 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A",
+            "1 x SYS_FAN3_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A', '1 x SYS_FAN3_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "3 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. internal_usb_headers: ['3 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650-eagle-ax_1201_e.pdf?v=c02cc409649516848754a221bc243fb5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650 EAGLE, Exact non-AX B650 EAGLE included in shared GIGABYTE manual, layout, Specifications and current table. Rev. 1.2 specifications independently confirm DDR5, storage and internal headers. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 6069,
+      "expected_article": "B850M FORCE",
+      "expected_name": "Материнская плата Gigabyte B850M FORCE (rev 1.0)",
+      "expected_sku": "p1:88942132",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. chipset: AMD B850."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. m2_slots: 3."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280 PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000",
+            "M2B_CPU: 2280 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2",
+            "M2C_SB: 2280 PCIe 4.0 x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. m2_interfaces: ['M2A_CPU: 2280 PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000', 'M2B_CPU: 2280 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2', 'M2C_SB: 2280 PCIe 4.0 x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x FAN2_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x FAN2_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 10108,
+      "expected_article": "B760M GAMING AC DDR4",
+      "expected_name": "Материнская плата Gigabyte B760M GAMING AC DDR4",
+      "expected_sku": "p1:88948368",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. chipset: Intel B760."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. m2_interfaces: ['M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. lighting_headers: ['1 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING AC DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 14057,
+      "expected_article": "B760M GAMING DDR4",
+      "expected_name": "Материнская плата Gigabyte B760M GAMING DDR4",
+      "expected_sku": "p1:59707",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. chipset: Intel B760."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. m2_interfaces: ['M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. lighting_headers: ['1 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-gaming-series_1204_e.pdf?v=b41b9585805ae8bccd210db73defcdd5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING DDR4, Exact B760M GAMING AC DDR4 and B760M GAMING DDR4 models identified in family manual 1204, DDR4 memory rows and shared internal connector and fan pinout tables. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 27910,
+      "expected_article": "B850M FORCE WIFI6E",
+      "expected_name": "Материнская плата Gigabyte B850M FORCE WIFI6E",
+      "expected_sku": "p1:88940221",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. chipset: AMD B850."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. m2_slots: 3."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280 PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000",
+            "M2B_CPU: 2280 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2",
+            "M2C_SB: 2280 PCIe 4.0 x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. m2_interfaces: ['M2A_CPU: 2280 PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000', 'M2B_CPU: 2280 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2', 'M2C_SB: 2280 PCIe 4.0 x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x FAN2_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x FAN2_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-force-wifi6e_1001_e_250912.pdf?v=2d92f87a258f6afcf12c4649bb8a5615",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M FORCE WIFI6E, GIGABYTE user manual cover includes B850M FORCE WIFI6E and B850M FORCE. Chapter 2-2 and connector pinouts, shared wired-model specs for Rev. 1.0 and 1.1, and model-specific Wi-Fi footnotes. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 31046,
+      "expected_article": "A620M GAMING X AX",
+      "expected_name": "Материнская плата Gigabyte A620M GAMING X AX",
+      "expected_sku": "p1:88960077",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. pcie_x16: PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. m2_interfaces: ['M2A_CPU: 2280/2580 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1102_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M GAMING X AX, Exact A620M GAMING X AX included in shared manual. GIGABYTE current specifications of Rev. 1.0 and 1.1 raise memory limit to 256 GB; older manual lists 192 GB. Missing revision prevents labeling the second addressable header, present only on rev. 1.1 or later. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

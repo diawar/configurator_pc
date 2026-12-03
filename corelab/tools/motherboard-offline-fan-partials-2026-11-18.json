@@ -1,0 +1,331 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "code": "motherboard_fan_headers",
+  "value_state": "unknown",
+  "products": [
+    {
+      "product_id": 282,
+      "expected_sku": "p1:88935603",
+      "expected_article": "ROG STRIX Z890-H GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-H GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x CHA_FAN5 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-H_GAMING_WIFI/E25421_ROG_STRIX_Z890-H_GAMING_WIFI_EM_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 2148,
+      "expected_sku": "p1:88940452",
+      "expected_article": "ROG STRIX X870E-H GAMING WIFI7",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870E-H GAMING WIFI7",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x CHA_FAN5 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870E-H_GAMING_WIFI7/E26452_ROG_STRIX_X870E-H_GAMING_WIFI7_EM_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 3275,
+      "expected_sku": "p1:88941907",
+      "expected_article": "ROG STRIX B850-G GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG Strix B850-G Gaming WiFi",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-G_GAMING_WIFI/E25990_ROG_STRIX_B850-G_GAMING_WIFI_EM_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 3644,
+      "expected_sku": "p1:88954842",
+      "expected_article": "ROG STRIX B850-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-A GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-A_GAMING_WIFI/E26438_ROG_STRIX_B850-A_GAMING_WIFI_EM_v3_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 5569,
+      "expected_sku": "p1:88943688",
+      "expected_article": "ROG STRIX X870-I GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-I GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CHA_FAN 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-I_GAMING_WIFI/E28633_ROG_STRIX_X870-I_GAMING_WIFI_EM_V3_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 5884,
+      "expected_sku": "p1:88931552",
+      "expected_article": "ROG STRIX Z890-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-A GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x CHA_FAN5 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG%20STRIX%20Z890-A%20GAMING%20WIFI/E26409_ROG_STRIX_Z890-A_GAMING_WIFI_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 5948,
+      "expected_sku": "p1:88931553",
+      "expected_article": "ROG STRIX Z890-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-F GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x CHA_FAN5 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-F_GAMING_WIFI/E26408_ROG_STRIX_Z890-F_GAMING_WIFI_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 5990,
+      "expected_sku": "p1:88930680",
+      "expected_article": "ROG STRIX X870-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-F GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x CHA_FAN5 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-F_GAMING_WIFI/E26406_ROG_STRIX_X870-F_GAMING_WIFI_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 7029,
+      "expected_sku": "p1:88930678",
+      "expected_article": "ROG STRIX X870-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-A GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x CHA_FAN5 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-A_GAMING_WIFI/E26407_ROG_STRIX_X870-A_GAMING_WIFI_EM_V3_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 7819,
+      "expected_sku": "p1:88934923",
+      "expected_article": "ROG STRIX B850-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-E GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x CHA_FAN5 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-E_GAMING_WIFI/E27869_ROG_STRIX_B850-E_GAMING_WIFI_EM_V4_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 7842,
+      "expected_sku": "p1:88934924",
+      "expected_article": "ROG STRIX B860-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-A GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-A_GAMING_WIFI/E26433_ROG_STRIX_B860-A_GAMING_WIFI_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 9539,
+      "expected_sku": "p1:88934925",
+      "expected_article": "ROG STRIX B860-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-F GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-F_GAMING_WIFI/E26432_ROG_STRIX_B860-F_GAMING_WIFI_EM_v2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 15170,
+      "expected_sku": "p1:88931377",
+      "expected_article": "ROG STRIX Z890-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-E GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x CHA_FAN5 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-E_GAMING_WIFI/E26193_ROG_STRIX_Z890-E_GAMING_WIFI_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 17358,
+      "expected_sku": "p1:58321",
+      "expected_article": "TUF GAMING Z690-PLUS",
+      "expected_name": "Материнская плата ASUS TUF GAMING Z690-PLUS",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_Z690-PLUS/E19575_TUF_GAMING_Z690-PLUS_UM_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 18595,
+      "expected_sku": "p1:88935070",
+      "expected_article": "ROG STRIX B850-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-F GAMING WIFI",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-F_GAMING_WIFI/E26437_ROG_STRIX_B850-F_GAMING_WIFI_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 27166,
+      "expected_sku": "p1:88942122",
+      "expected_article": "PRIME H610M-A R2.0",
+      "expected_name": "Материнская плата ASUS PRIME H610M-A R2.0",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-A_R2.0/E26055_PRIME_H610M-A_R2.0_EM_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    },
+    {
+      "product_id": 29140,
+      "expected_sku": "p1:88930675",
+      "expected_article": "PRIME X870-P",
+      "expected_name": "Материнская плата ASUS PRIME X870-P",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "expected_before": null,
+      "evidence": "Exact model on manual cover. All physical counts and pin counts from the same manual specifications. Current limit per header from the Fan and Pump headers table. Control modes remain unknown."
+    }
+  ]
+}

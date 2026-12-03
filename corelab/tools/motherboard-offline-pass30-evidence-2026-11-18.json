@@ -1,0 +1,1077 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3387,
+      "expected_article": "X870E AORUS ELITE WIFI7",
+      "expected_name": "Материнская плата Gigabyte X870E AORUS ELITE WIFI7 (rev 1.2)",
+      "expected_sku": "p1:88942786",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. socket: AM5."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2); Ryzen 9000/7000 link drops to x8 if M2B_CPU or M2C_CPU is occupied",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2); Ryzen 9000/7000 link drops to x8 if M2B_CPU or M2C_CPU is occupied."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. sata_ports: 4."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. rear_connector: False."
+        },
+        "motherboard_chipset": {
+          "value": "AMD X870E",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. chipset: AMD X870E."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. form_factor: ATX."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. m2_slots: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)",
+            "M2B_CPU/M2C_CPU: 2280/22110 PCIe 5.0 x4/x2 (Ryzen 9000/7000); unavailable with Ryzen 8000; reduces primary GPU slot to x8",
+            "M2D_SB: 2280/22110 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)', 'M2B_CPU/M2C_CPU: 2280/22110 PCIe 5.0 x4/x2 (Ryzen 9000/7000); unavailable with Ryzen 8000; reduces primary GPU slot to x8', 'M2D_SB: 2280/22110 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x FAN4_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x FAN4_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 5236,
+      "expected_article": "Z890 EAGLE WIFI7 P",
+      "expected_name": "Материнская плата Gigabyte Z890 EAGLE WIFI7 PLUS",
+      "expected_sku": "p1:88949382",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. m2_slots: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110 PCIe 5.0 x4/x2",
+            "M2B_CPU/M2Q_SB: 2280/22110 PCIe 4.0 x4/x2",
+            "M2M_SB: 2280/22110 PCIe 4.0 x4/x2 or SATA"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110 PCIe 5.0 x4/x2', 'M2B_CPU/M2Q_SB: 2280/22110 PCIe 4.0 x4/x2', 'M2M_SB: 2280/22110 PCIe 4.0 x4/x2 or SATA']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x FAN4_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x FAN4_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-p-series_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7 P, Exact Z890 EAGLE WIFI7 PLUS in manual title and model-specific footnotes, sections 2-2 and 2-8, with internal layout and 2 A PWM/DC fan specifications. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 9409,
+      "expected_article": "B850 GAMING X WIFI6E",
+      "expected_name": "Материнская плата Gigabyte B850 GAMING X WIFI6E",
+      "expected_sku": "p1:88933308",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. socket: AM5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. sata_ports: 4."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. rear_connector: False."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. chipset: AMD B850."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. form_factor: ATX."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. m2_slots: 3."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)",
+            "M2B_CPU: 2280/2580/22110/25110, PCIe 4.0 x4/x2, limited to x2 with Ryzen 8000 Phoenix 2",
+            "M2C_SB: 2280/22110/25110 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)', 'M2B_CPU: 2280/2580/22110/25110, PCIe 4.0 x4/x2, limited to x2 with Ryzen 8000 Phoenix 2', 'M2C_SB: 2280/22110/25110 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x FAN4_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/eu/Motherboard/B850-GAMING-X-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING X WIFI6E, Exact B850 GAMING X WIFI6E specs and GIGABYTE manual https://manuals.plus/m/a3b7e691de14fa656164df3659695e7765c46cbab8c26545425fb2a4a0b1cb8c_optim.pdf, layout and fan table. Required 8+4 CPU cabling remains open. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x FAN4_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 12997,
+      "expected_article": "X870E AORUS ELITE WIFI7",
+      "expected_name": "Материнская плата Gigabyte X870E AORUS ELITE WIFI7",
+      "expected_sku": "p1:88930013",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. socket: AM5."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2); Ryzen 9000/7000 link drops to x8 if M2B_CPU or M2C_CPU is occupied",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2); Ryzen 9000/7000 link drops to x8 if M2B_CPU or M2C_CPU is occupied."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. sata_ports: 4."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. rear_connector: False."
+        },
+        "motherboard_chipset": {
+          "value": "AMD X870E",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. chipset: AMD X870E."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. form_factor: ATX."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. m2_slots: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)",
+            "M2B_CPU/M2C_CPU: 2280/22110 PCIe 5.0 x4/x2 (Ryzen 9000/7000); unavailable with Ryzen 8000; reduces primary GPU slot to x8",
+            "M2D_SB: 2280/22110 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)', 'M2B_CPU/M2C_CPU: 2280/22110 PCIe 5.0 x4/x2 (Ryzen 9000/7000); unavailable with Ryzen 8000; reduces primary GPU slot to x8', 'M2D_SB: 2280/22110 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x FAN4_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS ELITE WIFI7, Exact non-ICE X870E AORUS ELITE WIFI7 specifications and model-matched GIGABYTE shared manual https://manuals.plus/m/01588f40698e6bd6f3ea2382aa55b13e9a6b1dbe58477849b268850ccee17459. Revision 1.2 is explicit for product 3387; catalog 12997 has no revision, so only common layout and spec fields are used. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x FAN4_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 13785,
+      "expected_article": "B850M GAMING X WF6E",
+      "expected_name": "Материнская плата Gigabyte B850M GAMING X WIFI6E, B850M GAMING X WF6E",
+      "expected_sku": "p1:88959002",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. socket: AM5."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. sata_ports: 4."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. rear_connector: False."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. chipset: AMD B850."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. form_factor: Micro-ATX."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. m2_slots: 2."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)",
+            "M2B_CPU: 2280/2580/22110/25110, PCIe 4.0 x4/x2, limited to x2 with Ryzen 8000 Phoenix 2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)', 'M2B_CPU: 2280/2580/22110/25110, PCIe 4.0 x4/x2, limited to x2 with Ryzen 8000 Phoenix 2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x FAN2_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-gx-wf6e-ds3h_1003_e.pdf?v=aa32a6d8b277535fd1ebc5ae6b04a2b8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING X WF6E, GIGABYTE manual identifies B850M GAMING X WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x FAN2_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 13835,
+      "expected_article": "B850M A ELT WF6E",
+      "expected_name": "Материнская плата Gigabyte B850M AORUS ELITE WIFI6E, B850M A ELT WF6E",
+      "expected_sku": "p1:88959003",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. socket: AM5."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. sata_ports: 4."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. rear_connector: False."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. chipset: AMD B850."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. form_factor: Micro-ATX."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. m2_slots: 2."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)",
+            "M2B_CPU: 2280/22110, PCIe 4.0 x4/x2, limited to x2 with Ryzen 8000 Phoenix 2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)', 'M2B_CPU: 2280/22110, PCIe 4.0 x4/x2, limited to x2 with Ryzen 8000 Phoenix 2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x FAN4_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-ae-wf6e-ice_1101_e.pdf?v=f4ed5648b5128f6b58c43841bd54ef24",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M A ELT WF6E, GIGABYTE manual identifies B850M AORUS ELITE WIFI6E, product specifications, component layout and fan pinouts with 2 A current table. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x FAN4_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 22605,
+      "expected_article": "B850 A ELITE-P ICE",
+      "expected_name": "Материнская плата Gigabyte B850 AORUS ELITE-P ICE AM5 WiFi7 ATX",
+      "expected_sku": "p1:88951034",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. socket: AM5."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_sata_ports": {
+          "value": 2,
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. sata_ports: 2."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. rear_connector: False."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. chipset: AMD B850."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. form_factor: ATX."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. m2_slots: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)",
+            "M2B_CPU/M2C_SB: 2280/22110 PCIe 4.0 x4/x2",
+            "M2D_SB: 2280/22110 PCIe 4.0 x4/x2; using it disables PCIEX4"
+          ],
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. m2_interfaces: ['M2A_CPU: 2280/2580, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)', 'M2B_CPU/M2C_SB: 2280/22110 PCIe 4.0 x4/x2', 'M2D_SB: 2280/22110 PCIe 4.0 x4/x2; using it disables PCIEX4']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/uk/Motherboard/B850-AORUS-ELITE-P-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact B850 AORUS ELITE-P ICE, manufacturer specifications confirm two SATA ports, DIMM inventory and the M2D_SB/PCIEX4 lane-sharing rule. Fan ratings and minimum EPS remain open. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 22683,
+      "expected_article": "B650M GAMING WIFI6",
+      "expected_name": "Материнская плата Gigabyte B650M GAMING WIFI6",
+      "expected_sku": "p1:88951029",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. socket: AM5."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. pcie_x16: PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. sata_ports: 4."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. rear_connector: False."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B650",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. chipset: AMD B650."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. form_factor: Micro-ATX."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. m2_interfaces: ['M2A_CPU: 2280/2580 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b650m_gaming_wifi_1302_e.pdf?v=52cb08da1325b0b68d08c291af83660f",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M GAMING WIFI6, Catalog WIFI6 marking appears as B650M GAMING WIFI6 on the 1301 board layout. Used storage, main headers and memory values shared by the two variants in the 1302 manufacturer guide. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 31391,
+      "expected_article": "X870E EAGLE X WF7",
+      "expected_name": "Материнская плата Gigabyte X870E EAGLE X3D WIFI7, X870E EAGLE X WF7",
+      "expected_sku": "p1:88959965",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. socket: AM5."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. sata_ports: 4."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. rear_connector: False."
+        },
+        "motherboard_chipset": {
+          "value": "AMD X870E",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. chipset: AMD X870E."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. form_factor: ATX."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. m2_slots: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)",
+            "M2B_SB/M2C_SB/M2D_SB: 2280/22110 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 (Ryzen 9000/7000) or PCIe 4.0 x4/x2 (Ryzen 8000)', 'M2B_SB/M2C_SB/M2D_SB: 2280/22110 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "4 x SYS_FAN1~4 4-pin PWM DC 2 A",
+            "2 x FAN5~6_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-eagle-x3d-wf7_1002_e.pdf?v=d0b7ccf93b9b4f51637800bbc9a67b0c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E EAGLE X WF7, Exact X870E EAGLE X3D WIFI7 manual, product specifications and internal connector layout and pinouts. Both 8-pin CPU sockets are listed without a clear minimum cabling requirement. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '4 x SYS_FAN1~4 4-pin PWM DC 2 A', '2 x FAN5~6_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    }
+  ]
+}

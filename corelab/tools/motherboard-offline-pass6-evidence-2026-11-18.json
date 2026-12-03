@@ -1,0 +1,75 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "motherboard",
+  "products": [
+    {
+      "product_id": 2770,
+      "expected_name": "Материнская плата ASUS B650E MAX GAMING WIFI",
+      "expected_sku": "p1:88936733",
+      "expected_article": "B650E MAX GAMING WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/B650E_MAX_GAMING_WIFI/E25738_B650E_MAX_GAMING_WIFI_EM_WEB.pdf",
+          "evidence": "Exact board variant. Power connectors section explicitly permits one 8-pin power plug without the second input."
+        }
+      }
+    },
+    {
+      "product_id": 5426,
+      "expected_name": "Материнская плата ASUS TUF GAMING B650E-E WIFI",
+      "expected_sku": "p1:88937140",
+      "expected_article": "TUF GAMING B650E-E WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B650E-E_WIFI/E25820_TUF_GAMING_B650E-E_WIFI_EM_WEB.pdf",
+          "evidence": "Exact board variant. Power connectors section explicitly permits one 8-pin power plug without the second input."
+        }
+      }
+    },
+    {
+      "product_id": 13297,
+      "expected_name": "Материнская плата ASUS B650E MAX GAMING WIFI W",
+      "expected_sku": "p1:88937138",
+      "expected_article": "B650E MAX GAMING WIFI W",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/B650E_MAX_GAMING_WIFI_W/E25799_B650E_MAX_GAMING_WIFI_W_EM_WEB.pdf",
+          "evidence": "Exact board variant. Power connectors section explicitly permits one 8-pin power plug without the second input."
+        }
+      }
+    },
+    {
+      "product_id": 13693,
+      "expected_name": "Материнская плата ASUS TUF GAMING B850-PLUS WIFI",
+      "expected_sku": "p1:88945888",
+      "expected_article": "TUF GAMING B850-PLUS WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850-PLUS_WIFI/E25809_TUF_GAMING_B850-PLUS_WIFI_UM_V2_WEB.pdf",
+          "evidence": "Exact board variant. Power connectors section explicitly permits one 8-pin power plug without the second input."
+        }
+      }
+    }
+  ]
+}

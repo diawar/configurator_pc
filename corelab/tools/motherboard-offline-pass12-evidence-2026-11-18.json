@@ -1,0 +1,896 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 282,
+      "expected_article": "ROG STRIX Z890-H GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-H GAMING WIFI",
+      "expected_sku": "p1:88935603",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-H_GAMING_WIFI/E25421_ROG_STRIX_Z890-H_GAMING_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 691,
+      "expected_article": "ROG CROSSHAIR X870E APEX",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E APEX",
+      "expected_sku": "p1:88938607",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_APEX/E27695_ROG_CROSSHAIR_X870E_APEX_EM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 821,
+      "expected_article": "PRIME Z890-P",
+      "expected_name": "Материнская плата ASUS PRIME Z890-P",
+      "expected_sku": "p1:88931376",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/PRIME%20Z890-P/E24345_PRIME_Z890-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 1246,
+      "expected_article": "PROART B760-CREATOR WIFI",
+      "expected_name": "Материнская плата ASUS PROART B760-CREATOR WIFI",
+      "expected_sku": "p1:88914659",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ProArt_B760-CREATOR_WIFI/E28681_ProArt_B760-CREATOR_WIFI_EM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 1275,
+      "expected_article": "ROG STRIX Z690-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z690-F GAMING WIFI",
+      "expected_sku": "p1:54199",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-F_GAMING_WIFI/E19165_ROG_STRIX_Z690-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 2148,
+      "expected_article": "ROG STRIX X870E-H GAMING WIFI7",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870E-H GAMING WIFI7",
+      "expected_sku": "p1:88940452",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870E-H_GAMING_WIFI7/E26452_ROG_STRIX_X870E-H_GAMING_WIFI7_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 2650,
+      "expected_article": "ROG CROSSHAIR X670E HERO",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X670E HERO",
+      "expected_sku": "p1:58863",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20CROSSHAIR%20X670E%20HERO/E21169_ROG_CROSSHAIR_X670E_HERO_UM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 3275,
+      "expected_article": "ROG STRIX B850-G GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG Strix B850-G Gaming WiFi",
+      "expected_sku": "p1:88941907",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-G_GAMING_WIFI/E25990_ROG_STRIX_B850-G_GAMING_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 3576,
+      "expected_article": "TUF GAMING B760M-BTF WIFI",
+      "expected_name": "Материнская плата ASUS TUF GAMING B760M-BTF WIFI",
+      "expected_sku": "p1:88923545",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_B760M-BTF_WIFI/E22298_TUF_GAMING_B760M-BTF_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 3621,
+      "expected_article": "ROG CROSSHAIR X870E EXTREME",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E EXTREME",
+      "expected_sku": "p1:88954839",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_EXTREME/E27696_ROG_CROSSHAIR_X870E_EXTREME_EM_V4_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 3622,
+      "expected_article": "ROG STRIX B650E-I GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG Strix B650E-I Gaming WiFi",
+      "expected_sku": "p1:88914660",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CHA_FAN 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG_STRIX_B650E-I_GAMING_WIFI/E28634_ROG_STRIX_B650E-I_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram. Full-speed pump default does not remove the speed-control pin."
+        }
+      }
+    },
+    {
+      "product_id": 3644,
+      "expected_article": "ROG STRIX B850-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-A GAMING WIFI",
+      "expected_sku": "p1:88954842",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-A_GAMING_WIFI/E26438_ROG_STRIX_B850-A_GAMING_WIFI_EM_v3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 3713,
+      "expected_article": "B850 MAX GAMING WIFI W",
+      "expected_name": "Материнская плата ASUS B850 MAX GAMING WIFI W",
+      "expected_sku": "p1:88937139",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/B850_MAX_GAMING_WIFI_W/E25801_B850_MAX_GAMING_WIFI_W_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 3938,
+      "expected_article": "TUF GAMING B850-BTF WIFI W",
+      "expected_name": "Материнская плата ASUS TUF GAMING B850-BTF WIFI W",
+      "expected_sku": "p1:88945894",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850-BTF_WIFI_W/E25668_TUF_GAMING_B850-BTF_WIFI_W_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 3947,
+      "expected_article": "TUF GAMING B550M-PLUS",
+      "expected_name": "Материнская плата ASUS TUF GAMING B550M-PLUS",
+      "expected_sku": "p1:88947274",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550M-PLUS/E17265_TUF_GAMING_B550M-PLUS_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 4156,
+      "expected_article": "PROART X870E-CREATOR WIFI",
+      "expected_name": "Материнская плата ASUS PROART X870E-CREATOR WIFI",
+      "expected_sku": "p1:88954841",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ProArt_X870E-CREATOR_WIFI/E28680_ProArt_X870E-CREATOR_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 4716,
+      "expected_article": "ROG MAXIMUS Z690 APEX",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z690 APEX",
+      "expected_sku": "p1:55297",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z690_APEX/E19080_ROG_MAXIMUS_Z690_APEX_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 5237,
+      "expected_article": "ROG CROSSHAIR X870E HERO BTF",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E HERO BTF",
+      "expected_sku": "p1:88948051",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO_BTF/E27694_ROG_CROSSHAIR_X870E_HERO_BTF_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 5318,
+      "expected_article": "PRIME H610M-A WIFI",
+      "expected_name": "Материнская плата ASUS PRIME H610M-A WIFI",
+      "expected_sku": "p1:88914655",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-A_WIFI/E22144_PRIME_H610M-A_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Complete internal USB subsection. Header quantities read directly, without counting ports or rear I/O."
+        }
+      }
+    },
+    {
+      "product_id": 5635,
+      "expected_article": "ROG CROSSHAIR X870E HERO",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E HERO",
+      "expected_sku": "p1:88954844",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO/E27104_ROG_CROSSHAIR_X870E_HERO_EM_V5_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 5880,
+      "expected_article": "ROG MAXIMUS Z890 EXTREME",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z890 EXTREME",
+      "expected_sku": "p1:88931550",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_MAXIMUS_Z890_EXTREME/E25942_ROG_MAXIMUS_Z890_EXTREME_EM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 5881,
+      "expected_article": "ROG MAXIMUS Z890 HERO",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z890 HERO",
+      "expected_sku": "p1:88931551",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_MAXIMUS_Z890_HERO/E25944_ROG_MAXIMUS_Z890_HERO_EM_V5_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 5884,
+      "expected_article": "ROG STRIX Z890-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-A GAMING WIFI",
+      "expected_sku": "p1:88931552",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG%20STRIX%20Z890-A%20GAMING%20WIFI/E26409_ROG_STRIX_Z890-A_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 5948,
+      "expected_article": "ROG STRIX Z890-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-F GAMING WIFI",
+      "expected_sku": "p1:88931553",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-F_GAMING_WIFI/E26408_ROG_STRIX_Z890-F_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 5990,
+      "expected_article": "ROG STRIX X870-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-F GAMING WIFI",
+      "expected_sku": "p1:88930680",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-F_GAMING_WIFI/E26406_ROG_STRIX_X870-F_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 6084,
+      "expected_article": "PRIME Z890-P WIFI",
+      "expected_name": "Материнская плата ASUS PRIME Z890-P WIFI",
+      "expected_sku": "p1:88931548",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/PRIME%20Z890-P%20WIFI/E24237_PRIME_Z890-P_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 6521,
+      "expected_article": "TUF GAMING Z890-PRO WIFI",
+      "expected_name": "Материнская плата ASUS TUF GAMING Z890-PRO WIFI",
+      "expected_sku": "p1:88931555",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/TUF_GAMING_Z890-PRO_WIFI/E24158_TUF_GAMING_Z890-PRO_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 6523,
+      "expected_article": "ROG MAXIMUS Z890 APEX",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z890 APEX",
+      "expected_sku": "p1:88931549",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_MAXIMUS_Z890_APEX/E25943_ROG_MAXIMUS_Z890_APEX_EM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 6870,
+      "expected_article": "TUF GAMING Z690-PLUS WIFI",
+      "expected_name": "Материнская плата ASUS TUF GAMING Z690-PLUS WIFI",
+      "expected_sku": "p1:58322",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_Z690-PLUS_WIFI/E19574_TUF_GAMING_Z690-PLUS_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 7009,
+      "expected_article": "PRIME X870-P WIFI",
+      "expected_name": "Материнская плата ASUS PRIME X870-P WIFI",
+      "expected_sku": "p1:88930676",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P_WIFI/E25813_PRIME_X870-P_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 7029,
+      "expected_article": "ROG STRIX X870-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-A GAMING WIFI",
+      "expected_sku": "p1:88930678",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-A_GAMING_WIFI/E26407_ROG_STRIX_X870-A_GAMING_WIFI_EM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 7130,
+      "expected_article": "ROG STRIX X670E-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X670E-A GAMING WIFI",
+      "expected_sku": "p1:59064",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20STRIX%20X670E-A%20GAMING%20WIFI/E20271_ROG_STRIX_X670E-A_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 7819,
+      "expected_article": "ROG STRIX B850-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-E GAMING WIFI",
+      "expected_sku": "p1:88934923",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-E_GAMING_WIFI/E27869_ROG_STRIX_B850-E_GAMING_WIFI_EM_V4_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 7842,
+      "expected_article": "ROG STRIX B860-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-A GAMING WIFI",
+      "expected_sku": "p1:88934924",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-A_GAMING_WIFI/E26433_ROG_STRIX_B860-A_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 9539,
+      "expected_article": "ROG STRIX B860-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-F GAMING WIFI",
+      "expected_sku": "p1:88934925",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-F_GAMING_WIFI/E26432_ROG_STRIX_B860-F_GAMING_WIFI_EM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 9818,
+      "expected_article": "TUF GAMING B550-PLUS",
+      "expected_name": "Материнская плата ASUS TUF GAMING B550-PLUS",
+      "expected_sku": "p1:88947277",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS/E16576_TUF_GAMING_B550-PLUS_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS/E16576_TUF_GAMING_B550-PLUS_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Complete internal USB subsection. Header quantities read directly, without counting ports or rear I/O."
+        }
+      }
+    },
+    {
+      "product_id": 10171,
+      "expected_article": "ROG STRIX B550-A GAMING",
+      "expected_name": "Материнская плата ASUS ROG STRIX B550-A GAMING",
+      "expected_sku": "p1:53844",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B550-A_GAMING/E17120_ROG_STRIX_B550-A_GAMING_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "1 x CHA_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN2 4-pin PWM 1 A",
+            "1 x CHA_FAN3 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B550-A_GAMING/E17120_ROG_STRIX_B550-A_GAMING_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram. Full-speed pump default does not remove the speed-control pin."
+        }
+      }
+    },
+    {
+      "product_id": 10242,
+      "expected_article": "ROG STRIX B760-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG Strix B760-F Gaming WiFi",
+      "expected_sku": "p1:88911267",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_B760-F_GAMING_WIFI/E21380_ROG_STRIX_B760-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "1 x CHA_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN2 4-pin PWM 1 A",
+            "1 x CHA_FAN3 4-pin PWM 1 A",
+            "1 x CHA_FAN4 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_B760-F_GAMING_WIFI/E21380_ROG_STRIX_B760-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram. Full-speed pump default does not remove the speed-control pin."
+        }
+      }
+    },
+    {
+      "product_id": 13481,
+      "expected_article": "PRIME Z890M-PLUS WIFI",
+      "expected_name": "Материнская плата ASUS PRIME Z890M-PLUS WIFI",
+      "expected_sku": "p1:88931547",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/PRIME_Z890M-PLUS_WIFI/E28614_PRIME_Z890M-PLUS_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 13551,
+      "expected_article": "ROG MAXIMUS Z890 HERO BTF",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z890 HERO BTF",
+      "expected_sku": "p1:88935069",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_MAXIMUS_Z890_HERO_BTF/E25945_ROG_MAXIMUS_Z890_HERO_BTF_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 15170,
+      "expected_article": "ROG STRIX Z890-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-E GAMING WIFI",
+      "expected_sku": "p1:88931377",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-E_GAMING_WIFI/E26193_ROG_STRIX_Z890-E_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 16422,
+      "expected_article": "ROG STRIX B860-G GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-G GAMING WIFI",
+      "expected_sku": "p1:88934926",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-G_GAMING_WIFI/E26434_ROG_STRIX_B860-G_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 17358,
+      "expected_article": "TUF GAMING Z690-PLUS",
+      "expected_name": "Материнская плата ASUS TUF GAMING Z690-PLUS",
+      "expected_sku": "p1:58321",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_Z690-PLUS/E19575_TUF_GAMING_Z690-PLUS_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 18595,
+      "expected_article": "ROG STRIX B850-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-F GAMING WIFI",
+      "expected_sku": "p1:88935070",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-F_GAMING_WIFI/E26437_ROG_STRIX_B850-F_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 20106,
+      "expected_article": "ROG MAXIMUS Z690 HERO",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z690 HERO",
+      "expected_sku": "p1:55295",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z690_HERO/E20159_ROG_MAXIMUS_Z690_HERO_UM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 22855,
+      "expected_article": "B850M MAX GAMING WIFI",
+      "expected_name": "Материнская плата ASUS B850M MAX GAMING WIFI",
+      "expected_sku": "p1:88940319",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/B850M_MAX_GAMING_WIFI/E26080_B850M_MAX_GAMING_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 26086,
+      "expected_article": "TUF GAMING B550-PRO",
+      "expected_name": "Материнская плата ASUS TUF GAMING B550-PRO",
+      "expected_sku": "p1:53842",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PRO/E17542_TUF_GAMING_B550-PRO_UM_web.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        }
+      }
+    },
+    {
+      "product_id": 27166,
+      "expected_article": "PRIME H610M-A R2.0",
+      "expected_name": "Материнская плата ASUS PRIME H610M-A R2.0",
+      "expected_sku": "p1:88942122",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-A_R2.0/E26055_PRIME_H610M-A_R2.0_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Complete internal USB subsection. Header quantities read directly, without counting ports or rear I/O."
+        }
+      }
+    },
+    {
+      "product_id": 29140,
+      "expected_article": "PRIME X870-P",
+      "expected_name": "Материнская плата ASUS PRIME X870-P",
+      "expected_sku": "p1:88930675",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact model manual, Power connectors section explicitly allows one 8-pin input."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Complete internal USB subsection. Header quantities read directly, without counting ports or rear I/O."
+        }
+      }
+    }
+  ]
+}

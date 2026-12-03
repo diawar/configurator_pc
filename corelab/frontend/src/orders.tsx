@@ -1,0 +1,103 @@
+import { useEffect, useRef, useState } from 'react'
+import { adminFetch as fetch } from './admin-fetch'
+import { AppIcon } from './icons'
+import './catalog.css'
+import './orders.css'
+const API=import.meta.env.VITE_API_URL??''
+type TrackingStatus='calculation_only'|'website_handoff'|'website_order_placed'
+type Summary={id:number;status:string;tracking_status?:TrackingStatus|null;website_order_number?:string|null;created_at:string;total:number;city:string;pickup_branch:string|null;ready_date:string|null;urgent?:boolean;payment_method:string;assigned_username?:string|null;assigned_to_me?:boolean;can_release?:boolean;assigned_user_id:number|null}
+type Detail=Summary & {quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{journey?:{firstOfferMs?:number;totalMs?:number};intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name:string;address?:string}}}
+const trackingLabels:Record<TrackingStatus,string>={
+ calculation_only:'Только расчёт',
+ website_handoff:'Переход на сайт OVER',
+ website_order_placed:'Заказ оформлен на сайте',
+}
+const legacyLabels:Record<string,string>={new:'Новая',in_progress:'В работе',completed:'Завершена',cancelled:'Отменена'}
+function OrderStatus({row}:{row:Summary}){
+ const status=row.tracking_status??row.status
+ const label=row.tracking_status?trackingLabels[row.tracking_status]:legacyLabels[row.status]
+ return <span className={`orders-status orders-status-${status}`}>{label}</span>
+}
+const money=(n:number)=>new Intl.NumberFormat('ru-RU').format(n)+' ₸'
+const date=(value:string|null)=>value?.slice(0,10).split('-').reverse().join('.')||'Не указана'
+function duration(ms?:number) {
+ if (ms===undefined) return '—'
+ const seconds=Math.floor(ms/1000)
+ const values:[number,string][]=[
+  [Math.floor(seconds/86400),'д'],[Math.floor(seconds/3600)%24,'ч'],[Math.floor(seconds/60)%60,'мин'],[seconds%60,'с']
+ ]
+ return values.filter(([amount])=>amount>0).map(([amount,unit])=>`${amount} ${unit}`).join(' ')||'Менее 1 с'
+}
+function owner(row:Summary){return row.assigned_to_me?'Вы':row.assigned_username||(row.assigned_user_id?'Сотрудник №'+row.assigned_user_id:'Без ответственного')}
+export function OrdersPage(){
+ const [items,setItems]=useState<Summary[]>([]),[selected,setSelected]=useState<Detail|null>(null),[status,setStatus]=useState(''),[assignment,setAssignment]=useState('all'),[page,setPage]=useState(1),[error,setError]=useState(''),[busy,setBusy]=useState(false)
+ const listVersion=useRef(0),detailVersion=useRef(0),filterVersion=useRef(0)
+ function closeDetail(){detailVersion.current++;setSelected(null)}
+ async function load(){
+  const version=++listVersion.current
+  try{
+   const r=await fetch(`${API}/api/v1/admin/orders?page=${page}&status=${status}&assignment=${assignment}`,{credentials:'include'})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(version===listVersion.current)setItems(data.items)
+  }catch{if(version===listVersion.current)setError('Не удалось загрузить заявки')}
+ }
+ useEffect(()=>{
+  closeDetail();setItems([]);setError('');void load()
+  return ()=>{filterVersion.current++;listVersion.current++;detailVersion.current++}
+ },[status,assignment,page])
+ async function open(id:number){
+  const version=++detailVersion.current
+  setSelected(null);setError('')
+  try{
+   const r=await fetch(`${API}/api/v1/admin/orders/${id}`,{credentials:'include'})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(version===detailVersion.current)setSelected(data)
+  }catch{if(version===detailVersion.current)setError('Не удалось открыть заявку')}
+ }
+ async function change(next:string){if(!selected||busy)return;const detail=detailVersion.current,filter=filterVersion.current;setBusy(true);setError('');try{
+  const csrf=decodeURIComponent(document.cookie.split('; ').find(x=>x.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)||'');
+  const r=await fetch(`${API}/api/v1/admin/orders/${selected.id}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({status:next})});if(r.status===409){const message=(await r.json()).detail;if(detail===detailVersion.current){await open(selected.id);if(detailVersion.current===detail+1)setError(message)}if(filter===filterVersion.current)await load();return}if(!r.ok)throw Error();if(detail===detailVersion.current)await open(selected.id);if(filter===filterVersion.current)await load()
+ }catch{if(detail===detailVersion.current)setError('Не удалось изменить статус. Обновите заявку и повторите.')}finally{setBusy(false)}}
+ async function pdf(){if(!selected)return;try{const r=await fetch(`${API}/api/v1/admin/orders/${selected.id}/pdf`,{credentials:'include'});if(!r.ok)throw Error();const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download=`order-${selected.id}-configuration.pdf`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch{setError('Не удалось скачать PDF')}}
+ return <section className="catalog-page orders-page">
+  <div className="catalog-heading"><div><p className="catalog-kicker">ЗАЯВКИ ИЗ MINI APP</p><h1>Заявки</h1><p>Расчёты, переходы и заказы на сайте OVER.</p></div><button className="catalog-button" onClick={()=>{void load();if(selected)void open(selected.id)}}><AppIcon name="refresh-cw" />Обновить</button></div>
+  <div className="catalog-toolbar orders-toolbar"><label className="catalog-select-label">Статус<select value={status} onChange={e=>{setStatus(e.target.value);setPage(1)}}><option value="">Все статусы</option>{Object.entries(trackingLabels).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>{(assignment!=='all'||!status&&items.some(row=>!row.tracking_status))&&<label className="catalog-select-label">Ответственный<select value={assignment} onChange={e=>{setAssignment(e.target.value);setPage(1)}}><option value="all">Все заявки</option><option value="free">Свободные</option><option value="mine">Мои</option></select></label>}<span className="catalog-found">{items.length>30?'30+ заявок на странице':`На странице: ${items.length}`}</span></div>
+  {error&&<p className="orders-error" role="alert">{error}</p>}
+  <div className={`orders-layout${selected?' has-detail':''}`}>
+   <div className="orders-list">
+    {items.length?<div className="catalog-table-wrap"><table className="catalog-table orders-table">
+     <thead><tr><th>Заявка</th><th>Филиал</th><th>Готовность</th><th>Итого</th><th>Статус</th></tr></thead>
+     <tbody>{items.slice(0,30).map(o=><tr key={o.id} className={selected?.id===o.id?'orders-selected':''}>
+      <td><button className="orders-number" aria-pressed={selected?.id===o.id} onClick={()=>void open(o.id)}>№{o.id}<AppIcon name="chevron-right" /></button><small>{new Date(o.created_at).toLocaleString('ru-RU')}</small>{o.urgent&&<span className="orders-urgent">Срочно</span>}</td>
+      <td>{o.pickup_branch||'Не указан'}<small>{o.city}</small></td>
+      <td>{date(o.ready_date)}</td>
+      <td className="orders-amount">{money(o.total)}</td>
+      <td><OrderStatus row={o}/>{o.website_order_number?<small>Заказ №{o.website_order_number}</small>:!o.tracking_status&&<small>{owner(o)}</small>}</td>
+     </tr>)}</tbody></table></div>:<div className="catalog-empty"><AppIcon name="file-spreadsheet" /><h2>Заявок пока нет</h2><p>Здесь появятся расчёты и переходы клиентов из Mini App.</p></div>}
+    <div className="catalog-pagination orders-pagination"><span>Страница {page}</span><div><button className="catalog-button" disabled={page===1} onClick={()=>setPage(page-1)}><AppIcon name="arrow-left" />Назад</button><button className="catalog-button" disabled={items.length<=30} onClick={()=>setPage(page+1)}>Далее<AppIcon name="arrow-right" /></button></div></div>
+   </div>
+   {selected&&<article className="orders-detail" aria-label={`Заявка ${selected.id}`}>
+    <div className="orders-detail-heading"><div><p className="catalog-kicker">КАРТОЧКА ЗАЯВКИ</p><h2>Заявка №{selected.id}</h2><OrderStatus row={selected}/>{selected.urgent&&<span className="orders-urgent">Срочно</span>}</div><button className="catalog-button orders-close" aria-label="Закрыть карточку заявки" onClick={closeDetail}><AppIcon name="x" /></button></div>
+    <div className="orders-document"><button className="catalog-button" onClick={()=>void pdf()}><AppIcon name="file-spreadsheet" />{selected.customer?'Скачать PDF':'Скачать PDF без контактов'}</button>{!selected.tracking_status&&<span>Ответственный · {owner(selected)}</span>}</div>
+    {selected.tracking_status?<section className="orders-detail-section"><h3>Оформление</h3><dl className="orders-meta">
+     {selected.website_order_number&&<div><dt>Номер заказа OVER</dt><dd>{selected.website_order_number}</dd></div>}
+     {selected.quote_ref&&<div><dt>Код расчёта</dt><dd>{selected.quote_ref}</dd></div>}
+    </dl></section>:<section className="orders-detail-section"><h3>Клиент</h3>{selected.customer?<dl className="orders-meta"><div><dt>Имя</dt><dd>{selected.customer.name}</dd></div><div><dt>Контакт</dt><dd>{selected.customer.contact}</dd></div></dl>:<p className="catalog-muted">{selected.consent_version==='quote-v1;order-site-v1'?'Оформление продолжено на сайте OVER.':selected.can_view_customer?'Срок хранения контактов истёк.':selected.status==='cancelled'?'Контакты по отменённой заявке скрыты.':selected.assigned_user_id?'Контакты доступны ответственному менеджеру.':'Нажмите «Взять в работу», чтобы открыть контакты.'}</p>}</section>}
+    {selected.snapshot.journey&&<section className="orders-detail-section"><h3>Время подбора</h3><dl className="orders-meta orders-journey">
+     <div><dt>До первого предложения</dt><dd>{duration(selected.snapshot.journey.firstOfferMs)}</dd></div>
+     <div><dt>От старта до завершения</dt><dd>{duration(selected.snapshot.journey.totalMs)}</dd></div>
+    </dl></section>}
+    <section className="orders-detail-section"><h3>Получение и оплата</h3><dl className="orders-meta">
+     <div><dt>{selected.snapshot.intercityDelivery?'Филиал сборки':'Филиал'}</dt><dd>{selected.pickup_branch||'Не указан'}{selected.snapshot.pickupBranch.address&&<small>{selected.snapshot.pickupBranch.address}</small>}</dd></div>
+     {selected.snapshot.intercityDelivery&&<div><dt>Город доставки</dt><dd>{selected.snapshot.deliveryCity||'Указывается на сайте OVER'}</dd></div>}
+     <div><dt>{selected.snapshot.intercityDelivery?'Готовность к отправке':'Готовность'}</dt><dd>{date(selected.ready_date)}</dd></div>
+     <div><dt>Оплата</dt><dd>{selected.payment_method}</dd></div>
+    </dl>{selected.tracking_status!=='calculation_only'&&<p className="orders-note">{selected.snapshot.checkoutUrl?'Способ оплаты выбирается на сайте OVER.':'Способ выбран клиентом. Поступление оплаты не подтверждено.'}</p>}</section>
+    <section className="orders-detail-section"><h3>Комплектация</h3><ul className="orders-parts">{selected.snapshot.parts.map(p=><li key={p.skuOver}><div><span>{p.name}</span><small>Артикул {p.skuOver} · {p.quantity} шт.</small></div><strong>{money(p.price)}</strong></li>)}</ul><div className="orders-total"><span>Итого</span><strong>{money(selected.total)}</strong></div></section>
+    {!selected.tracking_status&&['new','in_progress'].includes(selected.status)&&<div className="orders-actions">{!selected.assigned_user_id&&<button className="catalog-button orders-primary" disabled={busy} onClick={()=>void change('in_progress')}><AppIcon name="check" />Взять в работу</button>}{selected.status==='in_progress'&&selected.assigned_to_me&&<button className="catalog-button orders-primary" disabled={busy} onClick={()=>void change('completed')}><AppIcon name="check" />Завершить</button>}{selected.can_release&&<button className="catalog-button" disabled={busy} onClick={()=>void change('new')}>Вернуть в очередь</button>}{(selected.status==='new'||selected.assigned_to_me||!selected.assigned_user_id)&&<button className="catalog-button orders-cancel" disabled={busy} onClick={()=>void change('cancelled')}>Отменить заявку</button>}</div>}
+   </article>}
+  </div>
+ </section>
+}

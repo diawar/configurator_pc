@@ -1,0 +1,1194 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2782,
+      "expected_sku": "p1:88917835",
+      "expected_name": "Корпус Aerocool APNX C1 C1-R-WT-v1 White",
+      "expected_article": "C1-R-WT-v1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 166,
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 395,
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_psu_max_length_mm": {
+          "value": 270,
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 3,
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm FP1 ARGB; Rear: 1 x 120 mm FP1 ARGB",
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model factory cooling and fan locations. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm"
+          ],
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-WT-v1. Exact model factory cooling and fan locations. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 28199,
+      "expected_sku": "p1:88917836",
+      "expected_name": "Корпус Aerocool APNX C1 C1-R-BK-v1 Black",
+      "expected_article": "C1-R-BK-v1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-BK-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-BK-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 3,
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-BK-v1. Exact model technical table and variant data. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm"
+          ],
+          "source_url": "https://www.apnx.com/product/c1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C1-R-BK-v1. Exact model factory cooling and fan locations. APNX C1 in specified color. All three drive trays are dual-use, PSU limit includes cable space. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23940,
+      "expected_sku": "p1:88938756",
+      "expected_name": "Корпус Aerocool APNX V1 APCM-VI01003.11 Black",
+      "expected_article": "APCM-VI01003.11",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 395,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model factory cooling and fan locations. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front-right: 3 x 120 mm or 2 x 140 mm or 2 x 160 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.11. Exact model factory cooling and fan locations. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 28779,
+      "expected_sku": "p1:88952052",
+      "expected_name": "Корпус AeroCool APNX V1 White, APCM-VI01003.21",
+      "expected_article": "APCM-VI01003.21",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 395,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model factory cooling and fan locations. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front-right: 3 x 120 mm or 2 x 140 mm or 2 x 160 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01003.21. Exact model factory cooling and fan locations. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 29399,
+      "expected_sku": "p1:88941277",
+      "expected_name": "Корпус Aerocool APNX V1-W-BK-v1 APCM-VI01103.11 Black",
+      "expected_article": "APCM-VI01103.11",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 395,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model technical table and variant data. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model factory cooling and fan locations. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front-right: 3 x 120 mm or 2 x 140 mm or 2 x 160 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.apnx.com/product/v1/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "APCM-VI01103.11. Exact model factory cooling and fan locations. Exact V1 standard fanless base or wood version. 395 mm GPU assumes no front-right radiator; bottom fan positions depend on board and GPU seating. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 8273,
+      "expected_sku": "p1:88933653",
+      "expected_name": "Корпус Aerocool P500C ACCM-PN01043.21 White",
+      "expected_article": "ACCM-PN01043.21",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 162,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 450,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_psu_max_length_mm": {
+          "value": 229,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm Reverse ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model factory cooling and fan locations. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.21. Exact model factory cooling and fan locations. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12374,
+      "expected_sku": "p1:88933652",
+      "expected_name": "Корпус Aerocool P500C ACCM-PN01043.11 Black",
+      "expected_article": "ACCM-PN01043.11",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 162,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 450,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_psu_max_length_mm": {
+          "value": 229,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model technical table and variant data. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm Reverse ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model factory cooling and fan locations. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://aerocool.io/product/p500c/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN01043.11. Exact model factory cooling and fan locations. Exact P500C standard, no Type-C in this variant. PSU clearance includes the cables. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12616,
+      "expected_sku": "p1:88941280",
+      "expected_name": "Корпус Aerocool P500C Evo ACCM-PN03043.21 White",
+      "expected_article": "ACCM-PN03043.21",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model technical table and variant data. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 162,
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model technical table and variant data. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 450,
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model technical table and variant data. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C."
+        },
+        "case_psu_max_length_mm": {
+          "value": 229,
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model technical table and variant data. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model technical table and variant data. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model technical table and variant data. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model technical table and variant data. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model technical table and variant data. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm Reverse ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model factory cooling and fan locations. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://aerocool.io/product/p500c-evo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN03043.21. Exact model factory cooling and fan locations. Exact P500C Evo specifies ASUS and MSI ATX/MATX back connectors and Type-C. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5777,
+      "expected_sku": "p1:88941279",
+      "expected_name": "Корпус Aerocool P500B Digi ACCM-PN09143.11 Black",
+      "expected_article": "ACCM-PN09143.11",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model technical table and variant data. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model technical table and variant data. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model technical table and variant data. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model technical table and variant data. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model technical table and variant data. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model technical table and variant data. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model technical table and variant data. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm Reverse ARGB PWM; Rear: 1 x 120 mm ARGB PWM",
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model factory cooling and fan locations. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://aerocool.io/product/p500b-digi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN09143.11. Exact model factory cooling and fan locations. Published data does not specify exact PSU length. GPU clearance is with the right-side radiator absent. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 29413,
+      "expected_sku": "p1:88941278",
+      "expected_name": "Корпус Aerocool P500A ACCM-PN08143.11 Black",
+      "expected_article": "ACCM-PN08143.11",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_psu_max_length_mm": {
+          "value": 280,
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model technical table and variant data. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm Reverse ARGB PWM; Rear: 1 x 120 mm ARGB PWM",
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model factory cooling and fan locations. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://aerocool.io/product/p500a",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PN08143.11. Exact model factory cooling and fan locations. GPU ceiling is defined without front-right radiator. Exact table gives mixed storage options including two HDD plus one SSD. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22019,
+      "expected_sku": "p1:55732",
+      "expected_name": "Корпус Aerocool Gladiator Duo-G-BK-v1 Black",
+      "expected_article": "Duo-G-BK-v1",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/gladiator-duo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Duo-G-BK-v1. Exact Gladiator Duo technical PSU table."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://aerocool.io/product/gladiator-duo/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Duo-G-BK-v1. Top and rear mounts occupied. Front positions are conditional because the current GPU limit of 326 mm is explicitly listed without front fans."
+        }
+      }
+    },
+    {
+      "product_id": 2485,
+      "expected_sku": "p1:51179",
+      "expected_name": "Корпус Aerocool Aero One Frost Frost-G-BK-v1 Black",
+      "expected_article": "Frost-G-BK-v1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 161,
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 327,
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm Frost; Rear: 1 x 120 mm Frost",
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model factory cooling and fan locations. Exact distinct Aero One factory fan variant and shared cage tray. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://aerocool.io/product/aero-one-frost/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Frost-G-BK-v1. Exact model factory cooling and fan locations. Exact distinct Aero One factory fan variant and shared cage tray. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 28693,
+      "expected_sku": "p1:48185",
+      "expected_name": "Корпус Aerocool Aero One Eclipse RGB ACCM-PB17143.11 Black",
+      "expected_article": "ACCM-PB17143.11",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 161,
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 327,
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_psu_max_length_mm": {
+          "value": 166,
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model technical table and variant data. Exact distinct Aero One factory fan variant and shared cage tray."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm Eclipse; Rear: 1 x 120 mm Eclipse",
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model factory cooling and fan locations. Exact distinct Aero One factory fan variant and shared cage tray. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://aerocool.io/product/aero-one-eclipse/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACCM-PB17143.11. Exact model factory cooling and fan locations. Exact distinct Aero One factory fan variant and shared cage tray. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 14116,
+      "expected_article": "MS-B760M Gaming WiFi Gank V2",
+      "expected_name": "Материнская плата MaxSun B760M Gaming WiFi Gank V2, MS-B760M Gaming WiFi Gank V2",
+      "expected_sku": "p1:88949050",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. memory_type: DDR5."
+        },
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. chipset: Intel B760."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. form_factor: Micro-ATX."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. memory_slots: 2."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 3,
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. sata_ports: 3."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. m2_slots: 1."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/zh/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Manual product sections for exact MS-B760M GAMING WIFI GANK V2. Storage link generation and full lighting pinouts remain unconfirmed. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 18450,
+      "expected_article": "MS-Challenger B460M-D",
+      "expected_name": "Материнская плата MaxSun Challenger B460M-D, MS-Challenger B460M-D",
+      "expected_sku": "p1:88945523",
+      "properties": {
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. memory_type: DDR4."
+        },
+        "motherboard_socket": {
+          "value": "LGA1200",
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. socket: LGA1200."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B460",
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. chipset: Intel B460."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. form_factor: Micro-ATX."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. max_memory_gb: 64."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. memory_slots: 2."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 3.0 x16",
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. pcie_x16: PCIe 3.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. sata_ports: 2."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2242/2280 PCIe 3.0 x4"
+          ],
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. m2_interfaces: ['M.2 Key M: 2242/2280 PCIe 3.0 x4']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, MAXSUN specifications for the exact MS-Challenger B460M-D platform and internal connectors. Current limits on the fan headers remain unconfirmed. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        }
+      }
+    },
+    {
+      "product_id": 18634,
+      "expected_article": "MS-Challenger Z890M",
+      "expected_name": "Материнская плата MaxSun Challenger Z890M, MS-Challenger Z890M",
+      "expected_sku": "p1:88936511",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. memory_type: DDR5."
+        },
+        "motherboard_socket": {
+          "value": "LGA1851",
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. socket: LGA1851."
+        },
+        "motherboard_chipset": {
+          "value": "Intel Z890",
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. chipset: Intel Z890."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. form_factor: Micro-ATX."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. max_memory_gb: 128."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. memory_slots: 2."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 3,
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. sata_ports: 3."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. m2_slots: 2."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2: 2242/2280 PCIe 5.0 x4/x2",
+            "M.2: 2242/2280 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. m2_interfaces: ['M.2: 2242/2280 PCIe 5.0 x4/x2', 'M.2: 2242/2280 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-z890m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, MAXSUN specifications for the exact non-WIFI MS-Challenger Z890M and front USB 10 Gbps Type-C. Requiredness of auxiliary 4-pin and NRGB pinout not established. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 19366,
+      "expected_article": "MS-B760M GAMING WIFI ICE",
+      "expected_name": "Материнская плата MaxSun B760M GAMING WIFI ICE, MS-B760M GAMING WIFI ICE",
+      "expected_sku": "p1:88946353",
+      "properties": {
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. memory_type: DDR4."
+        },
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. chipset: Intel B760."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. form_factor: Micro-ATX."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. max_memory_gb: 64."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. memory_slots: 2."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 3,
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. sata_ports: 3."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2: 2242/2280 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. m2_interfaces: ['M.2: 2242/2280 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Official specifications for MS-B760M GAMING WIFI ICE. Explicit addressable 5 V and analog 12 V lighting inventories. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        }
+      }
+    },
+    {
+      "product_id": 22344,
+      "expected_article": "MS-H610M 666 WIFI6 D5",
+      "expected_name": "Материнская плата MaxSun MS-H610M 666 WIFI6 D5",
+      "expected_sku": "p1:88939443",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. memory_type: DDR5."
+        },
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel H610",
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. chipset: Intel H610."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. form_factor: Micro-ATX."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 96,
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. max_memory_gb: 96."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. memory_slots: 2."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2242/2280 PCIe 3.0 x4"
+          ],
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. m2_interfaces: ['M.2 Key M: 2242/2280 PCIe 3.0 x4']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/zh/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact MS-H610M 666 WIFI6 D5 manufacturer sheet. Listed sets of onboard USB pins are physical headers, distinct from the stated rear port counts. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        }
+      }
+    },
+    {
+      "product_id": 30892,
+      "expected_article": "Challenger B450M",
+      "expected_name": "Материнская плата MaxSun Challenger B450M",
+      "expected_sku": "p1:88960098",
+      "properties": {
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. memory_type: DDR4."
+        },
+        "motherboard_socket": {
+          "value": "AM4",
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. socket: AM4."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B450",
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. chipset: AMD B450."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. form_factor: Micro-ATX."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. max_memory_gb: 64."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. memory_slots: 2."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 3.0 x16",
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. pcie_x16: PCIe 3.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. m2_slots: 1."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Manufacturer specifications for MS-Challenger B450M. M.2 generation is left open given questionable printed Gen4 claim for this variant. cpu_power_connectors: ['1 x 4-pin CPU']."
+        }
+      }
+    }
+  ]
+}

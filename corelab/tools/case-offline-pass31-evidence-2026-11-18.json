@@ -1,0 +1,420 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 5727,
+      "expected_sku": "p1:88928061",
+      "expected_name": "Корпус ASUS TUF Gaming GT502 PLUS TG ARGB Black",
+      "expected_article": "TUF GAMING GT502 PLUS TG ARGB BLACK",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Top: 3 x 120 mm; Side: 3 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.asus.com/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502-plus/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TUF GAMING GT502 PLUS TG ARGB BLACK. Exact GT502 PLUS technical table lists top, side and rear factory mounts. ASUS 13-fan layout identifies three main-chamber bottom mounts; the other three rear-chamber positions use the HDD bracket. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/tuf-gaming/tuf-gaming-gt502-plus/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TUF GAMING GT502 PLUS TG ARGB BLACK. Exact GT502 PLUS technical table lists top, side and rear factory mounts. ASUS 13-fan layout identifies three main-chamber bottom mounts; the other three rear-chamber positions use the HDD bracket. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 31787,
+      "expected_sku": "p1:88959988",
+      "expected_name": "Корпус ASUS ProArt PA401 Wood Metal Black, 90DC00M0-B39010",
+      "expected_article": "90DC00M0-B39010",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 160 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.asus.com/motherboards-components/cases/proart/proart-pa401-wood-edition-metal-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00M0-B39010. Exact 90DC00M0-B39010 stock fan arrangement and fan mounts, including the metal-panel variant. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/proart/proart-pa401-wood-edition-metal-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00M0-B39010. Exact 90DC00M0-B39010 stock fan arrangement and fan mounts, including the metal-panel variant. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2935,
+      "expected_sku": "p1:88937587",
+      "expected_name": "Корпус ASUS PROART PA602 Wood Edition 90DC00J0-B09020 Black",
+      "expected_article": "90DC00J0-B09020",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "SSI-CEB"
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00J0-B09020. ASUS Exact PA602 Wood Tempered Glass form factors, including SSI CEB and E-ATX up to 12 x 10.9 inches."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 200 mm; Rear: 1 x 140 mm",
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00J0-B09020. PA602 Wood Edition technical data. Front and rear already occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00J0-B09020. PA602 Wood Edition technical data. Front and rear already occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 897,
+      "expected_sku": "p1:88941651",
+      "expected_name": "Корпус be quiet! Light Base 500 BGW83 Black",
+      "expected_article": "BGW83",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.bequiet.com/en/case/6691",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW83. Exact be quiet! front I/O includes two USB 3.2 Type-A ports and one Type-C port."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/6691",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW83. Exact Light Base 500 fitted variant places all four stock fans on side and rear. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 28253,
+      "expected_sku": "p1:88953499",
+      "expected_name": "Корпус be quiet! Light Base 500 LX BGW85 Black",
+      "expected_article": "BGW85",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.bequiet.com/en/case/6693",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW85. Exact be quiet! front I/O includes two USB 3.2 Type-A ports and one Type-C port."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/6693",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW85. Exact Light Base 500 fitted variant places all four stock fans on side and rear. Free areas after subtracting the factory-installed fans."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.bequiet.com/en/case/6693",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW85. Exact BGW85 manufacturer drive table lists two supplied 2.5-inch locations."
+        }
+      }
+    },
+    {
+      "product_id": 9201,
+      "expected_sku": "p1:48732",
+      "expected_name": "Корпус be quiet! Pure Base 600 Window BGW20 Black/Orange",
+      "expected_article": "BGW20",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.bequiet.com/en/case/938",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW20. Exact variant has two dedicated 2.5-inch brackets. The up-to-eight total uses the three included 3.5-inch cages for pairs of SSDs; retain dedicated slots for simultaneous use."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://www.bequiet.com/en/case/938",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW20. Exact Pure Base 600 includes three 3.5-inch cages. The two optional additional drive cages are excluded."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 280,
+          "source_url": "https://www.bequiet.com/en/case/938",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": null,
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-be-quiet-pure-base-600-window-black-orange/",
+            "source_kind": "retailer_site",
+            "value_number": "425.00",
+            "updated_at": "2026-11-18T01:25:44.626990+00:00"
+          },
+          "evidence": "BGW20. Manufacturer table specifies 280 mm with HDD cage at GPU height and 425 mm if the cage is absent. Use 280 mm with all three cages retained.",
+          "reviewed_smaller_clearance": true
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/938",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW20. Exact BGW20/BG022 stock fans use one front and the single rear position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 14109,
+      "expected_sku": "p1:48725",
+      "expected_name": "Корпус be quiet! Pure Base 600 BG022 Silver",
+      "expected_article": "BG022",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.bequiet.com/en/case/920",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BG022. Exact variant has two dedicated 2.5-inch brackets. The up-to-eight total uses the three included 3.5-inch cages for pairs of SSDs; retain dedicated slots for simultaneous use."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://www.bequiet.com/en/case/920",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BG022. Exact Pure Base 600 includes three 3.5-inch cages. The two optional additional drive cages are excluded."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 280,
+          "source_url": "https://www.bequiet.com/en/case/920",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": null,
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/93dc2e2672743330/pc-case-be-quiet-pure-base-600-bg022-black/",
+            "source_kind": "manual",
+            "value_number": "425.00",
+            "updated_at": "2026-11-18T01:25:47.853142+00:00"
+          },
+          "evidence": "BG022. Manufacturer table specifies 280 mm with HDD cage at GPU height and 425 mm if the cage is absent. Use 280 mm with all three cages retained.",
+          "reviewed_smaller_clearance": true
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/920",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BG022. Exact BGW20/BG022 stock fans use one front and the single rear position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12634,
+      "expected_sku": "p1:88937735",
+      "expected_name": "Корпус be quiet! Light Base 900 FX BGW72 White",
+      "expected_article": "BGW72",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.bequiet.com/en/case/5291",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW72. Exact BGW72 package contains parts for four 2.5-inch drives."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.bequiet.com/en/case/5291",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW72. Exact BGW72 comes with one 3.5-inch bay. A second needs optional hardware."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/5291",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW72. Exact White FX factory fan and mount table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22872,
+      "expected_sku": "p1:88941660",
+      "expected_name": "Корпус be quiet! Pure Base 501 LX BGW78 Black",
+      "expected_article": "BGW78",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.bequiet.com/en/case/5755",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW78. Exact 501 LX has five SSD positions including the removable storage cage. Use the three chassis SSD positions with both HDD slots retained."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.bequiet.com/en/case/5755",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW78. Exact 501 LX storage specifications."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.bequiet.com/en/case/5755",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW78. Exact 501 LX front panel Type-A and Type-C wiring."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm Light Wings LX; Rear: 1 x 140 mm Light Wings LX",
+          "source_url": "https://www.bequiet.com/en/case/5755",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW78. Exact 501 LX spec and factory fan layout. The top positions remain free. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/5755",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW78. Exact 501 LX spec and factory fan layout. The top positions remain free. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22867,
+      "expected_sku": "p1:88941661",
+      "expected_name": "Корпус be quiet! Pure Base 501 LX BGW79 White",
+      "expected_article": "BGW79",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.bequiet.com/en/case/5756",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW79. Exact 501 LX has five SSD positions including the removable storage cage. Use the three chassis SSD positions with both HDD slots retained."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.bequiet.com/en/case/5756",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW79. Exact 501 LX storage specifications."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.bequiet.com/en/case/5756",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW79. Exact 501 LX front panel Type-A and Type-C wiring."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm Light Wings LX; Rear: 1 x 140 mm Light Wings LX",
+          "source_url": "https://www.bequiet.com/en/case/5756",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW79. Exact 501 LX spec and factory fan layout. The top positions remain free. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/5756",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW79. Exact 501 LX spec and factory fan layout. The top positions remain free. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

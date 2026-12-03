@@ -1,0 +1,263 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3256,
+      "expected_sku": "p1:88953500",
+      "expected_name": "Корпус Zalman Z10 Black",
+      "expected_article": "Z10",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1362",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Z10. Exact Z10 Fan Support and Fans Included tables. Front 3x140 and rear 1x120 are occupied."
+        }
+      }
+    },
+    {
+      "product_id": 28462,
+      "expected_sku": "p1:88941435",
+      "expected_name": "Корпус Zalman P30 AIR Black",
+      "expected_article": "P30 AIR Black",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1531",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P30 AIR Black. Exact P30 Air technical table. The two front positions and one rear position are occupied by the included 140 mm fans."
+        }
+      }
+    },
+    {
+      "product_id": 4022,
+      "expected_sku": "p1:48724",
+      "expected_name": "Корпус be quiet! Pure Base 600 BG021 Black",
+      "expected_article": "BG021",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/921",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BG021. Exact BG021 technical specifications. Rear is occupied. Front has two 140 mm positions and includes one 140 mm fan. Top has no factory fan."
+        }
+      }
+    },
+    {
+      "product_id": 8727,
+      "expected_sku": "p1:50958",
+      "expected_name": "Корпус Deepcool Matrexx 30 DP-MATX-MATREXX30 Black",
+      "expected_article": "DP-MATX-MATREXX30",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Front: 1 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2021/11958.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "DP-MATX-MATREXX30. Exact DP-MATX-MATREXX30 Cooling Fans Support lists one optional front 120 mm and an occupied rear position."
+        }
+      }
+    },
+    {
+      "product_id": 18809,
+      "expected_sku": "p1:88934409",
+      "expected_name": "Корпус Deepcool CH170 Digital R-CH170-WHNPI0D-G-1 White",
+      "expected_article": "R-CH170-WHNPI0D-G-1",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            "2 x USB 3.0",
+            "1 x USB Type-C"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CH170-DIGITAL-WH-M-ITX-Case-with-Screen/2024/18892.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH170-WHNPI0D-G-1. Exact front I/O specification gives two USB 3.0 Type-A ports and one Gen2 USB Type-C port."
+        }
+      }
+    },
+    {
+      "product_id": 20318,
+      "expected_sku": "p1:54163",
+      "expected_name": "Корпус Deepcool CG540 R-CG540-BKAGE4-G-1 Black",
+      "expected_article": "R-CG540-BKAGE4-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CG540-Tempered-Glass-Mid-Tower-ATX-Case/2021/13626.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG540-BKAGE4-G-1. Exact part number and the Motherboard Support row list Mini-ITX, Micro-ATX, ATX, E-ATX."
+        }
+      }
+    },
+    {
+      "product_id": 2711,
+      "expected_sku": "p1:88924353",
+      "expected_name": "Корпус Deepcool MATREXX 55 V4 R-MATREXX55-BKADA4-G-4 Black",
+      "expected_article": "R-MATREXX55-BKADA4-G-4",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.deepcool.com/products/Cases/2024/18143.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-MATREXX55-BKADA4-G-4. The exact part number Technical Spec shows 2+1 for 2.5-inch drives, with the vendor example 1 x 3.5 plus 3 x 2.5."
+        }
+      }
+    },
+    {
+      "product_id": 6949,
+      "expected_sku": "p1:88938761",
+      "expected_name": "Корпус Deepcool CG580 4F V2 R-CG580-BKADA4-G-2 Black",
+      "expected_article": "R-CG580-BKADA4-G-2",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://deepcool.com/products/Cases/2025/21444.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-BKADA4-G-2. Exact Pre-Installed Fans and Fan Support. Full side and rear positions are occupied by the supplied fans. The optional bottom fan shares the 3.5-inch HDD position; the stored inventory gives additional mounts with drive positions retained."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://deepcool.com/products/Cases/2025/21444.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/42b61af03b98d9cb/pc-case-deepcool-cg580-4f-v2-r-cg580-bkada4-g-2-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:43.364044+00:00"
+          },
+          "evidence": "R-CG580-BKADA4-G-2. The exact official motherboard compatibility specification explicitly lists rear-connector support for ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 21993,
+      "expected_sku": "p1:88939501",
+      "expected_name": "Корпус Deepcool CG580 4F V2 R-CG580-WHADA4-G-2 White",
+      "expected_article": "R-CG580-WHADA4-G-2",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://deepcool.com/products/Cases/2025/21445.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-WHADA4-G-2. Exact Pre-Installed Fans and Fan Support. Full side and rear positions are occupied by the supplied fans. The optional bottom fan shares the 3.5-inch HDD position; the stored inventory gives additional mounts with drive positions retained."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://deepcool.com/products/Cases/2025/21445.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-deepcool-cg580-4f-v2-wh-white/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:42.229987+00:00"
+          },
+          "evidence": "R-CG580-WHADA4-G-2. The exact official motherboard compatibility specification explicitly lists rear-connector support for ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 22048,
+      "expected_sku": "p1:88951189",
+      "expected_name": "Корпус Deepcool CG380 3F R-CG380-BKAGM3-G Black",
+      "expected_article": "R-CG380-BKAGM3-G",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CG380-3F-Panoramic-Dual-Tempered-Glass-M-ATX-Case/2025/21782.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG380-BKAGM3-G. Exact Pre-Installed Fans and Fan Support. Full side and rear positions are occupied by the supplied fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/CG380-3F-Panoramic-Dual-Tempered-Glass-M-ATX-Case/2025/21782.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/88bfa4927685d9cb/pc-case-deepcool-cg380-3f-r-cg380-bkagm3-g-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:46.226845+00:00"
+          },
+          "evidence": "R-CG380-BKAGM3-G. The exact official motherboard compatibility specification explicitly lists rear-connector support for Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    }
+  ]
+}

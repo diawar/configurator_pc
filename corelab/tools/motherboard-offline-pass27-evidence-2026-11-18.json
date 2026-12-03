@@ -1,0 +1,1030 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2609,
+      "expected_article": "B860 DS3H",
+      "expected_name": "Материнская плата Gigabyte B860 DS3H",
+      "expected_sku": "p1:88933806",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1851",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. socket: LGA1851."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B860",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. chipset: Intel B860."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. form_factor: ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110 PCIe 5.0 x4/x2",
+            "M2P_SB: 2280/2580/22110/25110 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110 PCIe 5.0 x4/x2', 'M2P_SB: 2280/2580/22110/25110 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 2611,
+      "expected_article": "B860M DS3H",
+      "expected_name": "Материнская плата Gigabyte B860M DS3H",
+      "expected_sku": "p1:88933812",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. m2_slots: 2."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280 PCIe 5.0 x4/x2",
+            "M2N_SB: 2280 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. m2_interfaces: ['M2A_CPU: 2280 PCIe 5.0 x4/x2', 'M2N_SB: 2280 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x FAN2_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x FAN2_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-eagle-plus-ds3h-wf6e_2301_e_v1.pdf?v=e9a1f2a3f901b00225b84ae3fb4fe29e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M DS3H, Common GIGABYTE manual explicitly includes wired B860M DS3H, and manufacturer specifications for Rev. 1.0, 2.0 and 2.2 agree. The manual specifies 2 A per header and PWM and DC pinouts. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 6230,
+      "expected_article": "A520M DS3H WF6E",
+      "expected_name": "Материнская плата Gigabyte A520M DS3H WF6E",
+      "expected_sku": "p1:88946352",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM4",
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. socket: AM4."
+        },
+        "motherboard_chipset": {
+          "value": "AMD A520",
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. chipset: AMD A520."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 3.0 x16",
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. pcie_x16: PCIe 3.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. m2_slots: 1."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280 PCIe 3.0 x4/x2 or SATA"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. m2_interfaces: ['M2A_CPU: 2280 PCIe 3.0 x4/x2 or SATA']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. lighting_headers: ['none']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M DS3H WF6E, Exact A520M DS3H WF6E is identified in manufacturer manual https://manuals.plus/m/460f02d934b0574dfa09b027d274cf76d7dbc96d4e1a7edd26afe64733a1fcb9, chapters 1 and 2. Complete component-side header inventory has no lighting. GIGABYTE Smart Fan 6 explicitly gives 2 A and PWM/DC per header. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 7260,
+      "expected_article": "B860 DS3H WIFI6E",
+      "expected_name": "Материнская плата Gigabyte B860 DS3H WIFI6E",
+      "expected_sku": "p1:88933807",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. m2_slots: 2."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110 PCIe 5.0 x4/x2",
+            "M2P_SB: 2280/2580/22110/25110 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110 PCIe 5.0 x4/x2', 'M2P_SB: 2280/2580/22110/25110 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h_1003_e.pdf?v=2c8698e390dfa83f5b63237a0b47886d",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, Common GIGABYTE manual explicitly covers wired B860 DS3H and B860 DS3H WIFI6E. Specifications and top-side layout agree with the 1201 replacement manual. FAN3A/3B has synchronized controls and a joint current-table column, so the independent fan inventory remains unresolved. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 16427,
+      "expected_article": "H810M H",
+      "expected_name": "Материнская плата Gigabyte H810M H",
+      "expected_sku": "p1:88934591",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1851",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. socket: LGA1851."
+        },
+        "motherboard_chipset": {
+          "value": "Intel H810",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. chipset: Intel H810."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. m2_slots: 1."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2N_SB: 2280 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. m2_interfaces: ['M2N_SB: 2280 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 16920,
+      "expected_article": "B760M DS3H DDR4",
+      "expected_name": "Материнская плата Gigabyte B760M DS3H DDR4",
+      "expected_sku": "p1:59054",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. chipset: Intel B760."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. m2_interfaces: ['M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x D_LED 3-pin 5V ARGB",
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. lighting_headers: ['1 x D_LED 3-pin 5V ARGB', '1 x LED_C 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H DDR4, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 17507,
+      "expected_article": "H810M S2H",
+      "expected_name": "Материнская плата Gigabyte H810M S2H",
+      "expected_sku": "p1:88947243",
+      "properties": {
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. m2_slots: 1."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2N_SB: 2280 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. m2_interfaces: ['M2N_SB: 2280 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-s2h-h_1101_e.pdf?v=30eab7c5dab897e1fe4a86977395155e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M S2H, Common GIGABYTE manual for H810M H and H810M S2H without GEN5 suffix. Layout and 2-2 specifications and the 2 A table and pinouts in internal connectors sections 3–7. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 24560,
+      "expected_article": "B760M DS3H AX",
+      "expected_name": "Материнская плата Gigabyte B760M DS3H AX DDR5",
+      "expected_sku": "p1:88914647",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. chipset: Intel B760."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 192,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. max_memory_gb: 192."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. m2_interfaces: ['M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x D_LED 3-pin 5V ARGB",
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. lighting_headers: ['1 x D_LED 3-pin 5V ARGB', '1 x LED_C 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 31907,
+      "expected_article": "B760M DS3H AX 1.2",
+      "expected_name": "Материнская плата Gigabyte B760M DS3H AX DDR4 rev. 1.2",
+      "expected_sku": "p1:88960191",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. chipset: Intel B760."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. m2_interfaces: ['M2A_CPU / M2P_SB: 2280 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x D_LED 3-pin 5V ARGB",
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. lighting_headers: ['1 x D_LED 3-pin 5V ARGB', '1 x LED_C 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ds3h-series_1302_e.pdf?v=898da05e775cd957c42c09e936874579",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX 1.2, GIGABYTE family manual Rev. 1302 covers B760M DS3H AX, B760M DS3H and their DDR4 counterparts. Used the specification row for the exact memory variant. CPU and all three system headers have PWM and voltage speed control and are rated at 2 A. Catalog 31907 specifies AX DDR4 rev. 1.2. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

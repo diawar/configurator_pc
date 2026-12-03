@@ -1,0 +1,345 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 5396,
+      "expected_sku": "p1:88945233",
+      "expected_name": "Корпус Arctic Xtender ACPCC00023A Black",
+      "expected_article": "ACPCC00023A",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 140 mm ARGB Reverse; Rear: 2 x 120 mm ARGB",
+          "source_url": "https://www.arctic.de/us/Xtender-Black-Clear-Glass/ACPCC00023A",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACPCC00023A. Exact Clear Glass and vertical-GPU Clear Glass technical fan tables. All side and rear mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.arctic.de/us/Xtender-Black-Clear-Glass/ACPCC00023A",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACPCC00023A. Exact Clear Glass and vertical-GPU Clear Glass technical fan tables. All side and rear mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 8447,
+      "expected_sku": "p1:88945237",
+      "expected_name": "Корпус Arctic Xtender VG ACPCC00024A Black",
+      "expected_article": "ACPCC00024A",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 140 mm ARGB Reverse; Rear: 2 x 120 mm ARGB",
+          "source_url": "https://www.arctic.de/us/Xtender-VG-Black-Clear-Glass/ACPCC00024A",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACPCC00024A. Exact Clear Glass and vertical-GPU Clear Glass technical fan tables. All side and rear mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.arctic.de/us/Xtender-VG-Black-Clear-Glass/ACPCC00024A",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ACPCC00024A. Exact Clear Glass and vertical-GPU Clear Glass technical fan tables. All side and rear mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22816,
+      "expected_sku": "p1:88941658",
+      "expected_name": "Корпус be quiet! Pure Base 501 DX BGW76 Black",
+      "expected_article": "BGW76",
+      "properties": {
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.bequiet.com/en/case/5753",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW76. Exact BGW76/BGW77 PSU compatibility gives 180 mm including the bottom fan and 200 mm without. The stored limit accommodates both layouts."
+        }
+      }
+    },
+    {
+      "product_id": 22818,
+      "expected_sku": "p1:88941659",
+      "expected_name": "Корпус be quiet! Pure Base 501 DX BGW77 White",
+      "expected_article": "BGW77",
+      "properties": {
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.bequiet.com/en/case/5754",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW77. Exact BGW76/BGW77 PSU compatibility gives 180 mm including the bottom fan and 200 mm without. The stored limit accommodates both layouts."
+        }
+      }
+    },
+    {
+      "product_id": 24937,
+      "expected_sku": "p1:88913229",
+      "expected_name": "Корпус 1stPlayer Steam Punk SP7 Emotion View SP7-EV-BK Black",
+      "expected_article": "SP7-EV-BK",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://1stplayer.com/product/pc-case-sp7-emotion-view/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SP7-EV-BK. Exact SP7 Emotion View family with Black and White variants and one 2.5-inch drive according to manufacturer technical table."
+        }
+      }
+    },
+    {
+      "product_id": 24938,
+      "expected_sku": "p1:88913228",
+      "expected_name": "Корпус 1stPlayer Steam Punk SP7 Emotion View SP7-EV-WH White",
+      "expected_article": "SP7-EV-WH",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://1stplayer.com/product/pc-case-sp7-emotion-view/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SP7-EV-WH. Exact SP7 Emotion View family with Black and White variants and one 2.5-inch drive according to manufacturer technical table."
+        }
+      }
+    },
+    {
+      "product_id": 4589,
+      "expected_sku": "p1:88912771",
+      "expected_name": "Корпус Corsair iCUE 4000D RGB Airflow CC-9011240-WW Black",
+      "expected_article": "CC-9011240-WW",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.corsair.com/ww/en/p/pc-cases/cc-9011240-ww/icue-4000d-rgb-airflow-mid-tower-case-black-3x-af120-rgb-elite-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011240-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011240-WW. Exact Black 4000D RGB Airflow lists ATX under Case Power Supply."
+        }
+      }
+    },
+    {
+      "product_id": 20472,
+      "expected_sku": "p1:88912774",
+      "expected_name": "Корпус Corsair iCUE 4000D RGB Airflow CC-9011241-WW White",
+      "expected_article": "CC-9011241-WW",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm AF120 RGB ELITE",
+          "source_url": "https://www.corsair.com/uk/en/p/pc-cases/cc-9011241-ww/icue-4000d-rgb-airflow-mid-tower-case-true-white-3x-af120-rgb-elite-white-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011241-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011241-WW. Exact 4000D RGB Airflow White. CORSAIR official 4000-series comparison diagram confirms three 120 mm front fans and optional top and rear. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.corsair.com/uk/en/p/pc-cases/cc-9011241-ww/icue-4000d-rgb-airflow-mid-tower-case-true-white-3x-af120-rgb-elite-white-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011241-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011241-WW. Exact 4000D RGB Airflow White. CORSAIR official 4000-series comparison diagram confirms three 120 mm front fans and optional top and rear. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 20500,
+      "expected_sku": "p1:88912767",
+      "expected_name": "Корпус Corsair iCUE 5000D RGB Airflow CC-9011243-WW White",
+      "expected_article": "CC-9011243-WW",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm AF120 RGB ELITE",
+          "source_url": "https://www.corsair.com/ww/de/p/pc-cases/cc-9011243-ww/icue-5000d-rgb-airflow-mid-tower-case-true-white-3x-af120-rgb-elite-white-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011243-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011243-WW. Exact 5000D RGB Airflow White. Three integrated front fans; top, side and rear positions per vendor capacity diagram and 5000D chassis installation guide. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.corsair.com/ww/de/p/pc-cases/cc-9011243-ww/icue-5000d-rgb-airflow-mid-tower-case-true-white-3x-af120-rgb-elite-white-fans-icue-lighting-node-pro-controller-high-airflow-design-cc-9011243-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011243-WW. Exact 5000D RGB Airflow White. Three integrated front fans; top, side and rear positions per vendor capacity diagram and 5000D chassis installation guide. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 20503,
+      "expected_sku": "p1:88912762",
+      "expected_name": "Корпус Corsair 3000D RGB Airflow CC-9011256-WW White",
+      "expected_article": "CC-9011256-WW",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011256-ww/3000d-rgb-tempered-glass-mid-tower-white-cc-9011256-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011256-WW. Exact 3000D RGB Airflow White technical specification lists ATX under Case Power Supply."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.corsair.com/us/en/explorer/diy-builder/cases/3000d-rgb-airflow-mid-tower-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011256-WW. Exact 3000D RGB Airflow chassis manual specifies three 120mm front stock fans, top, rear and shroud free. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3041,
+      "expected_sku": "p1:88941877",
+      "expected_name": "Корпус HAVN HS 420 HVN-CA-HS420-05 White",
+      "expected_article": "HVN-CA-HS420-05",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://havn.global/products/hs-420",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-05. Exact HS 420 or HS 420 VGPU under Power Supply Support."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://havn.global/products/hs-420",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-05. Exact vendor mount specification. Right-side 120 and 140 mm mounts exchange with the removable storage brackets and are excluded to retain advertised drive capacity. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://havn.global/products/hs-420",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-05. Exact vendor mount specification. Right-side 120 and 140 mm mounts exchange with the removable storage brackets and are excluded to retain advertised drive capacity. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 6062,
+      "expected_sku": "p1:88943193",
+      "expected_name": "Корпус HAVN HS 420 HVN-CA-HS420-06 Black",
+      "expected_article": "HVN-CA-HS420-06",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://havn.global/products/hs-420",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-06. Exact HS 420 or HS 420 VGPU under Power Supply Support."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://havn.global/products/hs-420",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-06. Exact vendor mount specification. Right-side 120 and 140 mm mounts exchange with the removable storage brackets and are excluded to retain advertised drive capacity. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://havn.global/products/hs-420",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-06. Exact vendor mount specification. Right-side 120 and 140 mm mounts exchange with the removable storage brackets and are excluded to retain advertised drive capacity. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12456,
+      "expected_sku": "p1:88944902",
+      "expected_name": "Корпус HAVN HS 420 VGPU HVN-CA-HS420-08 Black",
+      "expected_article": "HVN-CA-HS420-08",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://havn.global/products/hs-420-vgpu",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-08. Exact HS 420 or HS 420 VGPU under Power Supply Support."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://havn.global/products/hs-420-vgpu",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-08. Exact vendor mount specification. Right-side 120 and 140 mm mounts exchange with the removable storage brackets and are excluded to retain advertised drive capacity. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 140 mm",
+            "Rear: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://havn.global/products/hs-420-vgpu",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "HVN-CA-HS420-08. Exact vendor mount specification. Right-side 120 and 140 mm mounts exchange with the removable storage brackets and are excluded to retain advertised drive capacity. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3476,
+      "expected_sku": "p1:88914566",
+      "expected_name": "Корпус Zalman Z10 Plus Black",
+      "expected_article": "Z10 PLUS",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1364",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Z10 PLUS. Exact Z10 Plus Motherboard Support table."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1364",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Z10 PLUS. Exact Z10 Plus factory fan and Fan Support rows. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

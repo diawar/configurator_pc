@@ -1,0 +1,1193 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "paid_api_calls": 0,
+  "products": [
+    {
+      "product_id": 787,
+      "expected_sku": "p1:88959170",
+      "expected_name": "Кулер для процессора PCcooler RT400 Digital ARGB Black, RT400 Digital ARGB BK",
+      "expected_article": "RT400 Digital ARGB BK",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt400-digital-argb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202408151732205597.png. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 799,
+      "expected_sku": "p1:88959175",
+      "expected_name": "Кулер для процессора PCcooler RT400 Digital Black, RT400 Digital BK",
+      "expected_article": "RT400 Digital BK",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt400-digital/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202408091706515689.png. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 852,
+      "expected_sku": "p1:88959169",
+      "expected_name": "Кулер для процессора PCcooler RT400 White",
+      "expected_article": "RT400 WH",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt400-white/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202512301807014733.png. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/70/202512301521514945.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact model single supplied fan and official installation CPU_FAN diagram: one 4-pin PWM lead. Digital variants not treated as the non-digital model; no missing USB discarded."
+        }
+      }
+    },
+    {
+      "product_id": 3919,
+      "expected_sku": "p1:88932459",
+      "expected_name": "Кулер для процессора ID-COOLING SE-214-XT Plus",
+      "expected_article": "SE-214-XT PLUS",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=483",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/qn/20240531/SE-214-XT-PLUS-1_71wfs8.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=483",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/qn/20240531/SE-214-XT-PLUS-1_71wfs8.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 3970,
+      "expected_sku": "p1:88918165",
+      "expected_name": "Кулер для процессора ID-COOLING Frozn A620 ARGB White",
+      "expected_article": "Frozn A620 ARGB White",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=437",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20231212/20231212105425_33844.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 5036,
+      "expected_sku": "p1:59443",
+      "expected_name": "Кулер для процессора PCCooler PALADIN EX400",
+      "expected_article": "PALADIN EX400",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/paladin-ex400/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202411201200141373.png. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/89/202409111629487440.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact model single supplied fan and official installation CPU_FAN diagram: one 4-pin PWM lead. Digital variants not treated as the non-digital model; no missing USB discarded."
+        }
+      }
+    },
+    {
+      "product_id": 6766,
+      "expected_sku": "p1:55374",
+      "expected_name": "Кулер для процессора PCcooler S93 V2 Blue/Black",
+      "expected_article": "S93 V2",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/s93-v2/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202411131408593280.png. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 8000,
+      "expected_sku": "p1:88918164",
+      "expected_name": "Кулер для процессора ID-COOLING Frozn A620 ARGB",
+      "expected_article": "Frozn A620 ARGB",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=415",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20231116/20231116143637_80166.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=415",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20231116/20231116143637_80166.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 9125,
+      "expected_sku": "p1:59440",
+      "expected_name": "Кулер для процессора PCCooler PALADIN 400",
+      "expected_article": "PALADIN 400",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/paladin-400/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202411201447455133.png. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 10379,
+      "expected_sku": "p1:88918162",
+      "expected_name": "Кулер для процессора ID-COOLING Frozn A610 ARGB",
+      "expected_article": "Frozn A610 ARGB",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=416",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20231116/20231116151557_12209.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=416",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20231116/20231116151557_12209.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 16669,
+      "expected_sku": "p1:88918160",
+      "expected_name": "Кулер для процессора ID-COOLING Frozn A410 ARGB White",
+      "expected_article": "Frozn A410 ARGB White",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=438",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20231212/20231212110529_14874.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 16815,
+      "expected_sku": "p1:88932465",
+      "expected_name": "Кулер для процессора ID-COOLING Blitz X4",
+      "expected_article": "Blitz X4",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=491",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/qn/20240603/BLITZ-X4_01_3vvroc.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=491",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/qn/20240603/BLITZ-X4_01_3vvroc.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 16901,
+      "expected_sku": "p1:88941887",
+      "expected_name": "Кулер для процессора ID-COOLING SE-40 LED",
+      "expected_article": "SE-40 LED",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=574",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20250815/SE-40-LED_01_5sr8aa.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 21194,
+      "expected_sku": "p1:88940679",
+      "expected_name": "Кулер для процессора Jonsbo CR-1000 V2 PRO ARGB White",
+      "expected_article": "CR-1000 V2 PRO ARGB White",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.jonsbo.com/en/products/CR-1000V2PROARGBWhite.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://www.jonsbo.com/UploadFiles/202452058464.webp. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 21328,
+      "expected_sku": "p1:88953752",
+      "expected_name": "Кулер для процессора ID-COOLING A8-SP3",
+      "expected_article": "A8-SP3",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=580&name=A8-SP3",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20260513/A8-SP3_01(1)_lpnlry.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 21394,
+      "expected_sku": "p1:88953755",
+      "expected_name": "Кулер для процессора ID-COOLING Frozn A620 PRO XE Black",
+      "expected_article": "FROZN A620 PRO XE BLACK",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=595",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20251223/FROZN-A620-PRO-XE-BLACK_01_u0prrs.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 21765,
+      "expected_sku": "p1:88941888",
+      "expected_name": "Кулер для процессора ID-COOLING SE-214-XT V2 Black",
+      "expected_article": "SE-214-XT V2 Black",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=561",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20250708/SE-214-XT-V2-BLACK_01_lamz8n.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 21766,
+      "expected_sku": "p1:88941885",
+      "expected_name": "Кулер для процессора ID-COOLING SE-903-XT V2 Black",
+      "expected_article": "SE-903-XT V2 BLACK",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=587",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20251112/SE-903-XT-V2-BLACK_01(1)_0gimvu.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 21779,
+      "expected_sku": "p1:88941883",
+      "expected_name": "Кулер для процессора ID-COOLING SE-904-XT Black",
+      "expected_article": "SE-904-XT Black",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=578",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20250905/SE-904-XT-BLACK_01_2uhnfl.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 23898,
+      "expected_sku": "p1:88938743",
+      "expected_name": "Кулер для процессора Jonsbo CR-1000 MAX ARGB White",
+      "expected_article": "CR-1000 MAX(ARGB) White",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.jonsbo.com/en/products/CR-1000MAXARGBWhite.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://www.jonsbo.com/UploadFiles/20251765801.webp. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 25703,
+      "expected_sku": "p1:88916139",
+      "expected_name": "Кулер для процессора Jonsbo CR-1000 EVO ARGB Black",
+      "expected_article": "CR-1000 EVO ARGB Black",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.jonsbo.com/en/products/CR1000EVOARGBBlack.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://www.jonsbo.com/UploadFiles/202341957334.webp. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 25773,
+      "expected_sku": "p1:88916150",
+      "expected_name": "Кулер для процессора Jonsbo CR-1400 EVO Color Black",
+      "expected_article": "CR-1400 EVO Color Black",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.jonsbo.com/en/products/CR1400EVOColorBlack.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://www.jonsbo.com/UploadFiles/202341950934.webp. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 3202,
+      "expected_sku": "p1:88953762",
+      "expected_name": "Кулер для процессора ID-COOLING DK-01T",
+      "expected_article": "DK-01T",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Top-flow",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=3",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/uploads/images/2014/DK%20Series/DK-01/DK01-01%20(1).jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 3776,
+      "expected_sku": "p1:88916184",
+      "expected_name": "Кулер для процессора PCcooler S85",
+      "expected_article": "S85",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Top-flow",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/s85/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202511211140355788.png. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 7345,
+      "expected_sku": "p1:88940683",
+      "expected_name": "Кулер для процессора PCcooler R90 Pro",
+      "expected_article": "R90 Pro",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Top-flow",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/r90pro/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202510240934324195.png. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 15738,
+      "expected_sku": "p1:50891",
+      "expected_name": "Кулер для процессора ID-Cooling DK-03",
+      "expected_article": "DK-03",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Top-flow",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=42",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20231023/20231023121040_71669.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 22254,
+      "expected_sku": "p1:88953761",
+      "expected_name": "Кулер для процессора ID-COOLING DK-07i",
+      "expected_article": "DK-07i",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Top-flow",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=551",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20250317/DK-07i_Web_1_mppdtj.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 21260,
+      "expected_sku": "p1:88953753",
+      "expected_name": "Кулер для процессора ID-COOLING IS-77-XT Black",
+      "expected_article": "IS-77-XT BLACK",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Низкопрофильный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=575",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20250826/IS-77-XT-BLACK_01_3e1014.jpg. Tower/top-flow/low-profile construction follows actual heatsink/fan orientation."
+        }
+      }
+    },
+    {
+      "product_id": 6194,
+      "expected_sku": "p1:88945667",
+      "expected_name": "Кулер для процессора PCcooler RZ620M X Black, RZ620M X BK",
+      "expected_article": "RZ620M X BK",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rz620m-x/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202510291048101894.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 6569,
+      "expected_sku": "p1:88942804",
+      "expected_name": "Кулер для процессора PCcooler RZ820 Display Black, RZ820 Display BK",
+      "expected_article": "RZ820 Display BK",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rz820-display/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202511061146247366.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 7249,
+      "expected_sku": "p1:88942807",
+      "expected_name": "Кулер для процессора PCcooler RT620M X Black, RT620M X BK",
+      "expected_article": "RT620M X BK",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt620m-x/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202512240948374281.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 7584,
+      "expected_sku": "p1:88945666",
+      "expected_name": "Кулер для процессора PCcooler RZ700D Black, RZ700D BK",
+      "expected_article": "RZ700D BK",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rz700d/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202510201725111760.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 7664,
+      "expected_sku": "p1:88939304",
+      "expected_name": "Кулер для процессора PCcooler RT500 TC Black, RT500 TC BK",
+      "expected_article": "RT500 TC BK",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt500-tc/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202507081003534506.png. Unambiguous main body colour; RGB glow ignored."
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/56/202509291703542828.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact model single supplied fan and official installation CPU_FAN diagram: one 4-pin PWM lead. Digital variants not treated as the non-digital model; no missing USB discarded."
+        }
+      }
+    },
+    {
+      "product_id": 8017,
+      "expected_sku": "p1:88932462",
+      "expected_name": "Кулер для процессора ID-COOLING Frozn A620 PRO SE",
+      "expected_article": "Frozn A620 PRO SE",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=496",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/uploads/2024-12-02/FROZN--A620-PRO-SE_01_1733125787.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 8286,
+      "expected_sku": "p1:88945665",
+      "expected_name": "Кулер для процессора PCcooler RT620Pro Black, RT620Pro BK",
+      "expected_article": "RT620Pro BK",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt620pro/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202507031005077817.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 10467,
+      "expected_sku": "p1:88948773",
+      "expected_name": "Кулер для процессора ID-COOLING Frozn A620 PRO SE ARGB",
+      "expected_article": "FROZN A620 PRO SE ARGB",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=525",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/uploads/2024-12-12/FROZN--A620-PRO-SE-ARGB_01_1733969324.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 11223,
+      "expected_sku": "p1:88945671",
+      "expected_name": "Кулер для процессора PCcooler RT620Pro TC ARGB Black, RT620Pro TC ARGB BK",
+      "expected_article": "RT620Pro TC ARGB BK",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt620pro-tc-argb/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202509281151546839.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 11926,
+      "expected_sku": "p1:88953759",
+      "expected_name": "Кулер для процессора ID-COOLING SE-610-XT BASIC",
+      "expected_article": "SE-610-XT BASIC",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=544",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20250103/SE-610-XT-BASIC_01_u2gzye.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 12577,
+      "expected_sku": "p1:88945677",
+      "expected_name": "Кулер для процессора PCcooler RT720 TC Black, RT720 TC BK",
+      "expected_article": "RT720 TC BK",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt720-tc/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202510221107229588.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 16016,
+      "expected_sku": "p1:59477",
+      "expected_name": "Кулер для процессора ID-Cooling SE-224-XTS ARGB",
+      "expected_article": "SE-224-XTS ARGB",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=320",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20220907/20220907153857_98908.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 17872,
+      "expected_sku": "p1:59656",
+      "expected_name": "Кулер для процессора ID-Cooling SE-214-XT ARGB",
+      "expected_article": "SE-214-XT ARGB",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=276",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/file/image/20211123/20211123150705_66328.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 21480,
+      "expected_sku": "p1:88915664",
+      "expected_name": "Кулер для процессора ID-COOLING SE-214-XT BASIC",
+      "expected_article": "SE-214-XT BASIC",
+      "properties": {
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.idcooling.com/product/detail?id=390",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://static.idcooling.com/detail/20250512/1_jhjgpw.jpg. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 21965,
+      "expected_sku": "p1:88941841",
+      "expected_name": "Кулер для процессора PCcooler RT720 TC ARGB White",
+      "expected_article": "RT720 TC ARGB WH",
+      "properties": {
+        "component_color": {
+          "value": "Белый",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt720-tc-argb-white/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202511071103586914.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 28175,
+      "expected_sku": "p1:88942805",
+      "expected_name": "Кулер для процессора PCcooler RT620Pro TC ARGB White",
+      "expected_article": "RT620Pro TC ARGB WH",
+      "properties": {
+        "component_color": {
+          "value": "Белый",
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/product/rt620pro-tc-argb-white/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Visually reviewed exact-model official product image: https://cps-website.oss-cn-zhangjiakou.aliyuncs.com/cps-website-pccooler-overseas/media/original_images/pccooler202510220924582084.png. Unambiguous main body colour; RGB glow ignored."
+        }
+      }
+    },
+    {
+      "product_id": 729,
+      "expected_sku": "p1:88933577",
+      "expected_name": "Кулер для процессора PCcooler RZ820 Black, RZ820 BK",
+      "expected_article": "RZ820 BK",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "current_a": 0.48
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/4/202409111633542217.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RZ820 BK: complete official wiring diagram connects both fans through supplied J cable to ONE CPU_FAN. Official exact model table https://www.cpspccooler.com/product/rz820/ specifies 0.18 A middle + 0.30 A front = 0.48 A total. Not two board headers."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/4/202409111633542217.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RZ820 BK complete diagram one external ARGB lead. Exact product page confirms Lighting Connector 5V 3Pin."
+        }
+      }
+    },
+    {
+      "product_id": 3886,
+      "expected_sku": "p1:88946334",
+      "expected_name": "Кулер для процессора PCCooler RZ620 Silver",
+      "expected_article": "RZ620 Silver",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/13/202409111634172375.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RZ620 installation manual: two fans with supplied mode/Y adapter J to one CPU_FAN; four-pin PWM. No USB or separate power shown. Silver per-fan current 0.23 A not transferred to white variant."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "none"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/13/202409111634172375.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RZ620 exact non-ARGB model complete installation wiring contains only supplied fan/mode adapter to CPU_FAN; no lighting leads, display or controller."
+        }
+      }
+    },
+    {
+      "product_id": 23189,
+      "expected_sku": "p1:88926890",
+      "expected_name": "Кулер для процессора PCcooler RZ620 White",
+      "expected_article": "RZ620 WH",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/13/202409111634172375.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RZ620 installation manual: two fans with supplied mode/Y adapter J to one CPU_FAN; four-pin PWM. No USB or separate power shown. Silver per-fan current 0.23 A not transferred to white variant."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "none"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/13/202409111634172375.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RZ620 exact non-ARGB model complete installation wiring contains only supplied fan/mode adapter to CPU_FAN; no lighting leads, display or controller."
+        }
+      }
+    },
+    {
+      "product_id": 19085,
+      "expected_sku": "p1:88933380",
+      "expected_name": "Кулер для процессора PCcooler RT400 Black, RT400 BK",
+      "expected_article": "RT400 BK",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/62/202409111632077383.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact model single supplied fan and official installation CPU_FAN diagram: one 4-pin PWM lead. Digital variants not treated as the non-digital model; no missing USB discarded."
+        }
+      }
+    },
+    {
+      "product_id": 27580,
+      "expected_sku": "p1:88939303",
+      "expected_name": "Кулер для процессора PCcooler RT500 Black, RT500 BK",
+      "expected_article": "RT500 BK",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/54/202409111631512422.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact model single supplied fan and official installation CPU_FAN diagram: one 4-pin PWM lead. Digital variants not treated as the non-digital model; no missing USB discarded."
+        }
+      }
+    },
+    {
+      "product_id": 28156,
+      "expected_sku": "p1:88942810",
+      "expected_name": "Кулер для процессора Noctua NH-U9 DX-4677",
+      "expected_article": "NH-U9 DX-4677",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.noctua.at/en/products/nh-u9-dx-4677/specifications",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact NH-U9 DX-4677: compact single-tower; total height 125 mm; Brown maps to Other. Socket list conservatively limited to supplied LGA4677 kit documented in package/manual; NSPR 118 is not watts."
+        },
+        "cpu_cooler_height_mm": {
+          "value": 125,
+          "expected_before": null,
+          "source_url": "https://www.noctua.at/en/products/nh-u9-dx-4677/specifications",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact NH-U9 DX-4677: compact single-tower; total height 125 mm; Brown maps to Other. Socket list conservatively limited to supplied LGA4677 kit documented in package/manual; NSPR 118 is not watts."
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA4677"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.noctua.at/en/products/nh-u9-dx-4677/specifications",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact NH-U9 DX-4677: compact single-tower; total height 125 mm; Brown maps to Other. Socket list conservatively limited to supplied LGA4677 kit documented in package/manual; NSPR 118 is not watts."
+        },
+        "component_color": {
+          "value": "Другой",
+          "expected_before": null,
+          "source_url": "https://www.noctua.at/en/products/nh-u9-dx-4677/specifications",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact NH-U9 DX-4677: compact single-tower; total height 125 mm; Brown maps to Other. Socket list conservatively limited to supplied LGA4677 kit documented in package/manual; NSPR 118 is not watts."
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://cdn.noctua.at/media/noctua_nh_u9_dx-4677_manual_en.pdf?download=true",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact NH-U9 DX-4677 manual page 1: supplied NA-YC1 Y-cable connects both NF-A9 PWM fans to one CPU header. Current not guessed."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "none"
+          ],
+          "expected_before": null,
+          "source_url": "https://cdn.noctua.at/media/noctua_nh_u9_dx-4677_manual_en.pdf?download=true",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact complete manual describes only two NF-A9 PWM fans and NA-YC1 Y cable. No lighting, display, lighting controller or lighting connection on this unlit model."
+        }
+      }
+    },
+    {
+      "product_id": 8405,
+      "expected_sku": "p1:88945529",
+      "expected_name": "Кулер для процессора Arctic Freezer 4U-M Rev. 2 ACFRE00133B",
+      "expected_article": "ACFRE00133B",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.arctic.de/media/c7/25/19/1750934482/Spec_Sheet_Freezer_4U_M_Rev2_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact SKU datasheet: single tower, Dimensions L x W x H with height 145 mm; explicit platform list. Ampere LGA4926 excluded because it requires optional kit/different SKU. Fan header total not inferred from fan count."
+        },
+        "cpu_cooler_height_mm": {
+          "value": 145,
+          "expected_before": null,
+          "source_url": "https://www.arctic.de/media/c7/25/19/1750934482/Spec_Sheet_Freezer_4U_M_Rev2_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact SKU datasheet: single tower, Dimensions L x W x H with height 145 mm; explicit platform list. Ampere LGA4926 excluded because it requires optional kit/different SKU. Fan header total not inferred from fan count."
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA4189",
+            "LGA4677",
+            "LGA4710",
+            "SP6",
+            "sTR5",
+            "SP3",
+            "TR4",
+            "sTRX4",
+            "sWRX8"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.arctic.de/media/c7/25/19/1750934482/Spec_Sheet_Freezer_4U_M_Rev2_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact SKU datasheet: single tower, Dimensions L x W x H with height 145 mm; explicit platform list. Ampere LGA4926 excluded because it requires optional kit/different SKU. Fan header total not inferred from fan count."
+        }
+      }
+    },
+    {
+      "product_id": 16772,
+      "expected_sku": "p1:88945527",
+      "expected_name": "Кулер для процессора Arctic Freezer 4U-SP5 ACFRE00158A",
+      "expected_article": "ACFRE00158A",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.arctic.de/media/d2/27/24/1731948520/Spec_Sheet_Freezer_4U_SP5_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact SKU datasheet: single tower, Dimensions L x W x H with height 145 mm; explicit platform list. Ampere LGA4926 excluded because it requires optional kit/different SKU. Fan header total not inferred from fan count."
+        },
+        "cpu_cooler_height_mm": {
+          "value": 145,
+          "expected_before": null,
+          "source_url": "https://www.arctic.de/media/d2/27/24/1731948520/Spec_Sheet_Freezer_4U_SP5_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact SKU datasheet: single tower, Dimensions L x W x H with height 145 mm; explicit platform list. Ampere LGA4926 excluded because it requires optional kit/different SKU. Fan header total not inferred from fan count."
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "SP5"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.arctic.de/media/d2/27/24/1731948520/Spec_Sheet_Freezer_4U_SP5_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact SKU datasheet: single tower, Dimensions L x W x H with height 145 mm; explicit platform list. Ampere LGA4926 excluded because it requires optional kit/different SKU. Fan header total not inferred from fan count."
+        }
+      }
+    },
+    {
+      "product_id": 1995,
+      "expected_sku": "p1:88939940",
+      "expected_name": "Кулер для процессора MSI MAG COREFROZR AA13 Black",
+      "expected_article": "MAG COREFROZR AA13",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 152,
+          "expected_before": null,
+          "source_url": "https://pl-store.msi.com/products/mag-corefrozr-aa13",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official MSI store exact model states 152 mm height, cross-checked common AA13 / WHITE official datasheet; not dimension-order guessing."
+        },
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://pl-store.msi.com/products/mag-corefrozr-aa13",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official exact model description explicitly single-tower."
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "current_a": 0.18
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://storage-asset.msi.com/datasheet/air-cooling/global/MAG-COREFROZR-AA13.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Common AA13 / WHITE official datasheet: one fan, PWM mode Yes, PWM cable; fan MAX 0.18 A. Existing ARGB lead is recorded separately."
+        }
+      }
+    },
+    {
+      "product_id": 5033,
+      "expected_sku": "p1:88939939",
+      "expected_name": "Кулер для процессора MSI MAG COREFROZR AA13 White",
+      "expected_article": "MAG COREFROZR AA13 WHITE",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 152,
+          "expected_before": null,
+          "source_url": "https://pl-store.msi.com/pl/collections/seria-creator/products/mag-corefrozr-aa13-white",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official MSI store exact model states 152 mm height, cross-checked common AA13 / WHITE official datasheet; not dimension-order guessing."
+        }
+      }
+    },
+    {
+      "product_id": 12030,
+      "expected_sku": "p1:88945584",
+      "expected_name": "Радиатор Supermicro SNK-P0062P",
+      "expected_article": "SNK-P0062P",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Другое",
+          "expected_before": null,
+          "source_url": "https://store.supermicro.com/us_en/1u-passive-amd-epyc-snk-p0062p.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact SNK-P0062P official store: Passive 1U heatsink, socket OLGA4094 (SP3), supported CPU TDP up to 180 Watts. Passive heatsink has no integrated fan connector; requires proper server chassis airflow, not a self-contained desktop cooling claim."
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "SP3"
+          ],
+          "expected_before": null,
+          "source_url": "https://store.supermicro.com/us_en/1u-passive-amd-epyc-snk-p0062p.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact SNK-P0062P official store: Passive 1U heatsink, socket OLGA4094 (SP3), supported CPU TDP up to 180 Watts. Passive heatsink has no integrated fan connector; requires proper server chassis airflow, not a self-contained desktop cooling claim."
+        },
+        "cpu_cooler_tdp_w": {
+          "value": 180,
+          "expected_before": null,
+          "source_url": "https://store.supermicro.com/us_en/1u-passive-amd-epyc-snk-p0062p.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact SNK-P0062P official store: Passive 1U heatsink, socket OLGA4094 (SP3), supported CPU TDP up to 180 Watts. Passive heatsink has no integrated fan connector; requires proper server chassis airflow, not a self-contained desktop cooling claim."
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            "none"
+          ],
+          "expected_before": null,
+          "source_url": "https://store.supermicro.com/us_en/1u-passive-amd-epyc-snk-p0062p.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact SNK-P0062P official store: Passive 1U heatsink, socket OLGA4094 (SP3), supported CPU TDP up to 180 Watts. Passive heatsink has no integrated fan connector; requires proper server chassis airflow, not a self-contained desktop cooling claim."
+        }
+      }
+    },
+    {
+      "product_id": 16261,
+      "expected_sku": "p1:88938941",
+      "expected_name": "Кулер для процессора Pulser 4PS120",
+      "expected_article": "4PS120",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 180,
+          "expected_before": null,
+          "source_url": "https://pulser.kz/product/sistema-ohlazdenia-pulser-4ps120-194744",
+          "source_kind": "manufacturer_site",
+          "evidence": "Pulser own-brand exact model 4PS120: title explicitly 180W; table black and explicit socket list. Conflicting/unlabelled height and incomplete ARGB pin/count not applied."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://pulser.kz/product/sistema-ohlazdenia-pulser-4ps120-194744",
+          "source_kind": "manufacturer_site",
+          "evidence": "Pulser own-brand exact model 4PS120: title explicitly 180W; table black and explicit socket list. Conflicting/unlabelled height and incomplete ARGB pin/count not applied."
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "LGA1200",
+            "LGA1700",
+            "LGA1851",
+            "AM4",
+            "AM5"
+          ],
+          "expected_before": null,
+          "source_url": "https://pulser.kz/product/sistema-ohlazdenia-pulser-4ps120-194744",
+          "source_kind": "manufacturer_site",
+          "evidence": "Pulser own-brand exact model 4PS120: title explicitly 180W; table black and explicit socket list. Conflicting/unlabelled height and incomplete ARGB pin/count not applied."
+        }
+      }
+    },
+    {
+      "product_id": 25182,
+      "expected_sku": "p1:88938487",
+      "expected_name": "Кулер для процессора Jonsbo CR-1000 V2 PRO ARGB Black",
+      "expected_article": "CR-1000 V2 PRO ARGB Black",
+      "properties": {
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/c9d376c3dfabd21a/cpu-cooler-jonsbo-cr-1000-v2-pro-argb-cr-1000-v2-pro-argb-black/",
+          "source_kind": "manual",
+          "evidence": "Manually reviewed DNS exact CR-1000 V2 PRO ARGB model/MPN; black variant explicitly in heading. Fan 1 / 4-pin PWM / 0.16 A; height 157 mm; TDP 230 W. Decorative overlay ARGB external connection total unconfirmed, not invented."
+        },
+        "cpu_cooler_height_mm": {
+          "value": 157,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/c9d376c3dfabd21a/cpu-cooler-jonsbo-cr-1000-v2-pro-argb-cr-1000-v2-pro-argb-black/",
+          "source_kind": "manual",
+          "evidence": "Manually reviewed DNS exact CR-1000 V2 PRO ARGB model/MPN; black variant explicitly in heading. Fan 1 / 4-pin PWM / 0.16 A; height 157 mm; TDP 230 W. Decorative overlay ARGB external connection total unconfirmed, not invented."
+        },
+        "cpu_cooler_tdp_w": {
+          "value": 230,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/c9d376c3dfabd21a/cpu-cooler-jonsbo-cr-1000-v2-pro-argb-cr-1000-v2-pro-argb-black/",
+          "source_kind": "manual",
+          "evidence": "Manually reviewed DNS exact CR-1000 V2 PRO ARGB model/MPN; black variant explicitly in heading. Fan 1 / 4-pin PWM / 0.16 A; height 157 mm; TDP 230 W. Decorative overlay ARGB external connection total unconfirmed, not invented."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/c9d376c3dfabd21a/cpu-cooler-jonsbo-cr-1000-v2-pro-argb-cr-1000-v2-pro-argb-black/",
+          "source_kind": "manual",
+          "evidence": "Manually reviewed DNS exact CR-1000 V2 PRO ARGB model/MPN; black variant explicitly in heading. Fan 1 / 4-pin PWM / 0.16 A; height 157 mm; TDP 230 W. Decorative overlay ARGB external connection total unconfirmed, not invented."
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "LGA1200",
+            "LGA1700",
+            "AM4",
+            "AM5"
+          ],
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/c9d376c3dfabd21a/cpu-cooler-jonsbo-cr-1000-v2-pro-argb-cr-1000-v2-pro-argb-black/",
+          "source_kind": "manual",
+          "evidence": "Manually reviewed DNS exact CR-1000 V2 PRO ARGB model/MPN; black variant explicitly in heading. Fan 1 / 4-pin PWM / 0.16 A; height 157 mm; TDP 230 W. Decorative overlay ARGB external connection total unconfirmed, not invented."
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "current_a": 0.16
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/c9d376c3dfabd21a/cpu-cooler-jonsbo-cr-1000-v2-pro-argb-cr-1000-v2-pro-argb-black/",
+          "source_kind": "manual",
+          "evidence": "Manually reviewed DNS exact CR-1000 V2 PRO ARGB model/MPN; black variant explicitly in heading. Fan 1 / 4-pin PWM / 0.16 A; height 157 mm; TDP 230 W. Decorative overlay ARGB external connection total unconfirmed, not invented."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1177 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2943,
+      "expected_sku": "p1:88943235",
+      "expected_name": "Корпус Thermaltake View 390 Air CA-11F-00MNWN-00 Future Dusk",
+      "expected_article": "CA-11F-00MNWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 390,
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 2 x 120 mm CT120",
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake variant stock fan layout and mount table. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Front: 3 x 120 mm or 2 x 140 mm or 2 x 200 mm",
+            "Side: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-future-dusk-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MNWN-00. Exact Thermaltake variant stock fan layout and mount table. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 15034,
+      "expected_sku": "p1:88943233",
+      "expected_name": "Корпус Thermaltake View 390 Air CA-11F-00MMWN-00 Butter Caramel",
+      "expected_article": "CA-11F-00MMWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 390,
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake article specification and installation layout. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 2 x 120 mm CT120",
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake variant stock fan layout and mount table. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Front: 3 x 120 mm or 2 x 140 mm or 2 x 200 mm",
+            "Side: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-butter-caramel-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MMWN-00. Exact Thermaltake variant stock fan layout and mount table. Use the GPU clearance with radiator and PSU clearance with 2.5-inch SSD fitted. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12496,
+      "expected_sku": "p1:88943240",
+      "expected_name": "Корпус Thermaltake View 600 TG CA-11H-00FNWN-00 Future Dusk",
+      "expected_article": "CA-11H-00FNWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 480,
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake variant stock fan layout and mount table.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Side: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm",
+            "Bottom: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-600-tg-future-dusk-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FNWN-00. Exact Thermaltake variant stock fan layout and mount table.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 14483,
+      "expected_sku": "p1:88943241",
+      "expected_name": "Корпус Thermaltake View 600 TG CA-11H-00FLWN-00 Mint Strawberry",
+      "expected_article": "CA-11H-00FLWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 480,
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake article specification and installation layout. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake variant stock fan layout and mount table.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Side: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm",
+            "Bottom: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-600-tg-mint-strawberry-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11H-00FLWN-00. Exact Thermaltake variant stock fan layout and mount table.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 13075,
+      "expected_sku": "p1:88923816",
+      "expected_name": "Корпус Thermaltake The Tower 200 CA-1X9-00SCWN-00 Racing Green",
+      "expected_article": "CA-1X9-00SCWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 200,
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 280,
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_preinstalled_fans": {
+          "value": "Top: 1 x 140 mm CT140; Rear: 1 x 140 mm CT140",
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake variant stock fan layout and mount table. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 2 x 120 mm or 2 x 140 mm",
+            "PSU cover: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-200-racing-green-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SCWN-00. Exact Thermaltake variant stock fan layout and mount table. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 14105,
+      "expected_sku": "p1:88923817",
+      "expected_name": "Корпус Thermaltake The Tower 200 CA-1X9-00SBWN-00 Turquoise",
+      "expected_article": "CA-1X9-00SBWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 200,
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 280,
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_preinstalled_fans": {
+          "value": "Top: 1 x 140 mm CT140; Rear: 1 x 140 mm CT140",
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake variant stock fan layout and mount table. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 2 x 120 mm or 2 x 140 mm",
+            "PSU cover: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-200-turquoise-mini-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00SBWN-00. Exact Thermaltake variant stock fan layout and mount table. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 25342,
+      "expected_sku": "p1:88917520",
+      "expected_name": "Корпус Thermaltake The Tower 200 CA-1X9-00S4WN-00 Bumblebee",
+      "expected_article": "CA-1X9-00S4WN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 200,
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 280,
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake article specification and installation layout. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout."
+        },
+        "case_preinstalled_fans": {
+          "value": "Top: 1 x 140 mm CT140; Rear: 1 x 140 mm CT140",
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake variant stock fan layout and mount table. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 2 x 120 mm or 2 x 140 mm",
+            "PSU cover: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/the-tower-200-bumblebee-mini-chassis-ca-1x9-00s4wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S4WN-00. Exact Thermaltake variant stock fan layout and mount table. Keep power cover fitted and use the 280 mm GPU clearance. Extra rear fan mounting depends on drive layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 16146,
+      "expected_sku": "p1:88931433",
+      "expected_name": "Корпус Thermaltake AH T200 CA-1R4-00SBWN-00 Turquoise",
+      "expected_article": "CA-1R4-00SBWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 150,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 320,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake variant stock fan layout and mount table. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake variant stock fan layout and mount table. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 24000,
+      "expected_sku": "p1:88913433",
+      "expected_name": "Корпус Thermaltake AH T200 Turquoise, CA-1R4-00SBWN-00",
+      "expected_article": "CA-1R4-00SBWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 150,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 320,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake article specification and installation layout. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake variant stock fan layout and mount table. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/ah-t200-turquoise-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R4-00SBWN-00. Exact Thermaltake variant stock fan layout and mount table. Exact duplicate Turquoise SKU. Published storage layouts: two 3.5-inch drives or three 2.5-inch SSDs, with 3.5-inch disk height limited to 22 mm. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10617,
+      "expected_sku": "p1:88943219",
+      "expected_name": "Корпус Thermaltake View 270 TG ARGB CA-1Y7-00MAWN-00 Bubble Pink",
+      "expected_article": "CA-1Y7-00MAWN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake article specification and installation layout. Use one fixed SSD as the official page only offers the second SSD in a different configuration."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake article specification and installation layout. Use one fixed SSD as the official page only offers the second SSD in a different configuration."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake article specification and installation layout. Use one fixed SSD as the official page only offers the second SSD in a different configuration."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake article specification and installation layout. Use one fixed SSD as the official page only offers the second SSD in a different configuration."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake article specification and installation layout. Use one fixed SSD as the official page only offers the second SSD in a different configuration."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake article specification and installation layout. Use one fixed SSD as the official page only offers the second SSD in a different configuration."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake article specification and installation layout. Use one fixed SSD as the official page only offers the second SSD in a different configuration."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake article specification and installation layout. Use one fixed SSD as the official page only offers the second SSD in a different configuration."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Lite; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake variant stock fan layout and mount table. Use one fixed SSD as the official page only offers the second SSD in a different configuration. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-270-plus-tg-argb-bubble-pink-mid-tower-chassis-ca-1y7-00mawn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y7-00MAWN-00. Exact Thermaltake variant stock fan layout and mount table. Use one fixed SSD as the official page only offers the second SSD in a different configuration. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1746,
+      "expected_sku": "p1:53566",
+      "expected_name": "Корпус Thermaltake Divider 300 TG CA-1S2-00M6WN-00 Snow",
+      "expected_article": "CA-1S2-00M6WN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 145,
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 360,
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_drive_bays_25": {
+          "value": 7,
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake article specification and installation layout. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm Turbo",
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake variant stock fan layout and mount table. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 1 x 120 mm or 1 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/divider-300-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M6WN-00. Exact Thermaltake variant stock fan layout and mount table. Exact original non-ARGB Divider 300 TG Snow. Keep the drive cage and allow front radiator by using the lower published clearances. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

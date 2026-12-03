@@ -1,0 +1,853 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 581,
+      "expected_sku": "p1:88959339",
+      "expected_name": "Корпус GameMax Infinity Plus White, 9101-0000R0162",
+      "expected_article": "9101-0000R0162",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax manufacturer technical table for this model and color."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax manufacturer technical table for this model and color."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_max_length_mm": {
+          "value": 190,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/upload/file/202406/1719373459768291.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact Infinity Plus installation guide diagram and cable list distinguish one USB 3.0 Type-A plug and one Type-C."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm",
+            "Rear: 2 x 120 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_175/3912.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0162. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10905,
+      "expected_sku": "p1:88931343",
+      "expected_name": "Корпус GameMax Infinity Plus 14100902730 Black",
+      "expected_article": "14100902730",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax manufacturer technical table for this model and color."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax manufacturer technical table for this model and color."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_max_length_mm": {
+          "value": 190,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/upload/file/202406/1719373459768291.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact Infinity Plus installation guide diagram and cable list distinguish one USB 3.0 Type-A plug and one Type-C."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm",
+            "Rear: 2 x 120 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_175/3911.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "14100902730. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 706,
+      "expected_sku": "p1:88959340",
+      "expected_name": "Корпус GameMax HYPE-A White, 9101-0000R0188",
+      "expected_article": "9101-0000R0188",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax manufacturer technical table for this model and color."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 157,
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax manufacturer technical table for this model and color."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax manufacturer technical table for this model and color."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/de/list_265/4350.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0188. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 13177,
+      "expected_sku": "p1:88937739",
+      "expected_name": "Корпус GameMax Hype-A BK 9101-0000R0165 Black",
+      "expected_article": "9101-0000R0165",
+      "properties": {
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://gamemaxpc.com/fr/fr-pc/6484.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0165. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/fr/fr-pc/6484.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0165. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/fr/fr-pc/6484.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0165. GameMax manufacturer technical table for this model and color."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://gamemaxpc.com/fr/fr-pc/6484.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0165. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/fr/fr-pc/6484.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0165. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 934,
+      "expected_sku": "p1:88941986",
+      "expected_name": "Корпус GameMax HYPE-M 9101-0000R0186 White",
+      "expected_article": "9101-0000R0186",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax manufacturer technical table for this model and color."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 157,
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax manufacturer technical table for this model and color."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax manufacturer technical table for this model and color."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_177/3920.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0186. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 21290,
+      "expected_sku": "p1:88941985",
+      "expected_name": "Корпус GameMax HYPE-M 9101-0000R0185 Black",
+      "expected_article": "9101-0000R0185",
+      "properties": {
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://gamemaxpc.com/ru/list_177/3919.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0185. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_177/3919.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0185. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_177/3919.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0185. GameMax manufacturer technical table for this model and color."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://gamemaxpc.com/ru/list_177/3919.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0185. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_177/3919.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0185. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 534,
+      "expected_sku": "p1:88959341",
+      "expected_name": "Корпус GameMax Siege White, 9101-0800R0032",
+      "expected_article": "9101-0800R0032",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax manufacturer technical table for this model and color."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_max_length_mm": {
+          "value": 265,
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax manufacturer technical table for this model and color. Published 265 mm applies without front water cooling."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax manufacturer technical table for this model and color."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1397.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0032. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7465,
+      "expected_sku": "p1:88941994",
+      "expected_name": "Корпус GameMax Siege 9101-0800R0031 Black",
+      "expected_article": "9101-0800R0031",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax manufacturer technical table for this model and color."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax manufacturer technical table for this model and color."
+        },
+        "case_psu_max_length_mm": {
+          "value": 265,
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax manufacturer technical table for this model and color. Published 265 mm applies without front water cooling."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax manufacturer technical table for this model and color."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax manufacturer technical table for this model and color."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/en/x5-mid-tower/3724.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0800R0031. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 21122,
+      "expected_sku": "p1:88941991",
+      "expected_name": "Корпус GameMax Precision 2 1128-8008R0013 White",
+      "expected_article": "1128-8008R0013",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1230.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1128-8008R0013. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1230.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1128-8008R0013. GameMax manufacturer technical table for this model and color."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm; Motherboard tray: COC Turbo",
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1230.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1128-8008R0013. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/x5-mid-tower/1230.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1128-8008R0013. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 21125,
+      "expected_sku": "p1:88941992",
+      "expected_name": "Корпус GameMax Precision 2 1128-8008R0017 Black",
+      "expected_article": "1128-8008R0017",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/de/list_266/4791.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1128-8008R0017. GameMax manufacturer technical table for this model and color."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://gamemaxpc.com/de/list_266/4791.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1128-8008R0017. GameMax manufacturer technical table for this model and color."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm; Motherboard tray: COC Turbo",
+          "source_url": "https://gamemaxpc.com/de/list_266/4791.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1128-8008R0017. GameMax exact variant manufacturer table and included fan layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/de/list_266/4791.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1128-8008R0017. GameMax exact variant manufacturer table and included fan layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

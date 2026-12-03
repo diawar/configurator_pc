@@ -1,0 +1,250 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 266,
+      "expected_article": "PRO B760M-A WIFI",
+      "expected_name": "Материнская плата MSI Pro B760M-A WiFi",
+      "expected_sku": "p1:88911597",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROB760M-AWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760M-A WIFI, MSI exact board manual and component-side layout. Exact DDR5 variant. JUSB1/2 USB 2.0, JUSB3/4 USB 5 Gbps and JUSB5 front panel 5 Gbps Type-C. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROB760M-AWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760M-A WIFI, MSI exact board manual and component-side layout. Exact DDR5 variant. JUSB1/2 USB 2.0, JUSB3/4 USB 5 Gbps and JUSB5 front panel 5 Gbps Type-C. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 1348,
+      "expected_article": "B850M GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI B850M GAMING PLUS WIFI",
+      "expected_sku": "p1:88938046",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/B850MGAMINGPLUSWIFI_Japanese.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING PLUS WIFI, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3 USB 5 Gbps and JUSBC1 front panel 10 Gbps Type-C. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/B850MGAMINGPLUSWIFI_Japanese.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M GAMING PLUS WIFI, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3 USB 5 Gbps and JUSBC1 front panel 10 Gbps Type-C. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 1703,
+      "expected_article": "Z790 GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI Z790 GAMING PLUS WIFI",
+      "expected_sku": "p1:88914673",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/Z790GAMINGPLUSWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z790 GAMING PLUS WIFI, MSI exact board manual and component-side layout. Exact Z790 GAMING PLUS WIFI layout from manufacturer-authored https://www.manualslib.com/manual/3281083/Msi-Z790-Gaming-Plus-Wifi.html. MSI specifications list 4 USB 2.0, 4 USB 5 Gbps and 1 USB 10 Gbps Type-C front ports. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/Z790GAMINGPLUSWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z790 GAMING PLUS WIFI, MSI exact board manual and component-side layout. Exact Z790 GAMING PLUS WIFI layout from manufacturer-authored https://www.manualslib.com/manual/3281083/Msi-Z790-Gaming-Plus-Wifi.html. MSI specifications list 4 USB 2.0, 4 USB 5 Gbps and 1 USB 10 Gbps Type-C front ports. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 2798,
+      "expected_article": "B860M GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI B860M GAMING PLUS WIFI",
+      "expected_sku": "p1:88935152",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B860MGAMINGPLUSWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M GAMING PLUS WIFI, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3/4 USB 5 Gbps and JUSBC1 front panel 10 Gbps Type-C. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B860MGAMINGPLUSWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M GAMING PLUS WIFI, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3/4 USB 5 Gbps and JUSBC1 front panel 10 Gbps Type-C. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 3628,
+      "expected_article": "MAG B760 TOMAHAWK WIFI",
+      "expected_name": "Материнская плата MSI MAG B760 TOMAHAWK WIFI",
+      "expected_sku": "p1:60679",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B760 TOMAHAWK WIFI, MSI exact board manual and component-side layout. Exact DDR5 MSI manual at https://www.manualslib.com/products/Msi-Mag-B760-Tomahawk-Wifi-13293839.html, Overview of Components and JUSB1/2 USB 2.0, JUSB3 USB 5 Gbps, JUSB4 front Type-C 10 Gbps. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B760 TOMAHAWK WIFI, MSI exact board manual and component-side layout. Exact DDR5 MSI manual at https://www.manualslib.com/products/Msi-Mag-B760-Tomahawk-Wifi-13293839.html, Overview of Components and JUSB1/2 USB 2.0, JUSB3 USB 5 Gbps, JUSB4 front Type-C 10 Gbps. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 4001,
+      "expected_article": "Z890 GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI Z890 GAMING PLUS WIFI",
+      "expected_sku": "p1:88932846",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/Z890GAMINGPLUSWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 GAMING PLUS WIFI, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3/4 USB 5 Gbps and JUSBC1 front panel 20 Gbps Type-C. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/Z890GAMINGPLUSWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 GAMING PLUS WIFI, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3/4 USB 5 Gbps and JUSBC1 front panel 20 Gbps Type-C. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 5031,
+      "expected_article": "B840M GAMING PLUS WIFI6E",
+      "expected_name": "Материнская плата MSI B840M GAMING PLUS WIFI6E",
+      "expected_sku": "p1:88938045",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/B840MGAMINGPLUSWIFI6E_German.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M GAMING PLUS WIFI6E, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3 USB 5 Gbps and JUSBC1 front panel 5 Gbps Type-C. English manual https://manuals.plus/m/ecad13bee1fe75fa8f4e3f0804b44de760c1a29db85277ed9d58272d5e4dff1f shows one 8-pin CPU_PWR1 and separate PCIE_PWR1. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/B840MGAMINGPLUSWIFI6E_German.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M GAMING PLUS WIFI6E, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3 USB 5 Gbps and JUSBC1 front panel 5 Gbps Type-C. English manual https://manuals.plus/m/ecad13bee1fe75fa8f4e3f0804b44de760c1a29db85277ed9d58272d5e4dff1f shows one 8-pin CPU_PWR1 and separate PCIE_PWR1. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/B840MGAMINGPLUSWIFI6E_German.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M GAMING PLUS WIFI6E, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3 USB 5 Gbps and JUSBC1 front panel 5 Gbps Type-C. English manual https://manuals.plus/m/ecad13bee1fe75fa8f4e3f0804b44de760c1a29db85277ed9d58272d5e4dff1f shows one 8-pin CPU_PWR1 and separate PCIE_PWR1. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 17461,
+      "expected_article": "B760M GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI B760M Gaming Plus WiFi",
+      "expected_sku": "p1:88921911",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B760MGAMINGPLUSWIFI_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING PLUS WIFI, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3/4 USB 5 Gbps and JUSB5 front panel 5 Gbps Type-C. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B760MGAMINGPLUSWIFI_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M GAMING PLUS WIFI, MSI exact board manual and component-side layout. JUSB1/2 USB 2.0, JUSB3/4 USB 5 Gbps and JUSB5 front panel 5 Gbps Type-C. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 19582,
+      "expected_article": "B760 GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI B760 Gaming Plus WiFi DDR5",
+      "expected_sku": "p1:88911692",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B760GAMINGPLUSWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 GAMING PLUS WIFI, MSI exact board manual and component-side layout. Exact DDR5 variant. JUSB3/4 USB 2.0, JUSB2 USB 5 Gbps and JUSB1 front panel 5 Gbps Type-C. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B760GAMINGPLUSWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 GAMING PLUS WIFI, MSI exact board manual and component-side layout. Exact DDR5 variant. JUSB3/4 USB 2.0, JUSB2 USB 5 Gbps and JUSB1 front panel 5 Gbps Type-C. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1110,
+      "expected_article": "W790 AI TOP",
+      "expected_name": "Материнская плата Gigabyte W790 AI TOP",
+      "expected_sku": "p1:88934287",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_w790-ai-top_102_c.pdf?v=b685cc495ab8365d378e3accc8802e88",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "W790 AI TOP, Exact W790 AI TOP manual board layout with ATX, F_PANEL and USB headers on the component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 1410,
+      "expected_article": "B550M K",
+      "expected_name": "Материнская плата Gigabyte B550M K",
+      "expected_sku": "p1:60426",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550m-k_e_1001.pdf?v=87bba5603e0f20b147063e0eea0c7e40",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550M K, Exact B550M K manual, layout, storage and complete internal connector inventory. GIGABYTE Rev. 1.0 specifications agree. lighting_headers: ['none']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550m-k_e_1001.pdf?v=87bba5603e0f20b147063e0eea0c7e40",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550M K, Exact B550M K manual, layout, storage and complete internal connector inventory. GIGABYTE Rev. 1.0 specifications agree. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280 SATA or PCIe 4.0 x4/x2 with supported Ryzen 5000/3000; SATA or PCIe 3.0 x4/x2 with Ryzen G-Series",
+            "M2B_SB: 2280 PCIe 3.0 x2 (NVMe only)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550m-k_e_1001.pdf?v=87bba5603e0f20b147063e0eea0c7e40",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550M K, Exact B550M K manual, layout, storage and complete internal connector inventory. GIGABYTE Rev. 1.0 specifications agree. m2_interfaces: ['M2A_CPU: 2280 SATA or PCIe 4.0 x4/x2 with supported Ryzen 5000/3000; SATA or PCIe 3.0 x4/x2 with Ryzen G-Series', 'M2B_SB: 2280 PCIe 3.0 x2 (NVMe only)']."
+        }
+      }
+    },
+    {
+      "product_id": 4052,
+      "expected_article": "B760 DS3H DDR4",
+      "expected_name": "Материнская плата Gigabyte B760 DS3H DDR4",
+      "expected_sku": "p1:59049",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "2 x LED_C1/2 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1206_c.pdf?v=170de66daf73a833c461497980e7a7f0",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR4, Shared GIGABYTE manual identifies B760 DS3H DDR4 and shows four DIMM slots and component-side connectors. Rev. 1.0 and 1.1 exact specifications identify two ARGB and two RGB strip headers. lighting_headers: ['2 x 3-pin 5V ARGB', '2 x LED_C1/2 4-pin 12V RGB']."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1206_c.pdf?v=170de66daf73a833c461497980e7a7f0",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR4, Shared GIGABYTE manual identifies B760 DS3H DDR4 and shows four DIMM slots and component-side connectors. Rev. 1.0 and 1.1 exact specifications identify two ARGB and two RGB strip headers. memory_slots: 4."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1206_c.pdf?v=170de66daf73a833c461497980e7a7f0",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR4, Shared GIGABYTE manual identifies B760 DS3H DDR4 and shows four DIMM slots and component-side connectors. Rev. 1.0 and 1.1 exact specifications identify two ARGB and two RGB strip headers. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 6368,
+      "expected_article": "B550M AORUS ELITE",
+      "expected_name": "Материнская плата Gigabyte B550M AORUS ELITE",
+      "expected_sku": "p1:50489",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "2 x LED_C1/2 4-pin 12V RGB",
+            "1 x LED_CPU 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550m-aorus-elite_e_1201.pdf?v=233c964231b9890fcce0a3356c5bf6f3",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550M AORUS ELITE, Exact non-AX B550M AORUS ELITE manual layout, product specs and internal connector sections 5–9. Rev. 1.5 specifications retain both storage interfaces and LED counts. lighting_headers: ['2 x 3-pin 5V ARGB', '2 x LED_C1/2 4-pin 12V RGB', '1 x LED_CPU 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550m-aorus-elite_e_1201.pdf?v=233c964231b9890fcce0a3356c5bf6f3",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550M AORUS ELITE, Exact non-AX B550M AORUS ELITE manual layout, product specs and internal connector sections 5–9. Rev. 1.5 specifications retain both storage interfaces and LED counts. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2242/2260/2280/22110 SATA or PCIe 4.0 x4/x2 with supported Ryzen 5000/3000; SATA or PCIe 3.0 x4/x2 with Ryzen G-Series",
+            "M2B_SB: 2242/2260/2280 SATA or PCIe 3.0 x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550m-aorus-elite_e_1201.pdf?v=233c964231b9890fcce0a3356c5bf6f3",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550M AORUS ELITE, Exact non-AX B550M AORUS ELITE manual layout, product specs and internal connector sections 5–9. Rev. 1.5 specifications retain both storage interfaces and LED counts. m2_interfaces: ['M2A_CPU: 2242/2260/2280/22110 SATA or PCIe 4.0 x4/x2 with supported Ryzen 5000/3000; SATA or PCIe 3.0 x4/x2 with Ryzen G-Series', 'M2B_SB: 2242/2260/2280 SATA or PCIe 3.0 x2']."
+        }
+      }
+    },
+    {
+      "product_id": 7650,
+      "expected_article": "B850M EAGLE WIFI7",
+      "expected_name": "Материнская плата Gigabyte B850M EAGLE WIFI7",
+      "expected_sku": "p1:88943066",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_b850m-eagle-wifi7_1001_sc.pdf?v=0e737259404ec6fbead025cfd037b657",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M EAGLE WIFI7, Manual sections 1-1, 2-2 and internal connector 11 confirm the component-side layout and two NVMe-only sockets with CPU-dependent modes. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000",
+            "M2B_CPU: 2280/22110, PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at PCIe 4.0 x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_b850m-eagle-wifi7_1001_sc.pdf?v=0e737259404ec6fbead025cfd037b657",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M EAGLE WIFI7, Manual sections 1-1, 2-2 and internal connector 11 confirm the component-side layout and two NVMe-only sockets with CPU-dependent modes. m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110, PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000', 'M2B_CPU: 2280/22110, PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at PCIe 4.0 x2']."
+        }
+      }
+    },
+    {
+      "product_id": 10109,
+      "expected_article": "B760 GAMING X DDR4",
+      "expected_name": "Материнская плата Gigabyte B760 GAMING X DDR4",
+      "expected_sku": "p1:88948365",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "2 x LED_C1/2 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_sc.pdf?v=ed782050e995b4da363fe0abdcb717da",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 GAMING X DDR4, GIGABYTE manual diagram specifically labels B760 GAMING X DDR4, DDR4_A1/A2/B1/B2 and component-side internal headers. Exact Rev. 1.0 specification agrees on LED header counts. lighting_headers: ['2 x 3-pin 5V ARGB', '2 x LED_C1/2 4-pin 12V RGB']."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_sc.pdf?v=ed782050e995b4da363fe0abdcb717da",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 GAMING X DDR4, GIGABYTE manual diagram specifically labels B760 GAMING X DDR4, DDR4_A1/A2/B1/B2 and component-side internal headers. Exact Rev. 1.0 specification agrees on LED header counts. memory_slots: 4."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_sc.pdf?v=ed782050e995b4da363fe0abdcb717da",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 GAMING X DDR4, GIGABYTE manual diagram specifically labels B760 GAMING X DDR4, DDR4_A1/A2/B1/B2 and component-side internal headers. Exact Rev. 1.0 specification agrees on LED header counts. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 11048,
+      "expected_article": "B760M H DDR4",
+      "expected_name": "Материнская плата Gigabyte B760M H DDR4",
+      "expected_sku": "p1:88889690",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ddr4-series_1003_e.pdf?v=8500275e7ca22784a493390cefb21379",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M H DDR4, Manual identifies exact H DDR4 model in the layout diagram. Internal connectors section 5 specifies LED_C only, with 12V/G/R/B pinout. lighting_headers: ['1 x LED_C 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760m-ddr4-series_1003_e.pdf?v=8500275e7ca22784a493390cefb21379",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M H DDR4, Manual identifies exact H DDR4 model in the layout diagram. Internal connectors section 5 specifies LED_C only, with 12V/G/R/B pinout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 12493,
+      "expected_article": "MS-Challenger B650M WIFI ICE",
+      "expected_name": "Материнская плата MaxSun Challenger B650M WIFI ICE, MS-Challenger B650M WIFI ICE",
+      "expected_sku": "p1:88936430",
+      "properties": {
+        "motherboard_chipset": {
+          "value": "AMD B650",
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. chipset: AMD B650."
+        },
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. socket: AM5."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. form_factor: Micro-ATX."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. max_memory_gb: 64."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. m2_slots: 1."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/tr/products/challenger-b650m-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M WIFI ICE, MAXSUN product specifications and exact ICE manufacturer manual https://manuals.plus/m/60ac1159e39dc48c7dbb4eca7d8b372d7f4342a6532d4622f7cfdab29ceae9e9 sections 1 and 2.1. Manual shows component-side connector layout and two DIMMs up to 64 GB. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 15056,
+      "expected_article": "H810M GAMING WIFI6",
+      "expected_name": "Материнская плата Gigabyte H810M GAMING WIFI6",
+      "expected_sku": "p1:88936322",
+      "properties": {
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-gaming-wf6_1002_e.pdf?v=3427fbc2c73ca00e987dbf9038753672",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M GAMING WIFI6, Exact non-GEN5 board manual shows one M2N_SB storage socket, separate M.2 Wi-Fi module, and component-side internal connectors. m2_slots: 1."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h810m-gaming-wf6_1002_e.pdf?v=3427fbc2c73ca00e987dbf9038753672",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H810M GAMING WIFI6, Exact non-GEN5 board manual shows one M2N_SB storage socket, separate M.2 Wi-Fi module, and component-side internal connectors. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 28023,
+      "expected_article": "B840M D3HP",
+      "expected_name": "Материнская плата Gigabyte B840M D3HP",
+      "expected_sku": "p1:88942870",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b840m-d3hp-wifi6e_1001_e.pdf?v=d8ad2e12b99df13e949ebdffde26ae5a",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M D3HP, GIGABYTE shared manual includes the non-WiFi B840M D3HP. Component-side internal connectors and both NVMe storage sockets match https://www.gigabyte.com/eu/Motherboard/B840M-D3HP/sp. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580 PCIe 4.0 x4/x2",
+            "M2B_CPU: 2280 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at PCIe 4.0 x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b840m-d3hp-wifi6e_1001_e.pdf?v=d8ad2e12b99df13e949ebdffde26ae5a",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B840M D3HP, GIGABYTE shared manual includes the non-WiFi B840M D3HP. Component-side internal connectors and both NVMe storage sockets match https://www.gigabyte.com/eu/Motherboard/B840M-D3HP/sp. m2_interfaces: ['M2A_CPU: 2280/2580 PCIe 4.0 x4/x2', 'M2B_CPU: 2280 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at PCIe 4.0 x2']."
+        }
+      }
+    }
+  ]
+}

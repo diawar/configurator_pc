@@ -1,0 +1,137 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 5313,
+      "expected_sku": "p1:88932845",
+      "expected_name": "Корпус MSI MAG Forge M100R White",
+      "expected_article": "MAG FORGE M100R WHITE",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/case/MAGFORGEM100R_M100A.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG FORGE M100R WHITE. MAG FORGE M100R/M100A user guide, Clearance row explicitly identifies ATX."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://download.msi.com/archive/mnu_exe/case/MAGFORGEM100R_M100A.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": null,
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-msi-mag-forge-m100r-white/",
+            "source_kind": "retailer_site",
+            "value_number": "300.00",
+            "updated_at": "2026-11-18T01:25:40.032984+00:00"
+          },
+          "evidence": "MAG FORGE M100R WHITE. Use the manual clearance with the 3.5-inch tray retained; 300 mm requires removing it.",
+          "reviewed_forge_psu_clearance": true
+        }
+      }
+    },
+    {
+      "product_id": 23831,
+      "expected_sku": "p1:88914780",
+      "expected_name": "Корпус MSI MAG Forge M100R Black",
+      "expected_article": "MAG FORGE M100R",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/case/MAGFORGEM100R_M100A.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG FORGE M100R. MAG FORGE M100R/M100A user guide, Clearance row explicitly identifies ATX."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://download.msi.com/archive/mnu_exe/case/MAGFORGEM100R_M100A.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": null,
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-msi-mag-forge-m100r-black/",
+            "source_kind": "retailer_site",
+            "value_number": "300.00",
+            "updated_at": "2026-11-18T01:25:43.064388+00:00"
+          },
+          "evidence": "MAG FORGE M100R. Use the manual clearance with the 3.5-inch tray retained; 300 mm requires removing it.",
+          "reviewed_forge_psu_clearance": true
+        }
+      }
+    },
+    {
+      "product_id": 732,
+      "expected_sku": "p1:55626",
+      "expected_name": "Корпус Thermaltake The Tower 100 CA-1R3-00S1WN-00 Black",
+      "expected_article": "CA-1R3-00S1WN-00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://expo.thermaltake.com/2022jan/images/expo_dm/chassis_dm.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1R3-00S1WN-00. The Tower 100 Collection exact color specifications identify two dedicated 2.5-inch positions on the side bracket."
+        }
+      }
+    },
+    {
+      "product_id": 21530,
+      "expected_sku": "p1:55628",
+      "expected_name": "Корпус Thermaltake The Tower 100 CA-1R3-00SBWN-00 Turquoise",
+      "expected_article": "CA-1R3-00SBWN-00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://expo.thermaltake.com/2022jan/images/expo_dm/chassis_dm.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1R3-00SBWN-00. The Tower 100 Collection exact color specifications identify two dedicated 2.5-inch positions on the side bracket."
+        }
+      }
+    },
+    {
+      "product_id": 21531,
+      "expected_sku": "p1:55627",
+      "expected_name": "Корпус Thermaltake The Tower 100 CA-1R3-00S6WN-00 Snow",
+      "expected_article": "CA-1R3-00S6WN-00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://expo.thermaltake.com/2022jan/images/expo_dm/chassis_dm.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1R3-00S6WN-00. The Tower 100 Collection exact color specifications identify two dedicated 2.5-inch positions on the side bracket."
+        }
+      }
+    },
+    {
+      "product_id": 11204,
+      "expected_sku": "p1:88931339",
+      "expected_name": "Корпус ADATA XPG Starker Air STARKERAIR-WHCWW White",
+      "expected_article": "STARKERAIR-WHCWW",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Front: 2 x 120 mm",
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://webapi3.adata.com/storage/downloadfile/xpg_starker_air_ww_qsg.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "STARKERAIR-WHCWW. The STARKER AIR manual shows one front and one rear 120 mm fan supplied. Leave the factory fan in place and count only safe additional 120 mm sizes in front."
+        }
+      }
+    }
+  ]
+}

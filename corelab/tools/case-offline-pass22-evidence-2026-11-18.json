@@ -1,0 +1,571 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 19759,
+      "expected_sku": "p1:88947594",
+      "expected_name": "Корпус MSI MAG PANO M100R PZ White",
+      "expected_article": "MAG PANO M100R PZ WHITE",
+      "properties": {
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/my/MAG-PANO-M100R-PZ.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M100R PZ WHITE. Exact MAG PANO M100R PZ black/white uses one shared combo tray."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/my/MAG-PANO-M100R-PZ.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M100R PZ WHITE. Exact MSI engineering datasheet Power Supply row lists ATX."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/my/MAG-PANO-M100R-PZ.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M100R PZ WHITE. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        }
+      }
+    },
+    {
+      "product_id": 24800,
+      "expected_sku": "p1:88927898",
+      "expected_name": "Корпус MSI MAG Pano M100R PZ Black",
+      "expected_article": "MAG PANO M100R PZ",
+      "properties": {
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/my/MAG-PANO-M100R-PZ.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M100R PZ. Exact MAG PANO M100R PZ black/white uses one shared combo tray."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/my/MAG-PANO-M100R-PZ.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M100R PZ. Exact MSI engineering datasheet Power Supply row lists ATX."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/my/MAG-PANO-M100R-PZ.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M100R PZ. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/my/MAG-PANO-M100R-PZ.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG PANO M100R PZ. Exact M100R PZ Micro-ATX back-connect and ordinary Micro-ATX and Mini-ITX."
+        }
+      }
+    },
+    {
+      "product_id": 3602,
+      "expected_sku": "p1:88936157",
+      "expected_name": "Корпус MSI MAG PANO 100R PZ Black",
+      "expected_article": "MAG PANO 100R PZ",
+      "properties": {
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ. Exact MAG PANO 100R PZ black/white: two combo trays support two 3.5-inch drives."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ. Exact MAG PANO 100R PZ technical table Power Supply Support lists ATX."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ. Exact model table explicitly distinguishes regular ATX/Micro-ATX/Mini-ITX and back-connect ATX/Micro-ATX."
+        }
+      }
+    },
+    {
+      "product_id": 18843,
+      "expected_sku": "p1:88947592",
+      "expected_name": "Корпус MSI MAG PANO 100R PZ White",
+      "expected_article": "MAG PANO 100R PZ WHITE",
+      "properties": {
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ WHITE. Exact MAG PANO 100R PZ black/white: two combo trays support two 3.5-inch drives."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ WHITE. Exact MAG PANO 100R PZ technical table Power Supply Support lists ATX."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ WHITE. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ WHITE. Exact model table explicitly distinguishes regular ATX/Micro-ATX/Mini-ITX and back-connect ATX/Micro-ATX."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm or 2 x 160 mm"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-PANO-100R-PZ/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG PANO 100R PZ WHITE. Exact MAG PANO 100R PZ White; side and rear occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5313,
+      "expected_sku": "p1:88932845",
+      "expected_name": "Корпус MSI MAG Forge M100R White",
+      "expected_article": "MAG FORGE M100R WHITE",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/tw/MAG-FORGE-M100R.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG FORGE M100R WHITE. Exact M100R Black/White: two dedicated 2.5-inch locations and one shared."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/tw/MAG-FORGE-M100R.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG FORGE M100R WHITE. Exact M100R Black/White: one dedicated 3.5-inch location and one shared."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/tw/MAG-FORGE-M100R.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG FORGE M100R WHITE. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        }
+      }
+    },
+    {
+      "product_id": 23831,
+      "expected_sku": "p1:88914780",
+      "expected_name": "Корпус MSI MAG Forge M100R Black",
+      "expected_article": "MAG FORGE M100R",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/tw/MAG-FORGE-M100R.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG FORGE M100R. Exact M100R Black/White: two dedicated 2.5-inch locations and one shared."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/tw/MAG-FORGE-M100R.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG FORGE M100R. Exact M100R Black/White: one dedicated 3.5-inch location and one shared."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/tw/MAG-FORGE-M100R.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG FORGE M100R. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        }
+      }
+    },
+    {
+      "product_id": 9612,
+      "expected_sku": "p1:88947595",
+      "expected_name": "Корпус MSI MAG FORGE 120A AIRFLOW Black",
+      "expected_article": "MAG FORGE 120A AIRFLOW",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 5,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-120A-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 120A AIRFLOW. Exact MAG FORGE 120A specification identifies three fixed 2.5-inch mounts and two combo 2.5/3.5-inch mounts."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-120A-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 120A AIRFLOW. Exact MAG FORGE 120A lists two 2.5/3.5 combo mounts as confirmed by the installation guide."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-120A-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 120A AIRFLOW. Exact MSI Power Supply Support row."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-120A-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 120A AIRFLOW. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        }
+      }
+    },
+    {
+      "product_id": 10806,
+      "expected_sku": "p1:88936160",
+      "expected_name": "Корпус MSI MAG FORGE 320R AIRFLOW White",
+      "expected_article": "MAG FORGE 320R AIRFLOW WHITE",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://uk-store.msi.com/products/mag-forge-320r-airflow-white-1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 320R AIRFLOW WHITE. Exact MAG FORGE 320R AIRFLOW: one dedicated SSD and two combo mounts, per MSI 320R installation manual and specifications."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://uk-store.msi.com/products/mag-forge-320r-airflow-white-1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 320R AIRFLOW WHITE. Exact MAG FORGE 320R AIRFLOW: two combo 2.5/3.5-inch mounts."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://uk-store.msi.com/products/mag-forge-320r-airflow-white-1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 320R AIRFLOW WHITE. Exact variant Power Supply specification lists ATX."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://uk-store.msi.com/products/mag-forge-320r-airflow-white-1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 320R AIRFLOW WHITE. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        }
+      }
+    },
+    {
+      "product_id": 13329,
+      "expected_sku": "p1:88947596",
+      "expected_name": "Корпус MSI MAG FORGE 320R AIRFLOW Black",
+      "expected_article": "MAG FORGE 320R AIRFLOW",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-320R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 320R AIRFLOW. Exact MAG FORGE 320R AIRFLOW: one dedicated SSD and two combo mounts, per MSI 320R installation manual and specifications."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-320R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 320R AIRFLOW. Exact MAG FORGE 320R AIRFLOW: two combo 2.5/3.5-inch mounts."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-320R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 320R AIRFLOW. Exact variant Power Supply specification lists ATX."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.msi.com/PC-Case/MAG-FORGE-320R-AIRFLOW/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG FORGE 320R AIRFLOW. Official diagrams identify dual 2.5/3.5-inch physical locations."
+        }
+      }
+    },
+    {
+      "product_id": 13289,
+      "expected_sku": "p1:88927997",
+      "expected_name": "Корпус Lian Li A3-mATX G99.A3W.00 White",
+      "expected_article": "G99.A3W.00",
+      "properties": {
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W.00. Exact mesh A3-mATX variant official storage table shows one bottom combination HDD/SSD location."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX",
+            "SFX-L"
+          ],
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W.00. Exact A3-mATX published Power Supply Support."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W.00. Exact A3-mATX. Use the rear and common upper fan positions; front PSU, optional side mount, storage and GPU width can occupy the rest. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 1 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W.00. Exact A3-mATX. Use the rear and common upper fan positions; front PSU, optional side mount, storage and GPU width can occupy the rest. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 24457,
+      "expected_sku": "p1:88927998",
+      "expected_name": "Корпус Lian Li A3-mATX G99.A3X.00 Black",
+      "expected_article": "G99.A3X.00",
+      "properties": {
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3X.00. Exact mesh A3-mATX variant official storage table shows one bottom combination HDD/SSD location."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX",
+            "SFX-L"
+          ],
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3X.00. Exact A3-mATX published Power Supply Support."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3X.00. Exact A3-mATX. Use the rear and common upper fan positions; front PSU, optional side mount, storage and GPU width can occupy the rest. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 1 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3X.00. Exact A3-mATX. Use the rear and common upper fan positions; front PSU, optional side mount, storage and GPU width can occupy the rest. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 11625,
+      "expected_sku": "p1:88949771",
+      "expected_name": "Корпус Lian Li Vector V150INF G99.V150INFX.10R Black",
+      "expected_article": "G99.V150INFX.10R",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/vector-v150inf/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V150INFX.10R. Exact V150INFX standard USB pair and separate USB-C from the Front I/O and model table."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v150inf/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V150INFX.10R. Exact V150INFX. Side and bottom share space with the declared drive locations, so only top is guaranteed with storage installed. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v150inf/",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/e43ae3401c45d582/pc-case-lian-li-v150inf-g99v150infx10r-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:42.215082+00:00"
+          },
+          "evidence": "G99.V150INFX.10R. Exact manufacturer Motherboard Support row confirms Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 25416,
+      "expected_sku": "p1:88941193",
+      "expected_name": "Корпус Lian Li Vector V100W G99.V100W.01 White",
+      "expected_article": "G99.V100W.01",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100W.01. Exact V100W non-R in power supply clearance table."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100W.01. Exact V100W non-R regular and back-connect motherboard forms are specified."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100W.01. Exact V100W non-R bare configuration. Bottom shares space with the dedicated 3.5-inch HDD position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100W.01. Exact V100W non-R bare configuration. Bottom shares space with the dedicated 3.5-inch HDD position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26485,
+      "expected_sku": "p1:52670",
+      "expected_name": "Корпус be quiet! Pure Base 500 BG035 White",
+      "expected_article": "BG035",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/1721",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BG035. Exact BG035 manufacturer PSU form factor."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/1721",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BG035. Exact BG035 with both stock 140 mm fans retained. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

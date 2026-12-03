@@ -1,0 +1,6 @@
+services:
+  backend:
+    environment:
+      APP_ENV: windows_private
+      ADMIN_MFA_REQUIRED: "false"
+      CORELAB_ADMIN_ORIGIN: "${CORELAB_ADMIN_ORIGIN:?Set the internal HTTPS address for CoreLab}"

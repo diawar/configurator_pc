@@ -1,0 +1,327 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 63,
+      "expected_article": "MS-Terminator B760M D4 V2",
+      "expected_name": "Материнская плата MaxSun Terminator B760M D4 V2, MS-Terminator B760M D4 V2",
+      "expected_sku": "p1:88946347",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.maxsun.com.cn:8443/mb/bios/MS-TerminatorB760MD4V2/MS-TerminatorB760MD4V2_G.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MS-Terminator B760M D4 V2, Exact V2 guide lists component-side chassis headers, corroborated by the exact official product gallery https://www.maxsun.com.cn/2026/0807/6940.html. No claim made about whether the auxiliary 4-pin EPS is required. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 6387,
+      "expected_article": "Challenger B760M D5",
+      "expected_name": "Материнская плата MaxSun Challenger B760M D5",
+      "expected_sku": "p1:88926013",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2023/0928/6065.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B760M D5, Exact wired MS-Challenger B760M D5, product specifications name one 8-pin CPU connector as well as one paired USB 2.0 and one paired USB 5 Gbps internal header. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2023/0928/6065.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B760M D5, Exact wired MS-Challenger B760M D5, product specifications name one 8-pin CPU connector as well as one paired USB 2.0 and one paired USB 5 Gbps internal header. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        }
+      }
+    },
+    {
+      "product_id": 10426,
+      "expected_article": "MS-Challenger H610M",
+      "expected_name": "Материнская плата MaxSun Challenger H610M, MS-Challenger H610M",
+      "expected_sku": "p1:88889696",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/challenger-h610m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact-model manufacturer component-side product photograph and internal inventory show conventional case connections. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 11016,
+      "expected_article": "MS-Challenger H610M-R",
+      "expected_name": "Материнская плата MaxSun Challenger H610M-R, MS-Challenger H610M-R",
+      "expected_sku": "p1:88889695",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.maxsun.com.cn:8443/mb/bios/MS-CHALLENGERH610M-R/MS-CHALLENGERH610MR.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M-R, Exact original H610M-R (March 2023 A0 guide, without V2 suffix). Storage, USB and complete In-board sockets table pp. 3–4. The chassis connectors in the internal inventory are conventional and no RGB/ARGB headers are listed. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.maxsun.com.cn:8443/mb/bios/MS-CHALLENGERH610M-R/MS-CHALLENGERH610MR.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M-R, Exact original H610M-R (March 2023 A0 guide, without V2 suffix). Storage, USB and complete In-board sockets table pp. 3–4. The chassis connectors in the internal inventory are conventional and no RGB/ARGB headers are listed. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://download.maxsun.com.cn:8443/mb/bios/MS-CHALLENGERH610M-R/MS-CHALLENGERH610MR.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M-R, Exact original H610M-R (March 2023 A0 guide, without V2 suffix). Storage, USB and complete In-board sockets table pp. 3–4. The chassis connectors in the internal inventory are conventional and no RGB/ARGB headers are listed. lighting_headers: ['none']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2242/2280 PCIe 3.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://download.maxsun.com.cn:8443/mb/bios/MS-CHALLENGERH610M-R/MS-CHALLENGERH610MR.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M-R, Exact original H610M-R (March 2023 A0 guide, without V2 suffix). Storage, USB and complete In-board sockets table pp. 3–4. The chassis connectors in the internal inventory are conventional and no RGB/ARGB headers are listed. m2_interfaces: ['M.2 Key M: 2242/2280 PCIe 3.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.maxsun.com.cn:8443/mb/bios/MS-CHALLENGERH610M-R/MS-CHALLENGERH610MR.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M-R, Exact original H610M-R (March 2023 A0 guide, without V2 suffix). Storage, USB and complete In-board sockets table pp. 3–4. The chassis connectors in the internal inventory are conventional and no RGB/ARGB headers are listed. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 14116,
+      "expected_article": "MS-B760M Gaming WiFi Gank V2",
+      "expected_name": "Материнская плата MaxSun B760M Gaming WiFi Gank V2, MS-B760M Gaming WiFi Gank V2",
+      "expected_sku": "p1:88949050",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Exact model name GANK V2. Published total DDR5 capacity 96 GB, PCIe-only SSD support and exact connector voltages. Official component-side top-down photo clearly shows board power, front-panel and lighting headers. A separately listed single-row USB 2.0 header still needs a representable pinout. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 96,
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Exact model name GANK V2. Published total DDR5 capacity 96 GB, PCIe-only SSD support and exact connector voltages. Official component-side top-down photo clearly shows board power, front-panel and lighting headers. A separately listed single-row USB 2.0 header still needs a representable pinout. max_memory_gb: 96."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2242/2280 PCIe x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Exact model name GANK V2. Published total DDR5 capacity 96 GB, PCIe-only SSD support and exact connector voltages. Official component-side top-down photo clearly shows board power, front-panel and lighting headers. A separately listed single-row USB 2.0 header still needs a representable pinout. m2_interfaces: ['M.2 Key M: 2242/2280 PCIe x4/x2 (NVMe only)']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Exact model name GANK V2. Published total DDR5 capacity 96 GB, PCIe-only SSD support and exact connector voltages. Official component-side top-down photo clearly shows board power, front-panel and lighting headers. A separately listed single-row USB 2.0 header still needs a representable pinout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 18450,
+      "expected_article": "MS-Challenger B460M-D",
+      "expected_name": "Материнская плата MaxSun Challenger B460M-D, MS-Challenger B460M-D",
+      "expected_sku": "p1:88945523",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B460M-D, Exact-model manufacturer component-side product photograph and internal inventory show conventional case connections. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 18495,
+      "expected_article": "MS-Challenger Z890M WIFI",
+      "expected_name": "Материнская плата MaxSun Challenger Z890M WIFI, MS-Challenger Z890M WIFI",
+      "expected_sku": "p1:88936512",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-z890m-wifi-1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M WIFI, Exact Challenger Z890M WIFI, non-ICE. Internal I/O lists two 3-pin ARGB and one 4-pin NRGB; the exact support page https://www.maxsun.com.cn/2024/1021/6311.html links the family manual with 5 V and 12 V pin descriptions. Official photo shows conventional component-side layout. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/challenger-z890m-wifi-1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M WIFI, Exact Challenger Z890M WIFI, non-ICE. Internal I/O lists two 3-pin ARGB and one 4-pin NRGB; the exact support page https://www.maxsun.com.cn/2024/1021/6311.html links the family manual with 5 V and 12 V pin descriptions. Official photo shows conventional component-side layout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 18634,
+      "expected_article": "MS-Challenger Z890M",
+      "expected_name": "Материнская плата MaxSun Challenger Z890M, MS-Challenger Z890M",
+      "expected_sku": "p1:88936511",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.maxsun.com.cn:8443/mb/bios/INTEL800/MS-ChallengerZ890MWIFI/MS-ChallengerZ890M_A0.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, Manual cover and Model Name say Challenger Z890M. Chinese Internal I/O explicitly lists two 3-pin 5 V ARGB and one 4-pin 12 V NRGB. Official exact non-WIFI product photo at https://www.maxsun.com/pt/products/challenger-z890m-pt-br verifies the top-side arrangement. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.maxsun.com.cn:8443/mb/bios/INTEL800/MS-ChallengerZ890MWIFI/MS-ChallengerZ890M_A0.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MS-Challenger Z890M, Manual cover and Model Name say Challenger Z890M. Chinese Internal I/O explicitly lists two 3-pin 5 V ARGB and one 4-pin 12 V NRGB. Official exact non-WIFI product photo at https://www.maxsun.com/pt/products/challenger-z890m-pt-br verifies the top-side arrangement. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 19366,
+      "expected_article": "MS-B760M GAMING WIFI ICE",
+      "expected_name": "Материнская плата MaxSun B760M GAMING WIFI ICE, MS-B760M GAMING WIFI ICE",
+      "expected_sku": "p1:88946353",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Exact ICE motherboard specifications and front-side photo show one paired USB 2.0 and one paired 5 Gbps chassis header. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M GAMING WIFI ICE, Exact ICE motherboard specifications and front-side photo show one paired USB 2.0 and one paired 5 Gbps chassis header. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 22344,
+      "expected_article": "MS-H610M 666 WIFI6 D5",
+      "expected_name": "Материнская плата MaxSun MS-H610M 666 WIFI6 D5",
+      "expected_sku": "p1:88939443",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/ms-h610m-666-wifi6-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-H610M 666 WIFI6 D5, Exact-model manufacturer component-side product photograph and internal inventory show conventional case connections. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 22602,
+      "expected_article": "MS-Challenger B760M-H",
+      "expected_name": "Материнская плата MaxSun Challenger B760M-H",
+      "expected_sku": "p1:88951032",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b760m-h",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-H, Exact Challenger B760M-H, Storage and Internal Connectors. One 8-pin CPU connector, paired front USB headers and two 5 V ARGB connectors, verified against the official top-side board photo. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b760m-h",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-H, Exact Challenger B760M-H, Storage and Internal Connectors. One 8-pin CPU connector, paired front USB headers and two 5 V ARGB connectors, verified against the official top-side board photo. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b760m-h",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-H, Exact Challenger B760M-H, Storage and Internal Connectors. One 8-pin CPU connector, paired front USB headers and two 5 V ARGB connectors, verified against the official top-side board photo. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_sata_ports": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b760m-h",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-H, Exact Challenger B760M-H, Storage and Internal Connectors. One 8-pin CPU connector, paired front USB headers and two 5 V ARGB connectors, verified against the official top-side board photo. sata_ports: 2."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b760m-h",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-H, Exact Challenger B760M-H, Storage and Internal Connectors. One 8-pin CPU connector, paired front USB headers and two 5 V ARGB connectors, verified against the official top-side board photo. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 22853,
+      "expected_article": "Challenger B650M WIFI",
+      "expected_name": "Материнская плата MaxSun Challenger B650M WIFI",
+      "expected_sku": "p1:88926012",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Exact-model manufacturer component-side product photograph and internal inventory show conventional case connections. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

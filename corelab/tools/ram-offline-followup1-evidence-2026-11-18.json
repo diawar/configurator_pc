@@ -1,0 +1,984 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "ram",
+  "products": [
+    {
+      "product_id": 12279,
+      "expected_sku": "p1:88917553",
+      "expected_name": "Оперативная память для ноутбука DDR5 5600/16Gb Transcend JetRam SO-DIMM, JM5600ASE-16G",
+      "expected_article": "JM5600ASE-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 12296,
+      "expected_sku": "p1:88917554",
+      "expected_name": "Оперативная память для ноутбука DDR5 4800/16Gb Transcend JetRam SO-DIMM, JM4800ASE-16G",
+      "expected_article": "JM4800ASE-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_frequency": {
+          "value": 4800,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 16679,
+      "expected_sku": "p1:88935383",
+      "expected_name": "Оперативная память DDR5 5600/32Gb Transcend JetRam, JM5600ALE-32G",
+      "expected_article": "JM5600ALE-32G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 17940,
+      "expected_sku": "p1:88935385",
+      "expected_name": "Оперативная память DDR5 5600/8Gb Transcend JetRam, JM5600ALG-8G",
+      "expected_article": "JM5600ALG-8G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 18674,
+      "expected_sku": "p1:88935381",
+      "expected_name": "Оперативная память для ноутбука DDR5 5600/8Gb Transcend JetRam SO-DIMM, JM5600ASG-8G",
+      "expected_article": "JM5600ASG-8G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ASG-8G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 19135,
+      "expected_sku": "p1:88935380",
+      "expected_name": "Оперативная память DDR5 6400/16Gb Transcend JetRam, JM6400ALE-16G",
+      "expected_article": "JM6400ALE-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM6400ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM6400ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "CUDIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM6400ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM6400ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_frequency": {
+          "value": 6400,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM6400ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 22167,
+      "expected_sku": "p1:88941790",
+      "expected_name": "Оперативная память DDR5 4800/32Gb Transcend JetRam, JM4800ALE-32G",
+      "expected_article": "JM4800ALE-32G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ALE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ALE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 29357,
+      "expected_sku": "p1:88918901",
+      "expected_name": "Оперативная память для ноутбука DDR5 4800/32Gb Transcend JetRam SO-DIMM, JM4800ASE-32G",
+      "expected_article": "JM4800ASE-32G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_frequency": {
+          "value": 4800,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ASE-32G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 29869,
+      "expected_sku": "p1:88917556",
+      "expected_name": "Оперативная память DDR5 4800/16Gb Transcend JetRam, JM4800ALE-16G",
+      "expected_article": "JM4800ALE-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM4800ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 29871,
+      "expected_sku": "p1:88917555",
+      "expected_name": "Оперативная память DDR5 5600/16Gb Transcend JetRam, JM5600ALE-16G",
+      "expected_article": "JM5600ALE-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://kr.transcend-info.com/product/module/ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM5600ALE-16G. Transcend JetRam ordering table lists one individually specified module; kits have a separate order code and explicit count."
+        }
+      }
+    },
+    {
+      "product_id": 22934,
+      "expected_sku": "p1:88941637",
+      "expected_name": "Оперативная память DDR5 5600/16Gb Transcend, TS2GLA64V6E1",
+      "expected_article": "TS2GLA64V6E1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS2GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS2GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS2GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS2GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS2GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22990,
+      "expected_sku": "p1:88941645",
+      "expected_name": "Оперативная память DDR5 5600/32Gb Transcend, TS4GLA64V6E1",
+      "expected_article": "TS4GLA64V6E1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS4GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS4GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS4GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS4GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://transcend-info.com/embedded/product/embedded-dram-modules/ddr5-unbuffered-dimms-standard",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS4GLA64V6E1. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 4027,
+      "expected_sku": "p1:88942163",
+      "expected_name": "Оперативная память DDR4 2666/16Gb Transcend JetRam, TS2666HLB-16G",
+      "expected_article": "TS2666HLB-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22936,
+      "expected_sku": "p1:88941634",
+      "expected_name": "Оперативная память DDR4 2666/8Gb Transcend, TS2666HLB-8G",
+      "expected_article": "TS2666HLB-8G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22938,
+      "expected_sku": "p1:88941636",
+      "expected_name": "Оперативная память для ноутбука DDR4 2666/8Gb Transcend SO-DIMM, TS2666HSB-8G",
+      "expected_article": "TS2666HSB-8G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22941,
+      "expected_sku": "p1:88941635",
+      "expected_name": "Оперативная память для ноутбука DDR4 2666/16Gb Transcend SO-DIMM, TS2666HSB-16G",
+      "expected_article": "TS2666HSB-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS2666HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22976,
+      "expected_sku": "p1:88941643",
+      "expected_name": "Оперативная память для ноутбука DDR4 3200/16Gb Transcend SO-DIMM, TS3200HSB-16G",
+      "expected_article": "TS3200HSB-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22986,
+      "expected_sku": "p1:88941644",
+      "expected_name": "Оперативная память для ноутбука DDR4 3200/8Gb Transcend SO-DIMM, TS3200HSB-8G",
+      "expected_article": "TS3200HSB-8G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HSB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22995,
+      "expected_sku": "p1:88941641",
+      "expected_name": "Оперативная память DDR4 3200/8Gb Transcend, TS3200HLB-8G",
+      "expected_article": "TS3200HLB-8G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-8G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 23006,
+      "expected_sku": "p1:88941639",
+      "expected_name": "Оперативная память DDR4 3200/16Gb Transcend, TS3200HLB-16G",
+      "expected_article": "TS3200HLB-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "TS3200HLB-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 25041,
+      "expected_sku": "p1:88915862",
+      "expected_name": "Оперативная память DDR4 2666/16Gb Transcend JetRam, JM2666HLE-16G",
+      "expected_article": "JM2666HLE-16G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "JM2666HLE-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://us.transcend-info.com/Products/images/Item/ConsumerSheet/Consumer_PS_DDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "JM2666HLE-16G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22977,
+      "expected_sku": "p1:88941640",
+      "expected_name": "Оперативная память для ноутбука DDR4 3200/32Gb Transcend SO-DIMM, TS3200HSE-32G",
+      "expected_article": "TS3200HSE-32G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://my.transcend-info.com/embedded/product/module/ddr4/ts3200hse-32g",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://my.transcend-info.com/embedded/product/module/ddr4/ts3200hse-32g",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://my.transcend-info.com/embedded/product/module/ddr4/ts3200hse-32g",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://my.transcend-info.com/embedded/product/module/ddr4/ts3200hse-32g",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://my.transcend-info.com/embedded/product/module/ddr4/ts3200hse-32g",
+          "source_kind": "manufacturer_site",
+          "evidence": "TS3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 5442,
+      "expected_sku": "p1:88932376",
+      "expected_name": "Оперативная память для ноутбука DDR4 3200/32Gb Transcend JetRam SO-DIMM, JM3200HSE-32G",
+      "expected_article": "JM3200HSE-32G",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://rs.transcend-info.com/product/module/ddr4",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://rs.transcend-info.com/product/module/ddr4",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "SODIMM",
+          "expected_before": null,
+          "source_url": "https://rs.transcend-info.com/product/module/ddr4",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://rs.transcend-info.com/product/module/ddr4",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://rs.transcend-info.com/product/module/ddr4",
+          "source_kind": "manufacturer_site",
+          "evidence": "JM3200HSE-32G. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 5987,
+      "expected_sku": "p1:88942149",
+      "expected_name": "Оперативная память DDR5 6400/32Gb (2x16Gb) Corsair Vengeance RGB Grey, CMH32GX5M2B6400Z32",
+      "expected_article": "CMH32GX5M2B6400Z32",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400z32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B6400Z32. Corsair tech specs list two 16GB UDIMMs, tested XMP/EXPO 6400 MT/s and grey finish."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400z32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B6400Z32. Corsair tech specs list two 16GB UDIMMs, tested XMP/EXPO 6400 MT/s and grey finish."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400z32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B6400Z32. Corsair tech specs list two 16GB UDIMMs, tested XMP/EXPO 6400 MT/s and grey finish."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400z32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B6400Z32. Corsair tech specs list two 16GB UDIMMs, tested XMP/EXPO 6400 MT/s and grey finish."
+        },
+        "memory_frequency": {
+          "value": 6400,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400z32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B6400Z32. Corsair tech specs list two 16GB UDIMMs, tested XMP/EXPO 6400 MT/s and grey finish."
+        },
+        "component_color": {
+          "value": "Другой",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400z32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B6400Z32. Corsair tech specs list two 16GB UDIMMs, tested XMP/EXPO 6400 MT/s and grey finish."
+        }
+      }
+    },
+    {
+      "product_id": 4881,
+      "expected_sku": "p1:88933691",
+      "expected_name": "Оперативная память DDR5 6400/32Gb (2x16Gb) Corsair Vengeance Grey, CMK32GX5M2B6400Z32",
+      "expected_article": "CMK32GX5M2B6400Z32",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/fr/fr/p/memory/cmk32gx5m2b6400z32/vengeance-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmk32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK32GX5M2B6400Z32. Corsair exact SKU package and rated speed; two 16GB Vengeance desktop modules."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/fr/fr/p/memory/cmk32gx5m2b6400z32/vengeance-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmk32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK32GX5M2B6400Z32. Corsair exact SKU package and rated speed; two 16GB Vengeance desktop modules."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/fr/fr/p/memory/cmk32gx5m2b6400z32/vengeance-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmk32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK32GX5M2B6400Z32. Corsair exact SKU package and rated speed; two 16GB Vengeance desktop modules."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/fr/fr/p/memory/cmk32gx5m2b6400z32/vengeance-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmk32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK32GX5M2B6400Z32. Corsair exact SKU package and rated speed; two 16GB Vengeance desktop modules."
+        },
+        "memory_frequency": {
+          "value": 6400,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/fr/fr/p/memory/cmk32gx5m2b6400z32/vengeance-32gb-2x16gb-ddr5-dram-6400mts-cl32-amd-expo-intel-xmp-memory-kit-cmk32gx5m2b6400z32",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK32GX5M2B6400Z32. Corsair exact SKU package and rated speed; two 16GB Vengeance desktop modules."
+        }
+      }
+    }
+  ]
+}

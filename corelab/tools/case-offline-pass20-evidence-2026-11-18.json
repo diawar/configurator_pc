@@ -1,0 +1,254 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 22816,
+      "expected_sku": "p1:88941658",
+      "expected_name": "Корпус be quiet! Pure Base 501 DX BGW76 Black",
+      "expected_article": "BGW76",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 1 x 140 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/5753",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW76. Exact 501 DX: one stock 140 mm fan each at top, front and rear. One free 140 mm location remains top and front in the documented 140 mm layout."
+        }
+      }
+    },
+    {
+      "product_id": 22818,
+      "expected_sku": "p1:88941659",
+      "expected_name": "Корпус be quiet! Pure Base 501 DX BGW77 White",
+      "expected_article": "BGW77",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 1 x 140 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/5754",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW77. Exact 501 DX: one stock 140 mm fan each at top, front and rear. One free 140 mm location remains top and front in the documented 140 mm layout."
+        }
+      }
+    },
+    {
+      "product_id": 5795,
+      "expected_sku": "p1:88928540",
+      "expected_name": "Корпус Gigabyte C102 GLASS GB-C102G Black",
+      "expected_article": "GB-C102G",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 2 x 120 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://www.gigabyte.com/PC-Case/GB-C102G-GLOBAL/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GB-C102G. Exact black C102 GLASS fan specification. Free areas after subtracting the factory-installed fans."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.gigabyte.com/PC-Case/GB-C102G-GLOBAL/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GB-C102G. Exact black C102 GLASS, two front USB 3.0 Type-A ports from one standard USB 3.0 header."
+        }
+      }
+    },
+    {
+      "product_id": 28044,
+      "expected_sku": "p1:88928541",
+      "expected_name": "Корпус Gigabyte C301 GLASS WHITE V2 GB-C301GW V2 White",
+      "expected_article": "GB-C301GW V2",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.gigabyte.com/kr/PC-Case/GB-C301GW-TYPE-C-V2/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GB-C301GW V2. Exact White V2 specifications list Standard ATX under Power Supply Type."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm"
+          ],
+          "source_url": "https://www.gigabyte.com/pl/PC-Case/GB-C301GW-TYPE-C-V2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GB-C301GW V2. Exact White V2 cooling diagram shows seven 120mm positions; the three upper positions remain free. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26556,
+      "expected_sku": "p1:88942272",
+      "expected_name": "Корпус Ocypus Delta C74 ARGB Delta-C74-WHD200XX-GL White",
+      "expected_article": "Delta-C74-WHD200XX-GL",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.ocypus.com/jp/specification/case/delta-c74-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C74-WHD200XX-GL. Exact Delta C74 ARGB variant I/O row: two USB 3.0 Type-A on one internal header and one USB-C on its dedicated header."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 2 x 120 mm Gamma F12 Elite ARGB",
+          "source_url": "https://www.ocypus.com/jp/specification/case/delta-c74-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C74-WHD200XX-GL. Exact Delta C74 ARGB variant. Two rear fan locations are occupied by the factory fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/jp/specification/case/delta-c74-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C74-WHD200XX-GL. Exact Delta C74 ARGB variant. Two rear fan locations are occupied by the factory fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26558,
+      "expected_sku": "p1:88942271",
+      "expected_name": "Корпус Ocypus Delta C74 ARGB Delta-C74-BKD200XX-GL Black",
+      "expected_article": "Delta-C74-BKD200XX-GL",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.ocypus.com/jp/specification/case/delta-c74-argb--0",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C74-BKD200XX-GL. Exact Delta C74 ARGB variant I/O row: two USB 3.0 Type-A on one internal header and one USB-C on its dedicated header."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 2 x 120 mm Gamma F12 Elite ARGB",
+          "source_url": "https://www.ocypus.com/jp/specification/case/delta-c74-argb--0",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C74-BKD200XX-GL. Exact Delta C74 ARGB variant. Two rear fan locations are occupied by the factory fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/jp/specification/case/delta-c74-argb--0",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Delta-C74-BKD200XX-GL. Exact Delta C74 ARGB variant. Two rear fan locations are occupied by the factory fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2666,
+      "expected_sku": "p1:59971",
+      "expected_name": "Корпус GameMax Abyss TR 12990800039 Black",
+      "expected_article": "12990800039",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/upload/file/1591885845.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "12990800039. GameMax Abyss TR M908 manual lists Standard ATX PSU."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 2 x 120 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/upload/file/1591885845.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "12990800039. Exact Abyss TR M908 manual fan table, with the rear location occupied in the catalog bundle."
+        }
+      }
+    },
+    {
+      "product_id": 7203,
+      "expected_sku": "p1:88938771",
+      "expected_name": "Корпус GameMax Brufen COC 1126-3608R0043 Black",
+      "expected_article": "1126-3608R0043",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/static/upload/file/20241025/1729841080780274.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "1126-3608R0043. Exact Brufen COC 3608 official installation manual lists bottom ATX PSU."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm; Rear: 1 x 120 mm; Motherboard tray: 1 x COC Turbo",
+          "source_url": "https://gamemaxpc.com/static/upload/file/20241025/1729841080780274.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "1126-3608R0043. Exact Brufen COC 3608 manual. Front, rear, and COC mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/static/upload/file/20241025/1729841080780274.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "1126-3608R0043. Exact Brufen COC 3608 manual. Front, rear, and COC mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

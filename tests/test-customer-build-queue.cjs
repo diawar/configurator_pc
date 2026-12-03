@@ -1,0 +1,44 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {once,EventEmitter}=require('node:events');
+const {createCustomerBuildQueue,issueCatalogFallback,allowsCatalogFallback}=require('../tools/customer-build-queue.cjs');
+
+test('a temporary provider limit returns the same calculation to the queue',async t=>{
+  const bus=new EventEmitter();
+  const job={id:1,organizationId:1,lease:'a'.repeat(48),attempts:1,
+    request:{wire:JSON.stringify({sessionId:'a'.repeat(48),requestId:'b'.repeat(48),buildEngine:'ai'})}};
+  const queue=createCustomerBuildQueue({
+    async request(action,_org,data){
+      if(action==='claim')return {status:200,payload:{job}};
+      assert.equal(action,'finish');
+      bus.emit('finish',data);
+      return {status:200,payload:{retrying:true}};
+    },
+    async execute(job){
+      assert.equal(job.request.buildEngine,'ai');
+      return {status:429,payload:{error:'ai_temporarily_limited',retryAfterMs:30000}};
+    },
+    notify(){assert.fail('Temporary provider busy is not a terminal notification');},
+  });
+  t.after(()=>queue.close());
+  const done=once(bus,'finish',{signal:AbortSignal.timeout(3000)});
+  queue.kick();
+  const [result]=await done;
+  assert.equal(result.id,1);
+  assert.equal(result.retryAfterMs,30000);
+  assert.equal(result.payload.error,'ai_temporarily_limited');
+});
+
+test('catalog fallback approval is tenant scoped and signed',()=>{
+  const old=process.env.CORELAB_INTERNAL_SECRET;process.env.CORELAB_INTERNAL_SECRET='test-only-secret';
+  try{
+    const token=issueCatalogFallback(1);
+    assert.equal(allowsCatalogFallback(1,token),true);
+    assert.equal(allowsCatalogFallback(2,token),false);
+    assert.equal(allowsCatalogFallback(1,'unverified'),false);
+  }finally{
+    if(old===undefined)delete process.env.CORELAB_INTERNAL_SECRET;
+    else process.env.CORELAB_INTERNAL_SECRET=old;
+  }
+});

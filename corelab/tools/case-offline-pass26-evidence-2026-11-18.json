@@ -1,0 +1,1190 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1663,
+      "expected_sku": "p1:88948287",
+      "expected_name": "Корпус Lian Li O11 Dynamic EVO XL G99.O11DEXL-W.00 White",
+      "expected_article": "G99.O11DEXL-W.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 167,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 460,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 219,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 7,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "4 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 2,
+              "ports": 4
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact Lian Li SKU and official technical specification. The PSU clearance is strictly below 220 mm; E-ATX width must be below 280 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact EVO XL White. Rear fan positions depend on adjustable motherboard tray height. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Side: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-W.00. Exact EVO XL White. Rear fan positions depend on adjustable motherboard tray height. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3933,
+      "expected_sku": "p1:88942244",
+      "expected_name": "Корпус Lian Li Lancool 207 G99.LAN207RW.10R White",
+      "expected_article": "G99.LAN207RW.10R",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 375,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 159,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm ARGB; PSU shroud: 2 x 120 mm PWM",
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact standard 207 LAN207RW or LAN207RX SKU. Front and above-shroud positions are occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.10R. Exact standard 207 LAN207RW or LAN207RX SKU. Front and above-shroud positions are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7054,
+      "expected_sku": "p1:88942224",
+      "expected_name": "Корпус Lian Li Lancool 207 G99.LAN207RX.10R Black",
+      "expected_article": "G99.LAN207RX.10R",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 375,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 159,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact Lian Li SKU and official technical specification. The standard 207 PSU limit is strictly below 160 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm ARGB; PSU shroud: 2 x 120 mm PWM",
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact standard 207 LAN207RW or LAN207RX SKU. Front and above-shroud positions are occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RX.10R. Exact standard 207 LAN207RW or LAN207RX SKU. Front and above-shroud positions are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5149,
+      "expected_sku": "p1:88936161",
+      "expected_name": "Корпус Lian Li A3-mATX G99.A3W-WD.00 White Wood",
+      "expected_article": "G99.A3W-WD.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 415,
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX",
+            "SFX-L"
+          ],
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Lian Li SKU and official technical specification. Exact A3-mATX Wood White. PSU and GPU clearance varies by PSU bracket position. Storage includes one shared bottom HDD/SSD location."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Wood White, retaining the documented common free upper and rear mounts. PSU bracket position and drive installation affect other positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 1 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/a3-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.A3W-WD.00. Exact Wood White, retaining the documented common free upper and rear mounts. PSU bracket position and drive installation affect other positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 6276,
+      "expected_sku": "p1:88939769",
+      "expected_name": "Корпус Lian Li Lancool III RGB G99.LAN3RW.10R White",
+      "expected_article": "G99.LAN3RW.10R",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 185,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 435,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 219,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 12,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact Lian Li SKU and official technical specification. Exact 3R-W RGB edition. Use 185 mm found in the overview where the quantitative table states 187 mm. PSU clearance below 220 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm ARGB PWM; Rear: 1 x 140 mm PWM",
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact LANCOOL III RGB White. Above-shroud fan locations overlap SSD positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RW.10R. Exact LANCOOL III RGB White. Above-shroud fan locations overlap SSD positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9038,
+      "expected_sku": "p1:58071",
+      "expected_name": "Корпус Lian Li O11 Air Mini G99.O11AMW.00 White",
+      "expected_article": "G99.O11AMW.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 362,
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 3,
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact Lian Li SKU and official technical specification. Exact O11AMW original model. The separate redesigned O11AMW Rev2 storage table is excluded."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm PWM; Rear: 1 x 120 mm PWM",
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact O11 AIR MINI White. Bottom fan clearance is conditional on board/GPU position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/o11-air-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11AMW.00. Exact O11 AIR MINI White. Bottom fan clearance is conditional on board/GPU position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10014,
+      "expected_sku": "p1:88948290",
+      "expected_name": "Корпус Lian Li Lancool 216 G99.LAN216X.00 Black",
+      "expected_article": "G99.LAN216X.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 392,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_psu_max_length_mm": {
+          "value": 219,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact Lian Li SKU and official technical specification. Exact LAN216X. Round 180.5 mm down to 180 mm. PSU clearance strictly below 220 mm. Record the conservative mixed storage figure of four SSDs alongside two HDDs."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 160 mm PWM; Rear: 1 x 140 mm PWM",
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact stock LAN216X with all front and rear occupied. Shroud is used in advertised storage arrangements. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216X.00. Exact stock LAN216X with all front and rear occupied. Shroud is used in advertised storage arrangements. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10440,
+      "expected_sku": "p1:88949819",
+      "expected_name": "Корпус Lian Li Vector V100 MINI G99.V100RMIX.00 Black",
+      "expected_article": "G99.V100RMIX.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 163,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 415,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact Lian Li SKU and official technical specification. Exact V100RMIX. Back-connect Micro-ATX requires HDD cage removal. PSU at most 150 mm preserves mixed SSD/HDD capacity. Round 163.5 mm height down."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB PWM; Rear: 1 x 120 mm ARGB PWM",
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact V100RMIX loaded version. The third 120 mm upper position can conflict with thicker GPUs. Bottom has storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RMIX.00. Exact V100RMIX loaded version. The third 120 mm upper position can conflict with thicker GPUs. Bottom has storage. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10450,
+      "expected_sku": "p1:88949827",
+      "expected_name": "Корпус Lian Li Vector V100X G99.V100X.01 Black",
+      "expected_article": "G99.V100X.01",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 178,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 219,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 0,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact bare X or equipped R SKU. The bottom mount is reserved for the 3.5-inch drive position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100X.01. Exact bare X or equipped R SKU. The bottom mount is reserved for the 3.5-inch drive position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10482,
+      "expected_sku": "p1:88949825",
+      "expected_name": "Корпус Lian Li Vector V100RW White, G99.V100RW",
+      "expected_article": "G99.V100RW",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 178,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 219,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 0,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact bare X or equipped R SKU. The bottom mount is reserved for the 3.5-inch drive position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RW. Exact bare X or equipped R SKU. The bottom mount is reserved for the 3.5-inch drive position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10483,
+      "expected_sku": "p1:88949826",
+      "expected_name": "Корпус Lian Li Vector V100RX G99.V100RX.01 Black",
+      "expected_article": "G99.V100RX.01",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 178,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 219,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 0,
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact Lian Li SKU and official technical specification. Exact standard Vector V100X or equipped Vector V100R variant from the separate manufacturer tables. PSU clearance strictly below 220 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact bare X or equipped R SKU. The bottom mount is reserved for the 3.5-inch drive position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100RX.01. Exact bare X or equipped R SKU. The bottom mount is reserved for the 3.5-inch drive position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

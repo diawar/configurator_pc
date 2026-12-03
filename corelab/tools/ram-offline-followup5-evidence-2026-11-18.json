@@ -1,0 +1,781 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "ram",
+  "products": [
+    {
+      "product_id": 936,
+      "expected_sku": "p1:88944632",
+      "expected_name": "Оперативная память DDR5 6000/16Gb Apacer NOX TUF Gaming, AH5U16G60C622UTAA-1",
+      "expected_article": "AH5U16G60C622UTAA-1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G60C622UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G60C622UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G60C622UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G60C622UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G60C622UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G60C622UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        }
+      }
+    },
+    {
+      "product_id": 14411,
+      "expected_sku": "p1:88944634",
+      "expected_name": "Оперативная память DDR5 6000/32Gb (2x16Gb) Apacer NOX TUF Gaming, AH5U32G60C622UTAA-2",
+      "expected_article": "AH5U32G60C622UTAA-2",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G60C622UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G60C622UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G60C622UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G60C622UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G60C622UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G60C622UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        }
+      }
+    },
+    {
+      "product_id": 16313,
+      "expected_sku": "p1:88944633",
+      "expected_name": "Оперативная память DDR5 5600/32Gb (2x16Gb) Apacer NOX TUF Gaming, AH5U32G56C522UTAA-2",
+      "expected_article": "AH5U32G56C522UTAA-2",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G56C522UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G56C522UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G56C522UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G56C522UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G56C522UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G56C522UTAA-2. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        }
+      }
+    },
+    {
+      "product_id": 17717,
+      "expected_sku": "p1:88939488",
+      "expected_name": "Оперативная память DDR5 5600/16Gb Apacer NOX TUF Gaming, AH5U16G56C522UTAA-1",
+      "expected_article": "AH5U16G56C522UTAA-1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G56C522UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G56C522UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_NOX%20TUF%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U16G56C522UTAA-1. Exact NOX TUF Gaming Alliance DDR5 datasheet ordering table, 288-pin desktop form, package count and black finish."
+        }
+      }
+    },
+    {
+      "product_id": 3641,
+      "expected_sku": "p1:88925281",
+      "expected_name": "Оперативная память DDR5 5200/32Gb Apacer Panther RGB, AH5U32G52C5229BAA-1",
+      "expected_article": "AH5U32G52C5229BAA-1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_PANTHER%20RGB%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G52C5229BAA-1. Exact Panther RGB ordering row AH5U32G52C5229BAA-1 specifies a single 32GB 288-pin module at 5200."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.apacer.com/upload/media/download/Personal-biz/Specification%20Sheet/Data%20Sheet_PANTHER%20RGB%20DDR5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AH5U32G52C5229BAA-1. Exact Panther RGB ordering row AH5U32G52C5229BAA-1 specifies a single 32GB 288-pin module at 5200."
+        }
+      }
+    },
+    {
+      "product_id": 12402,
+      "expected_sku": "p1:88942160",
+      "expected_name": "Оперативная память DDR4 3200/8Gb Lexar THOR, LD4BU008G-R3200GSXG",
+      "expected_article": "LD4BU008G-R3200GSXG",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://docs.rs-online.com/33b8/A700000009268848.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD4BU008G-R3200GSXG. Original Lexar THOR specification sheet mirrored by RS. Exact ordering code and global single-module UPC."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://docs.rs-online.com/33b8/A700000009268848.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD4BU008G-R3200GSXG. Original Lexar THOR specification sheet mirrored by RS. Exact ordering code and global single-module UPC."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://docs.rs-online.com/33b8/A700000009268848.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD4BU008G-R3200GSXG. Original Lexar THOR specification sheet mirrored by RS. Exact ordering code and global single-module UPC."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://docs.rs-online.com/33b8/A700000009268848.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD4BU008G-R3200GSXG. Original Lexar THOR specification sheet mirrored by RS. Exact ordering code and global single-module UPC."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://docs.rs-online.com/33b8/A700000009268848.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD4BU008G-R3200GSXG. Original Lexar THOR specification sheet mirrored by RS. Exact ordering code and global single-module UPC."
+        }
+      }
+    },
+    {
+      "product_id": 10266,
+      "expected_sku": "p1:88954232",
+      "expected_name": "Оперативная память DDR3 1600/8Gb Team Elite, TED38G1600C1101",
+      "expected_article": "TED38G1600C1101",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/TEAMGROUP/elite-u-dimm-ddr3/elite-u-dimm-ddr3-TED38G1600C1101/",
+          "source_kind": "manufacturer_site",
+          "evidence": "TED38G1600C1101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR3",
+          "expected_before": null,
+          "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/TEAMGROUP/elite-u-dimm-ddr3/elite-u-dimm-ddr3-TED38G1600C1101/",
+          "source_kind": "manufacturer_site",
+          "evidence": "TED38G1600C1101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/TEAMGROUP/elite-u-dimm-ddr3/elite-u-dimm-ddr3-TED38G1600C1101/",
+          "source_kind": "manufacturer_site",
+          "evidence": "TED38G1600C1101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/TEAMGROUP/elite-u-dimm-ddr3/elite-u-dimm-ddr3-TED38G1600C1101/",
+          "source_kind": "manufacturer_site",
+          "evidence": "TED38G1600C1101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 1600,
+          "expected_before": null,
+          "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/TEAMGROUP/elite-u-dimm-ddr3/elite-u-dimm-ddr3-TED38G1600C1101/",
+          "source_kind": "manufacturer_site",
+          "evidence": "TED38G1600C1101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 17149,
+      "expected_sku": "p1:88934891",
+      "expected_name": "Оперативная память DDR5 5200/32Gb (2x16Gb) Corsair Vengeance RGB White, CMH32GX5M2B5200C40W",
+      "expected_article": "CMH32GX5M2B5200C40W",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b5200c40w/vengeance-rgb-32gb-2x16gb-ddr5-dram-5200mhz-c40-memory-kit-white-cmh32gx5m2b5200c40w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B5200C40W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b5200c40w/vengeance-rgb-32gb-2x16gb-ddr5-dram-5200mhz-c40-memory-kit-white-cmh32gx5m2b5200c40w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B5200C40W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b5200c40w/vengeance-rgb-32gb-2x16gb-ddr5-dram-5200mhz-c40-memory-kit-white-cmh32gx5m2b5200c40w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B5200C40W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b5200c40w/vengeance-rgb-32gb-2x16gb-ddr5-dram-5200mhz-c40-memory-kit-white-cmh32gx5m2b5200c40w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B5200C40W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 5200,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b5200c40w/vengeance-rgb-32gb-2x16gb-ddr5-dram-5200mhz-c40-memory-kit-white-cmh32gx5m2b5200c40w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B5200C40W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "component_color": {
+          "value": "Белый",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b5200c40w/vengeance-rgb-32gb-2x16gb-ddr5-dram-5200mhz-c40-memory-kit-white-cmh32gx5m2b5200c40w",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH32GX5M2B5200C40W. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 2502,
+      "expected_sku": "p1:88945813",
+      "expected_name": "Оперативная память DDR3 1600/8Gb KingBank KDUN, K5.01.FP034C4001",
+      "expected_article": "K5.01.FP034C4001",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1250.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP034C4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR3",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1250.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP034C4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1250.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP034C4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1250.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP034C4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 1600,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1250.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP034C4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 8755,
+      "expected_sku": "p1:88945811",
+      "expected_name": "Оперативная память DDR4 3200/8Gb KingBank KDUN, K5.01.FP049C4002",
+      "expected_article": "K5.01.FP049C4002",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049C4002. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049C4002. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049C4002. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049C4002. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049C4002. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 17653,
+      "expected_sku": "p1:88945815",
+      "expected_name": "Оперативная память DDR4 3200/16Gb KingBank KDUN, K5.01.FP049D4001",
+      "expected_article": "K5.01.FP049D4001",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 22714,
+      "expected_sku": "p1:88941670",
+      "expected_name": "Оперативная память DDR4 3200/32Gb KingBank KDUN, K5.01.FP049E4001",
+      "expected_article": "K5.01.FP049E4001",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049E4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049E4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049E4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049E4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/en/MemoryProduct/1269.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049E4001. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 7436,
+      "expected_sku": "p1:88941671",
+      "expected_name": "Оперативная память DDR4 3600/16Gb KingBank KJIB (Intel Only), K5.01.FP14AD7101",
+      "expected_article": "K5.01.FP14AD7101",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP14AD7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP14AD7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP14AD7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP14AD7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3600,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP14AD7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 8342,
+      "expected_sku": "p1:88945812",
+      "expected_name": "Оперативная память DDR4 2666/8Gb KingBank KJUB, K5.01.FP047C7101",
+      "expected_article": "K5.01.FP047C7101",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 10349,
+      "expected_sku": "p1:88945816",
+      "expected_name": "Оперативная память DDR4 3200/8Gb KingBank (Intel Only), K5.01.FP149C7101",
+      "expected_article": "K5.01.FP149C7101",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149C7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 15643,
+      "expected_sku": "p1:88945810",
+      "expected_name": "Оперативная память DDR4 2666/16Gb KingBank KJUB, K5.01.FP047D7101",
+      "expected_article": "K5.01.FP047D7101",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP047D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 24398,
+      "expected_sku": "p1:88940973",
+      "expected_name": "Оперативная память DDR4 3200/16Gb KingBank (Intel Only), K5.01.FP149D7101",
+      "expected_article": "K5.01.FP149D7101",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/en/MemoryProduct/419.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP149D7101. Exact manufacturer part listing, module type, package count, capacity and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 8045,
+      "expected_sku": "p1:88941616",
+      "expected_name": "Оперативная память DDR5 6000/32Gb (2x16Gb) KingBank KRXB, K5.01.FLM5ED9402",
+      "expected_article": "K5.01.FLM5ED9402",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/MemoryProduct/411.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FLM5ED9402. Exact KingBank Dark Soarblade RGB 288-pin 6000 MT/s kit, 16GB x2 in the ordering table for K5.01.FLM5ED9402."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/MemoryProduct/411.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FLM5ED9402. Exact KingBank Dark Soarblade RGB 288-pin 6000 MT/s kit, 16GB x2 in the ordering table for K5.01.FLM5ED9402."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/MemoryProduct/411.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FLM5ED9402. Exact KingBank Dark Soarblade RGB 288-pin 6000 MT/s kit, 16GB x2 in the ordering table for K5.01.FLM5ED9402."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/MemoryProduct/411.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FLM5ED9402. Exact KingBank Dark Soarblade RGB 288-pin 6000 MT/s kit, 16GB x2 in the ordering table for K5.01.FLM5ED9402."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://kingbank.com/MemoryProduct/411.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FLM5ED9402. Exact KingBank Dark Soarblade RGB 288-pin 6000 MT/s kit, 16GB x2 in the ordering table for K5.01.FLM5ED9402."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://kingbank.com/MemoryProduct/411.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FLM5ED9402. Exact KingBank Dark Soarblade RGB 288-pin 6000 MT/s kit, 16GB x2 in the ordering table for K5.01.FLM5ED9402."
+        }
+      }
+    }
+  ]
+}

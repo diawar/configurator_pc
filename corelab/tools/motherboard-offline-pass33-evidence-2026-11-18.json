@@ -1,0 +1,358 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3707,
+      "expected_article": "MAG B850 GAMING PLUS MAX WIFI",
+      "expected_name": "Материнская плата MSI MAG B850 GAMING PLUS MAX WIFI",
+      "expected_sku": "p1:88946343",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/MAG-B850-GAMING-PLUS-MAX-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B850 GAMING PLUS MAX WIFI, Exact MSI guide https://manualzz.com/doc/89636528/msi-7e56-mag-b850-gaming-plus-max-wifi-owner-s-manual (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/MAG-B850-GAMING-PLUS-MAX-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B850 GAMING PLUS MAX WIFI, Exact MSI guide https://manualzz.com/doc/89636528/msi-7e56-mag-b850-gaming-plus-max-wifi-owner-s-manual (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 5349,
+      "expected_article": "MAG X870E GAMING MAX WIFI",
+      "expected_name": "Материнская плата MSI MAG X870E GAMING MAX WIFI",
+      "expected_sku": "p1:88943073",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGX870EGAMINGMAXWIFI_Japanese.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG X870E GAMING MAX WIFI, Exact MSI guide https://download-2.msi.com/archive/mnu_exe/mb/MAGX870EGAMINGMAXWIFI_Japanese.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "3 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGX870EGAMINGMAXWIFI_Japanese.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG X870E GAMING MAX WIFI, Exact MSI guide https://download-2.msi.com/archive/mnu_exe/mb/MAGX870EGAMINGMAXWIFI_Japanese.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['3 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 6229,
+      "expected_article": "MAG B850 TOMAHAWK WIFI",
+      "expected_name": "Материнская плата MSI MAG B850 TOMAHAWK WIFI",
+      "expected_sku": "p1:88946344",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B850 TOMAHAWK WIFI, Exact MSI guide https://device.report/m/42e1e5d37ef8e63ebc6dec6d0d665b883ee6aa1e087be16cf1fbeb4363690a7c (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B850 TOMAHAWK WIFI, Exact MSI guide https://device.report/m/42e1e5d37ef8e63ebc6dec6d0d665b883ee6aa1e087be16cf1fbeb4363690a7c (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. form_factor: ATX."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B850 TOMAHAWK WIFI, Exact MSI guide https://device.report/m/42e1e5d37ef8e63ebc6dec6d0d665b883ee6aa1e087be16cf1fbeb4363690a7c (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 6655,
+      "expected_article": "MAG Z890 TOMAHAWK WIFI",
+      "expected_name": "Материнская плата MSI MAG Z890 TOMAHAWK WIFI",
+      "expected_sku": "p1:88932852",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG Z890 TOMAHAWK WIFI, Exact MSI guide https://api.cenoteka.rs/uploads/2024/12/uputstvo-za-upotrebu-en-msi-mag-z890-tomahawk-wifi-maticna-ploca-6751999f51900.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG Z890 TOMAHAWK WIFI, Exact MSI guide https://api.cenoteka.rs/uploads/2024/12/uputstvo-za-upotrebu-en-msi-mag-z890-tomahawk-wifi-maticna-ploca-6751999f51900.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 6888,
+      "expected_article": "MAG B850 TOMAHAWK MAX WIFI",
+      "expected_name": "Материнская плата MSI MAG B850 TOMAHAWK MAX WIFI",
+      "expected_sku": "p1:88935074",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B850 TOMAHAWK MAX WIFI, Exact MSI guide https://www.manualslib.com/manual/3655889/Msi-Mag-B850-Tomahawk-Max-Wifi.html (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MAG B850 TOMAHAWK MAX WIFI, Exact MSI guide https://www.manualslib.com/manual/3655889/Msi-Mag-B850-Tomahawk-Max-Wifi.html (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 8181,
+      "expected_article": "B850 GAMING PLUS WIFI6E",
+      "expected_name": "Материнская плата MSI B850 GAMING PLUS WIFI6E",
+      "expected_sku": "p1:88939070",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/B850-GAMING-PLUS-WIFI6E/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING PLUS WIFI6E, Exact MSI guide https://api.cenoteka.rs/uploads/2026/04/uputstvo-za-upotrebu-en-msi-b850-gaming-plus-wifi6e-maticna-ploca-69ef50b0b1ba7.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B850-GAMING-PLUS-WIFI6E/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 GAMING PLUS WIFI6E, Exact MSI guide https://api.cenoteka.rs/uploads/2026/04/uputstvo-za-upotrebu-en-msi-b850-gaming-plus-wifi6e-maticna-ploca-69ef50b0b1ba7.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 9993,
+      "expected_article": "MAG Z790 TOMAHAWK WIFI",
+      "expected_name": "Материнская плата MSI MAG Z790 TOMAHAWK WIFI",
+      "expected_sku": "p1:60362",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MAGZ790TOMAHAWKWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG Z790 TOMAHAWK WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MAGZ790TOMAHAWKWIFI.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MAGZ790TOMAHAWKWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG Z790 TOMAHAWK WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MAGZ790TOMAHAWKWIFI.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 11354,
+      "expected_article": "MPG B850 EDGE TI WIFI",
+      "expected_name": "Материнская плата MSI MPG B850 EDGE TI WIFI",
+      "expected_sku": "p1:88935157",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MPGB850EDGETIWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MPG B850 EDGE TI WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MPGB850EDGETIWIFI_English.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8700/8600/8400) or x4 (Ryzen 8500/8300)",
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MPGB850EDGETIWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MPG B850 EDGE TI WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MPGB850EDGETIWIFI_English.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8700/8600/8400) or x4 (Ryzen 8500/8300)."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MPGB850EDGETIWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MPG B850 EDGE TI WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MPGB850EDGETIWIFI_English.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 11472,
+      "expected_article": "MPG Z890 EDGE TI WIFI",
+      "expected_name": "Материнская плата MSI MPG Z890 EDGE TI WIFI",
+      "expected_sku": "p1:88935159",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MPGZ890EDGETIWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MPG Z890 EDGE TI WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MPGZ890EDGETIWIFI_English.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MPGZ890EDGETIWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MPG Z890 EDGE TI WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MPGZ890EDGETIWIFI_English.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 12523,
+      "expected_article": "MEG X870E GODLIKE",
+      "expected_name": "Материнская плата MSI MEG X870E GODLIKE",
+      "expected_sku": "p1:88935155",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/MEGX870EGODLIKE_Japanese.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MEG X870E GODLIKE, Exact MSI guide https://download-2.msi.com/archive/mnu_exe/mb/MEGX870EGODLIKE_Japanese.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 13342,
+      "expected_article": "MAG X870E TOMAHAWK WIFI",
+      "expected_name": "Материнская плата MSI MAG X870E TOMAHAWK WIFI",
+      "expected_sku": "p1:88935154",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MAGX870ETOMAHAWKWIFI_Korean.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG X870E TOMAHAWK WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MAGX870ETOMAHAWKWIFI_Korean.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MAGX870ETOMAHAWKWIFI_Korean.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MAG X870E TOMAHAWK WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/MAGX870ETOMAHAWKWIFI_Korean.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 16354,
+      "expected_article": "X870E GAMING PLUS WIFI",
+      "expected_name": "Материнская плата MSI X870E GAMING PLUS WIFI",
+      "expected_sku": "p1:88938055",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/X870E-GAMING-PLUS-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E GAMING PLUS WIFI, Exact MSI guide https://www.manualslib.com/manual/3772604/Msi-X870e-Gaming-Plus-Wifi.html (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "3 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/X870E-GAMING-PLUS-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E GAMING PLUS WIFI, Exact MSI guide https://www.manualslib.com/manual/3772604/Msi-X870e-Gaming-Plus-Wifi.html (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['3 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    },
+    {
+      "product_id": 17564,
+      "expected_article": "PRO Z890-S WIFI",
+      "expected_name": "Материнская плата MSI PRO Z890-S WIFI",
+      "expected_sku": "p1:88932847",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROZ890-SWIFI_PROZ890-SWIFIWHITE_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO Z890-S WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/PROZ890-SWIFI_PROZ890-SWIFIWHITE_English.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. rear_connector: False."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 4-pin 12V RGB",
+            "3 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROZ890-SWIFI_PROZ890-SWIFIWHITE_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO Z890-S WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/PROZ890-SWIFI_PROZ890-SWIFIWHITE_English.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. lighting_headers: ['1 x 4-pin 12V RGB', '3 x 3-pin 5V ARGB']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROZ890-SWIFI_PROZ890-SWIFIWHITE_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO Z890-S WIFI, Exact MSI guide https://download.msi.com/archive/mnu_exe/mb/PROZ890-SWIFI_PROZ890-SWIFIWHITE_English.pdf (Overview of Components, JUSB connector sections and other applicable component tables). Counts refer to standard chassis headers, excluding proprietary EZ Conn interfaces. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    }
+  ]
+}

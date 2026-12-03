@@ -1,0 +1,742 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2700,
+      "expected_sku": "p1:88939279",
+      "expected_name": "Корпус PCcooler C3 T700 Black, C3 T700 BK",
+      "expected_article": "C3 T700 BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER model technical table and product images. Exact bare white or black C3 T700, with no factory case fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 BK. Exact PCCOOLER model technical table and product images. Exact bare white or black C3 T700, with no factory case fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5768,
+      "expected_sku": "p1:88939280",
+      "expected_name": "Корпус PCcooler C3 T700 White",
+      "expected_article": "C3 T700 WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER public specification table. Exact bare white or black C3 T700, with no factory case fans."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER model technical table and product images. Exact bare white or black C3 T700, with no factory case fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 WH. Exact PCCOOLER model technical table and product images. Exact bare white or black C3 T700, with no factory case fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3366,
+      "expected_sku": "p1:88938238",
+      "expected_name": "Корпус PCcooler C3 T700 ARGB Black, C3 T700 ARGB BK",
+      "expected_article": "C3 T700 ARGB BK",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. Exact four-fan ARGB configuration. Manufacturer model photo shows the three side mounts and the rear mount already occupied."
+        }
+      }
+    },
+    {
+      "product_id": 9180,
+      "expected_sku": "p1:88937915",
+      "expected_name": "Корпус PCcooler C3 T700 ARGB White",
+      "expected_article": "C3 T700 ARGB WH",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-t700-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. Exact four-fan ARGB configuration. Manufacturer model photo shows the three side mounts and the rear mount already occupied."
+        }
+      }
+    },
+    {
+      "product_id": 792,
+      "expected_sku": "p1:88959172",
+      "expected_name": "Корпус PCcooler C3T300 3AW White",
+      "expected_article": "C3T300 3AW WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 152,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 310,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_psu_max_length_mm": {
+          "value": 160,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER model technical table and product images. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3aw/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AW WH. Exact PCCOOLER model technical table and product images. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 796,
+      "expected_sku": "p1:88959173",
+      "expected_name": "Корпус PCcooler C3T300 3AB Black, C3T300 3AB BK",
+      "expected_article": "C3T300 3AB BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 152,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 310,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_psu_max_length_mm": {
+          "value": 160,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER public specification table. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER model technical table and product images. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3t300-3ab/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T300 3AB BK. Exact PCCOOLER model technical table and product images. Exact 3AB/3AW variant shows two fitted side fans and one rear fan, while 3 SSDs require the drive combo location. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 788,
+      "expected_sku": "p1:88959171",
+      "expected_name": "Корпус PCcooler C3N300 Black, C3N300 BK",
+      "expected_article": "C3N300 BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER public specification table. Model C3N300BKG000-GL with no fan included."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 140,
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER public specification table. Model C3N300BKG000-GL with no fan included."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 280,
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER public specification table. Model C3N300BKG000-GL with no fan included."
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER public specification table. Model C3N300BKG000-GL with no fan included."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER public specification table. Model C3N300BKG000-GL with no fan included."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER public specification table. Model C3N300BKG000-GL with no fan included."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER public specification table. Model C3N300BKG000-GL with no fan included."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER model technical table and product images. Model C3N300BKG000-GL with no fan included. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Rear: 1 x 80 mm or 1 x 90 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3n300/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3N300 BK. Exact PCCOOLER model technical table and product images. Model C3N300BKG000-GL with no fan included. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3232,
+      "expected_sku": "p1:88942190",
+      "expected_name": "Корпус PCcooler C3Q500 White",
+      "expected_article": "C3Q500 WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER public specification table. Exact C3 Q500 WH fanless bare case."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER public specification table. Exact C3 Q500 WH fanless bare case."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER public specification table. Exact C3 Q500 WH fanless bare case."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER public specification table. Exact C3 Q500 WH fanless bare case."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER public specification table. Exact C3 Q500 WH fanless bare case."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER public specification table. Exact C3 Q500 WH fanless bare case."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER public specification table. Exact C3 Q500 WH fanless bare case."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER public specification table. Exact C3 Q500 WH fanless bare case."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER model technical table and product images. Exact C3 Q500 WH fanless bare case. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 1 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-q500-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3Q500 WH. Exact PCCOOLER model technical table and product images. Exact C3 Q500 WH fanless bare case. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23087,
+      "expected_sku": "p1:88949556",
+      "expected_name": "Корпус PCcooler C3 H501 400W Black, C3 H501 BK",
+      "expected_article": "C3 H501 BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER public specification table. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 152,
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER public specification table. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 305,
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER public specification table. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD."
+        },
+        "case_psu_max_length_mm": {
+          "value": 160,
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER public specification table. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER public specification table. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER public specification table. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER public specification table. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER public specification table. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER model technical table and product images. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 1 x 120 mm",
+            "Rear: 1 x 80 mm or 1 x 90 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-h501/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 H501 BK. Exact PCCOOLER model technical table and product images. Exact C3 H501 BK with preinstalled ATX PSU. Storage is 1 HDD + 2 SSD or 3 HDD. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

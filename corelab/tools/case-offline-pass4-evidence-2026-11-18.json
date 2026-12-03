@@ -1,0 +1,262 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 905,
+      "expected_sku": "p1:88945232",
+      "expected_name": "Корпус Arctic Xtender ACPCC00018A Black",
+      "expected_article": "ACPCC00018A",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 140 mm P14 Pro Reverse A-RGB; Rear: 2 x 120 mm P12 Pro A-RGB",
+          "source_url": "https://www.arctic.de/media/7d/6b/6c/1760334244/Spec_Sheet_Xtender_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00018A. Xtender Mirror Black ACPCC00018A in the exact ARCTIC part-number table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.arctic.de/media/7d/6b/6c/1760334244/Spec_Sheet_Xtender_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00018A. Xtender Mirror Black ACPCC00018A in the exact ARCTIC part-number table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2244,
+      "expected_sku": "p1:88937130",
+      "expected_name": "Корпус Corsair FRAME 4000D Modular CC-9011291-WW White",
+      "expected_article": "CC-9011291-WW",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.corsair.com/eu/en/p/gaming-pc-cases/CC-9011291-WW/frame-4000d-modular-mid-tower-pc-case-white-cc-9011291-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011291-WW. FRAME 4000D White CC-9011291-WW explicitly includes no fans. Entries give alternative configurations per mounting area. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm or 2 x 200 mm",
+            "Bottom: 2 x 120 mm",
+            "Side: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://www.corsair.com/eu/en/p/gaming-pc-cases/CC-9011291-WW/frame-4000d-modular-mid-tower-pc-case-white-cc-9011291-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011291-WW. FRAME 4000D White CC-9011291-WW explicitly includes no fans. Entries give alternative configurations per mounting area. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1074,
+      "expected_sku": "p1:88943218",
+      "expected_name": "Корпус Thermaltake View 170 WS CA-1Z4-00M6WN-WS White",
+      "expected_article": "CA-1Z4-00M6WN-WS",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/en-tw/products/view-170-ws-argb-snow-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M6WN-WS. View 170 WS Snow with wood trim with exact colour-variant part number. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/en-tw/products/view-170-ws-argb-snow-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M6WN-WS. View 170 WS Snow with wood trim with exact colour-variant part number. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1883,
+      "expected_sku": "p1:88943216",
+      "expected_name": "Корпус Thermaltake View 170 TG ARGB CA-1Z4-00M6WN-00 Snow",
+      "expected_article": "CA-1Z4-00M6WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-170-tg-argb-snow-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M6WN-00. View 170 TG Snow glass variant with exact colour-variant part number. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-170-tg-argb-snow-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M6WN-00. View 170 TG Snow glass variant with exact colour-variant part number. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 989,
+      "expected_sku": "p1:88943202",
+      "expected_name": "Корпус Thermaltake S370 WS CA-11J-00M6WN-00 White",
+      "expected_article": "CA-11J-00M6WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm CT120 PWM; Rear: 1 x 120 mm CT120 PWM",
+          "source_url": "https://thermaltake.com/products/s370-ws-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11J-00M6WN-00. Exact S370 WS Snow maximum fan capacity and the stock CT120 configuration. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/s370-ws-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11J-00M6WN-00. Exact S370 WS Snow maximum fan capacity and the stock CT120 configuration. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2453,
+      "expected_sku": "p1:88917513",
+      "expected_name": "Корпус Thermaltake Ceres 330 TG ARGB CA-1Y2-00M6WN-01 Snow",
+      "expected_article": "CA-1Y2-00M6WN-01",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm CT140 ARGB; Rear: 1 x 140 mm CT140",
+          "source_url": "https://thermaltake.com/products/ceres-330-tg-argb-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y2-00M6WN-01. Exact Ceres 330 Snow, top unoccupied. Both native front 140 mm positions are occupied. Manufacturer does not specify a mixed front 140/120 layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/ceres-330-tg-argb-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y2-00M6WN-01. Exact Ceres 330 Snow, top unoccupied. Both native front 140 mm positions are occupied. Manufacturer does not specify a mixed front 140/120 layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1602,
+      "expected_sku": "p1:88943234",
+      "expected_name": "Корпус Thermaltake View 390 Air CA-11F-00M1WN-00 Black",
+      "expected_article": "CA-11F-00M1WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Rear: 2 x 120 mm CT120 PWM",
+          "source_url": "https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11F-00M1WN-00. Exact SKU manual cooling table and mounting diagram. Both rear positions have CT120 factory fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Front: 3 x 120 mm or 2 x 140 mm or 2 x 200 mm",
+            "Right side: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11F-00M1WN-00. Exact SKU manual cooling table and mounting diagram. Both rear positions have CT120 factory fans. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-air-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/0462f034d30cd9cb/pc-case-thermaltake-view-390-air-ca-11f-00m1wn-00-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:47.745657+00:00"
+          },
+          "evidence": "CA-11F-00M1WN-00. The exact View 390 case manufacturer manual explicitly lists Micro-ATX and ATX hidden-connector motherboard formats. Manual: https://file.thermaltake.com/file/qig/View_390_Air_Manual.pdf",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 1650,
+      "expected_sku": "p1:88943237",
+      "expected_name": "Корпус Thermaltake View 390 TG CA-11F-00M1WN-01 Black",
+      "expected_article": "CA-11F-00M1WN-01",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Rear: 2 x 120 mm CT120 PWM",
+          "source_url": "https://file.thermaltake.com/file/qig/View_390_TG_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11F-00M1WN-01. Exact SKU manual cooling table and mounting diagram. Both rear positions have CT120 factory fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/View_390_TG_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11F-00M1WN-01. Exact SKU manual cooling table and mounting diagram. Both rear positions have CT120 factory fans. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-tg-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/5edaa0bfa41fd9cb/pc-case-thermaltake-view-390-air-ca-11f-00m1wn-01-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:48.230929+00:00"
+          },
+          "evidence": "CA-11F-00M1WN-01. The exact View 390 case manufacturer manual explicitly lists Micro-ATX and ATX hidden-connector motherboard formats. Manual: https://file.thermaltake.com/file/qig/View_390_TG_Manual.pdf",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    }
+  ]
+}

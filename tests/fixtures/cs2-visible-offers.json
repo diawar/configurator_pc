@@ -1,0 +1,411 @@
+{
+  "offers": [
+    {
+      "parts": [
+        {
+          "skuOver": "59228",
+          "category": "Процессоры",
+          "name": "Процессор AMD Ryzen 7 5700X 3.4 GHz OEM",
+          "quantity": 1,
+          "price": 85883
+        },
+        {
+          "skuOver": "50554",
+          "category": "Материнские платы",
+          "name": "Материнская плата ASRock A520M-HVS",
+          "quantity": 1,
+          "price": 30939
+        },
+        {
+          "skuOver": "88947526",
+          "category": "Оперативная память",
+          "name": "Оперативная память DDR4 3200/16Gb Hiksemi Armor Purple, HSC416U32Z2",
+          "quantity": 2,
+          "price": 100736
+        },
+        {
+          "skuOver": "58686",
+          "category": "Кулеры для процессоров",
+          "name": "Кулер для процессора Deepcool AG300 R-AG300-BKNNMN-G",
+          "quantity": 1,
+          "price": 6205
+        },
+        {
+          "skuOver": "88938035",
+          "category": "Видеокарты",
+          "name": "Видеокарта PALIT RTX 5070 Ti GamingPro-S 16GB, NE7507T019T2-GB2031U",
+          "quantity": 1,
+          "price": 740988
+        },
+        {
+          "skuOver": "88935407",
+          "category": "Твердотельные диски (SSD)",
+          "name": "Диск SSD M.2 NVMe 1TB Apacer AS2280P4 OEM, AP1TBAS2280P4",
+          "quantity": 1,
+          "price": 44734
+        },
+        {
+          "skuOver": "88939576",
+          "category": "Блоки питания",
+          "name": "Блок питания Formula V FV-750WD 750W",
+          "quantity": 1,
+          "price": 24852
+        },
+        {
+          "skuOver": "88931346",
+          "category": "Корпуса",
+          "name": "Корпус FSP CMT196W White, CMT196 (White)",
+          "quantity": 1,
+          "price": 18560
+        }
+      ],
+      "total": 1052897
+    },
+    {
+      "parts": [
+        {
+          "skuOver": "88917095",
+          "category": "Процессоры",
+          "name": "Процессор Intel Core i5-14400F 2.5 GHz OEM",
+          "quantity": 1,
+          "price": 79456
+        },
+        {
+          "skuOver": "58830",
+          "category": "Материнские платы",
+          "name": "Материнская плата ASRock H610M-HVS/M.2 R2.0",
+          "quantity": 1,
+          "price": 34082
+        },
+        {
+          "skuOver": "88951415",
+          "category": "Оперативная память",
+          "name": "Оперативная память DDR4 2400/16Gb (2x8Gb) G.SKILL, F4-2400C15D-16GNS",
+          "quantity": 1,
+          "price": 29658
+        },
+        {
+          "skuOver": "58686",
+          "category": "Кулеры для процессоров",
+          "name": "Кулер для процессора Deepcool AG300 R-AG300-BKNNMN-G",
+          "quantity": 1,
+          "price": 6205
+        },
+        {
+          "skuOver": "88935427",
+          "category": "Видеокарты",
+          "name": "Видеокарта PALIT RTX 5080 GamingPro 16GB, NE75080019T2-GB2031A",
+          "quantity": 1,
+          "price": 827289
+        },
+        {
+          "skuOver": "88935407",
+          "category": "Твердотельные диски (SSD)",
+          "name": "Диск SSD M.2 NVMe 1TB Apacer AS2280P4 OEM, AP1TBAS2280P4",
+          "quantity": 1,
+          "price": 44734
+        },
+        {
+          "skuOver": "88939298",
+          "category": "Блоки питания",
+          "name": "Блок питания PCCOOLER YK850H 850W, P3-YK850H-B1H",
+          "quantity": 1,
+          "price": 30164
+        },
+        {
+          "skuOver": "88931346",
+          "category": "Корпуса",
+          "name": "Корпус FSP CMT196W White, CMT196 (White)",
+          "quantity": 1,
+          "price": 18560
+        }
+      ],
+      "total": 1070148
+    },
+    {
+      "parts": [
+        {
+          "skuOver": "88929809",
+          "category": "Процессоры",
+          "name": "Процессор AMD Ryzen 5 9600X 3.9 GHz OEM",
+          "quantity": 1,
+          "price": 100966
+        },
+        {
+          "skuOver": "88913627",
+          "category": "Материнские платы",
+          "name": "Материнская плата Gigabyte A620M DS3H",
+          "quantity": 1,
+          "price": 45549
+        },
+        {
+          "skuOver": "88941484",
+          "category": "Оперативная память",
+          "name": "Оперативная память DDR5 5600/32Gb Kingston ValueRAM, KVR56U46BS8-32",
+          "quantity": 1,
+          "price": 241687
+        },
+        {
+          "skuOver": "88941886",
+          "category": "Кулеры для процессоров",
+          "name": "Кулер для процессора ID-COOLING SE-903-XT V2 ARGB",
+          "quantity": 1,
+          "price": 8349
+        },
+        {
+          "skuOver": "88937098",
+          "category": "Видеокарты",
+          "name": "Видеокарта PNY RTX 5070 Triple Fan 12GB, VCG507012TFXPB1",
+          "quantity": 1,
+          "price": 422178
+        },
+        {
+          "skuOver": "88940998",
+          "category": "Твердотельные диски (SSD)",
+          "name": "Диск SSD M.2 NVMe 4TB Patriot P400 Lite, P400LP4KGM28H",
+          "quantity": 1,
+          "price": 237654
+        },
+        {
+          "skuOver": "88941103",
+          "category": "Блоки питания",
+          "name": "Блок питания FSP VIC-750BD 750W, POA7500202",
+          "quantity": 1,
+          "price": 25763
+        },
+        {
+          "skuOver": "88959173",
+          "category": "Корпуса",
+          "name": "Корпус PCcooler C3T300 3AB Black, C3T300 3AB BK",
+          "quantity": 1,
+          "price": 17154
+        }
+      ],
+      "total": 1099300
+    }
+  ],
+  "comparisons": [
+    {
+      "changes": [
+        {
+          "category": "Процессоры",
+          "selectedSku": "59228",
+          "alternativeSku": "88917095",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "socket": "AM4",
+            "cores": 8,
+            "tdpW": 65,
+            "pptW": 76
+          },
+          "alternativeResources": {
+            "socket": "LGA1700",
+            "cores": 10,
+            "tdpW": 65
+          }
+        },
+        {
+          "category": "Материнские платы",
+          "selectedSku": "50554",
+          "alternativeSku": "58830",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "socket": "AM4",
+            "memoryType": "DDR4",
+            "memoryProfiles": [
+              "XMP"
+            ]
+          },
+          "alternativeResources": {
+            "socket": "LGA1700",
+            "memoryType": "DDR4"
+          }
+        },
+        {
+          "category": "Оперативная память",
+          "selectedSku": "88947526",
+          "alternativeSku": "88951415",
+          "selectedQuantity": 2,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "capacityGB": 16,
+            "moduleCount": 1,
+            "speedMTs": 3200,
+            "memoryType": "DDR4"
+          },
+          "alternativeResources": {
+            "capacityGB": 16,
+            "moduleCount": 2,
+            "speedMTs": 2400,
+            "memoryType": "DDR4"
+          }
+        },
+        {
+          "category": "Видеокарты",
+          "selectedSku": "88938035",
+          "alternativeSku": "88935427",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "memoryGB": 16
+          },
+          "alternativeResources": {
+            "memoryGB": 16
+          }
+        },
+        {
+          "category": "Блоки питания",
+          "selectedSku": "88939576",
+          "alternativeSku": "88939298",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "ratedPowerW": 750
+          },
+          "alternativeResources": {
+            "ratedPowerW": 850
+          }
+        }
+      ],
+      "reason": "J44 стоит на 17 251 ₸ дороже и предлагает RTX 5080, но снижает память с 32 до 16 ГБ и меняет Ryzen 7 5700X на Core i5-14400F с более медленной DDR4-2400. Сохраняю 32 ГБ и выбранный 8-ядерный CPU.",
+      "verdict": {
+        "alternativeBenefit": "RTX 5080 даёт более высокий результат в играх 1440p за небольшую доплату, но в сборке остаётся только 16 ГБ памяти вместо 32 ГБ.",
+        "verdict": "justified",
+        "reason": "Сохранены 32 ГБ и сбалансированный для CS2 процессор ценой отказа от более быстрой видеокарты.",
+        "independentOfSharedAuxiliaries": false
+      }
+    },
+    {
+      "changes": [
+        {
+          "category": "Процессоры",
+          "selectedSku": "59228",
+          "alternativeSku": "88929809",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "socket": "AM4",
+            "cores": 8,
+            "tdpW": 65,
+            "pptW": 76
+          },
+          "alternativeResources": {
+            "socket": "AM5",
+            "cores": 6,
+            "tdpW": 65,
+            "pptW": 88
+          }
+        },
+        {
+          "category": "Материнские платы",
+          "selectedSku": "50554",
+          "alternativeSku": "88913627",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "socket": "AM4",
+            "memoryType": "DDR4",
+            "memoryProfiles": [
+              "XMP"
+            ]
+          },
+          "alternativeResources": {
+            "socket": "AM5",
+            "memoryType": "DDR5"
+          }
+        },
+        {
+          "category": "Оперативная память",
+          "selectedSku": "88947526",
+          "alternativeSku": "88941484",
+          "selectedQuantity": 2,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "capacityGB": 16,
+            "moduleCount": 1,
+            "speedMTs": 3200,
+            "memoryType": "DDR4"
+          },
+          "alternativeResources": {
+            "capacityGB": 32,
+            "moduleCount": 1,
+            "speedMTs": 5600,
+            "timings": "CL46",
+            "memoryType": "DDR5"
+          }
+        },
+        {
+          "category": "Кулеры для процессоров",
+          "selectedSku": "58686",
+          "alternativeSku": "88941886",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "tdpW": 150
+          },
+          "alternativeResources": {
+            "tdpW": 150
+          }
+        },
+        {
+          "category": "Видеокарты",
+          "selectedSku": "88938035",
+          "alternativeSku": "88937098",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "memoryGB": 16
+          },
+          "alternativeResources": {
+            "memoryGB": 12
+          }
+        },
+        {
+          "category": "Твердотельные диски (SSD)",
+          "selectedSku": "88935407",
+          "alternativeSku": "88940998",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "capacityGB": 1000
+          },
+          "alternativeResources": {
+            "capacityGB": 4000
+          }
+        },
+        {
+          "category": "Блоки питания",
+          "selectedSku": "88939576",
+          "alternativeSku": "88941103",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {
+            "ratedPowerW": 750
+          },
+          "alternativeResources": {
+            "ratedPowerW": 750
+          }
+        },
+        {
+          "category": "Корпуса",
+          "selectedSku": "88931346",
+          "alternativeSku": "88959173",
+          "selectedQuantity": 1,
+          "alternativeQuantity": 1,
+          "selectedResources": {},
+          "alternativeResources": {}
+        }
+      ],
+      "reason": "H3 дороже на 46 403 ₸ и предлагает 4 ТБ SSD, но меняет видеокарту на RTX 5070 с 12 ГБ вместо RTX 5070 Ti с 16 ГБ; её результат в сводном тесте 1440p ниже. Для игры сохраняю видеокарту с более высоким результатом и большим объёмом VRAM.",
+      "verdict": {
+        "alternativeBenefit": "Платформа AM5 с Ryzen 5 9600X и SSD на 4 ТБ даёт более современную основу и существенно больше места, но видеокарта RTX 5070 слабее выбранной RTX 5070 Ti.",
+        "verdict": "justified",
+        "reason": "Для игровой сборки выбрана более быстрая RTX 5070 Ti; альтернативная платформа и накопитель полезны, но идут с уступкой по видеокарте.",
+        "independentOfSharedAuxiliaries": false
+      }
+    }
+  ],
+  "oldSummary": "Сохранил Ryzen 7 5700X и 32 ГБ вместе с RTX 5070 Ti: вариант с RTX 5080 показывает лучший результат в сводном тесте 1440p, но меняет процессор на Ryzen 5 4500 с 6 ядрами вместо 8.\nNVMe на 1 ТБ соответствует требованию; сборка стоит 1 052 897 ₸. Оба слота памяти заняты, поэтому расширение потребует замены модулей."
+}

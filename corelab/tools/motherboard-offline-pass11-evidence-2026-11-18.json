@@ -1,0 +1,206 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 4281,
+      "expected_article": "TUF GAMING X870-PLUS WIFI",
+      "expected_name": "Материнская плата ASUS TUF GAMING X870-PLUS WIFI",
+      "expected_sku": "p1:88930683",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_X870-PLUS_WIFI/E25811_TUF_GAMING_X870-PLUS_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING X870-PLUS WIFI, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_X870-PLUS_WIFI/E25811_TUF_GAMING_X870-PLUS_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING X870-PLUS WIFI, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 4699,
+      "expected_article": "A520M-A PRO",
+      "expected_name": "Материнская плата MSI A520M-A PRO",
+      "expected_sku": "p1:53799",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x SYS_FAN1 4-pin PWM 1 A"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B550M-APRO_A520M-APRO100x150.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A520M-A PRO, MSI shared manual explicitly covers A520M-A PRO. Fan connector table lists 1 A and PWM on both headers. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x SYS_FAN1 4-pin PWM 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 5634,
+      "expected_article": "ROG STRIX X870E-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870E-E GAMING WIFI",
+      "expected_sku": "p1:88954843",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870E-E_GAMING_WIFI/E24074_ROG_STRIX_X870E-E_GAMING_WIFI_EM_WEB_1.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX X870E-E GAMING WIFI, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 9569,
+      "expected_article": "ROG STRIX B550-F GAMING WIFI II",
+      "expected_name": "Материнская плата ASUS ROG STRIX B550-F GAMING WIFI II",
+      "expected_sku": "p1:88947172",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B550-F_GAMING_WIFI_II/E18592_ROG_STRIX_B550-F_GAMING_WI-FI_II_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B550-F GAMING WIFI II, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "3 x CHA_FAN1~3 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B550-F_GAMING_WIFI_II/E18592_ROG_STRIX_B550-F_GAMING_WI-FI_II_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B550-F GAMING WIFI II, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. fan_headers: ['1 x CPU_FAN 4-pin PWM 1 A', '1 x CPU_OPT 4-pin PWM 1 A', '3 x CHA_FAN1~3 4-pin PWM 1 A', '1 x AIO_PUMP 4-pin PWM 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 11814,
+      "expected_article": "ROG STRIX X670E-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X670E-F GAMING WIFI",
+      "expected_sku": "p1:58865",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20STRIX%20X670E-F%20GAMING%20WIFI/E20242_ROG_STRIX_X670E-F_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX X670E-F GAMING WIFI, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "1 x CHA_FAN1P 4-pin PWM 1 A",
+            "4 x CHA_FAN2~5 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20STRIX%20X670E-F%20GAMING%20WIFI/E20242_ROG_STRIX_X670E-F_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX X670E-F GAMING WIFI, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. fan_headers: ['1 x CPU_FAN 4-pin PWM 1 A', '1 x CPU_OPT 4-pin PWM 1 A', '1 x CHA_FAN1P 4-pin PWM 1 A', '4 x CHA_FAN2~5 4-pin PWM 1 A', '1 x AIO_PUMP 4-pin PWM 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 13169,
+      "expected_article": "ROG CROSSHAIR X870E DARK HERO",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E DARK HERO",
+      "expected_sku": "p1:88947244",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_DARK_HERO/E27914_ROG_CROSSHAIR_X870E_DARK_HERO_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR X870E DARK HERO, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 13377,
+      "expected_article": "ROG STRIX B650-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B650-A GAMING WIFI",
+      "expected_sku": "p1:58936",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20STRIX%20B650-A%20GAMING%20WIFI/E20268_ROG_STRIX_B650-A_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B650-A GAMING WIFI, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "4 x CHA_FAN1~4 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20STRIX%20B650-A%20GAMING%20WIFI/E20268_ROG_STRIX_B650-A_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B650-A GAMING WIFI, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. fan_headers: ['1 x CPU_FAN 4-pin PWM 1 A', '1 x CPU_OPT 4-pin PWM 1 A', '4 x CHA_FAN1~4 4-pin PWM 1 A', '1 x AIO_PUMP 4-pin PWM 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 13381,
+      "expected_article": "ROG STRIX X670E-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X670E-E GAMING WIFI",
+      "expected_sku": "p1:58938",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG_STRIX_X670E-E_GAMING_WIFI/E21210_ROG_STRIX_X670E-E_GAMING_WIFI_UM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX X670E-E GAMING WIFI, Exact ASUS manual. Power section explicitly allows one 8-pin connector. Additional values from the complete fan header table and layout where applicable. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 20757,
+      "expected_article": "PRO H610M-G WIFI DDR4",
+      "expected_name": "Материнская плата MSI PRO H610M-G WIFI DDR4",
+      "expected_sku": "p1:88940755",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROH610M-GWIFIDDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-G WIFI DDR4, Fan Connectors section documents PWM and DC selectable modes and 2 A on both headers. PWM is CPU default and DC is system default. fan_headers: ['1 x CPU_FAN1 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A']."
+        }
+      }
+    }
+  ]
+}

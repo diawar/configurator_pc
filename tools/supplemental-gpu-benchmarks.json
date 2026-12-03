@@ -1,0 +1,52 @@
+[
+  {
+    "source": "Tom’s Hardware",
+    "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+    "checkedAt": "2026-12-02",
+    "metric": "2022–2024 rasterization suite, Ultra FPS score in eight games",
+    "resolutions": {
+      "1080p": {
+        "anchor": {"gpu": "GeForce RTX 3050", "memoryGB": 8, "fps": 51.9},
+        "observations": [
+          {"gpu": "GeForce GTX 1650", "memoryGB": 4, "memoryType": "GDDR5", "fps": 27.0},
+          {"gpu": "GeForce GTX 1650", "memoryGB": 4, "memoryType": "GDDR6", "fps": 28.8},
+          {"gpu": "Radeon RX 580", "memoryGB": 8, "fps": 35.3}
+        ]
+      },
+      "1440p": {
+        "anchor": {"gpu": "GeForce RTX 3050", "memoryGB": 8, "fps": 38.5},
+        "observations": [
+          {"gpu": "Radeon RX 580", "memoryGB": 8, "fps": 26.0}
+        ]
+      }
+    }
+  },
+  {
+    "source": "ComputerBase",
+    "url": "https://www.computerbase.de/artikel/grafikkarten/geforce-rtx-3050-6gb-test.86897/seite-2",
+    "checkedAt": "2026-12-02",
+    "metric": "Geometric mean FPS in seven games including VRAM-limited settings",
+    "resolutions": {
+      "1080p": {
+        "anchor": {"gpu": "GeForce RTX 3050", "memoryGB": 8, "fps": 101},
+        "observations": [
+          {"gpu": "GeForce RTX 3050", "memoryGB": 6, "fps": 82}
+        ]
+      }
+    }
+  },
+  {
+    "source": "TechPowerNext",
+    "url": "https://techpowernext.com/nvidia-gtx-1650-vs-rx-580-2048-sp/",
+    "checkedAt": "2026-12-02",
+    "metric": "Shadow of the Tomb Raider, High preset, average FPS",
+    "resolutions": {
+      "1080p": {
+        "anchor": {"gpu": "GeForce GTX 1650", "memoryGB": 4, "memoryType": "GDDR6", "fps": 64},
+        "observations": [
+          {"gpu": "Radeon RX 580 2048SP", "memoryGB": 8, "fps": 58}
+        ]
+      }
+    }
+  }
+]

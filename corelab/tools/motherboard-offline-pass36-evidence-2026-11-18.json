@@ -1,0 +1,292 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 275,
+      "expected_article": "B550MT",
+      "expected_name": "Материнская плата Biostar B550MT",
+      "expected_sku": "p1:88938042",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, BIOSTAR guide for B550MT (https://gzhls.at/blob/ldb/9/0/a/8/bd268be85d3c012d0cc959445315a7e7fa1d.pdf), Board Layout and Headers place ATX, storage and internal I/O on component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 1300,
+      "expected_article": "PRO B760M-E DDR5",
+      "expected_name": "Материнская плата MSI PRO B760M-E DDR5",
+      "expected_sku": "p1:88916768",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/PRO-B760M-E/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO B760M-E DDR5, MSI exact DDR5 PRO B760M-E user guide https://www.manualslib.com/manual/3512275/Msi-Pro-B760m-E.html, Overview of Components and CPU_PWR1 table show a single front-side 8-pin CPU socket. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/PRO-B760M-E/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO B760M-E DDR5, MSI exact DDR5 PRO B760M-E user guide https://www.manualslib.com/manual/3512275/Msi-Pro-B760m-E.html, Overview of Components and CPU_PWR1 table show a single front-side 8-pin CPU socket. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 3187,
+      "expected_article": "MPG X870E CARBON WIFI",
+      "expected_name": "Материнская плата MSI MPG X870E CARBON WIFI",
+      "expected_sku": "p1:88932850",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MPGX870ECARBONWIFI_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MPG X870E CARBON WIFI, Exact MSI board component layout and connector sections locate case connections on the component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 3871,
+      "expected_article": "B850M EAGLE WIFI6E",
+      "expected_name": "Материнская плата Gigabyte B850M EAGLE WIFI6E",
+      "expected_sku": "p1:88943982",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850M EAGLE WIFI6E, Exact B850M EAGLE WIFI6E (no ICE) GIGABYTE manual https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-eagle-wf6e_1001_c.pdf?v=8a54b6ed65caa6ad6c64454bec27f805 motherboard layout and shared specifications of rev. 1.0 and 1.1 (https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-11/sp), including CPU-dependent lane widths. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850M EAGLE WIFI6E, Exact B850M EAGLE WIFI6E (no ICE) GIGABYTE manual https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-eagle-wf6e_1001_c.pdf?v=8a54b6ed65caa6ad6c64454bec27f805 motherboard layout and shared specifications of rev. 1.0 and 1.1 (https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-11/sp), including CPU-dependent lane widths. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 4-pin 12V RGB",
+            "3 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850M EAGLE WIFI6E, Exact B850M EAGLE WIFI6E (no ICE) GIGABYTE manual https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-eagle-wf6e_1001_c.pdf?v=8a54b6ed65caa6ad6c64454bec27f805 motherboard layout and shared specifications of rev. 1.0 and 1.1 (https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-11/sp), including CPU-dependent lane widths. lighting_headers: ['1 x 4-pin 12V RGB', '3 x 3-pin 5V ARGB']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1) or x4 (Phoenix 2)",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850M EAGLE WIFI6E, Exact B850M EAGLE WIFI6E (no ICE) GIGABYTE manual https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-eagle-wf6e_1001_c.pdf?v=8a54b6ed65caa6ad6c64454bec27f805 motherboard layout and shared specifications of rev. 1.0 and 1.1 (https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-11/sp), including CPU-dependent lane widths. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1) or x4 (Phoenix 2)."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU Key M: 2280/2580/22110/25110 PCIe 5.0 x4/x2 (9000/7000) or PCIe 4.0 x4/x2 (8000)",
+            "M2B_CPU Key M: 2280/22110 PCIe 4.0 x4/x2 (9000/7000/Phoenix 1) or PCIe 4.0 x2 (Phoenix 2)"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850M EAGLE WIFI6E, Exact B850M EAGLE WIFI6E (no ICE) GIGABYTE manual https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-eagle-wf6e_1001_c.pdf?v=8a54b6ed65caa6ad6c64454bec27f805 motherboard layout and shared specifications of rev. 1.0 and 1.1 (https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-11/sp), including CPU-dependent lane widths. m2_interfaces: ['M2A_CPU Key M: 2280/2580/22110/25110 PCIe 5.0 x4/x2 (9000/7000) or PCIe 4.0 x4/x2 (8000)', 'M2B_CPU Key M: 2280/22110 PCIe 4.0 x4/x2 (9000/7000/Phoenix 1) or PCIe 4.0 x2 (Phoenix 2)']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850M EAGLE WIFI6E, Exact B850M EAGLE WIFI6E (no ICE) GIGABYTE manual https://download.gigabyte.com/FileList/Manual/mb_manual_b850m-eagle-wf6e_1001_c.pdf?v=8a54b6ed65caa6ad6c64454bec27f805 motherboard layout and shared specifications of rev. 1.0 and 1.1 (https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-rev-11/sp), including CPU-dependent lane widths. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 7682,
+      "expected_article": "B550GTQ",
+      "expected_name": "Материнская плата Biostar B550GTQ",
+      "expected_sku": "p1:88943981",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550GTQ, Exact BIOSTAR B550GTQ guide https://www.manualslib.com/manual/2704275/Biostar-B550gtq.html, Motherboard Layout and internal Headers show a component-side layout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 8531,
+      "expected_article": "H610M S2H V2 DDR5",
+      "expected_name": "Материнская плата Gigabyte H610M S2H V2 DDR5",
+      "expected_sku": "p1:88932174",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-S2H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M S2H V2 DDR5, Exact DDR5 model in Gigabyte shared H610M S2H V2 / H610M H V2 / H610M S2 V2 guide https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h_h_s2_v2_1001_e.pdf?v=800678f19c42d95116a47d0da3349b7f and matching exact DDR5 specification; Internal I/O, Storage and layout. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-S2H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M S2H V2 DDR5, Exact DDR5 model in Gigabyte shared H610M S2H V2 / H610M H V2 / H610M S2 V2 guide https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h_h_s2_v2_1001_e.pdf?v=800678f19c42d95116a47d0da3349b7f and matching exact DDR5 specification; Internal I/O, Storage and layout. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-S2H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M S2H V2 DDR5, Exact DDR5 model in Gigabyte shared H610M S2H V2 / H610M H V2 / H610M S2 V2 guide https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h_h_s2_v2_1001_e.pdf?v=800678f19c42d95116a47d0da3349b7f and matching exact DDR5 specification; Internal I/O, Storage and layout. lighting_headers: ['1 x 4-pin 12V RGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2260/2280 PCIe 3.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-S2H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M S2H V2 DDR5, Exact DDR5 model in Gigabyte shared H610M S2H V2 / H610M H V2 / H610M S2 V2 guide https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h_h_s2_v2_1001_e.pdf?v=800678f19c42d95116a47d0da3349b7f and matching exact DDR5 specification; Internal I/O, Storage and layout. m2_interfaces: ['M.2 Key M: 2260/2280 PCIe 3.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-S2H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M S2H V2 DDR5, Exact DDR5 model in Gigabyte shared H610M S2H V2 / H610M H V2 / H610M S2 V2 guide https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h_h_s2_v2_1001_e.pdf?v=800678f19c42d95116a47d0da3349b7f and matching exact DDR5 specification; Internal I/O, Storage and layout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 11244,
+      "expected_article": "B550 GAMING WIFI",
+      "expected_name": "Материнская плата MSI B550 GAMING WIFI",
+      "expected_sku": "p1:88947168",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B550-GAMING-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550 GAMING WIFI, Exact MSI B550 GAMING WIFI guide https://manualzz.com/doc/89637352/msi-7c56-b550-gaming-wifi-owner-s-manual, layout and connector tables: single eight-pin CPU_PWR1; paired USB 2.0, a 19-pin and a 5 Gbps front Type-C header. PCB Info lists ATX. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.msi.com/Motherboard/B550-GAMING-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550 GAMING WIFI, Exact MSI B550 GAMING WIFI guide https://manualzz.com/doc/89637352/msi-7c56-b550-gaming-wifi-owner-s-manual, layout and connector tables: single eight-pin CPU_PWR1; paired USB 2.0, a 19-pin and a 5 Gbps front Type-C header. PCB Info lists ATX. form_factor: ATX."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen1 Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B550-GAMING-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550 GAMING WIFI, Exact MSI B550 GAMING WIFI guide https://manualzz.com/doc/89637352/msi-7c56-b550-gaming-wifi-owner-s-manual, layout and connector tables: single eight-pin CPU_PWR1; paired USB 2.0, a 19-pin and a 5 Gbps front Type-C header. PCB Info lists ATX. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen1 Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/B550-GAMING-WIFI/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550 GAMING WIFI, Exact MSI B550 GAMING WIFI guide https://manualzz.com/doc/89637352/msi-7c56-b550-gaming-wifi-owner-s-manual, layout and connector tables: single eight-pin CPU_PWR1; paired USB 2.0, a 19-pin and a 5 Gbps front Type-C header. PCB Info lists ATX. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 14866,
+      "expected_article": "X870 AORUS ELITE WIFI7 ICE",
+      "expected_name": "Материнская плата Gigabyte X870 AORUS ELITE WIFI7 ICE",
+      "expected_sku": "p1:88930012",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870-aorus-elite-wifi7-ice_1005_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 AORUS ELITE WIFI7 ICE, Exact ICE board layout on p. 4, also available at https://www.manualslib.com/manual/3537364/Gigabyte-X870-Aorus-Elite-Wifi7-Ice.html?page=4. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 15265,
+      "expected_article": "B840M DS3H",
+      "expected_name": "Материнская плата Gigabyte B840M DS3H",
+      "expected_sku": "p1:88935806",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840M-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840M DS3H, Exact non-WIFI B840M DS3H in GIGABYTE shared manual https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7. Common internal I/O across revision 1.0/1.1/1.2; storage mounting sizes vary. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen1 Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840M-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840M DS3H, Exact non-WIFI B840M DS3H in GIGABYTE shared manual https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7. Common internal I/O across revision 1.0/1.1/1.2; storage mounting sizes vary. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen1 Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 4-pin 12V RGB",
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840M-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840M DS3H, Exact non-WIFI B840M DS3H in GIGABYTE shared manual https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7. Common internal I/O across revision 1.0/1.1/1.2; storage mounting sizes vary. lighting_headers: ['1 x 4-pin 12V RGB', '2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B840M-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840M DS3H, Exact non-WIFI B840M DS3H in GIGABYTE shared manual https://download.gigabyte.com/FileList/Manual/mb_maanual_b840m-ds3h-wf6_1101_e.pdf?v=02ea9579d467ce333f116de28780dcc7. Common internal I/O across revision 1.0/1.1/1.2; storage mounting sizes vary. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

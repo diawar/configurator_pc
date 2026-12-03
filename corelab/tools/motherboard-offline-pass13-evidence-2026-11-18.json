@@ -1,0 +1,390 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1275,
+      "expected_article": "ROG STRIX Z690-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z690-F GAMING WIFI",
+      "expected_sku": "p1:54199",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-F_GAMING_WIFI/E19165_ROG_STRIX_Z690-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model internal header quantity in specs and the corresponding voltage/pinout drawing in the hardware manual."
+        },
+        "motherboard_chipset": {
+          "value": "Intel Z690",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-F_GAMING_WIFI/E19165_ROG_STRIX_Z690-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-F GAMING WIFI manual, specifications summary with CPU slot modes and storage exception conditions."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-F_GAMING_WIFI/E19165_ROG_STRIX_Z690-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-F GAMING WIFI manual, specifications summary with CPU slot modes and storage exception conditions."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-F_GAMING_WIFI/E19165_ROG_STRIX_Z690-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-F GAMING WIFI manual, specifications summary with CPU slot modes and storage exception conditions."
+        },
+        "motherboard_sata_ports": {
+          "value": 6,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-F_GAMING_WIFI/E19165_ROG_STRIX_Z690-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-F GAMING WIFI manual, specifications summary with CPU slot modes and storage exception conditions."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2_1: 2242/2260/2280/22110 PCIe 4.0 x4",
+            "M.2_2: 2242/2260/2280 PCIe 4.0 x4",
+            "M.2_3: 2242/2260/2280/22110 PCIe 4.0 x4",
+            "M.2_4: 2242/2260/2280 PCIe 4.0 x4 or SATA; SATA mode disables SATA6G_2"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-F_GAMING_WIFI/E19165_ROG_STRIX_Z690-F_GAMING_WIFI_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-F GAMING WIFI manual, specifications summary with CPU slot modes and storage exception conditions."
+        }
+      }
+    },
+    {
+      "product_id": 1896,
+      "expected_article": "PRIME B660-PLUS D4",
+      "expected_name": "Материнская плата ASUS PRIME B660-PLUS D4",
+      "expected_sku": "p1:59465",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CHA_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN2 4-pin PWM 1 A",
+            "1 x CHA_FAN3 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME%20B660-PLUS%20D4/E19795_PRIME_B660-PLUS_D4_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram."
+        }
+      }
+    },
+    {
+      "product_id": 3221,
+      "expected_article": "TUF GAMING B550-PLUS WIFI II",
+      "expected_name": "Материнская плата ASUS TUF GAMING B550-PLUS WIFI II",
+      "expected_sku": "p1:55288",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "1 x CHA_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN2 4-pin PWM 1 A",
+            "1 x CHA_FAN3 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS_WIFI_II/E22526_TUF_GAMING_B550-PLUS_WI-FI_II_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram."
+        }
+      }
+    },
+    {
+      "product_id": 3947,
+      "expected_article": "TUF GAMING B550M-PLUS",
+      "expected_name": "Материнская плата ASUS TUF GAMING B550M-PLUS",
+      "expected_sku": "p1:88947274",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "1 x CHA_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN2 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550M-PLUS/E17265_TUF_GAMING_B550M-PLUS_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550M-PLUS/E17265_TUF_GAMING_B550M-PLUS_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B550M-PLUS exact manual, layout and internal I/O inventory. USB and lighting headers have independent counts and pin diagrams."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 3-pin 5V ARGB",
+            "2 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550M-PLUS/E17265_TUF_GAMING_B550M-PLUS_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B550M-PLUS exact manual, layout and internal I/O inventory. USB and lighting headers have independent counts and pin diagrams."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550M-PLUS/E17265_TUF_GAMING_B550M-PLUS_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B550M-PLUS exact manual, layout and internal I/O inventory. USB and lighting headers have independent counts and pin diagrams."
+        }
+      }
+    },
+    {
+      "product_id": 4580,
+      "expected_article": "PRIME B660M-A WIFI D4",
+      "expected_name": "Материнская плата ASUS PRIME B660M-A WIFI D4",
+      "expected_sku": "p1:56778",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME%20B660M-A%20WIFI%20D4/E19950_PRIME_B660M-A_WIFI_D4_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model internal header quantity in specs and the corresponding voltage/pinout drawing in the hardware manual."
+        }
+      }
+    },
+    {
+      "product_id": 5635,
+      "expected_article": "ROG CROSSHAIR X870E HERO",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E HERO",
+      "expected_sku": "p1:88954844",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO/E27104_ROG_CROSSHAIR_X870E_HERO_EM_V5_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model internal header quantity in specs and the corresponding voltage/pinout drawing in the hardware manual."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000, x8 with lane sharing); PCIe 4.0 x8 (8700/8600/8400), x4 (8500/8300)",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO/E27104_ROG_CROSSHAIR_X870E_HERO_EM_V5_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR X870E HERO manual, expansion and storage sections. SlimSAS is separate from the five M-key sockets."
+        },
+        "motherboard_m2_slots": {
+          "value": 5,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO/E27104_ROG_CROSSHAIR_X870E_HERO_EM_V5_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR X870E HERO manual, expansion and storage sections. SlimSAS is separate from the five M-key sockets."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO/E27104_ROG_CROSSHAIR_X870E_HERO_EM_V5_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR X870E HERO manual, expansion and storage sections. SlimSAS is separate from the five M-key sockets."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2_1: 2242/2260/2280 PCIe 5.0 x4 (Ryzen 9000/7000) or PCIe 4.0 x4 (Ryzen 8000)",
+            "M.2_2: 2242/2260/2280 PCIe 5.0 x4 (Ryzen 9000/7000 only); shares graphics lanes",
+            "M.2_3: 2242/2260/2280 PCIe 5.0 x4 (Ryzen 9000/7000 only); shares graphics lanes",
+            "M.2_4: 2242/2260/2280 PCIe 4.0 x4",
+            "M.2_5: 2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO/E27104_ROG_CROSSHAIR_X870E_HERO_EM_V5_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR X870E HERO manual, expansion and storage sections. SlimSAS is separate from the five M-key sockets."
+        }
+      }
+    },
+    {
+      "product_id": 5881,
+      "expected_article": "ROG MAXIMUS Z890 HERO",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z890 HERO",
+      "expected_sku": "p1:88931551",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_MAXIMUS_Z890_HERO/E25944_ROG_MAXIMUS_Z890_HERO_EM_V5_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model internal header quantity in specs and the corresponding voltage/pinout drawing in the hardware manual."
+        }
+      }
+    },
+    {
+      "product_id": 5923,
+      "expected_article": "PRIME B550-PLUS",
+      "expected_name": "Материнская плата ASUS PRIME B550-PLUS",
+      "expected_sku": "p1:50091",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "1 x CHA_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN2 4-pin PWM 1 A",
+            "1 x CHA_FAN3 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/PRIME_B550-PLUS/E16536_PRIME_B550-PLUS_UM_WEB_051420.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram."
+        }
+      }
+    },
+    {
+      "product_id": 9818,
+      "expected_article": "TUF GAMING B550-PLUS",
+      "expected_name": "Материнская плата ASUS TUF GAMING B550-PLUS",
+      "expected_sku": "p1:88947277",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "1 x CHA_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN2 4-pin PWM 1 A",
+            "1 x CHA_FAN3 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS/E16576_TUF_GAMING_B550-PLUS_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 3-pin 5V ARGB",
+            "2 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS/E16576_TUF_GAMING_B550-PLUS_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model internal header quantity in specs and the corresponding voltage/pinout drawing in the hardware manual."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PLUS/E16576_TUF_GAMING_B550-PLUS_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B550-PLUS exact manual board layout and component-side connectors."
+        }
+      }
+    },
+    {
+      "product_id": 20106,
+      "expected_article": "ROG MAXIMUS Z690 HERO",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z690 HERO",
+      "expected_sku": "p1:55295",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z690_HERO/E20159_ROG_MAXIMUS_Z690_HERO_UM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model internal header quantity in specs and the corresponding voltage/pinout drawing in the hardware manual."
+        }
+      }
+    },
+    {
+      "product_id": 26086,
+      "expected_article": "TUF GAMING B550-PRO",
+      "expected_name": "Материнская плата ASUS TUF GAMING B550-PRO",
+      "expected_sku": "p1:53842",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "1 x CHA_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN2 4-pin PWM 1 A",
+            "1 x CHA_FAN3 4-pin PWM 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_B550-PRO/E17542_TUF_GAMING_B550-PRO_UM_web.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model fan-header table with rated current for each header and the nearby four-pin PWM diagram."
+        }
+      }
+    },
+    {
+      "product_id": 29140,
+      "expected_article": "PRIME X870-P",
+      "expected_name": "Материнская плата ASUS PRIME X870-P",
+      "expected_sku": "p1:88930675",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Exact-model internal header quantity in specs and the corresponding voltage/pinout drawing in the hardware manual."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 or x4 (Ryzen 8000)",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME X870-P manual, expansion slot and storage sections. CPU-specific link modes and shared lanes preserved."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME X870-P manual, expansion slot and storage sections. CPU-specific link modes and shared lanes preserved."
+        },
+        "motherboard_sata_ports": {
+          "value": 2,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME X870-P manual, expansion slot and storage sections. CPU-specific link modes and shared lanes preserved."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2_1: 2280 PCIe 5.0 x4 (Ryzen 9000/7000), PCIe 4.0 x4 (Ryzen 8000)",
+            "M.2_2: 2242/2260/2280 PCIe 4.0 x4",
+            "M.2_3: 2280 PCIe 4.0 x4; disables the two chipset PCIEX16(G4) slots",
+            "M.2_4: 2280 PCIe 3.0 x2; disabled if either SATA port is occupied"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME X870-P manual, expansion slot and storage sections. CPU-specific link modes and shared lanes preserved."
+        }
+      }
+    }
+  ]
+}

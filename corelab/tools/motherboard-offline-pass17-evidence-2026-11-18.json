@@ -1,0 +1,77 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 12638,
+      "expected_article": "B650M D3HP AX",
+      "expected_name": "Материнская плата Gigabyte B650M D3HP AX",
+      "expected_sku": "p1:88919283",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B650M-D3HP-AX-rev-10-12/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B650M D3HP AX, B650M D3HP AX specification and the official manual archived at https://device.report/manual/11698011. Both speed modes and 2 A per connector in CPU_FAN/SYS_FAN1/2 pinout and electrical table. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 16358,
+      "expected_article": "A620M DS3H",
+      "expected_name": "Материнская плата Gigabyte A620M DS3H",
+      "expected_sku": "p1:88913627",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/A620M-DS3H/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A620M DS3H, A620M DS3H manufacturer layout and manual https://www.manualowl.com/m/Gigabyte/A620M-DS3H/Manual/706044?page=19. CPU_FAN and two SYS_FAN headers, 2 A each, pinouts show voltage and PWM speed control. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 19007,
+      "expected_article": "B840M D2H",
+      "expected_name": "Материнская плата Gigabyte B840M D2H",
+      "expected_sku": "p1:88935805",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x CPU_OPT/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840M-D2H/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840M D2H, Manufacturer specification and exact B840M D2H manual https://manuals.plus/m/e1021f8a41f9cf3d3ec24fdac850ea54fd39fa7058be0e4fcca294fcd7673ef4. Sections 3–5 confirm voltage and PWM speed control and a 2 A limit for each physical header. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x CPU_OPT/PUMP 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 24516,
+      "expected_article": "B760 DS3H GEN5",
+      "expected_name": "Материнская плата Gigabyte B760 DS3H GEN5",
+      "expected_sku": "p1:88938610",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-DS3H-GEN5/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 DS3H GEN5, Component-side placement of ATX, CPU, internal USB and front-panel headers confirmed in Figure 1-1 page 4 of the manufacturer manual https://api.cenoteka.rs/uploads/2025/10/uputstvo-za-upotrebu-en-gigabyte-b760-ds3h-gen5-rev-1-x-maticna-ploca-68fa6e099a455.pdf, which explicitly includes B760 DS3H GEN5. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

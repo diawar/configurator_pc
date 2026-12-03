@@ -1,0 +1,277 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1397,
+      "expected_sku": "p1:88948184",
+      "expected_name": "Корпус Montech XR Wood (B) Black",
+      "expected_article": "XR-Wood-B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm GF120 ARGB PWM; Rear: 1 x 120 mm GF120 ARGB PWM",
+          "source_url": "https://www.montechpc.com/xr-wood",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR-Wood-B. XR Wood black and white use the same vendor cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/xr-wood",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR-Wood-B. XR Wood black and white use the same vendor cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1630,
+      "expected_sku": "p1:88948183",
+      "expected_name": "Корпус Montech XR Wood (W) White",
+      "expected_article": "XR-Wood-W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm GF120 ARGB PWM; Rear: 1 x 120 mm GF120 ARGB PWM",
+          "source_url": "https://www.montechpc.com/xr-wood",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR-Wood-W. XR Wood black and white use the same vendor cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/xr-wood",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR-Wood-W. XR Wood black and white use the same vendor cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1484,
+      "expected_sku": "p1:88948136",
+      "expected_name": "Корпус Montech AIR 903 MAX (W) White",
+      "expected_article": "AIR 903 MAX -W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm HP140 ARGB PWM; Rear: 1 x 140 mm PWM",
+          "source_url": "https://www.montechpc.com/air-903-max",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 903 MAX -W. AIR 903 MAX white has the four-fan MAX configuration. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/air-903-max",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 903 MAX -W. AIR 903 MAX white has the four-fan MAX configuration. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1674,
+      "expected_sku": "p1:88948134",
+      "expected_name": "Корпус Montech X5M (W) White",
+      "expected_article": "X5M -W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.montechpc.com/x5m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X5M -W. X5M black and white exact product cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x5m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X5M -W. X5M black and white exact product cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1734,
+      "expected_sku": "p1:88948135",
+      "expected_name": "Корпус Montech X5M (B) Black",
+      "expected_article": "X5M -B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.montechpc.com/x5m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X5M -B. X5M black and white exact product cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x5m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X5M -B. X5M black and white exact product cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1422,
+      "expected_sku": "p1:88948185",
+      "expected_name": "Корпус Montech X2 PLUS (W) White",
+      "expected_article": "X2-PLUS-W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.montechpc.com/x2-plus",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X2-PLUS-W. X2 Plus white exact product cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x2-plus",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X2-PLUS-W. X2 Plus white exact product cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1638,
+      "expected_sku": "p1:88948175",
+      "expected_name": "Корпус Montech X3 GLASS (W) White",
+      "expected_article": "X3-GLASS-W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm RGB Molex; Top: 2 x 120 mm RGB Molex; Rear: 1 x 120 mm RGB Molex",
+          "source_url": "https://www.montechpc.com/x3-glass",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X3-GLASS-W. X3 Glass white six-fan configuration. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x3-glass",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X3-GLASS-W. X3 Glass white six-fan configuration. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 722,
+      "expected_sku": "p1:88959330",
+      "expected_name": "Корпус Zalman P60 Black",
+      "expected_article": "P60 Black",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm; Rear: 2 x 120 mm",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1734",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P60 Black. P60 Black exact vendor cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1734",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P60 Black. P60 Black exact vendor cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 977,
+      "expected_sku": "p1:88941745",
+      "expected_name": "Корпус Zalman P40 Namu Black",
+      "expected_article": "P40 NAMU Black",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1652",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P40 NAMU Black. P40 NAMU Black exact vendor cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1652",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P40 NAMU Black. P40 NAMU Black exact vendor cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 6149,
+      "expected_sku": "p1:88943212",
+      "expected_name": "Корпус Thermaltake TR100 Koralie Edition CA-11A-00SPNN-AR",
+      "expected_article": "CA-11A-00SPNN-AR",
+      "properties": {
+        "case_gpu_max_length_mm": {
+          "value": 360,
+          "source_url": "https://thermaltake.com/products/tr100-koralie-edition-mini-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11A-00SPNN-AR. Exact TR100 Koralie Edition spec, GPU clearance 360 mm in length and 70 mm in thickness."
+        }
+      }
+    },
+    {
+      "product_id": 26283,
+      "expected_sku": "p1:88931655",
+      "expected_name": "Корпус Thermaltake The Tower 300 CA-1Y4-00S6WN-00 Snow",
+      "expected_article": "CA-1Y4-00S6WN-00",
+      "properties": {
+        "case_gpu_max_length_mm": {
+          "value": 280,
+          "source_url": "https://thermaltake.com/products/the-tower-300-snow-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y4-00S6WN-00. Exact The Tower 300 Snow clearance. Standard installed PSU cover permits 280 mm. Removing the cover raises the limit to 400 mm but is a separate configuration the builder cannot require."
+        }
+      }
+    },
+    {
+      "product_id": 18995,
+      "expected_sku": "p1:88911732",
+      "expected_name": "Корпус ADATA XPG Defender DEFENDER-BKCWW Black",
+      "expected_article": "DEFENDER-BKCWW",
+      "properties": {
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://webapi3.adata.com/storage/downloadfile/datasheet_xpg_defender_chassis.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "DEFENDER-BKCWW. Exact XPG DEFENDER data sheet lists DEFENDER-BKCWW. GPU clearance is 380 mm with supplied front fans, up to 400 mm with the fans removed."
+        }
+      }
+    }
+  ]
+}

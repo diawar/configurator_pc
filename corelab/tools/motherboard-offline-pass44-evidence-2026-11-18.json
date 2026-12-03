@@ -1,0 +1,70 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 6387,
+      "expected_article": "Challenger B760M D5",
+      "expected_name": "Материнская плата MaxSun Challenger B760M D5",
+      "expected_sku": "p1:88926013",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B760M D5, Exact wired B760M D5 silkscreen in official top-down image https://www.maxsun.com/cdn/shop/files/B760MD5-1.png?v=1698990402&width=2048. The internal connector list and visible board headers show no RGB or ARGB. The adjacent four-pin bottom header is labeled BUZZER. rear_connector: False."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-d5",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B760M D5, Exact wired B760M D5 silkscreen in official top-down image https://www.maxsun.com/cdn/shop/files/B760MD5-1.png?v=1698990402&width=2048. The internal connector list and visible board headers show no RGB or ARGB. The adjacent four-pin bottom header is labeled BUZZER. lighting_headers: ['none']."
+        }
+      }
+    },
+    {
+      "product_id": 12321,
+      "expected_article": "Terminator B550M",
+      "expected_name": "Материнская плата MaxSun Terminator B550M",
+      "expected_sku": "p1:88926016",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://www.maxsun.com/products/terminator-b550m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Exact original Terminator B550M (without 2.5G/AFUN suffix). Manufacturer Internal I/O and high-resolution product gallery https://www.maxsun.com/cdn/shop/files/5_f3f46034-6e63-4950-b0ed-620c50a95cf1.png?v=1684899835&width=1600 show conventional component-side case connectors and no RGB/ARGB sockets. lighting_headers: ['none']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/terminator-b550m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Exact original Terminator B550M (without 2.5G/AFUN suffix). Manufacturer Internal I/O and high-resolution product gallery https://www.maxsun.com/cdn/shop/files/5_f3f46034-6e63-4950-b0ed-620c50a95cf1.png?v=1684899835&width=1600 show conventional component-side case connectors and no RGB/ARGB sockets. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 15936,
+      "expected_article": "H410M K 2.0",
+      "expected_name": "Материнская плата Gigabyte H410M K 2.0",
+      "expected_sku": "p1:88948369",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact retail H410M K 2.0 PCB silkscreen and box visible in the official board photograph https://static.gigabyte.com/StaticFile/Image/Global/9e97ed00636b562a1318a467a60b6ac9/ProductRemoveBg/48254, which locates case headers and ATX power on the component side. Storage specs differ across materials and are outside this observation. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

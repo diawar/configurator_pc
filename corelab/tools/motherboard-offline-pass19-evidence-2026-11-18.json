@@ -1,0 +1,61 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 4166,
+      "expected_article": "A520M H ARGB",
+      "expected_name": "Материнская плата Gigabyte A520M H ARGB",
+      "expected_sku": "p1:88943064",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/A520M-H-ARGB-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M H ARGB, Smart Fan 6 High Current Support explicitly states PWM and DC plus 24 W at 12 V per header. Internal I/O specifications list one CPU and two system fan headers. Revision 1.1 repeats the same rating and count. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 18915,
+      "expected_article": "A620M H",
+      "expected_name": "Материнская плата Gigabyte A620M H",
+      "expected_sku": "p1:88913643",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-h-s2h_1004_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620M H, Shared A620M H and A620M S2H manual section 3/4. Pinout documents PWM and voltage speed control plus 2 A for CPU_FAN and both SYS_FAN headers. A620M H manuals 2101 and 2201 agree. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 27192,
+      "expected_article": "B550M GAMING X WiFi6",
+      "expected_name": "Материнская плата Gigabyte B550M GAMING X WiFi6",
+      "expected_sku": "p1:88942127",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B550M-GAMING-X-WIFI6-rev-10-11",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M GAMING X WiFi6, Smart Fan 6 High Current Support explicitly lists PWM and DC plus 24 W at 12 V per header. Internal I/O specifications list one CPU and two system fan headers. Revision 1.2 retains the same rating. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    }
+  ]
+}

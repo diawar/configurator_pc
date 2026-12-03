@@ -1,0 +1,45 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2839,
+      "expected_article": "X870E AORUS MASTER X3D ICE",
+      "expected_name": "Материнская плата Gigabyte X870E AORUS MASTER X3D ICE",
+      "expected_sku": "p1:88942869",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x CPU_OPT/PUMP 4-pin PWM DC 2 A",
+            "4 x SYS_FAN1/2/3/4 4-pin PWM DC 2 A",
+            "3 x SYS_FAN 4-pin PWM DC 2 A (FAN5, FAN6, FAN7 via included 3_FANS_1 cable)",
+            "1 x SYS_FAN/PUMP 4-pin PWM DC 2 A (FAN8_PUMP)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-master-x3d-ice_1001_e.pdf?v=b20f683cdd4c17c545d6e98538783cc5",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E AORUS MASTER X3D ICE, Exact manual, pp. 23–25, identifies pinouts and 2 A/24 W per listed fan outlet, including FAN5–7. The proprietary 3_FANS_1 jack uses the supplied three-output extension, so it is counted via its three usable outputs. Exact model overview confirms ten PWM/DC outlets: https://www.gigabyte.com/Motherboard/X870E-AORUS-MASTER-X3D-ICE. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x CPU_OPT/PUMP 4-pin PWM DC 2 A', '4 x SYS_FAN1/2/3/4 4-pin PWM DC 2 A', '3 x SYS_FAN 4-pin PWM DC 2 A (FAN5, FAN6, FAN7 via included 3_FANS_1 cable)', '1 x SYS_FAN/PUMP 4-pin PWM DC 2 A (FAN8_PUMP)']."
+        }
+      }
+    },
+    {
+      "product_id": 30892,
+      "expected_article": "Challenger B450M",
+      "expected_name": "Материнская плата MaxSun Challenger B450M",
+      "expected_sku": "p1:88960098",
+      "properties": {
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 SSD: PCIe (NVMe) and SATA III"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2023/0322/5946.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Exact wired MS-Challenger B450M manufacturer documentation, storage specification. One M.2 SSD socket supports both NVMe and SATA. PCIe generation is omitted because regional pages differ. m2_interfaces: ['M.2 SSD: PCIe (NVMe) and SATA III']."
+        }
+      }
+    }
+  ]
+}

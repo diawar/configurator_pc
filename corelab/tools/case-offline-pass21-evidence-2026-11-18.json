@@ -1,0 +1,301 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 6976,
+      "expected_sku": "p1:88935707",
+      "expected_name": "Корпус FSP CUT593A-B Black",
+      "expected_article": "CUT593A-B",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593A-B. Exact CUT593A Black/White, 200 mm ATX. Both preinstalled fan colors have the same location and size."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593A-B. Exact CUT593A fan table. Front and rear fan positions are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18972,
+      "expected_sku": "p1:88935706",
+      "expected_name": "Корпус FSP CUT593A-W White",
+      "expected_article": "CUT593A-W",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593A-W. Exact CUT593A Black/White, 200 mm ATX. Both preinstalled fan colors have the same location and size."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593A-W. Exact CUT593A fan table. Front and rear fan positions are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18964,
+      "expected_sku": "p1:88935708",
+      "expected_name": "Корпус FSP M540-BA Black",
+      "expected_article": "M540-BA",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-BA. Exact M540-BA technical Power Supply Type lists 250 mm ATX."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "M540-BA. Exact M540-BA equipped SKU. Side and rear are occupied, top and bottom remain free. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/M540.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-fsp-m540-ba-black/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:43.652313+00:00"
+          },
+          "evidence": "M540-BA. Exact manufacturer Motherboard Support row confirms ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 23572,
+      "expected_sku": "p1:88936167",
+      "expected_name": "Корпус FSP U691-WP White",
+      "expected_article": "U691-WP",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U691.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U691-WP. Exact U691 digital fan black and white editions. Power Supply Type lists 230 mm ATX."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 4 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U691.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U691-WP. Exact U691. Rear occupied by the stock fan. Side and bottom remain free. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U691.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-fsp-u691-wp-white/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:43.749893+00:00"
+          },
+          "evidence": "U691-WP. Exact manufacturer Motherboard Support row confirms ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 23582,
+      "expected_sku": "p1:88936168",
+      "expected_name": "Корпус FSP U691-BP Black",
+      "expected_article": "U691-BP",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U691.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U691-BP. Exact U691 digital fan black and white editions. Power Supply Type lists 230 mm ATX."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 4 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U691.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "U691-BP. Exact U691. Rear occupied by the stock fan. Side and bottom remain free. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/U691.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-fsp-u691-bp-black/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:45.624095+00:00"
+          },
+          "evidence": "U691-BP. Exact manufacturer Motherboard Support row confirms ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 10734,
+      "expected_sku": "p1:88902820",
+      "expected_name": "Корпус GameMax Spark Pro 12920100015 Black",
+      "expected_article": "12920100015",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_175/3945.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "12920100015. Exact Spark Pro Black ATX, not the smaller Spark."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://gamemaxpc.com/ru/list_175/3945.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "12920100015. Exact Spark Pro Black manufacturer Cooling Fan Support marks each position optional. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_175/3945.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "12920100015. Exact Spark Pro Black manufacturer Cooling Fan Support marks each position optional. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9590,
+      "expected_sku": "p1:88946496",
+      "expected_name": "Корпус GameMax Forge COC 1117-3701R0005 Black",
+      "expected_article": "1117-3701R0005",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://gamemaxpc.com/ru/list_177/3889.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "1117-3701R0005. Exact Forge COC 330 mm GPU version lists bottom ATX PSU. Published top fan and radiator tables differ, so no free fan positions are inferred."
+        }
+      }
+    },
+    {
+      "product_id": 7165,
+      "expected_sku": "p1:88937740",
+      "expected_name": "Корпус GameMax Infinity Pro 9101-0000R0156 Black",
+      "expected_article": "9101-0000R0156",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Side: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://gamemaxpc.com/fr/fr-pc/6560.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "9101-0000R0156. Exact black Infinity Pro. Side/M-B cover mounts are explicitly optional. Summary and technical table differ on included bottom fans, so no free bottom positions are assumed."
+        }
+      }
+    },
+    {
+      "product_id": 22033,
+      "expected_sku": "p1:88951190",
+      "expected_name": "Корпус Deepcool CC560 ARGB V2 R-CC560-BKTAA4-G-2 Black",
+      "expected_article": "R-CC560-BKTAA4-G-2",
+      "properties": {
+        "case_gpu_max_length_mm": {
+          "value": 320,
+          "source_url": "https://www.deepcool.com/products/Cases/fulltowercases/CC560-ARGB-V2-Mid-Tower-Airflow-Case/2023/17786.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CC560-BKTAA4-G-2. Exact part number. Global vendor technical table states 320 mm; other regional documents describe a higher clearance. Store only the lower manufacturer-confirmed limit."
+        }
+      }
+    }
+  ]
+}

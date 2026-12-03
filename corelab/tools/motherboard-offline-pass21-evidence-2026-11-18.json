@@ -1,0 +1,242 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2811,
+      "expected_article": "TRX50 AI TOP",
+      "expected_name": "Материнская плата Gigabyte TRX50 AI TOP",
+      "expected_sku": "p1:88949383",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A",
+            "4 x SYS_FAN5~8_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Exact TRX50 AI TOP manual internal connectors sections 4–7, pp. 24–25 give pinouts and a 2 A / 24 W table. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A', '4 x SYS_FAN5~8_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 2048,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Section 2-2 lists eight DDR5 ECC Registered DIMM sockets with up to 2 TB system memory. CPU affects available channels and configuration. max_memory_gb: 2048."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x ARGB_V2_1~3 3-pin 5V ARGB",
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Section 2-8 pp. 26 identifies one 12 V RGB header and three 5 V Gen2 addressable RGB headers with a missing key pin. lighting_headers: ['3 x ARGB_V2_1~3 3-pin 5V ARGB', '1 x LED_C 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-ai-top_104_e.pdf?v=8bd982cfaaadf85cd2abdf19fb3a015e",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AI TOP, Section 2-8 board layout locates ATX power, front panel, USB and other internal connectors on the component face. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 9745,
+      "expected_article": "B550 GAMING X V2",
+      "expected_name": "Материнская плата Gigabyte B550 GAMING X V2",
+      "expected_sku": "p1:88947280",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550-gaming-x-v2_e_1101.pdf?v=e9fbe19e1c46d0db3589dcbbec5d7725",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550 GAMING X V2, Exact GIGABYTE manual fan connector pinouts document 4-pin PWM and voltage control. GIGABYTE confirms 2 A per header in https://www.gigabyte.com/Motherboard/B550-GAMING-X-V2-rev-10-11-12/sp. Revisions 1.3 and 1.4 also specify 2 A; the Rev. 1.4 manual has the same inventory. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 13387,
+      "expected_article": "A520M DS3H AC",
+      "expected_name": "Материнская плата Gigabyte A520M DS3H AC",
+      "expected_sku": "p1:88948366",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a520m-ds3h_ac_1404_e.pdf?v=d886317466638efbdc34f2cd1b7b9aca",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A520M DS3H AC, Exact GIGABYTE manual fan connector pinouts document 4-pin PWM and voltage control. GIGABYTE confirms 2 A per header in https://www.gigabyte.com/Motherboard/A520M-DS3H-AC-rev-1x/sp. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 15022,
+      "expected_article": "B550M AORUS ELITE AX",
+      "expected_name": "Материнская плата Gigabyte B550M AORUS ELITE AX",
+      "expected_sku": "p1:88947275",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550m-aorus-elite_1501_e.pdf?v=0ac25a354321da1a1e4bbeab04835118",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550M AORUS ELITE AX, GIGABYTE manual expressly includes the AX model and gives PWM, voltage control and 2 A per header. Rev. 1.3 and Rev. 1.4 specifications agree on count and current. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 18359,
+      "expected_article": "A520M S2H",
+      "expected_name": "Материнская плата Gigabyte A520M S2H",
+      "expected_sku": "p1:49878",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_a520m-s2h_e_1301.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A520M S2H, Exact GIGABYTE manual fan connector pinouts document 4-pin PWM and voltage control. GIGABYTE confirms 2 A per header in https://www.gigabyte.com/Motherboard/A520M-S2H-rev-1x/sp. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 22853,
+      "expected_article": "Challenger B650M WIFI",
+      "expected_name": "Материнская плата MaxSun Challenger B650M WIFI",
+      "expected_sku": "p1:88926012",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B650",
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. chipset: AMD B650."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 3,
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. sata_ports: 3."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "1 x M.2 Key M 2242/2280 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. m2_interfaces: ['1 x M.2 Key M 2242/2280 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/pt/products/challenger-b650m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M WIFI, Manufacturer A0 manual for the exact WiFi model https://manuals.plus/m/6d205823c41fb6d17552d6c9e5a93a917dfa07b77f936d750d52819a25bee64d.pdf, section 2.1, cross-checked against MAXSUN product specifications. A0 manual and official detailed SSD section specify three SATA ports; the broad storage summary has also shown four. Official product identifies AMD B650 and the manual confirms LGA1718. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        }
+      }
+    },
+    {
+      "product_id": 31284,
+      "expected_article": "B550 AORUS ELITE AX V2",
+      "expected_name": "Материнская плата Gigabyte B550 AORUS ELITE AX V2",
+      "expected_sku": "p1:88959969",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550-aorus-elite-series_1503_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B550 AORUS ELITE AX V2, Exact GIGABYTE manual fan connector pinouts document 4-pin PWM and voltage control. GIGABYTE confirms 2 A per header in the exact AX V2 revision specification pages, including https://www.gigabyte.com/Motherboard/B550-AORUS-ELITE-AX-V2-rev-12-13/sp. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    }
+  ]
+}

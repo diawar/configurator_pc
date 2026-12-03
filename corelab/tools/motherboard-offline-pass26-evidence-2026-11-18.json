@@ -1,0 +1,645 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 589,
+      "expected_article": "A620M-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS A620M-F GAMING WIFI",
+      "expected_sku": "p1:88936734",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.asus.com/se/motherboards-components/motherboards/others/a620m-f-gaming-wifi/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A620M-F GAMING WIFI, Exact A620M-F GAMING WIFI Technical Specifications lists two addressable Gen2 headers. Model quick start guide documents the 5 V ARGB keyed pinout. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        }
+      }
+    },
+    {
+      "product_id": 888,
+      "expected_article": "ROG STRIX Z690-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z690-E GAMING WIFI",
+      "expected_sku": "p1:55291",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-E_GAMING_WIFI/E18785_ROG_STRIX_Z690-E_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-E GAMING WIFI, Exact ASUS motherboard model, Power Connectors and ATX power connection. ASUS illustrates one 8-pin plug by itself as a supported alternative with the second connector optional. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 1135,
+      "expected_article": "PRIME H610M-D DDR5",
+      "expected_name": "Материнская плата ASUS PRIME H610M-D DDR5",
+      "expected_sku": "p1:88918658",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-D/E22451_PRIME_H610M-D_UM_WEB.pdf?model=PRIME+H610M-D",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-D DDR5, Exact ASUS PRIME H610M-D DDR5 user manual specifications and component-side layout. This is the DDR5 model. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-D/E22451_PRIME_H610M-D_UM_WEB.pdf?model=PRIME+H610M-D",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-D DDR5, Exact ASUS PRIME H610M-D DDR5 user manual specifications and component-side layout. This is the DDR5 model. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x RGB_HEADER 4-pin 12V RGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-D/E22451_PRIME_H610M-D_UM_WEB.pdf?model=PRIME+H610M-D",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-D DDR5, Exact ASUS PRIME H610M-D DDR5 user manual specifications and component-side layout. This is the DDR5 model. lighting_headers: ['1 x RGB_HEADER 4-pin 12V RGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2: 2242/2260/2280 PCIe 3.0 x4"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-D/E22451_PRIME_H610M-D_UM_WEB.pdf?model=PRIME+H610M-D",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-D DDR5, Exact ASUS PRIME H610M-D DDR5 user manual specifications and component-side layout. This is the DDR5 model. m2_interfaces: ['M.2: 2242/2260/2280 PCIe 3.0 x4']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-D/E22451_PRIME_H610M-D_UM_WEB.pdf?model=PRIME+H610M-D",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-D DDR5, Exact ASUS PRIME H610M-D DDR5 user manual specifications and component-side layout. This is the DDR5 model. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 3158,
+      "expected_article": "ROG STRIX B760-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B760-A GAMING WIFI",
+      "expected_sku": "p1:88917279",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_B760-A_GAMING_WIFI/E21494_ROG_STRIX_B760-A_GAMING_WIFI_UM_WEB.pdf?model=ROG+STRIX+B760-A+GAMING+WIFI",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B760-A GAMING WIFI, Exact ASUS motherboard model, Power Connectors and ATX power connection. ASUS illustrates one 8-pin plug by itself as a supported alternative with the second connector optional. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 3953,
+      "expected_article": "ROG STRIX B650E-E GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B650E-E GAMING WIFI",
+      "expected_sku": "p1:59542",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20STRIX%20B650E-E%20GAMING%20WIFI/E20246_ROG_STRIX_B650E-E_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B650E-E GAMING WIFI, Exact ASUS motherboard model, Power Connectors and ATX power connection. ASUS illustrates one 8-pin plug by itself as a supported alternative with the second connector optional. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 4088,
+      "expected_article": "ROG STRIX Z690-G GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX Z690-G GAMING WIFI",
+      "expected_sku": "p1:55290",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel Z690",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. chipset: Intel Z690."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. max_memory_gb: 128."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. m2_slots: 3."
+        },
+        "motherboard_sata_ports": {
+          "value": 6,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. sata_ports: 6."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2_1 / M.2_2: 2242/2260/2280 PCIe 4.0 x4",
+            "M.2_3: 2242/2260/2280 PCIe 4.0 x4 or SATA"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. m2_interfaces: ['M.2_1 / M.2_2: 2242/2260/2280 PCIe 4.0 x4', 'M.2_3: 2242/2260/2280 PCIe 4.0 x4 or SATA']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_STRIX_Z690-G_GAMING_WIFI/E18986_ROG_STRIX_Z690-G_GAMING_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX Z690-G GAMING WIFI, Exact ROG STRIX Z690-G GAMING WIFI user manual Specifications Summary and section 2.1.6, corroborated by https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-g-gaming-wifi-model/spec/. The board uses DDR5, and the separate 4-pin power socket is optional. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        }
+      }
+    },
+    {
+      "product_id": 5930,
+      "expected_article": "PRO WS WRX90E-SAGE SE",
+      "expected_name": "Материнская плата ASUS PRO WS WRX90E-SAGE SE",
+      "expected_sku": "p1:88952054",
+      "properties": {
+        "motherboard_form_factor": {
+          "value": "EEB",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_WRX90E-SAGE_SE/E27563_Pro_WS_WRX90E-SAGE_SE_EM_V4_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO WS WRX90E-SAGE SE, Exact Pro WS WRX90E-SAGE SE hardware manual identifies EEB 305 × 330 mm. form_factor: EEB."
+        }
+      }
+    },
+    {
+      "product_id": 5990,
+      "expected_article": "ROG STRIX X870-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-F GAMING WIFI",
+      "expected_sku": "p1:88930680",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-F_GAMING_WIFI/E26406_ROG_STRIX_X870-F_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX X870-F GAMING WIFI, Exact ASUS board layout places ATX_PWR, F_PANEL and USB headers on the component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 7029,
+      "expected_article": "ROG STRIX X870-A GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-A GAMING WIFI",
+      "expected_sku": "p1:88930678",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-A_GAMING_WIFI/E26407_ROG_STRIX_X870-A_GAMING_WIFI_EM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX X870-A GAMING WIFI, Exact ASUS board layout places ATX_PWR, F_PANEL and USB headers on the component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 7948,
+      "expected_article": "J5040-ITX",
+      "expected_name": "Материнская плата ASRock J5040-ITX",
+      "expected_sku": "p1:58316",
+      "properties": {
+        "motherboard_pcie_x16": {
+          "value": "Нет PCIe x16; 1 x PCIe 2.0 x1",
+          "source_url": "https://download.asrock.com/Manual/J5040-ITX.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "J5040-ITX, Exact J5040-ITX manual chapter 1.2 and motherboard layout. The only expansion slot is PCIe 2.0 x1; there is no x16. The board uses ATX main power only, and the required CPU connector field currently lacks an explicit no-EPS option. pcie_x16: Нет PCIe x16; 1 x PCIe 2.0 x1."
+        }
+      }
+    },
+    {
+      "product_id": 10344,
+      "expected_article": "90SB0C70-M0UAY1",
+      "expected_name": "Материнская плата ASUS P13R-M Socket1700 D5, 90SB0C70-M0UAY1",
+      "expected_sku": "p1:88947271",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel C262",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. chipset: Intel C262."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. max_memory_gb: 128."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. m2_slots: 1."
+        },
+        "motherboard_sata_ports": {
+          "value": 8,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. sata_ports: 8."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2_1: 2242/2260/2280 PCIe 3.0 x4 (NVMe only)"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. m2_interfaces: ['M.2_1: 2242/2260/2280 PCIe 3.0 x4 (NVMe only)']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. rear_connector: False."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/server/P13R-M/Manual/E25838_P13R-M_Series_UM_V3_WEB.pdf?model=P13R-M",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "90SB0C70-M0UAY1, Catalog part 90SB0C70-M0UAY1 is ASUS P13R-M. The ASUS manual explicitly distinguishes the P13R-M from P13R-M/10G-2T, and gives four DDR5 ECC UDIMM sockets, an 8-pin required CPU plug, one NVMe M.2 and a complete chapter 2.7 component-side internal connector list including no lighting. ASUS server product page https://servers.asus.com/products/servers/server-motherboards/P13R-M/ rates M.2 at up to 32 Gbps. lighting_headers: ['none']."
+        }
+      }
+    },
+    {
+      "product_id": 13178,
+      "expected_article": "ROG STRIX B860-I GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-I GAMING WIFI",
+      "expected_sku": "p1:88935071",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1851",
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. socket: LGA1851."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B860",
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. chipset: Intel B860."
+        },
+        "motherboard_form_factor": {
+          "value": "Mini-ITX",
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. form_factor: Mini-ITX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. max_memory_gb: 128."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2_1: 2260/2280 PCIe 5.0 x4",
+            "M.2_2: 2242/2260/2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. m2_interfaces: ['M.2_1: 2260/2280 PCIe 5.0 x4', 'M.2_2: 2242/2260/2280 PCIe 4.0 x4']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://rog.asus.com/id/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ROG STRIX B860-I GAMING WIFI specifications and manufacturer Quick Start Guide https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/Q25194_ROG_STRIX_B860-I_GAMING_WIFI_QSG_WEB1.pdf showing component-side layout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 23465,
+      "expected_article": "BATTLE-AX B650M-E PRO V14",
+      "expected_name": "Материнская плата Colorful BATTLE-AX B650M-E PRO V14",
+      "expected_sku": "p1:88938810",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B650",
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. chipset: AMD B650."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 96,
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. max_memory_gb: 96."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2_1: 2242/2260/2280 PCIe 4.0 x4 (CPU)",
+            "M.2_2: 2242/2260/2280 PCIe 4.0 x4 (B650)"
+          ],
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. m2_interfaces: ['M.2_1: 2242/2260/2280 PCIe 4.0 x4 (CPU)', 'M.2_2: 2242/2260/2280 PCIe 4.0 x4 (B650)']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.colorful.cn/home/product?id=18e41687-1547-43fb-be99-ad6e6ef63dd3&mid=84",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BATTLE-AX B650M-E PRO V14, Exact BATTLE-AX B650M-E PRO V14 identified by COLORFUL product page, detailed specifications from official Japanese distributor https://www.cfd.co.jp/biz/product/release/battle-ax-b650m-e-pro-v14.html. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        }
+      }
+    },
+    {
+      "product_id": 27166,
+      "expected_article": "PRIME H610M-A R2.0",
+      "expected_name": "Материнская плата ASUS PRIME H610M-A R2.0",
+      "expected_sku": "p1:88942122",
+      "properties": {
+        "motherboard_max_memory_gb": {
+          "value": 96,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-A_R2.0/E26055_PRIME_H610M-A_R2.0_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-A R2.0, Exact PRIME H610M-A R2.0 hardware manual Specifications lists two DDR5 DIMM slots and up to 96GB. max_memory_gb: 96."
+        }
+      }
+    }
+  ]
+}

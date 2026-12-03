@@ -1,0 +1,1613 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 282,
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-H GAMING WIFI",
+      "expected_sku": "p1:88935603",
+      "expected_article": "ROG STRIX Z890-H GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x CHA_FAN5 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-H_GAMING_WIFI/E25421_ROG_STRIX_Z890-H_GAMING_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN5]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN5"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-H_GAMING_WIFI/E25421_ROG_STRIX_Z890-H_GAMING_WIFI_EM_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.863594+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-h-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 5 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 2148,
+      "expected_name": "Материнская плата ASUS ROG STRIX X870E-H GAMING WIFI7",
+      "expected_sku": "p1:88940452",
+      "expected_article": "ROG STRIX X870E-H GAMING WIFI7",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x CHA_FAN5 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870E-H_GAMING_WIFI7/E26452_ROG_STRIX_X870E-H_GAMING_WIFI7_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN5]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN5"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870E-H_GAMING_WIFI7/E26452_ROG_STRIX_X870E-H_GAMING_WIFI7_EM_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.888972+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-h-gaming-wifi7/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 5 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 3275,
+      "expected_name": "Материнская плата ASUS ROG Strix B850-G Gaming WiFi",
+      "expected_sku": "p1:88941907",
+      "expected_article": "ROG STRIX B850-G GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-G_GAMING_WIFI/E25990_ROG_STRIX_B850-G_GAMING_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-G_GAMING_WIFI/E25990_ROG_STRIX_B850-G_GAMING_WIFI_EM_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.902609+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-g-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 3 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 3644,
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-A GAMING WIFI",
+      "expected_sku": "p1:88954842",
+      "expected_article": "ROG STRIX B850-A GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-A_GAMING_WIFI/E26438_ROG_STRIX_B850-A_GAMING_WIFI_EM_v3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-A_GAMING_WIFI/E26438_ROG_STRIX_B850-A_GAMING_WIFI_EM_v3_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.914777+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-a-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 4 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 5884,
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-A GAMING WIFI",
+      "expected_sku": "p1:88931552",
+      "expected_article": "ROG STRIX Z890-A GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x CHA_FAN5 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG%20STRIX%20Z890-A%20GAMING%20WIFI/E26409_ROG_STRIX_Z890-A_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN5]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN5"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG%20STRIX%20Z890-A%20GAMING%20WIFI/E26409_ROG_STRIX_Z890-A_GAMING_WIFI_EM_V2_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.939124+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 5 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 5948,
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-F GAMING WIFI",
+      "expected_sku": "p1:88931553",
+      "expected_article": "ROG STRIX Z890-F GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x CHA_FAN5 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-F_GAMING_WIFI/E26408_ROG_STRIX_Z890-F_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN5]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN5"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-F_GAMING_WIFI/E26408_ROG_STRIX_Z890-F_GAMING_WIFI_EM_V2_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.953440+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-f-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 5 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 5990,
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-F GAMING WIFI",
+      "expected_sku": "p1:88930680",
+      "expected_article": "ROG STRIX X870-F GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x CHA_FAN5 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-F_GAMING_WIFI/E26406_ROG_STRIX_X870-F_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN5]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN5"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-F_GAMING_WIFI/E26406_ROG_STRIX_X870-F_GAMING_WIFI_EM_V2_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.967578+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-x870-f-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 5 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 7029,
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-A GAMING WIFI",
+      "expected_sku": "p1:88930678",
+      "expected_article": "ROG STRIX X870-A GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x CHA_FAN5 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-A_GAMING_WIFI/E26407_ROG_STRIX_X870-A_GAMING_WIFI_EM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN5]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN5"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-A_GAMING_WIFI/E26407_ROG_STRIX_X870-A_GAMING_WIFI_EM_V3_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.982527+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-x870-a-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 5 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 7819,
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-E GAMING WIFI",
+      "expected_sku": "p1:88934923",
+      "expected_article": "ROG STRIX B850-E GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x CHA_FAN5 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-E_GAMING_WIFI/E27869_ROG_STRIX_B850-E_GAMING_WIFI_EM_V4_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN5]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN5"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-E_GAMING_WIFI/E27869_ROG_STRIX_B850-E_GAMING_WIFI_EM_V4_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.996029+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-e-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 5 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 7842,
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-A GAMING WIFI",
+      "expected_sku": "p1:88934924",
+      "expected_article": "ROG STRIX B860-A GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-A_GAMING_WIFI/E26433_ROG_STRIX_B860-A_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-A_GAMING_WIFI/E26433_ROG_STRIX_B860-A_GAMING_WIFI_EM_V2_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:59.010332+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-a-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 4 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 9539,
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-F GAMING WIFI",
+      "expected_sku": "p1:88934925",
+      "expected_article": "ROG STRIX B860-F GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-F_GAMING_WIFI/E26432_ROG_STRIX_B860-F_GAMING_WIFI_EM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-F_GAMING_WIFI/E26432_ROG_STRIX_B860-F_GAMING_WIFI_EM_v2_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:59.023864+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-f-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 4 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 15170,
+      "expected_name": "Материнская плата ASUS ROG STRIX Z890-E GAMING WIFI",
+      "expected_sku": "p1:88931377",
+      "expected_article": "ROG STRIX Z890-E GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x CHA_FAN5 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-E_GAMING_WIFI/E26193_ROG_STRIX_Z890-E_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN5]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN5"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_Z890-E_GAMING_WIFI/E26193_ROG_STRIX_Z890-E_GAMING_WIFI_EM_V2_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:59.036170+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-e-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 5 chassis fan headers."
+        }
+      }
+    },
+    {
+      "product_id": 18595,
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-F GAMING WIFI",
+      "expected_sku": "p1:88935070",
+      "expected_article": "ROG STRIX B850-F GAMING WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-F_GAMING_WIFI/E26437_ROG_STRIX_B850-F_GAMING_WIFI_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-F_GAMING_WIFI/E26437_ROG_STRIX_B850-F_GAMING_WIFI_EM_V2_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:59.062638+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ASUS guide, Fan and Pump headers table, preserves confirmed names, pin counts and per-header current. Exact ASUS https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-f-gaming-wifi/ Cooling section separately specifies PWM/DC for both CPU headers, AIO pump and all 4 chassis fan headers."
+        }
+      }
+    }
+  ]
+}

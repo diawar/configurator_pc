@@ -1,0 +1,206 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "motherboard",
+  "products": [
+    {
+      "product_id": 2567,
+      "expected_name": "Материнская плата ASUS PRIME Z790-P WIFI",
+      "expected_sku": "p1:88954848",
+      "expected_article": "PRIME Z790-P WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_Z790-P_WIFI/E20425_PRIME_Z790-P_WIFI_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4836,
+      "expected_name": "Материнская плата ASUS TUF GAMING B660M-PLUS WIFI",
+      "expected_sku": "p1:55685",
+      "expected_article": "TUF GAMING B660M-PLUS WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF%20GAMING%20B660M-PLUS%20WIFI/E19859_TUF_GAMING_B660M-PLUS_WIFI_UM_v2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 5611,
+      "expected_name": "Материнская плата ASUS PRIME Z790-P",
+      "expected_sku": "p1:88954849",
+      "expected_article": "PRIME Z790-P",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_Z790-P/E20426_PRIME_Z790-P_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 9830,
+      "expected_name": "Материнская плата ASUS TUF GAMING B650M-E WIFI",
+      "expected_sku": "p1:88920687",
+      "expected_article": "TUF GAMING B650M-E WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B650M-E_WIFI/E23366_TUF_GAMING_B650M-E_WIFI_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 10230,
+      "expected_name": "Материнская плата ASUS PRIME B650M-A WiFi II",
+      "expected_sku": "p1:88911261",
+      "expected_article": "PRIME B650M-A WIFI II",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_B650M-A_WIFI_II/E21432_PRIME_B650M-A_WIFI_II_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 12202,
+      "expected_name": "Материнская плата ASUS ProArt Z890-CREATOR WIFI",
+      "expected_sku": "p1:88933911",
+      "expected_article": "ProArt Z890-CREATOR WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Exact model on PDF cover. Power connector guidance confirms one 8-pin input: Ensure to connect the 8-pin power plug, or connect both the 8-pin power plugs.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ProArt_Z890-CREATOR_WIFI/E27671_ProArt_Z890-CREATOR_WIFI_EM_V4_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 12437,
+      "expected_name": "Материнская плата ASUS PRIME B850-PLUS WIFI",
+      "expected_sku": "p1:88935601",
+      "expected_article": "PRIME B850-PLUS WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Exact model on PDF cover. Power connector guidance confirms one 8-pin input: Ensure to connect the 8-pin power plug, or connect both the 8-pin and 4-pin power plugs.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_B850-PLUS_WIFI/E25717_PRIME_B850-PLUS_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 16128,
+      "expected_name": "Материнская плата ASUS TUF GAMING B860-PLUS WIFI",
+      "expected_sku": "p1:88934930",
+      "expected_article": "TUF GAMING B860-PLUS WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/TUF_GAMING_B860-PLUS_WIFI/E25087_TUF_GAMING_B860-PLUS_WIFI_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 16389,
+      "expected_name": "Материнская плата ASUS TUF Gaming B650M-E",
+      "expected_sku": "p1:88920686",
+      "expected_article": "TUF GAMING B650M-E",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B650M-E/E21821_TUF_GAMING_B650M-E_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 16530,
+      "expected_name": "Материнская плата ASUS PRIME Z790M-PLUS",
+      "expected_sku": "p1:88911268",
+      "expected_article": "PRIME Z790M-PLUS",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_Z790M-PLUS/E21314_PRIME_Z790M-PLUS_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 18623,
+      "expected_name": "Материнская плата ASUS TUF GAMING B650-PLUS WIFI",
+      "expected_sku": "p1:59066",
+      "expected_article": "TUF GAMING B650-PLUS WIFI",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "Power connectors section explicitly allows one 8-pin CPU connector on its own.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/TUF%20GAMING%20B650-PLUS%20WIFI/E21902_TUF_GAMING_B650-PLUS_WIFI_UM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM 1 A",
+            "1 x CPU_OPT 4-pin PWM 1 A",
+            "4 x CHA_FAN1~4 4-pin PWM 1 A",
+            "1 x AIO_PUMP 4-pin PWM 1 A"
+          ],
+          "evidence": "Fan-header table, page 1-3. CPU_FAN and CPU_OPT share Q-Fan control. AIO_PUMP defaults to full speed. Pinout shows the PWM pin.",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/TUF%20GAMING%20B650-PLUS%20WIFI/E21902_TUF_GAMING_B650-PLUS_WIFI_UM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    }
+  ]
+}

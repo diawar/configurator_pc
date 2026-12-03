@@ -1,0 +1,152 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2615,
+      "expected_name": "Материнская плата ASRock B760M PRO RS/D4 WIFI",
+      "expected_sku": "p1:59528",
+      "expected_article": "B760M PRO RS/D4 WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RSD4%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact variant, fan connector specifications and their current limits. Shared water pump connections support 3-pin voltage control and 4-pin PWM control. Each physical header counted once.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4087,
+      "expected_name": "Материнская плата ASRock H610M-HDV/M.2 R2.0",
+      "expected_sku": "p1:88889700",
+      "expected_article": "H610M-HDV/M.2 R2.0",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN1/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/QIG/H610M-HDVM.2%20R2.0_multiQIG.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact variant, fan connector specifications and their current limits. Shared water pump connections support 3-pin voltage control and 4-pin PWM control. Each physical header counted once.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 7563,
+      "expected_name": "Материнская плата ASRock H610M-HVS/M.2 R2.0",
+      "expected_sku": "p1:58830",
+      "expected_article": "H610M-HVS/M.2 R2.0",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN1/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/QIG/H610M-HDVM.2%20R2.0_multiQIG.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact variant, fan connector specifications and their current limits. Shared water pump connections support 3-pin voltage control and 4-pin PWM control. Each physical header counted once.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 17833,
+      "expected_name": "Материнская плата ASRock B760M-H2/M.2 DDR5",
+      "expected_sku": "p1:88921139",
+      "expected_article": "B760M-H2/M.2",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "2 x CHA_FAN1~2/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.asrock.com/mb/Intel/B760M-H2M.2/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact variant, fan connector specifications and their current limits. Shared water pump connections support 3-pin voltage control and 4-pin PWM control. Each physical header counted once.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 18296,
+      "expected_name": "Материнская плата ASRock H610M-H2/M.2 D5",
+      "expected_sku": "p1:88913690",
+      "expected_article": "H610M-H2/M.2 D5",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN1/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact variant, fan connector specifications and their current limits. Shared water pump connections support 3-pin voltage control and 4-pin PWM control. Each physical header counted once.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 20414,
+      "expected_name": "Материнская плата ASRock H510M-H2/M.2 SE",
+      "expected_sku": "p1:88923488",
+      "expected_article": "H510M-H2/M.2 SE",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "2 x CHA_FAN1~2/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/H510M-H2M.2%20SE.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact variant, fan connector specifications and their current limits. Shared water pump connections support 3-pin voltage control and 4-pin PWM control. Each physical header counted once.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 22628,
+      "expected_name": "Материнская плата ASRock Z890 TAICHI LITE",
+      "expected_sku": "p1:88951036",
+      "expected_article": "Z890 TAICHI LITE",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/Z890%20Taichi%20Lite.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "ATX12V1 accepts a 4-pin plug on the specified half. ATX12V2 is optional per the manufacturer manual.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 26906,
+      "expected_name": "Материнская плата ASRock B650M-H/M.2+ WIFI",
+      "expected_sku": "p1:88944817",
+      "expected_article": "B650M-H/M.2+ WIFI",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "3 x CHA_FAN1~3/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B650M-HM.2%2B%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact variant, fan connector specifications and their current limits. Shared water pump connections support 3-pin voltage control and 4-pin PWM control. Each physical header counted once.",
+          "expected_before": null
+        }
+      }
+    }
+  ]
+}

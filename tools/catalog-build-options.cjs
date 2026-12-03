@@ -1,0 +1,241 @@
+'use strict';
+
+const {CATEGORY_FACT,buildPc}=require('./pc-builder.cjs');
+const {createExactBuildValidator}=require('./exact-build-validator.cjs');
+const {buildAdvantages}=require('./build-advantages.cjs');
+const {buildGameBenchmark,cpuEvidence,gpuEvidence}=require('./performance-evidence.cjs');
+const {timings}=require('./component-budget.cjs');
+const {caseAppearance}=require('./case-quote-options.cjs');
+const {urgencyDetails}=require('./urgent-build.cjs');
+const {cpuModel,normalizeModel}=require('./model-identity.cjs');
+const {ssdCapacityFloor}=require('./storage-power-quality.cjs');
+
+const cpu='Процессоры',gpu='Видеокарты',ram='Оперативная память',ssd='Твердотельные диски (SSD)';
+const coreCategories=[cpu,gpu,ram,ssd];
+const chassis=new Set(['Корпуса','Охлаждение для корпусов ПК']);
+const spec=row=>row?.component?.facts?.[CATEGORY_FACT[row.category]]?.value||{};
+const composition=parts=>JSON.stringify(parts.map(({skuOver,quantity})=>[skuOver,quantity]).sort());
+const number=n=>n.toLocaleString('ru-RU');
+const storage=n=>n%1000===0?`${number(n/1000)} ТБ`:`${number(n)} ГБ`;
+
+function partDescription(category,parts,index){
+  const count=field=>parts.reduce((sum,p)=>sum+(field(spec(index.get(p.skuOver)))||0)*p.quantity,0);
+  const totalRam=category===ram?count(s=>s.capacityGB):0;
+  const totalSsd=category===ssd?count(s=>ssdCapacityFloor(s.capacityGB)):0;
+  if(category===ram&&totalRam){
+    const {memoryType,speedMTs}=spec(index.get(parts[0].skuOver));
+    const publicLabel=[memoryType,speedMTs&&`${number(speedMTs)} МТ/с`].filter(Boolean).join(' ');
+    return {capacity:totalRam,label:[`${number(totalRam)} ГБ`,publicLabel].filter(Boolean).join(' '),publicLabel};
+  }
+  if(category===ssd&&totalSsd){
+    const interfaces=[...new Set(parts.map(p=>spec(index.get(p.skuOver)).interface||'').map(value=>
+      /nvme|pci.?e/i.test(value)?'NVMe':/sata/i.test(value)?'SATA':''))].sort().filter(Boolean);
+    const publicLabel=[interfaces.join(' + '),parts.reduce((sum,p)=>sum+p.quantity,0)>1?'на двух SSD':''].filter(Boolean).join(' ');
+    return {capacity:totalSsd,label:[storage(totalSsd),publicLabel].filter(Boolean).join(' '),publicLabel};
+  }
+  if(category===gpu&&parts.length){
+    const {gpu:model,memoryGB}=spec(index.get(parts[0].skuOver));
+    const publicLabel=model||parts[0].name;
+    return {capacity:memoryGB,label:publicLabel+(memoryGB?` · ${number(memoryGB)} ГБ`:''),publicLabel};
+  }
+  const label=parts.map(p=>p.name+(p.quantity>1?` × ${p.quantity}`:'')).join(', ')||'нет';
+  if(category===cpu&&parts.length){
+    const row=index.get(parts[0].skuOver);
+    const model=cpuModel(row?.component?.officialModel||label,row?.product?.manufacturer)||label;
+    return {label:model,key:normalizeModel(model)};
+  }
+  return {label};
+}
+
+function describe(parts,index){
+  const byCategory=new Map();
+  for(const part of parts){
+    if(chassis.has(part.category))continue;
+    const group=byCategory.get(part.category)||[];
+    group.push(part);
+    byCategory.set(part.category,group);
+  }
+  return new Map([...byCategory].map(([category,group])=>[category,partDescription(category,group,index)]));
+}
+
+const labels={[cpu]:'Процессор',[gpu]:'Видеокарта',[ram]:'ОЗУ',[ssd]:'SSD','Материнские платы':'Материнская плата',
+  'Блоки питания':'Блок питания','Кулеры для процессоров':'Кулер процессора',
+  'Системы водяного / жидкостного охлаждения (СЖО)':'Жидкостное охлаждение','Жесткие диски 3.5" (для ПК)':'Жёсткий диск'};
+
+function compare(base,main,option,index){
+  const next=describe(option.parts,index);
+  const uniqueCategories=new Set([...coreCategories,...base.keys(),...next.keys()]);
+  const changes=[];
+  for(const category of uniqueCategories){
+    const a=base.get(category)||{label:'нет'},b=next.get(category)||{label:'нет'};
+    if((a.key||a.label)===(b.key||b.label))continue;
+    changes.push({category,a,b,core:coreCategories.includes(category)});
+  }
+  if(!changes.length)return null;
+  const core=changes.filter(change=>change.core);
+  const saving=main.total-option.total;
+  if(!core.length&&saving<=0)return null;
+  const gain=core.find(({a,b})=>Number.isFinite(a.capacity)&&b.capacity>a.capacity);
+  const fewerResources=core.some(({a,b})=>Number.isFinite(b.capacity)&&b.capacity<a.capacity);
+  if(saving<=0&&!gain&&fewerResources&&core.every(({category})=>category===ram||category===ssd))return null;
+  const focus=gain?.category||(saving>0?'price':core[0].category);
+  const priority=gain?0:saving>0?1:2;
+  const disclosed=core.length?core:changes.slice(0,3);
+  const tradeoff=disclosed.flatMap(({category,a,b})=>{
+    const before=a.publicLabel??a.label,after=b.publicLabel??b.label;
+    return before&&after&&before!==after?[`${labels[category]||category} — ${after} вместо ${before}.`]:[];
+  }).join(' ');
+  const signature=JSON.stringify(core.map(({category,b})=>[category,b.key||b.label]));
+  return {option,focus,priority,saving,tradeoff,processorChanged:core.some(change=>change.category===cpu),signature:core.length?signature:composition(option.parts.filter(p=>!chassis.has(p.category)))};
+}
+
+function benchmarkDifference(base,other,component){
+  if(!base?.url||base.url!==other?.url||base.metric!==other.metric||
+    !(base.referenceFps>0)||!(other.referenceFps>0))return null;
+  const percent=Math.round(100*(other.referenceFps/base.referenceFps-1));
+  if(!percent)return null;
+  const format=value=>value.toLocaleString('ru-RU',{maximumFractionDigits:1});
+  const resolution=/^(720p|1080p|1440p|4K)\b/u.exec(base.metric)?.[0];
+  return `В тестах ${base.source}${resolution?' ('+resolution+')':''} результат ${component} — ${format(other.referenceFps)} FPS против ${format(base.referenceFps)} FPS у основной сборки.`;
+}
+function changedRows(main,parts,index,category){
+  const before=main.parts.find(part=>part.category===category);
+  const after=parts.find(part=>part.category===category);
+  return before?.skuOver!==after?.skuOver?[index.get(before?.skuOver),index.get(after?.skuOver)]:[];
+}
+
+function verifiedGamingDetails(main,parts,index,request){
+  if(request.purpose!=='Для игр')return [];
+  const [previousCpu,nextCpu]=changedRows(main,parts,index,cpu).map(row=>cpuEvidence(row?.product,spec(row),row?.component?.officialModel));
+  const [previousGpu,nextGpu]=changedRows(main,parts,index,gpu).map(row=>gpuEvidence(spec(row),request.tasks,request.partPreferences?.gamingResolution));
+  return [benchmarkDifference(previousCpu,nextCpu,'процессора'),benchmarkDifference(previousGpu,nextGpu,'видеокарты')].filter(Boolean);
+}
+
+function verifiedOptionDetails(main,parts,index,request){
+  const [previousMemory,nextMemory]=changedRows(main,parts,index,ram).map(row=>timings(spec(row)).ns?.[0]);
+  const details=[];
+  if(previousMemory&&nextMemory&&Math.round(previousMemory*100)!==Math.round(nextMemory*100)){
+    const format=ns=>ns.toLocaleString('ru-RU',{maximumFractionDigits:2});
+    details.push(`Расчётная задержка CAS у этого варианта — ${format(nextMemory)} нс против ${format(previousMemory)} нс у основной сборки.`);
+  }
+  return [...details,...verifiedGamingDetails(main,parts,index,request)];
+}
+
+function* singlePartOptions(main,rows,index,budget){
+  for(const category of coreCategories){
+    const current=main.parts.filter(p=>p.category===category);
+    if(current.length!==1)continue;
+    const [part]=current;
+    const fixed=main.parts.filter(p=>p!==part);
+    const cap=budget-main.total+part.price;
+    const previous=spec(index.get(part.skuOver));
+    const pool=rows.filter(row=>row.category===category&&row.offer.price<=cap&&row.offer.quantity>0&&
+      (category!==cpu||spec(row).socket===previous.socket)&&
+      (category!==ram||spec(row).memoryType===previous.memoryType));
+    // Include both inexpensive and quickly available stock in the bounded scan.
+    const byPrice=pool.slice().sort((a,b)=>a.offer.price-b.offer.price);
+    const byDate=pool.slice().sort((a,b)=>a.offer.days-b.offer.days||a.offer.price-b.offer.price);
+    const byCapacity=pool.slice().sort((a,b)=>(spec(b).capacityGB||spec(b).memoryGB||0)-(spec(a).capacityGB||spec(a).memoryGB||0)||a.offer.price-b.offer.price);
+    for(const row of new Set([...byPrice.slice(0,12),...byDate.slice(0,8),...byCapacity.slice(0,8)])){
+      for(const quantity of category===ram||category===ssd?[1,2]:[1]){
+        if(quantity>row.offer.quantity||quantity*row.offer.price>cap)continue;
+        yield [...fixed,{skuOver:row.skuOver,quantity}];
+      }
+    }
+  }
+}
+
+function* officeProcessorOptions(main,rows,index,budget,request,localData,branch,signal){
+  const original=index.get(main.parts.find(part=>part.category===cpu)?.skuOver);
+  if(!original||request.partPreferences?.skus?.[cpu])return;
+  const model=row=>normalizeModel(cpuModel(row.component?.officialModel||row.product.name,row.product.manufacturer)||
+    row.component?.officialModel||row.product.name);
+  const visited=new Set([model(original)]);
+  const candidates=rows.filter(row=>row.category===cpu&&row.offer.price<budget&&
+    (request.cpu==='На усмотрение специалиста'||row.product.manufacturer===request.cpu)&&
+    (spec(original).integratedGraphics!==true||spec(row).integratedGraphics===true))
+    .sort((a,b)=>Math.abs(a.offer.price-original.offer.price)-Math.abs(b.offer.price-original.offer.price)||
+      a.offer.days-b.offer.days);
+  for(const row of candidates){
+    signal?.throwIfAborted();
+    const name=model(row);
+    if(visited.has(name))continue;
+    visited.add(name);
+    const result=buildPc({...request,budget,localData,pickupBranch:branch.code,minimizeOfficeCaseCost:true,
+      partPreferences:{...request.partPreferences,skus:{...request.partPreferences?.skus,[cpu]:row.skuOver}}});
+    if(result.ok&&!result.build.overBudget)yield result.build.parts;
+    if(visited.size>=5)break;
+  }
+}
+
+function catalogBuildOptions(primary,{data,searchData=data,branch,organizationId,request,seeds=[],check,urgencyPlan,signal,
+  officeCpuAlternatives=false}){
+  const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
+  if(!branch||primary.overBudget||primary.total>budget)return [];
+  const scope={organizationId,city:primary.city,request,localData:searchData};
+  const validators=new Map();
+  const verify=check||((code,parts)=>{
+    if(!validators.has(code))validators.set(code,createExactBuildValidator({...scope,pickupBranch:code}));
+    const validator=validators.get(code);
+    return validator.validate({snapshotId:validator.snapshotId,parts});
+  });
+  const main=verify(branch.code,primary.parts);
+  if(!main.ok||main.total!==primary.total)return [];
+  const rows=searchData.getBuildCandidates(primary.city,branch.code);
+  const index=new Map(rows.map(row=>[row.skuOver,row]));
+  const base=describe(main.parts,index);
+  const seen=new Set([composition(main.parts)]),candidates=[];
+  function consider(parts){
+    signal?.throwIfAborted();
+    const key=composition(parts);
+    if(seen.has(key))return;
+    seen.add(key);
+    const option=verify(branch.code,parts);
+    if(!option.ok||option.total>budget||!option.warnings.every(w=>main.warnings.includes(w)))return;
+    const comparison=compare(base,main,option,index);
+    if(comparison)candidates.push(comparison);
+  }
+  for(const seed of seeds)consider(seed.parts);
+  for(const parts of singlePartOptions(main,rows,index,budget))consider(parts);
+  if(officeCpuAlternatives&&request.purpose==='Для офиса'&&!urgencyPlan){
+    for(const parts of officeProcessorOptions(main,rows,index,budget,request,searchData,branch,signal))consider(parts);
+  }
+  candidates.sort((a,b)=>a.priority-b.priority||
+    a.option.schedule.readyDate.localeCompare(b.option.schedule.readyDate)||b.saving-a.saving);
+  const processorAlternative=officeCpuAlternatives?candidates.find(candidate=>candidate.processorChanged):null;
+  const picked=processorAlternative?[processorAlternative]:[];
+  for(const distinctFocus of [true,false]){
+    for(const candidate of candidates){
+      if(picked.length===2)break;
+      if(picked.some(p=>p.signature===candidate.signature||distinctFocus&&p.focus===candidate.focus))continue;
+      picked.push(candidate);
+    }
+  }
+  const productRows=new Map(data.getBuildCandidates(primary.city,branch.code).map(row=>[row.skuOver,row]));
+  return picked.map(({option,tradeoff})=>{
+    const parts=option.parts.map(p=>({...p,productUrl:productRows.get(p.skuOver)?.product?.productUrl||null,
+      ...(urgencyPlan?{inCity:index.get(p.skuOver)?.offer.local===true}:{})}));
+    const pickupOptions=[];
+    for(const target of data.getBranches(primary.city)){
+      const verified=target.code===branch.code?option:verify(target.code,parts);
+      if(!verified.ok||verified.total>budget||!verified.warnings.every(w=>option.warnings.includes(w)))continue;
+      pickupOptions.push({code:target.code,name:target.name,city:target.city,address:target.address,total:verified.total,
+        ...verified.schedule,maxTransferBusinessDays:Math.max(...verified.parts.map(p=>p.transferBusinessDays))});
+    }
+    const enclosure=caseAppearance(index.get(parts.find(p=>p.category==='Корпуса')?.skuOver));
+    const gameBenchmark=buildGameBenchmark(parts,rows,request);
+    const {city,purpose,tasks,createdAt,expiresAt,priceValidDays,assemblyFree,rulesVersion,urgent,paymentPricing,budgetPayment,deliveryPriority}=primary;
+    return {city,purpose,tasks,budget:request.budget,effectiveBudget:budget,createdAt,expiresAt,priceValidDays,assemblyFree,rulesVersion,urgent,
+      ...(paymentPricing?{paymentPricing}:{}),...(budgetPayment?{budgetPayment}:{}),
+      total:option.total,overBudget:false,parts,...(option.bios?{bios:option.bios}:{}),warnings:option.warnings,...option.schedule,
+      maxTransferBusinessDays:Math.max(...parts.map(p=>p.transferBusinessDays)),advantages:buildAdvantages(parts,rows,request),
+      pickupOptions,pickupBranch:primary.pickupBranch?pickupOptions.find(p=>p.code===branch.code):null,
+      ...(enclosure?{caseAppearance:{...enclosure,branchCode:branch.code}}:{}),
+      ...(urgencyPlan?{urgency:urgencyDetails(data,city,branch,parts,urgencyPlan)}:{}),
+      ...(gameBenchmark?{gameBenchmark}:{}),...(deliveryPriority?{deliveryPriority}:{}),
+      comparisonVersion:1,catalogTradeoff:[tradeoff,...verifiedOptionDetails(primary,parts,index,request)].filter(Boolean).join(' '),
+      catalogFallback:true,buildEngine:'validated'};
+  });
+}
+
+module.exports={catalogBuildOptions,verifiedGamingDetails};

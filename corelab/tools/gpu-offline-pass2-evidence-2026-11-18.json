@@ -1,0 +1,1843 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 32792,
+      "category_id": 17,
+      "expected_sku": "p1:88960245",
+      "expected_name": "Видеокарта OCPC GeForce GT 1030 2GB, OCVNGT1030G2D5",
+      "expected_article": "OCVNGT1030G2D5",
+      "manufacturer": "OCPC",
+      "properties": {
+        "gpu_memory_gb": {
+          "value": 2.0,
+          "source_url": "https://www.ocpcgaming.com/product-page/gt-1030-2gb-ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model OCVNGT1030G2D5. Published graphics memory 2GB DDR5",
+          "expected_before": null
+        },
+        "gpu_graphics_processor": {
+          "value": "GT 1030",
+          "source_url": "https://www.ocpcgaming.com/product-page/gt-1030-2gb-ddr5",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model OCVNGT1030G2D5. Published GPU GT 1030",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 12510,
+      "category_id": 17,
+      "expected_sku": "p1:88942084",
+      "expected_name": "Видеокарта XFX Swift Radeon RX 9070 OC White Triple Fan 16GB, RX-97SWFB3W9",
+      "expected_article": "RX-97SWFB3W9",
+      "manufacturer": "XFX",
+      "properties": {
+        "gpu_memory_gb": {
+          "value": 16.0,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-white-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3W9. Published graphics memory 16 GB",
+          "expected_before": null
+        },
+        "gpu_graphics_processor": {
+          "value": "AMD Radeon RX 9070",
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-white-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3W9. Published GPU AMD Radeon RX 9070",
+          "expected_before": null
+        },
+        "gpu_pcie_interface": {
+          "value": "PCI Express 5.0",
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-white-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3W9. Explicit bus interface PCI-E 5.0. No lane count inferred from GPU generation.",
+          "expected_before": null
+        },
+        "gpu_recommended_psu_w": {
+          "value": 800,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-white-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3W9. Explicit whole-system PSU recommendation 800 watt; not graphics-card TDP.",
+          "expected_before": null
+        },
+        "gpu_power_connectors": {
+          "value": [
+            {
+              "kind": "pcie_8",
+              "count": 2,
+              "raw": "2 x 8-pin"
+            }
+          ],
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-white-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3W9. Published board power connector 2x PCI-E 8 pin connections",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 32776,
+      "category_id": 17,
+      "expected_sku": "p1:88960246",
+      "expected_name": "Видеокарта OCPC GeForce GT 210 1GB, OCVNGT210G1XE",
+      "expected_article": "OCVNGT210G1XE",
+      "manufacturer": "OCPC",
+      "properties": {
+        "gpu_memory_gb": {
+          "value": 1.0,
+          "source_url": "https://www.ocpcgaming.com/product-page/g-210",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model OCVNGT210G1XE. Published graphics memory 1GB GDDR3",
+          "expected_before": null
+        },
+        "gpu_graphics_processor": {
+          "value": "GT218",
+          "source_url": "https://www.ocpcgaming.com/product-page/g-210",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model OCVNGT210G1XE. Published GPU GT218",
+          "expected_before": null
+        },
+        "gpu_recommended_psu_w": {
+          "value": 250,
+          "source_url": "https://www.ocpcgaming.com/product-page/g-210",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model OCVNGT210G1XE. Explicit whole-system PSU recommendation 250W; not graphics-card TDP.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 32771,
+      "category_id": 17,
+      "expected_sku": "p1:88960244",
+      "expected_name": "Видеокарта OCPC GTX 750 Ti 4GB, OCVNGTX750TIG4XG",
+      "expected_article": "OCVNGTX750TIG4XG",
+      "manufacturer": "OCPC",
+      "properties": {
+        "gpu_memory_gb": {
+          "value": 4.0,
+          "source_url": "https://www.ocpcgaming.com/product-page/gtx-750-ti-4gb-xg",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model OCVNGTX750TIG4XG. Published graphics memory 4GB GDDR5",
+          "expected_before": null
+        },
+        "gpu_graphics_processor": {
+          "value": "GTX 750 TI",
+          "source_url": "https://www.ocpcgaming.com/product-page/gtx-750-ti-4gb-xg",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model OCVNGTX750TIG4XG. Published GPU GTX 750 TI",
+          "expected_before": null
+        },
+        "gpu_recommended_psu_w": {
+          "value": 250,
+          "source_url": "https://www.ocpcgaming.com/product-page/gtx-750-ti-4gb-xg",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model OCVNGTX750TIG4XG. Explicit whole-system PSU recommendation 250W; not graphics-card TDP.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 2635,
+      "category_id": 17,
+      "expected_sku": "p1:88940567",
+      "expected_name": "Видеокарта ASUS Dual Radeon RX 9060 XT 16GB, DUAL-RX9060XT-16G",
+      "expected_article": "DUAL-RX9060XT-16G",
+      "manufacturer": "ASUS",
+      "properties": {
+        "gpu_memory_gb": {
+          "value": 16.0,
+          "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060xt-16g/techspec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model DUAL-RX9060XT-16G. Published graphics memory 16GB GDDR6",
+          "expected_before": null
+        },
+        "gpu_graphics_processor": {
+          "value": "AMD Radeon RX 9060 XT",
+          "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060xt-16g/techspec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model DUAL-RX9060XT-16G. Published GPU AMD Radeon RX 9060 XT",
+          "expected_before": null
+        },
+        "gpu_pcie_interface": {
+          "value": "PCI Express 5.0",
+          "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060xt-16g/techspec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model DUAL-RX9060XT-16G. Explicit bus interface PCI Express 5.0. No lane count inferred from GPU generation.",
+          "expected_before": null
+        },
+        "gpu_recommended_psu_w": {
+          "value": 550,
+          "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060xt-16g/techspec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model DUAL-RX9060XT-16G. Explicit whole-system PSU recommendation 550W; not graphics-card TDP.",
+          "expected_before": null
+        },
+        "gpu_power_connectors": {
+          "value": [
+            {
+              "kind": "pcie_8",
+              "count": 1,
+              "raw": "1 x 8-pin"
+            }
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060xt-16g/techspec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model DUAL-RX9060XT-16G. Published board power connector 1 x 8-pin",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 727,
+      "category_id": 17,
+      "expected_sku": "p1:88938806",
+      "expected_name": "Видеокарта XFX Swift Radeon RX 9060 XT OC 16GB, RX-96TSW16BQ",
+      "expected_article": "RX-96TSW16BQ",
+      "manufacturer": "XFX",
+      "properties": {
+        "gpu_memory_gb": {
+          "value": 16.0,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TSW16BQ. Published graphics memory 16 GB",
+          "expected_before": null
+        },
+        "gpu_graphics_processor": {
+          "value": "AMD Radeon RX 9060 XT",
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TSW16BQ. Published GPU AMD Radeon RX 9060 XT",
+          "expected_before": null
+        },
+        "gpu_pcie_interface": {
+          "value": "PCI Express 5.0",
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TSW16BQ. Explicit bus interface PCI-E 5.0. No lane count inferred from GPU generation.",
+          "expected_before": null
+        },
+        "gpu_recommended_psu_w": {
+          "value": 450,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TSW16BQ. Explicit whole-system PSU recommendation 450 watt; not graphics-card TDP.",
+          "expected_before": null
+        },
+        "gpu_power_connectors": {
+          "value": [
+            {
+              "kind": "pcie_8",
+              "count": 1,
+              "raw": "1 x 8-pin"
+            }
+          ],
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TSW16BQ. Published board power connector 1x PCI-E 8 pin connections",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 7333,
+      "category_id": 17,
+      "expected_sku": "p1:88940083",
+      "expected_name": "Видеокарта XFX Swift Radeon RX 9060 XT OC Triple Fan 16GB, RX-96TS316B7",
+      "expected_article": "RX-96TS316B7",
+      "manufacturer": "XFX",
+      "properties": {
+        "gpu_memory_gb": {
+          "value": 16.0,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-triple-fan-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TS316B7. Published graphics memory 16 GB",
+          "expected_before": null
+        },
+        "gpu_graphics_processor": {
+          "value": "AMD Radeon RX 9060 XT",
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-triple-fan-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TS316B7. Published GPU AMD Radeon RX 9060 XT",
+          "expected_before": null
+        },
+        "gpu_pcie_interface": {
+          "value": "PCI Express 5.0",
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-triple-fan-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TS316B7. Explicit bus interface PCI-E 5.0. No lane count inferred from GPU generation.",
+          "expected_before": null
+        },
+        "gpu_recommended_psu_w": {
+          "value": 450,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-triple-fan-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TS316B7. Explicit whole-system PSU recommendation 450 watt; not graphics-card TDP.",
+          "expected_before": null
+        },
+        "gpu_power_connectors": {
+          "value": [
+            {
+              "kind": "pcie_8",
+              "count": 1,
+              "raw": "1 x 8-pin"
+            }
+          ],
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9060xt-oc-triple-fan-gaming-edition-16gb",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-96TS316B7. Published board power connector 1x PCI-E 8 pin connections",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 13548,
+      "category_id": 17,
+      "expected_sku": "p1:88942085",
+      "expected_name": "Видеокарта XFX Swift Radeon RX 9070 OC Triple Fan 16GB, RX-97SWFB3B9",
+      "expected_article": "RX-97SWFB3B9",
+      "manufacturer": "XFX",
+      "properties": {
+        "gpu_memory_gb": {
+          "value": 16.0,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3B9. Published graphics memory 16 GB",
+          "expected_before": null
+        },
+        "gpu_graphics_processor": {
+          "value": "AMD Radeon RX 9070",
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3B9. Published GPU AMD Radeon RX 9070",
+          "expected_before": null
+        },
+        "gpu_pcie_interface": {
+          "value": "PCI Express 5.0",
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3B9. Explicit bus interface PCI-E 5.0. No lane count inferred from GPU generation.",
+          "expected_before": null
+        },
+        "gpu_recommended_psu_w": {
+          "value": 800,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3B9. Explicit whole-system PSU recommendation 800 watt; not graphics-card TDP.",
+          "expected_before": null
+        },
+        "gpu_power_connectors": {
+          "value": [
+            {
+              "kind": "pcie_8",
+              "count": 2,
+              "raw": "2 x 8-pin"
+            }
+          ],
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070-oc-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97SWFB3B9. Published board power connector 2x PCI-E 8 pin connections",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 14087,
+      "category_id": 17,
+      "expected_sku": "p1:88937103",
+      "expected_name": "Видеокарта XFX Swift Radeon RX 9070 XT Triple Fan 16GB, RX-97TSWF3B9",
+      "expected_article": "RX-97TSWF3B9",
+      "manufacturer": "XFX",
+      "properties": {
+        "gpu_recommended_psu_w": {
+          "value": 850,
+          "source_url": "https://www.xfxforce.com/shop/xfx-swift-amd-radeon-rx-9070xt-triple-fan-gaming-edition",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact manufacturer page independently matches printed part/model RX-97TSWF3B9. Explicit whole-system PSU recommendation 850 watt; not graphics-card TDP.",
+          "expected_before": null
+        }
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "product_id": 11836,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/cfd693df78ffd582/graphics-card-asus-geforce-rtx-5070-t1-gaming-oc-edition-t1-rtx5070-o12g-gaming/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [T1-RTX5070-O12G-GAMING] / ASUS GeForce RTX 5070 T1 GAMING OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5070-t1-gaming-oc-edition-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model T1-RTX5070-O12G-GAMING / RTX 5070 T1 Gaming OC Edition. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 11836,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Другой",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5070-t1-gaming-oc-edition-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model T1-RTX5070-O12G-GAMING / RTX 5070 T1 Gaming OC Edition. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        },
+        {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/cfd693df78ffd582/graphics-card-asus-geforce-rtx-5070-t1-gaming-oc-edition-t1-rtx5070-o12g-gaming/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [T1-RTX5070-O12G-GAMING] / ASUS GeForce RTX 5070 T1 GAMING OC Edition. Published card body colour black"
+        }
+      ]
+    },
+    {
+      "product_id": 6249,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 268.0,
+          "source_url": "https://dns-shop.ge/en/product/8ff4c2c5410fd9cb/graphics-card-asus-geforce-rtx-5060-prime-oc-edition-prime-rtx5060-o8g/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [PRIME-RTX5060-O8G] / ASUS GeForce RTX 5060 PRIME OC Edition. GPU Length 268 mm"
+        },
+        {
+          "value": 268.3,
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-prime-8-gb-geforce-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RTX5060-O8G / RTX 5060 Prime. Explicit Длина видеокарты, мм 268.3"
+        }
+      ]
+    },
+    {
+      "product_id": 6249,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/8ff4c2c5410fd9cb/graphics-card-asus-geforce-rtx-5060-prime-oc-edition-prime-rtx5060-o8g/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [PRIME-RTX5060-O8G] / ASUS GeForce RTX 5060 PRIME OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-prime-8-gb-geforce-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RTX5060-O8G / RTX 5060 Prime. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 3362,
+      "code": "gpu_recommended_psu_w",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 300.0,
+          "source_url": "https://dns-shop.ge/en/product/c2c79a25a987ae9f/graphics-card-afox-geforce-gt-730-af730-4096d3l5/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF730-4096D3L5] / AFOX GeForce GT 730. Recommended Power Supply 300 W"
+        },
+        {
+          "value": 400.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-gt-730-geforce-gt-730/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF730-4096D3L5 / GT 730. Explicit Минимальная мощность блока питания, не менее, Вт 400"
+        },
+        {
+          "value": 300.0,
+          "source_url": "https://dns-shop.ge/en/product/c2c79a25a987ae9f/graphics-card-afox-geforce-gt-730-af730-4096d3l5/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF730-4096D3L5] / AFOX GeForce GT 730. Recommended Power Supply 300 W"
+        }
+      ]
+    },
+    {
+      "product_id": 10505,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/41d2a571eaadd582/graphics-card-msi-geforce-rtx-5080-shadow-3x-oc-rtx-5080-16g-shadow-3x-oc/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5080 16G SHADOW 3X OC] / MSI GeForce RTX 5080 SHADOW 3X OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5080-shadow-3x-oc-16-gb-geforse-rtx-5080/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5080 16G SHADOW 3X OC / RTX 5080 Shadow 3X OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 3784,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/88ee089b7d66d9cb/graphics-card-msi-geforce-rtx-5060-ti-shadow-2x-oc-plus-rtx-5060-ti-8g-shadow-2x-oc-plus/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5060 Ti 8G SHADOW 2X OC PLUS] / MSI GeForce RTX 5060 Ti SHADOW 2X OC PLUS. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ti-shadow-2x-oc-plus-8-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 TI 8G SHADOW 2X OC PLUS / RTX 5060 Ti Shadow 2X OC Plus. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 18100,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Белый",
+          "source_url": "https://shop.kz/offer/videokarta-gigabyte-rtx-5080-aero-oc-sff-16-gb-geforce-rtx-5080/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model GV-N5080AERO OC-16GD / RTX 5080 Aero OC SFF. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        },
+        {
+          "value": "Серебристый",
+          "source_url": "https://dns-shop.ge/en/product/51859e9dceeed582/graphics-card-gigabyte-geforce-rtx-5080-aero-oc-sff-gv-n5080aero-oc-16gd/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [GV-N5080AERO OC-16GD] / GIGABYTE GeForce RTX 5080 AERO OC SFF. Published card body colour silver"
+        },
+        {
+          "value": "Серебристый",
+          "source_url": "https://dns-shop.ge/en/product/51859e9dceeed582/graphics-card-gigabyte-geforce-rtx-5080-aero-oc-sff-gv-n5080aero-oc-16gd/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [GV-N5080AERO OC-16GD] / GIGABYTE GeForce RTX 5080 AERO OC SFF. Published card body colour silver"
+        }
+      ]
+    },
+    {
+      "product_id": 23311,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Другой",
+          "source_url": "https://dns-shop.ge/en/product/0db7688dcef0d582/graphics-card-gigabyte-geforce-rtx-5080-aorus-master-ice-gv-n5080aorusm-ice-16gd/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [GV-N5080AORUSM ICE-16GD] / GIGABYTE GeForce RTX 5080 AORUS MASTER ICE. Published card body colour gray"
+        },
+        {
+          "value": "Белый",
+          "source_url": "https://shop.kz/offer/videokarta-gigabyte-rtx-5080-aorus-master-ice-16-gb-geforce-rtx-5080/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model GV-N5080AORUSM ICE-16GD / RTX 5080 Aorus Master. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        },
+        {
+          "value": "Другой",
+          "source_url": "https://dns-shop.ge/en/product/0db7688dcef0d582/graphics-card-gigabyte-geforce-rtx-5080-aorus-master-ice-gv-n5080aorusm-ice-16gd/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [GV-N5080AORUSM ICE-16GD] / GIGABYTE GeForce RTX 5080 AORUS MASTER ICE. Published card body colour gray"
+        }
+      ]
+    },
+    {
+      "product_id": 12469,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/d25e2c8d3075d582/graphics-card-inno3d-geforce-rtx-5060-twin-x2-n50602-08d7-195071n/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [N50602-08D7-195071N] / Inno3D GeForce RTX 5060 TWIN X2. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-inno3d-rtx-5060-twin-x2-8-gb-geforce-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N50602-08D7-195071N / RTX 5060 Twin X2. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 13459,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/f0ae171b06ead9cb/graphics-card-msi-geforce-rtx-5060-shadow-2x-oc-max-rtx-5060-8g-shadow-2x-oc-max/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5060 8G SHADOW 2X OC MAX] / MSI GeForce RTX 5060 SHADOW 2X OC MAX. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-shadow-2x-oc-max-8-gb-geforce-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 8G SHADOW 2X OC MAX / G5060-8S2CM. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 111,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 4.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/55cc9b9165b71b80/graphics-card-msi-geforce-rtx-3060-ventus-2x-oc-lhr-rtx-3060-ventus-2x-12g-oc/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 3060 VENTUS 2X 12G OC] / MSI GeForce RTX 3060 VENTUS 2X OC (LHR). Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 4.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 4.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-3060-ventus-2x-oc-12-gb-geforce-rtx-3060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX3060VENTUS 2X 12G OC / RTX 3060 Ventus 2X OC. Published PCIe interface PCI Express 4.0"
+        }
+      ]
+    },
+    {
+      "product_id": 18783,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 4.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/b62e3674b389d582/graphics-card-palit-geforce-rtx-3050-stormx-ne63050018je-1072f/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [NE63050018JE-1072F] / Palit GeForce RTX 3050 StormX. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 4.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 4.0",
+          "source_url": "https://shop.kz/offer/videokarta-palit-rtx-3050-stormx-v1-6-gb-geforce-rtx-3050/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model NE63050018JE-1072F / RTX 3050 StormX V1. Published PCIe interface PCI Express 4.0"
+        }
+      ]
+    },
+    {
+      "product_id": 6526,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/e568866e2968d9cb/graphics-card-asus-geforce-rtx-5090-tuf-gaming-oc-edition-tuf-rtx5090-o32g-gaming/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [TUF-RTX5090-O32G-GAMING] / ASUS GeForce RTX 5090 TUF Gaming OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5090-tuf-gaming-oc-32-gb-geforse-rtx-5090/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model TUF-RTX5090-O32G-GAMING / RTX 5090 TUF Gaming OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 6526,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/e568866e2968d9cb/graphics-card-asus-geforce-rtx-5090-tuf-gaming-oc-edition-tuf-rtx5090-o32g-gaming/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [TUF-RTX5090-O32G-GAMING] / ASUS GeForce RTX 5090 TUF Gaming OC Edition. Published card body colour black"
+        },
+        {
+          "value": "Другой",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5090-tuf-gaming-oc-32-gb-geforse-rtx-5090/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model TUF-RTX5090-O32G-GAMING / RTX 5090 TUF Gaming OC. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        }
+      ]
+    },
+    {
+      "product_id": 8971,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/81338313d4b0d582/graphics-card-asus-geforce-rtx-5070-ti-prime-oc-edition-prime-rtx5070ti-o16g/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [PRIME-RTX5070TI-O16G] / ASUS GeForce RTX 5070 Ti PRIME OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5070-ti-prime-oc-edition-16-gb-geforce-rtx-5070-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RTX5070TI-O16G / RTX 5070 Ti Prime OC Edition. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 28049,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 4.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/ba6a1ce95e6ded20/graphics-card-asus-geforce-rtx-3050-dual-v2-oc-edition-dual-rtx3050-o8g-v2/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [DUAL-RTX3050-O8G-V2] / ASUS GeForce RTX 3050 Dual V2 OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 4.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 4.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-3050-dual-v2-oc-8gb-geforce-rtx3050/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model DUAL-RTX3050-O8G-V2 / RTX 3050 Dual V2 OC. Published PCIe interface PCI Express 4.0"
+        }
+      ]
+    },
+    {
+      "product_id": 11869,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 235.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-rtx-3060-d6-dual-12-gb-geforse-rtx-3060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF3060-12GD6H4-V4 / RTX 3060 D6 Dual. Explicit Длина видеокарты, мм 235"
+        },
+        {
+          "value": 230.0,
+          "source_url": "https://dns-shop.ge/en/product/891c039318b0cb67/graphics-card-afox-geforce-rtx-3060-af3060-12gd6h4-v4/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF3060-12GD6H4-V4] / AFOX GeForce RTX 3060. GPU Length 230 mm"
+        }
+      ]
+    },
+    {
+      "product_id": 15236,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 210.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-gtx-1050-ti-v8-4-gb-geforce-gtx-1050-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF1050TI-4096D5H7-V8 / Afox GTX 1050 Ti. Explicit Длина видеокарты, мм 210"
+        },
+        {
+          "value": 213.0,
+          "source_url": "https://dns-shop.ge/en/product/bf98019dd5f1c3ea/graphics-card-afox-geforce-gtx-1050-ti-af1050ti-4096d5h7-v8/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF1050TI-4096D5H7-V8] / AFOX GeForce GTX 1050 Ti. GPU Length 213 mm"
+        }
+      ]
+    },
+    {
+      "product_id": 15236,
+      "code": "gpu_recommended_psu_w",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 600.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-gtx-1050-ti-v8-4-gb-geforce-gtx-1050-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF1050TI-4096D5H7-V8 / Afox GTX 1050 Ti. Explicit Минимальная мощность блока питания, не менее, Вт 600"
+        },
+        {
+          "value": 250.0,
+          "source_url": "https://dns-shop.ge/en/product/bf98019dd5f1c3ea/graphics-card-afox-geforce-gtx-1050-ti-af1050ti-4096d5h7-v8/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF1050TI-4096D5H7-V8] / AFOX GeForce GTX 1050 Ti. Recommended Power Supply 250 W"
+        }
+      ]
+    },
+    {
+      "product_id": 7978,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/28ca29dcfb12d9cb/graphics-card-asus-amd-radeon-rx-9070-xt-prime-oc-edition-prime-rx9070xt-o16g/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [PRIME-RX9070XT-O16G] / ASUS AMD Radeon RX 9070 XT PRIME OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rx-9070-xt-prime-oc-edition-16-gb-radeon-rx-9070-xt/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RX9070XT-O16G / RX 9070 XT Prime OC Edition. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 2059,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 146.0,
+          "source_url": "https://dns-shop.ge/en/product/4e2d2342ce283330/graphics-card-msi-geforce-gt-710-silent-lp-gt-710-2gd3h-lp/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [GT 710 2GD3H LP] / MSI GeForce GT 710 Silent LP. GPU Length 146 mm"
+        },
+        {
+          "value": 150.0,
+          "source_url": "https://shop.kz/offer/videokarta-pci-e-2048mb-msi-2gd3h-lp-geforce-gt-710/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model GT 710 2GD3HLP / GT 710 2GD3H LP. Explicit Длина видеокарты, мм 150"
+        }
+      ]
+    },
+    {
+      "product_id": 2059,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 2.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/4e2d2342ce283330/graphics-card-msi-geforce-gt-710-silent-lp-gt-710-2gd3h-lp/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [GT 710 2GD3H LP] / MSI GeForce GT 710 Silent LP. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 2.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 2.0",
+          "source_url": "https://shop.kz/offer/videokarta-pci-e-2048mb-msi-2gd3h-lp-geforce-gt-710/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model GT 710 2GD3HLP / GT 710 2GD3H LP. Published PCIe interface PCI Express 2.0"
+        }
+      ]
+    },
+    {
+      "product_id": 5422,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 358.0,
+          "source_url": "https://dns-shop.ge/en/product/611c966b281bd9cb/graphics-card-asus-geforce-rtx-5080-rog-astral-dhahab-core-oc-edition-rog-astral-rtx5080-o16g-dhahab-core/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [ROG-ASTRAL-RTX5080-O16G-DHAHAB-CORE] / ASUS GeForce RTX 5080 ROG Astral Dhahab CORE OC Edition. GPU Length 358 mm"
+        },
+        {
+          "value": 357.6,
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5080-rog-astral-dhahab-core-oc-16-gb-geforce-rtx-5080/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model ROG-ASTRAL-RTX5080-O16G-DHAHAB-CORE / RTX 5080 ROG Astral Dhahab CORE OC. Explicit Длина видеокарты, мм 357.6"
+        }
+      ]
+    },
+    {
+      "product_id": 5422,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/611c966b281bd9cb/graphics-card-asus-geforce-rtx-5080-rog-astral-dhahab-core-oc-edition-rog-astral-rtx5080-o16g-dhahab-core/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [ROG-ASTRAL-RTX5080-O16G-DHAHAB-CORE] / ASUS GeForce RTX 5080 ROG Astral Dhahab CORE OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5080-rog-astral-dhahab-core-oc-16-gb-geforce-rtx-5080/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model ROG-ASTRAL-RTX5080-O16G-DHAHAB-CORE / RTX 5080 ROG Astral Dhahab CORE OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 20818,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 230.0,
+          "source_url": "https://dns-shop.ge/en/product/14b9b8b4226ed582/graphics-card-afox-amd-radeon-rx-580-2048sp-afrx580-8192d5h3-v3/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AFRX580-8192D5H3-V3] / AFOX AMD Radeon RX 580 2048SP. GPU Length 230 mm"
+        },
+        {
+          "value": 215.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-rx-580-8-gb-radeon-rx-580/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AFRX580-8192D5H3-V3 / Radeon RX 580. Explicit Длина видеокарты, мм 215"
+        }
+      ]
+    },
+    {
+      "product_id": 4380,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 203.0,
+          "source_url": "https://dns-shop.ge/en/product/597015946e9ad9cb/graphics-card-asus-geforce-rtx-5050-dual-oc-dual-rtx5050-o8g/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [DUAL-RTX5050-O8G] / ASUS GeForce RTX 5050 DUAL OC. GPU Length 203 mm"
+        },
+        {
+          "value": 262.1,
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5050-dual-oc-8-gb-geforse-rtx-5050/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model DUAL-RTX5050-O8G / RTX 5050 Dual OC. Explicit Длина видеокарты, мм 262.1"
+        }
+      ]
+    },
+    {
+      "product_id": 2631,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/ff94b86d410dd9cb/graphics-card-asus-geforce-rtx-5070-prime-white-oc-edition-prime-rtx5070-o12g-white/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [PRIME-RTX5070-O12G-WHITE] / ASUS GeForce RTX 5070 PRIME WHITE OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5070-prime-white-oc-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RTX5070-O12G-WHITE / RTX 5070 Prime White OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 18349,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 4.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/922d4d30d116cf15/graphics-card-palit-geforce-rtx-3050-stormx-oc-ne63050s18je-1072f/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [NE63050S18JE-1072F] / Palit GeForce RTX 3050 StormX OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 4.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 4.0",
+          "source_url": "https://shop.kz/offer/videokarta-palit-rtx-3050-stormx-oc-v1-6-gb-geforce-rtx-3050/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model NE63050S18JE-1072F / RTX 3050, StormX OC V1. Published PCIe interface PCI Express 4.0"
+        }
+      ]
+    },
+    {
+      "product_id": 15494,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Серебристый",
+          "source_url": "https://dns-shop.ge/en/product/0d6f674c2199d582/graphics-card-gigabyte-geforce-rtx-5060-aero-oc-gv-n5060aero-oc-8gd/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [GV-N5060AERO OC-8GD] / GIGABYTE GeForce RTX 5060 AERO OC. Published card body colour silver"
+        },
+        {
+          "value": "Белый",
+          "source_url": "https://shop.kz/offer/videokarta-gigabyte-rtx-5060-aero-oc-8-gb-geforse-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model GV-N5060AERO OC-8GD / RTX 5060 Aero OC. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        }
+      ]
+    },
+    {
+      "product_id": 13376,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Другой",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5080-tuf-gaming-16-gb-geforce-rtx-5080/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model TUF-RTX5080-O16G-GAMING / RTX 5080 TUF Gaming. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        },
+        {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/a17b36efd4add9cb/graphics-card-asus-geforce-rtx-5080-tuf-gaming-oc-edition-tuf-rtx5080-o16g-gaming/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [TUF-RTX5080-O16G-GAMING] / ASUS GeForce RTX 5080 TUF Gaming OC Edition. Published card body colour black"
+        }
+      ]
+    },
+    {
+      "product_id": 2750,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/3dd353dcfb37d582/graphics-card-asus-geforce-rtx-5070-prime-oc-edition-prime-rtx5070-o12g/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [PRIME-RTX5070-O12G] / ASUS GeForce RTX 5070 PRIME OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5070-prime-oc-edition-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RTX5070-O12G / RTX 5070 Prime OC Edition. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 10005,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/105d9648fb36d582/graphics-card-asus-geforce-rtx-5070-tuf-gaming-oc-edition-tuf-rtx5070-o12g-gaming/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [TUF-RTX5070-O12G-GAMING] / ASUS GeForce RTX 5070 TUF Gaming OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5070-tuf-gaming-oc-edition-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model TUF-RTX5070-O12G-GAMING / RTX 5070 TUF Gaming OC Edition. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 11383,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 268.3,
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5050-prime-oc-8-gb-geforce-rtx-5050/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RTX5050-O8G / RTX 5050 Prime OC. Explicit Длина видеокарты, мм 268.3"
+        },
+        {
+          "value": 268.0,
+          "source_url": "https://dns-shop.ge/en/product/8f9eb87a6e99d9cb/graphics-card-asus-geforce-rtx-5050-prime-oc-prime-rtx5050-o8g/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [PRIME-RTX5050-O8G] / ASUS GeForce RTX 5050 PRIME OC. GPU Length 268 mm"
+        }
+      ]
+    },
+    {
+      "product_id": 11383,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/8f9eb87a6e99d9cb/graphics-card-asus-geforce-rtx-5050-prime-oc-prime-rtx5050-o8g/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [PRIME-RTX5050-O8G] / ASUS GeForce RTX 5050 PRIME OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5050-prime-oc-8-gb-geforce-rtx-5050/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RTX5050-O8G / RTX 5050 Prime OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 2174,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/a65b3e00305cd9cb/graphics-card-inno3d-geforce-rtx-5070-twin-x2-n50702-12d7-195064n/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [N50702-12D7-195064N] / Inno3D GeForce RTX 5070 TWIN X2. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-inno3d-rtx-5070-twin-x2-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N50702-12D7-195064N / RTX 5070 Twin X2. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 2174,
+      "code": "gpu_power_connectors",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": [
+            {
+              "kind": "pcie_16",
+              "count": 1,
+              "raw": "1 x 16-pin"
+            },
+            {
+              "kind": "pcie_8",
+              "count": 1,
+              "raw": "1 x 8-pin"
+            }
+          ],
+          "source_url": "https://shop.kz/offer/videokarta-inno3d-rtx-5070-twin-x2-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N50702-12D7-195064N / RTX 5070 Twin X2. Published card extra power connector 1 х 16-pin, 8-pin. Adapter/PSU plugs are not substituted."
+        },
+        {
+          "value": [
+            {
+              "kind": "pcie_16",
+              "count": 1,
+              "raw": "1 x 16-pin"
+            }
+          ],
+          "source_url": "https://dns-shop.ge/en/product/a65b3e00305cd9cb/graphics-card-inno3d-geforce-rtx-5070-twin-x2-n50702-12d7-195064n/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [N50702-12D7-195064N] / Inno3D GeForce RTX 5070 TWIN X2. Card extra power sockets: 16 pin (12V-2x6). PSU cable/adapter input counts are not card socket counts."
+        }
+      ]
+    },
+    {
+      "product_id": 2169,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/6f9d99f0305cd9cb/graphics-card-inno3d-geforce-rtx-5070-twin-x2-oc-n50702-12d7x-195064n/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [N50702-12D7X-195064N] / Inno3D GeForce RTX 5070 TWIN X2 OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-inno3d-rtx-5070-twin-x2-oc-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N50702-12D7X-195064N / RTX 5070 Twin X2 OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 2169,
+      "code": "gpu_power_connectors",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": [
+            {
+              "kind": "pcie_16",
+              "count": 1,
+              "raw": "1 x 16-pin"
+            },
+            {
+              "kind": "pcie_8",
+              "count": 1,
+              "raw": "1 x 8-pin"
+            }
+          ],
+          "source_url": "https://shop.kz/offer/videokarta-inno3d-rtx-5070-twin-x2-oc-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N50702-12D7X-195064N / RTX 5070 Twin X2 OC. Published card extra power connector 1 х 16-pin, 8-pin. Adapter/PSU plugs are not substituted."
+        },
+        {
+          "value": [
+            {
+              "kind": "pcie_16",
+              "count": 1,
+              "raw": "1 x 16-pin"
+            }
+          ],
+          "source_url": "https://dns-shop.ge/en/product/6f9d99f0305cd9cb/graphics-card-inno3d-geforce-rtx-5070-twin-x2-oc-n50702-12d7x-195064n/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [N50702-12D7X-195064N] / Inno3D GeForce RTX 5070 TWIN X2 OC. Card extra power sockets: 16 pin (12V-2x6). PSU cable/adapter input counts are not card socket counts."
+        }
+      ]
+    },
+    {
+      "product_id": 5421,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 308.0,
+          "source_url": "https://dns-shop.ge/en/product/14c77677cb2bd9cb/graphics-card-msi-geforce-rtx-5060-ti-shadow-3x-oc-classic-rtx-5060-ti-8g-shadow-3x-oc-classic/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [RTX 5060 Ti 8G SHADOW 3X OC CLASSIC] / MSI GeForce RTX 5060 Ti SHADOW 3X OC CLASSIC. GPU Length 308 mm"
+        },
+        {
+          "value": 304.0,
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ti-shadow-3x-oc-classic-8-gb-geforse-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 TI 8G SHADOW 3X OC CLASSIC / RTX 5060 TI 8G SHADOW 3X OC CLASSIC. Explicit Длина видеокарты, мм 304"
+        }
+      ]
+    },
+    {
+      "product_id": 5421,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/14c77677cb2bd9cb/graphics-card-msi-geforce-rtx-5060-ti-shadow-3x-oc-classic-rtx-5060-ti-8g-shadow-3x-oc-classic/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5060 Ti 8G SHADOW 3X OC CLASSIC] / MSI GeForce RTX 5060 Ti SHADOW 3X OC CLASSIC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ti-shadow-3x-oc-classic-8-gb-geforse-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 TI 8G SHADOW 3X OC CLASSIC / RTX 5060 TI 8G SHADOW 3X OC CLASSIC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 5224,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/295c324602d6d9cb/graphics-card-msi-geforce-rtx-5070-ti-shadow-3x-oc-rtx-5070-ti-16g-shadow-3x-oc/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5070 Ti 16G SHADOW 3X OC] / MSI GeForce RTX 5070 Ti SHADOW 3X OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5070-ti-shadow-3x-oc-16-gb-geforse-rtx-5070-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5070 TI 16G SHADOW 3X OC / RTX 5070 Ti Shadow 3X OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 5224,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Другой",
+          "source_url": "https://dns-shop.ge/en/product/295c324602d6d9cb/graphics-card-msi-geforce-rtx-5070-ti-shadow-3x-oc-rtx-5070-ti-16g-shadow-3x-oc/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [RTX 5070 Ti 16G SHADOW 3X OC] / MSI GeForce RTX 5070 Ti SHADOW 3X OC. Published card body colour gray"
+        },
+        {
+          "value": "Чёрный",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5070-ti-shadow-3x-oc-16-gb-geforse-rtx-5070-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5070 TI 16G SHADOW 3X OC / RTX 5070 Ti Shadow 3X OC. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        }
+      ]
+    },
+    {
+      "product_id": 230,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/2a180a821699d9cb/graphics-card-msi-geforce-rtx-5060-ti-ventus-2x-oc-plus-rtx-5060-ti-16g-ventus-2x-oc-plus/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5060 Ti 16G VENTUS 2X OC PLUS] / MSI GeForce RTX 5060 Ti VENTUS 2X OC PLUS. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ti-ventus-2x-oc-plus-16-gb-geforse-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 TI 16G VENTUS 2X OC PLUS / RTX 5060 Ti Ventus 2X OC Plus. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 230,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Серебристый",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ti-ventus-2x-oc-plus-16-gb-geforse-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 TI 16G VENTUS 2X OC PLUS / RTX 5060 Ti Ventus 2X OC Plus. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        },
+        {
+          "value": "Другой",
+          "source_url": "https://dns-shop.ge/en/product/2a180a821699d9cb/graphics-card-msi-geforce-rtx-5060-ti-ventus-2x-oc-plus-rtx-5060-ti-16g-ventus-2x-oc-plus/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [RTX 5060 Ti 16G VENTUS 2X OC PLUS] / MSI GeForce RTX 5060 Ti VENTUS 2X OC PLUS. Published card body colour gray"
+        }
+      ]
+    },
+    {
+      "product_id": 2637,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/dffc648520d6d9cb/graphics-card-asus-geforce-rtx-5060-ti-dual-oc-dual-rtx5060ti-o8g/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [DUAL-RTX5060TI-O8G] / ASUS GeForce RTX 5060 Ti DUAL OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-ti-dual-oc-8-gb-geforse-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model DUAL-RTX5060TI-O8G / RTX 5060 Ti Dual OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 15790,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/0249b89b7d66d9cb/graphics-card-msi-geforce-rtx-5060-ti-shadow-2x-oc-plus-rtx-5060-ti-16g-shadow-2x-oc-plus/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5060 Ti 16G SHADOW 2X OC PLUS] / MSI GeForce RTX 5060 Ti SHADOW 2X OC PLUS. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ti-shadow-2x-oc-plus-16-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 TI 16G SHADOW 2X OC PLUS / RTX 5060 Ti Shadow 2X OC Plus. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 9889,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 228.0,
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-ti-dual-white-oc-edition-16-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model DUAL-RTX5060TI-O16G-WHITE / RTX 5060Ti Dual White OC Edition. Explicit Длина видеокарты, мм 228"
+        },
+        {
+          "value": 229.0,
+          "source_url": "https://dns-shop.ge/en/product/907c29e892bcd582/graphics-card-asus-geforce-rtx-5060-ti-dual-white-oc-edition-dual-rtx5060ti-o16g-white/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [DUAL-RTX5060TI-O16G-WHITE] / ASUS GeForce RTX 5060 Ti DUAL White OC Edition. GPU Length 229 mm"
+        }
+      ]
+    },
+    {
+      "product_id": 9889,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/907c29e892bcd582/graphics-card-asus-geforce-rtx-5060-ti-dual-white-oc-edition-dual-rtx5060ti-o16g-white/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [DUAL-RTX5060TI-O16G-WHITE] / ASUS GeForce RTX 5060 Ti DUAL White OC Edition. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-ti-dual-white-oc-edition-16-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model DUAL-RTX5060TI-O16G-WHITE / RTX 5060Ti Dual White OC Edition. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 5906,
+      "code": "gpu_recommended_psu_w",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 250.0,
+          "source_url": "https://dns-shop.ge/en/product/7fe9f2613181d9cb/graphics-card-afox-geforce-gtx-1050-ti-af1050ti-4096d5h7-v9/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF1050TI-4096D5H7-V9] / AFOX GeForce GTX 1050 Ti. Recommended Power Supply 250 W"
+        },
+        {
+          "value": 300.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-gtx-1050-ti-v9-4-gb-geforce-gtx-1050-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF1050TI-4096D5H7-V9 / Afox GTX 1050 Ti. Explicit Минимальная мощность блока питания, не менее, Вт 300"
+        }
+      ]
+    },
+    {
+      "product_id": 5906,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 3.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/7fe9f2613181d9cb/graphics-card-afox-geforce-gtx-1050-ti-af1050ti-4096d5h7-v9/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [AF1050TI-4096D5H7-V9] / AFOX GeForce GTX 1050 Ti. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 3.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 3.0",
+          "source_url": "https://shop.kz/offer/videokarta-afox-gtx-1050-ti-v9-4-gb-geforce-gtx-1050-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF1050TI-4096D5H7-V9 / Afox GTX 1050 Ti. Published PCIe interface PCI Express 3.0"
+        }
+      ]
+    },
+    {
+      "product_id": 19649,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/f97e23f720d5d9cb/graphics-card-asus-geforce-rtx-5060-ti-prime-oc-prime-rtx5060ti-o16g/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [PRIME-RTX5060TI-O16G] / ASUS GeForce RTX 5060 Ti PRIME OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-ti-prime-oc-16-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model PRIME-RTX5060TI-O16G / RTX 5060 Ti Prime OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 8814,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/fc3a37e67d64d9cb/graphics-card-asus-geforce-rtx-5060-tuf-gaming-oc-edition-tuf-rtx5060-o8g-gaming/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [TUF-RTX5060-O8G-GAMING] / ASUS GeForce RTX 5060 TUF Gaming OC Edition. Published card body colour black"
+        },
+        {
+          "value": "Другой",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-tuf-gaming-8-gb-geforce-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model TUF-RTX5060-O8G-GAMING / RTX 5060 TUF Gaming. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        }
+      ]
+    },
+    {
+      "product_id": 8176,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/faf0c00b3074d582/graphics-card-inno3d-geforce-rtx-5060-ti-twin-x2-oc-n506t2-08d7x-193075n/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [N506T2-08D7X-193075N] / Inno3D GeForce RTX 5060 Ti TWIN X2 OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-inno3d-rtx-5060-ti-twin-x2-oc-8-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N506T2-08D7X-193075N / RTX 5060 Ti Twin X2 OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 658,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 172.0,
+          "source_url": "https://shop.kz/offer/videokarta-pci-e-2048mb-asus-gt-1030-geforce-gt1030/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model GT1030-SL-2G-BRK / GT 1030. Explicit Длина видеокарты, мм 172"
+        },
+        {
+          "value": 173.0,
+          "source_url": "https://dns-shop.ge/en/product/5b4d953c4feb3330/graphics-card-asus-geforce-gt-1030-silent-lp-gt1030-sl-2g-brk/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [GT1030-SL-2G-BRK] / ASUS GeForce GT 1030 Silent LP. GPU Length 173 mm"
+        }
+      ]
+    },
+    {
+      "product_id": 658,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 3.0 x4",
+        "source_url": "https://dns-shop.ge/en/product/5b4d953c4feb3330/graphics-card-asus-geforce-gt-1030-silent-lp-gt1030-sl-2g-brk/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [GT1030-SL-2G-BRK] / ASUS GeForce GT 1030 Silent LP. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 3.0 / lanes=4"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 3.0",
+          "source_url": "https://shop.kz/offer/videokarta-pci-e-2048mb-asus-gt-1030-geforce-gt1030/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model GT1030-SL-2G-BRK / GT 1030. Published PCIe interface PCI Express 3.0"
+        }
+      ]
+    },
+    {
+      "product_id": 24460,
+      "code": "gpu_recommended_psu_w",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 600.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-gtx-1660-ti-6-gb-geforce-gtx-1660-ti-h4/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF1660TI-6144D6H4 / GTX 1660 Ti. Explicit Минимальная мощность блока питания, не менее, Вт 600"
+        },
+        {
+          "value": 450.0,
+          "source_url": "https://dns-shop.ge/en/product/0b74c31fca508de9/graphics-card-afox-geforce-gtx-1660-ti-af1660ti-6144d6h4/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF1660TI-6144D6H4] / AFOX GeForce GTX 1660 Ti. Recommended Power Supply 450 W"
+        }
+      ]
+    },
+    {
+      "product_id": 9281,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/d8f5e41b52f5d582/graphics-card-msi-geforce-rtx-5050-ventus-2x-oc-rtx-5050-8g-ventus-2x-oc/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5050 8G VENTUS 2X OC] / MSI GeForce RTX 5050 VENTUS 2X OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5050-ventus-2x-oc-8-gb-geforce-rtx-5050/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5050 8G VENTUS 2X OC / RTX 5050 Ventus 2X OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 9281,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Другой",
+          "source_url": "https://dns-shop.ge/en/product/d8f5e41b52f5d582/graphics-card-msi-geforce-rtx-5050-ventus-2x-oc-rtx-5050-8g-ventus-2x-oc/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [RTX 5050 8G VENTUS 2X OC] / MSI GeForce RTX 5050 VENTUS 2X OC. Published card body colour gray"
+        },
+        {
+          "value": "Серебристый",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5050-ventus-2x-oc-8-gb-geforce-rtx-5050/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5050 8G VENTUS 2X OC / RTX 5050 Ventus 2X OC. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        }
+      ]
+    },
+    {
+      "product_id": 7102,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/1ae78cdd169ed9cb/graphics-card-msi-geforce-rtx-5060-ventus-2x-oc-rtx-5060-8g-ventus-2x-oc/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5060 8G VENTUS 2X OC] / MSI GeForce RTX 5060 VENTUS 2X OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ventus-2x-oc-8-gb-geforse-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 8G VENTUS 2X OC / RTX 5060 Ventus 2X OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 7102,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Серебристый",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ventus-2x-oc-8-gb-geforse-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 8G VENTUS 2X OC / RTX 5060 Ventus 2X OC. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        },
+        {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/1ae78cdd169ed9cb/graphics-card-msi-geforce-rtx-5060-ventus-2x-oc-rtx-5060-8g-ventus-2x-oc/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [RTX 5060 8G VENTUS 2X OC] / MSI GeForce RTX 5060 VENTUS 2X OC. Published card body colour black"
+        }
+      ]
+    },
+    {
+      "product_id": 2749,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/45044427d4a1d9cb/graphics-card-asus-geforce-rtx-5080-rog-astral-oc-edition-rog-astral-rtx5080-o16g-gaming/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [ROG-ASTRAL-RTX5080-O16G-GAMING] / ASUS GeForce RTX 5080 ROG Astral OC Edition. Published card body colour black"
+        },
+        {
+          "value": "Другой",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5080-rog-astral-16-gb-geforce-rtx-5080/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model ROG-ASTRAL-RTX5080-O16G-GAMING / RTX 5080 ROG Astral. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        }
+      ]
+    },
+    {
+      "product_id": 8957,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 150.0,
+          "source_url": "https://shop.kz/offer/videokarta-pci-e-1gb-msi-210-lp-geforce-210/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N210-1GD3/LP / 210 LP. Explicit Длина видеокарты, мм 150"
+        },
+        {
+          "value": 145.0,
+          "source_url": "https://dns-shop.ge/en/product/5a7b4c6d0bc3c823/graphics-card-msi-geforce-210-n210-1gd3lp/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [N210-1GD3/LP] / MSI GeForce 210. GPU Length 145 mm"
+        }
+      ]
+    },
+    {
+      "product_id": 8957,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 2.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/5a7b4c6d0bc3c823/graphics-card-msi-geforce-210-n210-1gd3lp/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [N210-1GD3/LP] / MSI GeForce 210. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 2.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 2.0",
+          "source_url": "https://shop.kz/offer/videokarta-pci-e-1gb-msi-210-lp-geforce-210/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N210-1GD3/LP / 210 LP. Published PCIe interface PCI Express 2.0"
+        }
+      ]
+    },
+    {
+      "product_id": 10076,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/8f0eced0eaa9d582/graphics-card-msi-geforce-rtx-5070-ventus-3x-oc-rtx-5070-12g-ventus-3x-oc/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5070 12G VENTUS 3X OC] / MSI GeForce RTX 5070 VENTUS 3X OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5070-ventus-3x-oc-12-gb-geforse-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5070 12G VENTUS 3X OC / RTX 5070 Ventus 3X OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 10076,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/8f0eced0eaa9d582/graphics-card-msi-geforce-rtx-5070-ventus-3x-oc-rtx-5070-12g-ventus-3x-oc/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [RTX 5070 12G VENTUS 3X OC] / MSI GeForce RTX 5070 VENTUS 3X OC. Published card body colour black"
+        },
+        {
+          "value": "Серебристый",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5070-ventus-3x-oc-12-gb-geforse-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5070 12G VENTUS 3X OC / RTX 5070 Ventus 3X OC. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        }
+      ]
+    },
+    {
+      "product_id": 6957,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 302.0,
+          "source_url": "https://dns-shop.ge/en/product/12b0d4ef2f3ad582/graphics-card-asus-geforce-rtx-5060-ti-tuf-gaming-oc-tuf-rtx5060ti-o16g-gaming/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [TUF-RTX5060TI-O16G-GAMING] / ASUS GeForce RTX 5060 Ti TUF GAMING OC. GPU Length 302 mm"
+        },
+        {
+          "value": 30.2,
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-ti-tuf-gaming-16-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model TUF-RTX5060TI-O16G-GAMING / RTX 5060 Ti TUF Gaming. Explicit Длина видеокарты, мм 30.2"
+        }
+      ]
+    },
+    {
+      "product_id": 6957,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/12b0d4ef2f3ad582/graphics-card-asus-geforce-rtx-5060-ti-tuf-gaming-oc-tuf-rtx5060ti-o16g-gaming/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [TUF-RTX5060TI-O16G-GAMING] / ASUS GeForce RTX 5060 Ti TUF GAMING OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-asus-rtx-5060-ti-tuf-gaming-16-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model TUF-RTX5060TI-O16G-GAMING / RTX 5060 Ti TUF Gaming. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 15714,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 146.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-gt-610-1-gb-geforce-gt-610/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF610-1024D3L7-V6 / Afox GT 610. Explicit Длина видеокарты, мм 146"
+        },
+        {
+          "value": 148.0,
+          "source_url": "https://dns-shop.ge/en/product/9d9802969443a69c/graphics-card-afox-geforce-gt-610-af610-1024d3l7-v6/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF610-1024D3L7-V6] / AFOX GeForce GT 610. GPU Length 148 mm"
+        }
+      ]
+    },
+    {
+      "product_id": 15714,
+      "code": "gpu_recommended_psu_w",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 400.0,
+          "source_url": "https://shop.kz/offer/videokarta-afox-gt-610-1-gb-geforce-gt-610/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model AF610-1024D3L7-V6 / Afox GT 610. Explicit Минимальная мощность блока питания, не менее, Вт 400"
+        },
+        {
+          "value": 300.0,
+          "source_url": "https://dns-shop.ge/en/product/9d9802969443a69c/graphics-card-afox-geforce-gt-610-af610-1024d3l7-v6/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [AF610-1024D3L7-V6] / AFOX GeForce GT 610. Recommended Power Supply 300 W"
+        }
+      ]
+    },
+    {
+      "product_id": 9024,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/2cbaad273075d582/graphics-card-inno3d-geforce-rtx-5060-ti-twin-x2-n506t2-08d7-193075n/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [N506T2-08D7-193075N] / Inno3D GeForce RTX 5060 Ti TWIN X2. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-inno3d-rtx-5060-ti-twin-x2-8-gb-geforce-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model N506T2-08D7-193075N / RTX 5060 Ti Twin X2. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 11243,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x16",
+        "source_url": "https://dns-shop.ge/en/product/8fe1757e052fd9cb/graphics-card-msi-geforce-rtx-5070-shadow-3x-oc-rtx-5070-12g-shadow-3x-oc/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5070 12G SHADOW 3X OC] / MSI GeForce RTX 5070 SHADOW 3X OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=16"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5070-shadow-3x-oc-12-gb-geforce-rtx-5070/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5070 12G SHADOW 3X OC / RTX 5070 Shadow 3X OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    },
+    {
+      "product_id": 19409,
+      "code": "component_color",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": "Чёрный",
+          "source_url": "https://dns-shop.ge/en/product/0f224c1a540cd9cb/graphics-card-msi-geforce-rtx-5060-ventus-2x-oc-v1-rtx-5060-8g-ventus-2x-oc-v1/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [RTX 5060 8G VENTUS 2X OC V1] / MSI GeForce RTX 5060 VENTUS 2X OC V1. Published card body colour black"
+        },
+        {
+          "value": "Серебристый",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ventus-2x-oc-v1-8-gb-geforse-rtx-5060/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 8G VENTUS 2X OC V1 / RTX 5060 Ventus 2X OC V1. Published exact-product body colour; Blackwell GPU architecture is not interpreted as black colour."
+        }
+      ]
+    },
+    {
+      "product_id": 7863,
+      "code": "gpu_length_mm",
+      "resolution": "withheld",
+      "sources": [
+        {
+          "value": 306.0,
+          "source_url": "https://dns-shop.ge/en/product/885586f320a8d9cb/graphics-card-msi-geforce-rtx-5060-ti-ventus-3x-oc-rtx-5060-ti-16g-ventus-3x-oc/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer code/model [RTX 5060 Ti 16G VENTUS 3X OC] / MSI GeForce RTX 5060 Ti VENTUS 3X OC. GPU Length 306 mm"
+        },
+        {
+          "value": 304.0,
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ti-ventus-3x-oc-16-gb-geforse-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 TI 16G VENTUS 3X OC / RTX 5060 Ti Ventus 3X OC. Explicit Длина видеокарты, мм 304"
+        }
+      ]
+    },
+    {
+      "product_id": 7863,
+      "code": "gpu_pcie_interface",
+      "resolution": "exact_manufacturer_preferred",
+      "chosen": {
+        "value": "PCI Express 5.0 x8",
+        "source_url": "https://dns-shop.ge/en/product/885586f320a8d9cb/graphics-card-msi-geforce-rtx-5060-ti-ventus-3x-oc-rtx-5060-ti-16g-ventus-3x-oc/",
+        "source_kind": "manual",
+        "evidence": "DNS exact manufacturer code/model [RTX 5060 Ti 16G VENTUS 3X OC] / MSI GeForce RTX 5060 Ti VENTUS 3X OC. Electrical PCIe generation and published lane count; physical connector form factor is not substituted for lane count. PCIe 5.0 / lanes=8"
+      },
+      "other_sources": [
+        {
+          "value": "PCI Express 5.0",
+          "source_url": "https://shop.kz/offer/videokarta-msi-rtx-5060-ti-ventus-3x-oc-16-gb-geforse-rtx-5060-ti/",
+          "source_kind": "retailer_site",
+          "evidence": "Белый Ветер exact UID/model RTX 5060 TI 16G VENTUS 3X OC / RTX 5060 Ti Ventus 3X OC. Published PCIe interface PCI Express 5.0"
+        }
+      ]
+    }
+  ]
+}

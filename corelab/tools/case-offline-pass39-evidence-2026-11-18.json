@@ -1,0 +1,1572 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 17588,
+      "expected_sku": "p1:88946484",
+      "expected_name": "Корпус PCcooler MASTER IE200 White",
+      "expected_article": "IE200 WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Exact PCCOOLER model specification. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Exact PCCOOLER model specification. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Exact PCCOOLER model specification. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Exact PCCOOLER model specification. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Exact PCCOOLER model specification. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Exact PCCOOLER model specification. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Manufacturer mounting layout and exact fitted configuration.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ie200-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 WH. Manufacturer mounting layout and exact fitted configuration.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 20861,
+      "expected_sku": "p1:56823",
+      "expected_name": "Корпус PCcooler MASTER IE200 Black, IE200 BK",
+      "expected_article": "IE200 BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Exact PCCOOLER model specification. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Exact PCCOOLER model specification. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Exact PCCOOLER model specification. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Exact PCCOOLER model specification. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Exact PCCOOLER model specification. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Exact PCCOOLER model specification. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Manufacturer mounting layout and exact fitted configuration.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ie200/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "IE200 BK. Manufacturer mounting layout and exact fitted configuration.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18493,
+      "expected_sku": "p1:88918288",
+      "expected_name": "Корпус PCcooler MASTER ME200 MESH White",
+      "expected_article": "ME200 MESH WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Manufacturer mounting layout and exact fitted configuration.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH WH. Manufacturer mounting layout and exact fitted configuration.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9481,
+      "expected_sku": "p1:88946483",
+      "expected_name": "Корпус PCcooler MASTER ME200 MESH Black, ME200 MESH BK",
+      "expected_article": "ME200 MESH BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Manufacturer mounting layout and exact fitted configuration.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/me200-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ME200 MESH BK. Manufacturer mounting layout and exact fitted configuration.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18538,
+      "expected_sku": "p1:88918289",
+      "expected_name": "Корпус PCcooler MA100 MESH White",
+      "expected_article": "MA100 MESH WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 310,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Exact PCCOOLER model specification. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Manufacturer mounting layout and exact fitted configuration.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Rear: 1 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH WH. Manufacturer mounting layout and exact fitted configuration.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4974,
+      "expected_sku": "p1:88918290",
+      "expected_name": "Корпус PCcooler MA100 MESH Black, MA100 MESH BK",
+      "expected_article": "MA100 MESH BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 310,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Exact PCCOOLER model specification. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Manufacturer mounting layout and exact fitted configuration.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Rear: 1 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/ma100-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MA100 MESH BK. Manufacturer mounting layout and exact fitted configuration.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1887,
+      "expected_sku": "p1:88918291",
+      "expected_name": "Корпус PCcooler LM300 ARGB White",
+      "expected_article": "LM300 ARGB WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB WH. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB WH. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 330,
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB WH. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB WH. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB WH. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB WH. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB WH. Manufacturer mounting layout and exact fitted configuration. The specification names ATX PS2 without numerical PSU clearance. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB WH. Manufacturer mounting layout and exact fitted configuration. The specification names ATX PS2 without numerical PSU clearance. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 16826,
+      "expected_sku": "p1:88918292",
+      "expected_name": "Корпус PCcooler LM300 ARGB Black, LM300 ARGB BK",
+      "expected_article": "LM300 ARGB BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB BK. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB BK. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 330,
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB BK. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB BK. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB BK. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB BK. Exact PCCOOLER model specification. The specification names ATX PS2 without numerical PSU clearance."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB BK. Manufacturer mounting layout and exact fitted configuration. The specification names ATX PS2 without numerical PSU clearance. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/lm300-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "LM300 ARGB BK. Manufacturer mounting layout and exact fitted configuration. The specification names ATX PS2 without numerical PSU clearance. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9863,
+      "expected_sku": "p1:88946470",
+      "expected_name": "Корпус PCcooler C3 B310 C3B310 Black, C3B310 BK",
+      "expected_article": "C3B310 BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3b310/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 BK. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.cpspccooler.com/product/c3b310/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 BK. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 340,
+          "source_url": "https://www.cpspccooler.com/product/c3b310/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 BK. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3b310/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 BK. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3b310/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 BK. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3b310/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 BK. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3b310/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 BK. Manufacturer mounting layout and exact fitted configuration. Exact bare mesh version. The technical table names ATX without numeric PSU clearance. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3b310/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 BK. Manufacturer mounting layout and exact fitted configuration. Exact bare mesh version. The technical table names ATX without numeric PSU clearance. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10967,
+      "expected_sku": "p1:88918302",
+      "expected_name": "Корпус PCcooler C3 B310 C3B310 White",
+      "expected_article": "C3B310 WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3b310-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 WH. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.cpspccooler.com/product/c3b310-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 WH. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 340,
+          "source_url": "https://www.cpspccooler.com/product/c3b310-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 WH. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3b310-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 WH. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3b310-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 WH. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3b310-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 WH. Exact PCCOOLER model specification. Exact bare mesh version. The technical table names ATX without numeric PSU clearance."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3b310-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 WH. Manufacturer mounting layout and exact fitted configuration. Exact bare mesh version. The technical table names ATX without numeric PSU clearance. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3b310-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3B310 WH. Manufacturer mounting layout and exact fitted configuration. Exact bare mesh version. The technical table names ATX without numeric PSU clearance. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2042,
+      "expected_sku": "p1:88931350",
+      "expected_name": "Корпус PCcooler C3 D510 C3D510 White",
+      "expected_article": "C3D510 WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 390,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_psu_max_length_mm": {
+          "value": 205,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Manufacturer mounting layout and exact fitted configuration. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH. Manufacturer mounting layout and exact fitted configuration. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7017,
+      "expected_sku": "p1:88931349",
+      "expected_name": "Корпус PCcooler C3 D510 C3D510 Black, C3D510 BK",
+      "expected_article": "C3D510 BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 390,
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_psu_max_length_mm": {
+          "value": 205,
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Exact PCCOOLER model specification. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Manufacturer mounting layout and exact fitted configuration. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK. Manufacturer mounting layout and exact fitted configuration. Use the lower confirmed PSU length with HDDs fitted. Form factor is absent from the technical table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4452,
+      "expected_sku": "p1:88918299",
+      "expected_name": "Корпус PCcooler C3 D510 ARGB Black, C3D510 BK ARGB",
+      "expected_article": "C3D510 BK ARGB",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Exact PCCOOLER model specification. Exact C3D510 P3 three-fan package, with the front group occupied."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Exact PCCOOLER model specification. Exact C3D510 P3 three-fan package, with the front group occupied."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 390,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Exact PCCOOLER model specification. Exact C3D510 P3 three-fan package, with the front group occupied."
+        },
+        "case_psu_max_length_mm": {
+          "value": 205,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Exact PCCOOLER model specification. Exact C3D510 P3 three-fan package, with the front group occupied."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Exact PCCOOLER model specification. Exact C3D510 P3 three-fan package, with the front group occupied."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Exact PCCOOLER model specification. Exact C3D510 P3 three-fan package, with the front group occupied."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Exact PCCOOLER model specification. Exact C3D510 P3 three-fan package, with the front group occupied."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Manufacturer mounting layout and exact fitted configuration. Exact C3D510 P3 three-fan package, with the front group occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 BK ARGB. Manufacturer mounting layout and exact fitted configuration. Exact C3D510 P3 three-fan package, with the front group occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7547,
+      "expected_sku": "p1:88918298",
+      "expected_name": "Корпус PCcooler C3 D510 ARGB White, C3D510 WH ARGB",
+      "expected_article": "C3D510 WH ARGB",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d510-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. Exact white P3 product photo and stock fan count place all three supplied 120 mm fans in the front group."
+        }
+      }
+    },
+    {
+      "product_id": 5681,
+      "expected_sku": "p1:88918300",
+      "expected_name": "Корпус PCcooler C3 D310 ARGB White, C3D310 WH ARGB",
+      "expected_article": "C3D310 WH ARGB",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Exact PCCOOLER model specification. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Exact PCCOOLER model specification. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 350,
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Exact PCCOOLER model specification. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Exact PCCOOLER model specification. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Exact PCCOOLER model specification. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Exact PCCOOLER model specification. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 120 mm ARGB",
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Manufacturer mounting layout and exact fitted configuration.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 120 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3d310-argb-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH ARGB. Manufacturer mounting layout and exact fitted configuration.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23097,
+      "expected_sku": "p1:88949557",
+      "expected_name": "Корпус PCcooler C3 I310 ARGB Black, C3 I310 ARGB BK",
+      "expected_article": "C3 I310 ARGB BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Exact PCCOOLER model specification. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 146,
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Exact PCCOOLER model specification. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 270,
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Exact PCCOOLER model specification. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 140,
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Exact PCCOOLER model specification. "
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Exact PCCOOLER model specification. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Exact PCCOOLER model specification. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Manufacturer mounting layout and exact fitted configuration.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 1 x 120 mm",
+            "Rear: 1 x 80 mm"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/c3-i310-argb/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 I310 ARGB BK. Manufacturer mounting layout and exact fitted configuration.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12380,
+      "expected_sku": "p1:88918295",
+      "expected_name": "Корпус PCcooler I100 PRO MESH Grey, I100 PRO MESH GY",
+      "expected_article": "I100 PRO MESH GY",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH GY. Exact I100 PRO MESH motherboard table."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH GY. Exact I100 PRO MESH fixed SSD location."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH GY. Exact I100 PRO MESH HDD location supports only with a GPU at or under 180 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH GY. Exact I100 PRO MESH GPU clearance with the documented 3.5-inch position retained."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 60,
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH GY. Exact I100 PRO MESH CPU clearance."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH GY. Exact I100 PRO MESH front I/O has one USB Type-A and one Type-C."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "SFX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh/",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX"
+            ],
+            "value_state": "known",
+            "source_url": null,
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-10-27T03:19:09.887285+00:00"
+          },
+          "evidence": "I100 PRO MESH GY. Exact I100 PRO MESH manufacturer lists SFX. Correct the old ATX value.",
+          "reviewed_i100_form_factor": true
+        }
+      }
+    },
+    {
+      "product_id": 13271,
+      "expected_sku": "p1:88912883",
+      "expected_name": "Корпус PCcooler I100 PRO MESH White",
+      "expected_article": "I100 PRO MESH WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH WH. Exact I100 PRO MESH motherboard table."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH WH. Exact I100 PRO MESH fixed SSD location."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH WH. Exact I100 PRO MESH HDD location supports only with a GPU at or under 180 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH WH. Exact I100 PRO MESH GPU clearance with the documented 3.5-inch position retained."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 60,
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH WH. Exact I100 PRO MESH CPU clearance."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH WH. Exact I100 PRO MESH front I/O has one USB Type-A and one Type-C."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "SFX"
+          ],
+          "source_url": "https://www.cpspccooler.com/product/i100-pro-mesh-white/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "I100 PRO MESH WH. Exact I100 PRO MESH table specifies SFX."
+        }
+      }
+    }
+  ]
+}

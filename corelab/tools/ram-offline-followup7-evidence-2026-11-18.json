@@ -1,0 +1,150 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "ram",
+  "products": [
+    {
+      "product_id": 5896,
+      "expected_sku": "p1:88942151",
+      "expected_name": "Оперативная память DDR5 6000/16Gb Corsair Vengeance Grey, CMK16GX5M1E6000Z36",
+      "expected_article": "CMK16GX5M1E6000Z36",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/br/pt/p/memory/cmk16gx5m1e6000z36/vengeance-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmk16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/br/pt/p/memory/cmk16gx5m1e6000z36/vengeance-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmk16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/br/pt/p/memory/cmk16gx5m1e6000z36/vengeance-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmk16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/br/pt/p/memory/cmk16gx5m1e6000z36/vengeance-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmk16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/br/pt/p/memory/cmk16gx5m1e6000z36/vengeance-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmk16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "component_color": {
+          "value": "Другой",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/br/pt/p/memory/cmk16gx5m1e6000z36/vengeance-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmk16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMK16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        }
+      }
+    },
+    {
+      "product_id": 5897,
+      "expected_sku": "p1:88942150",
+      "expected_name": "Оперативная память DDR5 6000/16Gb Corsair Vengeance RGB Grey, CMH16GX5M1E6000Z36",
+      "expected_article": "CMH16GX5M1E6000Z36",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/es/p/memory/cmh16gx5m1e6000z36/vengeance-rgb-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmh16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/es/p/memory/cmh16gx5m1e6000z36/vengeance-rgb-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmh16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/es/p/memory/cmh16gx5m1e6000z36/vengeance-rgb-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmh16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/es/p/memory/cmh16gx5m1e6000z36/vengeance-rgb-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmh16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/es/p/memory/cmh16gx5m1e6000z36/vengeance-rgb-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmh16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        },
+        "component_color": {
+          "value": "Другой",
+          "expected_before": null,
+          "source_url": "https://www.corsair.com/ww/es/p/memory/cmh16gx5m1e6000z36/vengeance-rgb-16gb-1x16gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmh16gx5m1e6000z36",
+          "source_kind": "manufacturer_site",
+          "evidence": "CMH16GX5M1E6000Z36. Exact Corsair Tech Specs for the grey 1x16GB UDIMM, tested XMP/EXPO data rate 6000 MT/s."
+        }
+      }
+    },
+    {
+      "product_id": 19029,
+      "expected_sku": "p1:56384",
+      "expected_name": "Оперативная память DDR4 3200/16Gb Geil EVO X II RGB, GEXSB416GB3200C16BSC",
+      "expected_article": "GEXSB416GB3200C16BSC",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://gzhls.at/blob/ldb/a/2/3/1/d64ea8a5a2beb2586194af633a84f071a360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GEXSB416GB3200C16BSC. Original GeIL EVO X II specification mirrored by Geizhals; exact GEXSB416GB3200C16BSC in desktop Single Channel table."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://gzhls.at/blob/ldb/a/2/3/1/d64ea8a5a2beb2586194af633a84f071a360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GEXSB416GB3200C16BSC. Original GeIL EVO X II specification mirrored by Geizhals; exact GEXSB416GB3200C16BSC in desktop Single Channel table."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://gzhls.at/blob/ldb/a/2/3/1/d64ea8a5a2beb2586194af633a84f071a360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GEXSB416GB3200C16BSC. Original GeIL EVO X II specification mirrored by Geizhals; exact GEXSB416GB3200C16BSC in desktop Single Channel table."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://gzhls.at/blob/ldb/a/2/3/1/d64ea8a5a2beb2586194af633a84f071a360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GEXSB416GB3200C16BSC. Original GeIL EVO X II specification mirrored by Geizhals; exact GEXSB416GB3200C16BSC in desktop Single Channel table."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://gzhls.at/blob/ldb/a/2/3/1/d64ea8a5a2beb2586194af633a84f071a360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "GEXSB416GB3200C16BSC. Original GeIL EVO X II specification mirrored by Geizhals; exact GEXSB416GB3200C16BSC in desktop Single Channel table."
+        }
+      }
+    }
+  ]
+}

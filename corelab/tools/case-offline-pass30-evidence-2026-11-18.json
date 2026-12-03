@@ -1,0 +1,693 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 6376,
+      "expected_sku": "p1:88912721",
+      "expected_name": "Корпус FSP CST130A Black",
+      "expected_article": "CST130A",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact FSP manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact FSP manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 300,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact FSP manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact FSP manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact FSP manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 120 mm Fixed RGB; Rear: 1 x 120 mm Fixed RGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact SKU factory fans and remaining positions.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST130A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130A. Exact SKU factory fans and remaining positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9869,
+      "expected_sku": "p1:88924582",
+      "expected_name": "Корпус FSP CST130 Basic Black",
+      "expected_article": "CST130 Basic Black",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact FSP manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact FSP manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 300,
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact FSP manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact FSP manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact FSP manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact SKU factory fans and remaining positions.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/tw/product/CST130Basic.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST130 Basic Black. Exact SKU factory fans and remaining positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 8669,
+      "expected_sku": "p1:88924586",
+      "expected_name": "Корпус FSP CST360W White",
+      "expected_article": "CST360W",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact FSP manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact FSP manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 370,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact FSP manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact FSP manufacturer technical table. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact FSP manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact FSP manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 1 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact SKU factory fans and remaining positions.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360W. Exact SKU factory fans and remaining positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 17770,
+      "expected_sku": "p1:88946491",
+      "expected_name": "Корпус FSP CST360B Black",
+      "expected_article": "CST360B",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact FSP manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact FSP manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 370,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact FSP manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact FSP manufacturer technical table. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact FSP manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact FSP manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 1 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact SKU factory fans and remaining positions.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CST360.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CST360B. Exact SKU factory fans and remaining positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7981,
+      "expected_sku": "p1:88912724",
+      "expected_name": "Корпус FSP CMT195A Black",
+      "expected_article": "CMT195A Black",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact FSP manufacturer technical table. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact FSP manufacturer technical table. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position."
+        },
+        "case_psu_max_length_mm": {
+          "value": 170,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact FSP manufacturer technical table. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact FSP manufacturer technical table. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact FSP manufacturer technical table. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact FSP manufacturer technical table. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact FSP manufacturer technical table. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm",
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact SKU factory fans and remaining positions. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT195A.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT195A Black. Exact SKU factory fans and remaining positions. The maximum 340 mm GPU specification mentions moving the front fans; it is left open for the original fan position. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 20557,
+      "expected_sku": "p1:88912725",
+      "expected_name": "Корпус FSP CMT192 Black",
+      "expected_article": "CMT192",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 160,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 285,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact FSP manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm Fixed RGB; Rear: 1 x 120 mm Fixed RGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact SKU factory fans and remaining positions.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CMT192.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CMT192. Exact SKU factory fans and remaining positions.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18721,
+      "expected_sku": "p1:88924588",
+      "expected_name": "Корпус FSP CUT593P White",
+      "expected_article": "CUT593P-W",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_psu_max_length_mm": {
+          "value": 170,
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 3,
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact FSP manufacturer technical table. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm ARGB; Rear: 1 x 140 mm ARGB",
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact SKU factory fans and remaining positions. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.fsplifestyle.com/en/product/CUT593P.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CUT593P-W. Exact SKU factory fans and remaining positions. Use the storage and standard ATX motherboard limits supported by the CUT593P installation manual for the white bundle. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

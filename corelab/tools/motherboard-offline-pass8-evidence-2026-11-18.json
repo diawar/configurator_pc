@@ -1,0 +1,524 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 5278,
+      "expected_article": "A620AM PRO RS",
+      "expected_name": "Материнская плата ASRock A620AM PRO RS",
+      "expected_sku": "p1:88940937",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/A620AM%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620AM PRO RS, Shared WiFi and non-WiFi manual. Exact non-WiFi layout and storage specifications. ATX12V1 explicitly supports four pins. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3 4-pin PWM DC 3 A",
+            "1 x AIO_PUMP 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/A620AM%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620AM PRO RS, Shared WiFi and non-WiFi manual. Exact non-WiFi layout and storage specifications. ATX12V1 explicitly supports four pins. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '3 x CHA_FAN1~3 4-pin PWM DC 3 A', '1 x AIO_PUMP 4-pin PWM DC 3 A']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/A620AM%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620AM PRO RS, Shared WiFi and non-WiFi manual. Exact non-WiFi layout and storage specifications. ATX12V1 explicitly supports four pins. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2260/2280 PCIe 4.0 x4",
+            "M2_2: 2260/2280 PCIe 4.0 x4",
+            "M2_3: 2260/2280 PCIe 3.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Manual/A620AM%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "A620AM PRO RS, Shared WiFi and non-WiFi manual. Exact non-WiFi layout and storage specifications. ATX12V1 explicitly supports four pins. m2_interfaces: ['M2_1: 2260/2280 PCIe 4.0 x4', 'M2_2: 2260/2280 PCIe 4.0 x4', 'M2_3: 2260/2280 PCIe 3.0 x4']."
+        }
+      }
+    },
+    {
+      "product_id": 6745,
+      "expected_article": "B850M PRO-A WIFI",
+      "expected_name": "Материнская плата ASRock B850M PRO-A WIFI",
+      "expected_sku": "p1:88933792",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M%20Pro-A%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M PRO-A WIFI, Manufacturer board layout, fan pinouts and power section. ATX12V1 accepts four pins, ATX12V2 is optional. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M%20Pro-A%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M PRO-A WIFI, Manufacturer board layout, fan pinouts and power section. ATX12V1 accepts four pins, ATX12V2 is optional. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '3 x CHA_FAN1~3 4-pin PWM DC 3 A']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B850M%20Pro-A%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M PRO-A WIFI, Manufacturer board layout, fan pinouts and power section. ATX12V1 accepts four pins, ATX12V2 is optional. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 7372,
+      "expected_article": "B650M PRO X3D WIFI",
+      "expected_name": "Материнская плата ASRock B650M PRO X3D WIFI",
+      "expected_sku": "p1:88940940",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B650M%20Pro%20X3D.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M PRO X3D WIFI, Shared WiFi and non-WiFi manual. Board layout, fan pinouts and current limits. ATX12V1 accepts a four-pin plug and ATX12V2 is explicitly optional. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B650M%20Pro%20X3D.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M PRO X3D WIFI, Shared WiFi and non-WiFi manual. Board layout, fan pinouts and current limits. ATX12V1 accepts a four-pin plug and ATX12V2 is explicitly optional. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '3 x CHA_FAN1~3 4-pin PWM DC 3 A']."
+        }
+      }
+    },
+    {
+      "product_id": 7375,
+      "expected_article": "B650M PRO X3D",
+      "expected_name": "Материнская плата ASRock B650M PRO X3D",
+      "expected_sku": "p1:88940939",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B650M%20Pro%20X3D.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M PRO X3D, Shared WiFi and non-WiFi manual. Board layout, fan pinouts and current limits. ATX12V1 accepts a four-pin plug and ATX12V2 is explicitly optional. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B650M%20Pro%20X3D.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M PRO X3D, Shared WiFi and non-WiFi manual. Board layout, fan pinouts and current limits. ATX12V1 accepts a four-pin plug and ATX12V2 is explicitly optional. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '3 x CHA_FAN1~3 4-pin PWM DC 3 A']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B650M%20Pro%20X3D.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B650M PRO X3D, Shared WiFi and non-WiFi manual. Board layout, fan pinouts and current limits. ATX12V1 accepts a four-pin plug and ATX12V2 is explicitly optional. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 9351,
+      "expected_article": "B850M-X",
+      "expected_name": "Материнская плата ASRock B850M-X",
+      "expected_sku": "p1:88933793",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3/PUMP 4-pin PWM DC 3 A",
+            "1 x AIO_PUMP 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '3 x CHA_FAN1~3/PUMP 4-pin PWM DC 3 A', '1 x AIO_PUMP 4-pin PWM DC 3 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B850M-X.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2280 PCIe 5.0 x4 (Ryzen 9000/7000) or PCIe 4.0 x4 (Ryzen 8000 Phoenix 1/2)",
+            "M2_2: 2260/2280 PCIe 4.0 x4; CPU-dependent lane availability per manufacturer"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X, Storage specifications and SSD installation chapters. m2_interfaces: ['M2_1: 2280 PCIe 5.0 x4 (Ryzen 9000/7000) or PCIe 4.0 x4 (Ryzen 8000 Phoenix 1/2)', 'M2_2: 2260/2280 PCIe 4.0 x4; CPU-dependent lane availability per manufacturer']."
+        }
+      }
+    },
+    {
+      "product_id": 14329,
+      "expected_article": "H610M-HDV/M.2+ D5",
+      "expected_name": "Материнская плата ASRock H610M-HDV/M.2+ D5",
+      "expected_sku": "p1:88913691",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. memory_type: DDR5."
+        },
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. socket: LGA1700."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. form_factor: Micro-ATX."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 96,
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. max_memory_gb: 96."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. memory_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2242/2260/2280 PCIe 3.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. m2_interfaces: ['M2_1: 2242/2260/2280 PCIe 3.0 x4']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. rear_connector: False."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. lighting_headers: ['1 x 3-pin 5V ARGB']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN1/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CHA_FAN1/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Download/e-catalog/H610M-HDVM.2%2B%20D5.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-HDV/M.2+ D5, Manufacturer e-catalog exact model photo, platform, connector, memory and storage tables. Fan count and limits published with three-pin and four-pin auto detection on CHA_FAN1/WP. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 17568,
+      "expected_article": "H670 PG RIPTIDE",
+      "expected_name": "Материнская плата ASRock H670 PG RIPTIDE",
+      "expected_sku": "p1:57514",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/H670%20PG%20Riptide.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Manual layout and fan connector pinouts. The 8-pin primary input explicitly accepts four pins. The second 4-pin input is optional. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/H670%20PG%20Riptide.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Manual layout and fan connector pinouts. The 8-pin primary input explicitly accepts four pins. The second 4-pin input is optional. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A', '4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/H670%20PG%20Riptide.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Manual layout and fan connector pinouts. The 8-pin primary input explicitly accepts four pins. The second 4-pin input is optional. rear_connector: False."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. memory_type: DDR4."
+        },
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel H670",
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. chipset: Intel H670."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. form_factor: ATX."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. max_memory_gb: 128."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. memory_slots: 4."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. m2_slots: 3."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. internal_usb_headers: ['1 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2260/2280 PCIe 4.0 x4",
+            "M2_2: 2242/2260/2280 PCIe 4.0 x4",
+            "M2_3: 2260/2280/22110 SATA3 or PCIe 4.0 x4"
+          ],
+          "source_url": "https://pg.asrock.com/MB/Intel/H670%20PG%20Riptide/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H670 PG RIPTIDE, Exact model online specification, layout, slots, storage, memory, lighting and internal connector sections. m2_interfaces: ['M2_1: 2260/2280 PCIe 4.0 x4', 'M2_2: 2242/2260/2280 PCIe 4.0 x4', 'M2_3: 2260/2280/22110 SATA3 or PCIe 4.0 x4']."
+        }
+      }
+    },
+    {
+      "product_id": 23610,
+      "expected_article": "B850M-X R2.0",
+      "expected_name": "Материнская плата ASRock B850M-X R2.0",
+      "expected_sku": "p1:88950460",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X%20R2.0.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X R2.0, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3/PUMP 4-pin PWM DC 3 A",
+            "1 x AIO_PUMP 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X%20R2.0.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X R2.0, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '3 x CHA_FAN1~3/PUMP 4-pin PWM DC 3 A', '1 x AIO_PUMP 4-pin PWM DC 3 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X%20R2.0.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X R2.0, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X%20R2.0.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X R2.0, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B850M-X%20R2.0.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X R2.0, Onboard connector pinouts, specifications and exact board layout. ATX12V1 accepts a four-pin connection. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2280 PCIe 5.0 x4 (Ryzen 9000/7000) or PCIe 4.0 x4 (Ryzen 8000 Phoenix 1/2)",
+            "M2_2: 2260/2280 PCIe 4.0 x4; CPU-dependent lane availability per manufacturer"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M-X%20R2.0.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B850M-X R2.0, Storage specifications and SSD installation chapters. m2_interfaces: ['M2_1: 2280 PCIe 5.0 x4 (Ryzen 9000/7000) or PCIe 4.0 x4 (Ryzen 8000 Phoenix 1/2)', 'M2_2: 2260/2280 PCIe 4.0 x4; CPU-dependent lane availability per manufacturer']."
+        }
+      }
+    }
+  ]
+}

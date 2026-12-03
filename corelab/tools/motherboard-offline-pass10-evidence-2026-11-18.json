@@ -1,0 +1,607 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 789,
+      "expected_article": "B760M PRO RS/D4",
+      "expected_name": "Материнская плата ASRock B760M PRO RS/D4",
+      "expected_sku": "p1:59058",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS/D4, Non-WiFi board layout, common specifications, fan pinouts and M.2 installation sections. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS/D4, Non-WiFi board layout, common specifications, fan pinouts and M.2 installation sections. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A', '4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS/D4, Non-WiFi board layout, common specifications, fan pinouts and M.2 installation sections. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS/D4, Non-WiFi board layout, common specifications, fan pinouts and M.2 installation sections. rear_connector: False."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2242/2260/2280 PCIe 4.0 x4",
+            "M2_2: 2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS/D4, Non-WiFi board layout, common specifications, fan pinouts and M.2 installation sections. m2_interfaces: ['M2_1: 2242/2260/2280 PCIe 4.0 x4', 'M2_2: 2280 PCIe 4.0 x4']."
+        }
+      }
+    },
+    {
+      "product_id": 3606,
+      "expected_article": "B760 PRO RS/D4",
+      "expected_name": "Материнская плата ASRock B760 PRO RS/D4",
+      "expected_sku": "p1:59527",
+      "properties": {
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. memory_type: DDR4."
+        },
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. socket: LGA1700."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. form_factor: ATX."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. max_memory_gb: 128."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. m2_slots: 3."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2260/2280 PCIe 4.0 x4",
+            "M2_2: 2260/2280 PCIe 4.0 x2",
+            "M2_3: 2260/2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. m2_interfaces: ['M2_1: 2260/2280 PCIe 4.0 x4', 'M2_2: 2260/2280 PCIe 4.0 x2', 'M2_3: 2260/2280 PCIe 4.0 x4']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "5 x CHA_FAN1~5/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A', '5 x CHA_FAN1~5/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "2 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. lighting_headers: ['2 x 3-pin 5V ARGB', '2 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B760%20Pro%20RSD4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 PRO RS/D4, Full manual explicitly covers B760 Pro RS/D4 and WiFi, with separate layout pages for each. These values come from the shared specifications and corresponding non-WiFi layout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 3639,
+      "expected_article": "B760M PRO RS",
+      "expected_name": "Материнская плата ASRock B760M PRO RS",
+      "expected_sku": "p1:60676",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS, Exact DDR5 model layout, specifications and SSD installation chapters. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS, Exact DDR5 model layout, specifications and SSD installation chapters. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A', '4 x CHA_FAN1~4/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS, Exact DDR5 model layout, specifications and SSD installation chapters. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS, Exact DDR5 model layout, specifications and SSD installation chapters. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS, Exact DDR5 model layout, specifications and SSD installation chapters. rear_connector: False."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS, Exact DDR5 model layout, specifications and SSD installation chapters. max_memory_gb: 128."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2242/2260/2280 PCIe 4.0 x4",
+            "M2_2: 2280 PCIe 4.0 x4",
+            "M2_3: 2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PRO RS, Exact DDR5 model layout, specifications and SSD installation chapters. m2_interfaces: ['M2_1: 2242/2260/2280 PCIe 4.0 x4', 'M2_2: 2280 PCIe 4.0 x4', 'M2_3: 2280 PCIe 4.0 x4']."
+        }
+      }
+    },
+    {
+      "product_id": 18426,
+      "expected_article": "H610M-H2/M.2",
+      "expected_name": "Материнская плата ASRock H610M-H2/M.2 DDR4",
+      "expected_sku": "p1:88932143",
+      "properties": {
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2242/2260/2280 PCIe 3.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. m2_interfaces: ['M2_1: 2242/2260/2280 PCIe 3.0 x4']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CHA_FAN1/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CHA_FAN1/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. lighting_headers: ['none']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/H610M-H2M.2.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H610M-H2/M.2, Exact H610M-H2/M.2 DDR4 manual, memory, connector, storage and layout sections. The complete connector inventory lacks an RGB or ARGB header. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 19756,
+      "expected_article": "B860M-X WIFI",
+      "expected_name": "Материнская плата ASRock B860M-X WIFI",
+      "expected_sku": "p1:88934286",
+      "properties": {
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. memory_type: DDR5."
+        },
+        "motherboard_socket": {
+          "value": "LGA1851",
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. socket: LGA1851."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B860",
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. chipset: Intel B860."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. form_factor: Micro-ATX."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. m2_slots: 2."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2260/2280 PCIe 5.0 x4",
+            "M2_2: 2230/2242/2260/2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. m2_interfaces: ['M2_1: 2260/2280 PCIe 5.0 x4', 'M2_2: 2230/2242/2260/2280 PCIe 4.0 x4']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "2 x CHA_FAN1~2 4-pin PWM DC 3 A",
+            "1 x AIO_PUMP 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A', '2 x CHA_FAN1~2 4-pin PWM DC 3 A', '1 x AIO_PUMP 4-pin PWM DC 3 A']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B860M-X%20WiFi.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M-X WIFI, Specifications on pages 1–5 and layout, fan and M.2 connector pinouts. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 21528,
+      "expected_article": "Q270 PRO BTC+",
+      "expected_name": "Материнская плата ASRock Q270 PRO BTC+",
+      "expected_sku": "p1:55631",
+      "properties": {
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 32,
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. max_memory_gb: 32."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 3.0 x16 (PCIE2)",
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. pcie_x16: PCIe 3.0 x16 (PCIE2)."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2260/2280 SATA3 only"
+          ],
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. m2_interfaces: ['M2_1: 2260/2280 SATA3 only']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. lighting_headers: ['none']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. rear_connector: False."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "2 x CHA_FAN1~2 4-pin PWM 1 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/Q270%20Pro%20BTC%2B.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Q270 PRO BTC+, Exact board layout, power, memory, expansion and connector sections. Complete inventory lacks RGB/ARGB. 1 A rated CPU and chassis 4-pin fan headers. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '2 x CHA_FAN1~2 4-pin PWM 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 31001,
+      "expected_article": "Z890 PRO RS WIFI WHITE",
+      "expected_name": "Материнская плата ASRock Z890 PRO RS WIFI WHITE",
+      "expected_sku": "p1:88960072",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1851",
+          "source_url": "https://download.asrock.com/Manual/Z890%20Pro%20RS%20WiFi%20White.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 PRO RS WIFI WHITE, Exact White model platform and power sections. RL-ILM variant of LGA1851, ATX12V1 accepts four pins and ATX12V2 is optional. socket: LGA1851."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/Z890%20Pro%20RS%20WiFi%20White.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 PRO RS WIFI WHITE, Exact White model platform and power sections. RL-ILM variant of LGA1851, ATX12V1 accepts four pins and ATX12V2 is optional. cpu_power_connectors: ['1 x 4-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 31353,
+      "expected_article": "X570 PRO4",
+      "expected_name": "Материнская плата ASRock X570 PRO4",
+      "expected_sku": "p1:88959961",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.asrock.com/mb/AMD/X570%20Pro4/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X570 PRO4, Exact ATX model specifications, excludes the separate AMD LED Fan USB header from chassis USB inventory. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A",
+            "3 x CHA_FAN1~3/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.asrock.com/mb/AMD/X570%20Pro4/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X570 PRO4, Exact ATX model specifications, excludes the separate AMD LED Fan USB header from chassis USB inventory. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x CPU_FAN2/PUMP 4-pin PWM DC 2 A', '3 x CHA_FAN1~3/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.asrock.com/mb/AMD/X570%20Pro4/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X570 PRO4, Exact ATX model specifications, excludes the separate AMD LED Fan USB header from chassis USB inventory. internal_usb_headers: ['1 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 3-pin 5V ARGB",
+            "2 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.asrock.com/mb/AMD/X570%20Pro4/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X570 PRO4, Exact ATX model specifications, excludes the separate AMD LED Fan USB header from chassis USB inventory. lighting_headers: ['1 x 3-pin 5V ARGB', '2 x 4-pin 12V RGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2230/2242/2260/2280/22110 PCIe 4.0 x4 with Vermeer or Matisse, PCIe 3.0 x4 on other listed CPUs",
+            "M2_3: 2230/2242/2260/2280/22110 SATA3 or PCIe 4.0 x4 with Vermeer or Matisse, PCIe 3.0 x4 on other listed CPUs; SATA M.2 disabled with Thunderbolt enabled"
+          ],
+          "source_url": "https://www.asrock.com/mb/AMD/X570%20Pro4/index.asp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X570 PRO4, Exact ATX model specifications, excludes the separate AMD LED Fan USB header from chassis USB inventory. m2_interfaces: ['M2_1: 2230/2242/2260/2280/22110 PCIe 4.0 x4 with Vermeer or Matisse, PCIe 3.0 x4 on other listed CPUs', 'M2_3: 2230/2242/2260/2280/22110 SATA3 or PCIe 4.0 x4 with Vermeer or Matisse, PCIe 3.0 x4 on other listed CPUs; SATA M.2 disabled with Thunderbolt enabled']."
+        }
+      }
+    }
+  ]
+}

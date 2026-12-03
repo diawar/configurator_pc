@@ -1,0 +1,935 @@
+{
+  "name": "catalog-compatibility-evidence-2026-11-27-batch8",
+  "organization_id": 1,
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 281,
+      "name": "Оперативная память для ноутбука DDR4 2666/16Gb Geil SO-DIMM, GS416GB2666C19S",
+      "sku": "p1:49024",
+      "article": "GS416GB2666C19S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-16gb-ddr4-pc21300-2666mhz-geil-oem-gs416gb2666c19s/",
+          "evidence": "GS416GB2666C19S, one OEM SO-DIMM. DDR4-2666, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-16gb-ddr4-pc21300-2666mhz-geil-oem-gs416gb2666c19s/",
+          "evidence": "GS416GB2666C19S, one OEM SO-DIMM. DDR4-2666, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-16gb-ddr4-pc21300-2666mhz-geil-oem-gs416gb2666c19s/",
+          "evidence": "GS416GB2666C19S, one OEM SO-DIMM. DDR4-2666, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 2666,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-16gb-ddr4-pc21300-2666mhz-geil-oem-gs416gb2666c19s/",
+          "evidence": "GS416GB2666C19S, one OEM SO-DIMM. DDR4-2666, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-16gb-ddr4-pc21300-2666mhz-geil-oem-gs416gb2666c19s/",
+          "evidence": "GS416GB2666C19S, one OEM SO-DIMM. DDR4-2666, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 1589,
+      "name": "Оперативная память для ноутбука DDR4 3200/8Gb Geil SO-DIMM, GS48GB3200C22S",
+      "sku": "p1:88914848",
+      "article": "GS48GB3200C22S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr4-pc25600-3200mhz-geil-oem-gs48gb3200c22s/",
+          "evidence": "GS48GB3200C22S, one OEM SO-DIMM. DDR4-3200, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr4-pc25600-3200mhz-geil-oem-gs48gb3200c22s/",
+          "evidence": "GS48GB3200C22S, one OEM SO-DIMM. DDR4-3200, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr4-pc25600-3200mhz-geil-oem-gs48gb3200c22s/",
+          "evidence": "GS48GB3200C22S, one OEM SO-DIMM. DDR4-3200, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr4-pc25600-3200mhz-geil-oem-gs48gb3200c22s/",
+          "evidence": "GS48GB3200C22S, one OEM SO-DIMM. DDR4-3200, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr4-pc25600-3200mhz-geil-oem-gs48gb3200c22s/",
+          "evidence": "GS48GB3200C22S, one OEM SO-DIMM. DDR4-3200, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 12222,
+      "name": "Оперативная память для ноутбука DDR5 4800/8Gb Geil SO-DIMM, GS58GB4800C40S",
+      "sku": "p1:88932207",
+      "article": "GS58GB4800C40S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr5-38400-4800mhz-geil-oem-gs58gb4800c40s/",
+          "evidence": "GS58GB4800C40S, one OEM SO-DIMM. DDR5-4800, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr5-38400-4800mhz-geil-oem-gs58gb4800c40s/",
+          "evidence": "GS58GB4800C40S, one OEM SO-DIMM. DDR5-4800, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr5-38400-4800mhz-geil-oem-gs58gb4800c40s/",
+          "evidence": "GS58GB4800C40S, one OEM SO-DIMM. DDR5-4800, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 4800,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr5-38400-4800mhz-geil-oem-gs58gb4800c40s/",
+          "evidence": "GS58GB4800C40S, one OEM SO-DIMM. DDR5-4800, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/so-dimm-8gb-ddr5-38400-4800mhz-geil-oem-gs58gb4800c40s/",
+          "evidence": "GS58GB4800C40S, one OEM SO-DIMM. DDR5-4800, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 19982,
+      "name": "Оперативная память DDR4 3200/8Gb Hiksemi Future, HSC408U32C2",
+      "sku": "p1:88947527",
+      "article": "HSC408U32C2",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/ddr-4-dimm-8-gb-3200-mhz-hiksemi-future-box-hsc408u32c2/",
+          "evidence": "HSC408U32C2 is the single 8 GB DIMM. The regional Hiksemi page independently specifies DDR4 U-DIMM and 3200 MT/s. DDR4-3200, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/ddr-4-dimm-8-gb-3200-mhz-hiksemi-future-box-hsc408u32c2/",
+          "evidence": "HSC408U32C2 is the single 8 GB DIMM. The regional Hiksemi page independently specifies DDR4 U-DIMM and 3200 MT/s. DDR4-3200, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20582,
+      "name": "Оперативная память DDR4 3200/16Gb Geil Orion, GN416GB3200C22S OEM",
+      "sku": "p1:54071",
+      "article": "GN416GB3200C22S OEM",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/ddr-4-dimm-16-gb-3200-mhz-geil-oem-gn416gb3200c22s/",
+          "evidence": "The listing specifies GN416GB3200C22S and OEM packaging, corresponding to the catalog article with OEM appended. Single desktop DIMM. DDR4-3200, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Белый Ветер, exact product specifications",
+          "url": "https://shop.kz/offer/ddr-4-dimm-16-gb-3200-mhz-geil-oem-gn416gb3200c22s/",
+          "evidence": "The listing specifies GN416GB3200C22S and OEM packaging, corresponding to the catalog article with OEM appended. Single desktop DIMM. DDR4-3200, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 9667,
+      "name": "Оперативная память для ноутбука DDR4 3200/8Gb KingBank KDUN SO-DIMM, K5.01.FN049C4001",
+      "sku": "p1:88945805",
+      "article": "K5.01.FN049C4001",
+      "manufacturer": "KingBank",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049C4001 at 8 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049C4001 at 8 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049C4001 at 8 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049C4001 at 8 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049C4001 at 8 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        }
+      }
+    },
+    {
+      "id": 5956,
+      "name": "Оперативная память для ноутбука DDR4 3200/16Gb KingBank KDUN SO-DIMM, K5.01.FN049D4001",
+      "sku": "p1:88945462",
+      "article": "K5.01.FN049D4001",
+      "manufacturer": "KingBank",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049D4001 at 16 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049D4001 at 16 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049D4001 at 16 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049D4001 at 16 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "KingBank KDSN DDR4 SO-DIMM series ordering table",
+          "url": "https://www.kingbank.com/MemoryProduct/1266.html",
+          "evidence": "Ordering table shows exact P/N K5.01.FN049D4001 at 16 GB and 3200 MT/s CL22. Listed capacities are individual SO-DIMM modules, regardless of IC vendor.",
+          "source_kind": "manufacturer_site"
+        }
+      }
+    },
+    {
+      "id": 23492,
+      "name": "Оперативная память для ноутбука DDR4 3200/8Gb Geil SO-DIMM, GS48GB3200C22SC",
+      "sku": "p1:88914847",
+      "article": "GS48GB3200C22SC",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "GeIL DDR4 SO-DIMM product datasheet",
+          "url": "https://cdn.iceshop.nl/objects/mmo_108185452_1673963807_6215_19282.pdf",
+          "evidence": "Single Channel ordering table lists GS48GB3200C22SC at DDR4-3200, 8 GB, 1.2 V, 22-22-22-52.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "GeIL DDR4 SO-DIMM product datasheet",
+          "url": "https://cdn.iceshop.nl/objects/mmo_108185452_1673963807_6215_19282.pdf",
+          "evidence": "Single Channel ordering table lists GS48GB3200C22SC at DDR4-3200, 8 GB, 1.2 V, 22-22-22-52.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "GeIL DDR4 SO-DIMM product datasheet",
+          "url": "https://cdn.iceshop.nl/objects/mmo_108185452_1673963807_6215_19282.pdf",
+          "evidence": "Single Channel ordering table lists GS48GB3200C22SC at DDR4-3200, 8 GB, 1.2 V, 22-22-22-52.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "GeIL DDR4 SO-DIMM product datasheet",
+          "url": "https://cdn.iceshop.nl/objects/mmo_108185452_1673963807_6215_19282.pdf",
+          "evidence": "Single Channel ordering table lists GS48GB3200C22SC at DDR4-3200, 8 GB, 1.2 V, 22-22-22-52.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "GeIL DDR4 SO-DIMM product datasheet",
+          "url": "https://cdn.iceshop.nl/objects/mmo_108185452_1673963807_6215_19282.pdf",
+          "evidence": "Single Channel ordering table lists GS48GB3200C22SC at DDR4-3200, 8 GB, 1.2 V, 22-22-22-52.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 17148,
+      "name": "Корпус Apex APEX-V03 RGB 400W Black",
+      "sku": "p1:47898",
+      "article": "APEX-V03",
+      "manufacturer": "Apex",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/49768/",
+          "evidence": "Exact APEX-V03 RGB 400 W table lists Micro-ATX/Mini-ITX, 300 mm GPU, 150 mm CPU cooler, 150 mm PSU, two 3.5-inch bays, one 2.5-inch bay and one front port of each USB type. Fan totals in the same table disagree.",
+          "source_kind": "retailer_site"
+        },
+        "case_gpu_max_length_mm": {
+          "before": null,
+          "value": 300,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/49768/",
+          "evidence": "Exact APEX-V03 RGB 400 W table lists Micro-ATX/Mini-ITX, 300 mm GPU, 150 mm CPU cooler, 150 mm PSU, two 3.5-inch bays, one 2.5-inch bay and one front port of each USB type. Fan totals in the same table disagree.",
+          "source_kind": "retailer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 150,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/49768/",
+          "evidence": "Exact APEX-V03 RGB 400 W table lists Micro-ATX/Mini-ITX, 300 mm GPU, 150 mm CPU cooler, 150 mm PSU, two 3.5-inch bays, one 2.5-inch bay and one front port of each USB type. Fan totals in the same table disagree.",
+          "source_kind": "retailer_site"
+        },
+        "case_psu_max_length_mm": {
+          "before": null,
+          "value": 150,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/49768/",
+          "evidence": "Exact APEX-V03 RGB 400 W table lists Micro-ATX/Mini-ITX, 300 mm GPU, 150 mm CPU cooler, 150 mm PSU, two 3.5-inch bays, one 2.5-inch bay and one front port of each USB type. Fan totals in the same table disagree.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/49768/",
+          "evidence": "Exact APEX-V03 RGB 400 W table lists Micro-ATX/Mini-ITX, 300 mm GPU, 150 mm CPU cooler, 150 mm PSU, two 3.5-inch bays, one 2.5-inch bay and one front port of each USB type. Fan totals in the same table disagree.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/49768/",
+          "evidence": "Exact APEX-V03 RGB 400 W table lists Micro-ATX/Mini-ITX, 300 mm GPU, 150 mm CPU cooler, 150 mm PSU, two 3.5-inch bays, one 2.5-inch bay and one front port of each USB type. Fan totals in the same table disagree.",
+          "source_kind": "retailer_site"
+        },
+        "case_front_usb_headers": {
+          "before": null,
+          "value": [
+            "1 x USB 2.0",
+            "1 x USB 3.0 Type-A"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/49768/",
+          "evidence": "Exact APEX-V03 RGB 400 W table lists Micro-ATX/Mini-ITX, 300 mm GPU, 150 mm CPU cooler, 150 mm PSU, two 3.5-inch bays, one 2.5-inch bay and one front port of each USB type. Fan totals in the same table disagree.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 19143,
+      "name": "Корпус Smart SX-C5838 450W Black",
+      "sku": "p1:45832",
+      "article": "SX-C5838",
+      "manufacturer": "Smart",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/72754/",
+          "evidence": "Exact SX-C5838 450 W bundle table lists Micro-ATX/Mini-ITX, 320 mm GPU clearance, 140 mm cooler height, four 3.5-inch and two 2.5-inch bays, and two USB 2.0 ports.",
+          "source_kind": "retailer_site"
+        },
+        "case_gpu_max_length_mm": {
+          "before": null,
+          "value": 320,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/72754/",
+          "evidence": "Exact SX-C5838 450 W bundle table lists Micro-ATX/Mini-ITX, 320 mm GPU clearance, 140 mm cooler height, four 3.5-inch and two 2.5-inch bays, and two USB 2.0 ports.",
+          "source_kind": "retailer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 140,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/72754/",
+          "evidence": "Exact SX-C5838 450 W bundle table lists Micro-ATX/Mini-ITX, 320 mm GPU clearance, 140 mm cooler height, four 3.5-inch and two 2.5-inch bays, and two USB 2.0 ports.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 4,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/72754/",
+          "evidence": "Exact SX-C5838 450 W bundle table lists Micro-ATX/Mini-ITX, 320 mm GPU clearance, 140 mm cooler height, four 3.5-inch and two 2.5-inch bays, and two USB 2.0 ports.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/72754/",
+          "evidence": "Exact SX-C5838 450 W bundle table lists Micro-ATX/Mini-ITX, 320 mm GPU clearance, 140 mm cooler height, four 3.5-inch and two 2.5-inch bays, and two USB 2.0 ports.",
+          "source_kind": "retailer_site"
+        },
+        "case_front_usb_headers": {
+          "before": null,
+          "value": [
+            "2 x USB 2.0"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/72754/",
+          "evidence": "Exact SX-C5838 450 W bundle table lists Micro-ATX/Mini-ITX, 320 mm GPU clearance, 140 mm cooler height, four 3.5-inch and two 2.5-inch bays, and two USB 2.0 ports.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 28241,
+      "name": "Корпус AOC CG399MB 3F Black, AOC-CG399M-BF3V1R0T3-G",
+      "sku": "p1:88953497",
+      "article": "AOC-CG399M-BF3V1R0T3-G",
+      "manufacturer": "AOC",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/77763/",
+          "evidence": "Exact CG399MB 3F table explicitly identifies Micro-ATX/Mini-ITX, ATX PSU, 160 mm CPU cooler, one internal 3.5-inch bay and two internal 2.5-inch bays. GPU clearance held for variant confirmation.",
+          "source_kind": "retailer_site"
+        },
+        "case_psu_form_factor": {
+          "before": null,
+          "value": [
+            "ATX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/77763/",
+          "evidence": "Exact CG399MB 3F table explicitly identifies Micro-ATX/Mini-ITX, ATX PSU, 160 mm CPU cooler, one internal 3.5-inch bay and two internal 2.5-inch bays. GPU clearance held for variant confirmation.",
+          "source_kind": "retailer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 160,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/77763/",
+          "evidence": "Exact CG399MB 3F table explicitly identifies Micro-ATX/Mini-ITX, ATX PSU, 160 mm CPU cooler, one internal 3.5-inch bay and two internal 2.5-inch bays. GPU clearance held for variant confirmation.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/77763/",
+          "evidence": "Exact CG399MB 3F table explicitly identifies Micro-ATX/Mini-ITX, ATX PSU, 160 mm CPU cooler, one internal 3.5-inch bay and two internal 2.5-inch bays. GPU clearance held for variant confirmation.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/77763/",
+          "evidence": "Exact CG399MB 3F table explicitly identifies Micro-ATX/Mini-ITX, ATX PSU, 160 mm CPU cooler, one internal 3.5-inch bay and two internal 2.5-inch bays. GPU clearance held for variant confirmation.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 28255,
+      "name": "Корпус AOC CB104B Black, AOC-CB104-BEV1B-G",
+      "sku": "p1:88953485",
+      "article": "AOC-CB104-BEV1B-G",
+      "manufacturer": "AOC",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 140,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/77758/",
+          "evidence": "Exact CB104B table lists a 140 mm CPU cooler limit, consistent with a 173 mm external width. Fan bundle description differs from a previous source, requiring revision verification.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 24689,
+      "name": "Корпус Huntkey Alpha Pro Black",
+      "sku": "p1:88949237",
+      "article": "Alpha Pro",
+      "manufacturer": "HuntKey",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "ATX",
+            "E-ATX",
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/75414/",
+          "evidence": "Exact Huntkey Alpha Pro Black table lists ATX/E-ATX/Micro-ATX/Mini-ITX, ATX PSU, 450 mm GPU, 190 mm CPU cooler, four 3.5-inch and two 2.5-inch bays, and 2 USB 2.0, 2 USB 3.x and 1 USB-C. Fan totals and listed positions do not agree.",
+          "source_kind": "retailer_site"
+        },
+        "case_psu_form_factor": {
+          "before": null,
+          "value": [
+            "ATX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/75414/",
+          "evidence": "Exact Huntkey Alpha Pro Black table lists ATX/E-ATX/Micro-ATX/Mini-ITX, ATX PSU, 450 mm GPU, 190 mm CPU cooler, four 3.5-inch and two 2.5-inch bays, and 2 USB 2.0, 2 USB 3.x and 1 USB-C. Fan totals and listed positions do not agree.",
+          "source_kind": "retailer_site"
+        },
+        "case_gpu_max_length_mm": {
+          "before": null,
+          "value": 450,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/75414/",
+          "evidence": "Exact Huntkey Alpha Pro Black table lists ATX/E-ATX/Micro-ATX/Mini-ITX, ATX PSU, 450 mm GPU, 190 mm CPU cooler, four 3.5-inch and two 2.5-inch bays, and 2 USB 2.0, 2 USB 3.x and 1 USB-C. Fan totals and listed positions do not agree.",
+          "source_kind": "retailer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 190,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/75414/",
+          "evidence": "Exact Huntkey Alpha Pro Black table lists ATX/E-ATX/Micro-ATX/Mini-ITX, ATX PSU, 450 mm GPU, 190 mm CPU cooler, four 3.5-inch and two 2.5-inch bays, and 2 USB 2.0, 2 USB 3.x and 1 USB-C. Fan totals and listed positions do not agree.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 4,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/75414/",
+          "evidence": "Exact Huntkey Alpha Pro Black table lists ATX/E-ATX/Micro-ATX/Mini-ITX, ATX PSU, 450 mm GPU, 190 mm CPU cooler, four 3.5-inch and two 2.5-inch bays, and 2 USB 2.0, 2 USB 3.x and 1 USB-C. Fan totals and listed positions do not agree.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/75414/",
+          "evidence": "Exact Huntkey Alpha Pro Black table lists ATX/E-ATX/Micro-ATX/Mini-ITX, ATX PSU, 450 mm GPU, 190 mm CPU cooler, four 3.5-inch and two 2.5-inch bays, and 2 USB 2.0, 2 USB 3.x and 1 USB-C. Fan totals and listed positions do not agree.",
+          "source_kind": "retailer_site"
+        },
+        "case_front_usb_headers": {
+          "before": null,
+          "value": [
+            "2 x USB 2.0",
+            "2 x USB 3.0 Type-A",
+            "1 x USB Type-C"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/75414/",
+          "evidence": "Exact Huntkey Alpha Pro Black table lists ATX/E-ATX/Micro-ATX/Mini-ITX, ATX PSU, 450 mm GPU, 190 mm CPU cooler, four 3.5-inch and two 2.5-inch bays, and 2 USB 2.0, 2 USB 3.x and 1 USB-C. Fan totals and listed positions do not agree.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 26940,
+      "name": "Корпус Chieftec Uni BS-10B-300-FOB 300W Black",
+      "sku": "p1:88918518",
+      "article": "BS-10B-300-FOB",
+      "manufacturer": "Chieftec",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "Chieftec BS-10B-300 series datasheet and exact FOB variant",
+          "url": "https://cdn21vek.by/img/galleries/8365/449/bs10b300300w_chieftec_64d3bba747c3b.pdf",
+          "evidence": "Chieftec lists 244 × 220 mm mATX board size, 120 mm CPU cooler, 250 mm graphics card, Mini-ITX/mATX, TFX, and 1 × 3.5-inch / up to 2 × 2.5-inch. Exact 300 W FOB listing at https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/45834/ confirms the same geometry, form factors and bays. The 220 mm board dimension is corroborated at https://www.toppc.lt/c/28-korpusai/1026392-chieftec-obudowa-chieftec-uni-bs-10b-300-fob.",
+          "source_kind": "manufacturer_document"
+        },
+        "case_microatx_max_board_width_mm": {
+          "before": null,
+          "value": 220,
+          "source_title": "Chieftec BS-10B-300 series datasheet and exact FOB variant",
+          "url": "https://cdn21vek.by/img/galleries/8365/449/bs10b300300w_chieftec_64d3bba747c3b.pdf",
+          "evidence": "Chieftec lists 244 × 220 mm mATX board size, 120 mm CPU cooler, 250 mm graphics card, Mini-ITX/mATX, TFX, and 1 × 3.5-inch / up to 2 × 2.5-inch. Exact 300 W FOB listing at https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/45834/ confirms the same geometry, form factors and bays. The 220 mm board dimension is corroborated at https://www.toppc.lt/c/28-korpusai/1026392-chieftec-obudowa-chieftec-uni-bs-10b-300-fob.",
+          "source_kind": "manufacturer_document"
+        },
+        "case_gpu_max_length_mm": {
+          "before": null,
+          "value": 250,
+          "source_title": "Chieftec BS-10B-300 series datasheet and exact FOB variant",
+          "url": "https://cdn21vek.by/img/galleries/8365/449/bs10b300300w_chieftec_64d3bba747c3b.pdf",
+          "evidence": "Chieftec lists 244 × 220 mm mATX board size, 120 mm CPU cooler, 250 mm graphics card, Mini-ITX/mATX, TFX, and 1 × 3.5-inch / up to 2 × 2.5-inch. Exact 300 W FOB listing at https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/45834/ confirms the same geometry, form factors and bays. The 220 mm board dimension is corroborated at https://www.toppc.lt/c/28-korpusai/1026392-chieftec-obudowa-chieftec-uni-bs-10b-300-fob.",
+          "source_kind": "manufacturer_document"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 120,
+          "source_title": "Chieftec BS-10B-300 series datasheet and exact FOB variant",
+          "url": "https://cdn21vek.by/img/galleries/8365/449/bs10b300300w_chieftec_64d3bba747c3b.pdf",
+          "evidence": "Chieftec lists 244 × 220 mm mATX board size, 120 mm CPU cooler, 250 mm graphics card, Mini-ITX/mATX, TFX, and 1 × 3.5-inch / up to 2 × 2.5-inch. Exact 300 W FOB listing at https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/45834/ confirms the same geometry, form factors and bays. The 220 mm board dimension is corroborated at https://www.toppc.lt/c/28-korpusai/1026392-chieftec-obudowa-chieftec-uni-bs-10b-300-fob.",
+          "source_kind": "manufacturer_document"
+        },
+        "case_psu_form_factor": {
+          "before": null,
+          "value": [
+            "TFX"
+          ],
+          "source_title": "Chieftec BS-10B-300 series datasheet and exact FOB variant",
+          "url": "https://cdn21vek.by/img/galleries/8365/449/bs10b300300w_chieftec_64d3bba747c3b.pdf",
+          "evidence": "Chieftec lists 244 × 220 mm mATX board size, 120 mm CPU cooler, 250 mm graphics card, Mini-ITX/mATX, TFX, and 1 × 3.5-inch / up to 2 × 2.5-inch. Exact 300 W FOB listing at https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/45834/ confirms the same geometry, form factors and bays. The 220 mm board dimension is corroborated at https://www.toppc.lt/c/28-korpusai/1026392-chieftec-obudowa-chieftec-uni-bs-10b-300-fob.",
+          "source_kind": "manufacturer_document"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 1,
+          "source_title": "Chieftec BS-10B-300 series datasheet and exact FOB variant",
+          "url": "https://cdn21vek.by/img/galleries/8365/449/bs10b300300w_chieftec_64d3bba747c3b.pdf",
+          "evidence": "Chieftec lists 244 × 220 mm mATX board size, 120 mm CPU cooler, 250 mm graphics card, Mini-ITX/mATX, TFX, and 1 × 3.5-inch / up to 2 × 2.5-inch. Exact 300 W FOB listing at https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/45834/ confirms the same geometry, form factors and bays. The 220 mm board dimension is corroborated at https://www.toppc.lt/c/28-korpusai/1026392-chieftec-obudowa-chieftec-uni-bs-10b-300-fob.",
+          "source_kind": "manufacturer_document"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 2,
+          "source_title": "Chieftec BS-10B-300 series datasheet and exact FOB variant",
+          "url": "https://cdn21vek.by/img/galleries/8365/449/bs10b300300w_chieftec_64d3bba747c3b.pdf",
+          "evidence": "Chieftec lists 244 × 220 mm mATX board size, 120 mm CPU cooler, 250 mm graphics card, Mini-ITX/mATX, TFX, and 1 × 3.5-inch / up to 2 × 2.5-inch. Exact 300 W FOB listing at https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/45834/ confirms the same geometry, form factors and bays. The 220 mm board dimension is corroborated at https://www.toppc.lt/c/28-korpusai/1026392-chieftec-obudowa-chieftec-uni-bs-10b-300-fob.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 16091,
+      "name": "Серверный корпус Exegate Pro 2U660-HS12 EX292490RUS Black",
+      "sku": "p1:88948747",
+      "article": "EX292490RUS",
+      "manufacturer": "Exegate",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "Mini-ITX",
+            "Mini-DTX",
+            "Micro-ATX",
+            "ATX",
+            "SSI CEB",
+            "E-ATX",
+            "SSI EEB"
+          ],
+          "source_title": "ExeGate Pro 2U660-HS12, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex292490.html",
+          "evidence": "Exact chassis EX292490 without PSU. Specification lists CPU clearance 65 mm, 250 mm PSU length, PSU types 1U or 2U, Mini-ITX/Mini-DTX/Micro-ATX/ATX/SSI CEB/E-ATX/SSI EEB. Twelve shared 3.5/2.5-inch hot-swap bays plus one dedicated internal 2.5-inch bay. One free 80 mm middle mount in addition to three installed.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 65,
+          "source_title": "ExeGate Pro 2U660-HS12, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex292490.html",
+          "evidence": "Exact chassis EX292490 without PSU. Specification lists CPU clearance 65 mm, 250 mm PSU length, PSU types 1U or 2U, Mini-ITX/Mini-DTX/Micro-ATX/ATX/SSI CEB/E-ATX/SSI EEB. Twelve shared 3.5/2.5-inch hot-swap bays plus one dedicated internal 2.5-inch bay. One free 80 mm middle mount in addition to three installed.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_psu_max_length_mm": {
+          "before": null,
+          "value": 250,
+          "source_title": "ExeGate Pro 2U660-HS12, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex292490.html",
+          "evidence": "Exact chassis EX292490 without PSU. Specification lists CPU clearance 65 mm, 250 mm PSU length, PSU types 1U or 2U, Mini-ITX/Mini-DTX/Micro-ATX/ATX/SSI CEB/E-ATX/SSI EEB. Twelve shared 3.5/2.5-inch hot-swap bays plus one dedicated internal 2.5-inch bay. One free 80 mm middle mount in addition to three installed.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_psu_form_factor": {
+          "before": null,
+          "value": [
+            "1U",
+            "2U"
+          ],
+          "source_title": "ExeGate Pro 2U660-HS12, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex292490.html",
+          "evidence": "Exact chassis EX292490 without PSU. Specification lists CPU clearance 65 mm, 250 mm PSU length, PSU types 1U or 2U, Mini-ITX/Mini-DTX/Micro-ATX/ATX/SSI CEB/E-ATX/SSI EEB. Twelve shared 3.5/2.5-inch hot-swap bays plus one dedicated internal 2.5-inch bay. One free 80 mm middle mount in addition to three installed.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 12,
+          "source_title": "ExeGate Pro 2U660-HS12, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex292490.html",
+          "evidence": "Exact chassis EX292490 without PSU. Specification lists CPU clearance 65 mm, 250 mm PSU length, PSU types 1U or 2U, Mini-ITX/Mini-DTX/Micro-ATX/ATX/SSI CEB/E-ATX/SSI EEB. Twelve shared 3.5/2.5-inch hot-swap bays plus one dedicated internal 2.5-inch bay. One free 80 mm middle mount in addition to three installed.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 13,
+          "source_title": "ExeGate Pro 2U660-HS12, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex292490.html",
+          "evidence": "Exact chassis EX292490 without PSU. Specification lists CPU clearance 65 mm, 250 mm PSU length, PSU types 1U or 2U, Mini-ITX/Mini-DTX/Micro-ATX/ATX/SSI CEB/E-ATX/SSI EEB. Twelve shared 3.5/2.5-inch hot-swap bays plus one dedicated internal 2.5-inch bay. One free 80 mm middle mount in addition to three installed.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_shared_25_35": {
+          "before": null,
+          "value": 12,
+          "source_title": "ExeGate Pro 2U660-HS12, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex292490.html",
+          "evidence": "Exact chassis EX292490 without PSU. Specification lists CPU clearance 65 mm, 250 mm PSU length, PSU types 1U or 2U, Mini-ITX/Mini-DTX/Micro-ATX/ATX/SSI CEB/E-ATX/SSI EEB. Twelve shared 3.5/2.5-inch hot-swap bays plus one dedicated internal 2.5-inch bay. One free 80 mm middle mount in addition to three installed.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_fan_mounts": {
+          "before": null,
+          "value": [
+            "Middle: 1 x 80 mm"
+          ],
+          "source_title": "ExeGate Pro 2U660-HS12, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex292490.html",
+          "evidence": "Exact chassis EX292490 without PSU. Specification lists CPU clearance 65 mm, 250 mm PSU length, PSU types 1U or 2U, Mini-ITX/Mini-DTX/Micro-ATX/ATX/SSI CEB/E-ATX/SSI EEB. Twelve shared 3.5/2.5-inch hot-swap bays plus one dedicated internal 2.5-inch bay. One free 80 mm middle mount in addition to three installed.",
+          "source_kind": "manufacturer_site"
+        }
+      }
+    },
+    {
+      "id": 17092,
+      "name": "Корпус серверный 19 Exegate Pro 2U650-05 2U 500W Black, EX298470RUS",
+      "sku": "p1:88942575",
+      "article": "EX298470RUS",
+      "manufacturer": "Exegate",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "Mini-ITX",
+            "Mini-DTX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_title": "ExeGate Pro 2U650-05/2U-500ADS, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex298470.html",
+          "evidence": "Exact EX298470 package with a ServerPRO-2U-500ADS. The exact table lists 65 mm CPU clearance, 2U PSU, Mini-ITX/Mini-DTX/Micro-ATX/ATX, four 3.5-inch and two 2.5-inch bays, two USB 2.0 front ports and one free 80 mm middle mount. Chassis takes low-profile expansion cards.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 65,
+          "source_title": "ExeGate Pro 2U650-05/2U-500ADS, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex298470.html",
+          "evidence": "Exact EX298470 package with a ServerPRO-2U-500ADS. The exact table lists 65 mm CPU clearance, 2U PSU, Mini-ITX/Mini-DTX/Micro-ATX/ATX, four 3.5-inch and two 2.5-inch bays, two USB 2.0 front ports and one free 80 mm middle mount. Chassis takes low-profile expansion cards.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_psu_form_factor": {
+          "before": null,
+          "value": [
+            "2U"
+          ],
+          "source_title": "ExeGate Pro 2U650-05/2U-500ADS, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex298470.html",
+          "evidence": "Exact EX298470 package with a ServerPRO-2U-500ADS. The exact table lists 65 mm CPU clearance, 2U PSU, Mini-ITX/Mini-DTX/Micro-ATX/ATX, four 3.5-inch and two 2.5-inch bays, two USB 2.0 front ports and one free 80 mm middle mount. Chassis takes low-profile expansion cards.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 4,
+          "source_title": "ExeGate Pro 2U650-05/2U-500ADS, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex298470.html",
+          "evidence": "Exact EX298470 package with a ServerPRO-2U-500ADS. The exact table lists 65 mm CPU clearance, 2U PSU, Mini-ITX/Mini-DTX/Micro-ATX/ATX, four 3.5-inch and two 2.5-inch bays, two USB 2.0 front ports and one free 80 mm middle mount. Chassis takes low-profile expansion cards.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 2,
+          "source_title": "ExeGate Pro 2U650-05/2U-500ADS, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex298470.html",
+          "evidence": "Exact EX298470 package with a ServerPRO-2U-500ADS. The exact table lists 65 mm CPU clearance, 2U PSU, Mini-ITX/Mini-DTX/Micro-ATX/ATX, four 3.5-inch and two 2.5-inch bays, two USB 2.0 front ports and one free 80 mm middle mount. Chassis takes low-profile expansion cards.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_shared_25_35": {
+          "before": null,
+          "value": 0,
+          "source_title": "ExeGate Pro 2U650-05/2U-500ADS, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex298470.html",
+          "evidence": "Exact EX298470 package with a ServerPRO-2U-500ADS. The exact table lists 65 mm CPU clearance, 2U PSU, Mini-ITX/Mini-DTX/Micro-ATX/ATX, four 3.5-inch and two 2.5-inch bays, two USB 2.0 front ports and one free 80 mm middle mount. Chassis takes low-profile expansion cards.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_front_usb_headers": {
+          "before": null,
+          "value": [
+            "2 x USB 2.0"
+          ],
+          "source_title": "ExeGate Pro 2U650-05/2U-500ADS, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex298470.html",
+          "evidence": "Exact EX298470 package with a ServerPRO-2U-500ADS. The exact table lists 65 mm CPU clearance, 2U PSU, Mini-ITX/Mini-DTX/Micro-ATX/ATX, four 3.5-inch and two 2.5-inch bays, two USB 2.0 front ports and one free 80 mm middle mount. Chassis takes low-profile expansion cards.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_fan_mounts": {
+          "before": null,
+          "value": [
+            "Middle: 1 x 80 mm"
+          ],
+          "source_title": "ExeGate Pro 2U650-05/2U-500ADS, manufacturer specification",
+          "url": "https://www.exegate.com/catalogue/rack/rackmount/2u/ex298470.html",
+          "evidence": "Exact EX298470 package with a ServerPRO-2U-500ADS. The exact table lists 65 mm CPU clearance, 2U PSU, Mini-ITX/Mini-DTX/Micro-ATX/ATX, four 3.5-inch and two 2.5-inch bays, two USB 2.0 front ports and one free 80 mm middle mount. Chassis takes low-profile expansion cards.",
+          "source_kind": "manufacturer_site"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 12612,
+      "expected_sku": "p1:88937736",
+      "expected_name": "Корпус be quiet! Pure Base 501 Airflow Window BGW75 White",
+      "expected_article": "BGW75",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 5,
+          "source_url": "https://www.bequiet.com/en/case/5325",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW75. Exact BGW75 Drives section states five installed and maximum five 2.5-inch mounting positions."
+        }
+      }
+    },
+    {
+      "product_id": 14238,
+      "expected_sku": "p1:88946502",
+      "expected_name": "Корпус Deepcool MATREXX 55 MESH V4 R-MATREXX55-BKAGA4-G-4 Black",
+      "expected_article": "R-MATREXX55-BKAGA4-G-4",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.deepcool.com/products/Cases/MATREXX55-MESH-V4-ATX-Airflow-Case/2024/18144.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-MATREXX55-BKAGA4-G-4. The exact MESH V4 SKU technical table gives 2+1, and the drive layout describes the 3 x 2.5 configuration."
+        }
+      }
+    },
+    {
+      "product_id": 17896,
+      "expected_sku": "p1:88946467",
+      "expected_name": "Корпус Ocypus Gamma C72 Gamma-C72-BKD000XX-GL Black",
+      "expected_article": "Gamma-C72-BKD000XX-GL",
+      "properties": {
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c72--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD000XX-GL. Exact no-fan black Gamma-C72-BKD000XX-GL, Technical Specifications: two 3.5-inch drive bays."
+        }
+      }
+    },
+    {
+      "product_id": 27317,
+      "expected_sku": "p1:51434",
+      "expected_name": "Корпус Gigabyte Aorus C300 Glass GB-AC300G Black",
+      "expected_article": "GB-AC300G",
+      "properties": {
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.gigabyte.com/jp/PC-Case/GB-AC300G/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GB-AC300G. GIGABYTE exact GB-AC300G official Specification, Clearance and Limits: 180 mm PSU."
+        }
+      }
+    },
+    {
+      "product_id": 15570,
+      "expected_sku": "p1:48733",
+      "expected_name": "Корпус be quiet! Pure Base 600 Window BGW21 Black",
+      "expected_article": "BGW21",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.bequiet.com/en/case/937?article=BGW21",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "BGW21. Pure Base 600 Window Black exact BGW21. Rear 120 mm is occupied. Front has two 140 mm positions with one equipped. Top has no installed fan."
+        }
+      }
+    },
+    {
+      "product_id": 22013,
+      "expected_sku": "p1:55718",
+      "expected_name": "Корпус Thermaltake Divider 500 TG ARGB CA-1T4-00M1WN-01",
+      "expected_article": "CA-1T4-00M1WN-01",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Right side: 2 x 120 mm"
+          ],
+          "source_url": "https://tw.thermaltake.com/products/divider-500-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1T4-00M1WN-01. Exact black Divider 500 TG ARGB edition CA-1T4-00M1WN-01. Factory front 3 x 120 and rear 1 x 120 occupy those areas."
+        }
+      }
+    },
+    {
+      "product_id": 24643,
+      "expected_sku": "p1:88951581",
+      "expected_name": "Корпус Ocypus Gamma C50 Gamma-C50-WHG000XX-GL White",
+      "expected_article": "Gamma-C50-WHG000XX-GL",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            "1 x USB 3.0",
+            "2 x USB 2.0/1.x"
+          ],
+          "source_url": "https://www.ocypus.com/es/specification/gabinetes/gamma-c50--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C50-WHG000XX-GL. Exact Gamma-C50-WHG000XX-GL carries one USB 3.0 and two USB 1.x Type-A front ports, supported by a standard keyed 9-pin USB 2.0 header. USB 1.x signaling is retained here to distinguish the port specification from the header."
+        }
+      }
+    }
+  ]
+}

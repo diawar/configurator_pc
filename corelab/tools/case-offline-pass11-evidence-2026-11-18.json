@@ -1,0 +1,372 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 4363,
+      "expected_sku": "p1:88923820",
+      "expected_name": "Корпус Thermaltake Versa H18 CA-1J4-00S1WN-00 Black",
+      "expected_article": "CA-1J4-00S1WN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/versa-h18",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1J4-00S1WN-00. Exact Versa H18 Window CA-1J4-00S1WN-00 motherboard support table."
+        }
+      }
+    },
+    {
+      "product_id": 16263,
+      "expected_sku": "p1:59717",
+      "expected_name": "Корпус Thermaltake Divider 370 TG ARGB CA-1S4-00M1WN-00 Black",
+      "expected_article": "CA-1S4-00M1WN-00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/thermaltake-divider-370-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1S4-00M1WN-00. Exact Divider 370 TG ARGB supports Mini-ITX, Micro-ATX, ATX, and E-ATX up to 12 by 13 inches."
+        }
+      }
+    },
+    {
+      "product_id": 24556,
+      "expected_sku": "p1:53567",
+      "expected_name": "Корпус Thermaltake Divider 300 TG CA-1S2-00M1WN-00 Black",
+      "expected_article": "CA-1S2-00M1WN-00",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://expo.thermaltake.com/2021june/images/expo_dm/chassis_dm.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1S2-00M1WN-00. Exact Divider 300 TG CA-1S2-00M1WN-00 lists a standard PS2 ATX PSU."
+        }
+      }
+    },
+    {
+      "product_id": 17010,
+      "expected_sku": "p1:88943201",
+      "expected_name": "Корпус Thermaltake S370 WS CA-11J-00M1WN-00 Black",
+      "expected_article": "CA-11J-00M1WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm CT120 PWM; Rear: 1 x 120 mm CT120 PWM",
+          "source_url": "https://thermaltake.com/products/s370-ws-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11J-00M1WN-00. Exact S370 WS black SKU, front and rear mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/s370-ws-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11J-00M1WN-00. Exact S370 WS black SKU, front and rear mounts occupied. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/s370-ws-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/cdb6cad08172d582/pc-case-thermaltake-s370-ws-ca-11j-00m1wn-00-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:45.704275+00:00"
+          },
+          "evidence": "CA-11J-00M1WN-00. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 12416,
+      "expected_sku": "p1:88943238",
+      "expected_name": "Корпус Thermaltake View 390 TG CA-11F-00M6WN-01 White",
+      "expected_article": "CA-11F-00M6WN-01",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Rear: 2 x 120 mm CT120 PWM",
+          "source_url": "https://thermaltake.com/products/view-390-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00M6WN-01. Exact View 390 TG Snow official technical table. Both rear positions occupied; the official diagram for the TG chassis confirms the three bottom positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00M6WN-01. Exact View 390 TG Snow official technical table. Both rear positions occupied; the official diagram for the TG chassis confirms the three bottom positions. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/view-390-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/a12c1a4ea41fd9cb/pc-case-thermaltake-view-390-air-snow-ca-11f-00m6wn-01-white/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:43.314733+00:00"
+          },
+          "evidence": "CA-11F-00M6WN-01. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 19196,
+      "expected_sku": "p1:88945054",
+      "expected_name": "Корпус Thermaltake View 390 Air CA-11F-00MTWN-00 Transformative Teal",
+      "expected_article": "CA-11F-00MTWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Rear: 2 x 120 mm CT120 PWM",
+          "source_url": "https://thermaltakeusa.com/products/view-390-air-transformative-teal-mid-tower-chassis-ca-11f-00mtwn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MTWN-00. Exact View 390 Air Transformative Teal stock fans and mounts. Both rear positions occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Front: 3 x 120 mm or 2 x 140 mm or 2 x 200 mm",
+            "Right side: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-390-air-transformative-teal-mid-tower-chassis-ca-11f-00mtwn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11F-00MTWN-00. Exact View 390 Air Transformative Teal stock fans and mounts. Both rear positions occupied. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-390-air-transformative-teal-mid-tower-chassis-ca-11f-00mtwn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/1143ece5f0f0d9cb/pc-case-thermaltake-view-390-air-ca-11f-00mtwn-00-light-blue/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:41.086818+00:00"
+          },
+          "evidence": "CA-11F-00MTWN-00. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 26457,
+      "expected_sku": "p1:88944905",
+      "expected_name": "Корпус Thermaltake View 170 WS CA-1Z4-00M1WN-WS Black",
+      "expected_article": "CA-1Z4-00M1WN-WS",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-170-ws-argb-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M1WN-WS. Exact CA-1Z4-00M1WN-WS, the side and rear are occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-170-ws-argb-micro-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z4-00M1WN-WS. Exact CA-1Z4-00M1WN-WS, the side and rear are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 20504,
+      "expected_sku": "p1:88935422",
+      "expected_name": "Корпус Thermaltake The Tower 600 CA-1Z1-00M1WN-00 Black",
+      "expected_article": "CA-1Z1-00M1WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Top: 2 x 140 mm CT140",
+          "source_url": "https://thermaltakeusa.com/products/the-tower-600-mid-tower-chassis-ca-1z1-00m1wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z1-00M1WN-00. Exact original black Tower 600. Both stock top 140 mm positions occupied; 120 mm top alternatives require removing the stock fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 3 x 120 mm or 3 x 140 mm",
+            "Left side: 3 x 120 mm",
+            "Rear: 2 x 120 mm or 2 x 140 mm",
+            "Power cover: 1 x 120 mm or 1 x 140 mm",
+            "Bottom: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/the-tower-600-mid-tower-chassis-ca-1z1-00m1wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z1-00M1WN-00. Exact original black Tower 600. Both stock top 140 mm positions occupied; 120 mm top alternatives require removing the stock fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22043,
+      "expected_sku": "p1:88951187",
+      "expected_name": "Корпус Deepcool CG530 4F R-CG530-WHADA4-G-1 White",
+      "expected_article": "R-CG530-WHADA4-G-1",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB PWM Reverse; Rear: 1 x 120 mm ARGB PWM",
+          "source_url": "https://www.deepcool.com/products/Cases/CG530-WH-Panoramic-Tempered-Glass-Panels-Dual-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19605.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG530-WHADA4-G-1. Exact CG530 4F WH. Bottom value preserves the shared drive position. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CG530-WH-Panoramic-Tempered-Glass-Panels-Dual-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19605.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG530-WHADA4-G-1. Exact CG530 4F WH. Bottom value preserves the shared drive position. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CG530-WH-Panoramic-Tempered-Glass-Panels-Dual-Chamber-ATX-FISHTANK-Case-with-4-ARGB-PWM-Fans/2024/19605.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/1fca2008ad4bd21a/pc-case-deepcool-cg530-4f-r-cg530-whada4-g-1-white/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:45.562432+00:00"
+          },
+          "evidence": "R-CG530-WHADA4-G-1. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 24653,
+      "expected_sku": "p1:88951584",
+      "expected_name": "Корпус Deepcool CG380 3F R-CG380-WHAGM3-G White",
+      "expected_article": "R-CG380-WHAGM3-G",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.deepcool.com/products/Cases/2025/21783.shtml?status=authorization",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG380-WHAGM3-G. Exact CG380 3F WH factory-fitted side and rear positions are occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2025/21783.shtml?status=authorization",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG380-WHAGM3-G. Exact CG380 3F WH factory-fitted side and rear positions are occupied. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2025/21783.shtml?status=authorization",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/b9c99b1f7685d9cb/pc-case-deepcool-cg380-3f-r-cg380-whagm3-g-white/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:43.891949+00:00"
+          },
+          "evidence": "R-CG380-WHAGM3-G. Exact manufacturer Motherboard Support row confirms Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    }
+  ]
+}

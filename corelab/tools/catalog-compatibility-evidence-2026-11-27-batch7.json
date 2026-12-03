@@ -1,0 +1,113 @@
+{
+  "name": "catalog-compatibility-evidence-2026-11-27-batch7",
+  "organization_id": 1,
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 7073,
+      "name": "Оперативная память для ноутбука DDR5 5200/16Gb Geil SO-DIMM, GS516GB5200C42S",
+      "sku": "p1:88918947",
+      "article": "GS516GB5200C42S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "DNS exact GeIL GS516GB5200C42S product specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/792d553bfdf28b80/operativnaa-pamat-ddr5-sodimm-geil-gs516gb5200c42s-16-gb/",
+          "evidence": "Exact GS516GB5200C42S product page lists DDR5 SO-DIMM, 16 GB × 1 and 5200 MT/s.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "DNS exact GeIL GS516GB5200C42S product specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/792d553bfdf28b80/operativnaa-pamat-ddr5-sodimm-geil-gs516gb5200c42s-16-gb/",
+          "evidence": "Exact GS516GB5200C42S product page lists DDR5 SO-DIMM, 16 GB × 1 and 5200 MT/s.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "DNS exact GeIL GS516GB5200C42S product specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/792d553bfdf28b80/operativnaa-pamat-ddr5-sodimm-geil-gs516gb5200c42s-16-gb/",
+          "evidence": "Exact GS516GB5200C42S product page lists DDR5 SO-DIMM, 16 GB × 1 and 5200 MT/s.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5200,
+          "source_title": "DNS exact GeIL GS516GB5200C42S product specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/792d553bfdf28b80/operativnaa-pamat-ddr5-sodimm-geil-gs516gb5200c42s-16-gb/",
+          "evidence": "Exact GS516GB5200C42S product page lists DDR5 SO-DIMM, 16 GB × 1 and 5200 MT/s.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "DNS exact GeIL GS516GB5200C42S product specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/792d553bfdf28b80/operativnaa-pamat-ddr5-sodimm-geil-gs516gb5200c42s-16-gb/",
+          "evidence": "Exact GS516GB5200C42S product page lists DDR5 SO-DIMM, 16 GB × 1 and 5200 MT/s.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 5671,
+      "name": "Оперативная память DDR5 5600/32Gb (2x16Gb) Crucial Pro Black, CP2K16G56C46U5",
+      "sku": "p1:88943600",
+      "article": "CP2K16G56C46U5",
+      "manufacturer": "Crucial",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "NZXT N9 X870E DDR5 qualified vendor list and Crucial kit specification",
+          "url": "https://cdn-g.nzxt.com/dl/1735898204-memory-qvl_250103-n9-x870e-amd-ryzen-8000-series.pdf",
+          "evidence": "NZXT desktop DDR5 QVL lists CP2K16G56C46U5.M8G1 as 16 GB per DIMM, 5600 MT/s. The exact base part is a 32 GB desktop UDIMM kit (2 × 16 GB), as listed in https://technoinf.eu/wp-content/uploads/2025/03/CP2K16G56C46U5.pdf and in the Micron listing at https://www.omniapartners.com/suppliers-files/A-D/D_H-Distributing/Contract_Documents/01-168/01-168_DH_FULL_PRC_2024_03_06.pdf.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "NZXT N9 X870E DDR5 qualified vendor list and Crucial kit specification",
+          "url": "https://cdn-g.nzxt.com/dl/1735898204-memory-qvl_250103-n9-x870e-amd-ryzen-8000-series.pdf",
+          "evidence": "NZXT desktop DDR5 QVL lists CP2K16G56C46U5.M8G1 as 16 GB per DIMM, 5600 MT/s. The exact base part is a 32 GB desktop UDIMM kit (2 × 16 GB), as listed in https://technoinf.eu/wp-content/uploads/2025/03/CP2K16G56C46U5.pdf and in the Micron listing at https://www.omniapartners.com/suppliers-files/A-D/D_H-Distributing/Contract_Documents/01-168/01-168_DH_FULL_PRC_2024_03_06.pdf.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "NZXT N9 X870E DDR5 qualified vendor list and Crucial kit specification",
+          "url": "https://cdn-g.nzxt.com/dl/1735898204-memory-qvl_250103-n9-x870e-amd-ryzen-8000-series.pdf",
+          "evidence": "NZXT desktop DDR5 QVL lists CP2K16G56C46U5.M8G1 as 16 GB per DIMM, 5600 MT/s. The exact base part is a 32 GB desktop UDIMM kit (2 × 16 GB), as listed in https://technoinf.eu/wp-content/uploads/2025/03/CP2K16G56C46U5.pdf and in the Micron listing at https://www.omniapartners.com/suppliers-files/A-D/D_H-Distributing/Contract_Documents/01-168/01-168_DH_FULL_PRC_2024_03_06.pdf.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "NZXT N9 X870E DDR5 qualified vendor list and Crucial kit specification",
+          "url": "https://cdn-g.nzxt.com/dl/1735898204-memory-qvl_250103-n9-x870e-amd-ryzen-8000-series.pdf",
+          "evidence": "NZXT desktop DDR5 QVL lists CP2K16G56C46U5.M8G1 as 16 GB per DIMM, 5600 MT/s. The exact base part is a 32 GB desktop UDIMM kit (2 × 16 GB), as listed in https://technoinf.eu/wp-content/uploads/2025/03/CP2K16G56C46U5.pdf and in the Micron listing at https://www.omniapartners.com/suppliers-files/A-D/D_H-Distributing/Contract_Documents/01-168/01-168_DH_FULL_PRC_2024_03_06.pdf.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "NZXT N9 X870E DDR5 qualified vendor list and Crucial kit specification",
+          "url": "https://cdn-g.nzxt.com/dl/1735898204-memory-qvl_250103-n9-x870e-amd-ryzen-8000-series.pdf",
+          "evidence": "NZXT desktop DDR5 QVL lists CP2K16G56C46U5.M8G1 as 16 GB per DIMM, 5600 MT/s. The exact base part is a 32 GB desktop UDIMM kit (2 × 16 GB), as listed in https://technoinf.eu/wp-content/uploads/2025/03/CP2K16G56C46U5.pdf and in the Micron listing at https://www.omniapartners.com/suppliers-files/A-D/D_H-Distributing/Contract_Documents/01-168/01-168_DH_FULL_PRC_2024_03_06.pdf.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    }
+  ]
+}

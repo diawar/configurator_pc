@@ -1,0 +1,32 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "motherboards": [
+    {"product_id":6858,"manufacturer":"Gigabyte","article":"H610M K V2","dimensions_mm":"226 x 185 mm","source_url":"https://www.gigabyte.com/Motherboard/H610M-K-V2-rev-10/sp"},
+    {"product_id":4483,"manufacturer":"MaxSun","article":"MS-Challenger H610M-H V1 WIFI","dimensions_mm":"225 x 185 mm","source_url":"https://www.maxsun.com/products/ms-challenger-h610m-h-v1-wifi"},
+    {"product_id":4087,"manufacturer":"ASRock","article":"H610M-HDV/M.2 R2.0","dimensions_mm":"220 x 193 mm","source_url":"https://www.asrock.com/mb/Intel/H610M-HDVM.2%20R2.0/index.asp"},
+    {"product_id":7563,"manufacturer":"ASRock","article":"H610M-HVS/M.2 R2.0","dimensions_mm":"220 x 193 mm","source_url":"https://www.asrock.com/mb/Intel/H610M-HVSM.2%20R2.0/index.asp"},
+    {"product_id":14329,"manufacturer":"ASRock","article":"H610M-HDV/M.2+ D5","dimensions_mm":"220 x 193 mm","source_url":"https://asrock.com/mb/Intel/H610M-HDVM.2%2B%20D5/index.asp"},
+    {"product_id":18296,"manufacturer":"ASRock","article":"H610M-H2/M.2 D5","dimensions_mm":"220 x 193 mm","source_url":"https://www.asrock.com/mb/Intel/H610M-H2M.2%20D5/index.asp"},
+    {"product_id":18426,"manufacturer":"ASRock","article":"H610M-H2/M.2","dimensions_mm":"220 x 193 mm","source_url":"https://www.asrock.com/mb/Intel/H610M-H2M.2/index.asp"},
+    {"product_id":18914,"manufacturer":"Gigabyte","article":"A520M K V2","dimensions_mm":"233 x 198 mm","source_url":"https://www.gigabyte.com/Motherboard/A520M-K-V2-rev-10/sp"},
+    {"product_id":4699,"manufacturer":"MSI","article":"A520M-A PRO","dimensions_mm":"236 x 200 mm","source_url":"https://www.msi.com/Motherboard/A520M-A-PRO/Specification"},
+    {"product_id":18562,"manufacturer":"MSI","article":"PRO H610M-E DDR4","dimensions_mm":"236 x 200 mm","source_url":"https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/Specification"},
+    {"product_id":1623,"manufacturer":"MSI","article":"PRO H610M-E DDR5","dimensions_mm":"236 x 200 mm","source_url":"https://www.msi.com/Motherboard/PRO-H610M-E/Specification"},
+    {"product_id":283,"manufacturer":"ASUS","article":"PRIME H510M-K R2.0","dimensions_mm":"226 x 203 mm","source_url":"https://www.asus.com/motherboards-components/motherboards/prime/prime-h510m-k-r2-0/techspec/"},
+    {"product_id":16326,"manufacturer":"ASUS","article":"PRIME H610M-K D4","dimensions_mm":"234 x 203 mm","source_url":"https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-k-d4/techspec/"},
+    {"product_id":125,"manufacturer":"ASUS","article":"PRIME H610M-K D4 ARGB","dimensions_mm":"234 x 203 mm","source_url":"https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-k-d4-argb/techspec/"},
+    {"product_id":2730,"manufacturer":"ASUS","article":"PRIME H610M-K ARGB","dimensions_mm":"234 x 203 mm","source_url":"https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-k-argb/techspec/"},
+    {"product_id":18359,"manufacturer":"Gigabyte","article":"A520M S2H","dimensions_mm":"244 x 205 mm","source_url":"https://www.gigabyte.com/Motherboard/A520M-S2H-rev-1x/sp"},
+    {"product_id":464,"manufacturer":"MSI","article":"PRO H610M-G DDR4","dimensions_mm":"244 x 211 mm","source_url":"https://www.msi.com/Motherboard/PRO-H610M-G-DDR4/Specification"},
+    {"product_id":20757,"manufacturer":"MSI","article":"PRO H610M-G WIFI DDR4","dimensions_mm":"244 x 211 mm","source_url":"https://www.msi.com/Motherboard/PRO-H610M-G-WIFI-DDR4/Specification"},
+    {"product_id":24368,"manufacturer":"MSI","article":"PRO H610M-G","dimensions_mm":"244 x 211 mm","source_url":"https://www.msi.com/Motherboard/PRO-H610M-G/Specification"}
+  ],
+  "cases": [
+    {"product_id":8009,"manufacturer":"AOC","article":"AOC-CG350-BF3V1R0W2-G","max_width_mm":185,"source_kind":"retailer_site","source_url":"https://pressplay.kz/tovar/24094/korpus-aoc-cg350b-3f-m-atx-itx-1xusb2-0-1xusb3-0-1xtype-c-1xaudio-mic-1x3-5-2x2","manufacturer_url":"https://aocuplus.com/CG350","evidence":"Exact regional part number; maximum 244 × 185 mm for microATX. Manufacturer lists microATX and ITX."},
+    {"product_id":28240,"manufacturer":"AOC","article":"AOC-CG389-BF3V1R0T3-G","max_width_mm":185,"source_kind":"retailer_site","source_url":"https://pressplay.kz/tovar/24088/korpus-aoc-cg389b-3f-m-atx-itx-1xusb2-0-1xusb3-0-1xtype-c-1xaudio-mic-1x3-5-2x2","evidence":"Exact regional part number; maximum 244 × 185 mm for microATX."},
+    {"product_id":28248,"manufacturer":"AOC","article":"AOC-CG391-BF3V1R0T2-G","max_width_mm":185,"source_kind":"retailer_site","source_url":"https://pressplay.kz/tovar/24091/korpus-aoc-cg391b-3f-m-atx-itx-1xusb2-0-1xusb3-0-1xtype-c-1xaudio-mic-1x3-5-3x2","manufacturer_url":"https://aocuplus.com/cg391","evidence":"Manufacturer publishes 220 mm board depth. The local listing with the same part number specifies 244 × 185 mm. Use the smaller limit."},
+    {"product_id":6411,"manufacturer":"GameMax","article":"9101-0600R0014","max_width_mm":200,"source_kind":"manufacturer_site","source_url":"https://gamemaxpc.com/en/x5-mid-tower/1395.html","evidence":"Defender MB mesh, ARGB. Manufacturer lists M-ATX (200 mm) and ITX."},
+    {"product_id":11123,"manufacturer":"GameMax","article":"9101-0300R0006","max_width_mm":200,"source_kind":"manufacturer_site","source_url":"https://gamemaxpc.com/en/x5-mid-tower/1390.html","evidence":"Destroyer MB mesh, FRGB. Manufacturer lists M-ATX (200 mm) and ITX."}
+  ]
+}

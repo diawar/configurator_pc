@@ -1,0 +1,45 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 12523,
+      "expected_article": "MEG X870E GODLIKE",
+      "expected_name": "Материнская плата MSI MEG X870E GODLIKE",
+      "expected_sku": "p1:88935155",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM DC 2 A",
+            "2 x PUMP_SYS 4-pin PWM 3 A",
+            "7 x SYS_FAN1~7 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/MEGX870EGODLIKE_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN",
+                "kind": "cpu_fan_header",
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ]
+              }
+            ],
+            "value_state": "known",
+            "source_url": "https://www.msi.com/Motherboard/MEG-X870E-GODLIKE/Specification",
+            "source_kind": "manufacturer_site",
+            "value_number": null,
+            "updated_at": "2026-11-08T04:23:15.930042+00:00"
+          },
+          "evidence": "MEG X870E GODLIKE, Exact original MEG X870E GODLIKE user guide p. 58, Fan Connectors. CPU_FAN1 auto PWM/DC 2 A, PUMP_SYS1/2 PWM 3 A each, SYS_FAN1–7 auto PWM/DC 1 A each. The manual locates the ports on the PCB and the included EZ Control Hub. The previous catalog attribute only listed CPU_FAN. fan_headers: ['1 x CPU_FAN1 4-pin PWM DC 2 A', '2 x PUMP_SYS 4-pin PWM 3 A', '7 x SYS_FAN1~7 4-pin PWM DC 1 A'].",
+          "reviewed_fan_completion": true
+        }
+      }
+    }
+  ]
+}

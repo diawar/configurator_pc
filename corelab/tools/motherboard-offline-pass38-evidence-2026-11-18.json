@@ -1,0 +1,155 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 5022,
+      "expected_article": "B760 GAMING X AX",
+      "expected_name": "Материнская плата Gigabyte B760 GAMING X AX",
+      "expected_sku": "p1:88951041",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING X AX, Exact ATX DDR5 model in GIGABYTE guide https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_e.pdf?v=8a57ff005ccae71f1ba0bd4acb4b8419 and official all-1.x specs. Board layout, storage and internal connector tables verify the six 2 A fans and USB, lighting and one EPS. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x SYS_FAN4_PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING X AX, Exact ATX DDR5 model in GIGABYTE guide https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_e.pdf?v=8a57ff005ccae71f1ba0bd4acb4b8419 and official all-1.x specs. Board layout, storage and internal connector tables verify the six 2 A fans and USB, lighting and one EPS. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x SYS_FAN4_PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING X AX, Exact ATX DDR5 model in GIGABYTE guide https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_e.pdf?v=8a57ff005ccae71f1ba0bd4acb4b8419 and official all-1.x specs. Board layout, storage and internal connector tables verify the six 2 A fans and USB, lighting and one EPS. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 4-pin 12V RGB",
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING X AX, Exact ATX DDR5 model in GIGABYTE guide https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_e.pdf?v=8a57ff005ccae71f1ba0bd4acb4b8419 and official all-1.x specs. Board layout, storage and internal connector tables verify the six 2 A fans and USB, lighting and one EPS. lighting_headers: ['2 x 4-pin 12V RGB', '2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU Key M: 2280/22110 PCIe 4.0 x4/x2 (NVMe only)",
+            "M2P_SB Key M: 2280/22110 PCIe 4.0 x4/x2 (NVMe only)",
+            "M2M_SB Key M: 2280/22110 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING X AX, Exact ATX DDR5 model in GIGABYTE guide https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_e.pdf?v=8a57ff005ccae71f1ba0bd4acb4b8419 and official all-1.x specs. Board layout, storage and internal connector tables verify the six 2 A fans and USB, lighting and one EPS. m2_interfaces: ['M2A_CPU Key M: 2280/22110 PCIe 4.0 x4/x2 (NVMe only)', 'M2P_SB Key M: 2280/22110 PCIe 4.0 x4/x2 (NVMe only)', 'M2M_SB Key M: 2280/22110 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING X AX, Exact ATX DDR5 model in GIGABYTE guide https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_e.pdf?v=8a57ff005ccae71f1ba0bd4acb4b8419 and official all-1.x specs. Board layout, storage and internal connector tables verify the six 2 A fans and USB, lighting and one EPS. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-AX-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING X AX, Exact ATX DDR5 model in GIGABYTE guide https://download.gigabyte.com/FileList/Manual/mb_manual_b760-gx-series_1302_e.pdf?v=8a57ff005ccae71f1ba0bd4acb4b8419 and official all-1.x specs. Board layout, storage and internal connector tables verify the six 2 A fans and USB, lighting and one EPS. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 15265,
+      "expected_article": "B840M DS3H",
+      "expected_name": "Материнская плата Gigabyte B840M DS3H",
+      "expected_sku": "p1:88935806",
+      "properties": {
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU Key M: PCIe 4.0 x4/x2 (NVMe only)",
+            "M2B_CPU Key M: PCIe 4.0 x4/x2 (Ryzen 9000/7000/Phoenix 1) or PCIe 4.0 x2 (Phoenix 2), NVMe only"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840M-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840M DS3H, Manufacturer B840M DS3H manual https://device.report/m/cc46c401d8b4400292fca33dc016cbff3c240a2a96a274e17aadac9a6f1d5fda and Storage Interface of rev. 1.0, 1.1 and 1.2 agree on interface and lane modes. Both sockets support 2280 across revisions, while extra mounting lengths differ, so the property stores the supported interfaces. m2_interfaces: ['M2A_CPU Key M: PCIe 4.0 x4/x2 (NVMe only)', 'M2B_CPU Key M: PCIe 4.0 x4/x2 (Ryzen 9000/7000/Phoenix 1) or PCIe 4.0 x2 (Phoenix 2), NVMe only']."
+        }
+      }
+    },
+    {
+      "product_id": 16928,
+      "expected_article": "B760 DS3H DDR5",
+      "expected_name": "Материнская плата Gigabyte B760 DS3H DDR5",
+      "expected_sku": "p1:88913637",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR5, GIGABYTE B760 DS3H exact model is the wired DDR5 entry in its specifications and the B760 DS3H series motherboard manual https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf. Component side, storage and internal I/O. Fan topology can differ with PCB revision. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen1 Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR5, GIGABYTE B760 DS3H exact model is the wired DDR5 entry in its specifications and the B760 DS3H series motherboard manual https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf. Component side, storage and internal I/O. Fan topology can differ with PCB revision. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen1 Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 4-pin 12V RGB",
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR5, GIGABYTE B760 DS3H exact model is the wired DDR5 entry in its specifications and the B760 DS3H series motherboard manual https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf. Component side, storage and internal I/O. Fan topology can differ with PCB revision. lighting_headers: ['2 x 4-pin 12V RGB', '2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU Key M: 2280/22110 PCIe 4.0 x4/x2 (NVMe only)",
+            "M2P_SB Key M: 2280 PCIe 4.0 x4/x2 (NVMe only)"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR5, GIGABYTE B760 DS3H exact model is the wired DDR5 entry in its specifications and the B760 DS3H series motherboard manual https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf. Component side, storage and internal I/O. Fan topology can differ with PCB revision. m2_interfaces: ['M2A_CPU Key M: 2280/22110 PCIe 4.0 x4/x2 (NVMe only)', 'M2P_SB Key M: 2280 PCIe 4.0 x4/x2 (NVMe only)']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-DS3H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR5, GIGABYTE B760 DS3H exact model is the wired DDR5 entry in its specifications and the B760 DS3H series motherboard manual https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf. Component side, storage and internal I/O. Fan topology can differ with PCB revision. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

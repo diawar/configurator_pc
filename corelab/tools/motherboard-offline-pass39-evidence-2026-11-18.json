@@ -1,0 +1,324 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1052,
+      "expected_article": "MS-Challenger B650M-K",
+      "expected_name": "Материнская плата MaxSun Challenger B650M-K, MS-Challenger B650M-K",
+      "expected_sku": "p1:88946349",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b650m-k",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M-K, Exact wired B650M-K. Internal Connectors list two 5 V 3-pin ARGB. Official board photos show component-side power and chassis I/O. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b650m-k",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B650M-K, Exact wired B650M-K. Internal Connectors list two 5 V 3-pin ARGB. Official board photos show component-side power and chassis I/O. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 5475,
+      "expected_article": "PRO Z890-S WIFI6E",
+      "expected_name": "Материнская плата MSI PRO Z890-S WIFI6E",
+      "expected_sku": "p1:88942139",
+      "properties": {
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.msi.com/Motherboard/PRO-Z890-S-WIFI6E/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO Z890-S WIFI6E, Exact model without W suffix, PCB Info gives ATX, 243.84 mm x 304.8 mm. form_factor: ATX."
+        }
+      }
+    },
+    {
+      "product_id": 5572,
+      "expected_article": "Challenger H610M-R V2",
+      "expected_name": "Материнская плата MaxSun Challenger H610M-R V2",
+      "expected_sku": "p1:88926999",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-h610m-r",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger H610M-R V2, Exact V2 front USB and internal I/O table and manufacturer board photos show one of each standard USB header and a component-side layout. Complete internal I/O and board layout show only onboard diagnostic LEDs, without RGB or ARGB headers. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-h610m-r",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger H610M-R V2, Exact V2 front USB and internal I/O table and manufacturer board photos show one of each standard USB header and a component-side layout. Complete internal I/O and board layout show only onboard diagnostic LEDs, without RGB or ARGB headers. lighting_headers: ['none']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/challenger-h610m-r",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger H610M-R V2, Exact V2 front USB and internal I/O table and manufacturer board photos show one of each standard USB header and a component-side layout. Complete internal I/O and board layout show only onboard diagnostic LEDs, without RGB or ARGB headers. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 10633,
+      "expected_article": "MEG X870E ACE MAX",
+      "expected_name": "Материнская плата MSI MEG X870E ACE MAX",
+      "expected_sku": "p1:88942135",
+      "properties": {
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.msi.com/Motherboard/MEG-X870E-ACE-MAX/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MEG X870E ACE MAX, Exact MSI MEG X870E ACE MAX guide https://download-2.msi.com/archive/mnu_exe/mb/MEGX870EACEMAX_English.pdf and the manufacturer PCB Info list ATX. form_factor: ATX."
+        }
+      }
+    },
+    {
+      "product_id": 11508,
+      "expected_article": "ROG CROSSHAIR 2006",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR 2006",
+      "expected_sku": "p1:88956114",
+      "properties": {
+        "motherboard_m2_slots": {
+          "value": 5,
+          "source_url": "https://rog.asus.com/rs-en/motherboards/rog-crosshair/rog-crosshair-2006/spec/?config=90MB1PP0-M0AAY0",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR 2006, Exact current anniversary ROG CROSSHAIR 2006, AMD X870E, reference guide https://www.manualpdf.in/asus/rog-crosshair-2006/manual and official Expansion Slots, Storage and Internal I/O. The M.2_2/USB4 lane sharing and CPU restrictions are explicit. Two SATA ports on the chipset, two on ASM1162. m2_slots: 5."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://rog.asus.com/rs-en/motherboards/rog-crosshair/rog-crosshair-2006/spec/?config=90MB1PP0-M0AAY0",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR 2006, Exact current anniversary ROG CROSSHAIR 2006, AMD X870E, reference guide https://www.manualpdf.in/asus/rog-crosshair-2006/manual and official Expansion Slots, Storage and Internal I/O. The M.2_2/USB4 lane sharing and CPU restrictions are explicit. Two SATA ports on the chipset, two on ASM1162. sata_ports: 4."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://rog.asus.com/rs-en/motherboards/rog-crosshair/rog-crosshair-2006/spec/?config=90MB1PP0-M0AAY0",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR 2006, Exact current anniversary ROG CROSSHAIR 2006, AMD X870E, reference guide https://www.manualpdf.in/asus/rog-crosshair-2006/manual and official Expansion Slots, Storage and Internal I/O. The M.2_2/USB4 lane sharing and CPU restrictions are explicit. Two SATA ports on the chipset, two on ASM1162. lighting_headers: ['3 x 3-pin 5V ARGB']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 or x8/x8 (Ryzen 9000/7000); PCIe 4.0 x8 (8700/8600/8400) or x4 (8500/8300) on primary slot",
+          "source_url": "https://rog.asus.com/rs-en/motherboards/rog-crosshair/rog-crosshair-2006/spec/?config=90MB1PP0-M0AAY0",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR 2006, Exact current anniversary ROG CROSSHAIR 2006, AMD X870E, reference guide https://www.manualpdf.in/asus/rog-crosshair-2006/manual and official Expansion Slots, Storage and Internal I/O. The M.2_2/USB4 lane sharing and CPU restrictions are explicit. Two SATA ports on the chipset, two on ASM1162. pcie_x16: PCIe 5.0 x16 or x8/x8 (Ryzen 9000/7000); PCIe 4.0 x8 (8700/8600/8400) or x4 (8500/8300) on primary slot."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2_1 Key M: 2242/2260/2280/22110 PCIe 5.0 x4 (9000/7000) or PCIe 4.0 x4 (8000)",
+            "M.2_2 Key M: 2242/2260/2280 PCIe 5.0 (9000/7000) or PCIe 4.0 (8700/8600/8400); x2 with USB4 or x4 with USB4 disabled in BIOS; unavailable on 8500/8300",
+            "M.2_3 Key M: 2242/2260/2280 PCIe 4.0 x4",
+            "M.2_4 Key M: 2242/2260/2280 PCIe 4.0 x4",
+            "M.2_5 Key M: 2230 PCIe 4.0 x2"
+          ],
+          "source_url": "https://rog.asus.com/rs-en/motherboards/rog-crosshair/rog-crosshair-2006/spec/?config=90MB1PP0-M0AAY0",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR 2006, Exact current anniversary ROG CROSSHAIR 2006, AMD X870E, reference guide https://www.manualpdf.in/asus/rog-crosshair-2006/manual and official Expansion Slots, Storage and Internal I/O. The M.2_2/USB4 lane sharing and CPU restrictions are explicit. Two SATA ports on the chipset, two on ASM1162. m2_interfaces: ['M.2_1 Key M: 2242/2260/2280/22110 PCIe 5.0 x4 (9000/7000) or PCIe 4.0 x4 (8000)', 'M.2_2 Key M: 2242/2260/2280 PCIe 5.0 (9000/7000) or PCIe 4.0 (8700/8600/8400); x2 with USB4 or x4 with USB4 disabled in BIOS; unavailable on 8500/8300', 'M.2_3 Key M: 2242/2260/2280 PCIe 4.0 x4', 'M.2_4 Key M: 2242/2260/2280 PCIe 4.0 x4', 'M.2_5 Key M: 2230 PCIe 4.0 x2']."
+        }
+      }
+    },
+    {
+      "product_id": 14962,
+      "expected_article": "PRO B860-P",
+      "expected_name": "Материнская плата MSI PRO B860-P",
+      "expected_sku": "p1:88935163",
+      "properties": {
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB860-PWIFI_PROB860-P_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B860-P, Exact non-wireless version is named in the shared guide. PCI_E1 and M.2 tables match the exact PRO B860-P specification. Component layout and JUSB, fan limit and RGB tables are on pp. 27 and 44–49. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1 Key M: 2260/2280 PCIe 5.0 x4",
+            "M2_2 Key M: 2242/2260/2280 PCIe 4.0 x4",
+            "M2_3 Key M: 2260/2280 PCIe 4.0 x2"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB860-PWIFI_PROB860-P_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B860-P, Exact non-wireless version is named in the shared guide. PCI_E1 and M.2 tables match the exact PRO B860-P specification. Component layout and JUSB, fan limit and RGB tables are on pp. 27 and 44–49. m2_interfaces: ['M2_1 Key M: 2260/2280 PCIe 5.0 x4', 'M2_2 Key M: 2242/2260/2280 PCIe 4.0 x4', 'M2_3 Key M: 2260/2280 PCIe 4.0 x2']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM DC 2 A",
+            "1 x PUMP_SYS1 4-pin PWM DC 3 A",
+            "4 x SYS_FAN1~4 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB860-PWIFI_PROB860-P_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B860-P, Exact non-wireless version is named in the shared guide. PCI_E1 and M.2 tables match the exact PRO B860-P specification. Component layout and JUSB, fan limit and RGB tables are on pp. 27 and 44–49. fan_headers: ['1 x CPU_FAN1 4-pin PWM DC 2 A', '1 x PUMP_SYS1 4-pin PWM DC 3 A', '4 x SYS_FAN1~4 4-pin PWM DC 1 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2 Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB860-PWIFI_PROB860-P_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B860-P, Exact non-wireless version is named in the shared guide. PCI_E1 and M.2 tables match the exact PRO B860-P specification. Component layout and JUSB, fan limit and RGB tables are on pp. 27 and 44–49. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2 Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 4-pin 12V RGB",
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB860-PWIFI_PROB860-P_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B860-P, Exact non-wireless version is named in the shared guide. PCI_E1 and M.2 tables match the exact PRO B860-P specification. Component layout and JUSB, fan limit and RGB tables are on pp. 27 and 44–49. lighting_headers: ['1 x 4-pin 12V RGB', '2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB860-PWIFI_PROB860-P_English.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B860-P, Exact non-wireless version is named in the shared guide. PCI_E1 and M.2 tables match the exact PRO B860-P specification. Component layout and JUSB, fan limit and RGB tables are on pp. 27 and 44–49. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 19651,
+      "expected_article": "PRO Z790-P WIFI",
+      "expected_name": "Материнская плата MSI PRO Z790-P WiFi",
+      "expected_sku": "p1:88911602",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROZ790-P_PROZ790-PWIFI.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO Z790-P WIFI, PRO Z790-P WIFI DDR5 is named on the cover and the CPU Socket section specifies LGA1700. socket: LGA1700."
+        }
+      }
+    },
+    {
+      "product_id": 21256,
+      "expected_article": "H610M H",
+      "expected_name": "Материнская плата Gigabyte H610M H DDR5",
+      "expected_sku": "p1:88927662",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M H, Exact DDR5 H610M H (no V2 or DDR4 suffix). GIGABYTE DDR5 specs and H610M H board diagram in https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h-h-s2_1001_e.pdf confirm two DIMMs, one storage M.2 and one 12 V RGB header on the component side. lighting_headers: ['1 x 4-pin 12V RGB']."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M H, Exact DDR5 H610M H (no V2 or DDR4 suffix). GIGABYTE DDR5 specs and H610M H board diagram in https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h-h-s2_1001_e.pdf confirm two DIMMs, one storage M.2 and one 12 V RGB header on the component side. m2_slots: 1."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M H, Exact DDR5 H610M H (no V2 or DDR4 suffix). GIGABYTE DDR5 specs and H610M H board diagram in https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h-h-s2_1001_e.pdf confirm two DIMMs, one storage M.2 and one 12 V RGB header on the component side. memory_slots: 2."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M H, Exact DDR5 H610M H (no V2 or DDR4 suffix). GIGABYTE DDR5 specs and H610M H board diagram in https://download.gigabyte.com/FileList/Manual/mb_manual_h610m-s2h-h-s2_1001_e.pdf confirm two DIMMs, one storage M.2 and one 12 V RGB header on the component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 24238,
+      "expected_article": "B550M DS3H R2",
+      "expected_name": "Материнская плата Gigabyte B550M DS3H R2",
+      "expected_sku": "p1:88936039",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B550M-DS3H-R2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M DS3H R2, GIGABYTE B550M DS3H R2 specifications across revisions agree on EPS, front USB and storage. Component-side chassis connector layout is shown in the exact R2 user guide from https://www.aorus.com/us/Motherboards/B550M-DS3H-R2-rev-10/support/manual. Fan and lighting inventories vary with revision. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen1 Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B550M-DS3H-R2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M DS3H R2, GIGABYTE B550M DS3H R2 specifications across revisions agree on EPS, front USB and storage. Component-side chassis connector layout is shown in the exact R2 user guide from https://www.aorus.com/us/Motherboards/B550M-DS3H-R2-rev-10/support/manual. Fan and lighting inventories vary with revision. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen1 Type-E']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU Key M: 2280 SATA or PCIe 4.0 x4/x2 (Ryzen 5000/3000) or PCIe 3.0 x4/x2 (5000G/4000G/3000G)",
+            "M2B_SB Key M: 2280 SATA or PCIe 3.0 x2"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B550M-DS3H-R2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M DS3H R2, GIGABYTE B550M DS3H R2 specifications across revisions agree on EPS, front USB and storage. Component-side chassis connector layout is shown in the exact R2 user guide from https://www.aorus.com/us/Motherboards/B550M-DS3H-R2-rev-10/support/manual. Fan and lighting inventories vary with revision. m2_interfaces: ['M2A_CPU Key M: 2280 SATA or PCIe 4.0 x4/x2 (Ryzen 5000/3000) or PCIe 3.0 x4/x2 (5000G/4000G/3000G)', 'M2B_SB Key M: 2280 SATA or PCIe 3.0 x2']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B550M-DS3H-R2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M DS3H R2, GIGABYTE B550M DS3H R2 specifications across revisions agree on EPS, front USB and storage. Component-side chassis connector layout is shown in the exact R2 user guide from https://www.aorus.com/us/Motherboards/B550M-DS3H-R2-rev-10/support/manual. Fan and lighting inventories vary with revision. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 26199,
+      "expected_article": "B760M PROJECT ZERO",
+      "expected_name": "Материнская плата MSI B760M PROJECT ZERO",
+      "expected_sku": "p1:88928054",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/B760MPROJECTZERO_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760M PROJECT ZERO, Exact B760M PROJECT ZERO guide, specifications specify LGA1700. socket: LGA1700."
+        }
+      }
+    }
+  ]
+}

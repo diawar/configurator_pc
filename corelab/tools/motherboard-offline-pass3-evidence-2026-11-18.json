@@ -1,0 +1,164 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "motherboard",
+  "products": [
+    {
+      "product_id": 1623,
+      "expected_name": "Материнская плата MSI PRO H610M-E DDR5",
+      "expected_sku": "p1:88912174",
+      "expected_article": "PRO H610M-E DDR5",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "evidence": "MSI user guide, JUSB1/JUSB3 and JUSB2 connector sections.",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "evidence": "One CPU_PWR1 socket with eight populated contacts in the power-connector pinout.",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 1 A"
+          ],
+          "evidence": "Fan connector table and BIOS control instructions. CPU defaults to PWM and system headers default to DC. Both modes selectable.",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "evidence": "Manufacturer assembly diagrams and complete board layout show conventional component-side power and front-panel connectors.",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x JRGB1 4-pin 12V RGB"
+          ],
+          "evidence": "JRGB1 pinout and complete onboard connector inventory.",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4374,
+      "expected_name": "Материнская плата Gigabyte B850 EAGLE WF7 ICE",
+      "expected_sku": "p1:88942131",
+      "expected_article": "B850 EAGLE WF7 ICE",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "evidence": "Internal Connectors, F_USB1/F_USB2, F_U32 and F_U32C diagrams.",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850-eagle-wifi7-ice_1001_e.pdf?v=54dfafcd6104b78cb58bea471a568be4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x CPU_OPT/PUMP 4-pin PWM DC 2 A",
+            "1 x SYS_FAN/PUMP 4-pin PWM DC 2 A"
+          ],
+          "evidence": "Sections 3–6, PWM and voltage speed control pinouts and 2 A table. The shared system/pump header is FAN4_PUMP.",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850-eagle-wifi7-ice_1001_e.pdf?v=54dfafcd6104b78cb58bea471a568be4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "evidence": "The manual shows the location and mating side of the internal power, SATA and front-panel connectors in the conventional board layout.",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850-eagle-wifi7-ice_1001_e.pdf?v=54dfafcd6104b78cb58bea471a568be4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x ARGB_V2_1 ARGB_V2_2 ARGB_V2_3 3-pin 5V ARGB",
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "evidence": "Sections 8–9 show three keyed 5 V addressable headers and one 12 V analog RGB header.",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850-eagle-wifi7-ice_1001_e.pdf?v=54dfafcd6104b78cb58bea471a568be4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 7935,
+      "expected_name": "Материнская плата ASRock Z690 PG VELOCITA",
+      "expected_sku": "p1:56154",
+      "expected_article": "Z690 PG VELOCITA",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "evidence": "Onboard Headers and Connectors lists all four internal USB connections.",
+          "source_url": "https://download.asrock.com/Manual/Z690%20PG%20Velocita.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "evidence": "ATX12V1 is physically 8-pin but the manual explicitly permits 4-pin ATX12V on the populated half. ATX12V2 is explicitly optional.",
+          "source_url": "https://download.asrock.com/Manual/Z690%20PG%20Velocita.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "5 x CHA_FAN1~5/PUMP 4-pin PWM DC 2 A"
+          ],
+          "evidence": "Motherboard manual fan sections and corresponding pinouts. The dedicated VRM blower header is outside the CPU, case and pump inventory.",
+          "source_url": "https://download.asrock.com/Manual/Z690%20PG%20Velocita.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "evidence": "Motherboard layout and installation diagrams show conventional component-side internal connectors.",
+          "source_url": "https://download.asrock.com/Manual/Z690%20PG%20Velocita.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "evidence": "Onboard connector inventory and pinout diagrams for addressable and analog RGB headers.",
+          "source_url": "https://download.asrock.com/Manual/Z690%20PG%20Velocita.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null
+        }
+      }
+    }
+  ]
+}

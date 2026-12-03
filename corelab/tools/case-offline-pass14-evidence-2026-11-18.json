@@ -1,0 +1,147 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 8921,
+      "expected_sku": "p1:50969",
+      "expected_name": "Корпус Thermaltake H200 TG RGB CA-1M3-00M1WN-00 Black",
+      "expected_article": "CA-1M3-00M1WN-00",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/en-tw/products/h200-tg-rgb-2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1M3-00M1WN-00. Exact H200 TG RGB Black CA-1M3-00M1WN-00, manufacturer fan support and factory rear configuration. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9697,
+      "expected_sku": "p1:59872",
+      "expected_name": "Корпус Thermaltake View 200 TG CA-1X3-00M6WN-00 Snow ARGB",
+      "expected_article": "CA-1X3-00M6WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-200-tg-snow-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X3-00M6WN-00. Exact View 200 TG ARGB Snow. The rear is empty and all front mounts are occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-200-tg-snow-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X3-00M6WN-00. Exact View 200 TG ARGB Snow. The rear is empty and all front mounts are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 20298,
+      "expected_sku": "p1:54159",
+      "expected_name": "Корпус Thermaltake H350 TG CA-1R9-00M1WN-00 Black",
+      "expected_article": "CA-1R9-00M1WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm",
+          "source_url": "https://thermaltake.com/zh-tw/products/h350-tempered-glass-rgb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R9-00M1WN-00. Exact H350 TG RGB case technical specification, with one stock 120 mm rear fan. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/zh-tw/products/h350-tempered-glass-rgb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1R9-00M1WN-00. Exact H350 TG RGB case technical specification, with one stock 120 mm rear fan. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 17319,
+      "expected_sku": "p1:88943203",
+      "expected_name": "Корпус Thermaltake S380 TG CA-11K-00M1WN-00 Black",
+      "expected_article": "CA-11K-00M1WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "PSU cover: SF360 reverse ARGB PWM module, 3 x 120 mm; Rear: 1 x 120 mm SF120 ARGB PWM",
+          "source_url": "https://file.thermaltake.com/file/qig/S380_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11K-00M1WN-00. Exact black S380 TG ARGB manual pp. 4 and 12. The single 360 mm SF360 module occupies three 120 mm shroud positions and SF120 occupies the rear. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/S380_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11K-00M1WN-00. Exact black S380 TG ARGB manual pp. 4 and 12. The single 360 mm SF360 module occupies three 120 mm shroud positions and SF120 occupies the rear. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26388,
+      "expected_sku": "p1:88931645",
+      "expected_name": "Корпус Thermaltake Ceres 350 MX CA-1Z3-00M4WN-00 Bumblebee",
+      "expected_article": "CA-1Z3-00M4WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm CT140 ARGB PWM; Rear: 1 x 140 mm CT140 PWM",
+          "source_url": "https://thermaltake.com/products/ceres-350-mx-bumblebee-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00M4WN-00. Exact Ceres 350 MX variant with both native front 140 mm positions and the rear position filled. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/ceres-350-mx-bumblebee-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00M4WN-00. Exact Ceres 350 MX variant with both native front 140 mm positions and the rear position filled. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18906,
+      "expected_sku": "p1:88947839",
+      "expected_name": "Корпус Thermaltake Ceres 350 MX CA-1Z3-00MEWN-00 Green",
+      "expected_article": "CA-1Z3-00MEWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm CT140 ARGB PWM; Rear: 1 x 140 mm CT140 PWM",
+          "source_url": "https://tw.thermaltake.com/products/ceres-350-mx-matcha-green-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00MEWN-00. Exact Ceres 350 MX variant with both native front 140 mm positions and the rear position filled. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://tw.thermaltake.com/products/ceres-350-mx-matcha-green-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z3-00MEWN-00. Exact Ceres 350 MX variant with both native front 140 mm positions and the rear position filled. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

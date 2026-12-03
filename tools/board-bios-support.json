@@ -1,0 +1,137 @@
+{
+  "ASRock": {
+    "B450 PRO4 R2.0": {
+      "source": "https://www.asrock.com/mb/AMD/B450%20Pro4%20R2.0/index.asp#CPU",
+      "processors": {
+        "RYZEN 5 3400G": {
+          "minimum": "P4.80",
+          "variants": {
+            "YD3400C5M4MFH": "All",
+            "YD340GC5M4MFH": "All"
+          },
+          "source": "https://www.asrock.com/support/cpu.asp?s=AM4&u=657"
+        },
+        "RYZEN 5 5500": {
+          "minimum": "P5.30",
+          "source": "https://www.asrock.com/support/cpu.us.asp?s=AM4&u=684"
+        },
+        "RYZEN 5 5500GT": {
+          "minimum": "L8.02",
+          "source": "https://www.asrock.com/support/cpu.asp?s=AM4&u=744"
+        },
+        "RYZEN 5 5600G": {
+          "minimum": "P4.80",
+          "source": "https://www.asrock.com/support/cpu.us.asp?s=AM4&u=663"
+        }
+      },
+      "m2Source": "https://download.asrock.com/Manual/B450%20Pro4%20R2.0.pdf",
+      "m2Slots": [
+        {
+          "name": "M2_1",
+          "sata": false,
+          "nvme": true,
+          "sizes": [
+            "2242",
+            "2260",
+            "2280"
+          ],
+          "generation": 3,
+          "lanes": 4,
+          "cpuAttached": true,
+          "athlonLanes": 2
+        },
+        {
+          "name": "M2_2",
+          "sata": true,
+          "nvme": true,
+          "sizes": [
+            "2230",
+            "2242",
+            "2260",
+            "2280",
+            "22110"
+          ],
+          "generation": 3,
+          "lanes": 2,
+          "disabledSataPorts": 2
+        }
+      ]
+    },
+    "A520M-HVS": {
+      "source": "https://www.asrock.com/mb/AMD/A520M-HVS/index.asp#CPU",
+      "processors": {
+        "RYZEN 5 5500GT": {
+          "minimum": "P3.30",
+          "source": "https://www.asrock.com/support/cpu.asp?s=AM4&u=744"
+        },
+        "RYZEN 5 5500": {
+          "minimum": "P2.10",
+          "source": "https://www.asrock.com/support/cpu.us.asp?s=AM4&u=684"
+        },
+        "RYZEN 5 5600G": {
+          "minimum": "P1.60",
+          "source": "https://www.asrock.com/support/cpu.us.asp?s=AM4&u=663"
+        }
+      }
+    },
+    "H610M-H2/M.2": {
+      "source": "https://www.asrock.com/support/cpu.asp?s=1700&u=1339",
+      "processors": {
+        "CORE I5-12400": {
+          "minimum": "1.02"
+        }
+      }
+    },
+    "B550M-HDV": {
+      "source": "https://www.asrock.com/mb/AMD/B550M-HDV/index.asp#CPU",
+      "processors": {
+        "RYZEN 5 5500": {
+          "minimum": "P2.10",
+          "source": "https://www.asrock.com/support/cpu.us.asp?s=AM4&u=684"
+        },
+        "RYZEN 5 5500GT": {
+          "minimum": "P3.30",
+          "source": "https://www.asrock.com/support/cpu.us.asp?s=AM4&u=744"
+        },
+        "RYZEN 5 5600G": {
+          "minimum": "P1.70",
+          "source": "https://www.asrock.com/support/cpu.us.asp?s=AM4&u=663"
+        }
+      }
+    }
+  },
+  "ASUS": {
+    "PRIME A520M-K": {
+      "source": "https://www.asus.com/supportonly/prime%20a520m-k/helpdesk_cpu/",
+      "processors": {
+        "RYZEN 5 5500": {
+          "minimum": "2423"
+        },
+        "RYZEN 5 5600": {
+          "minimum": "2423"
+        },
+        "RYZEN 5 5500F": {
+          "minimum": "3621"
+        },
+        "RYZEN 5 5500GT": {
+          "minimum": "2803"
+        },
+        "RYZEN 5 5600G": {
+          "minimum": "1401"
+        },
+        "RYZEN 5 5600GT": {
+          "minimum": "2803"
+        },
+        "RYZEN 5 5600X": {
+          "minimum": "1004"
+        },
+        "RYZEN 5 5600X3D": {
+          "minimum": "2803"
+        },
+        "RYZEN 5 5600XT": {
+          "minimum": "2803"
+        }
+      }
+    }
+  }
+}

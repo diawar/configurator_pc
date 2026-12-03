@@ -1,0 +1,116 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2554,
+      "expected_article": "ROG STRIX X870E-E GAMING NEO",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870E-E GAMING NEO",
+      "expected_sku": "p1:88945893",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870E-E_GAMING_WIFI7_NEO/E27607_ROG_STRIX_X870E-E_GAMING_WIFI7_NEO_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX X870E-E GAMING NEO, Exact NEO board. Power connectors section explicitly permits a single 8-pin CPU power plug or two. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 2650,
+      "expected_article": "ROG CROSSHAIR X670E HERO",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X670E HERO",
+      "expected_sku": "p1:58863",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "3 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2P, CHA_FAN3P]",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A",
+            "1 x W_PUMP+ 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20CROSSHAIR%20X670E%20HERO/E21169_ROG_CROSSHAIR_X670E_HERO_UM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR X670E HERO, Exact X670E HERO physical guide with pinouts and current table. Manufacturer exact Cooling section https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x670e-hero-model/ states PWM/DC auto-detection on fan headers and dedicated PWM/DC support for AIO_PUMP and W_PUMP+. CPU fan headers share control. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 1 A', '1 x CPU_OPT 4-pin PWM DC 1 A', '3 x CHA_FAN 4-pin PWM DC 1 A [CHA_FAN1P, CHA_FAN2P, CHA_FAN3P]', '1 x CHA_FAN4 4-pin PWM DC 1 A', '1 x AIO_PUMP 4-pin PWM DC 1 A', '1 x W_PUMP+ 4-pin PWM DC 3 A']."
+        }
+      }
+    },
+    {
+      "product_id": 5475,
+      "expected_article": "PRO Z890-S WIFI6E",
+      "expected_name": "Материнская плата MSI PRO Z890-S WIFI6E",
+      "expected_sku": "p1:88942139",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/PRO-Z890-S-WIFI6E/Gallery",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO Z890-S WIFI6E, Official overhead and angled photos of the exact black PRO Z890-S WIFI6E PCB (printed model visible) show component-side EPS, ATX and chassis headers. Top view https://storage-asset.msi.com/global/picture/product/product_1768446499b6827f3746c68f4a5aea1b2fef4a0877.webp. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 11508,
+      "expected_article": "ROG CROSSHAIR 2006",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR 2006",
+      "expected_sku": "p1:88956114",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_2006/E28021_ROG_CROSSHAIR_2006_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG CROSSHAIR 2006, Exact AMD X870E anniversary model, E28021 Power connectors section explicitly permits one 8-pin CPU plug or two. The separate PCIe auxiliary connector is not CPU power. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 13178,
+      "expected_article": "ROG STRIX B860-I GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B860-I GAMING WIFI",
+      "expected_sku": "p1:88935071",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CHA_FAN 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_STRIX_B860-I_GAMING_WIFI/E25195_ROG_STRIX_B860-I_GAMING_WIFI_EM_WEB.pdf?model=ROG+STRIX+B860-I+GAMING+WIFI",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ROG STRIX B860-I GAMING WIFI, Exact ITX guide lists three physical headers, all 4-pin and 1 A. Exact Cooling section https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/ specifies PWM/DC for CPU and AIO and auto-detection on the single chassis header. The physical inventory follows the manual. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 1 A', '1 x CHA_FAN 4-pin PWM DC 1 A', '1 x AIO_PUMP 4-pin PWM DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 14116,
+      "expected_article": "MS-B760M Gaming WiFi Gank V2",
+      "expected_name": "Материнская плата MaxSun B760M Gaming WiFi Gank V2, MS-B760M Gaming WiFi Gank V2",
+      "expected_sku": "p1:88949050",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB 3.2 Gen2x2 Type-E"
+          ],
+          "source_url": "https://www.maxsun.com/products/b760m-gaming-wifi-gank",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-B760M Gaming WiFi Gank V2, Exact GANK V2 Internal I/O, USB and marked top-side layout confirm one standard dual-row USB 2.0 connector, one standard 19-pin 5 Gbps connector, and one 20 Gbps front Type-C header. The additional single-row USB 2.0 connector is documented separately here because it cannot accept a regular dual-row chassis plug. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB 3.2 Gen2x2 Type-E']."
+        }
+      }
+    }
+  ]
+}

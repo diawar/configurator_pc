@@ -1,0 +1,308 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 63,
+      "expected_article": "MS-Terminator B760M D4 V2",
+      "expected_name": "Материнская плата MaxSun Terminator B760M D4 V2, MS-Terminator B760M D4 V2",
+      "expected_sku": "p1:88946347",
+      "properties": {
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://www.maxsun.com.cn/2025/0614/6511.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Terminator B760M D4 V2, Exact wired MS-Terminator B760M D4 V2 A0 manufacturer manual sections I and II archived at https://device.report/m/7e1eec778f78a1d55d1bfed032553ec43384db8e82d34fd1b79da0aea6b1a853. Physical 8+4 power is listed without stating which plugs are mandatory. max_memory_gb: 128."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2025/0614/6511.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Terminator B760M D4 V2, Exact wired MS-Terminator B760M D4 V2 A0 manufacturer manual sections I and II archived at https://device.report/m/7e1eec778f78a1d55d1bfed032553ec43384db8e82d34fd1b79da0aea6b1a853. Physical 8+4 power is listed without stating which plugs are mandatory. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        }
+      }
+    },
+    {
+      "product_id": 10426,
+      "expected_article": "MS-Challenger H610M",
+      "expected_name": "Материнская плата MaxSun Challenger H610M, MS-Challenger H610M",
+      "expected_sku": "p1:88889696",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel H610",
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. chipset: Intel H610."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 3,
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. sata_ports: 3."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2242/2280 PCIe 3.0 x4/x2"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. m2_interfaces: ['M.2 Key M: 2242/2280 PCIe 3.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2022/0415/5685.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger H610M, Exact MS-Challenger H610M manual, not H610M-H or H610M-R. Model-specific Specifications and complete Built-in I/O section in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-h610m_instrukcia_165900_05032026.pdf. Generic illustrations elsewhere in the manual show several alternate CPU power connectors; model-specific section lists 8-pin only. lighting_headers: ['none']."
+        }
+      }
+    },
+    {
+      "product_id": 10574,
+      "expected_article": "MS-Challenger B760M-F WIFI",
+      "expected_name": "Материнская плата MaxSun Challenger B760M-F WIFI, MS-Challenger B760M-F WIFI",
+      "expected_sku": "p1:88936510",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b760m-f-wifi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F WIFI, Exact WIFI variant manufacturer manual https://manual.holod.ru/manual/1559/1249947_637776.pdf, chapter I component-side connectors and section 2.1 lamp headers, cross-checked with the official model page for lighting. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/ms-challenger-b760m-f-wifi",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F WIFI, Exact WIFI variant manufacturer manual https://manual.holod.ru/manual/1559/1249947_637776.pdf, chapter I component-side connectors and section 2.1 lamp headers, cross-checked with the official model page for lighting. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 11001,
+      "expected_article": "MS-Challenger B760M-F",
+      "expected_name": "Материнская плата MaxSun Challenger B760M-F, MS-Challenger B760M-F",
+      "expected_sku": "p1:88889697",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact wired B760M-F option. Complete internal connector sections in https://drv.dns-shop.ru/drivers/oth/M/materinskaa-plata-maxsun-challenger-b760m-f_instrukcia_170335_05032026.pdf and the official model page contain no RGB or ARGB connector. lighting_headers: ['none']."
+        }
+      }
+    },
+    {
+      "product_id": 12321,
+      "expected_article": "Terminator B550M",
+      "expected_name": "Материнская плата MaxSun Terminator B550M",
+      "expected_sku": "p1:88926016",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM4",
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. socket: AM4."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B550",
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. chipset: AMD B550."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. sata_ports: 4."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 2242/2280 SATA or PCIe 4.0 x4/x2 (PCIe generation depends on CPU)"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. m2_interfaces: ['M.2 2242/2280 SATA or PCIe 4.0 x4/x2 (PCIe generation depends on CPU)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com.cn/2022/0416/5694.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Terminator B550M, Manufacturer manual exact MS-Terminator B550M base model, sections I and II, https://device.report/m/fbf29f8918c737273f2566de25244c4b57c14314ec2bcfb82ce312fd34695afa. B550M V2 and 2.5G manuals are separate. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        }
+      }
+    },
+    {
+      "product_id": 30892,
+      "expected_article": "Challenger B450M",
+      "expected_name": "Материнская плата MaxSun Challenger B450M",
+      "expected_sku": "p1:88960098",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/ko/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Exact MS-Challenger B450M page and manufacturer manual https://device.report/m/d15a67a04798d80e36fda74ad74e4bb37dbfd49f6f20a8b32dcdf8fb68029121, sections USB and in-board sockets. M.2 generation is inconsistent across the English and Chinese sections. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://www.maxsun.com/ko/products/challenger-b450m",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B450M, Exact MS-Challenger B450M page and manufacturer manual https://device.report/m/d15a67a04798d80e36fda74ad74e4bb37dbfd49f6f20a8b32dcdf8fb68029121, sections USB and in-board sockets. M.2 generation is inconsistent across the English and Chinese sections. lighting_headers: ['none']."
+        }
+      }
+    }
+  ]
+}

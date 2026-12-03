@@ -1,0 +1,103 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 20808,
+      "expected_sku": "p1:88940730",
+      "expected_name": "Корпус 1stPlayer UView UV6 UV6-BK-2FC7R-1FC7 Black",
+      "expected_article": "UV6-BK-2FC7R-1FC7",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/product/pc-case-uv6/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "UV6-BK-2FC7R-1FC7. Manufacturer UV6 mounting specification and the exact regional SKU factory fan record. The two stock side/front-side 120 mm fans fill the front-designated mounts and the single rear mount is occupied."
+        }
+      }
+    },
+    {
+      "product_id": 20809,
+      "expected_sku": "p1:88940729",
+      "expected_name": "Корпус 1stPlayer UView UV6 UV6-WH-2FC7R-W-1FC7-W White",
+      "expected_article": "UV6-WH-2FC7R-W-1FC7-W",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/product/pc-case-uv6/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "UV6-WH-2FC7R-W-1FC7-W. Manufacturer UV6 mounting specification and the exact regional SKU factory fan record. The two stock side/front-side 120 mm fans fill the front-designated mounts and the single rear mount is occupied."
+        }
+      }
+    },
+    {
+      "product_id": 21871,
+      "expected_sku": "p1:88941865",
+      "expected_name": "Корпус 1stPlayer AU6 AU6-WH-2FA7-14-W-2FA7R-W-1FA7-W White",
+      "expected_article": "AU6-WH-2FA7-14-W-2FA7R-W-1FA7-W",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/AU6-Specs-V260302K.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "AU6-WH-2FA7-14-W-2FA7R-W-1FA7-W. Manufacturer AU6 mechanical layout. Exact SKU factory inventory already confirms two front 140 mm, two bottom 120 mm, and one rear 120 mm. These zones are occupied."
+        }
+      }
+    },
+    {
+      "product_id": 21872,
+      "expected_sku": "p1:88941866",
+      "expected_name": "Корпус 1stPlayer AU6 AU6-BK-2FA7-14-2FA7R-1FA7 Black",
+      "expected_article": "AU6-BK-2FA7-14-2FA7R-1FA7",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm"
+          ],
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/AU6-Specs-V260302K.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "AU6-BK-2FA7-14-2FA7R-1FA7. Manufacturer AU6 mechanical layout. Exact SKU factory inventory already confirms two front 140 mm, two bottom 120 mm, and one rear 120 mm. These zones are occupied."
+        }
+      }
+    },
+    {
+      "product_id": 23819,
+      "expected_sku": "p1:88913464",
+      "expected_name": "Корпус Thermaltake The Tower 200 CA-1X9-00S6WN-00 Snow",
+      "expected_article": "CA-1X9-00S6WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Top: 1 x 140 mm CT140 PWM; Rear: 1 x 140 mm CT140 PWM",
+          "source_url": "https://br.thermaltake.com/the-tower-200-snow-mini-chassis.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S6WN-00. Exact Tower 200 Snow official cooling. Top occupied. The second rear location is conditional because rear storage uses that area. The included cover and right-side bracket have verified additional mounts. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 2 x 120 mm or 2 x 140 mm",
+            "PSU cover: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://br.thermaltake.com/the-tower-200-snow-mini-chassis.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X9-00S6WN-00. Exact Tower 200 Snow official cooling. Top occupied. The second rear location is conditional because rear storage uses that area. The included cover and right-side bracket have verified additional mounts. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

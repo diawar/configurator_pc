@@ -1,0 +1,252 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "motherboard",
+  "products": [
+    {
+      "product_id": 1623,
+      "expected_name": "Материнская плата MSI PRO H610M-E DDR5",
+      "expected_sku": "p1:88912174",
+      "expected_article": "PRO H610M-E DDR5",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_socket: LGA1700.",
+          "expected_before": null
+        },
+        "motherboard_chipset": {
+          "value": "Intel H610",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_chipset: Intel H610.",
+          "expected_before": null
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. memory_type: DDR5.",
+          "expected_before": null
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_memory_slots: 2.",
+          "expected_before": null
+        },
+        "motherboard_max_memory_gb": {
+          "value": 96,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_max_memory_gb: 96.",
+          "expected_before": null
+        },
+        "motherboard_form_factor": {
+          "value": "microATX",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_form_factor: microATX.",
+          "expected_before": null
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_sata_ports: 4.",
+          "expected_before": null
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_m2_slots: 1.",
+          "expected_before": null
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2242/2260/2280, PCIe 3.0 x4 or SATA; SATA_5 disabled with M.2 SATA"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_m2_interfaces: ['M2_1: 2242/2260/2280, PCIe 3.0 x4 or SATA; SATA_5 disabled with M.2 SATA'].",
+          "expected_before": null
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PRO H610M-E DDR5, manufacturer specification for this exact board variant. motherboard_pcie_x16: PCIe 4.0 x16.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4374,
+      "expected_name": "Материнская плата Gigabyte B850 EAGLE WF7 ICE",
+      "expected_sku": "p1:88942131",
+      "expected_article": "B850 EAGLE WF7 ICE",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_socket: AM5.",
+          "expected_before": null
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_chipset: AMD B850.",
+          "expected_before": null
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. memory_type: DDR5.",
+          "expected_before": null
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_memory_slots: 4.",
+          "expected_before": null
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_max_memory_gb: 256.",
+          "expected_before": null
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_form_factor: ATX.",
+          "expected_before": null
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_sata_ports: 4.",
+          "expected_before": null
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_m2_slots: 3.",
+          "expected_before": null
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/22110, PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000",
+            "M2B_CPU: 2280/22110, PCIe 4.0 x4/x2 (x2 only with Ryzen 8000 Phoenix 2)",
+            "M2C_SB: 2280/22110, PCIe 4.0 x2"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_m2_interfaces: ['M2A_CPU: 2280/22110, PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000', 'M2B_CPU: 2280/22110, PCIe 4.0 x4/x2 (x2 only with Ryzen 8000 Phoenix 2)', 'M2C_SB: 2280/22110, PCIe 4.0 x2'].",
+          "expected_before": null
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1); PCIe 4.0 x4 (Ryzen 8000 Phoenix 2)",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp?lan=en",
+          "source_kind": "manufacturer_site",
+          "evidence": "B850 EAGLE WF7 ICE, manufacturer specification for this exact board variant. motherboard_pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1); PCIe 4.0 x4 (Ryzen 8000 Phoenix 2).",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 7935,
+      "expected_name": "Материнская плата ASRock Z690 PG VELOCITA",
+      "expected_sku": "p1:56154",
+      "expected_article": "Z690 PG VELOCITA",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_socket: LGA1700.",
+          "expected_before": null
+        },
+        "motherboard_chipset": {
+          "value": "Intel Z690",
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_chipset: Intel Z690.",
+          "expected_before": null
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. memory_type: DDR5.",
+          "expected_before": null
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_memory_slots: 4.",
+          "expected_before": null
+        },
+        "motherboard_max_memory_gb": {
+          "value": 192,
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_max_memory_gb: 192. The current specification supersedes the 128 GB figure in the older PDF manual.",
+          "expected_before": null
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_form_factor: ATX.",
+          "expected_before": null
+        },
+        "motherboard_sata_ports": {
+          "value": 6,
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_sata_ports: 6.",
+          "expected_before": null
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_m2_slots: 4.",
+          "expected_before": null
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2260/2280 PCIe 4.0 x4",
+            "M2_2: 2260/2280 PCIe 3.0 x4 or SATA3",
+            "M2_3: 2242/2260/2280/22110 PCIe 4.0 x4",
+            "M2_4: 2260/2280 PCIe 5.0 x4; reduces PCIE1 to x8"
+          ],
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_m2_interfaces: ['M2_1: 2260/2280 PCIe 4.0 x4', 'M2_2: 2260/2280 PCIe 3.0 x4 or SATA3', 'M2_3: 2242/2260/2280/22110 PCIe 4.0 x4', 'M2_4: 2260/2280 PCIe 5.0 x4; reduces PCIE1 to x8'].",
+          "expected_before": null
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (x8 when M2_4 is occupied)",
+          "source_url": "https://pg.asrock.com/mb/Intel/Z690%20PG%20Velocita/index.asp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Z690 PG VELOCITA, manufacturer specification for this exact board variant. motherboard_pcie_x16: PCIe 5.0 x16 (x8 when M2_4 is occupied).",
+          "expected_before": null
+        }
+      }
+    }
+  ]
+}

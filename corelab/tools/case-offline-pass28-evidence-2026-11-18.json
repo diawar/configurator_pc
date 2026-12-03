@@ -1,0 +1,660 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1870,
+      "expected_sku": "p1:88918297",
+      "expected_name": "Корпус PCcooler C3 T500 ARGB Black, C3T500 ARGB BK",
+      "expected_article": "C3T500 ARGB BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB; Bottom: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. Manufacturer C3-T500 D6 ARGB technical table specifies six fitted fans. The D6 package corresponds to the color suffix, while D0 is fanless. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB BK. Manufacturer C3-T500 D6 ARGB technical table specifies six fitted fans. The D6 package corresponds to the color suffix, while D0 is fanless. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4748,
+      "expected_sku": "p1:88918296",
+      "expected_name": "Корпус PCcooler C3 T500 ARGB White",
+      "expected_article": "C3T500 ARGB WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB; Bottom: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. Manufacturer C3-T500 D6 ARGB technical table specifies six fitted fans. The D6 package corresponds to the color suffix, while D0 is fanless. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T500-ARGB?id=57",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 ARGB WH. Manufacturer C3-T500 D6 ARGB technical table specifies six fitted fans. The D6 package corresponds to the color suffix, while D0 is fanless. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 17914,
+      "expected_sku": "p1:88946469",
+      "expected_name": "Корпус PCcooler C3 T500 C3T500 White",
+      "expected_article": "C3T500 WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. Exact C3-T500WHD0-GL no-fan White model. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.pccooler.com/details/122",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3T500 WH. Exact C3-T500WHD0-GL no-fan White model. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 200,
+      "expected_sku": "p1:88931348",
+      "expected_name": "Корпус PCcooler C3 D310 C3D310 White",
+      "expected_article": "C3D310 WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 350,
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. Only the non-ARGB C3D310 P0 chassis. Available locations are taken from the manufacturers C3D310 installation specifications. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Front: 3 x 120 mm or 2 x 140 mm",
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3D310?id=132",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D310 WH. Only the non-ARGB C3D310 P0 chassis. Available locations are taken from the manufacturers C3D310 installation specifications. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7547,
+      "expected_sku": "p1:88918298",
+      "expected_name": "Корпус PCcooler C3 D510 ARGB White, C3D510 WH ARGB",
+      "expected_article": "C3D510 WH ARGB",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/127",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. PCCOOLER technical model table and published variant specification."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.pccooler.com/details/127",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. PCCOOLER technical model table and published variant specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 390,
+          "source_url": "https://www.pccooler.com/details/127",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 205,
+          "source_url": "https://www.pccooler.com/details/127",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.pccooler.com/details/127",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.pccooler.com/details/127",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. PCCOOLER technical model table and published variant specification."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.pccooler.com/details/127",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. PCCOOLER technical model table and published variant specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "3 x 120 mm ARGB",
+          "source_url": "https://www.pccooler.com/details/127",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3D510 WH ARGB. Exact White ARGB WHP3 official table specifies three stock 120 mm ARGB fans. Their location is not explicit in the table."
+        }
+      }
+    },
+    {
+      "product_id": 3366,
+      "expected_sku": "p1:88938238",
+      "expected_name": "Корпус PCcooler C3 T700 ARGB Black, C3 T700 ARGB BK",
+      "expected_article": "C3 T700 ARGB BK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. PCCOOLER technical model table and published variant specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "4 x 120 mm ARGB",
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB BK. Exact four-fan C3 T700 ARGB technical table. Locations of included fans and BTF board format are not explicit."
+        }
+      }
+    },
+    {
+      "product_id": 9180,
+      "expected_sku": "p1:88937915",
+      "expected_name": "Корпус PCcooler C3 T700 ARGB White",
+      "expected_article": "C3 T700 ARGB WH",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 1
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. PCCOOLER technical model table and published variant specification."
+        },
+        "case_preinstalled_fans": {
+          "value": "4 x 120 mm ARGB",
+          "source_url": "https://www.pccooler.com/details/C3-T700-ARGB?id=255",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "C3 T700 ARGB WH. Exact four-fan C3 T700 ARGB technical table. Locations of included fans and BTF board format are not explicit."
+        }
+      }
+    }
+  ]
+}

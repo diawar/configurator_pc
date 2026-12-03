@@ -1,0 +1,385 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2609,
+      "expected_article": "B860 DS3H",
+      "expected_name": "Материнская плата Gigabyte B860 DS3H",
+      "expected_sku": "p1:88933806",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A",
+            "1 x FAN3A_PUMP 4-pin PWM DC 2 A",
+            "1 x FAN3B_PUMP 4-pin PWM DC 2 A (synchronized with FAN3A_PUMP, no tachometer input)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h-wifi6e_1201_e.pdf?v=7de179ed3e35ba3ac0662fd2fa726f55",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H, The shared GIGABYTE guide pp. 20–21 shows physical pins and synchronized FAN3A/B speed control. The exact model Smart Fan 6 page https://www.gigabyte.com/Motherboard/B860-DS3H-rev-10 explicitly rates each physical header at up to 24 W at 12 V. FAN3B pin 3 is NC, so the two headers are not independent speed-feedback channels. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A', '1 x FAN3A_PUMP 4-pin PWM DC 2 A', '1 x FAN3B_PUMP 4-pin PWM DC 2 A (synchronized with FAN3A_PUMP, no tachometer input)']."
+        }
+      }
+    },
+    {
+      "product_id": 2703,
+      "expected_article": "B760 DS3H AX DDR4",
+      "expected_name": "Материнская плата Gigabyte B760 DS3H AX DDR4",
+      "expected_sku": "p1:59705",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x SYS_FAN2A 4-pin PWM DC 2 A",
+            "1 x SYS_FAN2B 4-pin PWM DC 2 A (synchronized with SYS_FAN2A, no tachometer input)",
+            "1 x SYS_FAN3_PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-DS3H-AX-DDR4-rev-1x",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact model included in GIGABYTE B760 DS3H series manual https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf. Internal connectors and pin tables show the six physical headers with PWM and voltage control, each rated 2 A. Current is specified per header; SYS_FAN2A/2B have synchronized control and SYS_FAN2B lacks tachometer input. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x SYS_FAN2A 4-pin PWM DC 2 A', '1 x SYS_FAN2B 4-pin PWM DC 2 A (synchronized with SYS_FAN2A, no tachometer input)', '1 x SYS_FAN3_PUMP 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 5569,
+      "expected_article": "ROG STRIX X870-I GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX X870-I GAMING WIFI",
+      "expected_sku": "p1:88943688",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CHA_FAN 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-I_GAMING_WIFI/E28633_ROG_STRIX_X870-I_GAMING_WIFI_EM_V3_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-I_GAMING_WIFI/E28633_ROG_STRIX_X870-I_GAMING_WIFI_EM_V3_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:58.926559+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact ROG STRIX X870-I support page lists AMD 800 BIOS manual. Actual physical guide shows one CPU_FAN, one CHA_FAN and one AIO_PUMP. Series UEFI Q-Fan sections document all three modes, matching the actual connector roles. Exact current and pins in https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_X870-I_GAMING_WIFI/E28633_ROG_STRIX_X870-I_GAMING_WIFI_EM_V3_WEB.pdf and control modes at https://dlcdnets.asus.com/pub/ASUS/mb/13MANUAL/E25269_AMD_800_Series_BIOS_manual_EM_WEB.pdf"
+        }
+      }
+    },
+    {
+      "product_id": 7260,
+      "expected_article": "B860 DS3H WIFI6E",
+      "expected_name": "Материнская плата Gigabyte B860 DS3H WIFI6E",
+      "expected_sku": "p1:88933807",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A",
+            "1 x FAN3A_PUMP 4-pin PWM DC 2 A",
+            "1 x FAN3B_PUMP 4-pin PWM DC 2 A (synchronized with FAN3A_PUMP, no tachometer input)"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860-ds3h-wifi6e_1201_e.pdf?v=7de179ed3e35ba3ac0662fd2fa726f55",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860 DS3H WIFI6E, The shared GIGABYTE guide pp. 20–21 shows physical pins and synchronized FAN3A/B speed control. The exact model Smart Fan 6 page https://www.gigabyte.com/Motherboard/B860-DS3H-WIFI6E-rev-10 explicitly rates each physical header at up to 24 W at 12 V. FAN3B pin 3 is NC, so the two headers are not independent speed-feedback channels. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A', '1 x FAN3A_PUMP 4-pin PWM DC 2 A', '1 x FAN3B_PUMP 4-pin PWM DC 2 A (synchronized with FAN3A_PUMP, no tachometer input)']."
+        }
+      }
+    },
+    {
+      "product_id": 16928,
+      "expected_article": "B760 DS3H DDR5",
+      "expected_name": "Материнская плата Gigabyte B760 DS3H DDR5",
+      "expected_sku": "p1:88913637",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 2 A",
+            "1 x SYS_FAN2A 4-pin PWM DC 2 A",
+            "1 x SYS_FAN2B 4-pin PWM DC 2 A (synchronized with SYS_FAN2A, no tachometer input)",
+            "1 x SYS_FAN3_PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-DS3H-rev-10",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 DS3H DDR5, Exact model included in GIGABYTE B760 DS3H series manual https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf. Internal connectors and pin tables show the six physical headers with PWM and voltage control, each rated 2 A. Current is specified per header; SYS_FAN2A/2B have synchronized control and SYS_FAN2B lacks tachometer input. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 2 A', '1 x SYS_FAN2A 4-pin PWM DC 2 A', '1 x SYS_FAN2B 4-pin PWM DC 2 A (synchronized with SYS_FAN2A, no tachometer input)', '1 x SYS_FAN3_PUMP 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 17358,
+      "expected_article": "TUF GAMING Z690-PLUS",
+      "expected_name": "Материнская плата ASUS TUF GAMING Z690-PLUS",
+      "expected_sku": "p1:58321",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_Z690-PLUS/E19575_TUF_GAMING_Z690-PLUS_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_Z690-PLUS/E19575_TUF_GAMING_Z690-PLUS_UM_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:59.050132+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact TUF Z690-PLUS official support page links the series BIOS manual, which gives CPU and chassis Q-Fan PWM/DC controls and AIO Pump behavior. The exact DDR5 overview confirms both modes for chassis fan and AIO headers. Physical guide lists shared CPU_FAN and CPU_OPT control. Exact current and pins in https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_Z690-PLUS/E19575_TUF_GAMING_Z690-PLUS_UM_WEB.pdf and control modes at https://dlcdnets.asus.com/pub/ASUS/mb/13MANUAL/PRIME_PROART_TUF_GAMING_Intel_600_Series_BIOS_EM_WEB_EN.pdf"
+        }
+      }
+    },
+    {
+      "product_id": 29140,
+      "expected_article": "PRIME X870-P",
+      "expected_name": "Материнская плата ASUS PRIME X870-P",
+      "expected_sku": "p1:88930675",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 1 A",
+            "1 x CPU_OPT 4-pin PWM DC 1 A",
+            "1 x CHA_FAN1 4-pin PWM DC 1 A",
+            "1 x CHA_FAN2 4-pin PWM DC 1 A",
+            "1 x CHA_FAN3 4-pin PWM DC 1 A",
+            "1 x CHA_FAN4 4-pin PWM DC 1 A",
+            "1 x AIO_PUMP 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "1 x CPU_FAN 4-pin",
+                "kind": "cpu_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_fan"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x CPU_OPT 4-pin",
+                "kind": "cpu_opt_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "cpu_opt"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x PUMP 4-pin",
+                "kind": "pump_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "pump"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN1]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN1"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN2]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN2"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN3]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN3"
+                ],
+                "max_current_a": 1.0
+              },
+              {
+                "raw": "1 x SYS_FAN 4-pin [CHA_FAN4]",
+                "kind": "system_fan_header",
+                "pins": 4,
+                "count": 1,
+                "roles": [
+                  "system_fan"
+                ],
+                "header_ids": [
+                  "CHA_FAN4"
+                ],
+                "max_current_a": 1.0
+              }
+            ],
+            "value_state": "unknown",
+            "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf",
+            "source_kind": "manufacturer_document",
+            "value_number": null,
+            "updated_at": "2026-11-18T06:03:59.086380+00:00"
+          },
+          "reviewed_fan_modes": true,
+          "evidence": "Exact PRIME X870-P official support page lists this AMD 800 BIOS guide, which gives PWM/DC options for CPU, chassis and AIO ports. Physical guide lists shared CPU_FAN and CPU_OPT control. Exact current and pins in https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/PRIME_X870-P/E23913_PRIME_X870-P_EM_WEB.pdf and control modes at https://dlcdnets.asus.com/pub/ASUS/mb/13MANUAL/E25269_AMD_800_Series_BIOS_manual_EM_WEB.pdf"
+        }
+      }
+    }
+  ]
+}

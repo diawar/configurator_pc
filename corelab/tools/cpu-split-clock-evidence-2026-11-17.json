@@ -1,0 +1,469 @@
+{
+  "organization_id": 1,
+  "products": [
+    {
+      "product_id": 908,
+      "expected_article": "Core i7-12700F OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.1,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134592/intel-core-i712700f-processor-25m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.10 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134592/intel-core-i712700f-processor-25m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.60 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 1109,
+      "expected_article": "Core i9-12900 BOX",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.4,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134597/intel-core-i912900-processor-30m-cache-up-to-5-10-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.40 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.8,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134597/intel-core-i912900-processor-30m-cache-up-to-5-10-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.80 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 1143,
+      "expected_article": "Core i5-14600 OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.7,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236845/intel-core-i5-processor-14600-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.7 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.0,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236845/intel-core-i5-processor-14600-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 2084,
+      "expected_article": "Core i5-13400 OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230495/intel-core-i513400-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.50 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.8,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230495/intel-core-i513400-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.80 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 2802,
+      "expected_article": "Core Ultra 5 245K OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 4.2,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 4.2 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 3.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 3.6 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 7131,
+      "expected_article": "Core i5-14500 OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.6 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.9,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.9 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 7311,
+      "expected_article": "Core Ultra 5 250KF Plus OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 4.2,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/245689/intel-core-ultra-5-processor-250kf-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 4.2 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 3.3,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/245689/intel-core-ultra-5-processor-250kf-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 3.3 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 7322,
+      "expected_article": "Core Ultra 5 250K Plus OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 4.2,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 4.2 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 3.3,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 3.3 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 7331,
+      "expected_article": "Core Ultra 5 230F OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.4,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241875/intel-core-ultra-5-processor-230f-24m-cache-up-to-5-00-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.4 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.9,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241875/intel-core-ultra-5-processor-230f-24m-cache-up-to-5-00-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.9 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 7408,
+      "expected_article": "Core Ultra 5 245K BOX",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 4.2,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 4.2 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 3.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 3.6 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 7862,
+      "expected_article": "Core i5-13500 OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230580/intel-core-i513500-processor-24m-cache-up-to-4-80-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.50 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.8,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230580/intel-core-i513500-processor-24m-cache-up-to-4-80-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.80 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 8868,
+      "expected_article": "Core i5-14400F OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.5 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.8,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.8 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 8892,
+      "expected_article": "Core i5-13400F OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.50 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.8,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.80 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 9149,
+      "expected_article": "Core Ultra 5 235 OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.4,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241674/intel-core-ultra-5-processor-235-24m-cache-up-to-5-00-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.4 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.9,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241674/intel-core-ultra-5-processor-235-24m-cache-up-to-5-00-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.9 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 9986,
+      "expected_article": "Core i5-13600K OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.50 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.60 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 10038,
+      "expected_article": "Core i7-13700KF OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.4,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230489/intel-core-i713700kf-processor-30m-cache-up-to-5-40-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.40 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230489/intel-core-i713700kf-processor-30m-cache-up-to-5-40-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.50 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 12762,
+      "expected_article": "Core i5-13600KF OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230494/intel-core-i513600kf-processor-24m-cache-up-to-5-10-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.50 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230494/intel-core-i513600kf-processor-24m-cache-up-to-5-10-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.60 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 13243,
+      "expected_article": "Core Ultra 5 225F OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.3,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.3 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.7,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.7 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 13668,
+      "expected_article": "Core Ultra 7 265KF OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.9,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241062/intel-core-ultra-7-processor-265kf-30m-cache-up-to-5-50-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.9 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 3.3,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241062/intel-core-ultra-7-processor-265kf-30m-cache-up-to-5-50-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 3.3 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 14011,
+      "expected_article": "Core i5-14600K OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.5 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.6 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 14754,
+      "expected_article": "Core i5-14400 OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.5,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz.html",
+          "evidence": "Performance-core Base Frequency: 2.5 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.8,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz.html",
+          "evidence": "Efficient-core Base Frequency: 1.8 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 15194,
+      "expected_article": "Core Ultra 5 245KF OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 4.2,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 4.2 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 3.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 3.6 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 15601,
+      "expected_article": "Core i9-13900KF OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.0,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230497/intel-core-i913900kf-processor-36m-cache-up-to-5-80-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.00 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.2,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/230497/intel-core-i913900kf-processor-36m-cache-up-to-5-80-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.20 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 16445,
+      "expected_article": "Core Ultra 5 225 OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.3,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.3 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.7,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.7 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 18606,
+      "expected_article": "Core Ultra 5 245KF BOX",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 4.2,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 4.2 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 3.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 3.6 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 19011,
+      "expected_article": "Core i7-12700KF OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134595/intel-core-i712700kf-processor-25m-cache-up-to-5-00-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.60 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.7,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134595/intel-core-i712700kf-processor-25m-cache-up-to-5-00-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.70 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 20519,
+      "expected_article": "Core i7-12700 OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.1,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134591/intel-core-i712700-processor-25m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.10 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134591/intel-core-i712700-processor-25m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.60 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 20817,
+      "expected_article": "Core i7-12700 BOX",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 2.1,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134591/intel-core-i712700-processor-25m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 2.10 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 1.6,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134591/intel-core-i712700-processor-25m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 1.60 GHz"
+        }
+      }
+    },
+    {
+      "product_id": 26207,
+      "expected_article": "Core i5-12600K OEM",
+      "properties": {
+        "cpu_p_core_base_clock_ghz": {
+          "value": 3.7,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134589/intel-core-i512600k-processor-20m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Performance-core Base Frequency: 3.70 GHz"
+        },
+        "cpu_e_core_base_clock_ghz": {
+          "value": 2.8,
+          "source_url": "https://www.intel.com/content/www/us/en/products/sku/134589/intel-core-i512600k-processor-20m-cache-up-to-4-90-ghz/specifications.html",
+          "evidence": "Efficient-core Base Frequency: 2.80 GHz"
+        }
+      }
+    }
+  ]
+}

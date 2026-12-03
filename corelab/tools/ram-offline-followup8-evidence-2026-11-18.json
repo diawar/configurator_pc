@@ -1,0 +1,79 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "ram",
+  "products": [
+    {
+      "product_id": 9027,
+      "expected_sku": "p1:88945809",
+      "expected_name": "Оперативная память DDR4 3200/16Gb KingBank KJXS, K5.01.FP049D7201",
+      "expected_article": "K5.01.FP049D7201",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/zh-cn/MemoryProduct_zh-cn/2479.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D7201. KingBank KJXS DDR4 ordering table lists exact FP049D7201 as a single 16GB 3200 CL16 desktop module; dual packs are separate 32GB (16GBx2) rows."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/zh-cn/MemoryProduct_zh-cn/2479.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D7201. KingBank KJXS DDR4 ordering table lists exact FP049D7201 as a single 16GB 3200 CL16 desktop module; dual packs are separate 32GB (16GBx2) rows."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/zh-cn/MemoryProduct_zh-cn/2479.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D7201. KingBank KJXS DDR4 ordering table lists exact FP049D7201 as a single 16GB 3200 CL16 desktop module; dual packs are separate 32GB (16GBx2) rows."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/zh-cn/MemoryProduct_zh-cn/2479.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D7201. KingBank KJXS DDR4 ordering table lists exact FP049D7201 as a single 16GB 3200 CL16 desktop module; dual packs are separate 32GB (16GBx2) rows."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/zh-cn/MemoryProduct_zh-cn/2479.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D7201. KingBank KJXS DDR4 ordering table lists exact FP049D7201 as a single 16GB 3200 CL16 desktop module; dual packs are separate 32GB (16GBx2) rows."
+        },
+        "component_color": {
+          "value": "Серебристый",
+          "expected_before": null,
+          "source_url": "https://www.kingbank.com/zh-cn/MemoryProduct_zh-cn/2479.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "K5.01.FP049D7201. KingBank KJXS DDR4 ordering table lists exact FP049D7201 as a single 16GB 3200 CL16 desktop module; dual packs are separate 32GB (16GBx2) rows."
+        }
+      }
+    },
+    {
+      "product_id": 9859,
+      "expected_sku": "p1:88946228",
+      "expected_name": "Оперативная память DDR3 1600/8Gb Hikvision U1, HKED3081BAA2A0ZA1",
+      "expected_article": "HKED3081BAA2A0ZA1",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://edshop.edsystem.cz/fileshare/products/specification/hik/spec_hs-udimm%20u1%20ddr3%201600mhz%28421838%29.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HKED3081BAA2A0ZA1. Exact model listed in Hikvision HS-UDIMM-U1 original datasheet. The 240-pin count in regional Hikvision sheet resolves generic intro copy about laptops."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://edshop.edsystem.cz/fileshare/products/specification/hik/spec_hs-udimm%20u1%20ddr3%201600mhz%28421838%29.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HKED3081BAA2A0ZA1. Exact model listed in Hikvision HS-UDIMM-U1 original datasheet. The 240-pin count in regional Hikvision sheet resolves generic intro copy about laptops."
+        }
+      }
+    }
+  ]
+}

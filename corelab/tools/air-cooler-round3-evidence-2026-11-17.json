@@ -1,0 +1,387 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "paid_api_calls": 0,
+  "products": [
+    {
+      "product_id": 5360,
+      "expected_sku": "p1:88916182",
+      "expected_name": "Кулер для процессора PCcooler R400 ARGB White",
+      "expected_article": "R400 ARGB WH",
+      "properties": {
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/73/202606161051578497.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact R400 ARGB WH official table LED 3PIN 5V; complete R-400 / R-400 ARGB instruction diagram shows one external ARGB lead, distinct from CPU_FAN."
+        }
+      }
+    },
+    {
+      "product_id": 25703,
+      "expected_sku": "p1:88916139",
+      "expected_name": "Кулер для процессора Jonsbo CR-1000 EVO ARGB Black",
+      "expected_article": "CR-1000 EVO ARGB Black",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "current_a": 0.16
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.jonsbo.com/en/../Upfiles/down/CR1000 EVO说明书(加西班牙语).pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "CR-1000 EVO ARGB Black: official exact product table specifies FAN 4Pin PWM, fan max0.16A. Official complete installation Step5 shows one CPU_FAN connection and one separate ARGB connection. Not transferred to Color White version."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.jonsbo.com/en/../Upfiles/down/CR1000 EVO说明书(加西班牙语).pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "CR-1000 EVO ARGB Black: complete installation Step5 one external ARGB LED lead; exact product table LED 3Pin ARGB, 5V. Fan and decorative lighting share the supplied complete connection; not guessed from number of light sources."
+        }
+      }
+    },
+    {
+      "product_id": 6194,
+      "expected_sku": "p1:88945667",
+      "expected_name": "Кулер для процессора PCcooler RZ620M X Black, RZ620M X BK",
+      "expected_article": "RZ620M X BK",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/17/202603100911092505.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RZ620M X complete supplied configuration: installation panel09 shows one external CPU_FAN and separate ARGB; exact product page Fan Connector 4-Pin PWM. Internal fan count not interpreted as board-header count."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/17/202603100911092505.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact RZ620M X table Lighting Type ARGB, connector5V3PIN. Complete panel09 one external ARGB lead; not a digital USB model."
+        }
+      }
+    },
+    {
+      "product_id": 7249,
+      "expected_sku": "p1:88942807",
+      "expected_name": "Кулер для процессора PCcooler RT620M X Black, RT620M X BK",
+      "expected_article": "RT620M X BK",
+      "properties": {
+        "cooling_lighting_connectors": {
+          "value": [
+            "none"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/35/202606161513061146.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact non-ARGB RT620M X manual complete panel09 and package show only integrated fan to CPU_FAN. No RGB/ARGB, display, lighting controller or USB connection."
+        }
+      }
+    },
+    {
+      "product_id": 7584,
+      "expected_sku": "p1:88945666",
+      "expected_name": "Кулер для процессора PCcooler RZ700D Black, RZ700D BK",
+      "expected_article": "RZ700D BK",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/7/202603201004459032.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RZ700D exact complete panel11 shows one external CPU_FAN lead for supplied fan assembly; exact model table4Pin PWM. Optional ARGB family diagram not substituted for this model."
+        }
+      }
+    },
+    {
+      "product_id": 8286,
+      "expected_sku": "p1:88945665",
+      "expected_name": "Кулер для процессора PCcooler RT620Pro Black, RT620Pro BK",
+      "expected_article": "RT620Pro BK",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/40/202409111631026712.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RT620Pro family exact manufacturer-linked manual: supplied two fans through adapterI into ONE CPU_FAN, panel09. Exact variant table confirms4Pin PWM. Header current not transferred across variants."
+        }
+      }
+    },
+    {
+      "product_id": 11223,
+      "expected_sku": "p1:88945671",
+      "expected_name": "Кулер для процессора PCcooler RT620Pro TC ARGB Black, RT620Pro TC ARGB BK",
+      "expected_article": "RT620Pro TC ARGB BK",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/40/202409111631026712.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RT620Pro family exact manufacturer-linked manual: supplied two fans through adapterI into ONE CPU_FAN, panel09. Exact variant table confirms4Pin PWM. Header current not transferred across variants."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/40/202409111631026712.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RT620Pro TC ARGB exact variants: complete panel10 shows supplied ARGB chain terminating in ONE external ARGB lead; exact model table3PIN5V. Non-ARGB RT620Pro and digital versions excluded."
+        }
+      }
+    },
+    {
+      "product_id": 28175,
+      "expected_sku": "p1:88942805",
+      "expected_name": "Кулер для процессора PCcooler RT620Pro TC ARGB White",
+      "expected_article": "RT620Pro TC ARGB WH",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/40/202409111631026712.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RT620Pro family exact manufacturer-linked manual: supplied two fans through adapterI into ONE CPU_FAN, panel09. Exact variant table confirms4Pin PWM. Header current not transferred across variants."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.cpspccooler.com/documents/40/202409111631026712.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "RT620Pro TC ARGB exact variants: complete panel10 shows supplied ARGB chain terminating in ONE external ARGB lead; exact model table3PIN5V. Non-ARGB RT620Pro and digital versions excluded."
+        }
+      }
+    },
+    {
+      "product_id": 6383,
+      "expected_sku": "p1:88951005",
+      "expected_name": "Кулер для процессора Deepcool AK620 G2 White",
+      "expected_article": "R-AK620G2-WHNNMN-GJD",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/AK620_G2_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact manufacturer-linked instruction, complete factory connection drawing: supplied fan assembly has ONE motherboard4-pin PWM input. Internal Y/speed switch does not require multiple motherboard headers. No display/USB variant substituted."
+        }
+      }
+    },
+    {
+      "product_id": 6754,
+      "expected_sku": "p1:88940677",
+      "expected_name": "Кулер для процессора Deepcool ASSASSIN VC ELITE R-ASN4-WHNVNN-GJD White",
+      "expected_article": "R-ASN4-WHNVNN-GJD",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/ASSASSIN_VC_ELITE_WH.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact manufacturer-linked instruction, complete factory connection drawing: supplied fan assembly has ONE motherboard4-pin PWM input. Internal Y/speed switch does not require multiple motherboard headers. No display/USB variant substituted."
+        }
+      }
+    },
+    {
+      "product_id": 21216,
+      "expected_sku": "p1:88940676",
+      "expected_name": "Кулер для процессора Deepcool ASSASSIN VC ELITE R-ASN4-BKNVNN-GJD Black",
+      "expected_article": "R-ASN4-BKNVNN-GJD",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/ASSASSIN_VC_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact manufacturer-linked instruction, complete factory connection drawing: supplied fan assembly has ONE motherboard4-pin PWM input. Internal Y/speed switch does not require multiple motherboard headers. No display/USB variant substituted."
+        },
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/ASSASSIN_VC_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact manufacturer-linked installation manual depicts vertical twin fin towers with horizontally directed fan airflow; tower construction, not top-flow."
+        }
+      }
+    },
+    {
+      "product_id": 21501,
+      "expected_sku": "p1:88915653",
+      "expected_name": "Кулер для процессора Deepcool Assassin IV R-ASN4-BKNNMT-G Black",
+      "expected_article": "R-ASN4-BKNNMT-G",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/ASSASSIN_IV&WH.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact manufacturer-linked instruction, complete factory connection drawing: supplied fan assembly has ONE motherboard4-pin PWM input. Internal Y/speed switch does not require multiple motherboard headers. No display/USB variant substituted."
+        }
+      }
+    },
+    {
+      "product_id": 26882,
+      "expected_sku": "p1:88917215",
+      "expected_name": "Кулер для процессора Deepcool Assassin IV R-ASN4-WHNNMT-G White",
+      "expected_article": "R-ASN4-WHNNMT-G",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/ASSASSIN_IV&WH.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official exact manufacturer-linked instruction, complete factory connection drawing: supplied fan assembly has ONE motherboard4-pin PWM input. Internal Y/speed switch does not require multiple motherboard headers. No display/USB variant substituted."
+        },
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/ASSASSIN_IV&WH.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact manufacturer-linked installation manual depicts vertical twin fin towers with horizontally directed fan airflow; tower construction, not top-flow."
+        }
+      }
+    },
+    {
+      "product_id": 6405,
+      "expected_sku": "p1:88938730",
+      "expected_name": "Кулер для процессора Deepcool AG500 WH ARGB V2 R-AG500-WHAMMN-GJD",
+      "expected_article": "R-AG500-WHAMMN-GJD",
+      "properties": {
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/AG500_ARGB_V2.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact AG500/AG400 ARGB V2 complete Connection diagram joins fan and top-cover ARGB internally then ONE3pin5V ARGB input. CPU_FAN motor cable is separate. Two light sources do not mean two board headers."
+        }
+      }
+    },
+    {
+      "product_id": 23954,
+      "expected_sku": "p1:88938729",
+      "expected_name": "Кулер для процессора Deepcool AG400 WH ARGB V2 R-AG400-WHAMMN-GJD",
+      "expected_article": "R-AG400-WHAMMN-GJD",
+      "properties": {
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/AG400_ARGB_V2.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Exact AG500/AG400 ARGB V2 complete Connection diagram joins fan and top-cover ARGB internally then ONE3pin5V ARGB input. CPU_FAN motor cable is separate. Two light sources do not mean two board headers."
+        }
+      }
+    },
+    {
+      "product_id": 33634,
+      "expected_sku": "p1:88959736",
+      "expected_name": "Кулер для процессора Deepcool AG620 G2 White ARGB, R-AG620-WHAMMG2-G",
+      "expected_article": "R-AG620-WHAMMG2-G",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "raw": "1 x 4-pin PWM",
+              "kind": "fan_pwm_4pin",
+              "count": 1
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/AG620_G2_ARGB_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AG620 G2 ARGB exact official Connection page9: two factory fans in supplied wiring into ONE4-pin CPU_FAN input. Separate ARGB daisy-chain page10."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://www.deepcool.com/download/pdf/AG620_G2_ARGB_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "AG620 G2 ARGB official Connection page10: supplied two-fan ARGB daisy-chain to ONE3-pin5V mainboard input. Extra passthrough plug is not a second input."
+        }
+      }
+    }
+  ]
+}

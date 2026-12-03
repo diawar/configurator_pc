@@ -1,0 +1,300 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1312,
+      "expected_sku": "p1:88948279",
+      "expected_name": "Корпус Lian Li B4X G99.B4X.00 Black",
+      "expected_article": "G99.B4X.00",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX"
+          ],
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4X.00. Exact B4-mATX mesh or wood part numbers are published together. PSU table identifies ATX up to 140 mm and SFX."
+        },
+        "case_preinstalled_fans": {
+          "value": "Top: 2 x 120 mm slim 15 mm",
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4X.00. Exact B4-mATX variant. Listed capacities retain the 3.5-inch position and permit either PSU format. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 2 x 120 mm",
+            "Bottom: 1 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4X.00. Exact B4-mATX variant. Listed capacities retain the 3.5-inch position and permit either PSU format. Free areas after subtracting the factory-installed fans."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4X.00. Exact mesh model storage: one optional bottom 3.5-inch HDD shares the bottom 2.5-inch position."
+        }
+      }
+    },
+    {
+      "product_id": 12907,
+      "expected_sku": "p1:88948278",
+      "expected_name": "Корпус Lian Li B4W G99.B4W.00 White",
+      "expected_article": "G99.B4W.00",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX"
+          ],
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4W.00. Exact B4-mATX mesh or wood part numbers are published together. PSU table identifies ATX up to 140 mm and SFX."
+        },
+        "case_preinstalled_fans": {
+          "value": "Top: 2 x 120 mm slim 15 mm",
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4W.00. Exact B4-mATX variant. Listed capacities retain the 3.5-inch position and permit either PSU format. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 2 x 120 mm",
+            "Bottom: 1 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4W.00. Exact B4-mATX variant. Listed capacities retain the 3.5-inch position and permit either PSU format. Free areas after subtracting the factory-installed fans."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4W.00. Exact mesh model storage: one optional bottom 3.5-inch HDD shares the bottom 2.5-inch position."
+        }
+      }
+    },
+    {
+      "product_id": 13499,
+      "expected_sku": "p1:88948275",
+      "expected_name": "Корпус Lian Li B4W-WD G99.B4W-WD.00 White",
+      "expected_article": "G99.B4W-WD.00",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX"
+          ],
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4W-WD.00. Exact B4-mATX mesh or wood part numbers are published together. PSU table identifies ATX up to 140 mm and SFX."
+        },
+        "case_preinstalled_fans": {
+          "value": "Top: 2 x 120 mm slim 15 mm",
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4W-WD.00. Exact B4-mATX variant. Listed capacities retain the 3.5-inch position and permit either PSU format. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 2 x 120 mm",
+            "Bottom: 1 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4W-WD.00. Exact B4-mATX variant. Listed capacities retain the 3.5-inch position and permit either PSU format. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4312,
+      "expected_sku": "p1:88939767",
+      "expected_name": "Корпус Lian Li Lancool III G99.LAN3W.10R White",
+      "expected_article": "G99.LAN3W.10R",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3W.10R. Exact LANCOOL III signed model table identifies ATX up to 220 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 12,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3W.10R. Exact LANCOOL III Drives section gives 12 with cages used for 2.5-inch drives, or eight 2.5-inch with four 3.5-inch drives."
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3W.10R. Two cages each accept two 3.5-inch drives in the exact model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3W.10R. Four physical shared locations in the two dual 2.5/3.5-inch cages."
+        }
+      }
+    },
+    {
+      "product_id": 8234,
+      "expected_sku": "p1:88948281",
+      "expected_name": "Корпус Lian Li Lancool III G99.LAN3X.10R Black",
+      "expected_article": "G99.LAN3X.10R",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3X.10R. Exact LANCOOL III signed model table identifies ATX up to 220 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 12,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3X.10R. Exact LANCOOL III Drives section gives 12 with cages used for 2.5-inch drives, or eight 2.5-inch with four 3.5-inch drives."
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3X.10R. Two cages each accept two 3.5-inch drives in the exact model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3X.10R. Four physical shared locations in the two dual 2.5/3.5-inch cages."
+        }
+      }
+    },
+    {
+      "product_id": 15244,
+      "expected_sku": "p1:88948285",
+      "expected_name": "Корпус Lian Li Lancool 217 G99.LAN217X.00 Black",
+      "expected_article": "G99.LAN217X.00",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-217/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217X.00. Exact standard LAN217X / LAN217W PSU table. ATX in both normal and rotated orientation."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "SSI-EEB",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-217/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217X.00. Exact standard LANCOOL 217 motherboard table. Micro-ATX back-connect requires removal of the rear cage and is excluded from the unconditional catalog field."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 170 mm; PSU shroud: 2 x 120 mm; Rear: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/lancool-217/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217X.00. Exact standard non-INF LANCOOL 217 inputs, with two supplied 120 mm shroud fans and three above-shroud positions. The two below-shroud sockets are an alternative layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-217/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217X.00. Exact standard non-INF LANCOOL 217 inputs, with two supplied 120 mm shroud fans and three above-shroud positions. The two below-shroud sockets are an alternative layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 16113,
+      "expected_sku": "p1:88937646",
+      "expected_name": "Корпус Lian Li Lancool 217 G99.LAN217W.00 White",
+      "expected_article": "G99.LAN217W.00",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-217/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217W.00. Exact standard LAN217X / LAN217W PSU table. ATX in both normal and rotated orientation."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "SSI-EEB",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-217/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217W.00. Exact standard LANCOOL 217 motherboard table. Micro-ATX back-connect requires removal of the rear cage and is excluded from the unconditional catalog field."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 170 mm; PSU shroud: 2 x 120 mm; Rear: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/lancool-217/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217W.00. Exact standard non-INF LANCOOL 217 inputs, with two supplied 120 mm shroud fans and three above-shroud positions. The two below-shroud sockets are an alternative layout. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-217/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217W.00. Exact standard non-INF LANCOOL 217 inputs, with two supplied 120 mm shroud fans and three above-shroud positions. The two below-shroud sockets are an alternative layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2290,
+      "expected_sku": "p1:88943207",
+      "expected_name": "Корпус Thermaltake The Tower 300 CA-1Y4-00SBWN-00 Turquoise",
+      "expected_article": "CA-1Y4-00SBWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Top: 2 x 140 mm CT140",
+          "source_url": "https://thermaltake.com/products/the-tower-300-turquoise-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y4-00SBWN-00. Exact Tower 300 colour SKU. The Tower 300 manual has two factory CT140 top fans. Right side, the rear and the power cover are free with the cover retained. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 2 x 120 mm or 2 x 140 mm",
+            "PSU cover: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-300-turquoise-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y4-00SBWN-00. Exact Tower 300 colour SKU. The Tower 300 manual has two factory CT140 top fans. Right side, the rear and the power cover are free with the cover retained. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12937,
+      "expected_sku": "p1:88943204",
+      "expected_name": "Корпус Thermaltake The Tower 300 CA-1Y4-00SAWN-00 Bubble Pink",
+      "expected_article": "CA-1Y4-00SAWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Top: 2 x 140 mm CT140",
+          "source_url": "https://thermaltake.com/products/the-tower-300-bubble-pink-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y4-00SAWN-00. Exact Tower 300 colour SKU. The Tower 300 manual has two factory CT140 top fans. Right side, the rear and the power cover are free with the cover retained. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 2 x 120 mm or 2 x 140 mm",
+            "PSU cover: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-300-bubble-pink-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y4-00SAWN-00. Exact Tower 300 colour SKU. The Tower 300 manual has two factory CT140 top fans. Right side, the rear and the power cover are free with the cover retained. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 15666,
+      "expected_sku": "p1:88943206",
+      "expected_name": "Корпус Thermaltake The Tower 300 CA-1Y4-00SFWN-00 Hydrangea Blue",
+      "expected_article": "CA-1Y4-00SFWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Top: 2 x 140 mm CT140",
+          "source_url": "https://thermaltake.com/products/the-tower-300-hydrangea-blue-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y4-00SFWN-00. Exact Tower 300 colour SKU. The Tower 300 manual has two factory CT140 top fans. Right side, the rear and the power cover are free with the cover retained. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Right side: 3 x 120 mm or 3 x 140 mm",
+            "Rear: 2 x 120 mm or 2 x 140 mm",
+            "PSU cover: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/the-tower-300-hydrangea-blue-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y4-00SFWN-00. Exact Tower 300 colour SKU. The Tower 300 manual has two factory CT140 top fans. Right side, the rear and the power cover are free with the cover retained. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 8062,
+      "expected_sku": "p1:88943226",
+      "expected_name": "Корпус Thermaltake View 380 TG ARGB CA-1Z2-00M6WN-00 Snow",
+      "expected_article": "CA-1Z2-00M6WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-tg-argb-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z2-00M6WN-00. View 380 TG ARGB exact edition, as confirmed by the four-P/N Thermaltake data sheet and individual product specs. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-tg-argb-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z2-00M6WN-00. View 380 TG ARGB exact edition, as confirmed by the four-P/N Thermaltake data sheet and individual product specs. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 13426,
+      "expected_sku": "p1:88943223",
+      "expected_name": "Корпус Thermaltake View 380 TG ARGB CA-1Z2-00M1WN-00 Black",
+      "expected_article": "CA-1Z2-00M1WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z2-00M1WN-00. View 380 TG ARGB exact edition, as confirmed by the four-P/N Thermaltake data sheet and individual product specs. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z2-00M1WN-00. View 380 TG ARGB exact edition, as confirmed by the four-P/N Thermaltake data sheet and individual product specs. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 13799,
+      "expected_sku": "p1:88943224",
+      "expected_name": "Корпус Thermaltake View 380 TG ARGB CA-1Z2-00MFWN-00 Blue",
+      "expected_article": "CA-1Z2-00MFWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-tg-argb-hydrangea-blue-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z2-00MFWN-00. View 380 TG ARGB exact edition, as confirmed by the four-P/N Thermaltake data sheet and individual product specs. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-tg-argb-hydrangea-blue-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z2-00MFWN-00. View 380 TG ARGB exact edition, as confirmed by the four-P/N Thermaltake data sheet and individual product specs. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 16912,
+      "expected_sku": "p1:88943225",
+      "expected_name": "Корпус Thermaltake View 380 TG ARGB CA-1Z2-00MEWN-00 Matcha Green",
+      "expected_article": "CA-1Z2-00MEWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-tg-argb-matcha-green-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z2-00MEWN-00. View 380 TG ARGB exact edition, as confirmed by the four-P/N Thermaltake data sheet and individual product specs. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-tg-argb-matcha-green-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z2-00MEWN-00. View 380 TG ARGB exact edition, as confirmed by the four-P/N Thermaltake data sheet and individual product specs. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4511,
+      "expected_sku": "p1:88943230",
+      "expected_name": "Корпус Thermaltake View 380 XL TG ARGB CA-11E-00MGWN-00 Gravel Sand",
+      "expected_article": "CA-11E-00MGWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-xl-tg-argb-gravel-sand-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00MGWN-00. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU cover: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-xl-tg-argb-gravel-sand-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00MGWN-00. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7641,
+      "expected_sku": "p1:88943640",
+      "expected_name": "Корпус Thermaltake View 380 XL WS ARGB CA-11E-00M6WN-WS White",
+      "expected_article": "CA-11E-00M6WN-WS",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-xl-ws-argb-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00M6WN-WS. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU cover: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-xl-ws-argb-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00M6WN-WS. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10586,
+      "expected_sku": "p1:88943227",
+      "expected_name": "Корпус Thermaltake View 380 XL TG ARGB CA-11E-00M1WN-00 Black",
+      "expected_article": "CA-11E-00M1WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-xl-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00M1WN-00. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU cover: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-xl-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00M1WN-00. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 14122,
+      "expected_sku": "p1:88943228",
+      "expected_name": "Корпус Thermaltake View 380 XL TG ARGB CA-11E-00MRWN-00 Flaming Orange",
+      "expected_article": "CA-11E-00MRWN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-xl-tg-argb-flaming-orange-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00MRWN-00. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU cover: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-xl-tg-argb-flaming-orange-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00MRWN-00. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 14995,
+      "expected_sku": "p1:88943231",
+      "expected_name": "Корпус Thermaltake View 380 XL TG ARGB CA-11E-00M6WN-00 Snow",
+      "expected_article": "CA-11E-00M6WN-00",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-xl-tg-argb-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00M6WN-00. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU cover: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-xl-tg-argb-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00M6WN-00. Exact View 380 XL article. The Fan Compatibility table calls the lower positions Power Cover; the technical table also calls them Bottom. Count these once. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7595,
+      "expected_sku": "p1:88943213",
+      "expected_name": "Корпус Thermaltake Versa H16 TG ARGB CA-1Y8-00S1WN-02 Black",
+      "expected_article": "CA-1Y8-00S1WN-02",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 120 mm ARGB Lite; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://file.thermaltake.com/file/qig/Versa_H16_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1Y8-00S1WN-02. Exact CA-1Y8-00S1WN-02 assembly guide Cooling System and Fan Support. The front and rear are occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/Versa_H16_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1Y8-00S1WN-02. Exact CA-1Y8-00S1WN-02 assembly guide Cooling System and Fan Support. The front and rear are occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2591,
+      "expected_sku": "p1:59864",
+      "expected_name": "Корпус Thermaltake Core P8 TG CA-1Q2-00M1WN-00 Black",
+      "expected_article": "CA-1Q2-00M1WN-00",
+      "properties": {
+        "case_gpu_max_length_mm": {
+          "value": 520,
+          "source_url": "https://thermaltake.com/products/core-p8-tempered-glass-full-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Q2-00M1WN-00. Exact CA-1Q2-00M1WN-00 stock chassis clearance: 520 mm. The manufacturer reports 280 mm with a separately fitted reservoir."
+        }
+      }
+    },
+    {
+      "product_id": 15901,
+      "expected_sku": "p1:59716",
+      "expected_name": "Корпус Thermaltake S300 TG CA-1P5-00M6WN-00 White",
+      "expected_article": "CA-1P5-00M6WN-00",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            "1 x USB 3.0",
+            "2 x USB 2.0"
+          ],
+          "source_url": "https://expo.thermaltake.com/2021june/images/expo_dm/chassis_dm.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1P5-00M6WN-00. S300 TG Snow CA-1P5-00M6WN-00 case family data sheet gives one USB 3.0 and two USB 2.0 front ports."
+        }
+      }
+    }
+  ]
+}

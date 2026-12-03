@@ -1,0 +1,388 @@
+{
+  "organization_id": 1,
+  "name": "catalog_compatibility_2026_11_27_batch4",
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 27566,
+      "name": "Оперативная память DDR4 3200/16Gb Indilinx, IND-ID4P32SP16X",
+      "sku": "p1:88941621",
+      "article": "IND-ID4P32SP16X",
+      "manufacturer": "Indilinx",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69664/",
+          "evidence": "Exact article IND-ID4P32SP16X. Technical table lists 1 × 16 GB, DDR4-3200 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69664/",
+          "evidence": "Exact article IND-ID4P32SP16X. Technical table lists 1 × 16 GB, DDR4-3200 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69664/",
+          "evidence": "Exact article IND-ID4P32SP16X. Technical table lists 1 × 16 GB, DDR4-3200 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69664/",
+          "evidence": "Exact article IND-ID4P32SP16X. Technical table lists 1 × 16 GB, DDR4-3200 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 8869,
+      "name": "Оперативная память DDR5 6000/32Gb (2x16Gb) Geil Orion V RGB Grey, GVSG532GB6000C38BDC",
+      "sku": "p1:88935312",
+      "article": "GVSG532GB6000C38BDC",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62968/",
+          "evidence": "Exact article GVSG532GB6000C38BDC. Technical table lists 2 × 16 GB, DDR5-6000 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62968/",
+          "evidence": "Exact article GVSG532GB6000C38BDC. Technical table lists 2 × 16 GB, DDR5-6000 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62968/",
+          "evidence": "Exact article GVSG532GB6000C38BDC. Technical table lists 2 × 16 GB, DDR5-6000 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 6000,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62968/",
+          "evidence": "Exact article GVSG532GB6000C38BDC. Technical table lists 2 × 16 GB, DDR5-6000 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62968/",
+          "evidence": "Exact article GVSG532GB6000C38BDC. Technical table lists 2 × 16 GB, DDR5-6000 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 15331,
+      "name": "Оперативная память DDR5 4800/16Gb PNY Black, MD16GSD54800-BLK",
+      "sku": "p1:88945821",
+      "article": "MD16GSD54800-BLK",
+      "manufacturer": "PNY",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85048/",
+          "evidence": "Exact article MD16GSD54800-BLK. Technical table lists 1 × 16 GB, DDR5-4800 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85048/",
+          "evidence": "Exact article MD16GSD54800-BLK. Technical table lists 1 × 16 GB, DDR5-4800 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85048/",
+          "evidence": "Exact article MD16GSD54800-BLK. Technical table lists 1 × 16 GB, DDR5-4800 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 4800,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85048/",
+          "evidence": "Exact article MD16GSD54800-BLK. Technical table lists 1 × 16 GB, DDR5-4800 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85048/",
+          "evidence": "Exact article MD16GSD54800-BLK. Technical table lists 1 × 16 GB, DDR5-4800 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 15674,
+      "name": "Оперативная память DDR5 5600/16Gb PNY Black, MD16GSD55600-BLK",
+      "sku": "p1:88945822",
+      "article": "MD16GSD55600-BLK",
+      "manufacturer": "PNY",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85049/",
+          "evidence": "Exact article MD16GSD55600-BLK. Technical table lists 1 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85049/",
+          "evidence": "Exact article MD16GSD55600-BLK. Technical table lists 1 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85049/",
+          "evidence": "Exact article MD16GSD55600-BLK. Technical table lists 1 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/85049/",
+          "evidence": "Exact article MD16GSD55600-BLK. Technical table lists 1 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 18324,
+      "name": "Оперативная память DDR5 4800/16Gb Nomad, NMD4800D5U40-16GB",
+      "sku": "p1:88921176",
+      "article": "NMD4800D5U40-16GB",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48355/",
+          "evidence": "Exact article NMD4800D5U40-16GB. Technical table lists 1 × 16 GB, DDR5-4800 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48355/",
+          "evidence": "Exact article NMD4800D5U40-16GB. Technical table lists 1 × 16 GB, DDR5-4800 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 18352,
+      "name": "Оперативная память DDR4 3200/16Gb Nomad, NMD3200D4U22-16GB",
+      "sku": "p1:88921179",
+      "article": "NMD3200D4U22-16GB",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48358/",
+          "evidence": "Exact article NMD3200D4U22-16GB. Technical table lists 1 × 16 GB, DDR4-3200 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48358/",
+          "evidence": "Exact article NMD3200D4U22-16GB. Technical table lists 1 × 16 GB, DDR4-3200 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 19604,
+      "name": "Оперативная память DDR5 5600/16Gb Netac Basic, NTBSD5P56SP-16",
+      "sku": "p1:88923616",
+      "article": "NTBSD5P56SP-16",
+      "manufacturer": "Netac",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/50940/",
+          "evidence": "Exact article NTBSD5P56SP-16. Technical table lists 1 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/50940/",
+          "evidence": "Exact article NTBSD5P56SP-16. Technical table lists 1 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20498,
+      "name": "Оперативная память DDR5 5600/32Gb Hiksemi Hiker, HSC532U56Z1",
+      "sku": "p1:88948730",
+      "article": "HSC532U56Z1",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74897/",
+          "evidence": "Exact article HSC532U56Z1. Technical table lists 1 × 32 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74897/",
+          "evidence": "Exact article HSC532U56Z1. Technical table lists 1 × 32 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74897/",
+          "evidence": "Exact article HSC532U56Z1. Technical table lists 1 × 32 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74897/",
+          "evidence": "Exact article HSC532U56Z1. Technical table lists 1 × 32 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 26071,
+      "name": "Оперативная память DDR5 5600/32Gb (2x16Gb) AMD Radeon R5 RGB, R5S532G5600U1K-RGB",
+      "sku": "p1:88942349",
+      "article": "R5S532G5600U1K-RGB",
+      "manufacturer": "AMD",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70343/",
+          "evidence": "Exact article R5S532G5600U1K-RGB. Technical table lists 2 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70343/",
+          "evidence": "Exact article R5S532G5600U1K-RGB. Technical table lists 2 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70343/",
+          "evidence": "Exact article R5S532G5600U1K-RGB. Technical table lists 2 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70343/",
+          "evidence": "Exact article R5S532G5600U1K-RGB. Technical table lists 2 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70343/",
+          "evidence": "Exact article R5S532G5600U1K-RGB. Technical table lists 2 × 16 GB, DDR5-5600 DIMM.",
+          "source_kind": "retailer_site"
+        }
+      }
+    }
+  ]
+}

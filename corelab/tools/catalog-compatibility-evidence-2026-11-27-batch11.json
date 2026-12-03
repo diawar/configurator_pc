@@ -1,0 +1,147 @@
+{
+  "name": "catalog-compatibility-evidence-2026-11-27-batch11",
+  "organization_id": 1,
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 9575,
+      "sku": "p1:88923804",
+      "name": "Корпус Formula V Mana Black",
+      "article": "Mana Black",
+      "manufacturer": "Formula V",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "case_gpu_max_length_mm": {
+          "before": null,
+          "value": 300,
+          "source_title": "Formula V Line MANA Series Manual V1, GPU Clearance",
+          "url": "https://www.formulav-line.com/wp-content/uploads/2025/04/Mana-Series-Manual_V1.pdf#page=1",
+          "evidence": "The original MANA Series Manual p.1 explicitly identifies 300 mm GPU clearance; the structured manufacturer specification agrees at 300 mm for Mana Black (EAN 4711401660002). A descriptive paragraph reads 310 mm; the dedicated engineering figure is used.",
+          "source_kind": "manufacturer_document"
+        },
+        "case_front_usb_headers": {
+          "before": null,
+          "value": [
+            "1 x USB 2.0",
+            "1 x USB 3.0 Type-A",
+            "1 x USB Type-C"
+          ],
+          "source_title": "Formula V Line Mana, exact Mana Black specification",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "The I/O Ports row identifies one USB 2.0, one USB 3.0 Type-A and one Type-C on the baseline Mana Black, not Mana V2. The connector counts follow the catalog convention for the published front-port groups. The same product section confirms black finish and the mesh-panel design.",
+          "source_kind": "manufacturer_site"
+        },
+        "component_color": {
+          "before": null,
+          "value": "Чёрный",
+          "source_title": "Formula V Line Mana, exact Mana Black specification",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "The I/O Ports row identifies one USB 2.0, one USB 3.0 Type-A and one Type-C on the baseline Mana Black, not Mana V2. The connector counts follow the catalog convention for the published front-port groups. The same product section confirms black finish and the mesh-panel design.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_front_panel": {
+          "before": null,
+          "value": "Сетка",
+          "source_title": "Formula V Line Mana, exact Mana Black specification",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "The I/O Ports row identifies one USB 2.0, one USB 3.0 Type-A and one Type-C on the baseline Mana Black, not Mana V2. The connector counts follow the catalog convention for the published front-port groups. The same product section confirms black finish and the mesh-panel design.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_preinstalled_fans": {
+          "before": null,
+          "value": "Front: 3 x 120 mm; Rear: 1 x 120 mm",
+          "source_title": "Formula V Line Mana, Front Fans and Rear Fan rows",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "The list for original Mana gives 3 x Cosmic 12BK FR at the front and 1 x Cosmic 12BK FR at the rear. These 120 mm positions are occupied. Top and bottom mounts were already recorded separately. The structured Front radiator row lists up to 280 mm.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_radiator_support": {
+          "before": null,
+          "value": [
+            "Front: 280 mm"
+          ],
+          "source_title": "Formula V Line Mana, Front Fans and Rear Fan rows",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "The list for original Mana gives 3 x Cosmic 12BK FR at the front and 1 x Cosmic 12BK FR at the rear. These 120 mm positions are occupied. Top and bottom mounts were already recorded separately. The structured Front radiator row lists up to 280 mm.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_shared_25_35": {
+          "before": null,
+          "value": 1,
+          "source_title": "Formula V Line Mana, drive bays",
+          "url": "https://www.formulav-line.com/wp-content/uploads/2025/04/Mana-Series-Manual_V1.pdf#page=1",
+          "evidence": "The published maxima are two 3.5-inch and one 2.5-inch bays. The common bay count is not published. The project rule uses min(2,1)=1 as the conservative upper bound for shared bays.",
+          "source_kind": "conservative_bound"
+        }
+      }
+    },
+    {
+      "id": 8405,
+      "sku": "p1:88945529",
+      "name": "Кулер для процессора Arctic Freezer 4U-M Rev. 2 ACFRE00133B",
+      "article": "ACFRE00133B",
+      "manufacturer": "Arctic",
+      "categories": [
+        "Кулеры для процессоров"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "cooler_fan_connectors": {
+          "before": null,
+          "value": [
+            "1 x 4-pin PWM 0.24 A"
+          ],
+          "source_title": "ARCTIC Freezer 4U-M installation manual, Connect the Fans via PST on the motherboard",
+          "url": "https://support.arctic.de/freezer-4u-m/",
+          "evidence": "The last Intel installation diagram https://support.arctic.de/products/freezer-4u-m/Intel/Installation/013_en.gif shows Fan 2 joining Fan 1 via the in-line PST socket, then Fan 1 connecting to a single four-pin CPU header. The ACFRE00133B specification gives 0.12 A at 12 V per PWM fan and the official product page states 2.88 W for the cooler. The wired pair therefore draws 0.24 A on one header.",
+          "source_kind": "manufacturer_document"
+        },
+        "cpu_cooler_fan_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "ARCTIC Freezer 4U-M Rev. 2 exact datasheet, Fan Specifications",
+          "url": "https://www.arctic.de/media/c7/25/19/1750934482/Spec_Sheet_Freezer_4U_M_Rev2_EN.pdf#page=2",
+          "evidence": "The ACFRE00133B datasheet fan specification lists 2 x 120 mm PWM fans and noise level 40 dBA. A thickness is not provided.",
+          "source_kind": "manufacturer_document"
+        },
+        "cpu_cooler_fan_size_mm": {
+          "before": null,
+          "value": "120 mm",
+          "source_title": "ARCTIC Freezer 4U-M Rev. 2 exact datasheet, Fan Specifications",
+          "url": "https://www.arctic.de/media/c7/25/19/1750934482/Spec_Sheet_Freezer_4U_M_Rev2_EN.pdf#page=2",
+          "evidence": "The ACFRE00133B datasheet fan specification lists 2 x 120 mm PWM fans and noise level 40 dBA. A thickness is not provided.",
+          "source_kind": "manufacturer_document"
+        },
+        "cpu_cooler_fan_noise_dba": {
+          "before": null,
+          "value": 40,
+          "source_title": "ARCTIC Freezer 4U-M Rev. 2 exact datasheet, Fan Specifications",
+          "url": "https://www.arctic.de/media/c7/25/19/1750934482/Spec_Sheet_Freezer_4U_M_Rev2_EN.pdf#page=2",
+          "evidence": "The ACFRE00133B datasheet fan specification lists 2 x 120 mm PWM fans and noise level 40 dBA. A thickness is not provided.",
+          "source_kind": "manufacturer_document"
+        },
+        "component_color": {
+          "before": null,
+          "value": "Чёрный",
+          "source_title": "ARCTIC Freezer 4U-M Rev. 2 exact model photos and wiring",
+          "url": "https://www.arctic.de/us/Freezer-4U-M-Rev.-2/ACFRE00133B",
+          "evidence": "The ACFRE00133B product and exact packaging illustrations show black fan frames and blades on bare aluminum, with no illumination. The exact complete installation and cabling in https://support.arctic.de/freezer-4u-m/ shows the sole PST motor connection and no lighting cable or controller.",
+          "source_kind": "manufacturer_site"
+        },
+        "cooling_lighting_connectors": {
+          "before": null,
+          "value": [
+            "none"
+          ],
+          "source_title": "ARCTIC Freezer 4U-M Rev. 2 exact model photos and wiring",
+          "url": "https://www.arctic.de/us/Freezer-4U-M-Rev.-2/ACFRE00133B",
+          "evidence": "The ACFRE00133B product and exact packaging illustrations show black fan frames and blades on bare aluminum, with no illumination. The exact complete installation and cabling in https://support.arctic.de/freezer-4u-m/ shows the sole PST motor connection and no lighting cable or controller.",
+          "source_kind": "manufacturer_site"
+        }
+      }
+    }
+  ]
+}

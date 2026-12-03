@@ -1,0 +1,811 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {calculateAiBuildResponse:productionCalculate}=require('../tools/ai-build-service.cjs');
+// Archive compatibility tests exercise the original complete-audit contract.
+const rawCalculate=(body,options)=>productionCalculate(body,{...options,disputesOnly:false});
+const {reviewedAudit}=require('./fixtures/audit-response.cjs');
+const calculateAiBuildResponse=(body,context)=>rawCalculate(body,{...context,...(context.providerFactory?{providerFactory:options=>{const provider=context.providerFactory(options);return options.decisionAuditMode?reviewedAudit(provider):provider;}}:{})});
+const {createBuildFixture}=require('./fixtures/pc-build-fixture.cjs');
+function fixture(){
+ const rows=createBuildFixture().getBuildCandidates().filter(r=>r.category!=='Видеокарты');
+ const branch={code:'PAV',source_label:'OVER PAV',city:'Алматы',name:'Shop',kind:'branch',active:true};
+ const data={getBuildCandidates:()=>rows,getBranches:()=>[branch],getRules:()=>[],getRulesVersion:()=> 'v1',
+   getOperations:()=>({branches:[branch],routes:[],version:1})};
+ const parts=rows.map(r=>({skuOver:r.skuOver,quantity:1}));
+ const body={city:'Алматы',budget:500000,cpu:'AMD',purpose:'Для офиса',tasks:'Документы'};
+ return {rows,data,parts,body};
+}
+function reviewedProvider(f){
+ let calls=0;
+ return async()=>{
+  if(++calls===1)return {action:'details',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};
+  if(calls===2)return {action:'propose',arguments:JSON.stringify({parts:f.parts}),explanation:''};
+  const ram=f.rows.find(r=>r.category==='Оперативная память').skuOver;
+  return {action:'review',explanation:'untrusted explanation',arguments:JSON.stringify({parts:f.parts,
+   review:{summary:'Выбор после сравнения объёма памяти.',comparisons:[{
+    parts:f.parts.map(p=>({...p,quantity:p.skuOver===ram?2:p.quantity})),reason:'Дополнительный объём доступен, но для заявленных задач не обязателен.',
+    evidence:[{selectedSku:ram,alternativeSku:ram,field:'quantity'}]}],limitations:['Сравнение ограничено изученными товарами.']}})};
+ };
+}
+test('local CPU upgrade compares the selected quote and preserves the other parts',async()=>{
+ const {calculateLocalBuildResponse}=require('../tools/preview-app.cjs');
+ const f=fixture();
+ const oldCpu=f.rows.find(row=>row.category==='Процессоры');
+ const newCpu=structuredClone(oldCpu);
+ newCpu.skuOver=newCpu.product.skuOver='101';
+ newCpu.product.name=newCpu.component.officialModel='AMD Ryzen 5 7600X';
+ newCpu.offer.price+=10000;
+ const gpu=createBuildFixture().getBuildCandidates().find(row=>row.category==='Видеокарты');
+ f.parts.push({skuOver:gpu.skuOver,quantity:1});
+ f.rows.push(gpu,newCpu);
+ const body={...f.body,purpose:'Для игр',buildEngine:'local',changeRequest:'процессор мощнее',
+   replacementSourceParts:f.parts,replacementSourceBranch:'PAV',partPreferences:{gamingResolution:'1080p',skus:{}}};
+ const result=await calculateLocalBuildResponse(body,f.data,undefined,1);
+ assert.equal(result.status,200,JSON.stringify(result));
+ assert.equal(result.payload.build.catalogFallback,true);
+ assert.deepEqual(result.payload.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})).sort((a,b)=>a.skuOver.localeCompare(b.skuOver)),
+   f.parts.map(part=>part.skuOver===oldCpu.skuOver?{...part,skuOver:newCpu.skuOver}:part).sort((a,b)=>a.skuOver.localeCompare(b.skuOver)));
+ const missing=await calculateLocalBuildResponse({...body,replacementSourceParts:undefined},f.data,undefined,1);
+ assert.equal(missing.payload.error,'faster_cpu_baseline_unknown');
+});
+
+test('office no-AI quotes prefer a cheaper compatible case and can show another CPU',()=>{
+ const {calculateBuildResponse}=require('../tools/preview-app.cjs');
+ const f=fixture();
+ const expensive=f.rows.find(row=>row.category==='Корпуса');
+ const plain=structuredClone(expensive);
+ plain.skuOver=plain.product.skuOver='102';
+ plain.product.name='Plain compatible case';
+ plain.offer.price=10000;
+ plain.component.facts.caseSpecifications.value.preinstalledFans='rear';
+ const alternateCpu=structuredClone(f.rows.find(row=>row.category==='Процессоры'));
+ alternateCpu.skuOver=alternateCpu.product.skuOver='103';
+ alternateCpu.product.name=alternateCpu.component.officialModel='AMD Ryzen 5 7600X';
+ alternateCpu.offer.price+=5000;
+ f.rows.push(plain,alternateCpu);
+ const quote=calculateBuildResponse({...f.body,buildEngine:'local'},f.data);
+ assert.equal(quote.status,200,JSON.stringify(quote.payload));
+ assert.equal(quote.payload.build.parts.find(part=>part.category==='Корпуса').skuOver,'102');
+ assert.ok(quote.payload.build.variants.some(variant=>variant.parts.some(part=>part.skuOver==='103')));
+});
+
+test('a first delivery estimate falls back to freshly verified catalog parts when AI review stalls',async()=>{
+ const f=fixture();const phases=[];let refreshes=0,started=false;
+ const result=await productionCalculate({...f.body,intercityDelivery:true,pickupBranch:'PAV'},
+  {organizationId:1,hybrid:true,initialData:f.data,loadData:async()=>{refreshes++;return f.data;},
+   intercityReviewBudgetMs:350,onProgress:event=>phases.push(event.phase),
+   providerFactory:()=>async()=>{started=true;return new Promise(()=>{});}});
+ assert.equal(started,true);
+ assert.equal(result.status,200,JSON.stringify(result));
+ assert.equal(result.payload.build.catalogFallback,true);
+ assert.equal(result.payload.build.pickupBranch.code,'PAV');
+ assert.ok(phases.includes('catalog_fallback'));
+ assert.equal(refreshes,1);
+});
+for(const [purpose,tasks,budget] of [['Для офиса','Документы',500000],['Для игр','Игры Full HD',800000],['Для работы и творчества','Обработка фотографий',900000]])
+test(`the same reviewed-decision contract applies to ${purpose}`,async()=>{
+ const f=fixture();f.body={...f.body,purpose,tasks,budget};let audits=0;
+ if(purpose!=='Для офиса'){
+  const gpu=createBuildFixture().getBuildCandidates().find(r=>r.category==='Видеокарты');
+  f.rows.push(gpu);f.parts.push({skuOver:gpu.skuOver,quantity:1});
+ }
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async input=>{
+   audits++;const data=JSON.parse(input.input[0].content);assert.equal(data.request.purpose,purpose);
+   assert.equal(data.selectedValidation.ok,true);return {accepted:true,findings:[]};
+  }:reviewedProvider(f)});
+ assert.equal(r.status,200,JSON.stringify(r));assert.equal(audits,1);
+});
+test('AI chooses exact inspected SKUs and fresh server data forms the public quote',async()=>{
+ const f=fixture();let reads=0;
+ const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>{reads++;return f.data;},
+  providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ assert.equal(result.status,200,JSON.stringify(result));assert.equal(reads,2);
+ assert.deepEqual(result.payload.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),f.parts);
+ assert.equal(result.payload.build.total,240000);assert.equal(result.payload.build.buildEngine,'ai');
+ assert.equal(result.payload.build.pickupOptions[0].code,'PAV');
+ assert.equal(result.payload.build.pickupOptions[0].maxTransferBusinessDays,0);
+ assert.equal(JSON.stringify(result).includes('untrusted explanation'),false);
+});
+test('invalid confirmation profile is rejected before reading catalog or calling AI',async()=>{
+ const f=fixture();
+ const result=await calculateAiBuildResponse({...f.body,budget:-1,proposalParts:f.parts},{organizationId:1,
+  loadData:()=>{throw Error('must not load');}});
+ assert.equal(result.status,400);
+});
+test('a gaming budget below the catalogue price floor stops both modes before selection',async()=>{
+ const {calculateLocalBuildResponse}=require('../tools/preview-app.cjs');
+ const f=fixture();
+ f.rows.push(createBuildFixture().getBuildCandidates().find(row=>row.category==='Видеокарты'));
+ const body={...f.body,purpose:'Для игр',budget:110000,partPreferences:{gamingResolution:'1080p',skus:{}}};
+ const expected={status:422,payload:{error:'budget_too_low',
+  priceFloor:f.rows.reduce((sum,row)=>sum+row.offer.price,0),budgetLimit:115500}};
+ const smallSsd=structuredClone(f.rows.find(row=>row.category==='Твердотельные диски (SSD)'));
+ smallSsd.offer.price=5000;
+ smallSsd.component.facts.solidStateDriveSpecifications.value.capacityGB=120;
+ f.rows.push(smallSsd);
+ assert.deepEqual(await calculateLocalBuildResponse({...body,buildEngine:'local'},f.data,undefined,1),expected);
+ assert.deepEqual(await productionCalculate(body,{organizationId:1,hybrid:true,initialData:f.data,
+  providerFactory:()=>{throw Error('budget must be checked before AI selection');}}),expected);
+});
+
+test('provider HTTP 422 produces a terminal calculation error',async()=>{
+ const f=fixture();
+ const result=await productionCalculate(f.body,{organizationId:1,loadData:async()=>f.data,
+  onCheckpoint:()=>{},providerFactory:()=>async()=>{throw Error('ai_http_422');}});
+ assert.deepEqual(result,{status:503,payload:{error:'ai_review_request_failed'}});
+});
+
+test('provider failure never falls back to legacy SKU selection',async()=>{
+ const f=fixture();const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:()=>async()=>{throw Error('ai_http_429');}});
+ assert.equal(r.status,422);assert.equal(r.payload.error,'ai_build_unavailable');assert.equal(r.payload.build,undefined);
+});
+test('interrupted quality review cannot publish an unjustified baseline',async()=>{
+ const f=fixture();let calls=0,diagnostic;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  onDiagnostic:d=>{diagnostic=d;},providerFactory:()=>async()=>{
+   if(++calls===1)return {action:'details',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};
+   if(calls===2)return {action:'propose',arguments:JSON.stringify({parts:f.parts}),explanation:''};
+   throw Error('ai_http_429');
+  }});
+ assert.equal(r.status,422);assert.equal(diagnostic.qualityReviewComplete,false);
+ assert.equal(diagnostic.code,'provider_failed');
+ assert.equal(r.payload.build,undefined);
+});
+test('confirmation revalidates exact quantities without another paid planning call',async()=>{
+ const f=fixture();const run=parts=>calculateAiBuildResponse({...f.body,proposalParts:parts},{organizationId:1,
+  loadData:async()=>f.data,providerFactory:()=>{throw Error('must not call AI');}});
+ assert.equal((await run(f.parts)).status,200);
+ assert.equal((await run([...f.parts.slice(1),{skuOver:'foreign',quantity:1}])).status,422);
+ f.rows[0].offer.price=700000;
+ assert.equal((await run(f.parts)).status,422);
+});
+test('prices changing during planning cannot produce an outdated quote',async()=>{
+ const f=fixture();let reads=0;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>{
+  if(++reads===2)f.rows[0].offer.price=700000;return f.data;},providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ assert.equal(r.status,422);assert.equal(r.payload.error,'needs_review');
+});
+for(const change of ['price','specification'])test(`review is invalidated by a changed ${change} even while still compatible and within budget`,async()=>{
+ const f=fixture();let reads=0;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>{
+  if(++reads===2){
+   if(change==='price')f.rows[0].offer.price+=1000;
+   else f.rows.find(r=>r.category==='Оперативная память').component.facts.memorySpecifications.value.capacityGB=32;
+  }return f.data;
+ },providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ assert.equal(r.status,422);assert.equal(r.payload.error,'needs_review');
+});
+test('cold direct selection completes with one AI choice and one independent audit',async()=>{
+ const f=fixture();let plans=0,audits=0;
+ const ram=f.rows.find(r=>r.category==='Оперативная память').skuOver;
+ const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async()=>{audits++;return {findings:[]};}:async({input})=>{
+   plans++;const initial=JSON.parse(input[0].content);assert.ok(initial.directCatalog.total>=f.parts.length);
+   return {action:'review',explanation:'',arguments:JSON.stringify({parts:f.parts,review:{summary:'Выбор по каталогу.',
+    comparisons:[{changes:[{skuOver:ram,quantity:2}],reason:'Альтернатива с дополнительной памятью.'}],limitations:[]}})};
+  }});
+ assert.equal(result.status,200,JSON.stringify(result));assert.equal(plans,1);assert.equal(audits,1);
+});
+for(const auditAccepted of [true,false])test(`minimum estimate keeps original budget, cannot skip independent audit (${auditAccepted})`,async()=>{
+ const f=fixture();f.body.budget=100000;let plans=0,audits=0;
+ const ram=f.rows.find(r=>r.category==='Оперативная память').skuOver;
+ const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async({input})=>{
+   audits++;assert.equal(JSON.parse(input[0].content).request.budgetPolicy,'minimum_required');
+   if(!auditAccepted)throw Error('ai_http_429');return {findings:[]};
+  }:async()=>{
+   if(++plans===1)return {action:'minimum',arguments:'{}',explanation:''};
+   return {action:'review',explanation:'',arguments:JSON.stringify({parts:f.parts,review:{summary:'Минимальный вариант по рассмотренным условиям.',
+    comparisons:[{changes:[{skuOver:ram,quantity:2}],reason:'Более дорогая память не обязательна.'}],limitations:[]}})};
+  }});
+ assert.equal(audits,1);
+ if(auditAccepted){assert.equal(result.status,200,JSON.stringify(result));const b=result.payload.build;
+  assert.equal(b.budget,100000);assert.equal(b.total,240000);assert.equal(b.overBudget,true);assert.equal(b.minimumEstimate,true);assert.equal(b.budgetDeficit,140000);
+  assert.ok(b.warnings.some(w=>w.includes('140000')));
+ }else{assert.equal(result.status,422);assert.equal(result.payload.build,undefined);}
+});
+test('public confirmation cannot request a budget waiver',async()=>{
+ const f=fixture();const result=await calculateAiBuildResponse({...f.body,budget:100000,proposalParts:f.parts,minimumEstimate:true},
+ {organizationId:1,loadData:async()=>f.data,providerFactory:()=>{throw Error('must not call');}});
+ assert.equal(result.status,422);
+});
+test('AI nominates candidates and chooses its own option before independent audit, without a past assembly',async()=>{
+ const f=fixture();let plans=0,audits=0,chosenParts;
+ const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async()=>{audits++;return {findings:[]};}:async({input})=>{
+   plans++;const first=JSON.parse(input[0].content);
+   if(plans===1){assert.equal(first.selectionOptions,undefined);return {action:'shortlist',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};}
+   const options=first.selectionOptions.options;assert.ok(options.length>=2);
+   const chosen=options.at(-1),other=options[0];chosenParts=chosen.parts;
+   return {action:'review',arguments:JSON.stringify({parts:chosen.parts,review:{summary:'Самостоятельный выбор.',comparisons:[{parts:other.parts,reason:'Рассмотрен другой объём памяти.'}],limitations:[]}}),explanation:''};
+  }});
+ assert.equal(result.status,200,JSON.stringify(result));assert.equal(plans,2);assert.equal(audits,1);
+ assert.deepEqual(result.payload.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),chosenParts);
+});
+test('a minimum estimate fitting the original budget returns to normal target selection',async()=>{
+ const f=fixture();let plans=0,audits=0,diagnostic;const ram=f.rows.find(r=>r.category==='Оперативная память').skuOver;
+ const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>diagnostic=d,
+  providerFactory:o=>o.decisionAuditMode?async({input})=>{audits++;assert.notEqual(JSON.parse(input[0].content).request.budgetPolicy,'minimum_required');return {findings:[]};}:async()=>{
+   plans++;if(plans===1)return {action:'minimum',arguments:'{}',explanation:''};
+   return {action:'review',arguments:JSON.stringify({parts:f.parts,review:{summary:'Нормальная сборка.',comparisons:[{changes:[{skuOver:ram,quantity:2}],reason:'Дополнительный объём памяти.'}],limitations:[]}}),explanation:''};
+  }});
+ assert.equal(result.status,200,JSON.stringify(result));assert.equal(result.payload.build.minimumEstimate,undefined);
+ assert.equal(result.payload.build.overBudget,false);assert.equal(audits,1);
+ assert.ok(diagnostic.trace.some(t=>t.error==='budget_is_sufficient'));
+});
+for(const chooseResearch of [true,false])test(`catalogue research never substitutes parts without the AI final choice (${chooseResearch})`,async()=>{
+ const f=fixture(),ram=f.rows.find(r=>r.category==='Оперативная память');
+ ram.component.facts.memorySpecifications.value.speedMTs=4800;
+ const alternative=structuredClone(ram);
+ alternative.skuOver='catalogue-research-memory';alternative.offer.price+=1000;
+ alternative.component.facts.memorySpecifications.value.speedMTs+=800;
+ f.rows.push(alternative);let plans=0,audits=0,discovered=false,feedback;
+ const key=parts=>JSON.stringify(parts.map(p=>[p.skuOver,p.quantity]).sort());
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,providerFactory:o=>o.decisionAuditMode?async()=>{audits++;return {findings:[]};}:async({input})=>{
+  plans++;const first=JSON.parse(input[0].content);feedback=input.map(t=>{try{return JSON.parse(t.content)}catch{return null}}).filter(t=>t?.tool==='review').at(-1);
+  if(plans===1)return {action:'shortlist',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};
+  if(plans===2)return {action:'review',arguments:JSON.stringify({parts:f.parts,review:{summary:'Начальный выбор ИИ.',comparisons:[{parts:f.parts.map(p=>({...p,quantity:p.skuOver===ram.skuOver?2:p.quantity})),reason:'Другой объём памяти.'}],limitations:[]}}),explanation:''};
+  const options=first.selectionOptions.options,found=options.find(o=>o.source==='catalogue_joint_research'&&o.parts.some(p=>p.skuOver===alternative.skuOver));
+  assert.ok(found);assert.ok(!first.nominatedSkus.includes(alternative.skuOver));discovered=true;
+  const chosen=chooseResearch?found.parts:f.parts;
+  const comparisons=[...new Map(first.comparisonRequirements.flatMap(req=>{const opt=options.find(o=>o.id===req.optionIds[0]);return key(opt.parts)===key(chosen)?[]:[[key(opt.parts),{parts:opt.parts,reason:'Реальное изменение ресурсов; производительность не обещаем.'}]];})).values()];
+  return {action:'review',arguments:JSON.stringify({parts:chosen,review:{summary:'Окончательное явное решение ИИ.',comparisons,limitations:[]}}),explanation:''};
+ }});
+ assert.equal(r.status,200,JSON.stringify({r,feedback}));assert.equal(discovered,true);assert.equal(audits,1);
+ assert.equal(r.payload.build.parts.some(p=>p.skuOver===alternative.skuOver),chooseResearch);
+});
+test('a failed replacement pool retains earlier AI choices and restores the catalogue for repair',async()=>{
+ const f=fixture();let plans=0,audits=0,previous;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,providerFactory:o=>o.decisionAuditMode?async()=>{audits++;return {findings:[]};}:async({input})=>{
+  const first=JSON.parse(input[0].content);plans++;
+  if(plans===1)return {action:'shortlist',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};
+  if(plans===2){previous=first.selectionOptions.options;return {action:'shortlist',arguments:JSON.stringify({replacePool:true,skus:[f.parts[0].skuOver]}),explanation:''};}
+  assert.deepEqual(first.selectionOptions.options,previous);
+  assert.equal(first.nominatedSkus.length,f.parts.length);
+  assert.ok(first.directCatalog.groups.length);
+  const ram=f.rows.find(r=>r.category==='Оперативная память').skuOver;
+  return {action:'review',arguments:JSON.stringify({parts:f.parts,review:{summary:'Явный выбор ИИ после исправления пула.',comparisons:[{changes:[{skuOver:ram,quantity:2}],reason:'Рассмотрен другой объём памяти.'}],limitations:[]}}),explanation:''};
+ }});
+ assert.equal(r.status,200,JSON.stringify(r));assert.equal(plans,3);assert.equal(audits,1);
+});
+test('opening a minimum estimate immediately reuses AI nominations and exposes the budget-only failure',async()=>{
+ const f=fixture();f.body.budget=100000;let plans=0,audits=0;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,providerFactory:o=>o.decisionAuditMode?async()=>{audits++;return {findings:[]};}:async({input})=>{
+  plans++;const first=JSON.parse(input[0].content);
+  if(plans===1)return {action:'shortlist',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};
+  if(plans===2){assert.ok(first.selectionOptions.minimumEstimatePreview.optionCount>0);assert.equal(first.selectionOptions.minimumEstimatePreview.cheapestTotal,240000);return {action:'minimum',arguments:'{}',explanation:''};}
+  assert.ok(first.selectionOptions.options.length>0);
+  const ram=f.rows.find(r=>r.category==='Оперативная память').skuOver;
+  return {action:'review',arguments:JSON.stringify({parts:f.parts,review:{summary:'Оценка сверх бюджета.',comparisons:[{changes:[{skuOver:ram,quantity:2}],reason:'Дополнительный объём стоит дороже.'}],limitations:[]}}),explanation:''};
+ }});
+ assert.equal(r.status,200,JSON.stringify(r));assert.equal(plans,3);assert.equal(audits,1);assert.equal(r.payload.build.minimumEstimate,true);
+});
+for(const code of ['insufficient_comparison','unresolved_warning','unjustified_tradeoff'])test(`an unchanged rejected submission (${code}) never triggers another paid audit`,async()=>{
+ const f=fixture();let audits=0,diagnostic;
+ const ram=f.rows.find(r=>r.category==='Оперативная память').skuOver;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>diagnostic=d,
+ providerFactory:o=>o.decisionAuditMode?async()=>{audits++;return {findings:[{severity:'blocking',code,detail:'Для устранения замечания требуется новое фактическое сравнение или состав.',evidence:[{scope:'decision',skuOver:null,field:'summary'}]}]};}:async()=>({action:'review',arguments:JSON.stringify({parts:f.parts,review:{summary:'Повторное обоснование не исправляет состав.',comparisons:[{changes:[{skuOver:ram,quantity:2}],reason:'Другой объём памяти.'}],limitations:[]}}),explanation:''})});
+ assert.equal(r.status,422);assert.equal(audits,1);assert.ok(diagnostic.trace.some(t=>t.action==='duplicate_audit_prevented'));
+});
+
+test('internal audited comparison prose stays private when its alternatives were not published',async()=>{
+ const f=fixture();let auditedSummary;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async input=>{
+   auditedSummary=JSON.parse(input.input[0].content).decision.summary;
+   return {accepted:true,findings:[]};
+  }:reviewedProvider(f)});
+ assert.equal(r.status,200);
+ assert.equal(r.payload.build.choiceExplanation,undefined);
+ assert.equal(auditedSummary,'Выбор после сравнения объёма памяти.');
+ assert.ok(Array.isArray(r.payload.build.advantages));
+ assert.equal(JSON.stringify(r.payload.build).includes('untrusted explanation'),false);
+});
+
+test('confirmation preserves explanation only for the identical freshly verified quote',async()=>{
+ const f=fixture();
+ const original=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ const referenceBuild=original.payload.build;
+ const confirm=()=>calculateAiBuildResponse({...f.body,proposalParts:f.parts},{organizationId:1,referenceBuild,
+  loadData:async()=>f.data,providerFactory:()=>{throw Error('no extra paid explanation call');}});
+ const same=await confirm();
+ assert.equal(same.payload.build.choiceExplanation,referenceBuild.choiceExplanation);
+ f.rows[0].offer.price+=1000;
+ const changed=await confirm();
+ assert.equal(changed.status,200);
+ assert.equal(changed.payload.build.choiceExplanation,undefined);
+});
+
+test('production selection uses fast effort while independent auditing keeps its full separate mode',async()=>{
+ const f=fixture(),factories=[];
+ const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:options=>{factories.push(options);return options.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f);}});
+ assert.equal(result.status,200);
+ assert.equal(factories[0].openaiEffort,'low');
+ assert.equal(factories[0].structuredCommands,true);
+ assert.equal(factories[1].decisionAuditMode,true);
+ assert.equal(factories[1].openaiEffort,undefined);
+});
+
+test('daily application quota returns a verified catalogue quote with explicit status',async()=>{
+ const f=fixture();const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:()=>async()=>{throw Error('ai_daily_limit');}});
+ assert.equal(r.status,200);
+ assert.equal(r.payload.build.catalogFallback,true);
+ assert.ok(r.payload.build.parts.length>0);
+});
+
+test('catalogue transport overflow is a technical failure and never asks the customer to change requirements',async()=>{
+ const f=fixture();const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:()=>async()=>{throw Error('ai_context_limit');}});
+ assert.equal(result.status,503);assert.equal(result.payload.error,'ai_catalog_context_unavailable');
+ assert.match(result.payload.reasons[0],/менять бюджет или задачи не требуется/);
+});
+
+test('independent auditor can approve corrected prose in one audit while parts, prices and comparisons stay fixed',async()=>{
+ const f=fixture();let audits=0,planning=0;
+ const planned=reviewedProvider(f);
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async()=>{audits++;return {findings:[],approvedNarrative:{summary:'Объём памяти выбран по задачам после сравнения.',comparisonReasons:{c0:'Альтернатива увеличивает объём памяти при тех же остальных деталях.'},limitations:null}};}:
+   async input=>{planning++;return planned(input);}});
+ assert.equal(r.status,200,JSON.stringify(r));assert.equal(audits,1);assert.equal(planning,3);
+ assert.equal(r.payload.build.choiceExplanation,undefined);
+ assert.equal(r.payload.build.choiceSummary,'Объём памяти выбран по задачам после сравнения.');
+ assert.equal(r.payload.build.total,240000);
+ assert.deepEqual(r.payload.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),f.parts);
+});
+
+test('useful alternatives are ready before the first AI choice, but precomputation cannot publish a quote',async()=>{
+ const f=fixture(),ram=f.rows.find(r=>r.category==='Оперативная память');
+ ram.component.facts.memorySpecifications.value.speedMTs=4800;
+ const faster=structuredClone(ram);faster.skuOver='precomputed-faster-ram';faster.offer.price+=1000;
+ faster.component.facts.memorySpecifications.value.speedMTs=5600;f.rows.push(faster);
+ let calls=0,audits=0,diagnostic;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>{diagnostic=d;},
+  providerFactory:o=>o.decisionAuditMode?async()=>{audits++;return {findings:[]};}:async({input})=>{
+   if(++calls===1)return {action:'shortlist',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};
+   const first=JSON.parse(input[0].content);
+   assert.ok(first.selectionOptions.options.some(o=>o.source==='catalogue_joint_research'&&o.parts.some(p=>p.skuOver===faster.skuOver)));
+   assert.ok(first.comparisonRequirements.some(c=>c.resource==='speedMTs'));
+   const progress=input.map(t=>JSON.parse(t.content)).find(t=>t.reviewProgress)?.reviewProgress;
+   assert.equal(progress?.readyForReview,true);
+   throw Error('ai_http_503');
+  }});
+ assert.equal(r.status,422);assert.equal(r.payload.build,undefined);assert.equal(audits,0);
+ assert.ok(diagnostic.trace.some(t=>t.action==='provisional_budget_research'&&t.selected===false));
+ assert.equal(diagnostic.qualityReviewComplete,undefined);
+});
+
+test('changing the AI final choice does not move the mandatory investigation baseline',async()=>{
+ const f=fixture(),planned=reviewedProvider(f);let audits=0;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async({input})=>{
+   audits++;const d=JSON.parse(input[0].content);
+   assert.equal(d.decision.investigation.baselineTotal,240000);
+   assert.ok(d.selectedValidation.total>240000);
+   return {findings:[]};
+  }:async input=>{
+   const action=await planned(input);
+   if(action.action==='review'){
+    const a=JSON.parse(action.arguments),alternative=a.review.comparisons[0].parts;
+    a.review.comparisons[0].parts=a.parts;a.parts=alternative;
+    a.review.comparisons[0].reason='Выбран больший объём памяти; исходный вариант дешевле.';
+    action.arguments=JSON.stringify(a);
+   }
+   return action;
+  }});
+ assert.equal(r.status,200,JSON.stringify(r));assert.equal(audits,1);
+});
+
+test('publication uses all independently rebased comparison reasons and keeps AI-selected parts immutable',async()=>{
+ const f=fixture(),planned=reviewedProvider(f);let diagnostic;
+ const selected=f.parts.map(p=>({...p,quantity:f.rows.find(r=>r.skuOver===p.skuOver).category==='Оперативная память'?2:1}));
+ const corrected='В альтернативе вдвое меньше памяти; CPU и БП совпадают с итоговой сборкой.';
+ const r=await rawCalculate({...f.body,budget:280000},{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>{diagnostic=d;},
+  providerFactory:o=>o.decisionAuditMode?async({input})=>{
+   const d=JSON.parse(input[0].content);assert.deepEqual(d.decision.comparisonBasis.parts,selected);
+   assert.equal(d.decision.comparisons[0].componentPairs.find(p=>p.category==='Блоки питания').changed,false);
+   const budget=d.decision.budgetReview;
+   const evidence=Object.keys(d.evidenceIndex).find(k=>d.evidenceIndex[k][2]==='budgetReview');
+   return {findings:[],...(budget?{budgetAssessment:{basisId:budget.basisId,remainingBudget:budget.remainingBudget,verdict:'justified',reason:'Итоговый объём памяти увеличен после сравнения.',evidence:[evidence],alternatives:{}}}:{}),comparisonReview:{basisId:d.decision.comparisonBasis.id,checks:{c0:{verdict:'corrected',reason:corrected}}}};
+  }:async input=>{
+   const action=await planned(input);if(action.action==='review'){
+    const a=JSON.parse(action.arguments);a.review.comparisons[0].parts=a.parts;a.parts=selected;
+    a.review.comparisons[0].reason='Вариант меняет блок питания относительно прежней сборки.';
+    action.arguments=JSON.stringify(a);
+   }return action;
+  }});
+ assert.equal(r.status,200,JSON.stringify({r,diagnostic}));
+ assert.deepEqual(r.payload.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),selected);
+ assert.equal(diagnostic.decisionReport.comparisons[0].reason,corrected);
+ assert.equal(diagnostic.decisionReport.audit.allComparisonsRebased,true);
+ assert.ok(diagnostic.trace.some(t=>t.action==='auditor_narrative_correction'&&t.compositionUnchanged));
+});
+
+test('a warning-removing complete option is available to AI even when its cooler was not nominated',async()=>{
+ const f=fixture(),cooler=f.rows.find(r=>r.category==='Кулеры для процессоров');
+ const plain=structuredClone(cooler);plain.skuOver='warning-free-cooler';plain.offer.price-=1000;f.rows.push(plain);
+ cooler.component.facts.cpuCoolerSpecifications.value.lightingConnectors=[{kind:'argb_3pin_5v',count:1}];
+ let decisions=0,sawWarningRequirement=false;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async()=>({findings:[]}):async({input})=>{
+   if(++decisions===1)return {action:'shortlist',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};
+   const first=JSON.parse(input[0].content),options=first.selectionOptions.options;
+   const chosen=options.find(o=>o.source==='catalogue_warning_research'&&o.parts.some(p=>p.skuOver===plain.skuOver));
+   assert.ok(chosen,'AI must be able to choose the actual warning-free complete composition');
+   sawWarningRequirement ||=first.comparisonRequirements.some(r=>r.kind==='warnings');
+   assert.ok(first.comparisonRequirements.length<=8);
+   const alternatives=[...new Set(first.comparisonRequirements.flatMap(r=>r.optionIds))].map(id=>options.find(o=>o.id===id)).filter(o=>o.id!==chosen.id);
+   if(!alternatives.length)alternatives.push(options.find(o=>o.parts.some(p=>p.skuOver===cooler.skuOver)));
+   return {action:'review',explanation:'',arguments:JSON.stringify({parts:chosen.parts,review:{summary:'Выбран вариант без предупреждения подключения.',limitations:[],
+    comparisons:alternatives.map(o=>({parts:o.parts,reason:'Сравнены полные ресурсы и предупреждения подключения.'}))}})};
+  }});
+ assert.equal(r.status,200,JSON.stringify(r));assert.equal(sawWarningRequirement,true);
+ assert.ok(r.payload.build.parts.some(p=>p.skuOver===plain.skuOver));assert.deepEqual(r.payload.build.warnings,[]);
+ assert.ok(decisions<=3);
+});
+
+test('explicit AI revisions refresh useful upgrades of the actual final RAM and SSD without moving the review target implicitly',async()=>{
+ const f=fixture(),{selectionWire}=require('../tools/ai-selection-wire.cjs');
+ const ram=f.rows.find(r=>r.category==='Оперативная память'),ssd=f.rows.find(r=>r.category==='Твердотельные диски (SSD)');
+ ram.component.facts.memorySpecifications.value.capacityGB=32;ram.offer.price=100000;
+ const cheaper=structuredClone(ram);cheaper.skuOver='cheaper-64gb';cheaper.offer.price=30000;cheaper.component.facts.memorySpecifications.value.capacityGB=64;
+ const larger=structuredClone(ssd);larger.skuOver='larger-ssd';larger.offer.price=60000;larger.component.facts.solidStateDriveSpecifications.value.capacityGB=2000;
+ const functionalCase=structuredClone(f.rows.find(r=>r.category==='Корпуса'));functionalCase.skuOver='functional-case';functionalCase.offer.price+=10000;
+ functionalCase.component.facts.caseSpecifications.value.preinstalledFans='4 fans';
+ f.rows.push(cheaper,larger,functionalCase);let calls=0,diagnostic,sawFreshSsd=false,sawEarlyPrice=false,staleSsdId,wholeNominations=0;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>{diagnostic=d;},
+  providerFactory:o=>o.decisionAuditMode?async({input})=>{
+   const d=JSON.parse(input[0].content);assert.equal(d.decision.investigation.baselineTotal,d.selectedValidation.total);
+   assert.deepEqual(d.decision.investigation.referenceParts.map(p=>[p.skuOver,p.quantity]),d.selectedValidation.parts.map(p=>[p.skuOver,p.quantity]));
+   return {findings:[]};
+  }:async({input})=>{
+   if(++calls===1)return {action:'shortlist',arguments:JSON.stringify({skus:f.parts.map(p=>p.skuOver)}),explanation:''};
+   const first=JSON.parse(input[0].content),wire=selectionWire(first),options=first.selectionOptions.options;
+   if(first.nearBudgetChallenge?.pending){
+    wholeNominations++;assert.ok(first.directCatalog.groups.some(g=>g.items.some(c=>c.skuOver===functionalCase.skuOver)));
+    assert.deepEqual(wire.schema.properties.action.enum,['shortlist']);
+    assert.equal(wire.schema.properties.nominations.properties.enclosure.minItems,2);
+    const nominations=Object.fromEntries(Object.entries(wire.schema.properties.nominations.properties).map(([key,field])=>[key,(field.items.enum||[]).slice(0,4)]));
+    const duplicated={...nominations,enclosure:[nominations.enclosure[0],nominations.enclosure[0]]};
+    assert.throws(()=>wire.decode({action:'shortlist',replacePool:true,skus:[],nominations:duplicated}),/ai_invalid_response/);
+    return wire.decode({action:'shortlist',replacePool:true,skus:[],nominations});
+   }
+   const contains=(o,sku)=>o.parts.some(p=>p.skuOver===sku&&p.quantity===1);
+   if(!first.finalReview){
+    const initial=options.find(o=>contains(o,ram.skuOver)&&contains(o,ssd.skuOver));
+    const arithmetic=first.priceResourceComparisons;
+    assert.ok(arithmetic?.rows.some(row=>row[0]===initial.id&&options.find(o=>o.id===row[1])?.parts.some(p=>p.skuOver===cheaper.skuOver)&&row[2]>0&&row[4]>row[3]),'cheaper larger RAM must be explicit BEFORE first AI choice/audit');
+    assert.equal(first.resourceAllocationMatrix.rows.length,options.length,'all allocations must be visible before first choice');
+    sawEarlyPrice=true;
+    const action=wire.decode({action:'choose',optionId:initial.id,comparisons:[]});assert.equal(action.action,'select');return action;
+   }
+   const current=options.find(o=>JSON.stringify(o.parts)===JSON.stringify(first.finalReview.parts));assert.ok(current);
+   assert.ok(first.priceResourceComparisons.rows.every(row=>row[0]===current.id),'price/resource screen must rebase to the actual current choice');
+   assert.equal(first.finalComparisonFacts.optionId,current.id);
+   assert.equal(first.finalComparisonFacts.total,current.total);
+   assert.deepEqual(first.finalComparisonFacts.parts,current.parts);
+   assert.ok(first.finalComparisonFacts.alternatives.every(a=>first.comparisonRequirements.some(r=>r.optionIds.includes(a.optionId))));
+   assert.ok(first.warningRepairComparisons.rows.every(r=>r.optionId===current.id));
+   if(!contains(current,cheaper.skuOver)){
+    staleSsdId=options.find(o=>o.source==='catalogue_joint_research'&&contains(o,larger.skuOver)&&contains(o,ram.skuOver))?.id;
+    const next=options.find(o=>contains(o,cheaper.skuOver)&&contains(o,ssd.skuOver));assert.ok(next);
+    assert.throws(()=>wire.decode({action:'choose',optionId:next.id,comparisons:[]}),/ai_invalid_response/);
+    return wire.decode({action:'revise',revisionOptionId:next.id,optionId:null});
+   }
+   if(!contains(current,larger.skuOver)){
+    assert.ok(!options.some(o=>o.id===staleSsdId),'stale SSD research must not reintroduce the old RAM configuration');
+    const requiredIds=new Set(first.comparisonRequirements.flatMap(r=>r.optionIds));
+    const next=options.find(o=>requiredIds.has(o.id)&&contains(o,cheaper.skuOver)&&contains(o,larger.skuOver));assert.ok(next,'SSD upgrade must preserve the newly selected 64GB kit');
+    const requirement=first.comparisonRequirements.find(r=>r.optionIds.includes(next.id));assert.ok(requirement);
+    sawFreshSsd=true;return wire.decode({action:'revise',revisionOptionId:next.id,optionId:null});
+   }
+   const required=Object.fromEntries(first.comparisonRequirements.map(r=>[r.key,{optionId:r.optionIds[0],reason:'Полные ресурсы и цена сопоставлены с итоговым составом.'}]));
+   const extra=first.comparisonRequirements.length<2?[{optionId:options.find(o=>o.id!==current.id).id,reason:'Альтернатива итоговому составу.'}]:[];
+   return wire.decode({action:'choose',optionId:current.id,revisionOptionId:null,summary:'Выбор после сравнения улучшений итогового состава.',comparisons:extra,requiredComparisons:required,limitations:[]});
+  }});
+ assert.equal(r.status,200,JSON.stringify({r,code:diagnostic?.code,error:diagnostic?.providerError,last:diagnostic?.trace?.slice(-4)}));assert.equal(sawFreshSsd,true);assert.equal(sawEarlyPrice,true);assert.ok(calls<=6);
+ assert.ok(r.payload.build.parts.some(p=>p.skuOver===cheaper.skuOver));assert.ok(r.payload.build.parts.some(p=>p.skuOver===larger.skuOver));
+ assert.equal(diagnostic.trace.filter(t=>t.action==='final_review_anchor').length,3);
+ assert.equal(wholeNominations,1);assert.equal(diagnostic.decisionReport.investigation.wholeBuildSearch.challengeComplete,true);
+});
+
+test('production starts with compact independent checks and permits one shorter recovery without rerunning selection',async()=>{
+ const f=fixture(),planned=reviewedProvider(f);let commands=0,audits=0,firstInput,diagnostic;
+ const selected=f.parts.map(p=>({...p,quantity:f.rows.find(r=>r.skuOver===p.skuOver).category==='Оперативная память'?2:1}));
+ const r=await rawCalculate({...f.body,budget:280000},{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>{diagnostic=d;},
+  providerFactory:o=>o.decisionAuditMode?async({input,schema})=>{
+   audits++;const checks=schema.properties.comparisonReview.properties.checks;
+   assert.ok(checks);assert.equal(schema.properties.comparisonReview.properties.reasons,undefined);
+   const prose=checks.properties.c0.anyOf[1].properties.reason;
+   assert.equal(prose.maxLength,undefined);
+   if(audits===1){assert.match(prose.description,/below 300 characters/);firstInput=JSON.stringify(input);throw Error('ai_output_limit');}
+   assert.match(prose.description,/below 220 characters/);assert.equal(JSON.stringify(input),firstInput);
+   const d=JSON.parse(input[0].content),budget=d.decision.budgetReview;
+   return {findings:[],approvedNarrative:null,comparisonReview:{basisId:d.decision.comparisonBasis.id,
+    checks:Object.fromEntries(d.decision.comparisons.map((_,i)=>['c'+i,{verdict:'verified',reason:null}]))},
+    ...(budget?{budgetAssessment:{basisId:budget.basisId,remainingBudget:budget.remainingBudget,verdict:'justified',reason:'Fixture.',evidence:[Object.keys(d.evidenceIndex).find(k=>d.evidenceIndex[k][2]==='budgetReview')]}}:{})};
+  }:async input=>{
+   commands++;const action=await planned(input);if(action.action==='review'){
+    const a=JSON.parse(action.arguments);a.review.comparisons[0].parts=a.parts;a.parts=selected;
+    a.review.comparisons[0].reason='В альтернативе меньше памяти при том же CPU.';action.arguments=JSON.stringify(a);
+   }return action;
+  }});
+ assert.equal(r.status,200,JSON.stringify({r,diagnostic}));assert.equal(commands,3);assert.equal(audits,2);assert.equal(diagnostic.calls,5);
+ assert.equal(diagnostic.decisionReport.audit.accepted,true);assert.equal(diagnostic.decisionReport.audit.allComparisonsRebased,true);
+ assert.equal(diagnostic.trace.find(t=>t.action==='audit_output_recovery').reasonLimit,220);
+ assert.deepEqual(r.payload.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),selected);
+});
+
+test('a weak rationale can be corrected for the same complete alternatives but still needs a second independent verdict',async()=>{
+ const f=fixture(),plan=reviewedProvider(f);let audits=0,reviews=0,diagnostic;
+ const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>{diagnostic=d;},
+  providerFactory:o=>o.decisionAuditMode?async()=>{
+   audits++;return {findings:audits===1?[{severity:'blocking',code:'unjustified_tradeoff',detail:'Указаны полные альтернативы, но не объяснён приоритет выбранного объёма памяти.',evidence:[{scope:'decision',skuOver:null,field:'comparisons.0.reason'}]}]:[]};
+  }:async input=>{
+   const action=await plan(input);
+   if(action.action==='review'){
+    const args=JSON.parse(action.arguments);reviews++;
+    args.review.comparisons[0].reason=reviews===1?'Память отличается.':'Альтернатива даёт больше памяти за доплату; для указанных документов сохраняется выбранный объём. Это выбор ресурса, не обещание большей скорости.';
+    action.arguments=JSON.stringify(args);
+   }
+   return action;
+  }});
+ assert.equal(r.status,200,JSON.stringify({r,diagnostic}));assert.equal(audits,2);assert.equal(reviews,2);
+ assert.deepEqual(r.payload.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),f.parts);
+ assert.ok(!diagnostic.trace.some(t=>t.action==='duplicate_audit_prevented'));
+ assert.deepEqual(diagnostic.trace.filter(t=>t.action==='decision_audit').map(t=>t.ok),[false,true]);
+});
+
+test('a feasible shortlist on the last search turn reserves a choice, its final review, and a separate audit',async()=>{
+ const f=fixture(),{createAiCatalogSession}=require('../tools/ai-catalog-session.cjs');
+ const {createAiBuildPlanner}=require('../tools/ai-build-planner.cjs'),{selectionWire}=require('../tools/ai-selection-wire.cjs');
+ const catalog=createAiCatalogSession({organizationId:1,city:f.body.city,pickupBranch:'PAV',request:{...f.body,budget:1200000},localData:f.data});
+ let turns=0,audits=0;
+ const action=(action,args)=>({action,arguments:JSON.stringify(args),explanation:''});
+ const planner=createAiBuildPlanner({catalog,maxCalls:3,maxAuditCalls:2,maxInputChars:400000,serverFacts:true,reviewFirstBuild:true,requireQualityEvidence:true,
+  provider:async({input})=>{
+   const s=JSON.parse(input[0].content),wire=selectionWire(s);turns++;
+   if(turns===1||turns===3){
+    if(turns===3)assert.ok(s.nearBudgetChallenge.pending);
+    return action('shortlist',{replacePool:true,skus:f.parts.map(p=>p.skuOver)});
+   }
+   if(turns===2)return action('select',{parts:f.parts});
+   const current=s.finalComparisonFacts.optionId,options=s.selectionOptions.options;
+   if(turns===4){
+    assert.ok(s.reservedChoice);assert(!wire.schema.properties.action.enum.includes('shortlist'));
+    return wire.decode({action:'revise',revisionOptionId:options.find(o=>o.id!==current).id,optionId:null});
+   }
+   if(turns===5){assert(s.reservedReview);assert.deepEqual(wire.schema.properties.action.enum,['choose']);}
+   else assert(s.auditCorrection.findings.length);
+   return wire.decode({action:'choose',optionId:current,summary:turns===5?'Сравнение полных вариантов.':'По замечанию аудита уточнена ценность объёма памяти.',limitations:[],
+    comparisons:[{optionId:options.find(o=>o.id!==current).id,reason:'Другой объём памяти.'}],
+    requiredComparisons:Object.fromEntries(s.comparisonRequirements.map(r=>[r.key,{optionId:r.optionIds[0],reason:'Проверена полная конфигурация.'}]))});
+  },decisionAuditor:reviewedAudit(async({input})=>{audits++;assert(JSON.parse(input[0].content).selectedValidation.ok);return {findings:audits===1?[{severity:'blocking',code:'unjustified_tradeoff',detail:'Обоснуйте выбор памяти.',evidence:[{scope:'decision',skuOver:null,field:'summary'}]}]:[]};})});
+ const r=await planner.run({requestId:'closing-choice'});
+ assert.equal(r.code,'validated',JSON.stringify(r.trace.slice(-4)));
+ assert.equal(turns,6);assert.equal(audits,2);assert.deepEqual(r.trace.filter(t=>t.action==='decision_audit').map(t=>t.ok),[false,true]);assert.equal(r.decisionReport.audit.accepted,true);
+});
+
+test('oversized independent audit has its own customer error',async()=>{
+ const f=fixture();
+ const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async()=>{throw Error('ai_context_limit');}:reviewedProvider(f)});
+ assert.equal(result.status,503);
+ assert.equal(result.payload.error,'ai_audit_context_unavailable');
+ assert.equal(result.payload.build,undefined);
+});
+
+test('Mini App publishes a clear validated choice without contacting an independent model',async()=>{
+ const f=fixture(),plan=reviewedProvider(f);
+ f.body.budget=241000; // Both one-module quotes fit. Doubling the selected kit does not.
+ const ram=f.rows.find(r=>r.category==='Оперативная память');
+ const less=structuredClone(ram);less.skuOver='smaller-costlier';less.offer.price+=1000;
+ less.component.facts.memorySpecifications.value.capacityGB=ram.component.facts.memorySpecifications.value.capacityGB/2;
+ f.rows.push(less);
+ let diagnostic;
+ const result=await productionCalculate(f.body,{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>diagnostic=d,
+  providerFactory:o=>o.decisionAuditMode?()=>assert.fail('unexpected audit'):async args=>{
+   const next=await plan(args);
+   if(next.action==='details'){const a=JSON.parse(next.arguments);a.skus.push(less.skuOver);next.arguments=JSON.stringify(a);}
+   if(next.action==='review'){
+    const a=JSON.parse(next.arguments);a.review.comparisons=[{parts:f.parts.map(p=>p.skuOver===ram.skuOver?{...p,skuOver:less.skuOver}:p),reason:'Меньший объём дороже.'}];
+    next.arguments=JSON.stringify(a);
+   }
+   return next;
+  }});
+ assert.equal(result.status,200,JSON.stringify(diagnostic));
+ assert.equal(diagnostic.decisionReport.programCheck.status,'clear');
+ assert.equal(diagnostic.decisionReport.audit,undefined);
+});
+
+test('Mini App requires a verdict for each flagged option and retains the AI selection',async()=>{
+ const f=fixture();let calls=0,diagnostic;
+ const result=await productionCalculate(f.body,{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>diagnostic=d,
+  providerFactory:o=>o.decisionAuditMode?async({input})=>{
+   calls++;const {disputes,selected}=JSON.parse(input[0].content);assert.equal(selected.total,240000);
+   assert.deepEqual(disputes.map(x=>x.flags),[['more_ram']]);return {customerOffers:[],c0:{verdict:'justified',reason:'Доплата за память оценена.'}};
+  }:reviewedProvider(f)});
+ assert.equal(result.status,200);assert.equal(calls,1);
+ assert.equal(diagnostic.decisionReport.audit.mode,'disputes');
+ assert.deepEqual(result.payload.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),f.parts);
+});
+
+test('Mini App cannot publish a disputed choice on an empty auditor verdict',async()=>{
+ const f=fixture();let calls=0;
+ const result=await productionCalculate(f.body,{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async()=>{calls++;return {};}:reviewedProvider(f)});
+ assert.equal(calls,1);assert.equal(result.payload.build,undefined);
+ assert.notEqual(result.status,200);
+});
+
+for(const [phrase,scope,white] of [
+ ['Word и 1С, хочу белый корпус','case',['Корпуса']],
+ ['Word и 1С, белые видимые детали','visible',['Корпуса','Материнские платы','Оперативная память','Кулеры для процессоров']],
+ ['Word и 1С, строго белая сборка','strict',['Корпуса','Материнские платы','Оперативная память','Кулеры для процессоров','Блоки питания']]
+])test('first message, exact build and independent color audit: '+scope,async()=>{
+ const f=fixture();
+ const chat=require('../tools/corelab-ai.cjs').createChatService({config:()=>({}),minInterval:0,
+  provider:async()=>({reply:'Задачи понятны.',tasksClear:true,profile:{...f.body,tasks:'Word и 1С'},action:{kind:'answer',changeRequest:null,platformSocket:null}})});
+ const initial=await chat.chat({stage:'tasks',message:phrase,profile:f.body});
+ assert.equal(initial.partPreferences.colorScope,scope);
+ const confirmed=await chat.chat({sessionId:initial.sessionId,stage:'initial_build',message:'AMD',selection:{cpu:'AMD',budget:f.body.budget},profile:f.body});
+ assert.equal(confirmed.partPreferences.colorScope,scope);
+ const {CATEGORY_FACT}=require('../tools/pc-builder.cjs');
+ for(const row of f.rows)row.component.facts[CATEGORY_FACT[row.category]].value.color=white.includes(row.category)?'Белый':'Чёрный';
+ const body={...f.body,partPreferences:confirmed.partPreferences};
+ let auditCalls=0;
+ const result=await productionCalculate(body,{organizationId:1,loadData:()=>f.data,providerFactory:o=>o.decisionAuditMode?async({input})=>{
+  auditCalls++;const {request,selected,disputes,facts}=JSON.parse(input[0].content);
+  assert.equal(request.partPreferences.colorScope,scope);
+  const check=disputes.find(d=>d.id==='color');assert.ok(check);
+  for(const p of selected.parts){
+   const card=facts.find(c=>c.skuOver===p.skuOver);
+   assert.equal(check.requiredCategories.includes(card.category),white.includes(card.category));
+   if(check.requiredCategories.includes(card.category))assert.equal(card.specifications.color,'Белый');
+  }
+  return {customerOffers:[],...Object.fromEntries(disputes.map(d=>[d.id,{verdict:'justified',reason:'Проверены условия теста.'}]))};
+ }:reviewedProvider(f)});
+ assert.equal(auditCalls,1);assert.equal(result.status,200);
+ const enclosure=f.rows.find(r=>r.category==='Корпуса');
+ for(const color of ['Чёрный',null]){
+  enclosure.component.facts[CATEGORY_FACT[enclosure.category]].value.color=color;
+  const rejected=await productionCalculate({...body,proposalParts:f.parts},{organizationId:1,loadData:()=>f.data});
+  assert.equal(rejected.status,422);
+ }
+});
+test('when the first review budget is exhausted a new review carries the rejected alternatives and reaches acceptance',async()=>{
+ const f=fixture();let audits=0,continued=false,diagnostic;
+ const ram=f.rows.find(r=>r.category==='Оперативная память').skuOver;
+ const result=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,onDiagnostic:d=>diagnostic=d,
+   providerFactory:options=>options.decisionAuditMode?async()=>{
+     audits++;
+     return {findings:continued?[]:[{severity:'blocking',code:'unjustified_tradeoff',detail:'Объясните доплату за второй комплект.',evidence:[{scope:'decision',skuOver:null,field:'summary'}]}]};
+   }:async({input})=>{
+     const first=JSON.parse(input[0].content);
+     if(first.previousReview){
+       assert.equal(first.previousReview.findings[0].code,'unjustified_tradeoff');
+       assert.ok(first.previousReview.alternatives.length);
+       continued=true;
+     }
+     return {action:'review',arguments:JSON.stringify({parts:f.parts,review:{summary:continued?'Выбран один комплект памяти с учётом стоимости.':'Первоначальное предложение.',comparisons:[{changes:[{skuOver:ram,quantity:2}],reason:continued?'Второй комплект увеличивает объём памяти, но повышает стоимость системы.':'Больше памяти.'}],limitations:[]}}),explanation:''};
+   }});
+ assert.equal(result.status,200,JSON.stringify(result.payload));assert.equal(audits,2);
+ assert.equal(diagnostic.decisionReport.audit.accepted,true);
+});
+
+test('a retry reuses hybrid preparation only for the same catalogue and customer request',async()=>{
+ const f=fixture(),prepare=require('../tools/hybrid/prepare.cjs');
+ const stub=test.mock.method(prepare,'prepare',()=>({options:[]}));
+ let preparedStart;
+ async function interrupt(body){
+   const stages={};
+   const result=await productionCalculate(body,{organizationId:1,loadData:async()=>f.data,hybrid:true,stages,
+     preparedStart,onPreparedStart:start=>{preparedStart=start;},providerFactory:()=>async()=>{throw Error('ai_http_502');}});
+   assert.equal(result.payload.error,'build_temporarily_unavailable');
+   return stages.reusedStart;
+ }
+ try{
+   assert.equal(await interrupt(f.body),false);
+   assert.equal(await interrupt(f.body),true);
+   f.rows[0].offer.price+=1;
+   assert.equal(await interrupt(f.body),false);
+   assert.equal(await interrupt({...f.body,budget:f.body.budget+1000}),false);
+   assert.equal(stub.mock.callCount(),3);
+ }finally{stub.mock.restore();}
+});
+
+test('receipt replay rechecks every variant and preserves audited copy only at the original prices',async()=>{
+ const f=fixture(),loadData=async()=>f.data;
+ const main=await productionCalculate({...f.body,proposalParts:f.parts},{organizationId:1,loadData});
+ const parts=f.parts.map(p=>({...p,quantity:f.rows.find(r=>r.skuOver===p.skuOver).category==='Оперативная память'?2:1}));
+ const second=await productionCalculate({...f.body,proposalParts:parts},{organizationId:1,loadData});
+ const restoreOffers=[main.payload.build,{...second.payload.build,choiceExplanation:'Вдвое больше памяти.'}];
+ const resume=()=>productionCalculate({...f.body,proposalParts:f.parts},{restoreOffers,organizationId:1,loadData,providerFactory:()=>assert.fail('unexpected generation')});
+ const replay=await resume();assert.equal(replay.status,200);assert.equal(replay.payload.build.variants[0].choiceExplanation,'Вдвое больше памяти.');
+ restoreOffers[1]={...restoreOffers[1],total:second.payload.build.total+1};
+ assert.equal((await resume()).payload.error,'needs_review');
+});
+
+test('urgent AI calculation selects locally stocked parts before considering transfers',async()=>{
+ const f=fixture();
+ const ssd=f.rows.find(r=>r.category.startsWith('Твердотельные'));
+ const alternative=structuredClone(ssd);alternative.skuOver='90';
+ alternative.offer={...alternative.offer,local:false,days:1,supplier:'REMOTE'};
+ f.rows.push(alternative);
+ f.data.getOperations=()=>({branches:[f.data.getBranches()[0],{code:'REMOTE',city:'Павлодар',active:true}],
+   routes:[{from_branch:'REMOTE',to_branch:'PAV',workdays:1}]});
+ const provider=o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f);
+ const result=await calculateAiBuildResponse({...f.body,tasks:'Word, срочно'},{
+   organizationId:1,loadData:async()=>f.data,providerFactory:provider});
+ assert.equal(result.status,200,JSON.stringify(result));
+ assert.equal(result.payload.build.urgency.mode,'local');
+ assert.equal(result.payload.build.maxTransferBusinessDays,0);
+ assert.ok(result.payload.build.readyDate);
+ assert.deepEqual(result.payload.build.urgency.transfers,[]);
+});
+
+test('urgent AI calculation excludes slower incoming stock and lists missing local parts',async()=>{
+ const f=fixture();
+ const ssd=f.rows.find(r=>r.category.startsWith('Твердотельные'));
+ ssd.offer={...ssd.offer,local:false,days:1,supplier:'QUICK'};
+ const alternative=structuredClone(ssd);alternative.skuOver='90';alternative.name='Slower SSD';
+ alternative.offer={...alternative.offer,days:4,supplier:'SLOW'};
+ f.rows.push(alternative);
+ const target=f.data.getBranches()[0];
+ f.data.getOperations=()=>({assembly_workdays:2,branches:[target,
+   {code:'QUICK',city:'Павлодар',active:true},{code:'SLOW',city:'Астана',active:true}],
+   routes:[{from_branch:'QUICK',to_branch:'PAV',workdays:1},{from_branch:'SLOW',to_branch:'PAV',workdays:4}]});
+ const result=await calculateAiBuildResponse({...f.body,tasks:'Word, срочно'},{
+   organizationId:1,loadData:async()=>f.data,
+   providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ assert.equal(result.status,200,JSON.stringify(result));
+ assert.equal(result.payload.build.maxTransferBusinessDays,1);
+ assert.equal(result.payload.build.assemblyBusinessDays,2);
+ assert.ok(result.payload.build.readyDate);
+ assert.deepEqual(result.payload.build.urgency.transfers,[{category:ssd.category,name:ssd.product.name,quantity:1,transferBusinessDays:1}]);
+ assert.equal(result.payload.build.parts.some(part=>part.skuOver==='90'),false);
+});
+
+test('the same-day estimate survives the shortlist and is rechecked after the cutoff',async t=>{
+ const f=fixture();
+ const branch=f.data.getBranches()[0];
+ branch.weekly_days_off=[];
+ branch.same_day_urgent=true;
+ const clock=t.mock.timers;
+ clock.enable({apis:['Date'],now:Date.parse('2026-11-21T09:59:00Z')});
+ const result=await calculateAiBuildResponse({...f.body,tasks:'Срочно, Word'},{
+   organizationId:1,loadData:async()=>f.data,
+   providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ assert.equal(result.status,200,JSON.stringify(result));
+ const quote=result.payload.build;
+ assert.equal(quote.readyDate,'2026-11-21');
+ assert.equal(quote.sameDayAssembly,true);
+ assert.equal(quote.urgent,true);
+ clock.tick(60000);
+ const refreshed=await calculateAiBuildResponse({...f.body,tasks:'Срочно, Word',proposalParts:f.parts},
+  {organizationId:1,loadData:async()=>f.data,referenceBuild:quote,providerFactory:()=>{throw Error('must not call AI');}});
+ assert.equal(refreshed.status,200,JSON.stringify(refreshed));
+ assert.equal(refreshed.payload.build.readyDate,'2026-11-23');
+ assert.equal(refreshed.payload.build.sameDayAssembly,undefined);
+ assert.equal(refreshed.payload.build.urgent,true);
+});
+
+test('local stock alone does not qualify for same-day assembly',async t=>{
+ const f=fixture();
+ const branch=f.data.getBranches()[0];
+ branch.weekly_days_off=[];
+ branch.same_day_urgent=true;
+ t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-11-21T09:59:00Z')});
+ const result=await calculateAiBuildResponse({...f.body,tasks:'Word, только из наличия'},{
+   organizationId:1,loadData:async()=>f.data,
+   providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ assert.equal(result.status,200,JSON.stringify(result));
+ assert.equal(result.payload.build.urgency.mode,'local');
+ assert.equal(result.payload.build.readyDate,'2026-11-23');
+ assert.equal(result.payload.build.sameDayAssembly,undefined);
+ assert.equal(result.payload.build.urgent,undefined);
+});

@@ -1,0 +1,118 @@
+{
+  "organization_id": 1,
+  "name": "catalog_compatibility_2026_11_27_batch5",
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 10045,
+      "name": "Оперативная память DDR5 5600/16Gb Geil Pristine V, GN516GB5600C46S",
+      "sku": "p1:88947223",
+      "article": "GN516GB5600C46S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59843/",
+          "evidence": "Exact article GN516GB5600C46S. The technical table reports DIMM, DDR5-5600 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59843/",
+          "evidence": "Exact article GN516GB5600C46S. The technical table reports DIMM, DDR5-5600 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 17963,
+      "name": "Оперативная память DDR5 5200/16Gb Geil Pristine V, GP516GB5200C42SC",
+      "sku": "p1:88947227",
+      "article": "GP516GB5200C42SC",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/46180/",
+          "evidence": "Exact article GP516GB5200C42SC. The technical table reports DIMM, DDR5-5200 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/46180/",
+          "evidence": "Exact article GP516GB5200C42SC. The technical table reports DIMM, DDR5-5200 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 26461,
+      "name": "Оперативная память DDR5 5600/16Gb Nomad RGB White, NMD5600D5U46-16GBRGBW",
+      "sku": "p1:88944909",
+      "article": "NMD5600D5U46-16GBRGBW",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72839/",
+          "evidence": "Exact article NMD5600D5U46-16GBRGBW. The technical table reports DIMM, DDR5-5600 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72839/",
+          "evidence": "Exact article NMD5600D5U46-16GBRGBW. The technical table reports DIMM, DDR5-5600 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72839/",
+          "evidence": "Exact article NMD5600D5U46-16GBRGBW. The technical table reports DIMM, DDR5-5600 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72839/",
+          "evidence": "Exact article NMD5600D5U46-16GBRGBW. The technical table reports DIMM, DDR5-5600 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact technical specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72839/",
+          "evidence": "Exact article NMD5600D5U46-16GBRGBW. The technical table reports DIMM, DDR5-5600 and 1 × 16 GB.",
+          "source_kind": "retailer_site"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2839,
+      "expected_article": "X870E AORUS MASTER X3D ICE",
+      "expected_name": "Материнская плата Gigabyte X870E AORUS MASTER X3D ICE",
+      "expected_sku": "p1:88942869",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-master-x3d-ice_1002_e.pdf?v=1888a4ddab338adbb8e78acc476854d8",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E AORUS MASTER X3D ICE, Exact GIGABYTE model named in user manual. Chapter 1 motherboard layout and internal connectors diagram show ATX and front-panel headers on component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 5799,
+      "expected_article": "Z890 EAGLE",
+      "expected_name": "Материнская плата Gigabyte Z890 EAGLE",
+      "expected_sku": "p1:88931562",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-series_1002_e.pdf?v=cc059ade2172a98c350bb79315913c16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE, Exact GIGABYTE model named in user manual. Chapter 1 motherboard layout and internal connectors diagram show ATX and front-panel headers on component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 5800,
+      "expected_article": "Z890 EAGLE WIFI7",
+      "expected_name": "Материнская плата Gigabyte Z890 EAGLE WIFI7",
+      "expected_sku": "p1:88931563",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z890-eagle-series_1002_e.pdf?v=cc059ade2172a98c350bb79315913c16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "Z890 EAGLE WIFI7, Exact GIGABYTE model named in user manual. Chapter 1 motherboard layout and internal connectors diagram show ATX and front-panel headers on component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 5879,
+      "expected_article": "Z890 AORUS ELITE WIFI7 ICE",
+      "expected_name": "Материнская плата Gigabyte Z890 AORUS ELITE WIFI7 ICE",
+      "expected_sku": "p1:88931559",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/Z890-AORUS-ELITE-WIFI7-ICE",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Z890 AORUS ELITE WIFI7 ICE, GIGABYTE manual includes exact Z890 AORUS ELITE WIFI7 ICE model; its layout shows the ATX and front-panel headers on the component side: https://device.report/m/876b15d348966a34da708b759dbadf15c2f23a8c2340ca0dbe050a9a75c27efe. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 6228,
+      "expected_article": "X870 GAMING X WIFI7",
+      "expected_name": "Материнская плата Gigabyte X870 GAMING X WIFI7",
+      "expected_sku": "p1:88930802",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "4 x SYS_FAN1~4 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870-gaming-x-wifi7_1001_240828_e.pdf?v=a05e6b97909aed49033572af5e2a8f6c",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 GAMING X WIFI7, Exact X870 GAMING X WIFI7 manual sections 3/4 and 5, 4-pin fan pinouts and electrical ratings. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '4 x SYS_FAN1~4 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 6235,
+      "expected_article": "X870 EAGLE WIFI7",
+      "expected_name": "Материнская плата Gigabyte X870 EAGLE WIFI7",
+      "expected_sku": "p1:88930801",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "4 x SYS_FAN1~4 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/X870-EAGLE-WIFI7",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870 EAGLE WIFI7, Exact X870 EAGLE WIFI7 in shared GIGABYTE manual https://cdn-reichelt.de/documents/datenblatt/E910/GIGABYTE_X870_EAGLE_WIFI7_MAN-EN.pdf, 4-pin pinouts and current table. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '4 x SYS_FAN1~4 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    },
+    {
+      "product_id": 9965,
+      "expected_article": "Challenger B650M V2 v3",
+      "expected_name": "Материнская плата MaxSun Challenger B650M V2 v3",
+      "expected_sku": "p1:88947259",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B650",
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. chipset: AMD B650."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. memory_slots: 2."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2242/2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. m2_interfaces: ['M.2 Key M: 2242/2280 PCIe 4.0 x4']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/zh/products/ms-challenger-b650m-v2",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Challenger B650M V2 v3, Catalog name combines V2 and v3. The manufacturer pages for MS-Challenger B650M V2 and MS-Challenger B650M(Ver.V3), https://www.maxsun.com/products/ms-challenger-b650mver-v3, agree on the saved values. SATA count and other revision-dependent fields remain open. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        }
+      }
+    },
+    {
+      "product_id": 11142,
+      "expected_article": "X870E AERO X3D WOOD",
+      "expected_name": "Материнская плата Gigabyte X870E AERO X3D WOOD",
+      "expected_sku": "p1:88943070",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aero-x3d-wood_1001_e.pdf?v=3f999a82dc5b7e8bd2a1837017760a77",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870E AERO X3D WOOD, Exact GIGABYTE model named in user manual. Chapter 1 motherboard layout and internal connectors diagram show ATX and front-panel headers on component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 11263,
+      "expected_article": "919-S3551-104",
+      "expected_name": "Материнская плата MSI D1500, Socket1700, MATX, 919-S3551-104",
+      "expected_sku": "p1:88947269",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel C262",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. chipset: Intel C262."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. memory_type: DDR5."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2280/22110 PCIe 4.0 x4. Separately JNVME4_SATA1 provides PCIe 4.0 x4 NVMe via Slimline SAS 4i or four SATA lanes"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. m2_interfaces: ['M2_1: 2280/22110 PCIe 4.0 x4. Separately JNVME4_SATA1 provides PCIe 4.0 x4 NVMe via Slimline SAS 4i or four SATA lanes']."
+        },
+        "motherboard_sata_ports": {
+          "value": 0,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. sata_ports: 0."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. internal_usb_headers: ['1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. lighting_headers: ['none']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/server/S3551-D1500-v1.2-UG-250812.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "919-S3551-104, MSI D1500 MS-S3551, exact D1500GB2N-1G SKU mapped to 919-S3551-104 by the distributor. Datasheet https://download-2.msi.com/archive/mnu_exe/server/D1500-datasheet.pdf and User Guide pp. 9–10, 20–27: one M.2, up to eight SATA targets via two Slimline SAS 4i breakout connectors and zero direct 7-pin SATA ports. JPWR1 is CPU 8-pin; the separate 4-pin is SATA power output. JUSB2 is an onboard Type-A receptacle rather than a chassis header. Fan pinout available, ampacity unconfirmed. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 11560,
+      "expected_article": "GA-H410M-H",
+      "expected_name": "Материнская плата Gigabyte H410M-H, GA-H410M-H",
+      "expected_sku": "p1:88956112",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1200",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. socket: LGA1200."
+        },
+        "motherboard_chipset": {
+          "value": "Intel H410",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. chipset: Intel H410."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 3.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. pcie_x16: PCIe 3.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. m2_slots: 1."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. sata_ports: 4."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. lighting_headers: ['1 x LED_C 4-pin 12V RGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2M_SB: 2242/2260/2280 SATA or PCIe x2; see SATA availability table for SATA-mode sharing"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. m2_interfaces: ['M2M_SB: 2242/2260/2280 SATA or PCIe x2; see SATA availability table for SATA-mode sharing']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_h410m-h_e.pdf?v=c37fd2ef5b20ed0b258976b7c602f6bd",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "GA-H410M-H, Exact H410M H without V2/V3 suffix, GIGABYTE manual sections 1-1, 1-2 and 1-7 and rev. 1.x specifications. The 2 A rating shown in one section is for RGB, not the fan headers, so fan current was left open. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 12377,
+      "expected_article": "B860M AORUS ELITE WIFI6E ICE",
+      "expected_name": "Материнская плата Gigabyte B860M AORUS ELITE WIFI6E ICE",
+      "expected_sku": "p1:88933811",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b860m-ae-wf6e_1001_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B860M AORUS ELITE WIFI6E ICE, Exact GIGABYTE model named in user manual. Chapter 1 motherboard layout and internal connectors diagram show ATX and front-panel headers on component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 13373,
+      "expected_article": "B850 EAGLE ICE",
+      "expected_name": "Материнская плата Gigabyte B850 EAGLE ICE",
+      "expected_sku": "p1:88939069",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/ch/Motherboard/B850-EAGLE-ICE/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE ICE, B850 EAGLE ICE exact non-Wi-Fi layout in GIGABYTE shared manual https://manuals.plus/m/590b32275d08b0a1f8a97ff94f17bd0bbd2f6e13aa1af90d3a69ef9ac17d6fec shows component-side ATX and F_PANEL. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 15936,
+      "expected_article": "H410M K 2.0",
+      "expected_name": "Материнская плата Gigabyte H410M K 2.0",
+      "expected_sku": "p1:88948369",
+      "properties": {
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 3.0 x16",
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. pcie_x16: PCIe 3.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. m2_slots: 1."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. lighting_headers: ['1 x LED_C 4-pin 12V RGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2: 2242/2260/2280 SATA or PCIe x2"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H410M-K-20/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H410M K 2.0, Exact H410M K 2.0 manufacturer specifications. Generic H410M K Rev. 2.0 manual documents a different SATA count and M.2 bandwidth and was excluded. m2_interfaces: ['M.2: 2242/2260/2280 SATA or PCIe x2']."
+        }
+      }
+    }
+  ]
+}

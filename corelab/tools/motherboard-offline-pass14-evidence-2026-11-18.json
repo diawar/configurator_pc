@@ -1,0 +1,254 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 275,
+      "expected_article": "B550MT",
+      "expected_name": "Материнская плата Biostar B550MT",
+      "expected_sku": "p1:88938042",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.biostar.com.tw/app/pt/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, B550MT manufacturer datasheet, complete Internal I/O. One CPU 8-pin connector, two USB 2.0 headers, one USB 3.2 Gen1 header and one Type-C header. Full inventory does not include RGB or ARGB.. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.biostar.com.tw/app/pt/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, B550MT manufacturer datasheet, complete Internal I/O. One CPU 8-pin connector, two USB 2.0 headers, one USB 3.2 Gen1 header and one Type-C header. Full inventory does not include RGB or ARGB.. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://www.biostar.com.tw/app/pt/mb/export/spec_export.php?S_ID=1120",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550MT, B550MT manufacturer datasheet, complete Internal I/O. One CPU 8-pin connector, two USB 2.0 headers, one USB 3.2 Gen1 header and one Type-C header. Full inventory does not include RGB or ARGB.. lighting_headers: ['none']."
+        }
+      }
+    },
+    {
+      "product_id": 4437,
+      "expected_article": "B840 GAMING X WF6E",
+      "expected_name": "Материнская плата Gigabyte B840 Gaming X WIFI6E, B840 GAMING X WF6E",
+      "expected_sku": "p1:88941685",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x CPU_OPT/PUMP 4-pin PWM DC 2 A",
+            "1 x SYS_FAN/PUMP 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840 GAMING X WF6E, Official B840 GAMING X WF6E specification and manufacturer manual archived at https://device.report/m/65ce44388c7812ecfc7a3c9ded5b3b427230b0115cf6807cffad7021ddff3bad. Electrical tables and component-side board layout. The second CPU input requiredness is unresolved.. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x CPU_OPT/PUMP 4-pin PWM DC 2 A', '1 x SYS_FAN/PUMP 4-pin PWM DC 2 A']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840 GAMING X WF6E, Official B840 GAMING X WF6E specification and manufacturer manual archived at https://device.report/m/65ce44388c7812ecfc7a3c9ded5b3b427230b0115cf6807cffad7021ddff3bad. Electrical tables and component-side board layout. The second CPU input requiredness is unresolved.. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x RGB_LED1 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B840 GAMING X WF6E, Official B840 GAMING X WF6E specification and manufacturer manual archived at https://device.report/m/65ce44388c7812ecfc7a3c9ded5b3b427230b0115cf6807cffad7021ddff3bad. Electrical tables and component-side board layout. The second CPU input requiredness is unresolved.. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 7682,
+      "expected_article": "B550GTQ",
+      "expected_name": "Материнская плата Biostar B550GTQ",
+      "expected_sku": "p1:88943981",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550GTQ, Official B550GTQ datasheet lists two 5 V and one 12 V headers. Their pin assignments are confirmed in the BIOSTAR manual archived at https://manuals.plus/m/f17ae2548d3963e3d0e73f6a7a21268456a7a028472d3ee4deae46c34d9cf3fa.. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        }
+      }
+    },
+    {
+      "product_id": 9937,
+      "expected_article": "H610M H V2 DDR5",
+      "expected_name": "Материнская плата Gigabyte H610M H V2 DDR5",
+      "expected_sku": "p1:88932141",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "2 x SYS_FAN1~2 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M H V2 DDR5, Official specs for the DDR5 H610M H V2 rev 1.0 and vendor manual at https://www.manualowl.com/m/Gigabyte/H610M-H-V2/Manual/724243. Manual page 18 identifies CPU_FAN, SYS_FAN1/2 and LED_C, with 2 A and both control modes on all fan headers. Layout shows conventional internal connectors.. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '2 x SYS_FAN1~2 4-pin PWM DC 2 A']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x LED_C 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M H V2 DDR5, Official specs for the DDR5 H610M H V2 rev 1.0 and vendor manual at https://www.manualowl.com/m/Gigabyte/H610M-H-V2/Manual/724243. Manual page 18 identifies CPU_FAN, SYS_FAN1/2 and LED_C, with 2 A and both control modes on all fan headers. Layout shows conventional internal connectors.. lighting_headers: ['1 x LED_C 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "H610M H V2 DDR5, Official specs for the DDR5 H610M H V2 rev 1.0 and vendor manual at https://www.manualowl.com/m/Gigabyte/H610M-H-V2/Manual/724243. Manual page 18 identifies CPU_FAN, SYS_FAN1/2 and LED_C, with 2 A and both control modes on all fan headers. Layout shows conventional internal connectors.. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 11001,
+      "expected_article": "MS-Challenger B760M-F",
+      "expected_name": "Материнская плата MaxSun Challenger B760M-F, MS-Challenger B760M-F",
+      "expected_sku": "p1:88889697",
+      "properties": {
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. chipset: Intel B760."
+        },
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. socket: LGA1700."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. max_memory_gb: 64."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. form_factor: Micro-ATX."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_sata_ports": {
+          "value": 3,
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. sata_ports: 3."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. m2_slots: 1."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2242/2280 PCIe 4.0 x4"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. m2_interfaces: ['M.2 Key M: 2242/2280 PCIe 4.0 x4']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.maxsun.com/products/challenger-b760m-f",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "MS-Challenger B760M-F, Exact non-WiFi Challenger B760M-F specification and annotated physical board layout. One front USB 2.0 header and one front USB 3.2 Gen1 header. Fan-current and RGB inventory remain unconfirmed.. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 31353,
+      "expected_article": "X570 PRO4",
+      "expected_name": "Материнская плата ASRock X570 PRO4",
+      "expected_sku": "p1:88959961",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/X570%20Pro4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X570 PRO4, ASRock X570 Pro4 manual, motherboard layout and diagram of mating sides for ATX and internal front panel headers.. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

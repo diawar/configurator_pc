@@ -1,0 +1,284 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3655,
+      "expected_sku": "p1:88947415",
+      "expected_name": "Корпус ASUS ROG Hyperion GR701 90DC00F0-B09000 Black, GR701 ROG HYPERION Black",
+      "expected_article": "GR701 ROG HYPERION Black",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "4 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 2,
+              "ports": 4
+            },
+            {
+              "raw": "2 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 2,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. ASUS lists four Gen1 Type-A and two separate front Type-C ports. The speed of the second Type-C port varies by region, with its own motherboard front-panel connector."
+        }
+      }
+    },
+    {
+      "product_id": 20398,
+      "expected_sku": "p1:88947416",
+      "expected_name": "Корпус ASUS ROG Hyperion GR701 BTF Edition Black, GR701 ROG HYPERION BTF EDITION",
+      "expected_article": "GR701 ROG HYPERION BTF EDITION",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "4 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 2,
+              "ports": 4
+            },
+            {
+              "raw": "2 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 2,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. ASUS lists four Gen1 Type-A and two separate front Type-C ports. The speed of the second Type-C port varies by region, with its own motherboard front-panel connector."
+        }
+      }
+    },
+    {
+      "product_id": 25075,
+      "expected_sku": "p1:88915816",
+      "expected_name": "Корпус ASUS ROG Strix Helios GX601 White, GX601 ROG STRIX HELIOS WHITE",
+      "expected_article": "GX601 ROG STRIX HELIOS WHITE",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 190,
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 450,
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "4 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 2,
+              "ports": 4
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm; Rear: 1 x 140 mm",
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. White Edition stock fan and cooling tables. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. White Edition stock fan and cooling tables. Free areas after subtracting the factory-installed fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-strix-helios-white-edition-model/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GX601 ROG STRIX HELIOS WHITE. ASUS officially illustrates compatibility with its ROG Strix 850W White Edition; the matching PSU has a 150 x 86 mm full-size ATX mounting face."
+        }
+      }
+    },
+    {
+      "product_id": 2391,
+      "expected_sku": "p1:88937532",
+      "expected_name": "Корпус ASUS PROART PA602 Wood Edition 90DC00J0-B19010 Black, PROART PA602 WOOD TG PWM BLACK",
+      "expected_article": "PROART PA602 WOOD TG PWM BLACK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "Mini-DTX",
+            "DTX"
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 185,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 440,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_psu_max_length_mm": {
+          "value": 190,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_drive_bays_25": {
+          "value": 8,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 4,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0 Type-A",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact ASUS specification. The dedicated drive positions and combo trays are counted separately."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 200 mm; Rear: 1 x 140 mm",
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact PA602 Wood TG PWM stock fan and empty mount tables. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/proart/proart-pa602-wood-edition-tempered-glass-panel/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. Exact PA602 Wood TG PWM stock fan and empty mount tables. Free areas after subtracting the factory-installed fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.asus.com/us/site/ROG-RIG-REBOOT/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PROART PA602 WOOD TG PWM BLACK. The official ASUS build explicitly lists PROART PA602 WOOD TG PWM BLACK with ROG STRIX 1200W Platinum, a full-size ATX power supply."
+        }
+      }
+    }
+  ]
+}

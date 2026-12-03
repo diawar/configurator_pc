@@ -1,0 +1,690 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 10558,
+      "expected_sku": "p1:88921358",
+      "expected_name": "Корпус Deepcool CH360 R-CH360-WHAPE3-G-1 White",
+      "expected_article": "R-CH360-WHAPE3-G-1",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.deepcool.com/products/Cases/CH360-WH-New-Generation-of-Airflow-M-ATX-Case/2023/17714.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH360-WHAPE3-G-1. Exact CH360 WH lists 2+1 2.5-inch drive locations."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.deepcool.com/products/Cases/CH360-WH-New-Generation-of-Airflow-M-ATX-Case/2023/17714.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH360-WHAPE3-G-1. Exact CH360 WH lists two 3.5-inch positions."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 320,
+          "source_url": "https://www.deepcool.com/products/Cases/CH360-WH-New-Generation-of-Airflow-M-ATX-Case/2023/17714.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH360-WHAPE3-G-1. Exact technical table publishes 320 mm with front radiator or 378 mm without; store the lower value."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH360-WH-New-Generation-of-Airflow-M-ATX-Case/2023/17714.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH360-WHAPE3-G-1. Exact CH360 stock arrangement; the available free positions are top and shroud. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18815,
+      "expected_sku": "p1:88934405",
+      "expected_name": "Корпус Deepcool CG580 4F R-CG580-WHADA4-G-1 White",
+      "expected_article": "R-CG580-WHADA4-G-1",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19762.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-WHADA4-G-1. Exact original CG580 4F: 2 x 2.5-inch."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19762.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-WHADA4-G-1. Exact original CG580 4F: 2 x 3.5-inch; one uses lower fan position."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19762.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-WHADA4-G-1. Exact original CG580 4F: ATX PS2 210 mm."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19762.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-deepcool-cg580-4f-wh-white/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:43.254878+00:00"
+          },
+          "evidence": "R-CG580-WHADA4-G-1. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB PWM Reverse; Rear: 1 x 120 mm ARGB PWM",
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19762.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-WHADA4-G-1. Exclude the bottom fan position to preserve the documented available lower 3.5-inch mount. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19762.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-WHADA4-G-1. Exclude the bottom fan position to preserve the documented available lower 3.5-inch mount. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18817,
+      "expected_sku": "p1:88934404",
+      "expected_name": "Корпус Deepcool CG580 4F R-CG580-BKADA4-G-1 Black",
+      "expected_article": "R-CG580-BKADA4-G-1",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19761.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-BKADA4-G-1. Exact original CG580 4F: 2 x 2.5-inch."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19761.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-BKADA4-G-1. Exact original CG580 4F: 2 x 3.5-inch; one uses lower fan position."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19761.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-BKADA4-G-1. Exact original CG580 4F: ATX PS2 210 mm."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19761.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-deepcool-cg580-4f-black/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:46.679064+00:00"
+          },
+          "evidence": "R-CG580-BKADA4-G-1. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB PWM Reverse; Rear: 1 x 120 mm ARGB PWM",
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19761.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-BKADA4-G-1. Exclude the bottom fan position to preserve the documented available lower 3.5-inch mount. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19761.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG580-BKADA4-G-1. Exclude the bottom fan position to preserve the documented available lower 3.5-inch mount. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 11412,
+      "expected_sku": "p1:88948283",
+      "expected_name": "Корпус Lian Li O11 Dynamic MINI V2 G99.O11DMIV2W.00 White",
+      "expected_article": "G99.O11DMIV2W.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2W.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2W.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2W.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2W.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2W.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2W.00. Exact Lian Li variant stock cooling data. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2W.00. Exact Lian Li variant stock cooling data. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 17194,
+      "expected_sku": "p1:88948284",
+      "expected_name": "Корпус Lian Li O11 Dynamic MINI V2 G99.O11DMIV2X.00 Black",
+      "expected_article": "G99.O11DMIV2X.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2X.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2X.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2X.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2X.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2X.00. Exact Lian Li specification and installation layout. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2X.00. Exact Lian Li variant stock cooling data. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2X.00. Exact Lian Li variant stock cooling data. Exact fanless O11D MINI V2 color variant, distinct from FLOW. Normal ATX with PCIe in first board position can require the optional riser. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10508,
+      "expected_sku": "p1:88949820",
+      "expected_name": "Корпус Lian Li Vector V100 MINI G99.V100MIX.00 Black",
+      "expected_article": "G99.V100MIX.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100MIX.00. Exact Lian Li specification and installation layout. Exact bare V100MIX. With a PSU over 150 mm, the bottom accepts one SSD or one HDD so only two SSD positions are counted. Rear-connector boards conflict with the HDD cage."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100MIX.00. Exact Lian Li specification and installation layout. Exact bare V100MIX. With a PSU over 150 mm, the bottom accepts one SSD or one HDD so only two SSD positions are counted. Rear-connector boards conflict with the HDD cage."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100MIX.00. Exact Lian Li specification and installation layout. Exact bare V100MIX. With a PSU over 150 mm, the bottom accepts one SSD or one HDD so only two SSD positions are counted. Rear-connector boards conflict with the HDD cage."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100MIX.00. Exact Lian Li specification and installation layout. Exact bare V100MIX. With a PSU over 150 mm, the bottom accepts one SSD or one HDD so only two SSD positions are counted. Rear-connector boards conflict with the HDD cage."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100MIX.00. Exact Lian Li specification and installation layout. Exact bare V100MIX. With a PSU over 150 mm, the bottom accepts one SSD or one HDD so only two SSD positions are counted. Rear-connector boards conflict with the HDD cage."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100MIX.00. Exact Lian Li variant stock cooling data. Exact bare V100MIX. With a PSU over 150 mm, the bottom accepts one SSD or one HDD so only two SSD positions are counted. Rear-connector boards conflict with the HDD cage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Side: 3 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/vector-v100-mini/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.V100MIX.00. Exact Lian Li variant stock cooling data. Exact bare V100MIX. With a PSU over 150 mm, the bottom accepts one SSD or one HDD so only two SSD positions are counted. Rear-connector boards conflict with the HDD cage. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 17183,
+      "expected_sku": "p1:88948280",
+      "expected_name": "Корпус Lian Li Lancool III RGB G99.LAN3RX.10R Black",
+      "expected_article": "G99.LAN3RX.10R",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 185,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 435,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_psu_max_length_mm": {
+          "value": 219,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_drive_bays_25": {
+          "value": 12,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li specification and installation layout. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm ARGB PWM; Rear: 1 x 140 mm PWM",
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li variant stock cooling data. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-iii/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN3RX.10R. Exact Lian Li variant stock cooling data. Exact LAN3RX. Use the 185 mm air cooler supported in the overview. Shroud fan positions conflict with three SSD mounts. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26378,
+      "expected_sku": "p1:88928000",
+      "expected_name": "Корпус Lian Li G99.SUP01X.00 Black",
+      "expected_article": "G99.SUP01X.00",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 88,
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_psu_max_length_mm": {
+          "value": 220,
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li specification and installation layout. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side 1: 3 x 120 mm PWM",
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li variant stock cooling data. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side 2: 3 x 120 mm or 2 x 140 mm",
+            "Rear exterior: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/sup-01/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.SUP01X.00. Exact Lian Li variant stock cooling data. Exact SUP01X, using the shorter GPU placement from the manufacturer diagram and rounding 88.2 mm down. Upper two SSD spots are dedicated. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12392,
+      "expected_sku": "p1:88948291",
+      "expected_name": "Корпус Lian Li Lancool 205M Mesh G99.OE744MX.10 Black",
+      "expected_article": "G99.OE744MX.10",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://lian-li.com/product/lancool-205/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.OE744MX.10. Exact Lian Li specification and installation layout. Exact 205M MESH black/snow supplies two front fans. Published max 3 SSD with 1 HDD, or 2 SSD with 2 HDD. Official table specifies length without explicitly naming the PSU format."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-205/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.OE744MX.10. Exact Lian Li specification and installation layout. Exact 205M MESH black/snow supplies two front fans. Published max 3 SSD with 1 HDD, or 2 SSD with 2 HDD. Official table specifies length without explicitly naming the PSU format."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/lancool-205/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.OE744MX.10. Exact Lian Li specification and installation layout. Exact 205M MESH black/snow supplies two front fans. Published max 3 SSD with 1 HDD, or 2 SSD with 2 HDD. Official table specifies length without explicitly naming the PSU format."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-205/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.OE744MX.10. Exact Lian Li variant stock cooling data. Exact 205M MESH black/snow supplies two front fans. Published max 3 SSD with 1 HDD, or 2 SSD with 2 HDD. Official table specifies length without explicitly naming the PSU format. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 29354,
+      "expected_sku": "p1:88918914",
+      "expected_name": "Корпус Lian Li Lancool 205M Mesh G99.OE744MS.10 White",
+      "expected_article": "G99.OE744MS.10",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://lian-li.com/product/lancool-205/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.OE744MS.10. Exact Lian Li specification and installation layout. Exact 205M MESH black/snow supplies two front fans. Published max 3 SSD with 1 HDD, or 2 SSD with 2 HDD. Official table specifies length without explicitly naming the PSU format."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-205/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.OE744MS.10. Exact Lian Li specification and installation layout. Exact 205M MESH black/snow supplies two front fans. Published max 3 SSD with 1 HDD, or 2 SSD with 2 HDD. Official table specifies length without explicitly naming the PSU format."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/lancool-205/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.OE744MS.10. Exact Lian Li specification and installation layout. Exact 205M MESH black/snow supplies two front fans. Published max 3 SSD with 1 HDD, or 2 SSD with 2 HDD. Official table specifies length without explicitly naming the PSU format."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-205/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.OE744MS.10. Exact Lian Li variant stock cooling data. Exact 205M MESH black/snow supplies two front fans. Published max 3 SSD with 1 HDD, or 2 SSD with 2 HDD. Official table specifies length without explicitly naming the PSU format. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

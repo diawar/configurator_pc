@@ -1,0 +1,361 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "code": "motherboard_fan_headers",
+  "value_state": "unknown",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 63,
+      "expected_article": "MS-Terminator B760M D4 V2",
+      "expected_name": "Материнская плата MaxSun Terminator B760M D4 V2, MS-Terminator B760M D4 V2",
+      "expected_sku": "p1:88946347",
+      "expected_before": null,
+      "source_url": "https://download.maxsun.com.cn:8443/mb/bios/MS-TerminatorB760MD4V2/MS-TerminatorB760MD4V2_G.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin",
+        "2 x SYS_FAN 4-pin",
+        "1 x PUMP 4-pin DC"
+      ],
+      "expected_count": 4,
+      "evidence": "Explicit 4-pin CPU_FAN, two 4-pin SYS_FAN, and a 4-pin PUMP supporting DC speed regulation in the exact model document. Current limits are unspecified."
+    },
+    {
+      "product_id": 691,
+      "expected_article": "ROG CROSSHAIR X870E APEX",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E APEX",
+      "expected_sku": "p1:88938607",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_APEX/E27695_ROG_CROSSHAIR_X870E_APEX_EM_V3_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A",
+        "2 x SYS_FAN 4-pin 1 A (FS_FAN1 and FS_FAN2)"
+      ],
+      "expected_count": 7,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1 1 A/12 W, CHA_FAN2 1 A/12 W, FS_FAN1 1 A/12 W, FS_FAN2 1 A/12 W, AIO_PUMP 1 A/12 W, W_PUMP+ 3 A/36 W, EF_FAN 1 A/12 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket. The standard AIO_PUMP inventory preserves its 1 A rating. W_PUMP+ has a separate 3 A rating recorded in this evidence."
+    },
+    {
+      "product_id": 1052,
+      "expected_article": "MS-Challenger B650M-K",
+      "expected_name": "Материнская плата MaxSun Challenger B650M-K, MS-Challenger B650M-K",
+      "expected_sku": "p1:88946349",
+      "expected_before": null,
+      "source_url": "https://www.maxsun.com/products/ms-challenger-b650m-k",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin",
+        "2 x SYS_FAN 4-pin"
+      ],
+      "expected_count": 3,
+      "evidence": "Exact model technical specification, Internal Connectors. One 4-pin CPU_FAN and two 4-pin SYS_FAN. Modes and current limits are unspecified."
+    },
+    {
+      "product_id": 2650,
+      "expected_article": "ROG CROSSHAIR X670E HERO",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X670E HERO",
+      "expected_sku": "p1:58863",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/Socket%20AM5/ROG%20CROSSHAIR%20X670E%20HERO/E21169_ROG_CROSSHAIR_X670E_HERO_UM_V3_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A",
+        "3 x SYS_FAN 4-pin 1 A (CHA_FAN1P and CHA_FAN2P and CHA_FAN3P)"
+      ],
+      "expected_count": 7,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1P 1 A/12 W, CHA_FAN2P 1 A/12 W, CHA_FAN3P 1 A/12 W, CHA_FAN4 1 A/12 W, W_PUMP+ 3 A/36 W, AIO_PUMP 1 A/12 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket. The standard AIO_PUMP inventory preserves its 1 A rating. W_PUMP+ has a separate 3 A rating recorded in this evidence."
+    },
+    {
+      "product_id": 3621,
+      "expected_article": "ROG CROSSHAIR X870E EXTREME",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E EXTREME",
+      "expected_sku": "p1:88954839",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_EXTREME/E27696_ROG_CROSSHAIR_X870E_EXTREME_EM_V4_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "2 x SYS_FAN 4-pin 1 A (RAD_FAN1 and RAD_FAN2)",
+        "2 x PUMP 4-pin 3 A (W_PUMP+1 and W_PUMP+2)"
+      ],
+      "expected_count": 8,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1 1 A/12 W, CHA_FAN2 1 A/12 W, RAD_FAN1 1 A/12 W, RAD_FAN2 1 A/12 W, W_PUMP+1 3 A/36 W, W_PUMP+2 3 A/36 W, VRM_HS_FAN 1 A/12 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket."
+    },
+    {
+      "product_id": 4716,
+      "expected_article": "ROG MAXIMUS Z690 APEX",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z690 APEX",
+      "expected_sku": "p1:55297",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/ROG_MAXIMUS_Z690_APEX/E19080_ROG_MAXIMUS_Z690_APEX_UM_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A",
+        "5 x SYS_FAN 4-pin 1 A (CHA_FAN1P and CHA_FAN2P and CHA_FAN3P and FS_FAN1 and FS_FAN2)"
+      ],
+      "expected_count": 8,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1P 1 A/12 W, CHA_FAN2P 1 A/12 W, CHA_FAN3P 1 A/12 W, FS_FAN1 1 A/12 W, FS_FAN2 1 A/12 W, AIO_PUMP 1 A/12 W, W_PUMP+ 3 A/36 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket. The standard AIO_PUMP inventory preserves its 1 A rating. W_PUMP+ has a separate 3 A rating recorded in this evidence."
+    },
+    {
+      "product_id": 5237,
+      "expected_article": "ROG CROSSHAIR X870E HERO BTF",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E HERO BTF",
+      "expected_sku": "p1:88948051",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO_BTF/E27694_ROG_CROSSHAIR_X870E_HERO_BTF_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "expected_count": 7,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1 1 A/12 W, CHA_FAN2 1 A/12 W, CHA_FAN3 1 A/12 W, CHA_FAN4 1 A/12 W, AIO_PUMP 1 A/12 W, W_PUMP+ 3 A/36 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket. The standard AIO_PUMP inventory preserves its 1 A rating. W_PUMP+ has a separate 3 A rating recorded in this evidence."
+    },
+    {
+      "product_id": 5635,
+      "expected_article": "ROG CROSSHAIR X870E HERO",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E HERO",
+      "expected_sku": "p1:88954844",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_HERO/E27104_ROG_CROSSHAIR_X870E_HERO_EM_V5_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "expected_count": 7,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1 1 A/12 W, CHA_FAN2 1 A/12 W, CHA_FAN3 1 A/12 W, CHA_FAN4 1 A/12 W, AIO_PUMP 1 A/12 W, W_PUMP+ 3 A/36 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket. The standard AIO_PUMP inventory preserves its 1 A rating. W_PUMP+ has a separate 3 A rating recorded in this evidence."
+    },
+    {
+      "product_id": 5880,
+      "expected_article": "ROG MAXIMUS Z890 EXTREME",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z890 EXTREME",
+      "expected_sku": "p1:88931550",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_MAXIMUS_Z890_EXTREME/E25942_ROG_MAXIMUS_Z890_EXTREME_EM_V3_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "2 x SYS_FAN 4-pin 1 A (RAD_FAN1 and RAD_FAN2)",
+        "2 x PUMP 4-pin 3 A (W_PUMP+1 and W_PUMP+2)"
+      ],
+      "expected_count": 8,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1 1 A/12 W, CHA_FAN2 1 A/12 W, RAD_FAN1 1 A/12 W, RAD_FAN2 1 A/12 W, W_PUMP+1 3 A/36 W, W_PUMP+2 3 A/36 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket."
+    },
+    {
+      "product_id": 5930,
+      "expected_article": "PRO WS WRX90E-SAGE SE",
+      "expected_name": "Материнская плата ASUS PRO WS WRX90E-SAGE SE",
+      "expected_sku": "p1:88952054",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketsTR5/Pro_WS_WRX90E-SAGE_SE/E27563_Pro_WS_WRX90E-SAGE_SE_EM_V4_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 3 A",
+        "1 x CPU_OPT 4-pin 3 A",
+        "1 x CHA_FAN1 4-pin 3 A",
+        "1 x CHA_FAN2 4-pin 3 A",
+        "1 x CHA_FAN3 4-pin 3 A",
+        "1 x CHA_FAN4 4-pin 3 A",
+        "1 x CHA_FAN5 4-pin 3 A",
+        "1 x PUMP 4-pin 3 A (W_PUMP+)"
+      ],
+      "expected_count": 8,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 3 A/36 W, CPU_OPT 3 A/36 W, CHA_FAN1 3 A/36 W, CHA_FAN2 3 A/36 W, CHA_FAN3 3 A/36 W, CHA_FAN4 3 A/36 W, CHA_FAN5 3 A/36 W, W_PUMP+ 3 A/36 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket."
+    },
+    {
+      "product_id": 6239,
+      "expected_article": "ROG STRIX B850-I GAMING WIFI",
+      "expected_name": "Материнская плата ASUS ROG STRIX B850-I GAMING WIFI",
+      "expected_sku": "p1:88935602",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_STRIX_B850-I_GAMING_WIFI/E28637_ROG_STRIX_B850-I_GAMING_WIFI_EM_V3_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CHA_FAN 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "expected_count": 3,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CHA_FAN 1 A/12 W, EF_FAN 1 A/12 W, AIO_PUMP 1 A/12 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket."
+    },
+    {
+      "product_id": 7948,
+      "expected_article": "J5040-ITX",
+      "expected_name": "Материнская плата ASRock J5040-ITX",
+      "expected_sku": "p1:58316",
+      "expected_before": null,
+      "source_url": "https://download.asrock.com/Manual/J5040-ITX.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN1 3-pin DC",
+        "1 x CHA_FAN1 3-pin DC"
+      ],
+      "expected_count": 2,
+      "evidence": "Exact J5040-ITX user manual, board specifications and p. 21 pinouts. Both three-contact headers have variable DC speed control and the pinout has no PWM line. Current limits are unspecified."
+    },
+    {
+      "product_id": 7992,
+      "expected_article": "PRIME B650M-K",
+      "expected_name": "Материнская плата ASUS PRIME B650M-K",
+      "expected_sku": "p1:88914652",
+      "expected_before": null,
+      "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b650m-k/",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin PWM DC",
+        "2 x CHA_FAN 4-pin PWM DC"
+      ],
+      "expected_count": 3,
+      "evidence": "Exact PRIME B650M-K manual layout and specification have CPU_FAN and CHA_FAN1/2. ASUS Cooling > Cooler by Design confirms PWM and DC auto-detection on every onboard header. No maximum current is stated."
+    },
+    {
+      "product_id": 11508,
+      "expected_article": "ROG CROSSHAIR 2006",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR 2006",
+      "expected_sku": "p1:88956114",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_2006/E28021_ROG_CROSSHAIR_2006_EM_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "expected_count": 7,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1 1 A/12 W, CHA_FAN2 1 A/12 W, CHA_FAN3 1 A/12 W, CHA_FAN4 1 A/12 W, W_PUMP+ 3 A/36 W, AIO_PUMP 1 A/12 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket. The standard AIO_PUMP inventory preserves its 1 A rating. W_PUMP+ has a separate 3 A rating recorded in this evidence. AIO_POGO is also listed with shared controls. It is a separate proprietary interface."
+    },
+    {
+      "product_id": 13169,
+      "expected_article": "ROG CROSSHAIR X870E DARK HERO",
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E DARK HERO",
+      "expected_sku": "p1:88947244",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/ROG_CROSSHAIR_X870E_DARK_HERO/E27914_ROG_CROSSHAIR_X870E_DARK_HERO_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "expected_count": 7,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1 1 A/12 W, CHA_FAN2 1 A/12 W, CHA_FAN3 1 A/12 W, CHA_FAN4 1 A/12 W, W_PUMP+ 3 A/36 W, AIO_PUMP 1 A/12 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket. The standard AIO_PUMP inventory preserves its 1 A rating. W_PUMP+ has a separate 3 A rating recorded in this evidence. AIO_POGO is also listed with shared controls. It is a separate proprietary interface."
+    },
+    {
+      "product_id": 13551,
+      "expected_article": "ROG MAXIMUS Z890 HERO BTF",
+      "expected_name": "Материнская плата ASUS ROG MAXIMUS Z890 HERO BTF",
+      "expected_sku": "p1:88935069",
+      "expected_before": null,
+      "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/ROG_MAXIMUS_Z890_HERO_BTF/E25945_ROG_MAXIMUS_Z890_HERO_BTF_EM_V2_WEB.pdf",
+      "source_kind": "manufacturer_document",
+      "value": [
+        "1 x CPU_FAN 4-pin 1 A",
+        "1 x CPU_OPT 4-pin 1 A",
+        "1 x CHA_FAN1 4-pin 1 A",
+        "1 x CHA_FAN2 4-pin 1 A",
+        "1 x CHA_FAN3 4-pin 1 A",
+        "1 x CHA_FAN4 4-pin 1 A",
+        "1 x AIO_PUMP 4-pin 1 A"
+      ],
+      "expected_count": 7,
+      "evidence": "Exact ASUS user guide, specifications and Fan and Pump Headers table. CPU_FAN 1 A/12 W, CPU_OPT 1 A/12 W, CHA_FAN1 1 A/12 W, CHA_FAN2 1 A/12 W, CHA_FAN3 1 A/12 W, CHA_FAN4 1 A/12 W, AIO_PUMP 1 A/12 W, W_PUMP+ 3 A/36 W. Q-Fan or default full-speed is listed in the table. Its entries do not specify the control modes enabled on each socket. The standard AIO_PUMP inventory preserves its 1 A rating. W_PUMP+ has a separate 3 A rating recorded in this evidence."
+    },
+    {
+      "product_id": 18450,
+      "expected_article": "MS-Challenger B460M-D",
+      "expected_name": "Материнская плата MaxSun Challenger B460M-D, MS-Challenger B460M-D",
+      "expected_sku": "p1:88945523",
+      "expected_before": null,
+      "source_url": "https://www.maxsun.com/products/ms-challenger-b460m-d",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin",
+        "2 x SYS_FAN 4-pin"
+      ],
+      "expected_count": 3,
+      "evidence": "Exact model technical specification, Internal Connectors. One 4-pin CPU_FAN and two 4-pin SYS_FAN. Modes and current limits are unspecified."
+    },
+    {
+      "product_id": 18495,
+      "expected_article": "MS-Challenger Z890M WIFI",
+      "expected_name": "Материнская плата MaxSun Challenger Z890M WIFI, MS-Challenger Z890M WIFI",
+      "expected_sku": "p1:88936512",
+      "expected_before": null,
+      "source_url": "https://www.maxsun.com/products/challenger-z890m-wifi-1",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin",
+        "2 x SYS_FAN 4-pin",
+        "1 x PUMP 4-pin"
+      ],
+      "expected_count": 4,
+      "evidence": "Exact model technical specification, Additional Specifications. One 4-pin CPU_FAN, two 4-pin SYS_FAN and one 4-pin PUMP. Current limits and controls are unspecified."
+    },
+    {
+      "product_id": 18634,
+      "expected_article": "MS-Challenger Z890M",
+      "expected_name": "Материнская плата MaxSun Challenger Z890M, MS-Challenger Z890M",
+      "expected_sku": "p1:88936511",
+      "expected_before": null,
+      "source_url": "https://www.maxsun.com/pt/products/challenger-z890m-pt-br",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin",
+        "2 x SYS_FAN 4-pin",
+        "1 x PUMP 4-pin"
+      ],
+      "expected_count": 4,
+      "evidence": "Exact model technical specification, Additional Specifications. One 4-pin CPU_FAN, two 4-pin SYS_FAN and one 4-pin PUMP. Current limits and controls are unspecified."
+    },
+    {
+      "product_id": 22602,
+      "expected_article": "MS-Challenger B760M-H",
+      "expected_name": "Материнская плата MaxSun Challenger B760M-H",
+      "expected_sku": "p1:88951032",
+      "expected_before": null,
+      "source_url": "https://www.maxsun.com/products/ms-challenger-b760m-h",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin",
+        "2 x SYS_FAN 4-pin"
+      ],
+      "expected_count": 3,
+      "evidence": "Exact model technical specification, Internal Connectors. One 4-pin CPU_FAN and two 4-pin SYS_FAN. Modes and current limits are unspecified."
+    }
+  ]
+}

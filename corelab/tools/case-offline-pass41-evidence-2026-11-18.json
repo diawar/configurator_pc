@@ -1,0 +1,737 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1386,
+      "expected_sku": "p1:88937583",
+      "expected_name": "Корпус ASUS A23 PLUS TG ARGB White",
+      "expected_article": "A23 PLUS TG ARGB WHITE",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.asus.com/sa-en/motherboards-components/cases/asus/asus-a23-plus-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_psu_max_length_mm": {
+          "value": 210,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.asus.com/sa-en/motherboards-components/cases/asus/asus-a23-plus-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Four stock fans shown on the ASUS overview and identified front x3 / rear x1 in the ASUS A23 Plus April 15 2024 specification sheet. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.asus.com/sa-en/motherboards-components/cases/asus/asus-a23-plus-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB WHITE. Four stock fans shown on the ASUS overview and identified front x3 / rear x1 in the ASUS A23 Plus April 15 2024 specification sheet. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23127,
+      "expected_sku": "p1:88937584",
+      "expected_name": "Корпус ASUS A23 PLUS TG ARGB Black",
+      "expected_article": "A23 PLUS TG ARGB BLACK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.asus.com/sa-en/motherboards-components/cases/asus/asus-a23-plus-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_psu_max_length_mm": {
+          "value": 210,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a23-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.asus.com/sa-en/motherboards-components/cases/asus/asus-a23-plus-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Four stock fans shown on the ASUS overview and identified front x3 / rear x1 in the ASUS A23 Plus April 15 2024 specification sheet. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.asus.com/sa-en/motherboards-components/cases/asus/asus-a23-plus-case/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A23 PLUS TG ARGB BLACK. Four stock fans shown on the ASUS overview and identified front x3 / rear x1 in the ASUS A23 Plus April 15 2024 specification sheet. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 4792,
+      "expected_sku": "p1:88937582",
+      "expected_name": "Корпус ASUS A21 PLUS TG ARGB White",
+      "expected_article": "A21 PLUS TG ARGB WHITE",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_psu_max_length_mm": {
+          "value": 210,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact A21 PLUS stock cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A21 PLUS TG ARGB WHITE. Exact A21 PLUS stock cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 25856,
+      "expected_sku": "p1:88917408",
+      "expected_name": "Корпус ASUS A21 Case 90DC00H3-B09000 White",
+      "expected_article": "90DC00H3-B09000",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00H3-B09000. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00H3-B09000. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00H3-B09000. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_psu_max_length_mm": {
+          "value": 210,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00H3-B09000. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00H3-B09000. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00H3-B09000. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00H3-B09000. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/cases/asus/asus-a21-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "90DC00H3-B09000. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        }
+      }
+    },
+    {
+      "product_id": 5131,
+      "expected_sku": "p1:88937531",
+      "expected_name": "Корпус ASUS A31 PLUS TG ARGB Black",
+      "expected_article": "A31 PLUS TG ARGB BLACK",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact A31 PLUS stock cooling table, all rear and side mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB BLACK. Exact A31 PLUS stock cooling table, all rear and side mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7180,
+      "expected_sku": "p1:88937530",
+      "expected_name": "Корпус ASUS A31 PLUS TG ARGB White",
+      "expected_article": "A31 PLUS TG ARGB WHITE",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 380,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_psu_max_length_mm": {
+          "value": 200,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.2 Gen 1 Type-A",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact A31 PLUS stock cooling table, all rear and side mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.asus.com/us/motherboards-components/cases/asus/asus-a31-plus-case/techspec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A31 PLUS TG ARGB WHITE. Exact A31 PLUS stock cooling table, all rear and side mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3655,
+      "expected_sku": "p1:88947415",
+      "expected_name": "Корпус ASUS ROG Hyperion GR701 90DC00F0-B09000 Black, GR701 ROG HYPERION Black",
+      "expected_article": "GR701 ROG HYPERION Black",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 190,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 460,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_psu_max_length_mm": {
+          "value": 240,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_25": {
+          "value": 7,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm PWM; Rear: 1 x 140 mm",
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Side mount requires removing the bundled lighting panel, a space shared with storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. Side mount requires removing the bundled lighting panel, a space shared with storage. Free areas after subtracting the factory-installed fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-model/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION Black. The exact ASUS case description documents support for standard-width ROG Thor power supplies. The matching ROG Thor 1200P2 spec lists a 150 x 86 mm cross-section, the full-size ATX mechanical format."
+        }
+      }
+    },
+    {
+      "product_id": 20398,
+      "expected_sku": "p1:88947416",
+      "expected_name": "Корпус ASUS ROG Hyperion GR701 BTF Edition Black, GR701 ROG HYPERION BTF EDITION",
+      "expected_article": "GR701 ROG HYPERION BTF EDITION",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 190,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 460,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_psu_max_length_mm": {
+          "value": 240,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_25": {
+          "value": 7,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Exact ASUS compatibility table; combo trays are shared. Back-connect formats recorded only as supported by ASUS for this model."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm PWM; Rear: 1 x 140 mm",
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Side mount requires removing the bundled lighting panel, a space shared with storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/spec/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. Side mount requires removing the bundled lighting panel, a space shared with storage. Free areas after subtracting the factory-installed fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://rog.asus.com/cases/rog-hyperion-gr701-btf-edition/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GR701 ROG HYPERION BTF EDITION. The exact ASUS case description documents support for standard-width ROG Thor power supplies. The matching ROG Thor 1200P2 spec lists a 150 x 86 mm cross-section, the full-size ATX mechanical format."
+        }
+      }
+    }
+  ]
+}

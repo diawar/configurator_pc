@@ -1,0 +1,949 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 4119,
+      "expected_sku": "p1:88954119",
+      "expected_name": "Корпус Deepcool CH260 WOOD R-CH260-BKNWM0-G-1 Black",
+      "expected_article": "WOOD R-CH260-BKNWM0-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Exact DeepCool SKU technical table lists Mini-ITX and Micro-ATX including Micro-ATX rear connectors."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 174,
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 388,
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. The exact SKU supports 388 mm with fans in the position adjacent to the graphics card and 413 mm without. Store the smaller confirmed limit to allow the published fan layout."
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Exact DeepCool PSU dimensions."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Exact DeepCool ATX PS2 technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Exact DeepCool dedicated 2.5-inch position."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Exact DeepCool 3.5-inch location."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Published two USB 3.0 Type-A ports and one Gen2 Type-C."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Exact version ships without chassis fans. The chosen GPU clearance is the one stated with the fan arrangement. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm",
+            "Front: 2 x 120 mm"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CH260-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22579.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "WOOD R-CH260-BKNWM0-G-1. Exact version ships without chassis fans. The chosen GPU clearance is the one stated with the fan arrangement. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23802,
+      "expected_sku": "p1:88938763",
+      "expected_name": "Корпус Deepcool CH270 DIGITAL R-CH270-BKNDM0-G-1 Black",
+      "expected_article": "R-CH270-BKNDM0-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Exact DeepCool SKU technical table lists Mini-ITX and Micro-ATX including Micro-ATX rear connectors."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 174,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 388,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. The exact SKU supports 388 mm with fans in the position adjacent to the graphics card and 413 mm without. Store the smaller confirmed limit to allow the published fan layout."
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Exact DeepCool PSU dimensions."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Exact DeepCool ATX PS2 technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Exact DeepCool dedicated 2.5-inch position."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Exact DeepCool 3.5-inch location."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Published two USB 3.0 Type-A ports and one Gen2 Type-C. CH270 DIGITAL also requires an internal USB 2.0 header for its separate display."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Exact version ships without chassis fans. The chosen GPU clearance is the one stated with the fan arrangement. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Side: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 1 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20032.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-BKNDM0-G-1. Exact version ships without chassis fans. The chosen GPU clearance is the one stated with the fan arrangement. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23816,
+      "expected_sku": "p1:88938766",
+      "expected_name": "Корпус Deepcool CH270 DIGITAL R-CH270-WHNDM0-G-1 White",
+      "expected_article": "R-CH270-WHNDM0-G-1",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Exact DeepCool SKU technical table lists Mini-ITX and Micro-ATX including Micro-ATX rear connectors."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 174,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 388,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. The exact SKU supports 388 mm with fans in the position adjacent to the graphics card and 413 mm without. Store the smaller confirmed limit to allow the published fan layout."
+        },
+        "case_psu_max_length_mm": {
+          "value": 150,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Exact DeepCool PSU dimensions."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Exact DeepCool ATX PS2 technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Exact DeepCool dedicated 2.5-inch position."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Exact DeepCool 3.5-inch location."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Published two USB 3.0 Type-A ports and one Gen2 Type-C. CH270 DIGITAL also requires an internal USB 2.0 header for its separate display."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Exact version ships without chassis fans. The chosen GPU clearance is the one stated with the fan arrangement. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm",
+            "Side: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 1 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH270-Digital-WH-High-Airflow-Vertical-M-ATX-Compact-Case-with-Data-Screen/2025/20033.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH270-WHNDM0-G-1. Exact version ships without chassis fans. The chosen GPU clearance is the one stated with the fan arrangement. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 29215,
+      "expected_sku": "p1:49440",
+      "expected_name": "Корпус Deepcool Macube 310P GS-ATX-MACUBE310P-BKG0P Black",
+      "expected_article": "GS-ATX-MACUBE310P-BKG0P",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P BKG0P technical table. The PSU specification is strictly shorter than 160 mm."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 165,
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P BKG0P technical table. The PSU specification is strictly shorter than 160 mm."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 330,
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P BKG0P technical table. The PSU specification is strictly shorter than 160 mm."
+        },
+        "case_psu_max_length_mm": {
+          "value": 159,
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P BKG0P technical table. The PSU specification is strictly shorter than 160 mm."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P BKG0P technical table. The PSU specification is strictly shorter than 160 mm."
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P BKG0P technical table. The PSU specification is strictly shorter than 160 mm."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P BKG0P technical table. The PSU specification is strictly shorter than 160 mm."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            }
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P BKG0P technical table. The PSU specification is strictly shorter than 160 mm."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 120 mm",
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P black includes a single 120mm DC fan at rear. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://global.deepcool.com/products/Cases/Macube-310P-Mid-Tower-ATX-Case/2021/4660.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "GS-ATX-MACUBE310P-BKG0P. Exact 310P black includes a single 120mm DC fan at rear. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5326,
+      "expected_sku": "p1:88951582",
+      "expected_name": "Корпус Ocypus Gamma C52 ARGB Gamma-C52-WHD300XX-GL White",
+      "expected_article": "Gamma-C52-WHD300XX-GL",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact Ocypus SKU board-format technical table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact technical specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 250,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact technical table identifies one fixed 2.5-inch location. Use only the dedicated location while the alternative SSD and HDD arrangements are documented differently."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact Ocypus technical table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact official USB Type-A port configuration, two USB 2.0 and one USB 3.0."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD300XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22190,
+      "expected_sku": "p1:88938149",
+      "expected_name": "Корпус Ocypus Gamma C52 ARGB Gamma-C52-BKD300XX-GL Black",
+      "expected_article": "Gamma-C52-BKD300XX-GL",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact Ocypus SKU board-format technical table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact technical specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 250,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact technical table identifies one fixed 2.5-inch location. Use only the dedicated location while the alternative SSD and HDD arrangements are documented differently."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact Ocypus technical table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact official USB Type-A port configuration, two USB 2.0 and one USB 3.0."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-BKD300XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 8486,
+      "expected_sku": "p1:88946060",
+      "expected_name": "Корпус Ocypus Gamma C52 Gamma-C52-WHD000XX-GL White",
+      "expected_article": "Gamma-C52-WHD000XX-GL",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact Ocypus SKU board-format technical table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact technical specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 250,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact technical table identifies one fixed 2.5-inch location. Use only the dedicated location while the alternative SSD and HDD arrangements are documented differently."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact Ocypus technical table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact official USB Type-A port configuration, two USB 2.0 and one USB 3.0."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18015,
+      "expected_sku": "p1:88946460",
+      "expected_name": "Корпус Ocypus Gamma C52 WH, Gamma-C52-WHD000XX-GL",
+      "expected_article": "Gamma-C52-WHD000XX-GL",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact Ocypus SKU board-format technical table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact technical specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 250,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact technical table identifies one fixed 2.5-inch location. Use only the dedicated location while the alternative SSD and HDD arrangements are documented differently."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact Ocypus technical table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact official USB Type-A port configuration, two USB 2.0 and one USB 3.0."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c52--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C52-WHD000XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12994,
+      "expected_sku": "p1:88938162",
+      "expected_name": "Корпус Ocypus Gamma C72 ARGB Gamma-C72-WHD400XX-GL White",
+      "expected_article": "Gamma-C72-WHD400XX-GL",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact Ocypus SKU board-format technical table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact technical specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 250,
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact technical table identifies one fixed 2.5-inch location. Use only the dedicated location while the alternative SSD and HDD arrangements are documented differently."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact Ocypus technical table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact official USB Type-A port configuration, two USB 2.0 and one USB 3.0."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/es/specification/case/gamma-c72-argb--1",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-WHD400XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 22096,
+      "expected_sku": "p1:88938161",
+      "expected_name": "Корпус Ocypus Gamma C72 ARGB Gamma-C72-BKD400XX-GL Black",
+      "expected_article": "Gamma-C72-BKD400XX-GL",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact Ocypus SKU board-format technical table."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 170,
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact technical specification."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 425,
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact technical specification."
+        },
+        "case_psu_max_length_mm": {
+          "value": 250,
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact technical specification."
+        },
+        "case_drive_bays_25": {
+          "value": 1,
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact technical table identifies one fixed 2.5-inch location. Use only the dedicated location while the alternative SSD and HDD arrangements are documented differently."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact Ocypus technical table."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 2.0",
+              "kind": "usb2_9pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact official USB Type-A port configuration, two USB 2.0 and one USB 3.0."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://ocypus.com/specification/case/gamma-c72-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C72-BKD400XX-GL. Exact SKU technical table. Bottom HDD-bracket fan is conditional on giving up the bracket for storage. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

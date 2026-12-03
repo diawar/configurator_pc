@@ -1,0 +1,1224 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1408,
+      "expected_sku": "p1:88948192",
+      "expected_name": "Корпус Montech SKY 3 (B) Black",
+      "expected_article": "SKY-3-B",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 185,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 445,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 160,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Bottom: 2 x 120 mm RX120 PRO; Rear: 1 x 120 mm AX120 PRO",
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH variant and factory fan table.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-B. Exact MONTECH variant and factory fan table.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3512,
+      "expected_sku": "p1:88948191",
+      "expected_name": "Корпус Montech SKY 3 (W) White",
+      "expected_article": "SKY-3-W",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 185,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 445,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 160,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Bottom: 2 x 120 mm RX120 PRO; Rear: 1 x 120 mm AX120 PRO",
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH variant and factory fan table.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/sky-3",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "SKY-3-W. Exact MONTECH variant and factory fan table.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23573,
+      "expected_sku": "p1:88948146",
+      "expected_name": "Корпус Montech KING 45 PRO (W) White",
+      "expected_article": "KING 45 PRO -W",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 187,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 435,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm RX120 PRO; Rear: 1 x 120 mm AX120 PRO",
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH variant and factory fan table.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -W. Exact MONTECH variant and factory fan table.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23577,
+      "expected_sku": "p1:88948147",
+      "expected_name": "Корпус Montech KING 45 PRO (B) Black",
+      "expected_article": "KING 45 PRO -B",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 187,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 435,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 180,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Bottom: 3 x 120 mm RX120 PRO; Rear: 1 x 120 mm AX120 PRO",
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH variant and factory fan table.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-45-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 45 PRO -B. Exact MONTECH variant and factory fan table.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23520,
+      "expected_sku": "p1:88948181",
+      "expected_name": "Корпус Montech XR (W) White",
+      "expected_article": "XR -W",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_max_length_mm": {
+          "value": 230,
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH SKU and manufacturer technical table. "
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB PWM Reverse; Rear: 1 x 120 mm ARGB PWM",
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH variant and factory fan table.  Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/xr",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "XR -W. Exact MONTECH variant and factory fan table.  Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3531,
+      "expected_sku": "p1:88948142",
+      "expected_name": "Корпус Montech KING 95 PRO White",
+      "expected_article": "KING 95 PRO -W",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_psu_max_length_mm": {
+          "value": 185,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_25": {
+          "value": 5,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 140 mm RX140 ARGB PWM; Bottom: 3 x 120 mm RX120 ARGB PWM; Rear: 1 x 120 mm AX120 ARGB PWM",
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH variant and factory fan table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -W. Exact MONTECH variant and factory fan table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5161,
+      "expected_sku": "p1:88948141",
+      "expected_name": "Корпус Montech KING 95 PRO Prussian Blue",
+      "expected_article": "KING 95 PRO (Prussian blue)",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_psu_max_length_mm": {
+          "value": 185,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_25": {
+          "value": 5,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 140 mm RX140 ARGB PWM; Bottom: 3 x 120 mm RX120 ARGB PWM; Rear: 1 x 120 mm AX120 ARGB PWM",
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH variant and factory fan table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Prussian blue). Exact MONTECH variant and factory fan table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5162,
+      "expected_sku": "p1:88948143",
+      "expected_name": "Корпус Montech KING 95 PRO (B) Black",
+      "expected_article": "KING 95 PRO -B",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_psu_max_length_mm": {
+          "value": 185,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_25": {
+          "value": 5,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH SKU and manufacturer technical table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 140 mm RX140 ARGB PWM; Bottom: 3 x 120 mm RX120 ARGB PWM; Rear: 1 x 120 mm AX120 ARGB PWM",
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH variant and factory fan table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO -B. Exact MONTECH variant and factory fan table. Retain stock fans and use the five SSD or three SSD plus two HDD arrangement from the installation guide. Full 8 SSD or 5 HDD claims require the bottom disk bracket in place of stock fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23574,
+      "expected_sku": "p1:88948145",
+      "expected_name": "Корпус Montech KING 95 (B) Black",
+      "expected_article": "KING-95-B",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_psu_max_length_mm": {
+          "value": 185,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_drive_bays_25": {
+          "value": 8,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_drive_bays_35": {
+          "value": 5,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 5,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH variant and factory fan table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-B. Exact MONTECH variant and factory fan table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23584,
+      "expected_sku": "p1:88948144",
+      "expected_name": "Корпус Montech KING 95 (W) White",
+      "expected_article": "KING-95-W",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 420,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_psu_max_length_mm": {
+          "value": 185,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_drive_bays_25": {
+          "value": 8,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_drive_bays_35": {
+          "value": 5,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 5,
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH SKU and manufacturer technical table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH variant and factory fan table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Side: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-95",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING-95-W. Exact MONTECH variant and factory fan table. Exact bare model. Its five combo slots include three on the lower bracket, so bottom fan locations are excluded with maximum storage retained. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1452,
+      "expected_sku": "p1:88948155",
+      "expected_name": "Корпус Montech TEN (B) Black",
+      "expected_article": "TEN -B",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 155,
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 410,
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX",
+            "SFX-L"
+          ],
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 92 mm",
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH variant and factory fan table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -B. Exact MONTECH variant and factory fan table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 1690,
+      "expected_sku": "p1:88948154",
+      "expected_name": "Корпус Montech TEN (W) White",
+      "expected_article": "TEN -W",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "value": 155,
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 410,
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX",
+            "SFX-L"
+          ],
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_front_usb_headers": {
+          "value": [
+            {
+              "raw": "2 x USB 3.0",
+              "kind": "usb3_19pin",
+              "count": 1,
+              "ports": 2
+            },
+            {
+              "raw": "1 x USB Type-C",
+              "kind": "usb_c_type_e",
+              "count": 1,
+              "ports": 1
+            }
+          ],
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH SKU and manufacturer technical table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts."
+        },
+        "case_preinstalled_fans": {
+          "value": "Rear: 1 x 92 mm",
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH variant and factory fan table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/TEN",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "TEN -W. Exact MONTECH variant and factory fan table. Use documented M1/M2 configurations. The manufacturer lists form factors and brackets but no single numeric PSU length for those layouts. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "aio",
+  "products": [
+    {
+      "product_id": 6939,
+      "category_id": 246,
+      "expected_sku": "p1:88935541",
+      "expected_name": "Система водяного охлаждения DeepCool LP360 White, R-LP360-WHMSMC-G-1",
+      "expected_article": "R-LP360-WHMSMC-G-1",
+      "manufacturer": "DeepCool",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "raw": "1 x 4-pin PWM",
+              "current_a": 0.66
+            }
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "3 radiator fans share one PWM header. Total nominal current is the sum of the individual rated currents.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP360-WH-360mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19979.shtml"
+          ]
+        },
+        "aio_pump_connectors": {
+          "value": [
+            {
+              "kind": "fan_3pin",
+              "count": 1,
+              "raw": "1 x 3-pin",
+              "current_a": 0.35
+            },
+            "1 x USB 2.0 9-pin"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Pump header and separate internal USB 2.0 connection for the display.",
+          "reviewed_pages": [
+            22,
+            23
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png",
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p23.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP360-WH-360mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19979.shtml"
+          ]
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Shared lighting chain ends at one 5V addressable header.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP360-WH-360mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19979.shtml"
+          ]
+        }
+      }
+    },
+    {
+      "product_id": 19994,
+      "category_id": 246,
+      "expected_sku": "p1:88935542",
+      "expected_name": "Система водяного охлаждения DeepCool LP240 White, R-LP240-WHMSMC-G-1",
+      "expected_article": "R-LP240-WHMSMC-G-1",
+      "manufacturer": "DeepCool",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "raw": "1 x 4-pin PWM",
+              "current_a": 0.44
+            }
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "2 radiator fans share one PWM header. Total nominal current is the sum of the individual rated currents.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP240-WH-240mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19978.shtml"
+          ]
+        },
+        "aio_pump_connectors": {
+          "value": [
+            {
+              "kind": "fan_3pin",
+              "count": 1,
+              "raw": "1 x 3-pin",
+              "current_a": 0.35
+            },
+            "1 x USB 2.0 9-pin"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Pump header and separate internal USB 2.0 connection for the display.",
+          "reviewed_pages": [
+            22,
+            23
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png",
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p23.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP240-WH-240mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19978.shtml"
+          ]
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Shared lighting chain ends at one 5V addressable header.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP240-WH-240mm-Matrix-Display-Liquid-Cooler-1851-1700-AM5/2024/19978.shtml"
+          ]
+        }
+      }
+    },
+    {
+      "product_id": 24237,
+      "category_id": 246,
+      "expected_sku": "p1:88938698",
+      "expected_name": "Система водяного охлаждения DeepCool LP360 Black, R-LP360-BKMSNC-G-1",
+      "expected_article": "R-LP360-BKMSNC-G-1",
+      "manufacturer": "DeepCool",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "raw": "1 x 4-pin PWM",
+              "current_a": 0.66
+            }
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "3 radiator fans share one PWM header. Total nominal current is the sum of the individual rated currents.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP360-360mm-Matrix-Display-Liquid-Cooler-1700-AM5/2024/19490.shtml"
+          ]
+        },
+        "aio_pump_connectors": {
+          "value": [
+            {
+              "kind": "fan_3pin",
+              "count": 1,
+              "raw": "1 x 3-pin",
+              "current_a": 0.35
+            },
+            "1 x USB 2.0 9-pin"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Pump header and separate internal USB 2.0 connection for the display.",
+          "reviewed_pages": [
+            22,
+            23
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png",
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p23.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP360-360mm-Matrix-Display-Liquid-Cooler-1700-AM5/2024/19490.shtml"
+          ]
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LP240&360.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Shared lighting chain ends at one 5V addressable header.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-19-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LP360-360mm-Matrix-Display-Liquid-Cooler-1700-AM5/2024/19490.shtml"
+          ]
+        }
+      }
+    },
+    {
+      "product_id": 7830,
+      "category_id": 246,
+      "expected_sku": "p1:88945222",
+      "expected_name": "Система водяного охлаждения DeepCool LM240 White, R-LM240-WHDMMC-1",
+      "expected_article": "R-LM240-WHDMMC-1",
+      "manufacturer": "DeepCool",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "raw": "1 x 4-pin PWM",
+              "current_a": 0.36
+            }
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LM_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "2 radiator fans share one PWM header. Total nominal current is the sum of the individual rated currents.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-20-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://global.deepcool.com/products/Cooling/cpuliquidcoolers/LM240-WH-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21344.shtml"
+          ]
+        },
+        "aio_pump_connectors": {
+          "value": [
+            {
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "raw": "1 x 4-pin PWM",
+              "current_a": 0.29
+            },
+            "1 x USB 2.0 9-pin"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LM_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Pump header and separate internal USB 2.0 connection for the display.",
+          "reviewed_pages": [
+            22,
+            23
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-20-p22.png",
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-20-p23.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://global.deepcool.com/products/Cooling/cpuliquidcoolers/LM240-WH-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21344.shtml"
+          ]
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LM_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Shared lighting chain ends at one 5V addressable header.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-20-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://global.deepcool.com/products/Cooling/cpuliquidcoolers/LM240-WH-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21344.shtml"
+          ]
+        }
+      }
+    },
+    {
+      "product_id": 21862,
+      "category_id": 246,
+      "expected_sku": "p1:88953827",
+      "expected_name": "Система водяного охлаждения DeepCool LM360 White, R-LM360-WHDMMC-1",
+      "expected_article": "R-LM360-WHDMMC-1",
+      "manufacturer": "DeepCool",
+      "properties": {
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "raw": "1 x 4-pin PWM",
+              "current_a": 0.54
+            }
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LM_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "3 radiator fans share one PWM header. Total nominal current is the sum of the individual rated currents.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-20-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LM360-WH-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21347.shtml"
+          ]
+        },
+        "aio_pump_connectors": {
+          "value": [
+            {
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "raw": "1 x 4-pin PWM",
+              "current_a": 0.29
+            },
+            "1 x USB 2.0 9-pin"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LM_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Pump header and separate internal USB 2.0 connection for the display.",
+          "reviewed_pages": [
+            22,
+            23
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-20-p22.png",
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-20-p23.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LM360-WH-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21347.shtml"
+          ]
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.deepcool.com/download/pdf/LM_Series.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Shared lighting chain ends at one 5V addressable header.",
+          "reviewed_pages": [
+            22
+          ],
+          "review_images": [
+            "/home/dmitriy/e2e/over_ai/tmp/aio-round2/checked-20-p22.png"
+          ],
+          "expected_before": null,
+          "supporting_sources": [
+            "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LM360-WH-6th-Gen-ARGB-Liquid-Cooler-with-mini-LCD-Screen/2025/21347.shtml"
+          ]
+        }
+      }
+    }
+  ],
+  "conflicts": [],
+  "unresolved_state_guards": []
+}

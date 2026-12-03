@@ -1,0 +1,494 @@
+{
+  "organization_id": 1,
+  "name": "catalog_compatibility_2026_11_27_batch2",
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 15660,
+      "name": "Оперативная память DDR4 3200/32Gb (2x16Gb) Hiksemi Armor Black, HSC432U32D3",
+      "sku": "p1:88939479",
+      "article": "HSC432U32D3",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 4,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/67518/",
+          "evidence": "HSC432U32D3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/67518/",
+          "evidence": "HSC432U32D3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/67518/",
+          "evidence": "HSC432U32D3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/67518/",
+          "evidence": "HSC432U32D3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/67518/",
+          "evidence": "HSC432U32D3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 13327,
+      "name": "Оперативная память DDR5 5600/16Gb AMD Radeon R5, R5516G5600U1S-UO",
+      "sku": "p1:88937826",
+      "article": "R5516G5600U1S-UO",
+      "manufacturer": "AMD",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "Белый Ветер exact OEM product description and specifications",
+          "url": "https://shop.kz/offer/ddr-5-dimm-16-gb-5600-mhz-amd-radeon-r5-entertainment-series-oem-r5516g5600u1s-uo/",
+          "evidence": "R5516G5600U1S-UO is sold as one OEM DDR5 DIMM module of 16 GB, rated at 5600 MT/s.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Белый Ветер exact OEM product description and specifications",
+          "url": "https://shop.kz/offer/ddr-5-dimm-16-gb-5600-mhz-amd-radeon-r5-entertainment-series-oem-r5516g5600u1s-uo/",
+          "evidence": "R5516G5600U1S-UO is sold as one OEM DDR5 DIMM module of 16 GB, rated at 5600 MT/s.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20490,
+      "name": "Оперативная память DDR4 3200/32Gb (2x16Gb) Hiksemi Future White, HSC432U32F3",
+      "sku": "p1:88948731",
+      "article": "HSC432U32F3",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74863/",
+          "evidence": "HSC432U32F3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74863/",
+          "evidence": "HSC432U32F3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74863/",
+          "evidence": "HSC432U32F3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74863/",
+          "evidence": "HSC432U32F3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74863/",
+          "evidence": "HSC432U32F3: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 956,
+      "name": "Оперативная память для ноутбука DDR5 5600/32Gb AGI SO-DIMM, AGI560032SD238-ST",
+      "sku": "p1:88959306",
+      "article": "AGI560032SD238-ST",
+      "manufacturer": "AGI",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560032SD238-ST to one 32 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560032SD238-ST to one 32 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560032SD238-ST to one 32 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560032SD238-ST to one 32 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560032SD238-ST to one 32 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 5555,
+      "name": "Оперативная память DDR5 6000/32Gb (2x16Gb) AMD Radeon R7, R7S532G6000U1K",
+      "sku": "p1:88942348",
+      "article": "R7S532G6000U1K",
+      "manufacturer": "AMD",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "Белый Ветер exact product description and specifications",
+          "url": "https://shop.kz/offer/ddr-5-dimm-32-gb-6000-mhz-amd-radeon-r7-gamer-2x-16-gb-kit-box-r7s532g6000u1k/",
+          "evidence": "R7S532G6000U1K desktop DIMM kit, 32 GB (2 × 16 GB), DDR5-6000.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "Белый Ветер exact product description and specifications",
+          "url": "https://shop.kz/offer/ddr-5-dimm-32-gb-6000-mhz-amd-radeon-r7-gamer-2x-16-gb-kit-box-r7s532g6000u1k/",
+          "evidence": "R7S532G6000U1K desktop DIMM kit, 32 GB (2 × 16 GB), DDR5-6000.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "Белый Ветер exact product description and specifications",
+          "url": "https://shop.kz/offer/ddr-5-dimm-32-gb-6000-mhz-amd-radeon-r7-gamer-2x-16-gb-kit-box-r7s532g6000u1k/",
+          "evidence": "R7S532G6000U1K desktop DIMM kit, 32 GB (2 × 16 GB), DDR5-6000.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 11124,
+      "name": "Оперативная память для ноутбука DDR5 5600/16Gb AGI SO-DIMM, AGI560016SD238-ST",
+      "sku": "p1:88959151",
+      "article": "AGI560016SD238-ST",
+      "manufacturer": "AGI",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560016SD238-ST to one 16 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560016SD238-ST to one 16 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560016SD238-ST to one 16 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560016SD238-ST to one 16 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "AGI SD238 SO-DIMM DDR5 data sheet",
+          "url": "https://agi-gear.com/wp-content/uploads/2026/05/Datasheet_DRAM_SD238_1002.pdf",
+          "evidence": "The ordering table links AGI560016SD238-ST to one 16 GB DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 16680,
+      "name": "Оперативная память DDR4 3200/32Gb (2x16Gb) Hiksemi Sword RGB, HSC432U32B5",
+      "sku": "p1:88950993",
+      "article": "HSC432U32B5",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75232/",
+          "evidence": "HSC432U32B5: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75232/",
+          "evidence": "HSC432U32B5: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75232/",
+          "evidence": "HSC432U32B5: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75232/",
+          "evidence": "HSC432U32B5: desktop DDR4 3200 DIMM kit, 32 GB total (2 × 16 GB).",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20003,
+      "name": "Оперативная память DDR4 3200/16Gb (2x8Gb) Hiksemi Future RGB, HSC416U32C5",
+      "sku": "p1:88947524",
+      "article": "HSC416U32C5",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74862/",
+          "evidence": "HSC416U32C5: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74862/",
+          "evidence": "HSC416U32C5: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74862/",
+          "evidence": "HSC416U32C5: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20495,
+      "name": "Оперативная память DDR4 3200/16Gb (2x8Gb) Hiksemi Sword RGB, HSC416U32B5",
+      "sku": "p1:88948732",
+      "article": "HSC416U32B5",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74896/",
+          "evidence": "HSC416U32B5: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74896/",
+          "evidence": "HSC416U32B5: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/74896/",
+          "evidence": "HSC416U32B5: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20661,
+      "name": "Оперативная память DDR4 3200/16Gb (2x8Gb) Hiksemi Armor Black, HSC416U32D3",
+      "sku": "p1:88951423",
+      "article": "HSC416U32D3",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75987/",
+          "evidence": "HSC416U32D3: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75987/",
+          "evidence": "HSC416U32D3: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75987/",
+          "evidence": "HSC416U32D3: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20663,
+      "name": "Оперативная память DDR4 3200/16Gb (2x8Gb) Hiksemi Future White, HSC416U32F3",
+      "sku": "p1:88951422",
+      "article": "HSC416U32F3",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75988/",
+          "evidence": "HSC416U32F3: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75988/",
+          "evidence": "HSC416U32F3: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75988/",
+          "evidence": "HSC416U32F3: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75988/",
+          "evidence": "HSC416U32F3: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/75988/",
+          "evidence": "HSC416U32F3: desktop DDR4 3200 DIMM kit, 16 GB total (2 × 8 GB).",
+          "source_kind": "retailer_site"
+        }
+      }
+    }
+  ]
+}

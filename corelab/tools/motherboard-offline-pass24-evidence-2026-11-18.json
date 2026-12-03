@@ -1,0 +1,517 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 276,
+      "expected_article": "PRO B650M-P",
+      "expected_name": "Материнская плата MSI Pro B650M-P",
+      "expected_sku": "p1:88911697",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROB650M-P.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B650M-P, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. CPU_PWR1 is the sole 8-pin +12 V CPU power socket. JUSB1/2 USB 2.0, JUSB3 5 Gbps and JUSB4 front Type-C 10 Gbps. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROB650M-P.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B650M-P, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. CPU_PWR1 is the sole 8-pin +12 V CPU power socket. JUSB1/2 USB 2.0, JUSB3 5 Gbps and JUSB4 front Type-C 10 Gbps. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROB650M-P.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B650M-P, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. CPU_PWR1 is the sole 8-pin +12 V CPU power socket. JUSB1/2 USB 2.0, JUSB3 5 Gbps and JUSB4 front Type-C 10 Gbps. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 464,
+      "expected_article": "PRO H610M-G DDR4",
+      "expected_name": "Материнская плата MSI PRO H610M-G DDR4",
+      "expected_sku": "p1:56767",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROH610M-GDDR4_PROH610M-BDDR4_PROB660M-EDDR4_B660MBOMBERDDR4_H610MBOMBERDDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-G DDR4, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact PRO H610M-G DDR4 model, USB JUSB1 and JUSB2. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROH610M-GDDR4_PROH610M-BDDR4_PROB660M-EDDR4_B660MBOMBERDDR4_H610MBOMBERDDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-G DDR4, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact PRO H610M-G DDR4 model, USB JUSB1 and JUSB2. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROH610M-GDDR4_PROH610M-BDDR4_PROB660M-EDDR4_B660MBOMBERDDR4_H610MBOMBERDDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-G DDR4, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact PRO H610M-G DDR4 model, USB JUSB1 and JUSB2. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 2 A",
+            "1 x SYS_FAN1 4-pin DC 2 A"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROH610M-GDDR4_PROH610M-BDDR4_PROB660M-EDDR4_B660MBOMBERDDR4_H610MBOMBERDDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-G DDR4, Exact PRO H610M-G DDR4 model in shared manual. Connector tables documented in manufacturer copy https://device.report/m/2f99ae39c02c15ed6e2538f95fb3fd3c2dea775cd15100ff4d3f9b5dceb0bb3a. Fan table gives both headers as 2 A, with CPU PWM and system DC documented. fan_headers: ['1 x CPU_FAN1 4-pin PWM 2 A', '1 x SYS_FAN1 4-pin DC 2 A']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROH610M-GDDR4_PROH610M-BDDR4_PROB660M-EDDR4_B660MBOMBERDDR4_H610MBOMBERDDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-G DDR4, Exact PRO H610M-G DDR4 model in shared manual. Connector tables documented in manufacturer copy https://device.report/m/2f99ae39c02c15ed6e2538f95fb3fd3c2dea775cd15100ff4d3f9b5dceb0bb3a. Fan table gives both headers as 2 A, with CPU PWM and system DC documented. lighting_headers: ['2 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2242/2260/2280 PCIe 3.0 x4 or SATA; SATA7 unavailable in M.2 SATA mode"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROH610M-GDDR4_PROH610M-BDDR4_PROB660M-EDDR4_B660MBOMBERDDR4_H610MBOMBERDDR4.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-G DDR4, Exact PRO H610M-G DDR4 model in shared manual. Connector tables documented in manufacturer copy https://device.report/m/2f99ae39c02c15ed6e2538f95fb3fd3c2dea775cd15100ff4d3f9b5dceb0bb3a. Fan table gives both headers as 2 A, with CPU PWM and system DC documented. m2_interfaces: ['M2_1: 2242/2260/2280 PCIe 3.0 x4 or SATA; SATA7 unavailable in M.2 SATA mode']."
+        }
+      }
+    },
+    {
+      "product_id": 500,
+      "expected_article": "TUF GAMING B760M-PLUS II",
+      "expected_name": "Материнская плата ASUS TUF GAMING B760M-PLUS II",
+      "expected_sku": "p1:88923495",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_B760M-PLUS_II/J23065_TUF_GAMING_B760M-PLUS_II_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B760M-PLUS II, Exact non-WiFi TUF GAMING B760M-PLUS II Japanese manual layout shows ATX_PWR, front USB and panel headers on the component face. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 1251,
+      "expected_article": "B550M PRO-VDH",
+      "expected_name": "Материнская плата MSI B550M PRO-VDH",
+      "expected_sku": "p1:88897882",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B550M-PRO-VDH/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M PRO-VDH, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact wired model layout in MSI-authored https://gaminggear.bg/resources/rakovodstvo-za-msi-b550m-pro-vdh.pdf, sections Overview of Components and power headers. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/B550M-PRO-VDH/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M PRO-VDH, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact wired model layout in MSI-authored https://gaminggear.bg/resources/rakovodstvo-za-msi-b550m-pro-vdh.pdf, sections Overview of Components and power headers. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B550M-PRO-VDH/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M PRO-VDH, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact wired model layout in MSI-authored https://gaminggear.bg/resources/rakovodstvo-za-msi-b550m-pro-vdh.pdf, sections Overview of Components and power headers. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM DC 2 A",
+            "1 x PUMP_FAN1 4-pin PWM DC 3 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B550M-PRO-VDH/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M PRO-VDH, Exact non-WiFi MSI manual pp. 34 and 39–40, https://gaminggear.bg/resources/rakovodstvo-za-msi-b550m-pro-vdh.pdf, lists PWM/DC modes, the 2/3/1 A table and lighting pinouts. Storage checked with MSI specifications. fan_headers: ['1 x CPU_FAN1 4-pin PWM DC 2 A', '1 x PUMP_FAN1 4-pin PWM DC 3 A', '3 x SYS_FAN1~3 4-pin PWM DC 1 A']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "2 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B550M-PRO-VDH/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M PRO-VDH, Exact non-WiFi MSI manual pp. 34 and 39–40, https://gaminggear.bg/resources/rakovodstvo-za-msi-b550m-pro-vdh.pdf, lists PWM/DC modes, the 2/3/1 A table and lighting pinouts. Storage checked with MSI specifications. lighting_headers: ['2 x 3-pin 5V ARGB', '2 x 4-pin 12V RGB']."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2242/2260/2280 PCIe 4.0 or 3.0 x4 depending on CPU, or SATA",
+            "M2_2: 2242/2260/2280 PCIe 3.0 x4"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/B550M-PRO-VDH/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B550M PRO-VDH, Exact non-WiFi MSI manual pp. 34 and 39–40, https://gaminggear.bg/resources/rakovodstvo-za-msi-b550m-pro-vdh.pdf, lists PWM/DC modes, the 2/3/1 A table and lighting pinouts. Storage checked with MSI specifications. m2_interfaces: ['M2_1: 2242/2260/2280 PCIe 4.0 or 3.0 x4 depending on CPU, or SATA', 'M2_2: 2242/2260/2280 PCIe 3.0 x4']."
+        }
+      }
+    },
+    {
+      "product_id": 1300,
+      "expected_article": "PRO B760M-E DDR5",
+      "expected_name": "Материнская плата MSI PRO B760M-E DDR5",
+      "expected_sku": "p1:88916768",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://www.msi.com/Motherboard/PRO-B760M-E/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO B760M-E DDR5, Exact DDR5 model specification lists LGA1700 and 4 USB 2.0 plus 2 USB 5 Gbps Type-A front ports via internal headers. socket: LGA1700."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/PRO-B760M-E/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO B760M-E DDR5, Exact DDR5 model specification lists LGA1700 and 4 USB 2.0 plus 2 USB 5 Gbps Type-A front ports via internal headers. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        }
+      }
+    },
+    {
+      "product_id": 3184,
+      "expected_article": "PRO B760-P II DDR5",
+      "expected_name": "Материнская плата MSI PRO B760-P II DDR5",
+      "expected_sku": "p1:88932849",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB760-PII_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760-P II DDR5, Exact DDR5 PRO B760-P II guide, Specifications and layout sections, JUSB1 Type-C, JUSB2/3 5 Gbps and JUSB4/5 USB 2.0. The 8-pin and 4-pin sockets are listed, with minimum cabling unclear. socket: LGA1700."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB760-PII_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760-P II DDR5, Exact DDR5 PRO B760-P II guide, Specifications and layout sections, JUSB1 Type-C, JUSB2/3 5 Gbps and JUSB4/5 USB 2.0. The 8-pin and 4-pin sockets are listed, with minimum cabling unclear. form_factor: ATX."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB760-PII_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760-P II DDR5, Exact DDR5 PRO B760-P II guide, Specifications and layout sections, JUSB1 Type-C, JUSB2/3 5 Gbps and JUSB4/5 USB 2.0. The 8-pin and 4-pin sockets are listed, with minimum cabling unclear. internal_usb_headers: ['2 x USB 2.0 9-pin', '2 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB760-PII_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760-P II DDR5, Exact DDR5 PRO B760-P II guide, Specifications and layout sections, JUSB1 Type-C, JUSB2/3 5 Gbps and JUSB4/5 USB 2.0. The 8-pin and 4-pin sockets are listed, with minimum cabling unclear. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 3428,
+      "expected_article": "H410M-A PRO",
+      "expected_name": "Материнская плата MSI H410M-A PRO",
+      "expected_sku": "p1:88951038",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1200",
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/M7C89v1.3.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H410M-A PRO, Exact H410M-A PRO included in manual title and specifications. Fan table and pinouts document 1 A per header, CPU PWM and system DC. socket: LGA1200."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x SYS_FAN1 4-pin DC 1 A"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/M7C89v1.3.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "H410M-A PRO, Exact H410M-A PRO included in manual title and specifications. Fan table and pinouts document 1 A per header, CPU PWM and system DC. fan_headers: ['1 x CPU_FAN1 4-pin PWM 1 A', '1 x SYS_FAN1 4-pin DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 3448,
+      "expected_article": "PRO H810M-B",
+      "expected_name": "Материнская плата MSI PRO H810M-B",
+      "expected_sku": "p1:88938053",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH810M-B_PROH810M-BWIFI6E_German.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H810M-B, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Shared manual includes PRO H810M-B and lists JUSB1/2, JUSB3 and JUSBC1. English manual at https://manualzz.com/doc/89637448/msi-7e64-pro-h810m-b-owner-s-manual confirms a sole 8-pin CPU_PWR1. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH810M-B_PROH810M-BWIFI6E_German.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H810M-B, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Shared manual includes PRO H810M-B and lists JUSB1/2, JUSB3 and JUSBC1. English manual at https://manualzz.com/doc/89637448/msi-7e64-pro-h810m-b-owner-s-manual confirms a sole 8-pin CPU_PWR1. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH810M-B_PROH810M-BWIFI6E_German.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H810M-B, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Shared manual includes PRO H810M-B and lists JUSB1/2, JUSB3 and JUSBC1. English manual at https://manualzz.com/doc/89637448/msi-7e64-pro-h810m-b-owner-s-manual confirms a sole 8-pin CPU_PWR1. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 18507,
+      "expected_article": "PRO B760M-P",
+      "expected_name": "Материнская плата MSI Pro B760M-P",
+      "expected_sku": "p1:88911598",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB760M-P.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760M-P, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact DDR5 PRO B760M-P. JUSB1/2 USB 2.0 and JUSB3 5 Gbps. One 8-pin CPU_PWR1. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB760M-P.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760M-P, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact DDR5 PRO B760M-P. JUSB1/2 USB 2.0 and JUSB3 5 Gbps. One 8-pin CPU_PWR1. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB760M-P.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO B760M-P, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact DDR5 PRO B760M-P. JUSB1/2 USB 2.0 and JUSB3 5 Gbps. One 8-pin CPU_PWR1. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 18562,
+      "expected_article": "PRO H610M-E DDR4",
+      "expected_name": "Материнская плата MSI PRO H610M-E DDR4",
+      "expected_sku": "p1:58931",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO H610M-E DDR4, Exact PRO H610M-E DDR4 model manual https://manuals.plus/msi/pro-h610m-e-ddr4-motherboard-manual.pdf, Specifications and Fan Connectors. CPU and SYS current ratings documented as 2 A and 1 A respectively. socket: LGA1700."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 2 A",
+            "2 x SYS_FAN1~2 4-pin DC 1 A"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/PRO-H610M-E-DDR4/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO H610M-E DDR4, Exact PRO H610M-E DDR4 model manual https://manuals.plus/msi/pro-h610m-e-ddr4-motherboard-manual.pdf, Specifications and Fan Connectors. CPU and SYS current ratings documented as 2 A and 1 A respectively. fan_headers: ['1 x CPU_FAN1 4-pin PWM 2 A', '2 x SYS_FAN1~2 4-pin DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 21307,
+      "expected_article": "A520M PRO",
+      "expected_name": "Материнская плата MSI A520M PRO",
+      "expected_sku": "p1:53017",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/A520M-PRO/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M PRO, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. MSI shared A520M PRO and B550M PRO manual, https://api.tehnoteka.rs/uploads/2024/03/uputstvo-za-upotrebu-en-msi-a520m-pro-maticna-ploca-65f205b825be0.pdf, exact A520M PRO CPU and USB inventory and component diagram. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/A520M-PRO/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M PRO, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. MSI shared A520M PRO and B550M PRO manual, https://api.tehnoteka.rs/uploads/2024/03/uputstvo-za-upotrebu-en-msi-a520m-pro-maticna-ploca-65f205b825be0.pdf, exact A520M PRO CPU and USB inventory and component diagram. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/A520M-PRO/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M PRO, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. MSI shared A520M PRO and B550M PRO manual, https://api.tehnoteka.rs/uploads/2024/03/uputstvo-za-upotrebu-en-msi-a520m-pro-maticna-ploca-65f205b825be0.pdf, exact A520M PRO CPU and USB inventory and component diagram. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 3.0 x16",
+          "source_url": "https://www.msi.com/Motherboard/A520M-PRO/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M PRO, MSI A520M PRO manual sections Specifications, Fan Connectors and JRGB/JRAINBOW, pp. 15–18, 34 and 38–39, archived at https://api.tehnoteka.rs/uploads/2024/03/uputstvo-za-upotrebu-en-msi-a520m-pro-maticna-ploca-65f205b825be0.pdf. A520 model is listed as PCIe 3.0. pcie_x16: PCIe 3.0 x16."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2242/2260/2280 PCIe 3.0 x4 or SATA"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/A520M-PRO/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M PRO, MSI A520M PRO manual sections Specifications, Fan Connectors and JRGB/JRAINBOW, pp. 15–18, 34 and 38–39, archived at https://api.tehnoteka.rs/uploads/2024/03/uputstvo-za-upotrebu-en-msi-a520m-pro-maticna-ploca-65f205b825be0.pdf. A520 model is listed as PCIe 3.0. m2_interfaces: ['M2_1: 2242/2260/2280 PCIe 3.0 x4 or SATA']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "1 x JRAINBOW1 3-pin 5V ARGB",
+            "1 x JRGB1 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/A520M-PRO/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M PRO, MSI A520M PRO manual sections Specifications, Fan Connectors and JRGB/JRAINBOW, pp. 15–18, 34 and 38–39, archived at https://api.tehnoteka.rs/uploads/2024/03/uputstvo-za-upotrebu-en-msi-a520m-pro-maticna-ploca-65f205b825be0.pdf. A520 model is listed as PCIe 3.0. lighting_headers: ['1 x JRAINBOW1 3-pin 5V ARGB', '1 x JRGB1 4-pin 12V RGB']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM DC 2 A",
+            "1 x SYS_FAN1 4-pin PWM DC 1 A"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/A520M-PRO/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "A520M PRO, MSI A520M PRO manual sections Specifications, Fan Connectors and JRGB/JRAINBOW, pp. 15–18, 34 and 38–39, archived at https://api.tehnoteka.rs/uploads/2024/03/uputstvo-za-upotrebu-en-msi-a520m-pro-maticna-ploca-65f205b825be0.pdf. A520 model is listed as PCIe 3.0. fan_headers: ['1 x CPU_FAN1 4-pin PWM DC 2 A', '1 x SYS_FAN1 4-pin PWM DC 1 A']."
+        }
+      }
+    },
+    {
+      "product_id": 22670,
+      "expected_article": "PRO H610M-S DDR4",
+      "expected_name": "Материнская плата MSI PRO H610M-S DDR4",
+      "expected_sku": "p1:88938052",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-SWIFIDDR4_PROH610M-SDDR4_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-S DDR4, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact PRO H610M-S DDR4 layout; JUSB1 and JUSB3 are USB 2.0 and JUSB2 is 5 Gbps. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-SWIFIDDR4_PROH610M-SDDR4_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-S DDR4, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact PRO H610M-S DDR4 layout; JUSB1 and JUSB3 are USB 2.0 and JUSB2 is 5 Gbps. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-SWIFIDDR4_PROH610M-SDDR4_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-S DDR4, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. Exact PRO H610M-S DDR4 layout; JUSB1 and JUSB3 are USB 2.0 and JUSB2 is 5 Gbps. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-SWIFIDDR4_PROH610M-SDDR4_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRO H610M-S DDR4, Complete internal connectors and component layout for the PRO H610M-S DDR4 show no RGB or ARGB headers. lighting_headers: ['none']."
+        }
+      }
+    },
+    {
+      "product_id": 24368,
+      "expected_article": "PRO H610M-G",
+      "expected_name": "Материнская плата MSI Pro H610M-G DDR5",
+      "expected_sku": "p1:88914676",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "1 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/PRO-H610M-G/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO H610M-G, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. MSI exact non-DDR4 PRO H610M-G manual layout and CPU_PWR1 pinout at https://manuals.plus/m/b5fa2194829a275710c887d45a5ebb5a38e4bb45a1c128549126c42668f3c979_optim.pdf; DDR5 exact Spanish MSI page confirms 8-pin CPU power. internal_usb_headers: ['1 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.msi.com/Motherboard/PRO-H610M-G/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO H610M-G, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. MSI exact non-DDR4 PRO H610M-G manual layout and CPU_PWR1 pinout at https://manuals.plus/m/b5fa2194829a275710c887d45a5ebb5a38e4bb45a1c128549126c42668f3c979_optim.pdf; DDR5 exact Spanish MSI page confirms 8-pin CPU power. rear_connector: False."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.msi.com/Motherboard/PRO-H610M-G/Specification",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "PRO H610M-G, MSI exact model manual, Specifications, Overview of Components, Power Connectors and JUSB sections. Internal headers are on the component side. MSI exact non-DDR4 PRO H610M-G manual layout and CPU_PWR1 pinout at https://manuals.plus/m/b5fa2194829a275710c887d45a5ebb5a38e4bb45a1c128549126c42668f3c979_optim.pdf; DDR5 exact Spanish MSI page confirms 8-pin CPU power. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    }
+  ]
+}

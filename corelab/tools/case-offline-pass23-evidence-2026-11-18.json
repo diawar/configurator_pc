@@ -1,0 +1,686 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3522,
+      "expected_sku": "p1:88936164",
+      "expected_name": "Корпус Lian Li Lancool 207 G99.LAN207RW.00 White",
+      "expected_article": "G99.LAN207RW.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207RW.00. Exact LANCOOL 207 variant stock front and above-shroud fans are fitted. Top and rear are free. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 23570,
+      "expected_sku": "p1:88936163",
+      "expected_name": "Корпус Lian Li Lancool 207 Digital G99.LAN207DX.00 Black",
+      "expected_article": "G99.LAN207DX.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207-digital/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207DX.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207-digital/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207DX.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-207-digital/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207DX.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207-digital/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207DX.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-207-digital/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN207DX.00. Exact LANCOOL 207 variant stock front and above-shroud fans are fitted. Top and rear are free. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 14897,
+      "expected_sku": "p1:88948282",
+      "expected_name": "Корпус Lian Li O11 Dynamic MINI V2 FLOW G99.O11DMIV2FX.00 Black",
+      "expected_article": "G99.O11DMIV2FX.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FX.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FX.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FX.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FX.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FX.00. Exact O11D MINI V2 FLOW RX variants: the table and motherboard guide distinguish four compatible forms, including rear-connector ATX."
+        }
+      }
+    },
+    {
+      "product_id": 16953,
+      "expected_sku": "p1:88948299",
+      "expected_name": "Корпус Lian Li O11 Dynamic MINI V2 FLOW G99.O11DMIV2FW.00 White",
+      "expected_article": "G99.O11DMIV2FW.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 4,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FW.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FW.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FW.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FW.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DMIV2FW.00. Exact O11D MINI V2 FLOW RX variants: the table and motherboard guide distinguish four compatible forms, including rear-connector ATX."
+        }
+      }
+    },
+    {
+      "product_id": 15999,
+      "expected_sku": "p1:88948272",
+      "expected_name": "Корпус Lian Li O11 Vision-M Digital G99.O11VMDX.00 Black",
+      "expected_article": "G99.O11VMDX.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDX.00. Manufacturer provides two different mixed 2.5/3.5 capacities. The conservative catalog mapping permits one 2.5-inch SSD alongside the 3.5-inch drive and two SSDs without HDD. The dedicated SSD-only layout in the manual allows up to three."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDX.00. Exact O11 Vision-M or Digital technical storage table shows one 3.5-inch location."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDX.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDX.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_preinstalled_fans": {
+          "value": "Second chamber: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDX.00. Exact O11 Vision-M variant technical fan table. Bottom positions are conditional on graphics-card slot placement and thickness. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 2 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDX.00. Exact O11 Vision-M variant technical fan table. Bottom positions are conditional on graphics-card slot placement and thickness. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "E-ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-lian-li-o11-vision-m-digital-black/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:43.025033+00:00"
+          },
+          "evidence": "G99.O11VMDX.00. Both exact model tables specify Micro-ATX and Mini-ITX only. Remove the unsupported E-ATX that was present in the catalog.",
+          "reviewed_vision_m_correction": true
+        }
+      }
+    },
+    {
+      "product_id": 17268,
+      "expected_sku": "p1:88948273",
+      "expected_name": "Корпус Lian Li O11 Vision-M G99.O11VMW.00 White",
+      "expected_article": "G99.O11VMW.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMW.00. Manufacturer provides two different mixed 2.5/3.5 capacities. The conservative catalog mapping permits one 2.5-inch SSD alongside the 3.5-inch drive and two SSDs without HDD. The dedicated SSD-only layout in the manual allows up to three."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMW.00. Exact O11 Vision-M or Digital technical storage table shows one 3.5-inch location."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMW.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMW.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_preinstalled_fans": {
+          "value": "Second chamber: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMW.00. Exact O11 Vision-M variant technical fan table. Bottom positions are conditional on graphics-card slot placement and thickness. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 2 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMW.00. Exact O11 Vision-M variant technical fan table. Bottom positions are conditional on graphics-card slot placement and thickness. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "E-ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-lian-li-o11-vision-m-white/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:44.858668+00:00"
+          },
+          "evidence": "G99.O11VMW.00. Both exact model tables specify Micro-ATX and Mini-ITX only. Remove the unsupported E-ATX that was present in the catalog.",
+          "reviewed_vision_m_correction": true
+        }
+      }
+    },
+    {
+      "product_id": 17272,
+      "expected_sku": "p1:88948274",
+      "expected_name": "Корпус Lian Li O11 Vision-M G99.O11VMX.00 Black",
+      "expected_article": "G99.O11VMX.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMX.00. Manufacturer provides two different mixed 2.5/3.5 capacities. The conservative catalog mapping permits one 2.5-inch SSD alongside the 3.5-inch drive and two SSDs without HDD. The dedicated SSD-only layout in the manual allows up to three."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMX.00. Exact O11 Vision-M or Digital technical storage table shows one 3.5-inch location."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMX.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMX.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_preinstalled_fans": {
+          "value": "Second chamber: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMX.00. Exact O11 Vision-M variant technical fan table. Bottom positions are conditional on graphics-card slot placement and thickness. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 2 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMX.00. Exact O11 Vision-M variant technical fan table. Bottom positions are conditional on graphics-card slot placement and thickness. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "E-ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-lian-li-o11-vision-m-black/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:45.945904+00:00"
+          },
+          "evidence": "G99.O11VMX.00. Both exact model tables specify Micro-ATX and Mini-ITX only. Remove the unsupported E-ATX that was present in the catalog.",
+          "reviewed_vision_m_correction": true
+        }
+      }
+    },
+    {
+      "product_id": 17678,
+      "expected_sku": "p1:88948271",
+      "expected_name": "Корпус Lian Li O11 Vision-M Digital G99.O11VMDW.00 White",
+      "expected_article": "G99.O11VMDW.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDW.00. Manufacturer provides two different mixed 2.5/3.5 capacities. The conservative catalog mapping permits one 2.5-inch SSD alongside the 3.5-inch drive and two SSDs without HDD. The dedicated SSD-only layout in the manual allows up to three."
+        },
+        "case_drive_bays_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDW.00. Exact O11 Vision-M or Digital technical storage table shows one 3.5-inch location."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 1,
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDW.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDW.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_preinstalled_fans": {
+          "value": "Second chamber: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDW.00. Exact O11 Vision-M variant technical fan table. Bottom positions are conditional on graphics-card slot placement and thickness. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Side: 2 x 120 mm",
+            "Rear: 2 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11VMDW.00. Exact O11 Vision-M variant technical fan table. Bottom positions are conditional on graphics-card slot placement and thickness. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://lian-li.com/product/o11-vision-m/",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "E-ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/korpus-lian-li-o11-vision-m-digital-white/",
+            "source_kind": "retailer_site",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:44.047077+00:00"
+          },
+          "evidence": "G99.O11VMDW.00. Both exact model tables specify Micro-ATX and Mini-ITX only. Remove the unsupported E-ATX that was present in the catalog.",
+          "reviewed_vision_m_correction": true
+        }
+      }
+    },
+    {
+      "product_id": 17182,
+      "expected_sku": "p1:88948288",
+      "expected_name": "Корпус Lian Li Lancool 216R-W G99.LAN216RW.00 White",
+      "expected_article": "G99.LAN216RW.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RW.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RW.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RW.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RW.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 160 mm ARGB; Rear: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RW.00. Exact LANCOOL 216 RGB. PSU shroud can be used for either SSD mounting or optional fans, and the PCIe bracket depends on GPU placement. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RW.00. Exact LANCOOL 216 RGB. PSU shroud can be used for either SSD mounting or optional fans, and the PCIe bracket depends on GPU placement. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18110,
+      "expected_sku": "p1:88948289",
+      "expected_name": "Корпус Lian Li Lancool 216R-X G99.LAN216RX.00 Black",
+      "expected_article": "G99.LAN216RX.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RX.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RX.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RX.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RX.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 160 mm ARGB; Rear: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RX.00. Exact LANCOOL 216 RGB. PSU shroud can be used for either SSD mounting or optional fans, and the PCIe bracket depends on GPU placement. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-216/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN216RX.00. Exact LANCOOL 216 RGB. PSU shroud can be used for either SSD mounting or optional fans, and the PCIe bracket depends on GPU placement. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3147,
+      "expected_sku": "p1:88948286",
+      "expected_name": "Корпус Lian Li O11 Dynamic EVO XL G99.O11DEXL-X.00 Black",
+      "expected_article": "G99.O11DEXL-X.00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 7,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-X.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-X.00. Exact model: manufacturer storage table and drive mounting options."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 4,
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-X.00. Official storage table identifies dual-format bays."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-X.00. Exact variant manufacturer specification explicitly confirms standard ATX PSU."
+        },
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-X.00. Exact EVO XL black. Rear fan positions depend on motherboard tray height. The chassis specification lists fan mounts and no stock chassis fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm",
+            "Side: 3 x 120 mm or 3 x 140 mm",
+            "Bottom: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://lian-li.com/es/product/o11-dynamic-evo-xl/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.O11DEXL-X.00. Exact EVO XL black. Rear fan positions depend on motherboard tray height. The chassis specification lists fan mounts and no stock chassis fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

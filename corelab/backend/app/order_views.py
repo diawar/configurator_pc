@@ -1,0 +1,526 @@
+"""Internal signed checkout ingestion and tenant-scoped manager queue. No AI calls."""
+from decimal import Decimal
+import hashlib
+import hmac
+import json
+import re
+import time
+from typing import Literal
+from urllib.parse import urlencode, urlsplit, urlunsplit
+from uuid import uuid4
+from .data_encryption import decrypt, encrypt
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from sqlalchemy import case, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+from .config import get_settings
+from .db import get_db
+from .dialogue_views import _authenticated
+from .models import BuildOrder, BuildOrderContact, Organization, AuditLog, User
+
+PAYMENTS = ('В рассрочку','Рассрочка Kaspi', 'Удалённая оплата Kaspi', 'Удалённая оплата картой')
+CONSENT_VERSION = 'order-contact-v1'
+SITE_CONSENT_VERSION = 'order-site-v1'
+OVER_SHOP_PAYMENT = 'Оплата на сайте OVER'
+RESUME_TOKEN = r'^[a-f0-9]{32}\.[a-f0-9]{32}$'
+OVER_SHOP_CONFIG_URL = r'https://over-shop\.kz/konfigurator/\?b=[a-z_]+-[1-9]\d*(?:\.[a-z_]+-[1-9]\d*)*'
+CALCULATION_CONSENT_VERSION = 'calculation-only-v1'
+SAVED_CALCULATION = 'quote-v1;' + CALCULATION_CONSENT_VERSION
+TRACKING_STATUS = case(
+    (BuildOrder.website_order_number.is_not(None), 'website_order_placed'),
+    (BuildOrder.consent_version == SAVED_CALCULATION, 'calculation_only'),
+    (BuildOrder.payment_method == OVER_SHOP_PAYMENT, 'website_handoff'),
+    else_=None,
+)
+TRACKING_VALUES = {'calculation_only', 'website_handoff', 'website_order_placed'}
+OVER_SHOP_UTM = {
+    'utm_source': 'over_miniapp',
+    'utm_medium': 'referral',
+    'utm_campaign': 'pc_configurator',
+}
+
+class OrderInput(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    idempotency_key: str = Field(pattern=r'^[a-f0-9]{48,64}$')
+    name: str | None = Field(default=None,min_length=1,max_length=100)
+    contact: str | None = Field(default=None,min_length=5,max_length=120)
+    consent: Literal[True] | None = None
+    build_consent: Literal[True]
+    consent_version: Literal[CONSENT_VERSION,SITE_CONSENT_VERSION,CALCULATION_CONSENT_VERSION]
+    payment_method: Literal['В рассрочку','Рассрочка Kaspi','Удалённая оплата Kaspi','Удалённая оплата картой',OVER_SHOP_PAYMENT]
+    snapshot: dict
+    intent_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    quote_hash: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
+
+    @field_validator('name','contact')
+    @classmethod
+    def clean(cls,value):
+        if value is None: return None
+        value=value.strip()
+        if not value or any(ord(c)<32 for c in value): raise ValueError('Invalid contact')
+        return value
+
+    @field_validator('contact')
+    @classmethod
+    def contact_format(cls,value):
+        if value is None: return None
+        phone=re.fullmatch(r'[+\d\s()\-]+',value) and 10<=len(re.sub(r'\D','',value))<=15
+        email=re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',value)
+        if not (phone or email): raise ValueError('Телефон или email')
+        return value
+
+    @field_validator('snapshot')
+    @classmethod
+    def verified_snapshot(cls,s):
+        if len(json.dumps(s))>64000: raise ValueError('Snapshot too large')
+        parts=s.get('parts',[])
+        def cents(value):
+            if type(value) not in (int, float) or not 0 < value <= 10**13:
+                raise ValueError('Invalid price')
+            amount = Decimal(str(value)) * 100
+            if amount != amount.to_integral_value():
+                raise ValueError('Invalid price precision')
+            return int(amount)
+        if not isinstance(parts, list) or not 1 <= len(parts) <= 40:
+            raise ValueError('Invalid quote')
+        total_cents = cents(s.get('total'))
+        if any(not isinstance(p, dict) or type(p.get('quantity')) is not int or not 1 <= p['quantity'] <= 20 for p in parts):
+            raise ValueError('Invalid parts')
+        if 'urgent' in s and type(s['urgent']) is not bool: raise ValueError('Invalid urgency')
+        if 'sameDayAssembly' in s and type(s['sameDayAssembly']) is not bool: raise ValueError('Invalid assembly timing')
+        if 'intercityDelivery' in s and type(s['intercityDelivery']) is not bool: raise ValueError('Invalid intercity delivery')
+        if 'deliveryCity' in s and (not isinstance(s['deliveryCity'], str) or not s['deliveryCity'].strip() or len(s['deliveryCity']) > 120):
+            raise ValueError('Invalid delivery city')
+        if 'deliveryTerms' in s and (not isinstance(s['deliveryTerms'], str) or not s['deliveryTerms'].strip() or len(s['deliveryTerms']) > 1200):
+            raise ValueError('Invalid delivery terms')
+        if 'journey' in s:
+            journey = s['journey']
+            if not isinstance(journey, dict) or set(journey) - {'startedAt', 'firstOfferMs', 'totalMs'}:
+                raise ValueError('Invalid journey')
+            if any(type(value) is not int or not 0 <= value <= 2**53 - 1 for value in journey.values()):
+                raise ValueError('Invalid journey time')
+            if journey.get('firstOfferMs', 0) > journey.get('totalMs', 0):
+                raise ValueError('Invalid journey duration')
+        if 'memoryTradeoff' in s:
+            note = s['memoryTradeoff']
+            if not isinstance(note, str) or not note.strip() or len(note) > 500:
+                raise ValueError('Invalid memory comparison')
+        if sum(cents(p.get('price')) for p in parts)!=total_cents or not s.get('pickupBranch',{}).get('code'): raise ValueError('Invalid confirmed quote')
+        return s
+
+class ReceiptInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    idempotency_key: str = Field(pattern=r'^[a-f0-9]{64}$')
+    intent_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    quote_hash: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
+    calculation_only: bool = False
+
+
+class WebsiteOrderInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    quote_ref: str = Field(pattern=r'^[a-f0-9]{32}$')
+    order_number: str = Field(pattern=r'^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$')
+
+
+class StatusInput(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+    status: Literal['new','in_progress','completed','cancelled']
+
+def summary(row,user,username=None,tracking_status=None):
+    branch = row.snapshot.get('pickupBranch') or {}
+    city = row.snapshot['city']
+    if row.snapshot.get('intercityDelivery') is True:
+        city = row.snapshot.get('deliveryCity') or 'Другой город'
+    return {'id':row.id,'status':row.status,'created_at':row.created_at.isoformat(),
+            'total':row.snapshot['total'],'city':city,'urgent':row.snapshot.get('urgent') is True,
+            'pickup_branch':branch.get('name') or branch.get('code'),
+            'ready_date':branch.get('readyDate') or row.snapshot.get('readyDate'),
+            'payment_method':row.payment_method,'assigned_user_id':row.assigned_user_id,
+            'tracking_status':tracking_status,'website_order_number':row.website_order_number,
+            'assigned_username':username,'assigned_to_me':row.assigned_user_id==user.id,
+            'can_release':row.status=='in_progress' and (row.assigned_user_id==user.id or user.role in ('chief_admin','platform_admin'))}
+
+def can_view_customer(row, user):
+    return row.contact_id is not None and row.assigned_user_id == user.id and row.status in ('in_progress', 'completed')
+
+
+def order_customer(db, row, user):
+    if not can_view_customer(row, user):
+        return None
+    contact = db.scalar(select(BuildOrderContact).where(
+        BuildOrderContact.id == row.contact_id,
+        BuildOrderContact.organization_id == row.organization_id,
+    ))
+    if contact is None:
+        return None
+    if contact.expires_at <= time.time():
+        if contact.ciphertext:
+            contact.ciphertext = ''
+        return None
+    if contact.ciphertext:
+        return json.loads(decrypt(contact.ciphertext, 'corelab-order-contact-v1'))
+    return None
+
+
+def load_admin_order(db, organization_id, order_id):
+    # Serialize disclosure with changes to the assignment or status.
+    row = db.scalar(select(BuildOrder).where(
+        BuildOrder.id == order_id, BuildOrder.organization_id == organization_id,
+    ).with_for_update(read=True))
+    if row is None:
+        raise HTTPException(404, 'Заявка не найдена')
+    return row
+
+
+def resume_signature(organization_id, quote_ref):
+    return hmac.new(get_settings().session_secret.encode(),
+                    f'pc-configurator-quote:{organization_id}:{quote_ref}'.encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def resume_token(row):
+    if row.quote_ref and row.organization_id == 1 and row.payment_method == OVER_SHOP_PAYMENT:
+        return f'{row.quote_ref}.{resume_signature(row.organization_id, row.quote_ref)}'
+    return None
+
+
+def resume_url(row, configured_url=None):
+    if getattr(row, 'consent_version', None) != SAVED_CALCULATION:
+        return None
+    token = resume_token(row)
+    if not token:
+        return None
+    settings = get_settings()
+    base = configured_url or settings.mini_app_public_url or ('http://localhost:5173/mini-app/' if settings.app_env == 'local' else '')
+    try:
+        url = urlsplit(base)
+    except ValueError:
+        return None
+    if (url.scheme != 'https' and not (settings.app_env == 'local' and url.scheme == 'http'
+                                     and url.hostname in ('localhost', '127.0.0.1')) or
+            not url.hostname or url.username or url.password or url.query or url.fragment or url.path != '/mini-app/'):
+        return None
+    return urlunsplit(url._replace(fragment='resume=' + token))
+
+
+def resumable_order(db, organization_id, token, *, lock=False):
+    if organization_id != 1 or not isinstance(token, str) or not re.fullmatch(RESUME_TOKEN, token):
+        return None
+    quote_ref, signature = token.split('.')
+    if not hmac.compare_digest(signature, resume_signature(organization_id, quote_ref)):
+        return None
+    query = select(BuildOrder).join(Organization, Organization.id == BuildOrder.organization_id).where(
+        BuildOrder.organization_id == organization_id, BuildOrder.quote_ref == quote_ref,
+        BuildOrder.payment_method == OVER_SHOP_PAYMENT,
+        BuildOrder.consent_version.in_((SAVED_CALCULATION, 'quote-v1;' + SITE_CONSENT_VERSION)),
+        Organization.is_active, Organization.mini_app_enabled, Organization.onboarding_required.is_(False),
+    )
+    return db.scalar(query.with_for_update(of=BuildOrder) if lock else query)
+
+
+def order_receipt(row):
+    receipt = {'id': row.id, 'status': row.status}
+    if row.consent_version == SAVED_CALCULATION:
+        token = resume_token(row)
+        if token:
+            receipt['resume_token'] = token
+    if row.consent_version != SAVED_CALCULATION and row.payment_method == OVER_SHOP_PAYMENT:
+        tracking = {**OVER_SHOP_UTM, 'quote_ref': row.quote_ref}
+        receipt['checkout_url'] = row.snapshot['checkoutUrl'] + '&' + urlencode(tracking)
+    return receipt
+
+
+def existing_order(db, organization_id, key, *, lock=False):
+    query = select(BuildOrder).where(BuildOrder.organization_id == organization_id, BuildOrder.idempotency_key == key)
+    return db.scalar(query.with_for_update() if lock else query)
+
+
+def previous_receipt(row, body, calculation_only):
+    if row is None:
+        return None
+    same_quote = row.quote_hash is not None and body.quote_hash is not None and hmac.compare_digest(row.quote_hash, body.quote_hash)
+    if row.consent_version == SAVED_CALCULATION and not calculation_only:
+        if same_quote:
+            return None  # Checkout must still revalidate the offer before promoting it.
+        raise HTTPException(409, 'Request conflict')
+    if (calculation_only and same_quote) or hmac.compare_digest(row.payload_hash, body.intent_hash):
+        return order_receipt(row)
+    raise HTTPException(409, 'Request conflict')
+
+
+def order_router(admin_user,verify_csrf):
+    router=APIRouter()
+
+    @router.post('/api/v1/internal/orders')
+    async def create(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
+        raw=await request.body()
+        _authenticated(request,organization_id,raw)
+        if len(raw)>70000: raise HTTPException(413,'Request too large')
+        org=db.get(Organization,organization_id)
+        if not org or not org.is_active or not org.mini_app_enabled or org.onboarding_required: raise HTTPException(404,'Organization not found')
+        try: body=OrderInput.model_validate_json(raw)
+        except ValueError: raise HTTPException(422,'Проверьте контакт и подтверждённое предложение') from None
+        calculation_only = body.consent_version == CALCULATION_CONSENT_VERSION
+        site_checkout = not calculation_only and body.payment_method == OVER_SHOP_PAYMENT
+        if calculation_only:
+            if not body.quote_hash or body.snapshot.get('checkoutUrl') or any(value is not None for value in (body.name, body.contact, body.consent)):
+                raise HTTPException(422, 'Расчёт сохраняется без контактов и ссылки оформления')
+            if body.payment_method == OVER_SHOP_PAYMENT and organization_id != 1:
+                raise HTTPException(422, 'Некорректный способ оплаты')
+        elif site_checkout:
+            if body.consent_version == SITE_CONSENT_VERSION and any(value is not None for value in (body.name,body.contact,body.consent)):
+                raise HTTPException(422, 'Для заявки OVER контакты не требуются')
+            checkout_url = body.snapshot.get('checkoutUrl')
+            if organization_id != 1 or not isinstance(checkout_url, str) or not re.fullmatch(OVER_SHOP_CONFIG_URL, checkout_url):
+                raise HTTPException(422, 'Некорректная ссылка на сборку OVER')
+        elif body.consent_version != CONSENT_VERSION or body.consent is not True or body.name is None or body.contact is None:
+            raise HTTPException(422, 'Проверьте контакт и подтверждённое предложение')
+        for attempt in range(2):
+            row = existing_order(db, organization_id, body.idempotency_key, lock=True)
+            previous = previous_receipt(row, body, calculation_only)
+            if previous is not None:
+                return previous
+            if row is not None and (
+                row.snapshot['pickupBranch']['code'] != body.snapshot['pickupBranch']['code']
+                or row.snapshot.get('intercityDelivery') != body.snapshot.get('intercityDelivery')
+            ):
+                raise HTTPException(409, 'Request conflict')
+            contact = None
+            if not site_checkout and not calculation_only:
+                contact = BuildOrderContact(
+                    organization_id=organization_id,
+                    ciphertext=encrypt(json.dumps({'name':body.name,'contact':body.contact},ensure_ascii=False).encode(), 'corelab-order-contact-v1'),
+                    expires_at=int(time.time())+90*86400,
+                )
+            event = 'order.calculation_saved' if calculation_only else 'order.website_handoff' if site_checkout else 'order.created'
+            if row is None:
+                row = BuildOrder(organization_id=organization_id, idempotency_key=body.idempotency_key)
+            row.payload_hash = body.intent_hash
+            row.quote_hash = body.quote_hash
+            if (calculation_only or site_checkout) and row.quote_ref is None:
+                row.quote_ref = uuid4().hex
+            prior_journey = (row.snapshot or {}).get('journey', {})
+            journey = body.snapshot.get('journey', {})
+            if prior_journey:
+                journey = {**journey, **prior_journey, 'totalMs': max(
+                    prior_journey.get('totalMs', 0), journey.get('totalMs', 0)
+                )}
+            row.snapshot = {**body.snapshot, **({'journey': journey} if journey else {})}
+            row.payment_method = body.payment_method
+            row.consent_version = 'quote-v1;' + (SITE_CONSENT_VERSION if site_checkout else body.consent_version)
+            try:
+                if contact is not None:
+                    db.add(contact)
+                    db.flush()
+                    row.contact_id = contact.id
+                db.add(row)
+                db.flush()
+                db.add(AuditLog(organization_id=organization_id,action=event,object_type='build_order',object_id=str(row.id),details={}))
+                db.commit()
+                return order_receipt(row)
+            except IntegrityError:
+                db.rollback()
+                if attempt:
+                    raise HTTPException(409, 'Request conflict') from None
+
+    @router.post('/api/v1/internal/orders/receipt')
+    async def receipt(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
+        raw=await request.body();_authenticated(request,organization_id,raw)
+        if len(raw)>1000: raise HTTPException(413,'Request too large')
+        try:
+            body = ReceiptInput.model_validate_json(raw)
+        except ValueError:
+            raise HTTPException(422, 'Invalid receipt') from None
+        row = existing_order(db, organization_id, body.idempotency_key)
+        result = previous_receipt(row, body, body.calculation_only)
+        if result is None:
+            raise HTTPException(404, 'Receipt not found')
+        return result
+
+    @router.post('/api/v1/internal/orders/resume')
+    async def resume(request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
+        raw = await request.body()
+        _authenticated(request, organization_id, raw)
+        if len(raw) > 70000:
+            raise HTTPException(413, 'Request too large')
+        try:
+            body = json.loads(raw)
+            if not isinstance(body, dict) or set(body) not in ({'token'}, {'token', 'handoff'}):
+                raise ValueError()
+            handoff = body.get('handoff')
+            if 'handoff' in body:
+                handoff = OrderInput.verified_snapshot(handoff)
+                if not re.fullmatch(OVER_SHOP_CONFIG_URL, handoff.get('checkoutUrl', '')):
+                    raise ValueError()
+        except (ValueError, AttributeError, TypeError):
+            raise HTTPException(422, 'Invalid saved calculation request') from None
+        row = resumable_order(db, organization_id, body['token'], lock=handoff is not None)
+        if row is None or row.status == 'cancelled':
+            raise HTTPException(404, 'Saved calculation not found')
+        if row.website_order_number:
+            return {'completed': True, 'id': row.id}
+        if row.consent_version != SAVED_CALCULATION:
+            return order_receipt(row)
+        if handoff is None:
+            return {'id': row.id, 'snapshot': row.snapshot}
+        saved = row.snapshot
+        parts = lambda quote: sorted((str(part['skuOver']), part['quantity']) for part in quote['parts'])
+        if (parts(saved) != parts(handoff) or saved['pickupBranch']['code'] != handoff['pickupBranch']['code']
+                or bool(saved.get('intercityDelivery')) != bool(handoff.get('intercityDelivery'))):
+            raise HTTPException(409, 'Saved calculation changed')
+        journey = dict(saved.get('journey', {}))
+        if journey.get('startedAt'):
+            journey['totalMs'] = max(journey.get('totalMs', 0), int(time.time() * 1000) - journey['startedAt'])
+        row.snapshot = {**handoff, **({'journey': journey} if journey else {})}
+        row.consent_version = 'quote-v1;' + SITE_CONSENT_VERSION
+        db.add(AuditLog(organization_id=organization_id, action='order.website_handoff',
+                        object_type='build_order', object_id=str(row.id), details={'resumed': True}))
+        db.commit()
+        return order_receipt(row)
+
+    @router.post('/api/v1/internal/orders/over-shop-confirmation')
+    async def website_order(request: Request, db: Session = Depends(get_db)):
+        secret = get_settings().over_shop_webhook_secret.get_secret_value()
+        if len(secret) < 32:
+            raise HTTPException(503, 'OVER integration unavailable')
+        stamp = request.headers.get('X-Over-Shop-Timestamp', '')
+        signature = request.headers.get('X-Over-Shop-Signature', '')
+        if not re.fullmatch(r'[0-9]{10}', stamp) or not re.fullmatch(r'[a-f0-9]{64}', signature) or abs(time.time() - int(stamp)) > 300:
+            raise HTTPException(403, 'Forbidden')
+        raw = bytearray()
+        async for chunk in request.stream():
+            raw.extend(chunk)
+            if len(raw) > 1024:
+                raise HTTPException(413, 'Request too large')
+        expected = hmac.new(secret.encode(), stamp.encode() + b'.' + raw, hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(signature, expected):
+            raise HTTPException(403, 'Forbidden')
+        try:
+            body = WebsiteOrderInput.model_validate_json(raw)
+        except ValueError:
+            raise HTTPException(422, 'Invalid website order') from None
+        row = db.scalar(select(BuildOrder).where(
+            BuildOrder.organization_id == 1, BuildOrder.payment_method == OVER_SHOP_PAYMENT,
+            BuildOrder.quote_ref == body.quote_ref, BuildOrder.consent_version == 'quote-v1;' + SITE_CONSENT_VERSION,
+        ).with_for_update())
+        if row is None:
+            raise HTTPException(404, 'Quote handoff not found')
+        if row.website_order_number is not None:
+            if row.website_order_number != body.order_number:
+                raise HTTPException(409, 'Quote already linked to another order')
+            return {'status': 'website_order_placed'}
+        row.website_order_number = body.order_number
+        db.add(AuditLog(organization_id=row.organization_id, action='order.website_order_placed',
+                        object_type='build_order', object_id=str(row.id), details={'order_number': body.order_number}))
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(409, 'Order already linked to another quote') from None
+        return {'status': 'website_order_placed'}
+
+    def pdf_response(row,org,*,customer=None,configured_url=None):
+        from .order_pdf import render_order_pdf
+        return Response(render_order_pdf(row,org,customer=customer,resume_link=resume_url(row,configured_url),
+                                         calculation_only=getattr(row, 'consent_version', None) == SAVED_CALCULATION),
+                        media_type='application/pdf',headers={
+            'Content-Disposition':f'attachment; filename="pc-configurator-order-{row.id}-configuration.pdf"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
+
+    @router.post('/api/v1/internal/orders/preview-pdf')
+    async def preview_pdf(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
+        raw=await request.body();_authenticated(request,organization_id,raw)
+        if len(raw)>210000:raise HTTPException(413,'Request too large')
+        org=db.get(Organization,organization_id)
+        if org is None or not org.is_active or not org.mini_app_enabled:raise HTTPException(404,'Organization not found')
+        try:
+            data=json.loads(raw)
+            if set(data) not in ({'snapshots','payment_method'},{'snapshot','payment_method'}) or data['payment_method'] not in (*PAYMENTS,None):raise ValueError()
+            offers=data.get('snapshots',[data.get('snapshot')])
+            if not isinstance(offers,list) or not 1<=len(offers)<=3:raise ValueError()
+            snapshots=[OrderInput.verified_snapshot(s) for s in offers]
+        except (ValueError,TypeError,AttributeError):raise HTTPException(422,'Invalid quote') from None
+        from types import SimpleNamespace
+        row=SimpleNamespace(id=0,snapshot=snapshots[0],offers=snapshots,payment_method=data['payment_method'],status='proposal')
+        return pdf_response(row,org)
+
+    @router.post('/api/v1/internal/orders/pdf')
+    async def client_pdf(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
+        raw=await request.body();_authenticated(request,organization_id,raw)
+        if len(raw)>500: raise HTTPException(413,'Request too large')
+        try:
+            data=json.loads(raw)
+            if not isinstance(data, dict) or set(data) not in ({'idempotency_key'}, {'resume_token'}):
+                raise ValueError()
+            token = data.get('resume_token')
+            if ('resume_token' in data and (not isinstance(token, str) or not re.fullmatch(RESUME_TOKEN, token))
+                    or 'idempotency_key' in data and not re.fullmatch(r'[a-f0-9]{64}',data['idempotency_key'])):
+                raise ValueError()
+        except (ValueError,TypeError):raise HTTPException(422,'Invalid receipt') from None
+        row = resumable_order(db, organization_id, token) if token else existing_order(db, organization_id, data['idempotency_key'])
+        if row is None or token and row.status == 'cancelled':raise HTTPException(404,'Заявка не найдена')
+        from .mini_integration import public_url
+        from .models import MiniAppIntegration
+        return pdf_response(row,db.get(Organization,organization_id),
+                            configured_url=public_url(db.get(MiniAppIntegration,organization_id)))
+
+    @router.get('/api/v1/admin/orders/{order_id}/pdf')
+    def manager_pdf(order_id:int,user=Depends(admin_user),db:Session=Depends(get_db)):
+        row=load_admin_order(db,user.organization_id,order_id)
+        from .mini_integration import public_url
+        from .models import MiniAppIntegration
+        document=pdf_response(row,db.get(Organization,user.organization_id),customer=order_customer(db,row,user),
+                              configured_url=public_url(db.get(MiniAppIntegration,user.organization_id)))
+        db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.pdf_downloaded',object_type='build_order',object_id=str(row.id),details={}))
+        db.commit()
+        return document
+
+    def owner_name(db,row):
+        if row.assigned_user_id is None:return None
+        return db.scalar(select(User.username).where(User.id==row.assigned_user_id,User.organization_id==row.organization_id))
+
+    @router.get('/api/v1/admin/orders')
+    def listing(user=Depends(admin_user),db:Session=Depends(get_db),status:str|None=None,assignment:Literal['all','mine','free']='all',page:int=Query(1,ge=1)):
+        query=select(BuildOrder,User.username,TRACKING_STATUS).outerjoin(User,(User.id==BuildOrder.assigned_user_id)&(User.organization_id==BuildOrder.organization_id)).where(BuildOrder.organization_id==user.organization_id)
+        if assignment=='mine':query=query.where(BuildOrder.assigned_user_id==user.id)
+        if assignment=='free':query=query.where(BuildOrder.assigned_user_id.is_(None),BuildOrder.status=='new',TRACKING_STATUS.is_(None))
+        if status in TRACKING_VALUES:
+            query = query.where(TRACKING_STATUS == status)
+        elif status:
+            query = query.where(TRACKING_STATUS.is_(None), BuildOrder.status == status)
+        return {'items':[summary(row,user,name,tracking) for row,name,tracking in db.execute(query.order_by(BuildOrder.id.desc()).offset((page-1)*30).limit(31))]}
+
+    @router.get('/api/v1/admin/orders/{order_id}')
+    def detail(order_id:int,response:Response,user=Depends(admin_user),db:Session=Depends(get_db)):
+        row=load_admin_order(db,user.organization_id,order_id)
+        tracking = db.scalar(select(TRACKING_STATUS).where(
+            BuildOrder.id == row.id, BuildOrder.organization_id == row.organization_id,
+        ))
+        payload={**summary(row,user,owner_name(db,row),tracking),'snapshot':row.snapshot,'quote_ref':row.quote_ref,
+                 'customer':order_customer(db,row,user),'can_view_customer':can_view_customer(row,user),
+                 'consent_version':row.consent_version}
+        db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.viewed',object_type='build_order',object_id=str(row.id),details={}))
+        db.commit()
+        response.headers['Cache-Control']='no-store'
+        return payload
+
+    @router.patch('/api/v1/admin/orders/{order_id}')
+    def update(order_id:int,body:StatusInput,request:Request,user=Depends(admin_user),db:Session=Depends(get_db)):
+        verify_csrf(request)
+        row=db.scalar(select(BuildOrder).where(BuildOrder.id==order_id,BuildOrder.organization_id==user.organization_id).with_for_update())
+        if row is None: raise HTTPException(404,'Заявка не найдена')
+        if row.consent_version == SAVED_CALCULATION or row.payment_method == OVER_SHOP_PAYMENT:
+            raise HTTPException(409, 'Статус обновляется автоматически')
+        if row.status=='in_progress' and row.assigned_user_id not in (None,user.id):
+            if not (body.status=='new' and user.role in ('chief_admin','platform_admin')):
+                raise HTTPException(409,'Заявка уже в работе у другого сотрудника')
+        if body.status==row.status and not (row.status=='in_progress' and row.assigned_user_id is None):
+            return summary(row,user,owner_name(db,row))
+        allowed={'new':{'in_progress','cancelled'},'in_progress':{'in_progress','new','completed','cancelled'}}
+        if body.status not in allowed.get(row.status,set()):raise HTTPException(409,'Статус заявки уже изменился')
+        previous_owner=row.assigned_user_id
+        row.status=body.status
+        if body.status=='new':row.assigned_user_id=None
+        elif body.status=='in_progress' and row.assigned_user_id is None:row.assigned_user_id=user.id
+        db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.status_changed',object_type='build_order',object_id=str(row.id),details={'status':body.status,'previous_owner':previous_owner,'assigned_user_id':row.assigned_user_id}))
+        db.commit();return summary(row,user,owner_name(db,row))
+    return router

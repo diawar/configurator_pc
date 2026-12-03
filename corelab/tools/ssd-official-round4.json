@@ -1,0 +1,247 @@
+{
+  "organization_id": 1,
+  "group": "ssd",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 5711,
+      "category_id": 458,
+      "expected_sku": "p1:88932817",
+      "expected_name": "Твердотельный накопитель SSD M.2 256GB Hiksemi Wave(N) SATA, HS-SSD-WAVE(N) 256G",
+      "expected_article": "HS-SSD-WAVE(N)-256G",
+      "manufacturer": "Hiksemi",
+      "properties": {
+        "capacity": {
+          "value": 256,
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(N)-256G: wave-n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(N)-256G: wave-n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(N)-256G: wave-n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(N)-256G: wave-n, manufacturer product specification.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 6659,
+      "category_id": 458,
+      "expected_sku": "p1:88932816",
+      "expected_name": "Твердотельный накопитель SSD M.2 512GB Hiksemi Wave(N) SATA, HS-SSD-WAVE(N) 512G",
+      "expected_article": "HS-SSD-WAVE(N)-512G",
+      "manufacturer": "Hiksemi",
+      "properties": {
+        "capacity": {
+          "value": 512,
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(N)-512G: wave-n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(N)-512G: wave-n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(N)-512G: wave-n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(N)-512G: wave-n, manufacturer product specification.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 9229,
+      "category_id": 458,
+      "expected_sku": "p1:88938716",
+      "expected_name": "Диск SSD M.2 SATA 256GB Hiksemi E100N, HS-SSD-E100N-256G",
+      "expected_article": "HS-SSD-E100N-256G",
+      "manufacturer": "Hiksemi",
+      "properties": {
+        "capacity": {
+          "value": 256,
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-E100N-256G: e100n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-E100N-256G: e100n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-E100N-256G: e100n, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100n.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-E100N-256G: e100n, manufacturer product specification.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 9480,
+      "category_id": 458,
+      "expected_sku": "p1:88948101",
+      "expected_name": "Диск SSD 2.5 SATA 128GB Hiksemi Wave(S), HS-SSD-WAVE(S)-128G",
+      "expected_article": "HS-SSD-WAVE(S)-128G",
+      "manufacturer": "Hiksemi",
+      "properties": {
+        "storage_connection": {
+          "value": "SATA",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-s.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(S)-128G: wave-s, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-s.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(S)-128G: wave-s, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-s.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(S)-128G: wave-s, manufacturer product specification.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 10603,
+      "category_id": 458,
+      "expected_sku": "p1:88910744",
+      "expected_name": "Твердотельный накопитель SSD M.2 256GB Colorful CN600 Pro PCIe NVMe, CN600-256GB-PRO",
+      "expected_article": "CN600-256GB-PRO",
+      "manufacturer": "Colorful",
+      "properties": {
+        "capacity": {
+          "value": 256,
+          "source_url": "https://www.colorful.cn/home/product?id=86&mid=122",
+          "source_kind": "manufacturer_site",
+          "evidence": "CN600-256GB-PRO: colorful, manufacturer product specification.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 11845,
+      "category_id": 458,
+      "expected_sku": "p1:88938714",
+      "expected_name": "Диск SSD 2.5 SATA 1TB Hiksemi E100, HS-SSD-E100-1024G",
+      "expected_article": "HS-SSD-E100-1024G",
+      "manufacturer": "Hiksemi",
+      "properties": {
+        "capacity": {
+          "value": 1024,
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-E100-1024G: e100, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-E100-1024G: e100, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-E100-1024G: e100, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-e100.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-E100-1024G: e100, manufacturer product specification.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 12169,
+      "category_id": 458,
+      "expected_sku": "p1:88948770",
+      "expected_name": "Диск SSD M.2 NVMe 128GB Hiksemi Wave(P), HS-SSD-WAVE(P)-128G",
+      "expected_article": "HS-SSD-WAVE(P)-128G",
+      "manufacturer": "Hiksemi",
+      "properties": {
+        "capacity": {
+          "value": 128,
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-p.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(P)-128G: wave-p, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-p.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(P)-128G: wave-p, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-p.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(P)-128G: wave-p, manufacturer product specification.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "PCIe 3.0 / NVMe",
+          "source_url": "https://www.hiksemitech.com/en/hiksemi/all-products/solid-state-drive/consumer-ssd/hs-ssd-wave-p.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "HS-SSD-WAVE(P)-128G: wave-p, manufacturer product specification.",
+          "expected_before": null
+        }
+      }
+    }
+  ],
+  "conflicts": [],
+  "unresolved_state_guards": []
+}

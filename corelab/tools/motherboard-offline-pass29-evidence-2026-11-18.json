@@ -1,0 +1,476 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1811,
+      "expected_article": "TRX50 AERO D",
+      "expected_name": "Материнская плата Gigabyte TRX50 AERO D",
+      "expected_sku": "p1:88949384",
+      "properties": {
+        "motherboard_socket": {
+          "value": "sTR5",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. socket: sTR5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD TRX50",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. chipset: AMD TRX50."
+        },
+        "motherboard_form_factor": {
+          "value": "E-ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. form_factor: E-ATX."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 1024,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. max_memory_gb: 1024."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. pcie_x16: PCIe 5.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. m2_slots: 4."
+        },
+        "motherboard_sata_ports": {
+          "value": 8,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. sata_ports: 8."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU / M2B_CPU: 2280/22110 PCIe 5.0 x4/x2",
+            "M2C_CPU: 2280/25110 PCIe 5.0 x4/x2",
+            "M2D_CPU: 2280 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. m2_interfaces: ['M2A_CPU / M2B_CPU: 2280/22110 PCIe 5.0 x4/x2', 'M2C_CPU: 2280/25110 PCIe 5.0 x4/x2', 'M2D_CPU: 2280 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "4 x SYS_FAN1~4 4-pin PWM DC 2 A",
+            "4 x SYS_FAN5~8_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '4 x SYS_FAN1~4 4-pin PWM DC 2 A', '4 x SYS_FAN5~8_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_trx50-aero-d_1002_e.pdf?v=8dbff55a82a7774fdb4b2ecf3a37dc16",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TRX50 AERO D, Exact TRX50 AERO D user manual section 2-2 lists 1 TB DDR5 ECC Registered memory, four M.2 slots and eight SATA ports, and component-side connectors sections 3–9 confirm 2 A PWM/DC fan headers. The 8-pin CPU connector minimum remains open. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 2703,
+      "expected_article": "B760 DS3H AX DDR4",
+      "expected_name": "Материнская плата Gigabyte B760 DS3H AX DDR4",
+      "expected_sku": "p1:59705",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B760",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. chipset: Intel B760."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. form_factor: ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. m2_slots: 2."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/22110 PCIe 4.0 x4/x2",
+            "M2P_SB: 2280 PCIe 4.0 x4/x2"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. m2_interfaces: ['M2A_CPU: 2280/22110 PCIe 4.0 x4/x2', 'M2P_SB: 2280 PCIe 4.0 x4/x2']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. cpu_power_connectors: ['1 x 8-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "2 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. lighting_headers: ['2 x 3-pin 5V ARGB', '2 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b760-ds3h-series_1203_e.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B760 DS3H AX DDR4, Exact B760 DS3H AX DDR4 version is listed in family manual. DDR4 memory row, front USB and layout cross-checked with manufacturer model page. SYS_FAN2A/2B share a control group and B lacks tachometer; the fan inventory remains open. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 13802,
+      "expected_article": "B850 EAGLE WIFI6E",
+      "expected_name": "Материнская плата Gigabyte B850 EAGLE WIFI6E",
+      "expected_sku": "p1:88933655",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. socket: AM5."
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. chipset: AMD B850."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. form_factor: ATX."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. max_memory_gb: 256."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)",
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1), PCIe 4.0 x4 (Phoenix 2)."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. m2_slots: 3."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/22110 PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000",
+            "M2B_CPU: 2280/22110 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2",
+            "M2C_SB: 2280/22110 PCIe 4.0 x2"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. m2_interfaces: ['M2A_CPU: 2280/22110 PCIe 5.0 x4/x2 with Ryzen 9000/7000 or PCIe 4.0 x4/x2 with Ryzen 8000', 'M2B_CPU: 2280/22110 PCIe 4.0 x4/x2 except Ryzen 8000 Phoenix 2 at x2', 'M2C_SB: 2280/22110 PCIe 4.0 x2']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x FAN4_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x FAN4_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. lighting_headers: ['3 x 3-pin 5V ARGB', '1 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI6E-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 EAGLE WIFI6E, Exact B850 EAGLE WIFI6E model, GIGABYTE specifications and chapter 2 including confirmed 2 A fans and component-side layout in manufacturer manual https://manuals.plus/m/31baf7f27477f026d0e82be75454c51755fe05ed5cfb03fd4d9ac61fab6db253. Minimum EPS connection is not specified. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 30950,
+      "expected_article": "B660 A MASTER DDR4",
+      "expected_name": "Материнская плата Gigabyte B660 AORUS MASTER DDR4",
+      "expected_sku": "p1:88960083",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel B660",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. chipset: Intel B660."
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. form_factor: ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. memory_slots: 4."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. max_memory_gb: 128."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. m2_slots: 3."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU / M2P_SB: 2260/2280/22110 PCIe 4.0 x4/x2",
+            "M2M_SB: 2260/2280/22110 PCIe 3.0 x4/x2; using it disables the PCIEX4 expansion slot"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. m2_interfaces: ['M2A_CPU / M2P_SB: 2260/2280/22110 PCIe 4.0 x4/x2', 'M2M_SB: 2260/2280/22110 PCIe 3.0 x4/x2; using it disables the PCIEX4 expansion slot']."
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "4 x SYS_FAN1~4 4-pin PWM DC 2 A",
+            "2 x SYS_FAN5~6_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '4 x SYS_FAN1~4 4-pin PWM DC 2 A', '2 x SYS_FAN5~6_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin', '1 x USB Type-C Type-E']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB",
+            "2 x 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. lighting_headers: ['2 x 3-pin 5V ARGB', '2 x 4-pin 12V RGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b660-aorus-master_ddr4_1001_e.pdf?v=50d1e08b1248f19703a1ce886686ab6b",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "B660 A MASTER DDR4, Exact GIGABYTE B660 AORUS MASTER DDR4 manual, board layout, product specifications and internal connector sections 3–9. The manual lists physical 8-pin and 4-pin CPU power sockets without minimum plug configuration. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

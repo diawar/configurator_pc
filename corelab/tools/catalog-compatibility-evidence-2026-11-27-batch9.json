@@ -1,0 +1,128 @@
+{
+  "name": "catalog-compatibility-evidence-2026-11-27-batch9",
+  "organization_id": 1,
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 14903,
+      "name": "Система водяного охлаждения Thermaltake MAGFloe 360 Ultra White, CL-W433-PL12SW-A",
+      "sku": "p1:88943388",
+      "article": "CL-W433-PL12SW-A",
+      "manufacturer": "Thermaltake",
+      "categories": [
+        "Системы водяного / жидкостного охлаждения (СЖО)"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "cooling_lighting_connectors": {
+          "before": null,
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "source_title": "Thermaltake MAGFloe 360 Ultra Snow Edition specifications and wiring",
+          "url": "https://thermaltakeusa.com/products/magfloe-360-ultra-argb-sync-aio-liquid-cooler-snow-edition-cl-w433-pl12sw-a",
+          "evidence": "Exact P/N CL-W433-PL12SW-A. The motherboard-sync section names the 5V addressable header and MSI JRAINBOW. The manufacturer presentation pages 6 and 8 show three SWAFAN EX12 ARGB in one MagForce 2.0 chain with one provided magnetic fan lead (https://asset.conrad.com/media10/add/160267/c1/-/en/003436493DS00/podatkovna-tablica-3436493-thermaltake-magfloe-360-ultra-all-in-one-liquid-cooler-black-cpu-hladnjak-sa-ventilatorom.pdf). The dedicated LCD USB wire is separately documented. The fan-chain board connection is one standard 3-pin 5V ARGB plug.",
+          "source_kind": "manufacturer_site"
+        }
+      }
+    },
+    {
+      "id": 4683,
+      "name": "Система водяного охлаждения ID-Cooling SL360 Black",
+      "sku": "p1:88915657",
+      "article": "SL360",
+      "manufacturer": "ID-Cooling",
+      "categories": [
+        "Системы водяного / жидкостного охлаждения (СЖО)"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "aio_pump_connectors": {
+          "before": null,
+          "value": [
+            "1 x 4-pin PWM 0.36 A",
+            "1 x USB 2.0 9-pin"
+          ],
+          "source_title": "ID-COOLING SPACE first-generation installation guide, PUMP Connection p. 06",
+          "url": "https://static.idcooling.com/resources/link/20240522/SL360%20%26%20240%20XT_8u968r.pdf#page=8",
+          "evidence": "The printed SL-X3B0D19-V2 guide dated 2023-10-19 shows a single 4-pin PWM pump and a separate internal USB 2.0 connector with the 9-pin pattern. The pictured black SL360 review (https://www.enostech.com/id-cooling-sl360-cpu-liquid-cooler-review/) and the black sample at https://i2hard.ru/publications/34061/ confirm exactly those leads. The exact original black SL360 manufacturer specification https://www.idcooling.com/product/detail?id=402 gives pump current 0.36 A max. The separate ARGB entry already covers lighting.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 6692,
+      "name": "Оперативная память DDR3 1333/8Gb AMD Radeon R3 Value, R338G1339U2S-U",
+      "sku": "p1:88946552",
+      "article": "R338G1339U2S-U",
+      "manufacturer": "AMD",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR3",
+          "source_title": "DNS Kazakhstan exact AMD Radeon R3 Value Series specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/399daffeaeb53332/operativnaa-pamat-ddr3-udimm-amd-radeon-r3-value-series-r338g1339u2s-u-8-gb/",
+          "evidence": "Exact AMD part R338G1339U2S-U, single desktop DDR3 UDIMM, 8 GB total, nominal 1333 MT/s. The similarly named SO-DIMM ends in S2S-U and is a different part.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "DNS Kazakhstan exact AMD Radeon R3 Value Series specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/399daffeaeb53332/operativnaa-pamat-ddr3-udimm-amd-radeon-r3-value-series-r338g1339u2s-u-8-gb/",
+          "evidence": "Exact AMD part R338G1339U2S-U, single desktop DDR3 UDIMM, 8 GB total, nominal 1333 MT/s. The similarly named SO-DIMM ends in S2S-U and is a different part.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "DNS Kazakhstan exact AMD Radeon R3 Value Series specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/399daffeaeb53332/operativnaa-pamat-ddr3-udimm-amd-radeon-r3-value-series-r338g1339u2s-u-8-gb/",
+          "evidence": "Exact AMD part R338G1339U2S-U, single desktop DDR3 UDIMM, 8 GB total, nominal 1333 MT/s. The similarly named SO-DIMM ends in S2S-U and is a different part.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 1333,
+          "source_title": "DNS Kazakhstan exact AMD Radeon R3 Value Series specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/399daffeaeb53332/operativnaa-pamat-ddr3-udimm-amd-radeon-r3-value-series-r338g1339u2s-u-8-gb/",
+          "evidence": "Exact AMD part R338G1339U2S-U, single desktop DDR3 UDIMM, 8 GB total, nominal 1333 MT/s. The similarly named SO-DIMM ends in S2S-U and is a different part.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "DNS Kazakhstan exact AMD Radeon R3 Value Series specifications",
+          "url": "https://www.dns-shop.kz/product/characteristics/399daffeaeb53332/operativnaa-pamat-ddr3-udimm-amd-radeon-r3-value-series-r338g1339u2s-u-8-gb/",
+          "evidence": "Exact AMD part R338G1339U2S-U, single desktop DDR3 UDIMM, 8 GB total, nominal 1333 MT/s. The similarly named SO-DIMM ends in S2S-U and is a different part.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 21125,
+      "name": "Корпус GameMax Precision 2 1128-8008R0017 Black",
+      "sku": "p1:88941992",
+      "article": "1128-8008R0017",
+      "manufacturer": "GameMax",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "case_psu_max_length_mm": {
+          "before": null,
+          "value": 180,
+          "source_title": "OVER shop exact GameMax Precision 2 Black specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/70041/",
+          "evidence": "Exact black model 1128-8008R0017 with bottom-mounted ATX PSU. The structured power-supply clearance is 180 mm. Published GameMax case sheet identifies T808 Precision 2 Black, same case dimensions and ATX position (https://gamemaxpc.com/de/list_266/4791.html). It has no numerical PSU limit. This entry uses the explicit 180 mm figure from the exact OVER article, not external chassis dimensions.",
+          "source_kind": "retailer_site"
+        }
+      }
+    }
+  ]
+}

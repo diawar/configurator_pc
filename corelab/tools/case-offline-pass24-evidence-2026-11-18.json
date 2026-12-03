@@ -1,0 +1,506 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 5292,
+      "expected_sku": "p1:88943635",
+      "expected_name": "Корпус Thermaltake S380 TG CA-11K-00M6WN-00 White",
+      "expected_article": "CA-11K-00M6WN-00",
+      "properties": {
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://thermaltakeusa.com/products/s380-tg-argb-snow-mid-tower-chassis-ca-11k-00m6wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11K-00M6WN-00. Exact S380 Snow specification lists 180 mm CPU cooler clearance."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/s380-tg-argb-snow-mid-tower-chassis-ca-11k-00m6wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11K-00M6WN-00. Both ATX and Micro-ATX explicitly listed under Hidden-Connector Motherboard."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 400,
+          "source_url": "https://thermaltakeusa.com/products/s380-tg-argb-snow-mid-tower-chassis-ca-11k-00m6wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": null,
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/kompyuternyy-korpus-thermaltake-s380-tg-white-bez-b-p/",
+            "source_kind": "retailer_site",
+            "value_number": "420.00",
+            "updated_at": "2026-11-18T01:25:41.730358+00:00"
+          },
+          "evidence": "CA-11K-00M6WN-00. Exact Snow manufacturer limit is 400 mm. Replace the previously listed 420 mm.",
+          "reviewed_smaller_clearance": true
+        },
+        "case_preinstalled_fans": {
+          "value": "PSU shroud: SF360 Reverse ARGB PWM, 3 x 120 mm; Rear: 1 x 120 mm SF120 ARGB PWM",
+          "source_url": "https://thermaltakeusa.com/products/s380-tg-argb-snow-mid-tower-chassis-ca-11k-00m6wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11K-00M6WN-00. Exact Snow SKU stock fan and fan-support table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/s380-tg-argb-snow-mid-tower-chassis-ca-11k-00m6wn-00",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11K-00M6WN-00. Exact Snow SKU stock fan and fan-support table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26278,
+      "expected_sku": "p1:88943639",
+      "expected_name": "Корпус Thermaltake View 380 XL WS ARGB CA-11E-00MEWN-WS Matcha Green",
+      "expected_article": "CA-11E-00MEWN-WS",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/view-380-xl-ws-argb-matcha-green-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00MEWN-WS. Exact WS Matcha Green variant. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-xl-ws-argb-matcha-green-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-11E-00MEWN-WS. Exact WS Matcha Green variant. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://thermaltake.com/products/view-380-xl-ws-argb-matcha-green-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/22c783978175d582/pc-case-thermaltake-view-380-xl-ws-ca-11e-00mewn-ws-green/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:45.462551+00:00"
+          },
+          "evidence": "CA-11E-00MEWN-WS. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 26282,
+      "expected_sku": "p1:88943637",
+      "expected_name": "Корпус Thermaltake View 290 CA-11G-00M1WN-00 Black",
+      "expected_article": "CA-11G-00M1WN-00",
+      "properties": {
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M1WN-00. Official View 290 manual specification covers black and Snow."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M1WN-00. Official View 290 manual lists standard and rear-connector board formats."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M1WN-00. View 290 TG ARGB installation and exact variant tables. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M1WN-00. View 290 TG ARGB installation and exact variant tables. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26266,
+      "expected_sku": "p1:88943638",
+      "expected_name": "Корпус Thermaltake View 290 CA-11G-00M6WN-00 White",
+      "expected_article": "CA-11G-00M6WN-00",
+      "properties": {
+        "case_cpu_cooler_max_height_mm": {
+          "value": 180,
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M6WN-00. Official View 290 manual specification covers black and Snow."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M6WN-00. Official View 290 manual lists standard and rear-connector board formats."
+        },
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ARGB Lite Reverse; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M6WN-00. View 290 TG ARGB installation and exact variant tables. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M6WN-00. View 290 TG ARGB installation and exact variant tables. Free areas after subtracting the factory-installed fans."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 450,
+          "source_url": "https://file.thermaltake.com/file/qig/View_290_TG_ARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-11G-00M6WN-00. Official View 290 ARGB Snow specification lists 450 mm."
+        }
+      }
+    },
+    {
+      "product_id": 1901,
+      "expected_sku": "p1:88943214",
+      "expected_name": "Корпус Thermaltake Versa H16 TG ARGB CA-1Y8-00S6WN-01 Snow",
+      "expected_article": "CA-1Y8-00S6WN-01",
+      "properties": {
+        "case_cpu_cooler_max_height_mm": {
+          "value": 175,
+          "source_url": "https://thermaltake.com/products/versa-h16-tg-argb-snow-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y8-00S6WN-01. Exact white ARGB SKU specifications."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 330,
+          "source_url": "https://thermaltake.com/products/versa-h16-tg-argb-snow-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y8-00S6WN-01. Exact white ARGB SKU 330 mm VGA limitation."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/versa-h16-tg-argb-snow-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y8-00S6WN-01. Exact white ARGB board-format row."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 1 x 120 mm ARGB Lite; Rear: 1 x 120 mm ARGB Lite",
+          "source_url": "https://thermaltake.com/products/versa-h16-tg-argb-snow-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y8-00S6WN-01. Exact H16 TG ARGB Snow factory bundle with one front 120mm fan. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Front: 1 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/versa-h16-tg-argb-snow-micro-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y8-00S6WN-01. Exact H16 TG ARGB Snow factory bundle with one front 120mm fan. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9695,
+      "expected_sku": "p1:59871",
+      "expected_name": "Корпус Thermaltake View 200 TG ARGB CA-1X3-00M1WN-00 Black",
+      "expected_article": "CA-1X3-00M1WN-00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/view-200-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X3-00M1WN-00. Exact View 200 black storage table gives three 2.5-inch drives alongside one 3.5-inch drive; the shared location is already recorded."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/view-200-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X3-00M1WN-00. Exact View 200 black motherboard spec."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/view-200-tg-argb-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1X3-00M1WN-00. Exact black View 200 stock bundle. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 13139,
+      "expected_sku": "p1:48727",
+      "expected_name": "Корпус Thermaltake View 31 TG RGB CA-1H8-00M1WN-01 Black",
+      "expected_article": "CA-1H8-00M1WN-01",
+      "properties": {
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-31-tempered-glass-rgb-edition-ca-1h8-00m1wn-01",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1H8-00M1WN-01. Exact RGB Edition board formats."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-31-tempered-glass-rgb-edition-ca-1h8-00m1wn-01",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1H8-00M1WN-01. Exact RGB Edition Power Supply row identifies standard PS2 full-size ATX."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 278,
+          "source_url": "https://thermaltakeusa.com/products/view-31-tempered-glass-rgb-edition-ca-1h8-00m1wn-01",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": null,
+            "value_state": "known",
+            "source_url": "https://shop.kz/offer/kompyuternyy-korpus-thermaltake-view-31-tg-rgb-bez-b-p/",
+            "source_kind": "retailer_site",
+            "value_number": "420.00",
+            "updated_at": "2026-11-18T01:25:42.693557+00:00"
+          },
+          "evidence": "CA-1H8-00M1WN-01. Exact product specifies 278 mm with HDD rack and 420 mm without. Preserve drive capacity and use the confirmed 278 mm with rack.",
+          "reviewed_smaller_clearance": true
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm or 2 x 200 mm"
+          ],
+          "source_url": "https://thermaltakeusa.com/products/view-31-tempered-glass-rgb-edition-ca-1h8-00m1wn-01",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1H8-00M1WN-01. Exact RGB Edition with stock fans. Bottom fans are conditional with PSU or HDD layout. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 6599,
+      "expected_sku": "p1:88907262",
+      "expected_name": "Корпус Thermaltake View 21 TG RGB Plus CA-1I3-00M1WN-05 Black",
+      "expected_article": "CA-1I3-00M1WN-05",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://tw.thermaltake.com/media/productattach/db/support/usermanual/_c92b5866975842e6899a20a97eb2322d.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1I3-00M1WN-05. Exact RGB Plus edition manual specifies Standard PS2 full-size ATX."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://tw.thermaltake.com/media/productattach/db/support/usermanual/_c92b5866975842e6899a20a97eb2322d.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1I3-00M1WN-05. Exact View 21 TG RGB Plus manual. Bottom 120 location reduces maximum PSU clearance so use the unconditional top mount. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 26294,
+      "expected_sku": "p1:88931651",
+      "expected_name": "Корпус Thermaltake CTE E550 TG CA-1Z8-00M6WN-00 Snow",
+      "expected_article": "CA-1Z8-00M6WN-00",
+      "properties": {
+        "case_drive_bays_35": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/cte-e550-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z8-00M6WN-00. Exact Snow specification: three HDD and one SSD or two HDD and two SSD. Existing shared bay count is one."
+        },
+        "case_gpu_max_length_mm": {
+          "value": 415,
+          "source_url": "https://thermaltake.com/products/cte-e550-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z8-00M6WN-00. Exact model table: 415 mm with radiator versus 443.8 mm without; the shorter clearance covers both."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/cte-e550-tg-snow-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Z8-00M6WN-00. Exact standard motherboard format table supports E-ATX to 12 x 10.5 inches. Hidden connector manufacturer families are stated without a format mapping."
+        }
+      }
+    },
+    {
+      "product_id": 26400,
+      "expected_sku": "p1:88931643",
+      "expected_name": "Корпус Thermaltake Ceres 330 TG ARGB CA-1Y2-00MFWN-00 Hydrangea Blue",
+      "expected_article": "CA-1Y2-00MFWN-00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 3,
+          "source_url": "https://thermaltake.com/products/ceres-330-tg-argb-hydrangea-blue-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y2-00MFWN-00. Exact Hydrangea Blue SKU drive table allows up to three 2.5-inch drives."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Mini-ITX",
+            "Micro-ATX",
+            "ATX",
+            "E-ATX"
+          ],
+          "source_url": "https://thermaltake.com/products/ceres-330-tg-argb-hydrangea-blue-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y2-00MFWN-00. Exact standard form factors in the product table. Hidden connector manufacturer families are stated without a format mapping."
+        },
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm CT140 ARGB; Rear: 1 x 140 mm CT140",
+          "source_url": "https://thermaltake.com/products/ceres-330-tg-argb-hydrangea-blue-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y2-00MFWN-00. Exact Hydrangea Blue SKU stock fans occupy front and rear. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://thermaltake.com/products/ceres-330-tg-argb-hydrangea-blue-mid-tower-chassis",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CA-1Y2-00MFWN-00. Exact Hydrangea Blue SKU stock fans occupy front and rear. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3497,
+      "expected_sku": "p1:51435",
+      "expected_name": "Корпус Thermaltake Level 20 MT ARGB CA-1M7-00M1WN-00 Black",
+      "expected_article": "CA-1M7-00M1WN-00",
+      "properties": {
+        "case_drive_bays_25": {
+          "value": 6,
+          "source_url": "https://file.thermaltake.com/file/qig/Level20MTARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1M7-00M1WN-00. Exact Level 20 MT ARGB manual storage table: four dedicated SSD locations and two combo positions."
+        },
+        "case_drive_bays_35": {
+          "value": 2,
+          "source_url": "https://file.thermaltake.com/file/qig/Level20MTARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1M7-00M1WN-00. Exactly two 3.5-inch drive cage positions per model manual."
+        },
+        "case_drive_bays_shared_25_35": {
+          "value": 2,
+          "source_url": "https://file.thermaltake.com/file/qig/Level20MTARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1M7-00M1WN-00. Both drive cage positions accept either form factor."
+        },
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/Level20MTARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1M7-00M1WN-00. Exact official manual lists Standard PS2 full-size ATX."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://file.thermaltake.com/file/qig/Level20MTARGB_Manual.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "CA-1M7-00M1WN-00. Exact Level 20 MT ARGB. Record the top mounts to preserve side and shroud storage positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

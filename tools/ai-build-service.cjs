@@ -1,0 +1,531 @@
+'use strict';
+const crypto=require('node:crypto');
+const {createAiCatalogSession}=require('./ai-catalog-session.cjs');
+const {createAiBuildPlanner,compositionKey}=require('./ai-build-planner.cjs');
+const {createPlannerProvider}=require('./ai-planner-provider.cjs');
+const {createExactBuildValidator}=require('./exact-build-validator.cjs');
+const {validatePartPreferences,resolvePartChange,partChangeErrorPayload}=require('./part-preferences.cjs');
+const {buildAdvantages,memoryTradeoff}=require('./build-advantages.cjs');
+const {buildGameBenchmark}=require('./performance-evidence.cjs');
+const {partKey,offerComparison}=require('./customer-offer-comparison.cjs');
+const {isUrgent, prioritizesLocalStock, scopeData, planUrgent, planEarliestBuild, withQuantityOffers, offerForQuantity, urgencyDetails}=require('./urgent-build.cjs');
+const {withCaseMenus,quoteWithCase,findQuotedComposition,caseAppearance}=require('./case-quote-options.cjs');
+const {findDeadlineBuild,validDeliveryDate}=require('./delivery-deadline.cjs');
+const {catalogBuildOptions,verifiedGamingDetails}=require('./catalog-build-options.cjs');
+const {isIntercityDelivery}=require('./organization-logistics.cjs');
+
+async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
+  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false}={}){
+  const buildStarted=performance.now();
+  const fixedComposition=checkoutOnly||confirmedOnly;
+  if(!body||typeof body.city!=='string'||!body.city.trim()||
+    !Number.isSafeInteger(body.budget)||body.budget<1||
+    !['AMD','Intel','На усмотрение специалиста'].includes(body.cpu)||
+    !['Для офиса','Для игр','Для работы и творчества'].includes(body.purpose))
+    return {status:400,payload:{error:'invalid_build_request'}};
+  let preferences;
+  try{preferences=validatePartPreferences(body.partPreferences);}catch{return {status:400,payload:{error:'invalid_build_request'}};}
+  if(!Number.isSafeInteger(organizationId)||organizationId<1||
+    checkoutOnly&&!body.pickupBranch||
+    fixedComposition&&(!Array.isArray(body.proposalParts)||!initialData))
+    return {status:400,payload:{error:'invalid_build_request'}};
+  let data=initialData??await loadData();
+  if(restoreOffers?.length){
+    const restored=[],caseContexts=[];
+    for(const saved of restoreOffers){
+      const parts=saved.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
+      const quote=await calculateAiBuildResponse({...body,changeRequest:null,proposalParts:parts,
+        ...(saved.urgency?.branchCode?{pickupBranch:saved.urgency.branchCode}:{})},{
+        organizationId,initialData:data,loadData:async()=>data,signal,referenceBuild:saved,includeCaseOptions:false,
+        onCaseContext:context=>caseContexts.push(context)
+      });
+      if(quote.status!==200)return quote;
+      const fresh=quote.payload.build;
+      if(fresh.total!==saved.total||(saved.sameDayAssembly&&fresh.readyDate!==saved.readyDate)||partKey(fresh.parts)!==partKey(saved.parts)||
+        !require('node:util').isDeepStrictEqual(fresh.warnings||[],saved.warnings||[])||
+        saved.parts.some(p=>fresh.parts.find(q=>q.skuOver===p.skuOver)?.name!==p.name))
+        return {status:422,payload:{error:'needs_review'}};
+      restored.push({...fresh,choiceExplanation:saved.choiceExplanation,customerTradeoff:saved.customerTradeoff,
+        ...(saved.choiceSummary?{choiceSummary:saved.choiceSummary}:{}),
+        ...(saved.catalogFallback?{catalogFallback:true,catalogTradeoff:saved.catalogTradeoff}:{}),
+        createdAt:saved.createdAt,expiresAt:saved.expiresAt});
+    }
+    const [main,...variants]=withCaseMenus(restored,caseContexts);
+    return {status:200,payload:{partPreferences:preferences,build:{...main,variants,buildEngine:main.catalogFallback?'validated':'ai'}}};
+  }
+  const branches=data.getBranches(body.city);
+  const referenceOffers=referenceBuild?[referenceBuild,...(referenceBuild.variants||[])]:[];
+  const referenceQuote=findQuotedComposition(referenceOffers,body.proposalParts)?.quote;
+  const editedComposition=manualEdit||referenceQuote?.manualEdit===true;
+  if(editedComposition)data=withQuantityOffers(data);
+  const deadline=body.deliveryDeadline;
+  if(deadline!==undefined&&(!validDeliveryDate(deadline)||body.proposalParts))
+    return {status:400,payload:{error:'invalid_delivery_date'}};
+  const replacementPreview=body.previewReplacement===true&&typeof body.changeRequest==='string'&&!body.proposalParts;
+  const preview=replacementPreview||Boolean(deadline);
+  const selected=referenceBuild?.createdAt===body.variantQuoteDate&&referenceOffers[body.selectedVariant];
+  let original=selected&&quoteWithCase(selected,body.caseSku);
+  if(preview&&(!original||!(Date.parse(original.expiresAt)>Date.now())))
+    return {status:409,payload:{error:'replacement_source_expired'}};
+  const branchCode=body.pickupBranch||(localCpuReplacement?body.replacementSourceBranch:null)||original?.pickupBranch?.code||original?.urgency?.branchCode||original?.caseAppearance?.branchCode||
+    referenceQuote?.urgency?.branchCode||referenceQuote?.deliveryPriority?.branchCode||referenceQuote?.caseAppearance?.branchCode;
+  let branch=branchCode?branches.find(b=>b.code===branchCode):branches[0];
+  if(!branch)return {status:422,payload:{error:'invalid_build_request'}};
+  const budgetError=require('./pc-builder.cjs').gamingBudgetError(body,data);
+  if(budgetError)return {status:422,payload:budgetError};
+  if(localCpuReplacement){
+    const source=body.replacementSourceParts;
+    const rows=data.getBuildCandidates(body.city,branch.code);
+    const bySku=new Map(rows.map(row=>[row.skuOver,row]));
+    if(!Array.isArray(source)||!source.length||source.length>32||
+      new Set(source.map(part=>part?.skuOver)).size!==source.length||
+      source.some(part=>!bySku.has(part?.skuOver)||!Number.isSafeInteger(part.quantity)||part.quantity<1||part.quantity>32))
+      return {status:422,payload:{error:'faster_cpu_baseline_unknown'}};
+    original={parts:source.map(({skuOver,quantity})=>({skuOver,quantity,category:bySku.get(skuOver).category}))};
+    if(!original.parts.some(part=>part.category==='Процессоры'))
+      return {status:422,payload:{error:'faster_cpu_baseline_unknown'}};
+  }
+  if(body.changeRequest){
+    if(referenceBuild&&referenceBuild.createdAt===body.variantQuoteDate){
+      const selected=referenceOffers[body.selectedVariant]||referenceBuild;
+      referenceBuild=quoteWithCase(selected,body.caseSku)||selected;
+    }
+    try{preferences=resolvePartChange(body.changeRequest,data.getBuildCandidates(body.city,branch.code),preferences,localCpuReplacement?original:referenceBuild);}
+    catch(error){return {status:422,payload:partChangeErrorPayload(error)};}
+  }
+  const request={city:body.city,purpose:body.purpose,budget:body.budget,budgetPolicy:'budget_target',
+    cpu:editedComposition?'На усмотрение специалиста':body.cpu,
+    ...(editedComposition?{manualEdit:true}:{}),
+    tasks:body.tasks||'',graphicsPreference:body.graphicsPreference||null,partPreferences:preferences,
+    ...(body.buildEngine==='local'?{buildEngine:'local',budgetPayment:body.budgetPayment,minimizeOfficeCaseCost:true}:{}),
+    assemblyCapabilities:{biosUpdate:process.env.BUILDER_BIOS_UPDATE_AVAILABLE!=='false'}};
+  if(!body.proposalParts&&!preview&&!localCpuReplacement){request.variantCount=3;request.coolingReserve=true;}
+  if(body.buildEngine!=='local'&&referenceQuote?.caseAppearance?.verifiedSwap)request.coolingReserve=true;
+  if(!editedComposition&&preferences.colorPreference)request.requiredWhiteCategories=require('./build-color.cjs').colorCategories(preferences);
+  if(body.purpose==='Для игр')request.requirements={minMemoryGB:16,minSsdGB:1000};
+  const urgent=Boolean(deadline)||isUrgent(body,preferences);
+  const prioritizeLocal=Boolean(deadline)||prioritizesLocalStock(body,preferences);
+  if(prioritizeLocal)request.partPreferences={...preferences,urgent};
+  const budgetLimit=Math.min(request.budget,preferences.maxTotal||Infinity);
+  const priorUrgent=original||referenceQuote;
+  let urgencyPlan=prioritizeLocal&&priorUrgent?.urgency?{mode:priorUrgent.urgency.withinBudgetSearch===false?'unresolved':priorUrgent.urgency.mode,
+    readyBy:priorUrgent.readyDate,expedited:urgent,sameDay:priorUrgent.sameDayAssembly===true,branch}:null;
+  let searchData=scopeData(data,urgencyPlan);
+  const selectReplacement=(scope,localData)=>require('./quote-replacement.cjs').selectQuoteReplacement({quote:original,message:body.changeRequest,
+    rows:localData.getBuildCandidates(body.city,scope.pickupBranch),scope,localData,
+    baselineRows:data.getBuildCandidates(body.city,scope.pickupBranch),previousPreferences:body.partPreferences,signal});
+  const keepSsdSelection=sku=>{
+    if(sku)request.partPreferences={...request.partPreferences,skus:{...request.partPreferences.skus,'Твердотельные диски (SSD)':sku}};
+  };
+  if(deadline){
+    onProgress({type:'progress',phase:'delivery_deadline'});
+    urgencyPlan=findDeadlineBuild({data,organizationId,request,deadline,signal,selectReplacement:body.changeRequest?selectReplacement:null});
+    if(!urgencyPlan)return {status:422,payload:{error:'delivery_deadline_no_build'}};
+    keepSsdSelection(urgencyPlan.ssdSku);
+    branch=urgencyPlan.branch;
+    searchData=scopeData(data,urgencyPlan);
+  }
+  if(preview&&prioritizeLocal)request.deliveryPriority={localOnly:urgencyPlan?.mode==='local'||preferences.localStock===true,readyBy:urgencyPlan?.readyBy??null};
+  if(prioritizeLocal&&!body.proposalParts&&!preview&&!localCpuReplacement){
+    onProgress({type:'progress',phase:'inventory'});
+    urgencyPlan=planUrgent({data,request,branches:body.pickupBranch?[branch]:branches,
+      search(localData,target){
+        const scope={organizationId,city:body.city,pickupBranch:target.code,request};
+        const candidate=require('./pc-builder.cjs').buildPc({...request,budget:budgetLimit,localData,pickupBranch:target.code});
+        if(candidate.ok&&!candidate.build.overBudget){
+          const validator=createExactBuildValidator({...scope,localData});
+          const parts=candidate.build.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
+          const checked=validator.validate({snapshotId:validator.snapshotId,parts});
+          if(checked.ok)return {options:[{id:'urgent1',parts,total:checked.total,warnings:checked.warnings,source:'urgent_catalogue'}]};
+        }
+        try{
+          const cat=createAiCatalogSession({...scope,localData});
+          const starts=require('./hybrid/prepare.cjs').prepare({cat,localData,scope});
+          if(!starts.minimum&&starts.options.length)return starts;
+        }catch(error){if(!/minimum not verified|unproven office minimum/.test(error.message))throw error;}
+        return null;
+      }});
+    branch=urgencyPlan.branch;
+    searchData=scopeData(data,urgencyPlan);
+    request.deliveryPriority={localOnly:urgencyPlan.mode==='local',readyBy:urgencyPlan.readyBy??null};
+  }
+  let earliestPlan=null;
+  if(!prioritizeLocal&&referenceQuote?.deliveryPriority){
+    earliestPlan={earliest:true,mode:'transfer',branch,readyBy:referenceQuote.pickupOptions?.find(option=>option.code===branch.code)?.readyDate||
+      referenceQuote.deliveryPriority.readyBy};
+  }else if(!prioritizeLocal&&!body.proposalParts){
+    earliestPlan=planEarliestBuild({data,request,branches:body.pickupBranch?[branch]:branches,search(scoped,plan){
+      signal?.throwIfAborted();
+      const scope={organizationId,city:body.city,pickupBranch:plan.branch.code,request,localData:scoped};
+      if(preview||localCpuReplacement){
+        const replacement=selectReplacement(scope,scoped);
+        return replacement.parts&&replacement.readyDate<=plan.readyBy?replacement:null;
+      }
+      const result=require('./pc-builder.cjs').buildPc({...request,localData:scoped,pickupBranch:plan.branch.code});
+      if(!result.ok||result.build.overBudget)return null;
+      const validator=createExactBuildValidator(scope);
+      const parts=result.build.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
+      const verified=validator.validate({snapshotId:validator.snapshotId,parts});
+      return verified.ok&&verified.schedule.readyDate<=plan.readyBy?{total:verified.total,parts,warnings:verified.warnings}:null;
+    }});
+  }
+  if(earliestPlan){
+    branch=earliestPlan.branch;
+    searchData=scopeData(data,earliestPlan);
+    request.deliveryPriority={localOnly:false,readyBy:earliestPlan.readyBy};
+  }
+  const deliveryPlan=urgencyPlan||earliestPlan;
+  const deliveryPriority=earliestPlan?{branchCode:branch.code,readyBy:earliestPlan.readyBy}:null;
+  const scope={organizationId,city:body.city,pickupBranch:branch.code,request};
+  let proposal,decisionReport=null,coolingReviewContext=null,catalogFallback=false,cpuUpgrade,caseConflict=false;
+  let catalogSeeds=[];
+  const blockedCatalogSelections=new Set();
+  if(localCpuReplacement){
+    const replacement=earliestPlan?.seed||selectReplacement(scope,searchData);
+    if(replacement.error)return {status:422,payload:replacement};
+    proposal=replacement.parts;
+  }
+  else if(body.proposalParts){proposal=body.proposalParts;}
+  else if(deadline){
+    proposal=urgencyPlan.parts;
+    cpuUpgrade=urgencyPlan.cpuUpgrade;
+    caseConflict=urgencyPlan.caseConflict===true;
+  }
+  else if(replacementPreview){
+    const replacement=earliestPlan?.seed||selectReplacement(scope,searchData);
+    if(replacement.error)return {status:422,payload:replacement};
+    proposal=replacement.parts;
+    cpuUpgrade=replacement.cpuUpgrade;
+    caseConflict=replacement.caseConflict===true;
+    keepSsdSelection(replacement.ssdSku);
+  }
+  else{
+    let catalog;
+    try{catalog=createAiCatalogSession({...scope,localData:searchData});}
+    catch{return {status:400,payload:{error:'invalid_build_request'}};}
+    // Initial catalog commands stay fast; comparing whole allocations uses the
+    // fast OpenAI mode; the independent auditor retains full reasoning.
+    const makeJournal=steps=>onCheckpoint&&require('./build-step-journal.cjs').createStepJournal(catalog.snapshotId,steps,onCheckpoint,stages);
+    const catalogOnly=body.catalogOnly===true;
+    const provider=catalogOnly?null:providerFactory({organizationId,runId,structuredCommands:true,reasoningMode:'review',serverFacts:true,openaiEffort:'low'});
+    const decisionAuditor=catalogOnly?null:providerFactory({organizationId,runId,decisionAuditMode:true});
+    let hybridStart=urgencyPlan?.seed??null;
+    let usingRepairStart=false;
+    if(initialRepair?.options?.length){
+      const view=initialRepair.minimum?catalog.forMinimumEstimate():catalog;
+      const options=initialRepair.options.flatMap(o=>{
+        const check=view.validate({snapshotId:view.snapshotId,parts:o.parts});
+        return check.ok?[{...o,total:check.total,warnings:check.warnings}]:[];
+      });
+      if(options.length){
+        hybridStart={...initialRepair,options};
+        usingRepairStart=true;
+      }
+    }
+    if(hybrid&&!hybridStart){
+      signal?.throwIfAborted();onProgress({type:'progress',phase:'inventory'});
+      const started=performance.now();
+      // This transient cache belongs to one running job. Even on a hit the
+      // worker loads current stock and the planner validates its chosen parts.
+      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v10',catalog.snapshotId,branches,
+        require('./performance-evidence.cjs').getBenchmarkData(),require('./game-context.cjs').getPopularGames(),
+        new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Almaty'})])).digest('hex');
+      stages.reusedStart=preparedStart?.key===key;
+      try{
+        if(stages.reusedStart)hybridStart=structuredClone(preparedStart.start);
+        else{
+          hybridStart=require('./hybrid/prepare.cjs').prepare({cat:catalog,localData:searchData,scope});
+        }
+      }catch(error){
+        // Bounded research is not proof of infeasibility. Keep the original open search.
+        if(!/minimum not verified|unproven office minimum/.test(error.message))throw error;
+        hybridStart={options:[],fallback:'minimum_unproven'};
+      }finally{stages.prepareMs=performance.now()-started;}
+      if(!stages.reusedStart&&onPreparedStart)onPreparedStart({key,start:structuredClone(hybridStart)});
+    }
+    if(hybrid&&earliestPlan?.seed){
+      const witness=earliestPlan.seed;
+      const options=hybridStart?.minimum?[]:hybridStart?.options||[];
+      if(!options.some(option=>compositionKey(option.parts)===compositionKey(witness.parts))){
+        hybridStart={options:[...options.slice(0,9),{...witness,id:'ready1',source:'earliest_delivery'}]};
+      }
+    }
+    const expanded=new Map();
+    const findBudgetOptions=base=>{
+      if(!hybrid||base.total>=budgetLimit*.95)return [];
+      const key=JSON.stringify(base.parts.map(p=>[p.skuOver,p.quantity||1]).sort());
+      if(!expanded.has(key))expanded.set(key,require('./budget-alternatives.cjs').expandBudgetOptions(
+        catalog,searchData.getBuildCandidates(body.city,branch.code),base,budgetLimit));
+      return expanded.get(key);
+    };
+    const catalogueSeed=usingRepairStart?null:hybridStart;
+    // Bound AI review of a first delivery estimate when the catalogue already
+    // has complete candidates. Fresh prices and fit are still checked below.
+    const useReviewDeadline=body.queuePolicy!=='ai_required'&&!catalogOnly&&isIntercityDelivery(body)&&!referenceBuild&&!body.changeRequest&&catalogueSeed?.options?.length;
+    const reviewDeadline=useReviewDeadline?AbortSignal.timeout(Math.max(1,Math.ceil(intercityReviewBudgetMs-(performance.now()-buildStarted)))):null;
+    const reviewSignal=reviewDeadline&&signal?AbortSignal.any([signal,reviewDeadline]):reviewDeadline||signal;
+    if(hybrid&&body.continueBudgetReview===true&&referenceBuild&&!hybridStart?.minimum){
+      const parts=referenceBuild.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
+      const check=catalog.validate({snapshotId:catalog.snapshotId,parts});
+      if(check.ok){
+        const options=hybridStart?.options||[];
+        const key=items=>JSON.stringify(items.map(p=>[p.skuOver,p.quantity||1]).sort());
+        const targeted=findBudgetOptions({parts,total:check.total});
+        hybridStart={...hybridStart,options:[...targeted,{id:'priorQuote',parts,total:check.total,warnings:check.warnings,source:'earlier_ai_quote'},...options.filter(o=>key(o.parts)!==key(parts))]};
+      }
+    }
+    const runPlanner=(start,journal)=>createAiBuildPlanner({catalog,hybridStart:start,findBudgetOptions,timeoutMs:510000,maxCalls:10,maxAuditCalls:5,maxInputChars:400000,reviewFirstBuild:true,requireQualityEvidence:true,serverFacts:true,precomputeResearch:true,
+      decisionAuditor:journal?journal.wrap('audit',decisionAuditor):decisionAuditor,disputesOnly,provider:journal?journal.wrap('selection',provider):provider,onProgress});
+    let journal=catalogOnly?null:makeJournal(checkpoint);
+    let result=catalogOnly?{code:'catalog_requested',providerError:'ai_daily_limit'}:
+      await runPlanner(hybridStart,journal).run({requestId:crypto.randomUUID(),signal:reviewSignal});
+    if(result.repairStart&&!reviewDeadline?.aborted){
+      onProgress({type:'progress',phase:'review_recovery'});
+      const before=result;
+      if(hybridStart?.options?.length&&!before.minimumEstimate){
+        const keys=new Set(before.repairStart.options.map(o=>JSON.stringify(o.parts.map(p=>[p.skuOver,p.quantity||1]).sort())));
+        const near=[...hybridStart.options].sort((a,b)=>b.total-a.total).slice(0,2);
+        const original=hybridStart.options.find(o=>o.source==='earlier_ai_quote');
+        if(original)near.push(original);
+        for(const [i,o] of near.entries()){
+          const key=JSON.stringify(o.parts.map(p=>[p.skuOver,p.quantity||1]).sort());
+          if(!keys.has(key)){before.repairStart.options.push({...o,id:'budgetPrior'+i});keys.add(key);}
+          else if(o===original)before.repairStart.options.find(p=>JSON.stringify(p.parts.map(q=>[q.skuOver,q.quantity||1]).sort())===key).source='earlier_ai_quote';
+        }
+      }
+      onRepair?.(before.repairStart);
+      journal=makeJournal([]);
+      result=await runPlanner(before.repairStart,journal).run({requestId:crypto.randomUUID(),signal:reviewSignal});
+      result={...result,calls:before.calls+result.calls,proposals:before.proposals+result.proposals,
+        elapsedMs:before.elapsedMs+result.elapsedMs,trace:[...before.trace,{action:'continue_from_rejected_review'},...result.trace],
+        timings:[...before.timings,...result.timings]};
+    }
+    signal?.throwIfAborted();
+    if(result.repairStart)onRepair?.(result.repairStart);
+    if(result.minimumEstimate)scope.minimumEstimate=true;
+    onDiagnostic({code:result.code,calls:result.calls,proposals:result.proposals,minimumEstimate:result.minimumEstimate,
+      trace:result.trace,lastAuditFindings:result.lastAuditFindings,timings:result.timings,elapsedMs:result.elapsedMs,providerError:result.providerError,failureLocation:result.failureLocation,contextUsage:result.contextUsage,qualityReviewComplete:result.qualityReviewComplete,
+      qualityReviewDecision:result.qualityReviewDecision,decisionReport:result.decisionReport});
+    // Catalog estimates use deterministic candidates during a quota pause or
+    // when the delivery review runs out of time.
+    let selection=result.ok&&(result.decisionReport?.audit?.accepted===true||result.decisionReport?.programCheck?.status==='clear')?result.validation:null;
+    if(!selection&&body.queuePolicy==='ai_required'){
+      const error=result.providerError||result.trace?.at(-1)?.error;
+      if(['ai_http_402','ai_quota_exceeded'].includes(error))return {status:402,payload:{error:'ai_funds_exhausted'}};
+      if(['ai_not_configured','ai_http_401','ai_http_403','ai_http_409'].includes(error))return {status:503,payload:{error:'ai_provider_unavailable'}};
+      if(['ai_daily_limit','ai_cooldown','ai_http_429','ai_rate_limited'].includes(error))
+        return {status:429,payload:{error:'ai_temporarily_limited',retryAfterMs:error==='ai_daily_limit'?300000:30000}};
+      if(['ai_http_502','ai_http_503','ai_http_504','ai_transport_interrupted'].includes(error))
+        return {status:503,payload:{error:'ai_provider_retry',retryAfterMs:15000}};
+      if(reviewDeadline?.aborted)return {status:503,payload:{error:'build_temporarily_unavailable'}};
+    }
+    if(!selection&&body.queuePolicy!=='ai_required'&&(reviewDeadline?.aborted||['ai_daily_limit','ai_cooldown'].includes(result.providerError||result.trace?.at(-1)?.error))){
+      catalogFallback=true;
+      for(const value of result.blockedSelections||[])blockedCatalogSelections.add(value);
+      onProgress({type:'progress',phase:'catalog_fallback',catalogFallback:true});
+      const options=(catalogueSeed?.options||[]).filter(option=>!blockedCatalogSelections.has(compositionKey(option.parts)));
+      catalogSeeds=options;
+      const validate=(view,parts)=>view.validate({snapshotId:view.snapshotId,parts});
+      for(const option of options){
+        const checked=validate(catalog,option.parts);
+        if(checked.ok){selection=checked;break;}
+      }
+      if(!selection&&catalogueSeed?.minimum?.parts&&!blockedCatalogSelections.has(compositionKey(catalogueSeed.minimum.parts))){
+        const minimum=catalog.forMinimumEstimate();
+        const checked=validate(minimum,catalogueSeed.minimum.parts);
+        if(checked.ok)selection=checked;
+      }
+      if(!selection){
+        const local=require('./pc-builder.cjs').buildPc({...request,localData:searchData,pickupBranch:branch.code,signal});
+        const checked=local.ok&&!local.build.overBudget&&!blockedCatalogSelections.has(compositionKey(local.build.parts))&&
+          validate(catalog,local.build.parts.map(({skuOver,quantity})=>({skuOver,quantity})));
+        if(checked?.ok)selection=checked;
+      }
+      if(!selection)return {status:422,payload:{error:'catalog_fallback_no_build',catalogFallback:true}};
+      scope.minimumEstimate=selection.total>budgetLimit;
+    }
+    if(!selection&&result.providerError==='ai_http_422')
+      return {status:503,payload:{error:'ai_review_request_failed'}};
+    if(!selection&&onCheckpoint&&['ai_not_configured','ai_http_401','ai_http_402','ai_http_403','ai_http_409','ai_http_429'].includes(result.providerError))
+      return {status:503,payload:{error:'build_waiting_for_service'}};
+    if(!selection&&(result.code==='timeout'||['ai_http_502','ai_http_503','ai_http_504','ai_transport_interrupted'].includes(result.providerError)))return {status:503,payload:{error:'build_temporarily_unavailable'}};
+    if(!selection&&result.providerError==='ai_response_lost')return {status:503,payload:{error:'ai_response_lost'}};
+    if(!selection&&result.trace?.at(-1)?.action==='decision_audit'&&['ai_output_limit','ai_audit_text_incomplete'].includes(result.trace.at(-1).error))
+      return {status:503,payload:{error:'ai_audit_incomplete',reasons:['Аудитор не завершил ответ. Ваши пожелания сохранены.']}};
+    if(!selection&&result.trace?.at(-1)?.action==='decision_audit'&&result.trace.at(-1).error==='ai_context_limit')
+      return {status:503,payload:{error:'ai_audit_context_unavailable',reasons:['Объём данных для независимой проверки превысил лимит. Ваши пожелания сохранены.']}};
+    if(!selection&&['ai_context_limit','context_limit'].includes(result.providerError||result.code))return {status:503,payload:{error:'ai_catalog_context_unavailable',reasons:['Техническая ошибка обработки каталога. Ваши пожелания сохранены; менять бюджет или задачи не требуется.']}};
+    if(!selection&&['call_limit','no_progress'].includes(result.code)&&result.lastAuditFindings?.length)return {status:422,payload:{error:'ai_quality_unresolved',
+      reasons:['В этот раз не удалось подготовить предложение. Ваши условия сохранены.']}};
+    if(!selection)return {status:422,payload:{error:'ai_build_unavailable',
+      reasons:['Не удалось получить проверенную сборку. Попробуйте уточнить условия подбора.']}};
+    proposal=selection.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
+    decisionReport=catalogFallback?null:result.decisionReport;
+    if(hybrid&&disputesOnly&&decisionReport?.audit?.accepted&&!scope.minimumEstimate)
+      coolingReviewContext={journal,decisionAuditor,calls:result.calls,reviewSignal};
+  }
+  signal?.throwIfAborted();
+  // A successful AI proposal is not a quote until checked against a fresh feed.
+  onProgress({type:'progress',phase:'verifying',...(catalogFallback?{catalogFallback:true}:{})});
+  if(!fixedComposition){
+    data=await loadData();
+    if(editedComposition)data=withQuantityOffers(data);
+  }
+  searchData=scopeData(data,deliveryPlan);
+  const validators=new Map();
+  const check=(code,candidate=proposal)=>{
+    const start=performance.now();
+    try{
+      if(!validators.has(code))validators.set(code,createExactBuildValidator({...scope,pickupBranch:code,localData:searchData}));
+      const validator=validators.get(code);
+      return validator.validate({snapshotId:validator.snapshotId,parts:candidate});
+    }finally{stages.finalValidationMs=(stages.finalValidationMs||0)+performance.now()-start;}
+  };
+  const verified=check(branch.code);
+  if(!verified.ok||((deadline||earliestPlan)&&verified.schedule.readyDate>deliveryPlan.readyBy))return {status:422,payload:{error:deadline?'delivery_deadline_changed':preview?'replacement_quote_changed':catalogFallback?'catalog_fallback_no_build':'needs_review',
+    ...(catalogFallback?{catalogFallback:true}:{}),
+    ...(manualEdit?{compatibilityIssues:[...verified.violations.map(issue=>({...issue,kind:'violation'})),...verified.unknowns]}:{}),
+    reasons:['Состав не прошёл повторную проверку актуальных характеристик, цен или наличия. Требуется новый подбор.']}};
+  if(decisionReport){
+    const comparisonStarted=performance.now();
+    const {validateBuildDecision,decisionSignature}=require('./ai-build-decision.cjs');
+    const fresh=createAiCatalogSession({...scope,localData:searchData});
+    const skus=[...new Set([...proposal,...decisionReport.comparisons.flatMap(c=>c.parts),...(decisionReport.auditBaseline?.parts||[])].map(p=>p.skuOver))],cards=[];
+    for(let i=0;i<skus.length;i+=8)cards.push(...fresh.details({skus:skus.slice(i,i+8)}).items);
+    const freshBaseline=decisionReport.auditBaseline?fresh.validate({snapshotId:fresh.snapshotId,
+      parts:decisionReport.auditBaseline.parts.map(({skuOver,quantity})=>({skuOver,quantity}))}):{parts:proposal,total:verified.total};
+    const checked=validateBuildDecision({catalog:fresh,requiredReviewCount:decisionReport.comparisons.length,baseline:freshBaseline,selectedParts:proposal,cards,serverFacts:decisionReport.evidenceSource==='server-recorded-differences',
+      review:{summary:decisionReport.summary,limitations:decisionReport.limitations,comparisons:decisionReport.comparisons.map(c=>({
+        parts:c.parts,reason:c.reason,evidence:c.evidence.map(({selectedSku,alternativeSku,field})=>({selectedSku,alternativeSku,field}))}))}});
+    stages.finalValidationMs=(stages.finalValidationMs||0)+performance.now()-comparisonStarted;
+    if(!checked.ok||decisionSignature(checked.report)!==decisionSignature(decisionReport))
+      return {status:422,payload:{error:'needs_review',reasons:['Условия сравнения изменились во время подбора. Нужно обновить предложение.']}};
+  }
+  // Retain prose only for the identical server-owned confirmed quote, never a
+  // different build whose merits could have changed. Fresh AI prose needs audit.
+  const matchingQuote=referenceQuote?.total===verified.total?referenceQuote:null;
+  const urgency=prioritizeLocal?urgencyDetails(data,body.city,branch,verified.parts,urgencyPlan||matchingQuote?.urgency||{mode:'unresolved'}):undefined;
+  let choiceExplanation=matchingQuote?.comparisonVersion===1?matchingQuote.choiceExplanation:null;
+  const amendedSummary=decisionReport?.audit?.accepted?decisionReport.audit.approvedNarrative?.summary:undefined;
+  const choiceSummary=amendedSummary||(matchingQuote?.choiceSummary&&partKey(verified.parts)===partKey(matchingQuote.parts)
+    ?matchingQuote.choiceSummary:undefined);
+  const createdAt=new Date().toISOString();
+  const rows=data.getBuildCandidates(body.city,branch.code);
+  const verifiedRows=deliveryPlan?new Map(searchData.getBuildCandidates(body.city,branch.code).map(row=>[row.skuOver,row])):null;
+  const parts=verified.parts.map(part=>{
+    const row=rows.find(r=>r.skuOver===part.skuOver);
+    const shipment=offerForQuantity(verifiedRows?.get(part.skuOver),part.quantity);
+    return {...part,...(prioritizeLocal&&shipment?{inCity:shipment.local===true}:{}),productUrl:row?.product.productUrl||null};
+  });
+  const variants=[],variantCaseContexts=[],comparisons=[];
+  if(request.variantCount>1&&decisionReport?.audit?.accepted&&!scope.minimumEstimate){
+    const measurements=verifiedRows??new Map(rows.map(row=>[row.skuOver,row]));
+    const seen=new Set([partKey(verified.parts)]);
+    for(const id of [...(decisionReport.audit.customerOffers||[]),...(decisionReport.audit.customerReserves||[])]){
+      const issue=decisionReport.programCheck?.issues.find(row=>row.id===id);
+      if(!issue)continue;
+      const verdict=decisionReport.audit.verdicts?.[issue.id];
+      const candidate=decisionReport.comparisons[issue.index];
+      if(!candidate||verdict?.verdict!=='justified'||!verdict.mainPriority||!verdict.alternativePriority)continue;
+      const validated=candidate.validation;
+      if(!validated.ok||validated.total>budgetLimit||seen.has(partKey(validated.parts)))continue;
+      let caseContext;
+      const quote=await calculateAiBuildResponse({...body,proposalParts:candidate.parts,changeRequest:null,...(deliveryPlan?{pickupBranch:branch.code,partPreferences:request.partPreferences}:{})},
+        {organizationId,initialData:earliestPlan?searchData:data,loadData:async()=>deliveryPlan?searchData:data,signal,includeCaseOptions:false,
+          onCaseContext:context=>{caseContext=context;}});
+      if(quote.status!==200||partKey(quote.payload.build.parts)!==partKey(validated.parts))continue;
+      const copy=offerComparison(verified,quote.payload.build,decisionReport,candidate,verdict,variants.length+2);
+      if(!copy)continue;
+      const value=verdict.workloadValue?.trim();
+      const explanation=value&&value.toLowerCase()!=='null'?value:verdict.reason.trim();
+      const facts=verifiedGamingDetails(verified,quote.payload.build.parts,measurements,request);
+      const benefit=[explanation,...facts].filter(Boolean).join(' ');
+      comparisons.push(copy.main+' '+benefit);
+      seen.add(partKey(validated.parts));
+      variants.push({...quote.payload.build,...(deliveryPriority?{deliveryPriority}:{}),comparisonVersion:1,customerTradeoff:benefit,choiceExplanation:copy.other+' '+benefit});
+      variantCaseContexts.push(caseContext);
+      if(variants.length>=request.variantCount-1)break;
+    }
+  }
+  if(comparisons.length)choiceExplanation=comparisons.join('\n');
+  const coolingNotes=[];
+  if(coolingReviewContext&&!coolingReviewContext.reviewSignal?.aborted){
+    const start=performance.now();
+    const {journal,decisionAuditor,calls}=coolingReviewContext;
+    const wrap=(stage,phase,step,provider)=>{
+      const invoke=journal?journal.wrap(stage,provider):provider;
+      return args=>{onProgress({type:'progress',phase,step});return invoke(args);};
+    };
+    try{
+      const catalog=createAiCatalogSession({...scope,localData:searchData});
+      const selection=args=>providerFactory({organizationId,runId,comparisonMode:true})(args);
+      const result=await require('./cooling-offer-review.cjs').reviewOfferCooling({catalog,offers:[verified,...variants],ceiling:budgetLimit,
+        select:wrap('cooling_selection','comparison',calls+1,selection),
+        audit:wrap('cooling_audit','audit',calls+2,decisionAuditor),signal:coolingReviewContext.reviewSignal});
+      onCoolingDiagnostic(result);
+      for(const entry of result.approved){
+        const recommendations=entry.index===0?coolingNotes:(variants[entry.index-1].coolingRecommendations??=[]);
+        const cost=entry.delta===0?'без изменения цены':(entry.delta>0?'доплата ':'экономия ')+Math.abs(entry.delta).toLocaleString('ru-RU')+' ₸';
+        const changes=entry.added.map(p=>p.name).join(', ');
+        recommendations.push('Альтернатива охлаждения: '+changes+' — '+cost+'. '+entry.reason);
+      }
+    }catch(error){
+      signal?.throwIfAborted();
+      // A failed add-on review cannot invalidate the already audited offer.
+      onCoolingDiagnostic({status:'unavailable',code:error.message});
+    }finally{stages.coolingReviewMs=performance.now()-start;}
+  }
+  const pickupOptions=[];
+  for(const target of checkoutOnly?[branch]:data.getBranches(body.city)){
+    const report=target.code===branch.code?verified:check(target.code);
+    if(report.ok&&(!(deadline||earliestPlan)||report.schedule.readyDate<=deliveryPlan.readyBy))pickupOptions.push({code:target.code,name:target.name,city:target.city,address:target.address,
+      total:report.total,...report.schedule,
+      maxTransferBusinessDays:Math.max(...report.parts.map(p=>p.transferBusinessDays))});
+  }
+  const casePart=parts.find(p=>p.category==='Корпуса');
+  const enclosure=caseAppearance(rows.find(row=>row.skuOver===casePart?.skuOver));
+  const gameBenchmark=checkoutOnly?null:buildGameBenchmark(parts,rows,request);
+  const paymentPricing=data.getPaymentPricing?.();
+  const build={city:body.city,purpose:body.purpose,...(paymentPricing?{paymentPricing}:{}),...(request.budgetPayment==='full'?{budgetPayment:'full'}:{}),
+    tasks:request.tasks,budget:request.budget,effectiveBudget:budgetLimit,total:verified.total,overBudget:verified.total>budgetLimit,parts,
+    ...(verified.bios?{bios:verified.bios}:{}),
+    warnings:[...(verified.warnings||[]),...(scope.minimumEstimate&&verified.total>budgetLimit?[`Для минимального подходящего варианта не хватает ${verified.total-budgetLimit} ₸ относительно запрошенного лимита. Расчёт требует увеличения бюджета.`]:[])],
+    ...(scope.minimumEstimate?{minimumEstimate:true,budgetDeficit:Math.max(0,verified.total-budgetLimit)}:{}),advantages:checkoutOnly?[]:buildAdvantages(parts,rows,request),...(choiceExplanation?{choiceExplanation}:{}),...(choiceSummary?{choiceSummary}:{}),rulesVersion:data.getRulesVersion(),
+    memoryTradeoff:fixedComposition?(confirmedOnly?matchingQuote?.memoryTradeoff??null:null):memoryTradeoff(parts,verifiedRows?[...verifiedRows.values()]:rows,
+      candidate=>check(branch.code,candidate),verified.warnings,verified.schedule?.readyDate),
+    comparisonVersion:1,...verified.schedule,maxTransferBusinessDays:Math.max(...parts.map(p=>p.transferBusinessDays)),
+    ...(gameBenchmark?{gameBenchmark}:{}),
+    createdAt,expiresAt:new Date(Date.parse(createdAt)+86400000).toISOString(),priceValidDays:1,
+    assemblyFree:true,pickupOptions,...(deliveryPriority?{deliveryPriority}:{}),...(urgent?{urgent:true}:{}),...(urgency?{urgency}:{}),...(deadline&&body.buildEngine==='local'?{deliveryDeadline:deadline}:referenceQuote?.deliveryDeadline?{deliveryDeadline:referenceQuote.deliveryDeadline}:{}),pickupBranch:body.pickupBranch?pickupOptions.find(b=>b.code===branch.code):null,
+    ...(coolingNotes.length?{coolingRecommendations:coolingNotes}:{}),
+    ...(enclosure?{caseAppearance:{...enclosure,branchCode:branch.code,
+      ...(referenceQuote?.caseAppearance?.verifiedSwap?{verifiedSwap:true}:{})}}:{}),
+    ...(variants.length?{variants}:{}),...(catalogFallback||body.buildEngine==='local'?{catalogFallback:true}:{}),
+    ...(editedComposition?{manualEdit:true}:{}),buildEngine:body.proposalParts||catalogFallback||localCpuReplacement?'validated':'ai'};
+  const caseContext={scope:{...scope,request:{...request,coolingReserve:true}},data,searchData,branch,urgencyPlan};
+  onCaseContext?.(caseContext);
+  if(catalogFallback&&request.variantCount>1&&!scope.minimumEstimate){
+    const checkCatalogOption=(code,parts)=>blockedCatalogSelections.has(compositionKey(parts))?{ok:false}:check(code,parts);
+    const catalogVariants=catalogBuildOptions(build,{data,searchData,branch,organizationId,request,seeds:catalogSeeds,check:checkCatalogOption,urgencyPlan,signal});
+    if(catalogVariants.length){
+      build.variants=catalogVariants;
+      variants.push(...catalogVariants);
+      variantCaseContexts.push(...catalogVariants.map(()=>caseContext));
+    }
+  }
+  if(preview){
+    const changed=(from,to)=>from.filter(part=>!to.some(other=>part.skuOver===other.skuOver&&part.quantity===other.quantity))
+      .map(({name,quantity})=>({name,quantity}));
+    return {status:200,payload:{partPreferences:request.partPreferences,build:{...build,buildEngine:'validated'},
+      replacement:{previousTotal:original.total,previousReadyDate:original.readyDate,
+        ...(cpuUpgrade?{cpuUpgrade}:{}),
+        ...(caseConflict?{caseConflict:true}:{}),
+        ...(deadline?{deliveryDeadline:deadline}:{}),
+        removed:changed(original.parts,build.parts),added:changed(build.parts,original.parts)}}};
+  }
+  if(!includeCaseOptions)return {status:200,payload:{partPreferences:request.partPreferences,build}};
+  const [main,...alternatives]=withCaseMenus([build,...variants],[caseContext,...variantCaseContexts]);
+  return {status:200,payload:{partPreferences:request.partPreferences,
+    build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
+}
+module.exports={calculateAiBuildResponse};

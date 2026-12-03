@@ -1,0 +1,216 @@
+{
+  "organization_id": 1,
+  "group": "ssd",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 1708,
+      "category_id": 458,
+      "expected_sku": "p1:88914801",
+      "expected_name": "Твердотельный накопитель SSD M.2 250GB Transcend 245S PCIe 4.0 NVMe, TS250GMTE245S",
+      "expected_article": "TS250GMTE245S",
+      "manufacturer": "Transcend",
+      "properties": {
+        "storage_connection": {
+          "value": "M.2",
+          "source_url": "https://www.transcend-info.com/Support/No-1310",
+          "source_kind": "manufacturer_site",
+          "evidence": "Твердотельный накопитель SSD M.2 250GB Transcend 245S PCIe 4.0 NVMe, TS250GMTE245S. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 5142,
+      "category_id": 458,
+      "expected_sku": "p1:88938818",
+      "expected_name": "Диск SSD 2.5 SATA 1.92TB Solidigm D3-S4620, SSDSC2KG019TZ1Z",
+      "expected_article": "SSDSC2KG019TZ1Z",
+      "manufacturer": "Solidigm",
+      "properties": {
+        "capacity": {
+          "value": 1920,
+          "source_url": "https://www.solidigm.com/products/data-center/d3/s4620.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD 2.5 SATA 1.92TB Solidigm D3-S4620, SSDSC2KG019TZ1Z. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_url": "https://www.solidigm.com/products/data-center/d3/s4620.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD 2.5 SATA 1.92TB Solidigm D3-S4620, SSDSC2KG019TZ1Z. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_url": "https://www.solidigm.com/products/data-center/d3/s4620.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD 2.5 SATA 1.92TB Solidigm D3-S4620, SSDSC2KG019TZ1Z. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://www.solidigm.com/products/data-center/d3/s4620.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD 2.5 SATA 1.92TB Solidigm D3-S4620, SSDSC2KG019TZ1Z. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 8132,
+      "category_id": 458,
+      "expected_sku": "p1:88945422",
+      "expected_name": "Диск SSD 2.5 SATA 2TB Samsung 870 EVO, MZ-77E2T0B/EU",
+      "expected_article": "MZ-77E2T0B/EU",
+      "manufacturer": "Samsung",
+      "properties": {
+        "capacity": {
+          "value": 2000,
+          "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Диск SSD 2.5 SATA 2TB Samsung 870 EVO, MZ-77E2T0B/EU. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Диск SSD 2.5 SATA 2TB Samsung 870 EVO, MZ-77E2T0B/EU. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Диск SSD 2.5 SATA 2TB Samsung 870 EVO, MZ-77E2T0B/EU. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Диск SSD 2.5 SATA 2TB Samsung 870 EVO, MZ-77E2T0B/EU. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 11748,
+      "category_id": 458,
+      "expected_sku": "p1:88938819",
+      "expected_name": "Диск SSD 2.5 SATA 480GB Solidigm D3-S4620, SSDSC2KG480GZ1Z",
+      "expected_article": "SSDSC2KG480GZ1Z",
+      "manufacturer": "Solidigm",
+      "properties": {
+        "capacity": {
+          "value": 480,
+          "source_url": "https://www.solidigm.com/products/data-center/d3/s4620.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD 2.5 SATA 480GB Solidigm D3-S4620, SSDSC2KG480GZ1Z. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_url": "https://www.solidigm.com/products/data-center/d3/s4620.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD 2.5 SATA 480GB Solidigm D3-S4620, SSDSC2KG480GZ1Z. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_url": "https://www.solidigm.com/products/data-center/d3/s4620.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD 2.5 SATA 480GB Solidigm D3-S4620, SSDSC2KG480GZ1Z. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://www.solidigm.com/products/data-center/d3/s4620.html",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD 2.5 SATA 480GB Solidigm D3-S4620, SSDSC2KG480GZ1Z. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 19634,
+      "category_id": 458,
+      "expected_sku": "p1:88923643",
+      "expected_name": "Твердотельный накопитель SSD 2.5 3.84TB Exascend SE4 Enterprise SATA, EXSE4A3840GB",
+      "expected_article": "EXSE4A3840GB",
+      "manufacturer": "Exascend",
+      "properties": {
+        "capacity": {
+          "value": 3840,
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-se4-series-datasheet-v7-1.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Твердотельный накопитель SSD 2.5 3.84TB Exascend SE4 Enterprise SATA, EXSE4A3840GB. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-se4-series-datasheet-v7-1.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Твердотельный накопитель SSD 2.5 3.84TB Exascend SE4 Enterprise SATA, EXSE4A3840GB. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-se4-series-datasheet-v7-1.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Твердотельный накопитель SSD 2.5 3.84TB Exascend SE4 Enterprise SATA, EXSE4A3840GB. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-se4-series-datasheet-v7-1.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Твердотельный накопитель SSD 2.5 3.84TB Exascend SE4 Enterprise SATA, EXSE4A3840GB. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 19932,
+      "category_id": 458,
+      "expected_sku": "p1:88934223",
+      "expected_name": "Диск SSD M.2 NVMe 1TB MSI SPATIUM M470 PRO, S78-440L0J0-P83",
+      "expected_article": "S78-440L0J0-P83",
+      "manufacturer": "MSI",
+      "properties": {
+        "capacity": {
+          "value": 1000,
+          "source_url": "https://www.msi.com/Storage/SPATIUM-M470-PRO-PCIe-4.0-NVMe-M.2/Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD M.2 NVMe 1TB MSI SPATIUM M470 PRO, S78-440L0J0-P83. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_url": "https://www.msi.com/Storage/SPATIUM-M470-PRO-PCIe-4.0-NVMe-M.2/Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD M.2 NVMe 1TB MSI SPATIUM M470 PRO, S78-440L0J0-P83. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_url": "https://www.msi.com/Storage/SPATIUM-M470-PRO-PCIe-4.0-NVMe-M.2/Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD M.2 NVMe 1TB MSI SPATIUM M470 PRO, S78-440L0J0-P83. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "PCIe 4.0 x4 / NVMe",
+          "source_url": "https://www.msi.com/Storage/SPATIUM-M470-PRO-PCIe-4.0-NVMe-M.2/Specification",
+          "source_kind": "manufacturer_site",
+          "evidence": "Диск SSD M.2 NVMe 1TB MSI SPATIUM M470 PRO, S78-440L0J0-P83. Manufacturer specification for matching model and capacity.",
+          "expected_before": null
+        }
+      }
+    }
+  ],
+  "conflicts": [],
+  "unresolved_state_guards": []
+}

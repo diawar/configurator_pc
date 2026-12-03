@@ -1,0 +1,250 @@
+{
+  "organization_id": 1,
+  "reviewed_at": "2026-11-17",
+  "api_calls": 0,
+  "method": "Public CPU specifications, no paid APIs. Retailer evidence manually reviewed: source_kind manual preserves existing approved-retailer domain policy without changing it. BOX/OEM packaging does not change controller capacity for the same exact CPU model. System-specific capacities excluded.",
+  "products": [
+    {
+      "product_id": 2417,
+      "expected_sku": "p1:49929",
+      "expected_name": "Процессор AMD Ryzen 7 PRO 4750G 3.6 GHz OEM",
+      "expected_article": "Ryzen 7 PRO 4750G OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 128,
+          "expected_before": null,
+          "source_url": "https://www.ark-pc.co.jp/i/10240177/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "ARK: CPU specification lists maximum 128 GB (32 GB x 4)."
+        }
+      }
+    },
+    {
+      "product_id": 2476,
+      "expected_sku": "p1:48450",
+      "expected_name": "Процессор AMD Athlon 3000G 3.5 GHz OEM",
+      "expected_article": "Athlon 3000G OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 64,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/c04fd8bf09a03332/cpu-amd-athlon-3000g-oem/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "DNS: exact OEM YD3000C6M2OFH; Max RAM Memory Support 64 GB."
+        }
+      }
+    },
+    {
+      "product_id": 2584,
+      "expected_sku": "p1:88946329",
+      "expected_name": "Процессор AMD Ryzen 5 Pro 5655G OEM",
+      "expected_article": "Ryzen 5 Pro 5655G OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 128,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/4278a38f2ed7d582/cpu-amd-ryzen-5-pro-5655g-oem/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "DNS: exact OEM 100-000001513, CPU maximum RAM 128 GB."
+        }
+      }
+    },
+    {
+      "product_id": 5782,
+      "expected_sku": "p1:53867",
+      "expected_name": "Процессор AMD Ryzen 7 5700G 3.8 GHz OEM",
+      "expected_article": "Ryzen 7 5700G OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 128,
+          "expected_before": null,
+          "source_url": "https://www.microcenter.com/product/674507/amd-ryzen-7-5700g-cezanne-38ghz-8-core-am4-boxed-processor-wraith-stealth-cooler-included",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "Micro Center: CPU Memory Specifications, maximum 128 GB. Corroborated by DNS 5700G."
+        }
+      }
+    },
+    {
+      "product_id": 5916,
+      "expected_sku": "p1:88932753",
+      "expected_name": "Процессор AMD Ryzen 7 5700 3.7 GHz OEM",
+      "expected_article": "Ryzen 7 5700 OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 128,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/8bfb162c9696bc51/cpu-amd-ryzen-7-5700-box/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "DNS: Ryzen 7 5700 (not X/G), CPU maximum RAM 128 GB. Corroborated by VBShop 100-100000743BOX."
+        }
+      }
+    },
+    {
+      "product_id": 12529,
+      "expected_sku": "p1:88945617",
+      "expected_name": "Процессор AMD Ryzen Threadripper 7960X 4.2 GHz OEM",
+      "expected_article": "Ryzen Threadripper 7960X OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 1024,
+          "expected_before": null,
+          "source_url": "https://www.amd.com/en/newsroom/press-releases/2023-10-19-amd-introduces-new-amd-ryzen-threadripper-7000-ser.html",
+          "source_kind": "manufacturer_site",
+          "source_type": "manufacturer",
+          "evidence": "AMD explicitly lists this Threadripper 7000 model and TRX50 platform support up to 1 TB DDR5 RDIMM; 1 TB converted to 1024 GB."
+        }
+      }
+    },
+    {
+      "product_id": 14692,
+      "expected_sku": "p1:88945616",
+      "expected_name": "Процессор AMD Ryzen Threadripper 7980X 3.2 GHz OEM",
+      "expected_article": "Ryzen Threadripper 7980X OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 1024,
+          "expected_before": null,
+          "source_url": "https://www.amd.com/en/newsroom/press-releases/2023-10-19-amd-introduces-new-amd-ryzen-threadripper-7000-ser.html",
+          "source_kind": "manufacturer_site",
+          "source_type": "manufacturer",
+          "evidence": "AMD explicitly lists this Threadripper 7000 model and TRX50 platform support up to 1 TB DDR5 RDIMM; 1 TB converted to 1024 GB."
+        }
+      }
+    },
+    {
+      "product_id": 15099,
+      "expected_sku": "p1:47442",
+      "expected_name": "Процессор AMD Ryzen 3 3200G 3.6 GHz OEM",
+      "expected_article": "Ryzen 3 3200G OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 64,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/588277aa3347ed20/cpu-amd-ryzen-3-3200g-oem/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "DNS: exact OEM YD3200C5M4MFH, CPU maximum RAM 64 GB."
+        }
+      }
+    },
+    {
+      "product_id": 16769,
+      "expected_sku": "p1:46719",
+      "expected_name": "Процессор AMD Athlon 200GE 3.2 GHz OEM",
+      "expected_article": "Athlon 200GE OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 64,
+          "expected_before": null,
+          "source_url": "https://www.ark-pc.co.jp/i/10240145/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "ARK CPU specification for Athlon 200GE YD200GC6FBBOX explicitly lists maximum 64 GB."
+        }
+      }
+    },
+    {
+      "product_id": 18901,
+      "expected_sku": "p1:88945595",
+      "expected_name": "Процессор AMD Ryzen 5 PRO 5650GE 3.4 GHz OEM",
+      "expected_article": "Ryzen 5 PRO 5650GE OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 128,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/13bc7f1915efed20/cpu-amd-ryzen-5-pro-5650ge-oem/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "DNS: exact OEM 100-000000258, CPU maximum RAM 128 GB."
+        }
+      }
+    },
+    {
+      "product_id": 23091,
+      "expected_sku": "p1:88949555",
+      "expected_name": "Процессор AMD Ryzen Threadripper PRO 9995WX 2.5 GHz OEM",
+      "expected_article": "Ryzen Threadripper PRO 9995WX OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 2048,
+          "expected_before": null,
+          "source_url": "https://www.amd.com/en/blogs/2025/amd-introduces-new-zen-5-based-ryzen-threadripper-pro.html",
+          "source_kind": "manufacturer_site",
+          "source_type": "manufacturer",
+          "evidence": "AMD lists 9995WX and WRX90/PRO 9000 WX support up to 2 TB. 2 TB converted to 2048 GB; TRX50 lowers capacity to 1 TB. Motherboard limits remain independent."
+        }
+      }
+    },
+    {
+      "product_id": 23316,
+      "expected_sku": "p1:88938878",
+      "expected_name": "Процессор AMD Ryzen Threadripper 7970X 4.0 GHz OEM",
+      "expected_article": "Ryzen Threadripper 7970X OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 1024,
+          "expected_before": null,
+          "source_url": "https://www.amd.com/en/newsroom/press-releases/2023-10-19-amd-introduces-new-amd-ryzen-threadripper-7000-ser.html",
+          "source_kind": "manufacturer_site",
+          "source_type": "manufacturer",
+          "evidence": "AMD explicitly lists this Threadripper 7000 model and TRX50 platform support up to 1 TB DDR5 RDIMM; 1 TB converted to 1024 GB."
+        }
+      }
+    },
+    {
+      "product_id": 25400,
+      "expected_sku": "p1:51145",
+      "expected_name": "Процессор AMD Ryzen 5 5600X 3.7 GHz OEM",
+      "expected_article": "Ryzen 5 5600X OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 128,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/af47cb6a0967ed20/cpu-amd-ryzen-5-5600x-box/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "DNS: Ryzen 5 5600X 100-100000065BOX, CPU maximum RAM 128 GB."
+        }
+      }
+    },
+    {
+      "product_id": 25401,
+      "expected_sku": "p1:51144",
+      "expected_name": "Процессор AMD Ryzen 9 3900X 3.8 GHz OEM",
+      "expected_article": "Ryzen 9 3900X OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 128,
+          "expected_before": null,
+          "source_url": "https://www.microcenter.com/product/608316/amd-ryzen-9-3900x-38ghz-12-core-am4-boxed-processor-with-wraith-prism-cooler/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "Micro Center CPU Memory Specifications explicitly lists maximum memory 128 GB for Ryzen 9 3900X."
+        }
+      }
+    },
+    {
+      "product_id": 6060,
+      "expected_sku": "p1:88929799",
+      "expected_name": "Процессор AMD Athlon PRO 300GE 3.4 GHz OEM",
+      "expected_article": "Athlon Pro 300GE OEM",
+      "properties": {
+        "max_memory_gb": {
+          "value": 128,
+          "expected_before": null,
+          "source_url": "https://dns-shop.ge/en/product/1394529e33d8ed20/cpu-amd-athlon-pro-300ge-oem/",
+          "source_kind": "manual",
+          "source_type": "retailer_reviewed_offline",
+          "evidence": "DNS exact Athlon PRO 300GE OEM YD300BC6M2OFH CPU specification and description state 128 GB. User explicitly instructed to trust DNS after disclosure of secondary-source 64 GB conflict.",
+          "conflict": "Secondary references report 64 GB; accepted DNS 128 GB by explicit user instruction."
+        }
+      }
+    }
+  ],
+  "unresolved": []
+}

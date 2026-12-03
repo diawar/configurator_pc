@@ -1,0 +1,55 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 20771,
+      "expected_article": "B760 GAMING X GEN5",
+      "expected_name": "Материнская плата Gigabyte B760 GAMING X GEN5",
+      "expected_sku": "p1:88940749",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B760-GAMING-X-GEN5/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760 GAMING X GEN5, GIGABYTE B760 GAMING X GEN5 component-side internal connectors verified in Chapter 1-1, exact board diagram included in the manufacturer manual archived at https://device.report/m/7c7d9267c501d3ae0d9447d0c53a2210299a67346baf8cdb4a94414aff9b3a0b. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 22085,
+      "expected_article": "B760M DS3H GEN5",
+      "expected_name": "Материнская плата Gigabyte B760M DS3H GEN5",
+      "expected_sku": "p1:88938167",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/B760M-DS3H-GEN5/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760M DS3H GEN5, Chapter 1-1 of GIGABYTE manual for DDR5 B760M DS3H GEN5 shows ATX, F_PANEL and other internal connectors on the component side. Manual also identifies separate WIFI6E variant. Archived at https://device.report/m/42d0f8a77c55b29a3fc91292d6e12f38c6c101c311b85c6ad0d5bc374d499e4e. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 22594,
+      "expected_article": "B760M DS3H AX DDR4",
+      "expected_name": "Материнская плата Gigabyte B760M DS3H AX DDR4",
+      "expected_sku": "p1:88951043",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B760M-DS3H-AX-DDR4-rev-1x/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B760M DS3H AX DDR4, Exact B760M DS3H AX DDR4 manual sections 3–4 confirm one CPU_FAN and three SYS_FAN headers, voltage and PWM speed control and 2 A per header. Manufacturer manual archived at https://manuals.plus/m/ff8f06d2e96296c26ee50dec71136f24518d12cb54aea341d81604bbda0d3755_optim.pdf. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A']."
+        }
+      }
+    }
+  ]
+}

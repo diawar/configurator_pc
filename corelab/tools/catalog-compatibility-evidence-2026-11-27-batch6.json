@@ -1,0 +1,1517 @@
+{
+  "name": "catalog-compatibility-evidence-2026-11-27-batch6",
+  "organization_id": 1,
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 26089,
+      "name": "Оперативная память для ноутбука DDR4 3200/16Gb AGI SO-DIMM, AGI320016SD138",
+      "sku": "p1:88942346",
+      "article": "AGI320016SD138",
+      "manufacturer": "AGI",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "AGI DDR4 3200 SO-DIMM datasheet v1.3",
+          "url": "https://agi-gear.com/wp-content/uploads/2023/11/Datasheet-AGI_DRAM-Module_DDR4-3200MHz_-SODIMM_v1.3.pdf",
+          "evidence": "Ordering information names AGI320016SD138 at 16 GB with EAN 4718009611504. The sheet covers individual DDR4-3200 SO-DIMM modules.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "AGI DDR4 3200 SO-DIMM datasheet v1.3",
+          "url": "https://agi-gear.com/wp-content/uploads/2023/11/Datasheet-AGI_DRAM-Module_DDR4-3200MHz_-SODIMM_v1.3.pdf",
+          "evidence": "Ordering information names AGI320016SD138 at 16 GB with EAN 4718009611504. The sheet covers individual DDR4-3200 SO-DIMM modules.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "AGI DDR4 3200 SO-DIMM datasheet v1.3",
+          "url": "https://agi-gear.com/wp-content/uploads/2023/11/Datasheet-AGI_DRAM-Module_DDR4-3200MHz_-SODIMM_v1.3.pdf",
+          "evidence": "Ordering information names AGI320016SD138 at 16 GB with EAN 4718009611504. The sheet covers individual DDR4-3200 SO-DIMM modules.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "AGI DDR4 3200 SO-DIMM datasheet v1.3",
+          "url": "https://agi-gear.com/wp-content/uploads/2023/11/Datasheet-AGI_DRAM-Module_DDR4-3200MHz_-SODIMM_v1.3.pdf",
+          "evidence": "Ordering information names AGI320016SD138 at 16 GB with EAN 4718009611504. The sheet covers individual DDR4-3200 SO-DIMM modules.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 1360,
+      "name": "Оперативная память для ноутбука DDR3 1600/8Gb Netac Basic SO-DIMM, NTBSD3N16SP-08",
+      "sku": "p1:88949229",
+      "article": "NTBSD3N16SP-08",
+      "manufacturer": "Netac",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR3L",
+          "source_title": "Netac NTBSD3N16SP-08 module datasheet",
+          "url": "https://docs.rs-online.com/6912/A700000011102304.pdf",
+          "evidence": "The title explicitly identifies NTBSD3N16SP-08, 8 GB PC3L-12800 and 204-pin SO-DIMM; Features confirms 1600 MT/s and 1.35 V, and the dimension drawing shows a single module. The D4 in the description is inconsistent with the title and pin count.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Netac NTBSD3N16SP-08 module datasheet",
+          "url": "https://docs.rs-online.com/6912/A700000011102304.pdf",
+          "evidence": "The title explicitly identifies NTBSD3N16SP-08, 8 GB PC3L-12800 and 204-pin SO-DIMM; Features confirms 1600 MT/s and 1.35 V, and the dimension drawing shows a single module. The D4 in the description is inconsistent with the title and pin count.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "Netac NTBSD3N16SP-08 module datasheet",
+          "url": "https://docs.rs-online.com/6912/A700000011102304.pdf",
+          "evidence": "The title explicitly identifies NTBSD3N16SP-08, 8 GB PC3L-12800 and 204-pin SO-DIMM; Features confirms 1600 MT/s and 1.35 V, and the dimension drawing shows a single module. The D4 in the description is inconsistent with the title and pin count.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 1600,
+          "source_title": "Netac NTBSD3N16SP-08 module datasheet",
+          "url": "https://docs.rs-online.com/6912/A700000011102304.pdf",
+          "evidence": "The title explicitly identifies NTBSD3N16SP-08, 8 GB PC3L-12800 and 204-pin SO-DIMM; Features confirms 1600 MT/s and 1.35 V, and the dimension drawing shows a single module. The D4 in the description is inconsistent with the title and pin count.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Netac NTBSD3N16SP-08 module datasheet",
+          "url": "https://docs.rs-online.com/6912/A700000011102304.pdf",
+          "evidence": "The title explicitly identifies NTBSD3N16SP-08, 8 GB PC3L-12800 and 204-pin SO-DIMM; Features confirms 1600 MT/s and 1.35 V, and the dimension drawing shows a single module. The D4 in the description is inconsistent with the title and pin count.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 15919,
+      "name": "Корпус Apex APEX-T05 400W Black",
+      "sku": "p1:47897",
+      "article": "APEX-T05",
+      "manufacturer": "Apex",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/28046/",
+          "evidence": "APEX-T05. Exact structured table lists Micro-ATX and Mini-ITX, GPU clearance 250 mm, cooler height 140 mm and one internal 3.5-inch bay.",
+          "source_kind": "retailer_site"
+        },
+        "case_gpu_max_length_mm": {
+          "before": null,
+          "value": 250,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/28046/",
+          "evidence": "APEX-T05. Exact structured table lists Micro-ATX and Mini-ITX, GPU clearance 250 mm, cooler height 140 mm and one internal 3.5-inch bay.",
+          "source_kind": "retailer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 140,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/28046/",
+          "evidence": "APEX-T05. Exact structured table lists Micro-ATX and Mini-ITX, GPU clearance 250 mm, cooler height 140 mm and one internal 3.5-inch bay.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/28046/",
+          "evidence": "APEX-T05. Exact structured table lists Micro-ATX and Mini-ITX, GPU clearance 250 mm, cooler height 140 mm and one internal 3.5-inch bay.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20971,
+      "name": "Корпус 39SPC-05 420W Black",
+      "sku": "p1:88925070",
+      "article": "39SPC-05",
+      "manufacturer": "No name",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/52669/",
+          "evidence": "39SPC-05, 420 W bundle. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 380 mm, cooler height 140 mm and two 3.5-inch bays. Front I/O has two USB 2.0 ports and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_gpu_max_length_mm": {
+          "before": null,
+          "value": 380,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/52669/",
+          "evidence": "39SPC-05, 420 W bundle. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 380 mm, cooler height 140 mm and two 3.5-inch bays. Front I/O has two USB 2.0 ports and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 140,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/52669/",
+          "evidence": "39SPC-05, 420 W bundle. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 380 mm, cooler height 140 mm and two 3.5-inch bays. Front I/O has two USB 2.0 ports and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/52669/",
+          "evidence": "39SPC-05, 420 W bundle. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 380 mm, cooler height 140 mm and two 3.5-inch bays. Front I/O has two USB 2.0 ports and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_front_usb_headers": {
+          "before": null,
+          "value": [
+            "2 x USB 2.0",
+            "1 x USB 3.0 Type-A"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/52669/",
+          "evidence": "39SPC-05, 420 W bundle. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 380 mm, cooler height 140 mm and two 3.5-inch bays. Front I/O has two USB 2.0 ports and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 18996,
+      "name": "Корпус Nomad Babylon NMD-BABYLON Black",
+      "sku": "p1:56357",
+      "article": "NMD-BABYLON",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23642/",
+          "evidence": "NMD-BABYLON. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 330 mm, cooler height 160 mm, ATX PSU, two internal bays of each size, and front two USB 2.0 and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_gpu_max_length_mm": {
+          "before": null,
+          "value": 330,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23642/",
+          "evidence": "NMD-BABYLON. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 330 mm, cooler height 160 mm, ATX PSU, two internal bays of each size, and front two USB 2.0 and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 160,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23642/",
+          "evidence": "NMD-BABYLON. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 330 mm, cooler height 160 mm, ATX PSU, two internal bays of each size, and front two USB 2.0 and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_psu_form_factor": {
+          "before": null,
+          "value": [
+            "ATX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23642/",
+          "evidence": "NMD-BABYLON. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 330 mm, cooler height 160 mm, ATX PSU, two internal bays of each size, and front two USB 2.0 and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23642/",
+          "evidence": "NMD-BABYLON. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 330 mm, cooler height 160 mm, ATX PSU, two internal bays of each size, and front two USB 2.0 and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23642/",
+          "evidence": "NMD-BABYLON. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 330 mm, cooler height 160 mm, ATX PSU, two internal bays of each size, and front two USB 2.0 and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        },
+        "case_front_usb_headers": {
+          "before": null,
+          "value": [
+            "2 x USB 2.0",
+            "1 x USB 3.0 Type-A"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23642/",
+          "evidence": "NMD-BABYLON. Exact structured table lists ATX, Micro-ATX and Mini-ITX, GPU clearance 330 mm, cooler height 160 mm, ATX PSU, two internal bays of each size, and front two USB 2.0 and one USB 3.x Type-A.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 18997,
+      "name": "Корпус Nomad Cassiopeia NMD-CASSIOPEIA Black",
+      "sku": "p1:56358",
+      "article": "NMD-CASSIOPEIA",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 140,
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23622/",
+          "evidence": "NMD-CASSIOPEIA. Exact structured table lists CPU cooler clearance 140 mm and ATX power supply format. Fan positions and occupied mounts require a separate check.",
+          "source_kind": "retailer_site"
+        },
+        "case_psu_form_factor": {
+          "before": null,
+          "value": [
+            "ATX"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23622/",
+          "evidence": "NMD-CASSIOPEIA. Exact structured table lists CPU cooler clearance 140 mm and ATX power supply format. Fan positions and occupied mounts require a separate check.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 9671,
+      "name": "Корпус Apex APEX-V05 RGB 400W Black",
+      "sku": "p1:47899",
+      "article": "APEX-V05",
+      "manufacturer": "Apex",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "case_front_usb_headers": {
+          "before": null,
+          "value": [
+            "1 x USB 2.0",
+            "1 x USB 3.0 Type-A"
+          ],
+          "source_title": "OVER shop exact structured case specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23684/",
+          "evidence": "APEX-V05. Structured table separately lists one USB 2.0 port and one USB 3.x Type-A port on the front panel. Fan totals disagree in the same table and are excluded.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 10048,
+      "name": "Оперативная память DDR5 4800/8Gb Geil Pristine V, GN58GB4800C40S",
+      "sku": "p1:88947225",
+      "article": "GN58GB4800C40S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59848/",
+          "evidence": "Оперативная память DDR5 4800/8Gb Geil Pristine V, GN58GB4800C40S. Exact article and brand match. Structured table lists DIMM, DDR5, 4800 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59848/",
+          "evidence": "Оперативная память DDR5 4800/8Gb Geil Pristine V, GN58GB4800C40S. Exact article and brand match. Structured table lists DIMM, DDR5, 4800 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59848/",
+          "evidence": "Оперативная память DDR5 4800/8Gb Geil Pristine V, GN58GB4800C40S. Exact article and brand match. Structured table lists DIMM, DDR5, 4800 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 4800,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59848/",
+          "evidence": "Оперативная память DDR5 4800/8Gb Geil Pristine V, GN58GB4800C40S. Exact article and brand match. Structured table lists DIMM, DDR5, 4800 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59848/",
+          "evidence": "Оперативная память DDR5 4800/8Gb Geil Pristine V, GN58GB4800C40S. Exact article and brand match. Structured table lists DIMM, DDR5, 4800 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 11179,
+      "name": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19S",
+      "sku": "p1:46829",
+      "article": "GS48GB2666C19S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22975/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22975/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22975/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 2666,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22975/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22975/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 12152,
+      "name": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17S",
+      "sku": "p1:88905671",
+      "article": "GS416GB2400C17S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/62949/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/62949/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/62949/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 2400,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/62949/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/62949/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17S. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 13268,
+      "name": "Оперативная память для ноутбука DDR3 1333/8Gb AMD Radeon R3 Value SO-DIMM, R338G1339S2S-U",
+      "sku": "p1:88945470",
+      "article": "R338G1339S2S-U",
+      "manufacturer": "AMD",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR3",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/54048/",
+          "evidence": "Оперативная память для ноутбука DDR3 1333/8Gb AMD Radeon R3 Value SO-DIMM, R338G1339S2S-U. Exact article and brand match. Structured table lists SODIMM, DDR3, 1333 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/54048/",
+          "evidence": "Оперативная память для ноутбука DDR3 1333/8Gb AMD Radeon R3 Value SO-DIMM, R338G1339S2S-U. Exact article and brand match. Structured table lists SODIMM, DDR3, 1333 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/54048/",
+          "evidence": "Оперативная память для ноутбука DDR3 1333/8Gb AMD Radeon R3 Value SO-DIMM, R338G1339S2S-U. Exact article and brand match. Structured table lists SODIMM, DDR3, 1333 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 1333,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/54048/",
+          "evidence": "Оперативная память для ноутбука DDR3 1333/8Gb AMD Radeon R3 Value SO-DIMM, R338G1339S2S-U. Exact article and brand match. Structured table lists SODIMM, DDR3, 1333 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/54048/",
+          "evidence": "Оперативная память для ноутбука DDR3 1333/8Gb AMD Radeon R3 Value SO-DIMM, R338G1339S2S-U. Exact article and brand match. Structured table lists SODIMM, DDR3, 1333 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 13540,
+      "name": "Оперативная память DDR5 5600/16Gb Crucial Pro Black, CP16G56C46U5",
+      "sku": "p1:88944635",
+      "article": "CP16G56C46U5",
+      "manufacturer": "Crucial",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72593/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Crucial Pro Black, CP16G56C46U5. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72593/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Crucial Pro Black, CP16G56C46U5. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72593/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Crucial Pro Black, CP16G56C46U5. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72593/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Crucial Pro Black, CP16G56C46U5. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72593/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Crucial Pro Black, CP16G56C46U5. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 16144,
+      "name": "Оперативная память DDR5 5600/64Gb (2x32Gb) Geil Orion V RGB Grey, GVSG564GB5600C38ADC",
+      "sku": "p1:88935298",
+      "article": "GVSG564GB5600C38ADC",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62954/",
+          "evidence": "Оперативная память DDR5 5600/64Gb (2x32Gb) Geil Orion V RGB Grey, GVSG564GB5600C38ADC. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 2 × 32 GB, 64 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62954/",
+          "evidence": "Оперативная память DDR5 5600/64Gb (2x32Gb) Geil Orion V RGB Grey, GVSG564GB5600C38ADC. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 2 × 32 GB, 64 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 64,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62954/",
+          "evidence": "Оперативная память DDR5 5600/64Gb (2x32Gb) Geil Orion V RGB Grey, GVSG564GB5600C38ADC. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 2 × 32 GB, 64 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62954/",
+          "evidence": "Оперативная память DDR5 5600/64Gb (2x32Gb) Geil Orion V RGB Grey, GVSG564GB5600C38ADC. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 2 × 32 GB, 64 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/62954/",
+          "evidence": "Оперативная память DDR5 5600/64Gb (2x32Gb) Geil Orion V RGB Grey, GVSG564GB5600C38ADC. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 2 × 32 GB, 64 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 17659,
+      "name": "Оперативная память DDR4 3200/8Gb Geil Orion, GN48GB3200C22S",
+      "sku": "p1:88947230",
+      "article": "GN48GB3200C22S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/25244/",
+          "evidence": "Оперативная память DDR4 3200/8Gb Geil Orion, GN48GB3200C22S. Exact article and brand match. Structured table lists DIMM, DDR4, 3200 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/25244/",
+          "evidence": "Оперативная память DDR4 3200/8Gb Geil Orion, GN48GB3200C22S. Exact article and brand match. Structured table lists DIMM, DDR4, 3200 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 18026,
+      "name": "Оперативная память для ноутбука DDR3 1600/8Gb KingBank SO-DIMM, K5.01.FN034C4002",
+      "sku": "p1:88945806",
+      "article": "K5.01.FN034C4002",
+      "manufacturer": "KingBank",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR3",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/73884/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb KingBank SO-DIMM, K5.01.FN034C4002. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/73884/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb KingBank SO-DIMM, K5.01.FN034C4002. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/73884/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb KingBank SO-DIMM, K5.01.FN034C4002. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 1600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/73884/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb KingBank SO-DIMM, K5.01.FN034C4002. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/73884/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb KingBank SO-DIMM, K5.01.FN034C4002. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 18271,
+      "name": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19SC",
+      "sku": "p1:47976",
+      "article": "GS48GB2666C19SC",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22801/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22801/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22801/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 2666,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22801/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/22801/",
+          "evidence": "Оперативная память для ноутбука DDR4 2666/8Gb Geil SO-DIMM, GS48GB2666C19SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2666 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 18607,
+      "name": "Оперативная память DDR5 5600/8Gb Geil Pristine V, GN58GB5600C46S",
+      "sku": "p1:88947224",
+      "article": "GN58GB5600C46S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/59833/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Geil Pristine V, GN58GB5600C46S. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/59833/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Geil Pristine V, GN58GB5600C46S. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/59833/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Geil Pristine V, GN58GB5600C46S. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/59833/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Geil Pristine V, GN58GB5600C46S. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/59833/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Geil Pristine V, GN58GB5600C46S. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 19984,
+      "name": "Оперативная память для ноутбука DDR3 1600/8Gb Hiksemi Hiker SO-DIMM, HSC308S16Z1",
+      "sku": "p1:88947529",
+      "article": "HSC308S16Z1",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR3",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/60533/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb Hiksemi Hiker SO-DIMM, HSC308S16Z1. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/60533/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb Hiksemi Hiker SO-DIMM, HSC308S16Z1. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/60533/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb Hiksemi Hiker SO-DIMM, HSC308S16Z1. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 1600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/60533/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb Hiksemi Hiker SO-DIMM, HSC308S16Z1. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/60533/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/8Gb Hiksemi Hiker SO-DIMM, HSC308S16Z1. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 20542,
+      "name": "Оперативная память для ноутбука DDR3 1600/4Gb Geil SO-DIMM, GS34GB1600C11S",
+      "sku": "p1:42117",
+      "article": "GS34GB1600C11S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR3",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23111/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/4Gb Geil SO-DIMM, GS34GB1600C11S. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 4 GB, 4 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23111/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/4Gb Geil SO-DIMM, GS34GB1600C11S. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 4 GB, 4 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 4,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23111/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/4Gb Geil SO-DIMM, GS34GB1600C11S. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 4 GB, 4 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 1600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23111/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/4Gb Geil SO-DIMM, GS34GB1600C11S. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 4 GB, 4 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23111/",
+          "evidence": "Оперативная память для ноутбука DDR3 1600/4Gb Geil SO-DIMM, GS34GB1600C11S. Exact article and brand match. Structured table lists SODIMM, DDR3, 1600 MT/s, 1 × 4 GB, 4 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 22205,
+      "name": "Оперативная память для ноутбука DDR5 5600/32Gb Apacer SO-DIMM, FS.32G2C.PKH",
+      "sku": "p1:88939485",
+      "article": "FS.32G2C.PKH",
+      "manufacturer": "Apacer",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/67524/",
+          "evidence": "Оперативная память для ноутбука DDR5 5600/32Gb Apacer SO-DIMM, FS.32G2C.PKH. Exact article and brand match. Structured table lists SODIMM, DDR5, 5600 MT/s, 1 × 32 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/67524/",
+          "evidence": "Оперативная память для ноутбука DDR5 5600/32Gb Apacer SO-DIMM, FS.32G2C.PKH. Exact article and brand match. Structured table lists SODIMM, DDR5, 5600 MT/s, 1 × 32 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/67524/",
+          "evidence": "Оперативная память для ноутбука DDR5 5600/32Gb Apacer SO-DIMM, FS.32G2C.PKH. Exact article and brand match. Structured table lists SODIMM, DDR5, 5600 MT/s, 1 × 32 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/67524/",
+          "evidence": "Оперативная память для ноутбука DDR5 5600/32Gb Apacer SO-DIMM, FS.32G2C.PKH. Exact article and brand match. Structured table lists SODIMM, DDR5, 5600 MT/s, 1 × 32 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/67524/",
+          "evidence": "Оперативная память для ноутбука DDR5 5600/32Gb Apacer SO-DIMM, FS.32G2C.PKH. Exact article and brand match. Structured table lists SODIMM, DDR5, 5600 MT/s, 1 × 32 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 22885,
+      "name": "Оперативная память DDR5 5600/8Gb Indilinx, IND-ID5P56SP08X",
+      "sku": "p1:88941665",
+      "article": "IND-ID5P56SP08X",
+      "manufacturer": "Indilinx",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69716/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Indilinx, IND-ID5P56SP08X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69716/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Indilinx, IND-ID5P56SP08X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69716/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Indilinx, IND-ID5P56SP08X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69716/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Indilinx, IND-ID5P56SP08X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69716/",
+          "evidence": "Оперативная память DDR5 5600/8Gb Indilinx, IND-ID5P56SP08X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 8 GB, 8 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 22886,
+      "name": "Оперативная память DDR5 5600/16Gb Indilinx, IND-ID5P56SP16X",
+      "sku": "p1:88941666",
+      "article": "IND-ID5P56SP16X",
+      "manufacturer": "Indilinx",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69717/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Indilinx, IND-ID5P56SP16X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69717/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Indilinx, IND-ID5P56SP16X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69717/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Indilinx, IND-ID5P56SP16X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69717/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Indilinx, IND-ID5P56SP16X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/69717/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Indilinx, IND-ID5P56SP16X. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 26490,
+      "name": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17SC",
+      "sku": "p1:49022",
+      "article": "GS416GB2400C17SC",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23465/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23465/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23465/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 2400,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23465/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23465/",
+          "evidence": "Оперативная память для ноутбука DDR4 2400/16Gb Geil SO-DIMM, GS416GB2400C17SC. Exact article and brand match. Structured table lists SODIMM, DDR4, 2400 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 26945,
+      "name": "Оперативная память DDR5 5600/16Gb Nomad Heatsink Black, NMD5600D5U46-16GBHSB",
+      "sku": "p1:88944812",
+      "article": "NMD5600D5U46-16GBHSB",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72745/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad Heatsink Black, NMD5600D5U46-16GBHSB. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72745/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad Heatsink Black, NMD5600D5U46-16GBHSB. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 27110,
+      "name": "Оперативная память DDR5 6000/32Gb (2x16Gb) AMD Radeon R7 RGB, R7S532G6000U1K-RGB",
+      "sku": "p1:88942147",
+      "article": "R7S532G6000U1K-RGB",
+      "manufacturer": "AMD",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70197/",
+          "evidence": "Оперативная память DDR5 6000/32Gb (2x16Gb) AMD Radeon R7 RGB, R7S532G6000U1K-RGB. Exact article and brand match. Structured table lists DIMM, DDR5, 6000 MT/s, 2 × 16 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70197/",
+          "evidence": "Оперативная память DDR5 6000/32Gb (2x16Gb) AMD Radeon R7 RGB, R7S532G6000U1K-RGB. Exact article and brand match. Structured table lists DIMM, DDR5, 6000 MT/s, 2 × 16 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70197/",
+          "evidence": "Оперативная память DDR5 6000/32Gb (2x16Gb) AMD Radeon R7 RGB, R7S532G6000U1K-RGB. Exact article and brand match. Structured table lists DIMM, DDR5, 6000 MT/s, 2 × 16 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 6000,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70197/",
+          "evidence": "Оперативная память DDR5 6000/32Gb (2x16Gb) AMD Radeon R7 RGB, R7S532G6000U1K-RGB. Exact article and brand match. Structured table lists DIMM, DDR5, 6000 MT/s, 2 × 16 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 2,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/70197/",
+          "evidence": "Оперативная память DDR5 6000/32Gb (2x16Gb) AMD Radeon R7 RGB, R7S532G6000U1K-RGB. Exact article and brand match. Structured table lists DIMM, DDR5, 6000 MT/s, 2 × 16 GB, 32 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 5972,
+      "name": "Оперативная память DDR5 5600/16Gb Nomad Heatsink White, NMD5600D5U46-16GBHSW",
+      "sku": "p1:88944813",
+      "article": "NMD5600D5U46-16GBHSW",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72746/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad Heatsink White, NMD5600D5U46-16GBHSW. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72746/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad Heatsink White, NMD5600D5U46-16GBHSW. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72746/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad Heatsink White, NMD5600D5U46-16GBHSW. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72746/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad Heatsink White, NMD5600D5U46-16GBHSW. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/72746/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad Heatsink White, NMD5600D5U46-16GBHSW. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 6644,
+      "name": "Оперативная память DDR4 3200/16Gb Samsung, M378A2G43CB3-CWED0",
+      "sku": "p1:88924840",
+      "article": "M378A2G43CB3-CWED0",
+      "manufacturer": "Samsung",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/52447/",
+          "evidence": "Оперативная память DDR4 3200/16Gb Samsung, M378A2G43CB3-CWED0. Exact article and brand match. Structured table lists DIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/52447/",
+          "evidence": "Оперативная память DDR4 3200/16Gb Samsung, M378A2G43CB3-CWED0. Exact article and brand match. Structured table lists DIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/52447/",
+          "evidence": "Оперативная память DDR4 3200/16Gb Samsung, M378A2G43CB3-CWED0. Exact article and brand match. Structured table lists DIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/52447/",
+          "evidence": "Оперативная память DDR4 3200/16Gb Samsung, M378A2G43CB3-CWED0. Exact article and brand match. Structured table lists DIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/52447/",
+          "evidence": "Оперативная память DDR4 3200/16Gb Samsung, M378A2G43CB3-CWED0. Exact article and brand match. Structured table lists DIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 7920,
+      "name": "Оперативная память DDR5 5600/16Gb Nomad, NMD5600D5U46-16GB",
+      "sku": "p1:88931389",
+      "article": "NMD5600D5U46-16GB",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59013/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad, NMD5600D5U46-16GB. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59013/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad, NMD5600D5U46-16GB. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59013/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad, NMD5600D5U46-16GB. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59013/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad, NMD5600D5U46-16GB. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/59013/",
+          "evidence": "Оперативная память DDR5 5600/16Gb Nomad, NMD5600D5U46-16GB. Exact article and brand match. Structured table lists DIMM, DDR5, 5600 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 9358,
+      "name": "Оперативная память DDR4 2666/16Gb Nomad, NMD2666D4U19-16GB",
+      "sku": "p1:88946553",
+      "article": "NMD2666D4U19-16GB",
+      "manufacturer": "Nomad",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48359/",
+          "evidence": "Оперативная память DDR4 2666/16Gb Nomad, NMD2666D4U19-16GB. Exact article and brand match. Structured table lists DIMM, DDR4, 2666 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "DIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48359/",
+          "evidence": "Оперативная память DDR4 2666/16Gb Nomad, NMD2666D4U19-16GB. Exact article and brand match. Structured table lists DIMM, DDR4, 2666 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48359/",
+          "evidence": "Оперативная память DDR4 2666/16Gb Nomad, NMD2666D4U19-16GB. Exact article and brand match. Structured table lists DIMM, DDR4, 2666 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 2666,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48359/",
+          "evidence": "Оперативная память DDR4 2666/16Gb Nomad, NMD2666D4U19-16GB. Exact article and brand match. Structured table lists DIMM, DDR4, 2666 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/48359/",
+          "evidence": "Оперативная память DDR4 2666/16Gb Nomad, NMD2666D4U19-16GB. Exact article and brand match. Structured table lists DIMM, DDR4, 2666 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    },
+    {
+      "id": 9775,
+      "name": "Оперативная память для ноутбука DDR4 3200/16Gb Geil SO-DIMM, GS416GB3200C22S",
+      "sku": "p1:88947232",
+      "article": "GS416GB3200C22S",
+      "manufacturer": "Geil",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23112/",
+          "evidence": "Оперативная память для ноутбука DDR4 3200/16Gb Geil SO-DIMM, GS416GB3200C22S. Exact article and brand match. Structured table lists SODIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23112/",
+          "evidence": "Оперативная память для ноутбука DDR4 3200/16Gb Geil SO-DIMM, GS416GB3200C22S. Exact article and brand match. Structured table lists SODIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23112/",
+          "evidence": "Оперативная память для ноутбука DDR4 3200/16Gb Geil SO-DIMM, GS416GB3200C22S. Exact article and brand match. Structured table lists SODIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23112/",
+          "evidence": "Оперативная память для ноутбука DDR4 3200/16Gb Geil SO-DIMM, GS416GB3200C22S. Exact article and brand match. Structured table lists SODIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "OVER shop exact structured product specifications",
+          "url": "https://over-shop.kz/catalog/komplektuyushchie_pk/operativnaya_pamyat/operativnaya_pamyat_dlya_noutbuka/23112/",
+          "evidence": "Оперативная память для ноутбука DDR4 3200/16Gb Geil SO-DIMM, GS416GB3200C22S. Exact article and brand match. Structured table lists SODIMM, DDR4, 3200 MT/s, 1 × 16 GB, 16 GB total.",
+          "source_kind": "retailer_site"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "aio",
+  "products": [
+    {
+      "product_id": 12231,
+      "category_id": 246,
+      "expected_sku": "p1:88953830",
+      "expected_name": "Система водяного охлаждения ID-Cooling FX280 PRO SE",
+      "expected_article": "FX280 PRO SE",
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 350,
+          "source_url": "https://www.idcooling.com/product/detail?id=516",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX280 PRO SE matches catalog article FX280 PRO SE. Explicit published TDP 350W. No watts inferred from radiator size.",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1700",
+            "LGA1200",
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.idcooling.com/product/detail?id=516",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX280 PRO SE matches catalog article FX280 PRO SE. Explicit socket compatibility section: Intel LGA1851/1700/1200/115X/20XX\nAMD AM5/AM4. LGA115X denotes1150/1151/1155/1156; no unlisted optional mounting kit inferred.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 9223,
+      "category_id": 246,
+      "expected_sku": "p1:88932471",
+      "expected_name": "Система водяного охлаждения ID-Cooling DX360 Max White",
+      "expected_article": "DX360-MAX-WHITE",
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 350,
+          "source_url": "https://www.idcooling.com/product/detail?id=526",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model DX360 MAX WHITE matches catalog article DX360-MAX-WHITE. Explicit published TDP 350W. No watts inferred from radiator size.",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1700",
+            "LGA1200",
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.idcooling.com/product/detail?id=526",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model DX360 MAX WHITE matches catalog article DX360-MAX-WHITE. Explicit socket compatibility section: Intel LGA1851/1700/1200/115X\nAMD AM5/AM4. LGA115X denotes1150/1151/1155/1156; no unlisted optional mounting kit inferred.",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Белый",
+          "source_url": "https://www.idcooling.com/product/detail?id=526",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model DX360 MAX WHITE matches catalog article DX360-MAX-WHITE. Explicit WHITE exact-model designation, not the RGB lighting colour.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 1737,
+      "category_id": 246,
+      "expected_sku": "p1:88949474",
+      "expected_name": "Система водяного охлаждения ID-Cooling ICEFLOW 240 ARGB Snow White",
+      "expected_article": "ICEFLOW-240-ARGB-SNOW",
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 250,
+          "source_url": "https://www.idcooling.com/product/detail?id=219",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model ICEFLOW 240 ARGB SNOW matches catalog article ICEFLOW-240-ARGB-SNOW. Explicit published TDP 250W. No watts inferred from radiator size.",
+          "expected_before": null
+        },
+        "aio_radiator_dimensions_mm": {
+          "value": "285 x 120 x 30 mm",
+          "source_url": "https://www.idcooling.com/product/detail?id=219",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model ICEFLOW 240 ARGB SNOW matches catalog article ICEFLOW-240-ARGB-SNOW. Exact Radiator Dimension field 285×120×30mm preserved in published order; radiator-specific field, not pump/overall/box dimensions. Published order fits length/width/thickness geometry; no dimension reordering.",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA2011-3",
+            "LGA2011",
+            "LGA1200",
+            "LGA1151",
+            "LGA1150",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.idcooling.com/product/detail?id=219",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model ICEFLOW 240 ARGB SNOW matches catalog article ICEFLOW-240-ARGB-SNOW. Explicit socket compatibility section: Intel LGA2066/2011-3/2011/1200/1151/1150/1155/1156\nAMD AM5/AM4. LGA115X denotes1150/1151/1155/1156; no unlisted optional mounting kit inferred.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4846,
+      "category_id": 246,
+      "expected_sku": "p1:56931",
+      "expected_name": "Система водяного охлаждения ID-Cooling Pinkflow 240 Diamond Purple",
+      "expected_article": "Pinkflow-240-Diamond-Purple",
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 250,
+          "source_url": "https://www.idcooling.com/product/detail?id=270",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model PINKFLOW 240 DIAMOND PURPLE matches catalog article Pinkflow-240-Diamond-Purple. Explicit published TDP 250W. No watts inferred from radiator size.",
+          "expected_before": null
+        },
+        "aio_radiator_dimensions_mm": {
+          "value": "274 x 120 x 27 mm",
+          "source_url": "https://www.idcooling.com/product/detail?id=270",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model PINKFLOW 240 DIAMOND PURPLE matches catalog article Pinkflow-240-Diamond-Purple. Exact Radiator Dimension field 274×120×27mm preserved in published order; radiator-specific field, not pump/overall/box dimensions. Published order fits length/width/thickness geometry; no dimension reordering.",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA2011",
+            "LGA1700",
+            "LGA1200",
+            "LGA1151",
+            "LGA1150",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.idcooling.com/product/detail?id=270",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model PINKFLOW 240 DIAMOND PURPLE matches catalog article Pinkflow-240-Diamond-Purple. Explicit socket compatibility section: Intel LGA2066/2011/1700/1200/1151/1150/1155/1156\nAMD AM5/AM4. LGA115X denotes1150/1151/1155/1156; no unlisted optional mounting kit inferred.",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Другой",
+          "source_url": "https://www.idcooling.com/product/detail?id=270",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model PINKFLOW 240 DIAMOND PURPLE matches catalog article Pinkflow-240-Diamond-Purple. Exact model explicitly identifies purple/pink body colour.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4331,
+      "category_id": 246,
+      "expected_sku": "p1:88953831",
+      "expected_name": "Система водяного охлаждения ID-Cooling FX240 LCD",
+      "expected_article": "FX240 LCD",
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 300,
+          "source_url": "https://www.idcooling.com/product/detail?id=570",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX240 LCD matches catalog article FX240 LCD. Explicit published TDP 300W. No watts inferred from radiator size.",
+          "expected_before": null
+        },
+        "aio_radiator_dimensions_mm": {
+          "value": "276 x 120 x 27 mm",
+          "source_url": "https://www.idcooling.com/product/detail?id=570",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX240 LCD matches catalog article FX240 LCD. Exact Radiator Dimension field 276×120×27mm preserved in published order; radiator-specific field, not pump/overall/box dimensions. Published order fits length/width/thickness geometry; no dimension reordering.",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1700",
+            "LGA1200",
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.idcooling.com/product/detail?id=570",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX240 LCD matches catalog article FX240 LCD. Explicit socket compatibility section: Intel LGA1851/1700/1200/115X\nAMD AM5/AM4. LGA115X denotes1150/1151/1155/1156; no unlisted optional mounting kit inferred.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 21885,
+      "category_id": 246,
+      "expected_sku": "p1:88953833",
+      "expected_name": "Система водяного охлаждения ID-Cooling FX360 LCD Black",
+      "expected_article": "FX360 LCD",
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 350,
+          "source_url": "https://www.idcooling.com/product/detail?id=566",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX360 LCD matches catalog article FX360 LCD. Explicit published TDP 350W. No watts inferred from radiator size.",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1700",
+            "LGA1200",
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.idcooling.com/product/detail?id=566",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX360 LCD matches catalog article FX360 LCD. Explicit socket compatibility section: Intel LGA1851/1700/1200/115X\nAMD AM5/AM4. LGA115X denotes1150/1151/1155/1156; no unlisted optional mounting kit inferred.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 5707,
+      "category_id": 246,
+      "expected_sku": "p1:88944868",
+      "expected_name": "Система водяного охлаждения ID-Cooling FX360 LCD White",
+      "expected_article": "FX360-LCD-WHITE",
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 350,
+          "source_url": "https://www.idcooling.com/product/detail?id=569",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX360 LCD  WHITE matches catalog article FX360-LCD-WHITE. Explicit published TDP 350W. No watts inferred from radiator size.",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1700",
+            "LGA1200",
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.idcooling.com/product/detail?id=569",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX360 LCD  WHITE matches catalog article FX360-LCD-WHITE. Explicit socket compatibility section: Intel LGA1851/1700/1200/115X\nAMD AM5/AM4. LGA115X denotes1150/1151/1155/1156; no unlisted optional mounting kit inferred.",
+          "expected_before": null
+        },
+        "component_color": {
+          "value": "Белый",
+          "source_url": "https://www.idcooling.com/product/detail?id=569",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX360 LCD  WHITE matches catalog article FX360-LCD-WHITE. Explicit WHITE exact-model designation, not the RGB lighting colour.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 18091,
+      "category_id": 246,
+      "expected_sku": "p1:88953829",
+      "expected_name": "Система водяного охлаждения ID-Cooling FX240 TD",
+      "expected_article": "FX240 TD",
+      "manufacturer": "ID-Cooling",
+      "properties": {
+        "cpu_cooler_tdp_w": {
+          "value": 300,
+          "source_url": "https://www.idcooling.com/product/detail?id=610",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX240 TD matches catalog article FX240 TD. Explicit published TDP 300W. No watts inferred from radiator size.",
+          "expected_before": null
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1851",
+            "LGA1700",
+            "LGA1200",
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "AM5",
+            "AM4"
+          ],
+          "source_url": "https://www.idcooling.com/product/detail?id=610",
+          "source_kind": "manufacturer_site",
+          "evidence": "Official ID-Cooling exact printed model FX240 TD matches catalog article FX240 TD. Explicit socket compatibility section: Intel LGA1954/1851/1700/1200/115X\nAMD AM5/AM4. LGA115X denotes1150/1151/1155/1156; no unlisted optional mounting kit inferred.",
+          "expected_before": null
+        }
+      }
+    }
+  ],
+  "conflicts": [],
+  "unresolved_state_guards": []
+}

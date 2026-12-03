@@ -1,0 +1,265 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {submitOrder,resumeOrder,quoteIdentity,downloadOrderPdf}=require('../tools/order-checkout.cjs');
+const {Readable}=require('node:stream');
+const {EventEmitter}=require('node:events');
+const {createServer}=require('../tools/preview-app.cjs');
+function setup(){
+ const build={city:'Алматы',purpose:'Для офиса',tasks:'Word',total:167784,budget:167784,rulesVersion:'v1',calendarVersion:'c1',createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+86400000).toISOString(),
+  parts:[{skuOver:'sku',quantity:1,price:167784,name:'CPU',category:'Процессоры'}],pickupBranch:{code:'ALP',name:'Филиал',readyDate:'2026-11-20'}};
+ return {build,body:{sessionId:'a'.repeat(48),requestId:'b'.repeat(48),name:'Тест',contact:'test@example.invalid',paymentMethod:'Удалённая оплата Kaspi',consent:true,buildConsent:true,consentVersion:'order-contact-v1',quote:quoteIdentity(build)},chatService:{recordedCheckout:()=>({build,profile:{cpu:'AMD',budget:130000}})}};
+}
+test('an intercity calculation cannot be submitted as a pickup order',async()=>{
+ const {build,body,chatService}=setup();
+ build.deliveryCity='Шымкент';
+ const result=await submitOrder(body,{organizationId:1,chatService,
+  revalidate:async()=>assert.fail('must not revalidate for pickup'),
+  post:async()=>assert.fail('must not write a pickup order')});
+ assert.deepEqual(result,{status:409,payload:{error:'delivery_confirmation_required'}});
+});
+test('checkout uses the server quote, revalidates, stores once, then returns the durable receipt without revalidation',async()=>{
+ const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';
+ try{const f=setup();let stored,checks=0,writes=0;const options={organizationId:1,chatService:f.chatService,revalidate:async request=>{checks++;assert.equal(request.budget,167784);assert.deepEqual(request.proposalParts,[{skuOver:'sku',quantity:1}]);return {status:200,payload:{build:f.build}};},post:async(path,org,data)=>{
+  if(path.endsWith('receipt'))return stored?{status:200,payload:{id:12,status:'new'}}:{status:404};
+  writes++;stored=data;return {status:200,payload:{id:12,status:'new'}};
+ }};
+ assert.equal((await submitOrder(f.body,options)).payload.id,12);
+ assert.equal((await submitOrder(f.body,options)).payload.id,12);assert.equal(checks,1);assert.equal(writes,1);assert.equal(stored.contact,'test@example.invalid');assert.ok(!JSON.stringify(stored.snapshot).includes('test@example.invalid'));
+ }finally{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;}
+});
+for(const problem of ['consent','buildConsent','price','expired','session'])test(`checkout refuses ${problem} without saving a request`,async()=>{
+ const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';try{
+ const f=setup();if(problem==='consent')f.body.consent=false;if(problem==='buildConsent')f.body.buildConsent=false;if(problem==='expired')f.build.expiresAt='2000-01-01';if(problem==='session')f.chatService.recordedCheckout=()=>null;
+ let saved=0;
+ const result=await submitOrder(f.body,{organizationId:1,chatService:f.chatService,post:async path=>{if(!path.endsWith('receipt'))saved++;return {status:404};},revalidate:async()=>({status:200,payload:{build:{...f.build,total:f.build.total+1}}})});
+ assert.ok(result.status>=400);assert.equal(saved,0);
+ }finally{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;}
+});
+
+test('a saved calculation prompts for the new price before handing off the same exact parts',async t=>{
+ const oldSecret=process.env.SESSION_SECRET;
+ process.env.SESSION_SECRET='test-only';
+ t.after(()=>{if(oldSecret===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=oldSecret;});
+ const {build}=setup();
+ const snapshot={...build,expiresAt:'2020-01-01',
+  parts:build.parts.map(part=>({...part,productUrl:'https://over-shop.kz/catalog/cpus/73210/'}))};
+ const fresh={...snapshot,expiresAt:build.expiresAt,total:180000,parts:[{...snapshot.parts[0],price:180000}]};
+ const token='a'.repeat(32)+'.'+'b'.repeat(32);
+ const body={action:'resume_checkout',resumeToken:token};
+ const commits=[];
+ const options={organizationId:1,
+  revalidate:async request=>{
+    assert.deepEqual(request.proposalParts,[{skuOver:'sku',quantity:1}]);
+    return {status:200,payload:{build:fresh}};
+  },
+  post:async(path,org,data)=>{
+    if(data.handoff){commits.push(data.handoff);return {status:200,payload:{id:50,checkout_url:data.handoff.checkoutUrl}};}
+    return {status:200,payload:{id:50,snapshot}};
+  }};
+ const original=await resumeOrder({...body,action:'resume_view'},options);
+ assert.equal(original.payload.build.total,167784);
+ assert.equal(original.payload.build.tasks,undefined);
+ const updated=await resumeOrder(body,options);
+ assert.equal(updated.payload.build.total,180000);
+ assert.equal(commits.length,0);
+ const confirmed=await resumeOrder({...body,confirmation:updated.payload.confirmation},options);
+ assert.equal(confirmed.payload.id,50);
+ assert.equal(commits.length,1);
+ assert.equal(commits[0].total,180000);
+});
+
+test('confirmed urgent checkout persists its flag and invalidates a changed date',async()=>{
+ const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';
+ try{
+  const f=setup();
+  f.build.urgent=true;f.build.sameDayAssembly=true;
+  let saved;
+  const options={organizationId:1,chatService:f.chatService,
+   post:async(path,org,data)=>{
+    if(path.endsWith('/receipt'))return {status:404};
+    saved=data.snapshot;
+    return {status:200,payload:{id:12,status:'new'}};
+   }};
+  const updated={...f.build,pickupBranch:{...f.build.pickupBranch,readyDate:'2026-11-22'}};
+  const rejected=await submitOrder(f.body,{...options,revalidate:async()=>({status:200,payload:{build:updated}})});
+  assert.equal(rejected.payload.error,'quote_changed');assert.equal(saved,undefined);
+  assert.equal((await submitOrder(f.body,{...options,revalidate:async()=>({status:200,payload:{build:f.build}})})).status,200);
+  assert.equal(saved.urgent,true);assert.equal(saved.sameDayAssembly,true);
+ }finally{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;}
+});
+
+test('the OVER confirmation relay preserves signed bytes and only targets the dedicated backend route',async t=>{
+ const stamp=String(Math.floor(Date.now()/1000)),signature='a'.repeat(64);
+ const expected=Buffer.from('{ "quote_ref": "'+'e'.repeat(32)+'", "order_number": "42" }');
+ const original=process.env.CORELAB_INTERNAL_API;
+ process.env.CORELAB_INTERNAL_API='http://corelab.test';
+ t.after(()=>{if(original===undefined)delete process.env.CORELAB_INTERNAL_API;else process.env.CORELAB_INTERNAL_API=original;});
+ const forward=t.mock.method(global,'fetch',async()=>Response.json({status:'website_order_placed'}));
+ const server=createServer({chatService:{}});
+ async function send(suffix,heads,raw=expected){
+  const req=Object.assign(Readable.from([raw]),{
+   method:'POST',url:'/mini-app/api/orders/over-shop-confirmation'+suffix,socket:{remoteAddress:'127.0.0.1'},
+   headers:{host:'localhost:5173','content-type':'application/json',...heads}});
+  const res=new EventEmitter();
+  res.writeHead=status=>{res.status=status;};
+  res.end=content=>{res.body=content;};
+  await server.listeners('request')[0](req,res);
+  return res;
+ }
+ const signed={'x-over-shop-timestamp':stamp,'x-over-shop-signature':signature};
+ assert.equal((await send('',{})).status,403);
+ assert.equal((await send('?organization_id=2',signed)).status,404);
+ assert.equal(forward.mock.callCount(),0);
+ const called=await send('',signed);
+ assert.equal(called.status,200);
+ assert.deepEqual(JSON.parse(called.body),{status:'website_order_placed'});
+ const [url,options]=forward.mock.calls[0].arguments;
+ assert.equal(url,'http://corelab.test/api/v1/internal/orders/over-shop-confirmation');
+ assert.deepEqual(options.body,expected);
+ assert.equal(options.headers['X-Over-Shop-Signature'],signature);
+ assert.equal(options.headers['X-Over-Shop-Timestamp'],stamp);
+ assert.equal(options.redirect,'error');
+});
+
+test('calculation and submitted-order PDF links support GET and HEAD and stay scoped to the issuing organization',async t=>{
+ const pdf=Buffer.from('%PDF-1.4');
+ const render=t.mock.method(require('../tools/order-checkout.cjs'),'downloadOrderPdf',async()=>({status:200,bytes:pdf}));
+ const server=createServer({chatService:{}});
+ async function request(method,path,body){
+  const req=Object.assign(Readable.from(body?[Buffer.from(JSON.stringify(body))]:[]),{
+   method,url:'/mini-app/api/orders/pdf'+path,socket:{remoteAddress:'127.0.0.1'},
+   headers:{host:'localhost:5173',origin:'http://localhost:5173','content-type':'application/json'}});
+  const res=new EventEmitter();
+  res.writeHead=(status,headers)=>Object.assign(res,{status,headers});
+  res.end=content=>{res.body=content;};
+  await server.listeners('request')[0](req,res);
+  return res;
+ }
+ const created=await request('POST','',{preview:true,downloadLink:true});
+ assert.equal(created.status,200);
+ const {token}=JSON.parse(created.body);
+ assert.match(token,/^[a-f0-9]{48}$/);
+ const url='?token='+token;
+ const head=await request('HEAD',url);
+ assert.equal(head.status,200);
+ assert.equal(head.headers['Content-Length'],pdf.length);
+ assert.equal(head.body,undefined);
+ const downloaded=await request('GET',url);
+ assert.deepEqual(downloaded.body,pdf);
+ assert.equal(downloaded.headers['Cache-Control'],'no-store');
+ assert.equal((await request('GET',url+'&organization_id=2')).status,404);
+ assert.equal((await request('GET','')).status,404);
+ assert.equal((await request('POST','',{preview:false,downloadLink:true})).status,400);
+ const order={preview:false,downloadLink:true,sessionId:'a'.repeat(48),requestId:'b'.repeat(48)};
+ assert.equal((await request('POST','',{...order,shareLink:true})).status,400);
+ const issued=await request('POST','',order);
+ assert.equal(issued.status,200);
+ assert.deepEqual(render.mock.calls[1].arguments[0],order);
+ const orderUrl='?token='+JSON.parse(issued.body).token;
+ const orderPdf=await request('GET',orderUrl);
+ assert.equal(orderPdf.status,200);
+ assert.deepEqual(orderPdf.body,pdf);
+ assert.equal(orderPdf.headers['Access-Control-Allow-Origin'],'https://web.telegram.org');
+ assert.match(orderPdf.headers['Content-Disposition'],/^attachment/);
+ assert.equal((await request('GET',orderUrl+'&organization_id=2')).status,404);
+ assert.equal(render.mock.callCount(),2);
+});
+
+for(const [paymentMethod,expected] of [['Удалённая оплата Kaspi',149999.95],['Удалённая оплата картой',149999.95],['В рассрочку',167784]])
+test(`checkout persists the catalogue prices for ${paymentMethod}`,async()=>{
+ const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';
+ try{
+  const f=setup();f.build.paymentPricing='p1';f.build.parts[0].bonusPrice=149999.95;
+  f.body.paymentMethod=paymentMethod;f.body.quote=quoteIdentity(f.build,paymentMethod);
+  let stored;
+  const result=await submitOrder(f.body,{organizationId:1,chatService:f.chatService,
+    revalidate:async()=>({status:200,payload:{build:f.build}}),
+    post:async(path,org,data)=>{if(path.endsWith('/receipt'))return {status:404};stored=data.snapshot;return {status:200};}});
+  assert.equal(result.status,200);
+  assert.equal(stored.total,expected);
+  assert.equal(stored.parts[0].price,expected);
+  assert.equal(stored.pickupBranch.total??stored.total,expected);
+  assert.equal(stored.clubPricing.total,149999.95);
+  assert.equal(stored.clubPricing.discount.amount,17784.05);
+ }finally{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;}
+});
+
+test('calculation PDF sends each variant with its own club price and savings',async t=>{
+ const oldSecret=process.env.SESSION_SECRET,oldApi=process.env.CORELAB_INTERNAL_API;
+ process.env.SESSION_SECRET='test-only';process.env.CORELAB_INTERNAL_API='http://pdf.test';
+ try{
+  const {build,body}=setup();
+  const first={...build,total:789020,parts:[{...build.parts[0],price:789020,bonusPrice:750700}]};
+  const second={...build,total:750700,budgetPayment:'full',
+    parts:[{...build.parts[0],skuOver:'other',price:750700,bonusPrice:750700,loanPrice:789020}]};
+  const post=t.mock.method(global,'fetch',async()=>new Response('%PDF-1.4'));
+  const result=await downloadOrderPdf({...body,preview:true,scope:'calculation'},1,
+    {recordedCheckout:()=>({build:first,quotedOffers:[first,second]})});
+  assert.equal(result.status,200);
+  const payload=JSON.parse(post.mock.calls[0].arguments[1].body);
+  assert.deepEqual(payload.snapshots.map(s=>s.total),[789020,750700]);
+  assert.deepEqual(payload.snapshots.map(s=>s.clubPricing.discount.amount),[38320,38320]);
+  assert.ok(payload.snapshots.every(s=>s.clubPricing.total===750700));
+  const picked=await downloadOrderPdf({...body,preview:true,scope:'selected',paymentMethod:null},1,
+    {recordedCheckout:()=>({build:second,quotedOffers:[first,second]})});
+  assert.equal(picked.status,200);
+  const selected=JSON.parse(post.mock.calls[1].arguments[1].body);
+  assert.equal(selected.payment_method,null);
+  assert.deepEqual(selected.snapshots.map(s=>s.total),[750700]);
+ }finally{
+  if(oldSecret===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=oldSecret;
+  if(oldApi===undefined)delete process.env.CORELAB_INTERNAL_API;else process.env.CORELAB_INTERNAL_API=oldApi;
+ }
+});
+
+for(const intercity of [false,true])test('OVER site checkout saves '+(intercity?'a delivery':'a pickup')+' request and reuses the receipt',async()=>{
+ const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';
+ try{
+  const f=setup();
+  Object.assign(f.build.parts[0],{productUrl:'https://over-shop.kz/catalog/cpu/73210/'});
+  if(intercity)f.build.intercityDelivery=true;
+  f.body.paymentMethod=null;
+  f.body.consentVersion='order-site-v1';
+  for(const field of ['name','contact','consent'])delete f.body[field];
+  f.body.quote=quoteIdentity(f.build);
+  let stored,receipt,writes=0,checks=0;
+  const options={organizationId:1,chatService:f.chatService,
+    revalidate:async request=>{
+      checks++;
+      assert.equal(request.intercityDelivery,intercity||undefined);
+      assert.equal(request.deliveryCity,undefined);
+      assert.equal(request.pickupBranch,f.build.pickupBranch.code);
+      return {status:200,payload:{build:f.build}};
+    },
+    post:async(path,_org,data)=>{
+      if(path.endsWith('/receipt'))return receipt||{status:404};
+      stored=data;writes++;
+      return receipt={status:200,payload:{id:37,status:'new',checkout_url:data.snapshot.checkoutUrl}};
+    }};
+  const first=await submitOrder(f.body,options);
+  assert.deepEqual(first.payload,{id:37,status:'new',checkout_url:'https://over-shop.kz/konfigurator/?b=cpu-73210'});
+  assert.equal(stored.payment_method,'Оплата на сайте OVER');
+  assert.equal(stored.consent_version,'order-site-v1');
+  for(const field of ['name','contact','consent'])assert.ok(!(field in stored));
+  assert.equal(stored.snapshot.total,f.build.total);
+  assert.equal(stored.snapshot.intercityDelivery,intercity||undefined);
+  if(intercity)assert.match(stored.snapshot.deliveryTerms,/город доставки.*сайте OVER/);
+  assert.deepEqual(await submitOrder(f.body,options),first);
+  assert.equal(writes,1);
+  assert.equal(checks,1);
+  assert.equal((await submitOrder(f.body,{...options,organizationId:2})).status,400);
+ }finally{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;}
+});
+
+test('a missing or changed P1 bonus price cannot be used for full payment',async()=>{
+ const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';
+ try{
+  const f=setup();f.build.paymentPricing='p1';
+  const options={organizationId:1,chatService:f.chatService,post:async path=>{
+    assert.ok(path.endsWith('/receipt'));return {status:404};
+  },revalidate:async()=>({status:200,payload:{build:{...f.build,parts:[{...f.build.parts[0],bonusPrice:150000}]}}})};
+  assert.equal((await submitOrder(f.body,options)).payload.error,'payment_price_unavailable');
+  f.build.parts[0].bonusPrice=149999.95;f.body.quote=quoteIdentity(f.build,f.body.paymentMethod);
+  assert.equal((await submitOrder(f.body,options)).payload.error,'quote_changed');
+ }finally{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;}
+});

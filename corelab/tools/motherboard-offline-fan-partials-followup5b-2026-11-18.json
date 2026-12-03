@@ -1,0 +1,100 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "code": "motherboard_fan_headers",
+  "value_state": "unknown",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 275,
+      "expected_article": "B550MT",
+      "expected_name": "Материнская плата Biostar B550MT",
+      "expected_sku": "p1:88938042",
+      "expected_before": null,
+      "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=1120",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin PWM",
+        "1 x SYS_FAN1 4-pin PWM"
+      ],
+      "expected_count": 2,
+      "evidence": "BIOSTAR shared exact-model guide identifies B550MT and its CPU_FAN and SYS_FAN1 in the board inventory and section 2.3. Both have fixed +12 V and a separate AI Fan Control signal on pin four. Maximum current is unspecified. Manufacturer manual mirror: https://gzhls.at/blob/ldb/c/0/1/c/bea48ebaf3e4e5b477e29d7eb6133f8aa73d.pdf."
+    },
+    {
+      "product_id": 589,
+      "expected_article": "A620M-F GAMING WIFI",
+      "expected_name": "Материнская плата ASUS A620M-F GAMING WIFI",
+      "expected_sku": "p1:88936734",
+      "expected_before": null,
+      "source_url": "https://www.asus.com/fi/motherboards-components/motherboards/others/a620m-f-gaming-wifi/",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin PWM DC",
+        "1 x CHA_FAN 4-pin PWM DC"
+      ],
+      "expected_count": 2,
+      "evidence": "The exact ASUS A620M-F GAMING WIFI quick guide and specifications show one CPU_FAN and one CHA_FAN. The exact ASUS cooling overview confirms PWM/DC auto-detection for every onboard fan connector. Maximum current is unspecified."
+    },
+    {
+      "product_id": 1135,
+      "expected_article": "PRIME H610M-D DDR5",
+      "expected_name": "Материнская плата ASUS PRIME H610M-D DDR5",
+      "expected_sku": "p1:88918658",
+      "expected_before": null,
+      "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-d/",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin PWM DC",
+        "2 x CHA_FAN 4-pin PWM DC"
+      ],
+      "expected_count": 3,
+      "evidence": "The DDR5 PRIME H610M-D exact manual E22451 lists one 4-pin CPU_FAN and two 4-pin CHA_FAN headers. The model cooling page confirms PWM/DC auto-detection on every header. Maximum current is unspecified."
+    },
+    {
+      "product_id": 7682,
+      "expected_article": "B550GTQ",
+      "expected_name": "Материнская плата Biostar B550GTQ",
+      "expected_sku": "p1:88943981",
+      "expected_before": null,
+      "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin PWM DC",
+        "1 x CPU_OPT 4-pin PWM DC",
+        "2 x SYS_FAN1/2 4-pin PWM DC"
+      ],
+      "expected_count": 4,
+      "evidence": "Exact B550GTQ manufacturer guide section 2.3 lists CPU1_FAN, OPT_FAN and SYS_FAN1/2, each with four contacts and explicit DC/PWM pinout tables. Maximum current is unspecified. Manufacturer manual mirror: https://gzhls.at/blob/ldb/7/8/0/5/4440997210f05ab28e06b2cdd13b4f74eeae.pdf."
+    },
+    {
+      "product_id": 17979,
+      "expected_article": "MS-Challenger A620A 2.5G",
+      "expected_name": "Материнская плата MaxSun Challenger A620A 2.5G, MS-Challenger A620A 2.5G",
+      "expected_sku": "p1:88936486",
+      "expected_before": null,
+      "source_url": "https://www.maxsun.com.cn/2024/0329/6171.html",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN",
+        "2 x SYS_FAN1/2"
+      ],
+      "expected_count": 3,
+      "evidence": "Exact A620A 2.5G specification manual lists one CPU fan and two system fan sockets, naming SYS_FAN2 separately as the exception to smart speed control. No current rating or individual modes are stated. Manufacturer manual mirror: https://manuals.plus/m/7745754fe097e8c894830ad8a2832b8317078bb2acb9eb2566f093ca4d0f553c_optim.pdf."
+    },
+    {
+      "product_id": 19111,
+      "expected_article": "PRIME H610M-A WIFI D4",
+      "expected_name": "Материнская плата ASUS PRIME H610M-A WIFI D4",
+      "expected_sku": "p1:57850",
+      "expected_before": null,
+      "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-a-wifi-d4/",
+      "source_kind": "manufacturer_site",
+      "value": [
+        "1 x CPU_FAN 4-pin PWM DC",
+        "2 x CHA_FAN 4-pin PWM DC"
+      ],
+      "expected_count": 3,
+      "evidence": "The exact PRIME H610M-A WIFI D4 manual lists one 4-pin CPU_FAN and two 4-pin CHA_FAN headers. Exact model cooling section confirms PWM/DC auto-detection on each. Maximum current is unspecified."
+    }
+  ]
+}

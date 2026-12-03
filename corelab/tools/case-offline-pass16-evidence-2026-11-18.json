@@ -1,0 +1,147 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 16121,
+      "expected_sku": "p1:88949821",
+      "expected_name": "Корпус Lian Li Lancool 217 INF G99.LAN217INFX.10R Black",
+      "expected_article": "G99.LAN217INFX.10R",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 170 mm; Rear: 1 x 140 mm",
+          "source_url": "https://lian-li.com/product/lancool-217-inf/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217INFX.10R. Exact LAN217INFX black Infinity model. Two fans below the PSU shroud are an alternative layout to the three above and are not counted concurrently. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 3 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-217-inf/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.LAN217INFX.10R. Exact LAN217INFX black Infinity model. Two fans below the PSU shroud are an alternative layout to the three above and are not counted concurrently. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "E-ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "SSI-EEB",
+            "ATX Rear Connector"
+          ],
+          "source_url": "https://lian-li.com/product/lancool-217-inf/",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "E-ATX",
+              "Micro-ATX",
+              "Mini-ITX",
+              "SSI-EEB"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/00ceea04c507d582/pc-case-lian-li-lancool-217-inf-g99lan217infx10r-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:40.502689+00:00"
+          },
+          "evidence": "G99.LAN217INFX.10R. Exact manufacturer Motherboard Support row confirms ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 334,
+      "expected_sku": "p1:88948276",
+      "expected_name": "Корпус Lian Li B4X-WD G99.B4X-WD.00 Black",
+      "expected_article": "G99.B4X-WD.00",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX",
+            "SFX"
+          ],
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4X-WD.00. Exact B4X-WD Wood Black support table identifies ATX up to 140 mm and SFX."
+        },
+        "case_preinstalled_fans": {
+          "value": "Top: 2 x 120 mm slim 15 mm",
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4X-WD.00. Exact Wood version. Common capacity with the allowed ATX or SFX PSU and existing drive positions. Larger front, side and bottom layouts depend on PSU, GPU or occupied storage positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Side: 2 x 120 mm",
+            "Bottom: 1 x 120 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://lian-li.com/product/b4-matx/",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "G99.B4X-WD.00. Exact Wood version. Common capacity with the allowed ATX or SFX PSU and existing drive positions. Larger front, side and bottom layouts depend on PSU, GPU or occupied storage positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18367,
+      "expected_sku": "p1:88946455",
+      "expected_name": "Корпус Ocypus Gamma C54 ARGB Gamma-C54-BKD300XX-GL Black",
+      "expected_article": "Gamma-C54-BKD300XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c54-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C54-BKD300XX-GL. Exact Gamma C54 BK/WH ARGB factory cooling table. The supplier lists three 140 mm on top for ARGB, versus two in the related C54 layout. Store the confirmed 120 mm layout pending confirmation of the discrepant 140 mm alternative. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c54-argb--0.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C54-BKD300XX-GL. Exact Gamma C54 BK/WH ARGB factory cooling table. The supplier lists three 140 mm on top for ARGB, versus two in the related C54 layout. Store the confirmed 120 mm layout pending confirmation of the discrepant 140 mm alternative. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 2327,
+      "expected_sku": "p1:88942274",
+      "expected_name": "Корпус Ocypus Gamma C54 ARGB Gamma-C54-WHD300XX-GL White",
+      "expected_article": "Gamma-C54-WHD300XX-GL",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm PWM ARGB; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c54-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C54-WHD300XX-GL. Exact Gamma C54 BK/WH ARGB factory cooling table. The supplier lists three 140 mm on top for ARGB, versus two in the related C54 layout. Store the confirmed 120 mm layout pending confirmation of the discrepant 140 mm alternative. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.ocypus.com/specification/case/gamma-c54-argb--1.html",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Gamma-C54-WHD300XX-GL. Exact Gamma C54 BK/WH ARGB factory cooling table. The supplier lists three 140 mm on top for ARGB, versus two in the related C54 layout. Store the confirmed 120 mm layout pending confirmation of the discrepant 140 mm alternative. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

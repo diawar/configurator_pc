@@ -1,0 +1,87 @@
+body:has(.over-auth-page) { min-width: 0; }
+
+.over-auth-page {
+  --over-orange: #fb7602;
+  --over-auth-accent: #a64b06;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #f7f7f3;
+  color: var(--ink);
+}
+
+.over-auth-card {
+  width: min(100%, 320px);
+  display: grid;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.over-auth-brand { color: var(--over-auth-accent); font-size: 13px; font-weight: 700; line-height: 18px; }
+.over-auth-card h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.over-auth-card label { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; line-height: 16px; }
+
+.over-auth-card input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #dfe2d5;
+  border-radius: 7px;
+  background: #fff;
+  color: inherit;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.over-auth-card label input { margin-top: 6px; }
+.over-auth-card :is(input, button):focus-visible { outline: 2px solid var(--over-auth-accent); outline-offset: 2px; }
+.over-auth-card input[aria-invalid="true"] { border-color: #ad3434; }
+
+.over-password-field { position: relative; }
+.over-password-field input { padding-inline-end: 77px; }
+.over-password-field button {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-end: 4px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--over-auth-accent);
+  font-size: 12px;
+  cursor: pointer;
+}
+.over-password-field button:hover { background: #fff4e9; }
+
+.over-auth-submit {
+  min-height: 36px;
+  margin-top: 8px;
+  padding: 7px 12px;
+  border: 1px solid #f3bc89;
+  border-radius: 7px;
+  background: #fff4e9;
+  color: #803601;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.over-auth-submit:hover:not(:disabled) { border-color: var(--over-orange); background: #ffead6; }
+.over-auth-submit:disabled { opacity: .65; cursor: wait; }
+.over-auth-description, .over-auth-error { margin: 0; font-size: 12px; line-height: 1.5; }
+.over-auth-error { color: #982626; }
+.over-auth-mfa code, .over-recovery-codes code { font-size: .8rem; overflow-wrap: anywhere; }
+.over-recovery-codes { margin: .4rem 0; padding-inline-start: 1.25rem; line-height: 1.65; }
+.over-mfa-restart { justify-self: start; background: none; color: inherit; border: 0; padding: 0; font-size: 12px; text-decoration: underline; cursor: pointer; }
+
+@media (pointer: coarse) {
+  .over-auth-card input, .over-auth-submit { min-height: 44px; }
+  .over-auth-card input { font-size: 16px; }
+}

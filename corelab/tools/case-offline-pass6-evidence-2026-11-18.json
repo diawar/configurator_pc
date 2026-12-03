@@ -1,0 +1,493 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3518,
+      "expected_sku": "p1:88948189",
+      "expected_name": "Корпус Montech AIR 100 ARGB (W) White",
+      "expected_article": "AIR 100 ARGB -W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB DC; Rear: 1 x 120 mm ARGB DC",
+          "source_url": "https://www.montechpc.com/air-100-argb",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 100 ARGB -W. AIR 100 ARGB White, exact official included fans and mounting inventory. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/air-100-argb",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 100 ARGB -W. AIR 100 ARGB White, exact official included fans and mounting inventory. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3519,
+      "expected_sku": "p1:88948188",
+      "expected_name": "Корпус Montech AIR 100 LITE (B) Black",
+      "expected_article": "AIR 100 LITE -B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 1 x 120 mm DC; Rear: 1 x 120 mm DC",
+          "source_url": "https://www.montechpc.com/air-100-lite",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 100 LITE -B. AIR 100 Lite Black and White, one stock front 120 mm occupies one of three positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm",
+            "Front: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/air-100-lite",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 100 LITE -B. AIR 100 Lite Black and White, one stock front 120 mm occupies one of three positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3520,
+      "expected_sku": "p1:88948187",
+      "expected_name": "Корпус Montech AIR 100 LITE (W) White",
+      "expected_article": "AIR 100 LITE -W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 1 x 120 mm DC; Rear: 1 x 120 mm DC",
+          "source_url": "https://www.montechpc.com/air-100-lite",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 100 LITE -W. AIR 100 Lite Black and White, one stock front 120 mm occupies one of three positions. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm",
+            "Front: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/air-100-lite",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 100 LITE -W. AIR 100 Lite Black and White, one stock front 120 mm occupies one of three positions. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3546,
+      "expected_sku": "p1:88948139",
+      "expected_name": "Корпус Montech AIR 903 BASE (B) Black",
+      "expected_article": "AIR 903 BASE -B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm PWM; Rear: 1 x 140 mm PWM",
+          "source_url": "https://www.montechpc.com/air-903-base",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 903 BASE -B. AIR 903 BASE Black and White, two of three native 140 mm front positions occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/air-903-base",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 903 BASE -B. AIR 903 BASE Black and White, two of three native 140 mm front positions occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3552,
+      "expected_sku": "p1:88948138",
+      "expected_name": "Корпус Montech AIR 903 BASE (W) White",
+      "expected_article": "AIR 903 BASE -W",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 140 mm PWM; Rear: 1 x 140 mm PWM",
+          "source_url": "https://www.montechpc.com/air-903-base",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 903 BASE -W. AIR 903 BASE Black and White, two of three native 140 mm front positions occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm",
+            "Front: 1 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/air-903-base",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 903 BASE -W. AIR 903 BASE Black and White, two of three native 140 mm front positions occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5168,
+      "expected_sku": "p1:88948137",
+      "expected_name": "Корпус Montech AIR 903 MAX (B) Black",
+      "expected_article": "AIR 903 MAX -B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm HP140 ARGB PWM; Rear: 1 x 140 mm PWM",
+          "source_url": "https://www.montechpc.com/air-903-max",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 903 MAX -B. AIR 903 MAX Black with four factory fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/air-903-max",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "AIR 903 MAX -B. AIR 903 MAX Black with four factory fans. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 5148,
+      "expected_sku": "p1:88948176",
+      "expected_name": "Корпус Montech X3 GLASS (B) Black",
+      "expected_article": "X3-GLASS-B",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 140 mm RGB Molex; Top: 2 x 120 mm RGB Molex; Rear: 1 x 120 mm RGB Molex",
+          "source_url": "https://www.montechpc.com/x3-glass",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X3-GLASS-B. X3 Glass black six-fan configuration. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://www.montechpc.com/x3-glass",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X3-GLASS-B. X3 Glass black six-fan configuration. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3530,
+      "expected_sku": "p1:88948140",
+      "expected_name": "Корпус Montech KING 95 PRO Red",
+      "expected_article": "KING 95 PRO (Red)",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 140 mm RX140 ARGB PWM; Bottom: 3 x 120 mm RX120 ARGB PWM; Rear: 1 x 120 mm AX120 ARGB PWM",
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Red). KING 95 PRO Red includes all six side, bottom and rear fans. Alternate front panel can relocate the side fans; no extra positions are counted for the conversion. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.montechpc.com/king-95-pro",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "KING 95 PRO (Red). KING 95 PRO Red includes all six side, bottom and rear fans. Alternate front panel can relocate the side fans; no extra positions are counted for the conversion. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 16078,
+      "expected_sku": "p1:88945229",
+      "expected_name": "Корпус Arctic Xtender ACPCC00014A White",
+      "expected_article": "ACPCC00014A",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 140 mm P14 Pro Reverse A-RGB; Rear: 2 x 120 mm P12 Pro A-RGB",
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00014A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00014A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18380,
+      "expected_sku": "p1:88945231",
+      "expected_name": "Корпус Arctic Xtender ACPCC00015A Black",
+      "expected_article": "ACPCC00015A",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 140 mm P14 Pro Reverse A-RGB; Rear: 2 x 120 mm P12 Pro A-RGB",
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00015A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00015A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 18601,
+      "expected_sku": "p1:88945234",
+      "expected_name": "Корпус Arctic Xtender VG ACPCC00016A Black",
+      "expected_article": "ACPCC00016A",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 140 mm P14 Pro Reverse A-RGB; Rear: 2 x 120 mm P12 Pro A-RGB",
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00016A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00016A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 14828,
+      "expected_sku": "p1:88945235",
+      "expected_name": "Корпус Arctic Xtender VG ACPCC00017A White",
+      "expected_article": "ACPCC00017A",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 140 mm P14 Pro Reverse A-RGB; Rear: 2 x 120 mm P12 Pro A-RGB",
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00017A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00017A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10493,
+      "expected_sku": "p1:88945236",
+      "expected_name": "Корпус Arctic Xtender VG ACPCC00019A Black",
+      "expected_article": "ACPCC00019A",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 140 mm P14 Pro Reverse A-RGB; Rear: 2 x 120 mm P12 Pro A-RGB",
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00019A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 3 x 140 mm"
+          ],
+          "source_url": "https://www.arctic.de/media/a5/99/1e/1752239483/Spec_Sheet_Xtender_Xtender_VG_EN.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "ACPCC00019A. ARCTIC Xtender / Xtender VG common exact datasheet; all five SKUs listed in the model table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 7448,
+      "expected_sku": "p1:88941749",
+      "expected_name": "Корпус Zalman P60 White",
+      "expected_article": "P60 White",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm; Rear: 2 x 120 mm",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1715",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P60 White. P60 White exact vendor cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1715",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P60 White. P60 White exact vendor cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 11701,
+      "expected_sku": "p1:88941744",
+      "expected_name": "Корпус Zalman P40 Namu White",
+      "expected_article": "P40 NAMU White",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1653",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P40 NAMU White. P40 NAMU White exact vendor cooling table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1653",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P40 NAMU White. P40 NAMU White exact vendor cooling table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 10111,
+      "expected_sku": "p1:88937129",
+      "expected_name": "Корпус Corsair FRAME 4000D Modular CC-9011290-WW Black",
+      "expected_article": "CC-9011290-WW",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011290-ww/frame-4000d-modular-mid-tower-pc-case-cc-9011290-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011290-WW. Exact CC-9011290-WW black model. Vendor explicitly lists no included fans and gives alternatives per zone. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Front: 3 x 120 mm or 2 x 140 mm or 2 x 200 mm",
+            "Bottom: 2 x 120 mm",
+            "Side: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm or 1 x 140 mm"
+          ],
+          "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011290-ww/frame-4000d-modular-mid-tower-pc-case-cc-9011290-ww",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "CC-9011290-WW. Exact CC-9011290-WW black model. Vendor explicitly lists no included fans and gives alternatives per zone. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 3106,
+      "expected_sku": "p1:88944898",
+      "expected_name": "Корпус Deepcool CG590U 5F R-CG590U-BKAGA5-G Black",
+      "expected_article": "R-CG590U-BKAGA5-G",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm ARGB PWM; Rear: 2 x 120 mm ARGB PWM",
+          "source_url": "https://www.deepcool.com/products/Cases/CG590U-5F-Sleek-Showcase-ATX-Case-with-5-ARGB-PWM-Fans/2026/22640.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG590U-BKAGA5-G. Exact R-CG590U-BKAGA5-G, both factory fan zones are filled. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CG590U-5F-Sleek-Showcase-ATX-Case-with-5-ARGB-PWM-Fans/2026/22640.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG590U-BKAGA5-G. Exact R-CG590U-BKAGA5-G, both factory fan zones are filled. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CG590U-5F-Sleek-Showcase-ATX-Case-with-5-ARGB-PWM-Fans/2026/22640.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/7995ea11ef55d9cb/pc-case-deepcool-cg590u-5f-r-cg590u-bkaga5-g-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:42.984955+00:00"
+          },
+          "evidence": "R-CG590U-BKAGA5-G. Exact article compatibility table names both rear-connector layouts.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 14258,
+      "expected_sku": "p1:88924351",
+      "expected_name": "Корпус Deepcool CH160 R-CH160-WHNGI0-G-1 White",
+      "expected_article": "R-CH160-WHNGI0-G-1",
+      "properties": {
+        "case_front_usb_headers": {
+          "value": [
+            "2 x USB 3.0",
+            "1 x USB Type-C"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CH160-WH-Portable-High-Airflow-M-ITX-Case/2024/18120.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH160-WHNGI0-G-1. Exact white R-CH160-WHNGI0-G-1, front I/O two USB 3.0 Type-A and one Gen2 Type-C."
+        }
+      }
+    },
+    {
+      "product_id": 9801,
+      "expected_sku": "p1:88924594",
+      "expected_name": "Корпус MSI MPG Velox 100R White",
+      "expected_article": "MPG VELOX 100R WHITE",
+      "properties": {
+        "case_psu_form_factor": {
+          "value": [
+            "ATX"
+          ],
+          "source_url": "https://storage-asset.msi.com/datasheet/pcc/tw/MPG-VELOX-100R-WHITE.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "MPG VELOX 100R WHITE. Exact MSI MPG VELOX 100R WHITE datasheet, Power Supply Support ATX."
+        }
+      }
+    }
+  ]
+}

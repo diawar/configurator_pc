@@ -1,0 +1,22 @@
+{
+  "organization_id": 1,
+  "checked_on": "2026-11-27",
+  "product_id": 14903,
+  "sku": "p1:88943388",
+  "article": "CL-W433-PL12SW-A",
+  "manufacturer": "Thermaltake",
+  "property": "cpu_cooler_sockets",
+  "before": {
+    "value": ["LGA1851"],
+    "source_url": "https://shop.kz/offer/kuler-s-vodyanym-okhlazhdeniem-thermaltake-magfloe-360-ultra-white/",
+    "source_kind": "retailer_site",
+    "state": "known"
+  },
+  "after": {
+    "value": ["LGA2066", "LGA2011-3", "LGA2011", "LGA1851", "LGA1700", "LGA1200", "LGA1156", "LGA1155", "LGA1151", "LGA1150", "AM5", "AM4", "AM3+", "AM3", "AM2+", "AM2", "FM2", "FM1"],
+    "source_url": "https://asset.conrad.com/media10/add/160267/c1/-/en/003436493DS00/podatkovna-tablica-3436493-thermaltake-magfloe-360-ultra-all-in-one-liquid-cooler-black-cpu-hladnjak-sa-ventilatorom.pdf#page=2",
+    "source_kind": "manufacturer_document",
+    "state": "known"
+  },
+  "evidence": "Thermaltake MAGFloe 360 Ultra ARGB CPU AIO Liquid Cooler, revision A, 2025.01. The CPU Socket row on PDF page 2 applies to CL-W432-PL12SW-A Black and CL-W433-PL12SW-A Snow Edition and lists the complete Intel and AMD mount set. The manufacturer's exact Snow Edition product page independently lists the same sockets at https://thermaltakeusa.com/products/magfloe-360-ultra-argb-sync-aio-liquid-cooler-snow-edition-cl-w433-pl12sw-a."
+}

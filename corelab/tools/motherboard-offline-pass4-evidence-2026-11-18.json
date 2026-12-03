@@ -1,0 +1,536 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "motherboard",
+  "products": [
+    {
+      "product_id": 821,
+      "expected_name": "Материнская плата ASUS PRIME Z890-P",
+      "expected_sku": "p1:88931376",
+      "expected_article": "PRIME Z890-P",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p/techspec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact ASUS model PRIME Z890-P. Manufacturer specification: 1 x USB 10Gbps connector (supports USB Type-C®) | 2 x USB 5Gbps headers support 4 additional USB 5Gbps ports | 2 x USB 2.0 headers support 4 additional USB 2.0 ports",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 844,
+      "expected_name": "Материнская плата ASRock B850M PRO-A",
+      "expected_sku": "p1:88933791",
+      "expected_article": "B850M PRO-A",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_socket: AM5.",
+          "expected_before": null
+        },
+        "motherboard_chipset": {
+          "value": "AMD B850",
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_chipset: AMD B850.",
+          "expected_before": null
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. memory_type: DDR5.",
+          "expected_before": null
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_memory_slots: 4.",
+          "expected_before": null
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_max_memory_gb: 256.",
+          "expected_before": null
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_form_factor: Micro-ATX.",
+          "expected_before": null
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_sata_ports: 4.",
+          "expected_before": null
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_m2_slots: 3.",
+          "expected_before": null
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2_1: 2280, PCIe 5.0 x4 with Ryzen 9000/7000 or PCIe 4.0 x4 with Phoenix 1 or PCIe 4.0 x2 with Phoenix 2",
+            "M2_2: 2280 PCIe 4.0 x4",
+            "M2_3: 2280 PCIe 4.0 x4; disables PCIE2"
+          ],
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_m2_interfaces: ['M2_1: 2280, PCIe 5.0 x4 with Ryzen 9000/7000 or PCIe 4.0 x4 with Phoenix 1 or PCIe 4.0 x2 with Phoenix 2', 'M2_2: 2280 PCIe 4.0 x4', 'M2_3: 2280 PCIe 4.0 x4; disables PCIE2'].",
+          "expected_before": null
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1); PCIe 4.0 x4 (Ryzen 8000 Phoenix 2)",
+          "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro-A/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_pcie_x16: PCIe 5.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1); PCIe 4.0 x4 (Ryzen 8000 Phoenix 2).",
+          "expected_before": null
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Onboard headers diagrams list two USB 2.0, two USB 3.2 Gen1 and one front Type-C header.",
+          "expected_before": null
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "The manual explicitly permits a 4-pin plug on ATX12V1. ATX12V2 is optional and suggested for advanced overclocking.",
+          "expected_before": null
+        },
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN1 4-pin PWM 1 A",
+            "1 x CPU_FAN2/PUMP 4-pin PWM DC 3 A",
+            "3 x CHA_FAN1~3 4-pin PWM DC 3 A"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Pinouts and supported current in fan connector sections. CPU_FAN2 supports CPU fan or pump.",
+          "expected_before": null
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://download.asrock.com/Manual/B850M%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "The exact board assembly and onboard connector diagrams show standard component-side connectors.",
+          "expected_before": null
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "3 x 3-pin 5V ARGB",
+            "1 x RGB_LED1 4-pin 12V RGB"
+          ],
+          "source_url": "https://download.asrock.com/Manual/B850M%20Pro-A.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Onboard connector inventory and RGB/ARGB pinout diagrams.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 1275,
+      "expected_name": "Материнская плата ASUS ROG STRIX Z690-F GAMING WIFI",
+      "expected_sku": "p1:54199",
+      "expected_article": "ROG STRIX Z690-F GAMING WIFI",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z690-f-gaming-wifi-model/spec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact ASUS model ROG STRIX Z690-F GAMING WIFI. Manufacturer specification: 1 x USB 3.2 Gen 2x2 connector (supports USB Type-C®) | 1 x USB 3.2 Gen 1 header supports additional 2 USB 3.2 Gen 1 ports | 2 x USB 2.0 headers support additional 4 USB 2.0 ports",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4437,
+      "expected_name": "Материнская плата Gigabyte B840 Gaming X WIFI6E, B840 GAMING X WF6E",
+      "expected_sku": "p1:88941685",
+      "expected_article": "B840 GAMING X WF6E",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM5",
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_socket: AM5.",
+          "expected_before": null
+        },
+        "motherboard_chipset": {
+          "value": "AMD B840",
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_chipset: AMD B840.",
+          "expected_before": null
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. memory_type: DDR5.",
+          "expected_before": null
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_memory_slots: 4.",
+          "expected_before": null
+        },
+        "motherboard_max_memory_gb": {
+          "value": 256,
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_max_memory_gb: 256.",
+          "expected_before": null
+        },
+        "motherboard_form_factor": {
+          "value": "ATX",
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_form_factor: ATX.",
+          "expected_before": null
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_sata_ports: 4.",
+          "expected_before": null
+        },
+        "motherboard_m2_slots": {
+          "value": 3,
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_m2_slots: 3.",
+          "expected_before": null
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M2A_CPU: 2280/2580/22110/25110 PCIe 4.0 x4/x2",
+            "M2B_CPU: 2280/2580/22110/25110 PCIe 4.0 x4/x2 (x2 only with Ryzen 8000 Phoenix 2)",
+            "M2C_SB: 2280/2580/22110/25110 PCIe 3.0 x4/x2"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_m2_interfaces: ['M2A_CPU: 2280/2580/22110/25110 PCIe 4.0 x4/x2', 'M2B_CPU: 2280/2580/22110/25110 PCIe 4.0 x4/x2 (x2 only with Ryzen 8000 Phoenix 2)', 'M2C_SB: 2280/2580/22110/25110 PCIe 3.0 x4/x2'].",
+          "expected_before": null
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1); PCIe 4.0 x4 (Ryzen 8000 Phoenix 2)",
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_pcie_x16: PCIe 4.0 x16 (Ryzen 9000/7000); PCIe 4.0 x8 (Ryzen 8000 Phoenix 1); PCIe 4.0 x4 (Ryzen 8000 Phoenix 2).",
+          "expected_before": null
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Internal I/O Connectors enumerates two USB 2.0, two USB 3.2 Gen1 and one front Type-C header.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 4580,
+      "expected_name": "Материнская плата ASUS PRIME B660M-A WIFI D4",
+      "expected_sku": "p1:56778",
+      "expected_article": "PRIME B660M-A WIFI D4",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "3 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b660m-a-wifi-d4/techspec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact ASUS model PRIME B660M-A WIFI D4. Manufacturer specification: 2 x USB 3.2 Gen 1 headers support additional 4 USB 3.2 Gen 1 ports | 1 x USB 3.2 Gen 1 connector (supports USB Type-C®) | 2 x USB 2.0 headers support additional 4 USB 2.0 ports | 1 x USB 2.0 header support 1 USB 2.0 port",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 5635,
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR X870E HERO",
+      "expected_sku": "p1:88954844",
+      "expected_article": "ROG CROSSHAIR X870E HERO",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "2 x USB Type-C Type-E"
+          ],
+          "source_url": "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact ASUS model ROG CROSSHAIR X870E HERO. Manufacturer specification: 2 x USB 20Gbps connectors (support USB Type-C® ) | 2 x USB 5Gbps headers support 4 additional USB 5Gbps ports | 2 x USB 2.0 headers support 4 additional USB 2.0 ports",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 7682,
+      "expected_name": "Материнская плата Biostar B550GTQ",
+      "expected_sku": "p1:88943981",
+      "expected_article": "B550GTQ",
+      "properties": {
+        "motherboard_socket": {
+          "value": "AM4",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_socket: AM4.",
+          "expected_before": null
+        },
+        "motherboard_chipset": {
+          "value": "AMD B550",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_chipset: AMD B550.",
+          "expected_before": null
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. memory_type: DDR4.",
+          "expected_before": null
+        },
+        "motherboard_memory_slots": {
+          "value": 4,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_memory_slots: 4.",
+          "expected_before": null
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_max_memory_gb: 128.",
+          "expected_before": null
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_form_factor: Micro-ATX.",
+          "expected_before": null
+        },
+        "motherboard_sata_ports": {
+          "value": 6,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_sata_ports: 6.",
+          "expected_before": null
+        },
+        "motherboard_m2_slots": {
+          "value": 2,
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_m2_slots: 2.",
+          "expected_before": null
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "PCIE-M2_1: 2242/2260/2280, SATA or PCIe 4.0 x4 with Ryzen 5000/3000, PCIe 3.0 x4 with Ryzen 5000G/4000G",
+            "PCIE-M2_2: 2242/2260/2280, PCIe 3.0 x4 or SATA; PCIe disables SATA3/SATA4, SATA disables SATA3"
+          ],
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_m2_interfaces: ['PCIE-M2_1: 2242/2260/2280, SATA or PCIe 4.0 x4 with Ryzen 5000/3000, PCIe 3.0 x4 with Ryzen 5000G/4000G', 'PCIE-M2_2: 2242/2260/2280, PCIe 3.0 x4 or SATA; PCIe disables SATA3/SATA4, SATA disables SATA3'].",
+          "expected_before": null
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_document",
+          "evidence": "Internal I/O lists two USB 2.0 headers and one USB 3.2 Gen1 header.",
+          "expected_before": null
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.biostar.com.tw/app/en/mb/export/spec_export.php?S_ID=985",
+          "source_kind": "manufacturer_document",
+          "evidence": "Internal I/O lists one 8-pin CPU rail input alongside the 24-pin main connector.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 9937,
+      "expected_name": "Материнская плата Gigabyte H610M H V2 DDR5",
+      "expected_sku": "p1:88932141",
+      "expected_article": "H610M H V2 DDR5",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_socket: LGA1700.",
+          "expected_before": null
+        },
+        "motherboard_chipset": {
+          "value": "Intel H610",
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_chipset: Intel H610.",
+          "expected_before": null
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. memory_type: DDR5.",
+          "expected_before": null
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_memory_slots: 2.",
+          "expected_before": null
+        },
+        "motherboard_max_memory_gb": {
+          "value": 128,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_max_memory_gb: 128.",
+          "expected_before": null
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_form_factor: Micro-ATX.",
+          "expected_before": null
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_sata_ports: 4.",
+          "expected_before": null
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_m2_slots: 1.",
+          "expected_before": null
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Socket 3 M-key: 2260/2280 PCIe 3.0 x4/x2"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_m2_interfaces: ['M.2 Socket 3 M-key: 2260/2280 PCIe 3.0 x4/x2'].",
+          "expected_before": null
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact-model manufacturer specification, CPU, Memory, Form Factor, Storage or Expansion Slots section. motherboard_pcie_x16: PCIe 4.0 x16.",
+          "expected_before": null
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Internal I/O lists two USB 2.0 headers and one USB 3.2 Gen1 header.",
+          "expected_before": null
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/H610M-H-V2-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "evidence": "Internal I/O lists one 8-pin ATX12V input.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 10271,
+      "expected_name": "Материнская плата ASUS PRIME B760M-A WIFI",
+      "expected_sku": "p1:88911262",
+      "expected_article": "PRIME B760M-A WIFI",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "3 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "1 x USB Type-C Type-E"
+          ],
+          "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a-wifi/techspec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact ASUS model PRIME B760M-A WIFI. Manufacturer specification: 2 x USB 3.2 Gen 1 headers support 4 additional USB 3.2 Gen 1 ports | 1 x USB 3.2 Gen 1 connector (supports USB Type-C®) | 2 x USB 2.0 headers support 4 additional USB 2.0 ports | 1 x USB 2.0 header supports 1 additional USB 2.0 port",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 11508,
+      "expected_name": "Материнская плата ASUS ROG CROSSHAIR 2006",
+      "expected_sku": "p1:88956114",
+      "expected_article": "ROG CROSSHAIR 2006",
+      "properties": {
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "3 x USB 2.0 9-pin",
+            "2 x USB 3.2 Gen1 19-pin",
+            "2 x USB Type-C Type-E"
+          ],
+          "source_url": "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-2006/spec/",
+          "source_kind": "manufacturer_site",
+          "evidence": "Exact ASUS model ROG CROSSHAIR 2006. Manufacturer specification: 2 x USB 20Gbps connectors (support USB Type-C® ) | 2 x USB 5Gbps headers support 4 additional USB 5Gbps ports | 3 x USB 2.0 headers support 6 additional USB 2.0 ports",
+          "expected_before": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "organization_id": 1,
+  "name": "catalog_compatibility_2026_11_27_batch1",
+  "checked_on": "2026-11-27",
+  "products": [
+    {
+      "id": 19915,
+      "name": "Оперативная память DDR4 3200/16Gb Hiksemi Armor Black, HSC416U32D2",
+      "sku": "p1:88947532",
+      "article": "HSC416U32D2",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 4,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "UDIMM",
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46432",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC416U32D2 16G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46432",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC416U32D2 16G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 22324,
+      "name": "Оперативная память для ноутбука DDR4 2666/8Gb Netac Basic SO-DIMM, NTBSD4N26SP-08",
+      "sku": "p1:88939438",
+      "article": "NTBSD4N26SP-08",
+      "manufacturer": "Netac",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 4,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N26SP-08 at 8 GB and 2666 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N26SP-08 at 8 GB and 2666 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N26SP-08 at 8 GB and 2666 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 2666,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N26SP-08 at 8 GB and 2666 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N26SP-08 at 8 GB and 2666 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 12178,
+      "name": "Оперативная память для ноутбука DDR4 2666/4Gb Hikvision S1 SO-DIMM, HKED4042BBA1D0ZA1",
+      "sku": "p1:53882",
+      "article": "HKED4042BBA1D0ZA1",
+      "manufacturer": "HIKVISION",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 2,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "HIKVISION DDR4 S1 Series Specification Sheet",
+          "url": "https://flytec.com.py/download/files/suck/DDR4%20S1-Datasheet-20200811%281%29.pdf",
+          "evidence": "General Description and Product Specification list HKED4042BBA1D0ZA1 as a 4 GB DDR4-2666 260-pin SO-DIMM module.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "HIKVISION DDR4 S1 Series Specification Sheet",
+          "url": "https://flytec.com.py/download/files/suck/DDR4%20S1-Datasheet-20200811%281%29.pdf",
+          "evidence": "General Description and Product Specification list HKED4042BBA1D0ZA1 as a 4 GB DDR4-2666 260-pin SO-DIMM module.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 4,
+          "source_title": "HIKVISION DDR4 S1 Series Specification Sheet",
+          "url": "https://flytec.com.py/download/files/suck/DDR4%20S1-Datasheet-20200811%281%29.pdf",
+          "evidence": "General Description and Product Specification list HKED4042BBA1D0ZA1 as a 4 GB DDR4-2666 260-pin SO-DIMM module.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 2666,
+          "source_title": "HIKVISION DDR4 S1 Series Specification Sheet",
+          "url": "https://flytec.com.py/download/files/suck/DDR4%20S1-Datasheet-20200811%281%29.pdf",
+          "evidence": "General Description and Product Specification list HKED4042BBA1D0ZA1 as a 4 GB DDR4-2666 260-pin SO-DIMM module.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "HIKVISION DDR4 S1 Series Specification Sheet",
+          "url": "https://flytec.com.py/download/files/suck/DDR4%20S1-Datasheet-20200811%281%29.pdf",
+          "evidence": "General Description and Product Specification list HKED4042BBA1D0ZA1 as a 4 GB DDR4-2666 260-pin SO-DIMM module.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 9575,
+      "name": "Корпус Formula V Mana Black",
+      "sku": "p1:88923804",
+      "article": "Mana Black",
+      "manufacturer": "Formula V",
+      "categories": [
+        "Корпуса"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "case_motherboard_form_factors": {
+          "before": null,
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX"
+          ],
+          "source_title": "Formula V Line Mana, Mana Black specifications",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "Mana Black, EAN 4711401660002. Mana table: motherboard support ATX, micro ATX, mini-ITX; 3.5-inch bays 2, 2.5-inch bays 1; CPU cooler clearance 160 mm; top and bottom each 2 x 120 mm.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_35": {
+          "before": null,
+          "value": 2,
+          "source_title": "Formula V Line Mana, Mana Black specifications",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "Mana Black, EAN 4711401660002. Mana table: motherboard support ATX, micro ATX, mini-ITX; 3.5-inch bays 2, 2.5-inch bays 1; CPU cooler clearance 160 mm; top and bottom each 2 x 120 mm.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_drive_bays_25": {
+          "before": null,
+          "value": 1,
+          "source_title": "Formula V Line Mana, Mana Black specifications",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "Mana Black, EAN 4711401660002. Mana table: motherboard support ATX, micro ATX, mini-ITX; 3.5-inch bays 2, 2.5-inch bays 1; CPU cooler clearance 160 mm; top and bottom each 2 x 120 mm.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_cpu_cooler_max_height_mm": {
+          "before": null,
+          "value": 160,
+          "source_title": "Formula V Line Mana, Mana Black specifications",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "Mana Black, EAN 4711401660002. Mana table: motherboard support ATX, micro ATX, mini-ITX; 3.5-inch bays 2, 2.5-inch bays 1; CPU cooler clearance 160 mm; top and bottom each 2 x 120 mm.",
+          "source_kind": "manufacturer_site"
+        },
+        "case_fan_mounts": {
+          "before": null,
+          "value": [
+            "top: 2 x 120 mm",
+            "bottom: 2 x 120 mm"
+          ],
+          "source_title": "Formula V Line Mana, Mana Black specifications",
+          "url": "https://www.formulav-line.com/production/mana/",
+          "evidence": "Mana Black, EAN 4711401660002. Mana table: motherboard support ATX, micro ATX, mini-ITX; 3.5-inch bays 2, 2.5-inch bays 1; CPU cooler clearance 160 mm; top and bottom each 2 x 120 mm.",
+          "source_kind": "manufacturer_site"
+        }
+      }
+    },
+    {
+      "id": 13433,
+      "name": "Оперативная память DDR4 3200/8Gb Hiksemi Armor White, HSC408U32E2",
+      "sku": "p1:88947533",
+      "article": "HSC408U32E2",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 1,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46437",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC408U32E2 8G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "UDIMM",
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46437",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC408U32E2 8G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46437",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC408U32E2 8G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46437",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC408U32E2 8G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 3802,
+      "name": "Оперативная память для ноутбука DDR5 5600/32Gb Lexar SO-DIMM, LD5S32G56C46ST-BGS",
+      "sku": "p1:88942158",
+      "article": "LD5S32G56C46ST-BGS",
+      "manufacturer": "Lexar",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S32G56C46ST-BGS, 32 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S32G56C46ST-BGS, 32 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 32,
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S32G56C46ST-BGS, 32 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S32G56C46ST-BGS, 32 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S32G56C46ST-BGS, 32 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 6729,
+      "name": "Оперативная память для ноутбука DDR5 5600/8Gb Lexar SO-DIMM, LD5S08G56C46ST-BGS",
+      "sku": "p1:88950086",
+      "article": "LD5S08G56C46ST-BGS",
+      "manufacturer": "Lexar",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S08G56C46ST-BGS, 8 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S08G56C46ST-BGS, 8 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S08G56C46ST-BGS, 8 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 5600,
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S08G56C46ST-BGS, 8 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Lexar DDR5-5600 SO-DIMM Laptop Memory product sheet",
+          "url": "https://resources.lexar.com/download/1008/documents/14774/productsheet_ddr5_sodimm_laptop_memory_202508.pdf",
+          "evidence": "Ordering information lists LD5S08G56C46ST-BGS, 8 GB, single-pack DDR5-5600 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 10083,
+      "name": "Оперативная память DDR4 3200/8Gb Hiksemi Armor, HSC408U32D2",
+      "sku": "p1:88951426",
+      "article": "HSC408U32D2",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "UDIMM",
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46432",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC408U32D2 8G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46432",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC408U32D2 8G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 12287,
+      "name": "Оперативная память для ноутбука DDR4 3200/16Gb Netac Basic SO-DIMM, NTBSD4N32SP-16",
+      "sku": "p1:88921431",
+      "article": "NTBSD4N32SP-16",
+      "manufacturer": "Netac",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR4",
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N32SP-16 at 16 GB and 3200 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N32SP-16 at 16 GB and 3200 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N32SP-16 at 16 GB and 3200 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N32SP-16 at 16 GB and 3200 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N32SP-16 at 16 GB and 3200 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 12316,
+      "name": "Оперативная память для ноутбука DDR5 4800/16Gb Netac Basic SO-DIMM, NTBSD5N48SP-16",
+      "sku": "p1:88921435",
+      "article": "NTBSD5N48SP-16",
+      "manufacturer": "Netac",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR5",
+          "source_title": "Netac Basic SO DDR5 SODIMM",
+          "url": "https://v4.cecdn.yun300.cn/100001_2111025007/Netac%20Basic%20SO%20DDR5%20SODIMM%20Datasheet.pdf",
+          "evidence": "Ordering Information Table lists NTBSD5N48SP-16, single 16 GB DDR5 SO-DIMM at 4800 MT/s.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Netac Basic SO DDR5 SODIMM",
+          "url": "https://v4.cecdn.yun300.cn/100001_2111025007/Netac%20Basic%20SO%20DDR5%20SODIMM%20Datasheet.pdf",
+          "evidence": "Ordering Information Table lists NTBSD5N48SP-16, single 16 GB DDR5 SO-DIMM at 4800 MT/s.",
+          "source_kind": "manufacturer_document"
+        },
+        "capacity": {
+          "before": null,
+          "value": 16,
+          "source_title": "Netac Basic SO DDR5 SODIMM",
+          "url": "https://v4.cecdn.yun300.cn/100001_2111025007/Netac%20Basic%20SO%20DDR5%20SODIMM%20Datasheet.pdf",
+          "evidence": "Ordering Information Table lists NTBSD5N48SP-16, single 16 GB DDR5 SO-DIMM at 4800 MT/s.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 4800,
+          "source_title": "Netac Basic SO DDR5 SODIMM",
+          "url": "https://v4.cecdn.yun300.cn/100001_2111025007/Netac%20Basic%20SO%20DDR5%20SODIMM%20Datasheet.pdf",
+          "evidence": "Ordering Information Table lists NTBSD5N48SP-16, single 16 GB DDR5 SO-DIMM at 4800 MT/s.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Netac Basic SO DDR5 SODIMM",
+          "url": "https://v4.cecdn.yun300.cn/100001_2111025007/Netac%20Basic%20SO%20DDR5%20SODIMM%20Datasheet.pdf",
+          "evidence": "Ordering Information Table lists NTBSD5N48SP-16, single 16 GB DDR5 SO-DIMM at 4800 MT/s.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 19919,
+      "name": "Оперативная память DDR4 3200/16Gb Hiksemi Armor White, HSC416U32E2",
+      "sku": "p1:88947531",
+      "article": "HSC416U32E2",
+      "manufacturer": "Hiksemi",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_form_factor": {
+          "before": null,
+          "value": "UDIMM",
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46437",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC416U32E2 16G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "HIKSEMI ARMOR UDIMM DDR4",
+          "url": "https://sistema.pauta.com.br/api2/produto/pdf/46437",
+          "evidence": "Ordering Information lists the single DDR4 UDIMM HSC416U32E2 16G at 3200 MT/s. D2 and E2 are documented on different sheets.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 21994,
+      "name": "Оперативная память для ноутбука DDR4 3200/8Gb Netac Basic SO-DIMM, NTBSD4N32SP-08",
+      "sku": "p1:88916874",
+      "article": "NTBSD4N32SP-08",
+      "manufacturer": "Netac",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "capacity": {
+          "before": null,
+          "value": 8,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N32SP-08 at 8 GB and 3200 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 3200,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N32SP-08 at 8 GB and 3200 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Netac Basic SO DDR4 260-Pin SODIMM",
+          "url": "https://netaclatam.com/pdfs/latam/basic-DDR4-sodimm-pdf-1.pdf",
+          "evidence": "Ordering Information Table lists NTBSD4N32SP-08 at 8 GB and 3200 MT/s, one DDR4 SO-DIMM.",
+          "source_kind": "manufacturer_document"
+        }
+      }
+    },
+    {
+      "id": 29356,
+      "name": "Оперативная память для ноутбука DDR3 1333/4Gb Transcend SO-DIMM, TS512MSK64W3N",
+      "sku": "p1:88918902",
+      "article": "TS512MSK64W3N",
+      "manufacturer": "Transcend",
+      "categories": [
+        "Оперативная память"
+      ],
+      "over_stock": 0,
+      "properties": {
+        "memory_type": {
+          "before": null,
+          "value": "DDR3",
+          "source_title": "Transcend TS512MSK64W3N",
+          "url": "https://us.transcend-info.com/embedded/product/module/ddr3/ts512msk64w3n",
+          "evidence": "Exact model TS512MSK64W3N is a 4 GB DDR3-1333 unbuffered SO-DIMM module.",
+          "source_kind": "manufacturer_site"
+        },
+        "memory_form_factor": {
+          "before": null,
+          "value": "SODIMM",
+          "source_title": "Transcend TS512MSK64W3N",
+          "url": "https://us.transcend-info.com/embedded/product/module/ddr3/ts512msk64w3n",
+          "evidence": "Exact model TS512MSK64W3N is a 4 GB DDR3-1333 unbuffered SO-DIMM module.",
+          "source_kind": "manufacturer_site"
+        },
+        "capacity": {
+          "before": null,
+          "value": 4,
+          "source_title": "Transcend TS512MSK64W3N",
+          "url": "https://us.transcend-info.com/embedded/product/module/ddr3/ts512msk64w3n",
+          "evidence": "Exact model TS512MSK64W3N is a 4 GB DDR3-1333 unbuffered SO-DIMM module.",
+          "source_kind": "manufacturer_site"
+        },
+        "memory_frequency": {
+          "before": null,
+          "value": 1333,
+          "source_title": "Transcend TS512MSK64W3N",
+          "url": "https://us.transcend-info.com/embedded/product/module/ddr3/ts512msk64w3n",
+          "evidence": "Exact model TS512MSK64W3N is a 4 GB DDR3-1333 unbuffered SO-DIMM module.",
+          "source_kind": "manufacturer_site"
+        },
+        "module_count": {
+          "before": null,
+          "value": 1,
+          "source_title": "Transcend TS512MSK64W3N",
+          "url": "https://us.transcend-info.com/embedded/product/module/ddr3/ts512msk64w3n",
+          "evidence": "Exact model TS512MSK64W3N is a 4 GB DDR3-1333 unbuffered SO-DIMM module.",
+          "source_kind": "manufacturer_site"
+        }
+      }
+    }
+  ]
+}

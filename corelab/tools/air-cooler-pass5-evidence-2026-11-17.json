@@ -1,0 +1,80 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 20681,
+      "expected_sku": "p1:88925114",
+      "expected_name": "Кулер для процессора 1stPlayer PS130 Black",
+      "expected_article": "PS130 Black",
+      "properties": {
+        "cpu_cooler_height_mm": {
+          "value": 157,
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/PS130-Specification-.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official PS130 specification VER250825KN: manufacturer added TDP220W 7Aug2025; total dimensions130x90x157mm; one130mm fan shown, whole-unit POWER CONNECTOR4-pinPWM+3-pinaRGB, LED5V. Black single tower visually verified on cover. Socket list uses common confirmed115X/1200/1700+AM4/AM5;1851 not recorded because old socket table omits it despite updated cover."
+        },
+        "cpu_cooler_type": {
+          "value": "Башенный",
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/PS130-Specification-.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official PS130 specification VER250825KN: manufacturer added TDP220W 7Aug2025; total dimensions130x90x157mm; one130mm fan shown, whole-unit POWER CONNECTOR4-pinPWM+3-pinaRGB, LED5V. Black single tower visually verified on cover. Socket list uses common confirmed115X/1200/1700+AM4/AM5;1851 not recorded because old socket table omits it despite updated cover."
+        },
+        "cpu_cooler_tdp_w": {
+          "value": 220,
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/PS130-Specification-.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official PS130 specification VER250825KN: manufacturer added TDP220W 7Aug2025; total dimensions130x90x157mm; one130mm fan shown, whole-unit POWER CONNECTOR4-pinPWM+3-pinaRGB, LED5V. Black single tower visually verified on cover. Socket list uses common confirmed115X/1200/1700+AM4/AM5;1851 not recorded because old socket table omits it despite updated cover."
+        },
+        "cpu_cooler_sockets": {
+          "value": [
+            "LGA1150",
+            "LGA1151",
+            "LGA1155",
+            "LGA1156",
+            "LGA1200",
+            "LGA1700",
+            "AM4",
+            "AM5"
+          ],
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/PS130-Specification-.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official PS130 specification VER250825KN: manufacturer added TDP220W 7Aug2025; total dimensions130x90x157mm; one130mm fan shown, whole-unit POWER CONNECTOR4-pinPWM+3-pinaRGB, LED5V. Black single tower visually verified on cover. Socket list uses common confirmed115X/1200/1700+AM4/AM5;1851 not recorded because old socket table omits it despite updated cover."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/PS130-Specification-.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official PS130 specification VER250825KN: manufacturer added TDP220W 7Aug2025; total dimensions130x90x157mm; one130mm fan shown, whole-unit POWER CONNECTOR4-pinPWM+3-pinaRGB, LED5V. Black single tower visually verified on cover. Socket list uses common confirmed115X/1200/1700+AM4/AM5;1851 not recorded because old socket table omits it despite updated cover."
+        },
+        "cooler_fan_connectors": {
+          "value": [
+            {
+              "kind": "fan_pwm_4pin",
+              "count": 1,
+              "raw": "1 x 4-pin PWM"
+            }
+          ],
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/PS130-Specification-.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official PS130 specification VER250825KN: manufacturer added TDP220W 7Aug2025; total dimensions130x90x157mm; one130mm fan shown, whole-unit POWER CONNECTOR4-pinPWM+3-pinaRGB, LED5V. Black single tower visually verified on cover. Socket list uses common confirmed115X/1200/1700+AM4/AM5;1851 not recorded because old socket table omits it despite updated cover."
+        },
+        "cooling_lighting_connectors": {
+          "value": [
+            "1 x 3-pin 5V ARGB"
+          ],
+          "expected_before": null,
+          "source_url": "https://1stplayer.com/wp-content/uploads/2025/12/PS130-Specification-.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "Official PS130 specification VER250825KN: manufacturer added TDP220W 7Aug2025; total dimensions130x90x157mm; one130mm fan shown, whole-unit POWER CONNECTOR4-pinPWM+3-pinaRGB, LED5V. Black single tower visually verified on cover. Socket list uses common confirmed115X/1200/1700+AM4/AM5;1851 not recorded because old socket table omits it despite updated cover."
+        }
+      }
+    }
+  ]
+}

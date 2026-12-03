@@ -1,0 +1,188 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 500,
+      "expected_article": "TUF GAMING B760M-PLUS II",
+      "expected_name": "Материнская плата ASUS TUF GAMING B760M-PLUS II",
+      "expected_sku": "p1:88923495",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_B760M-PLUS_II/E23065_TUF_GAMING_B760M-PLUS_II_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B760M-PLUS II, Exact ASUS manual power section expressly allows connecting the 8-pin plug alone or both 8-pin plugs. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 821,
+      "expected_article": "PRIME Z890-P",
+      "expected_name": "Материнская плата ASUS PRIME Z890-P",
+      "expected_sku": "p1:88931376",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/PRIME%20Z890-P/E24345_PRIME_Z890-P_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME Z890-P, Exact motherboard layout diagram shows the CPU and main ATX power sockets, USB headers and front panel connectors on the component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 1957,
+      "expected_article": "TUF GAMING X870E-PLUS WIFI7",
+      "expected_name": "Материнская плата ASUS TUF GAMING X870E-PLUS WIFI7",
+      "expected_sku": "p1:88938608",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_X870E-PLUS_WIFI7/E26142_TUF_GAMING_X870E-PLUS_WIFI7_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING X870E-PLUS WIFI7, Power section explicitly allows an individual 8-pin plug or both plugs. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 2638,
+      "expected_article": "X870 MAX GAMING WIFI7 W",
+      "expected_name": "Материнская плата ASUS X870 MAX GAMING WIFI7 W",
+      "expected_sku": "p1:88936916",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/X870_MAX_GAMING_WIFI/E25880_X870_MAX_GAMING_WIFI7_SERIES_EM_WEB.pdf?model=X870+MAX+GAMING+WIFI7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 MAX GAMING WIFI7 W, The shared ASUS manual explicitly lists the standard and W variants. Its common Power connectors section allows one 8-pin plug or both. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 2639,
+      "expected_article": "X870 MAX GAMING WIFI7",
+      "expected_name": "Материнская плата ASUS X870 MAX GAMING WIFI7",
+      "expected_sku": "p1:88936915",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/X870_MAX_GAMING_WIFI/E25880_X870_MAX_GAMING_WIFI7_SERIES_EM_WEB.pdf?model=X870+MAX+GAMING+WIFI7",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "X870 MAX GAMING WIFI7, The shared ASUS manual explicitly lists the standard and W variants. Its common Power connectors section allows one 8-pin plug or both. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 2756,
+      "expected_article": "TUF GAMING B760M-PLUS WIFI II",
+      "expected_name": "Материнская плата ASUS TUF GAMING B760M-PLUS WiFi II",
+      "expected_sku": "p1:88923487",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/TUF_GAMING_B760M-PLUS_WIFI_II/C22905_TUF_GAMING_B760M-PLUS_WIFI_II_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B760M-PLUS WIFI II, The exact Chinese-language manual permits one 8-pin plug or both plugs in the power connector section. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 3678,
+      "expected_article": "TUF GAMING B850M-PLUS II",
+      "expected_name": "Материнская плата ASUS TUF GAMING B850M-PLUS II",
+      "expected_sku": "p1:88954836",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850M_PLUS_II/E26427_TUF_GAMING_B850M-PLUS_II_EM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B850M-PLUS II, Exact ASUS manual power section expressly allows connecting the 8-pin plug alone or both 8-pin plugs. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 5640,
+      "expected_article": "TUF GAMING B850M-PLUS WIFI7",
+      "expected_name": "Материнская плата ASUS TUF GAMING B850M-PLUS WIFI7",
+      "expected_sku": "p1:88954837",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM5/TUF_GAMING_B850M-PLUS_WIFI7/E28391_TUF_GAMING_B850M-PLUS_WIFI7_EM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING B850M-PLUS WIFI7, Exact ASUS manual power section expressly allows connecting the 8-pin plug alone or both 8-pin plugs. cpu_power_connectors: ['1 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 6520,
+      "expected_article": "TUF GAMING Z890-PLUS WIFI",
+      "expected_name": "Материнская плата ASUS TUF GAMING Z890-PLUS WIFI",
+      "expected_sku": "p1:88931554",
+      "properties": {
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "2 x 8-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1851/TUF_GAMING_Z890-PLUS_WIFI/E24160_TUF_GAMING_Z890-PLUS_WIFI_EM_WEB.pdf?model=TUF+GAMING+Z890-PLUS+WIFI",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "TUF GAMING Z890-PLUS WIFI, The power connector section specifically directs connecting both 8-pin power plugs. cpu_power_connectors: ['2 x 8-pin CPU']."
+        }
+      }
+    },
+    {
+      "product_id": 16980,
+      "expected_article": "PRIME B760M-K",
+      "expected_name": "Материнская плата ASUS PRIME B760M-K DDR5",
+      "expected_sku": "p1:88911263",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_B760M-K/E21845_PRIME_B760M-K_UM_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME B760M-K, Exact motherboard layout diagram shows the CPU and main ATX power sockets, USB headers and front panel connectors on the component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 22783,
+      "expected_article": "PRIME B760M-F",
+      "expected_name": "Материнская плата ASUS PRIME B760M-F",
+      "expected_sku": "p1:88941681",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_B760M-F/E24051_PRIME_B760M-F_UM_V2_WEB.pdf",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME B760M-F, Exact motherboard layout diagram shows the CPU and main ATX power sockets, USB headers and front panel connectors on the component side. rear_connector: False."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+'use strict';
+
+function parseBuildIntake(text, cities = []) {
+  const message=String(text).toLocaleLowerCase('ru-RU').replace(/ё/g,'е');
+  const result={};
+  const aliases={'павлодар':/павлодар(?:е|а|у)?/u,'алматы':/алмат[ыае]/u,
+    'астана':/астан[аеуы]/u,'караганда':/караганд[аеуы]/u,'экибастуз':/экибастуз(?:е|а|у)?/u};
+  const words=message.match(/[\p{L}-]+/gu)||[];
+  const locations=cities.filter(city=>{
+    const name=city.toLocaleLowerCase('ru-RU').replace(/ё/g,'е');
+    const alias=aliases[name];
+    return alias?words.some(word=>word.match(alias)?.[0]===word):
+      (' '+message.replace(/[^\p{L}\p{N}-]+/gu,' ')+' ').includes(' '+name+' ');
+  });
+  if(locations.length===1)result.city=locations[0];
+  const amount='(\\d+(?:[ \\u00a0\\u202f]\\d{3})*(?:[.,]\\d+)?)';
+  const unit='(млн|миллион(?:а|ов)?|тыс(?:яч[аи]?)?|[kк]|тенге|тг|₸)';
+  const explicit=new RegExp('бюджет(?:\\s+(?:пк|сборки|компьютера))?\\s*[:–—-]?\\s*(?:до\\s+)?'+amount+'\\s*'+unit+'?(?![\\p{L}\\p{N}])','gu');
+  const currency=new RegExp('(?:^|[^\\p{L}\\p{N}])'+amount+'\\s*'+unit+'(?![\\p{L}\\p{N}])','gu');
+  const partLimit=componentPriceLimit(message);
+  for(const budget of [...message.matchAll(explicit),...(!partLimit?message.matchAll(currency):[])]){
+    const value=Number(budget[1].replace(/\s/g,'').replace(',','.'))*(/^млн|^миллион/u.test(budget[2])?1000000:/^(?:тыс|[kк]$)/u.test(budget[2])?1000:1);
+    const resolutionShorthand=/^[24]$/u.test(budget[1])&&/^[kк]$/u.test(budget[2])&&!budget[0].startsWith('бюджет');
+    if(Number.isSafeInteger(value)&&value>0&&!resolutionShorthand){result.budget=value;break;}
+  }
+  const resolutions=[
+    ['4K',/(?:^|[^\p{L}\p{N}])(?:4\s*[kк]|2160p|uhd)(?![\p{L}\p{N}])/u],
+    ['1440p',/(?:^|[^\p{L}\p{N}])(?:2\s*[kк]|1440p|qhd)(?![\p{L}\p{N}])/u],
+    ['1080p',/(?:^|[^\p{L}\p{N}])(?:1080p|full\s*hd|fhd|1920\s*[хx×]\s*1080)(?![\p{L}\p{N}])/u],
+  ].filter(([,pattern])=>pattern.test(message));
+  if(resolutions.length===1)result.gamingResolution=resolutions[0][0];
+  else if(!resolutions.length&&/разрешени\p{L}*\s*(?:пока\s*)?не\s*знаю/u.test(message))result.gamingResolution='unknown';
+
+  if(/на усмотрение специалиста|процессор\s+(?:любой|на ваш выбор)|(?:amd|intel)\s+без разницы|без разницы,?\s*(?:amd|intel)/u.test(message))
+    result.cpu='На усмотрение специалиста';
+  else{
+    const amd=/\bryzen\b|(?:процессор\p{L}*|cpu)\s*[:–-]?\s*(?:на\s+|от\s+)?amd\b|(?:^|[,;]\s*)(?:amd)(?=\s*[,;.]|$)|(?:^|[^\p{L}])(?:хочу|предпочитаю|на)\s+amd\b(?!\s+(?:radeon|rx\b|видеокарт))/u.test(message);
+    const intel=/\bintel\b(?!\s+(?:arc|видеокарт))|\bcore\s+(?:ultra|i[3579])\b/u.test(message);
+    if(amd!==intel)result.cpu=amd?'AMD':'Intel';
+  }
+  const games=/(?:roblox|роблокс|overwatch|apex legends|elden ring|киберпанк|cyberpunk|valorant|валорант|pubg|fortnite|фортнайт|gta|гта|dota|дота|cs\s*2|кс\s*2|minecraft|майнкрафт|warzone|civilization|цивилизаци|football manager|s\.t\.a\.l\.k\.e\.r|сталкер|stalker)/u.test(message);
+  const office=/(?:^|[^\p{L}\p{N}])(?:word|excel|1[сc]|документы|бухгалтерия)(?![\p{L}\p{N}])/u.test(message);
+  const creative=/(?:premiere|премьер|davinci|photoshop|фотошоп|blender|блендер|after effects|autocad|revit|sketchup|solidworks|компас-?3d|рендер|монтаж|обработк\S*\s+фото|обучени\S*\s+(?:ии|модел))/u.test(message);
+  if(games||/для игр|играю в|гейминг|игров(?:ой|ая|ую)|играть/u.test(message))result.purpose='Для игр';
+  else if(creative||/для работы и творчества|рабочая станция/u.test(message))result.purpose='Для работы и творчества';
+  else if(office||/для офиса|офисн(?:ый|ая|ую)/u.test(message))result.purpose='Для офиса';
+  if(/не\s+срочно|могу\s+подождать/u.test(message))result.urgent=false;
+  else if(/(?:^|[^\p{L}])(?:срочно|срочный|срочная|срочную)(?!\p{L})/u.test(message))result.urgent=true;
+  if(/без\s+межгорода|только\s+из\s+наличия/u.test(message))result.localStock=true;
+  const namedTask=/(?:игра(?:ть|ю) в|работаю в|для работы в|(?:игры|программы|задачи)\s*[:–—])\s*\p{L}/u.test(message)
+    || /для игр[ \t]+(?!в[ \t]+|и[ \t]+|с[ \t]+|бюджет|full\s*hd|qhd|uhd)\p{L}/u.test(message);
+  if(games||office||creative||namedTask)result.tasks=String(text).trim();
+  return result;
+}
+
+function skipsTaskQuestions(text) {
+  if(/(?:игр(?:ы|а)?|программ(?:ы|а)?|задачи)\s+(?:мне\s+)?(?:не\s*важн\p{L}*|не\s+име\p{L}*\s+значени\p{L}*)/iu.test(text))return true;
+  if(/(?:^|[^\p{L}])бе[х]?з\s+разницы(?!\p{L})|(?:^|[^\p{L}])(?:давайте|можно)\s+(?:сразу\s+)?(?:к\s+расч[её]ту|считать|посчитаем)|(?:^|[^\p{L}])(?:просто|сразу|уже)\s+(?:считай(?:те)?|посчитай(?:те)?|рассчитай(?:те)?)(?!\p{L})/iu.test(text))return true;
+  return /не\s+(?:хочу|буду)\s+(?:отвечать|уточнять|перечислять|проходить\s+опрос|опрос)|(?:^|[^\p{L}])без\s+(?:этого|опроса|уточнений|вопрос(?:а|ов)|подробностей)(?!\p{L})|не\s+(?:спрашивайте|уточняйте)|просто\s+(?:подбери(?:те)?|посчитай(?:те)?|рассчитай(?:те)?)\s+(?:компьютер|сборку|под\s+бюджет|по\s+бюджету)/iu.test(text);
+}
+
+function requestsLargerSsd(text) {
+  return /^(?:(?:постав(?:ь|ьте)|можно|хочу|нужен)\s+)?(?:(?:ssd|ссд)\s+(?:с\s+)?(?:(?:по)?больше(?:\s+объ[её]м\p{L}*)?|большего\s+объ[её]ма|пообъ[её]мнее)|(?:больше|увелич(?:ь|ьте|ить))\s+(?:объ[её]м\s+)?(?:ssd|ссд))[.!?]?$/iu.test(text.trim());
+}
+
+const partWords={ssd:/(?:^|[^\p{L}])(?:ssd|ссд|накопител\p{L}*)(?!\p{L})/iu,
+  ram:/оператив\p{L}*|памят\p{L}*|озу|\bram\b/iu, hdd:/\bhdd\b|ж[её]стк\p{L}*\s+диск/iu,
+  gpu:/видеокарт|\bgpu\b|\brtx\b|\bradeon\b/iu, psu:/блок\p{L}*\s+питан|(?:^|[^\p{L}])бп(?!\p{L})|\bpsu\b/iu,
+  case:/корпус(?!н)/iu, fan:/вентилятор|корпусн\p{L}*\s+кулер/iu, cooling:/кулер|охлажден|сжо|башн/iu,
+  cpu:/(?:^|[^\p{L}])проц(?:ессор\p{L}*|а|у)?(?!\p{L})|\bcpu\b|\bryzen\b/iu, board:/материнск|матплат/iu};
+const componentTypes=text=>Object.entries(partWords).filter(([type,pattern])=>
+  pattern.test(text)&&(type!=='cooling'||!partWords.fan.test(text))).map(([type])=>type);
+function componentPriceLimit(text){
+  const match=/\s+до\s+(\d+(?:[ \u00a0\u202f]\d{3})*(?:[.,]\d+)?)\s*(тыс(?:яч[аи]?)?\.?|[кk]|₸|тенге|тг)(?![\p{L}\p{N}])/iu.exec(text);
+  if(!match)return null;
+  const types=componentTypes(text.slice(0,match.index).split(/[,;.!?]|\s+и\s+/iu).at(-1));
+  if(types.length!==1)return null;
+  const value=Number(match[1].replace(/\s/g,'').replace(',','.'))*(/^(?:тыс|[кk]$)/iu.test(match[2])?1000:1);
+  if(!Number.isSafeInteger(value)||value<1)return null;
+  return {type:types[0],value,text:text.slice(0,match.index)+text.slice(match.index+match[0].length)};
+}
+function splitPartChanges(text){
+  const fragments=text.trim().split(/\s*(?:[;\n]|,\s+(?:и\s+)?|\s+и\s+)\s*/iu);
+  const clauses=[];
+  for(const fragment of fragments){
+    if(!fragment)continue;
+    if(clauses.length&&!componentTypes(fragment).length)clauses[clauses.length-1]+=' '+fragment;
+    else clauses.push(fragment);
+  }
+  return clauses.every(clause=>componentTypes(clause).length===1)?clauses:[text];
+}
+
+function catalogBuildChange(text) {
+  const request=text.trim().replace(/[.!?]+$/u,'').trim().replace(/\s+/gu,' ');
+  const part=request.replace(/^(?:пожалуйста,?\s+)?(?:постав(?:ь|ьте|ить)|замени(?:ть|те)?|поменя(?:й|йте|ть)|установи(?:ть|те)?|подбери(?:те)?|хочу|можно(?:\s+поставить)?|(?:мне\s+)?нуж(?:ен|на|но|ны))\s+/iu,'');
+  const processor='(?:проц(?:ессор)?|cpu)';
+  const faster='(?:помощнее|мощнее|быстрее|производительнее|(?:более\\s+)?(?:мощный|производительный|быстрый))';
+  if(new RegExp(`^(?:${processor}\\s+(?:на\\s+)?(?:чуть\\s+)?${faster}|${faster}\\s+${processor})(?:\\s+для\\s+игр)?$`,'iu').test(part))return {fasterCpu:true};
+  const memory=/^(?:(\d{1,3})\s*(?:гб|gb|гиг(?:а|ов)?)\s+(?:озу|ram|оператив\p{L}*(?:\s+памят\p{L}*)?)|(?:озу|ram|оператив\p{L}*(?:\s+памят\p{L}*)?)\s+(?:на\s+)?(\d{1,3})\s*(?:гб|gb|гиг(?:а|ов)?))$/iu.exec(part);
+  if(memory)return {minMemoryGB:Number(memory[1]||memory[2])};
+  const drive=/^(?:(добав(?:ь|ьте|ить))\s+)?(?:(второй|дополнительный|два|2)\s+)?(?:ssd|ссд|накопител(?:ь|я|ей))(?:\s+(?:на\s+|по\s+)?(\d+(?:[.,]\d+)?)\s*(тб|tb|гб|gb))?$/iu.exec(part);
+  if(drive&&(drive[1]||drive[2]||drive[3]))return {ssdCount:drive[1]||drive[2]?2:1,
+    ...(drive[3]?{ssdCapacityGB:Number(drive[3].replace(',','.'))*(/^(?:тб|tb)$/iu.test(drive[4])?1000:1)}:{}),
+    bothSsds:/^(?:два|2)$/iu.test(drive[2]||'')};
+  if(/^(?:накопитель\s+(?:по)?больше|больше\s+объ[её]м\p{L}*\s+накопител\p{L}*)$/iu.test(part))return {largerSsd:true};
+  const optional=/^(добав\p{L}*|убер\p{L}*|удал\p{L}*|исключ\p{L}*)\s+(.+)$/iu.exec(request);
+  if(optional){
+    const label=optional[2];
+    const type=/^(?:дискретную\s+)?(?:видеокарт[ау]|gpu)$/iu.test(label)?'gpu':
+      /^(?:hdd|ж[её]сткий диск)(?:\s+(?:на\s+)?\d+(?:[.,]\d+)?\s*(?:тб|tb|гб|gb))?$/iu.test(label)?'hdd':
+      /^(?:корпусн\p{L}*\s+)?(?:вентилятор\p{L}*|кулер\p{L}*\s+корпуса)$/iu.test(label)?'fan':null;
+    if(type)return {optionalPart:type,include:/^добав/iu.test(optional[1])};
+  }
+  if(/^(?:замен\p{L}*|поменя\p{L}*|подбер\p{L}*)\s+(?:другой\s+)?корпус$/iu.test(request))return {swapCase:true};
+  if(componentPriceLimit(request))return {partPrice:true};
+  if(/^(?:бел(?:ый|ого) корпус|корпус на белый)$/iu.test(part))return {colorScope:'case'};
+  if(/^(?:видеокарт[ау] (?:по)?дешевле|(?:по)?дешевле видеокарт[ау]|(?:кулер|охлаждение) (?:по)?тише|(?:по)?тише (?:кулер|охлаждение))$/iu.test(part))return {};
+  if(/^(?:(?:кулер|охлаждение|сжо) на )?(?:воздушн(?:ый(?: кулер)?|ое(?: охлаждение)?)|сжо|жидкостное(?: охлаждение)?)$/iu.test(part))return {cooling:true};
+  return null;
+}
+
+function deliveryQuestion(text){
+  const message=text.trim().toLocaleLowerCase('ru-RU').replace(/ё/g,'е');
+  const months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const date=/(?:^|[^\p{L}])(?:к|до|на)\s+(\d{1,2})(?:\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)|\.(\d{1,2}))(?:[.\s]+(20\d{2}))?(?![\p{L}\d]|\s+(?:тыс|тенге|тг|₸))/u.exec(message);
+  if(date)return `date:${date[4]||''}:${date[3]||months.indexOf(date[2])+1}:${date[1]}`;
+  const weekday=/(?:к|до|на|в)\s+(понедельник|вторник|сред[уе]|четверг|пятниц[уе]|суббот[уе]|воскресень[ею])(?!\p{L})/u.exec(message);
+  if(weekday&&/готов|собер|собрат|можно|успее|достав|забра|получ/u.test(message))
+    return 'weekday:'+['воскрес','понедель','втор','сред','четвер','пятниц','суббот'].findIndex(day=>weekday[1].startsWith(day));
+  const days=/(?:за|через|в течение)\s+(\d{1,2})\s+д(?:ень|ня|ней)(?!\p{L})/u.exec(message);
+  if(days&&/готов|собер|собрат|можно|успее|достав|забра|получ/u.test(message))return 'days:'+Number(days[1]);
+  const deadline=/(?<!\p{L})(сегодня|завтра)(?!\p{L})/u.exec(message)?.[1];
+  if(deadline&&(/^(?:а\s+)?(?:(?:можно(?:\s+ли)?|на)\s+)?(?:сегодня|завтра)(?:\s+можно)?[.!?\s]*$/u.test(message)||
+      /можно(?:\s+ли)?\s+(?:сегодня|завтра)(?!\p{L})/u.test(message)||
+      /забрат|забер|самовывоз|готов|собер|собрат|успее|достав|получ/u.test(message)))
+    return deadline==='сегодня'?'today':'tomorrow';
+  if(/по\s+срокам|каки[ей]\s+срок|срок\s+(?:готовности|сборки|доставки)|из\s+(?:местного\s+)?наличия|без\s+межгорода|сколько\s+ждать|самовывоз|(?:можно|нужно|нельзя|вариант|сборк\p{L}*)\s+(?:чуть\s+)?(?:быстрее|раньше)|(?:(?:когда|как\s+скоро)|к\s+какому\s+числу).{0,35}(?:забрат|забер|готов|собер|собрат|достав|получ)/u.test(message))
+    return 'dates';
+  return null;
+}
+
+function deliveryChangeRequest(text){
+  const clauses=text.split(/\s*(?:[,;]|\s+(?:и\s+)?чтобы\s+)\s*/iu);
+  const matched=clauses.filter(clause=>componentTypes(clause).length&&
+    (splitPartChanges(clause).some(part=>catalogBuildChange(part)||requestsLargerSsd(part))||/замен|поменя|добав|убер|удал|подбер|постав|установ/iu.test(clause)));
+  return matched.length?matched.join('; '):null;
+}
+
+function resolveDeliveryDate(requested,today,tomorrow){
+  if(requested==='today')return today;
+  if(requested==='tomorrow')return tomorrow;
+  if(!requested||requested==='dates'||!/^\d{4}-\d{2}-\d{2}$/.test(today||''))return null;
+  const base=new Date(today+'T00:00:00Z');
+  const [kind,first,month,day]=requested.split(':');
+  if(kind==='date'){
+    const year=first?Number(first):base.getUTCFullYear();
+    const date=new Date(Date.UTC(year,Number(month)-1,Number(day)));
+    if(date.getUTCMonth()!==Number(month)-1||date.getUTCDate()!==Number(day))return null;
+    if(!first&&date<base)date.setUTCFullYear(year+1);
+    return date>=base?date.toISOString().slice(0,10):null;
+  }
+  const offset=kind==='weekday'?(Number(first)-base.getUTCDay()+7)%7:kind==='days'?Number(first):NaN;
+  if(!Number.isSafeInteger(offset)||offset<0)return null;
+  base.setUTCDate(base.getUTCDate()+offset);
+  return base.toISOString().slice(0,10);
+}
+
+function nextBuildQuestion(profile) {
+  if(!profile.city)return 'city';
+  if(!profile.purpose)return 'purpose';
+  if(profile.skippedTaskQuestions)return profile.budget?'build':'budget';
+  if(!profile.tasks)return 'tasks';
+  if((profile.purpose==='Для игр'||profile.partPreferences?.workloadProfile?.tasks?.some(task=>task.application==='gaming'))&&
+    !profile.partPreferences?.gamingResolution)return 'resolution';
+  if(!profile.budget)return 'budget';
+  if(!profile.cpu)return 'cpu';
+  return 'build';
+}
+
+if(typeof module==='object'&&module.exports)module.exports={parseBuildIntake,nextBuildQuestion,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
+  componentPriceLimit,componentTypes,splitPartChanges,deliveryQuestion,deliveryChangeRequest,resolveDeliveryDate};

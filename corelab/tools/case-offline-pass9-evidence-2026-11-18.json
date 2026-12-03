@@ -1,0 +1,274 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 6822,
+      "expected_sku": "p1:88934399",
+      "expected_name": "Корпус Deepcool CC560 Mesh V2 R-CC560-WHAMA4-G-2 White",
+      "expected_article": "R-CC560-WHAMA4-G-2",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB",
+          "source_url": "https://deepcool.com/products/Cases/CC560-MESH-WH-V2-Mid-Tower-Airflow-Case/2024/19089.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CC560-WHAMA4-G-2. Exact CC560 MESH V2 WH, all front and rear fan mounts occupied. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "PSU shroud: 2 x 120 mm"
+          ],
+          "source_url": "https://deepcool.com/products/Cases/CC560-MESH-WH-V2-Mid-Tower-Airflow-Case/2024/19089.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CC560-WHAMA4-G-2. Exact CC560 MESH V2 WH, all front and rear fan mounts occupied. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 8530,
+      "expected_sku": "p1:50965",
+      "expected_name": "Корпус Deepcool Matrexx 55 V3 ADD-RGB DP-ATX-MATREXX55V3-AR-WH-3F White",
+      "expected_article": "DP-ATX-MATREXX55V3-AR-WH-3F",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 3 x 120 mm ADD-RGB",
+          "source_url": "https://www.deepcool.com/products/Cases/2021/11875.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "DP-ATX-MATREXX55V3-AR-WH-3F. Exact MATREXX 55 V3 ADD-RGB WH 3F, technical fan and installation section. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 2 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2021/11875.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "DP-ATX-MATREXX55V3-AR-WH-3F. Exact MATREXX 55 V3 ADD-RGB WH 3F, technical fan and installation section. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 9779,
+      "expected_sku": "p1:88946501",
+      "expected_name": "Корпус Deepcool CG330 3F R-CG330-WHNGM3-G White",
+      "expected_article": "R-CG330-WHNGM3-G",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.deepcool.com/products/Cases/CG330-3F-WH-Panoramic-Glass-Panels-Dual-Chamber-M-ATX-Case/2025/21960.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG330-WHNGM3-G. Exact R-CG330-WHNGM3-G, vendor technical table and factory fan diagram. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CG330-3F-WH-Panoramic-Glass-Panels-Dual-Chamber-M-ATX-Case/2025/21960.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG330-WHNGM3-G. Exact R-CG330-WHNGM3-G, vendor technical table and factory fan diagram. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CG330-3F-WH-Panoramic-Glass-Panels-Dual-Chamber-M-ATX-Case/2025/21960.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/3476166392c8d9cb/pc-case-deepcool-cg330-3f-r-cg330-whngm3-g-white/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:43.720684+00:00"
+          },
+          "evidence": "R-CG330-WHNGM3-G. Exact manufacturer Motherboard Support row confirms Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 10546,
+      "expected_sku": "p1:88951587",
+      "expected_name": "Корпус Deepcool CH260 WOOD R-CH260-WHNWM0-G-1 White",
+      "expected_article": "R-CH260-WHNWM0-G-1",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Нет",
+          "source_url": "https://www.deepcool.com/products/Cases/CH260-WH-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22575.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-WHNWM0-G-1. Exact R-CH260-WHNWM0-G-1 explicitly includes no fans. The two front mounts are conditional because the catalog GPU length is 413 mm without front fans. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Rear: 1 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH260-WH-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22575.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CH260-WHNWM0-G-1. Exact R-CH260-WHNWM0-G-1 explicitly includes no fans. The two front mounts are conditional because the catalog GPU length is 413 mm without front fans. Free areas after subtracting the factory-installed fans."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "Micro-ATX",
+            "Mini-ITX",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/CH260-WH-High-Airflow-Compact-M-ATX-Wood-Grain-Case-Supports-Rear-Connector-Motherboards/2025/22575.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/d8ba63f4ef56d9cb/pc-case-deepcool-ch260-wood-r-ch260-whnwm0-g-1-white/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:45.876901+00:00"
+          },
+          "evidence": "R-CH260-WHNWM0-G-1. Exact manufacturer Motherboard Support row confirms Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 13073,
+      "expected_sku": "p1:88951188",
+      "expected_name": "Корпус Deepcool CG530 4F R-CG530-BKADA4-G-1 Black",
+      "expected_article": "R-CG530-BKADA4-G-1",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 3 x 120 mm PWM ARGB Reverse; Rear: 1 x 120 mm PWM ARGB",
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19604.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG530-BKADA4-G-1. Exact CG530 4F: two bottom 120 mm places with a lower drive installed, three without the drive. Preserve the conservative two. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://www.deepcool.com/products/Cases/2024/19604.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG530-BKADA4-G-1. Exact CG530 4F: two bottom 120 mm places with a lower drive installed, three without the drive. Preserve the conservative two. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 12297,
+      "expected_sku": "p1:88943187",
+      "expected_name": "Корпус Deepcool CG530U 4F R-CG530U-BKAGA4-G Black",
+      "expected_article": "R-CG530U-BKAGA4-G",
+      "properties": {
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 2 x 120 mm"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CG530U-4F-Panoramic-Curved-Glass-Dual-Chamber-ATX-Fishtank-Case-with-4-ARGB-PWM-Fans/2025/22482.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "R-CG530U-BKAGA4-G. Exact CG530U 4F, side and rear occupied, top free. Two bottom 120 mm places remain with the shared lower drive position retained."
+        },
+        "case_motherboard_form_factors": {
+          "value": [
+            "ATX",
+            "Micro-ATX",
+            "Mini-ITX",
+            "ATX Rear Connector",
+            "Micro-ATX Rear Connector"
+          ],
+          "source_url": "https://uk.deepcool.com/products/Cases/CG530U-4F-Panoramic-Curved-Glass-Dual-Chamber-ATX-Fishtank-Case-with-4-ARGB-PWM-Fans/2025/22482.shtml",
+          "source_kind": "manufacturer_site",
+          "expected_before": {
+            "value_string": null,
+            "value_boolean": null,
+            "value_json": [
+              "ATX",
+              "Micro-ATX",
+              "Mini-ITX"
+            ],
+            "value_state": "known",
+            "source_url": "https://dns-shop.ge/en/product/5317c97cc9d1d582/pc-case-deepcool-cg530u-4f-r-cg530u-bkaga4-g-black/",
+            "source_kind": "manual",
+            "value_number": null,
+            "updated_at": "2026-11-18T01:25:48.049488+00:00"
+          },
+          "evidence": "R-CG530U-BKAGA4-G. Exact manufacturer Motherboard Support row confirms ATX Rear Connector, Micro-ATX Rear Connector.",
+          "reviewed_rear_enrichment": true
+        }
+      }
+    },
+    {
+      "product_id": 7420,
+      "expected_sku": "p1:88941433",
+      "expected_name": "Корпус Zalman P10 NAMU White",
+      "expected_article": "P10 NAMU WHITE",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Front: 2 x 120 mm; Rear: 1 x 120 mm",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1634",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P10 NAMU WHITE. Exact P10 NAMU White manufacturer fan table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1634",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P10 NAMU WHITE. Exact P10 NAMU White manufacturer fan table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    },
+    {
+      "product_id": 11344,
+      "expected_sku": "p1:88941738",
+      "expected_name": "Корпус Zalman P30 V2 White, P30 White V2",
+      "expected_article": "P30 White V2",
+      "properties": {
+        "case_preinstalled_fans": {
+          "value": "Side: 2 x 120 mm ZM-AF120R; Rear: 1 x 120 mm ZM-AF120",
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1590",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P30 White V2. Exact P30 White V2 manufacturer fan table. Exact specification, included fans."
+        },
+        "case_fan_mounts": {
+          "value": [
+            "Top: 3 x 120 mm or 2 x 140 mm",
+            "Bottom: 3 x 120 mm or 2 x 140 mm"
+          ],
+          "source_url": "https://www.zalman.com/EN/Product/ProductDetail.do?productSeq=1590",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "P30 White V2. Exact P30 White V2 manufacturer fan table. Free areas after subtracting the factory-installed fans."
+        }
+      }
+    }
+  ]
+}

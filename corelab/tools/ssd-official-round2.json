@@ -1,0 +1,340 @@
+{
+  "organization_id": 1,
+  "group": "ssd",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 2971,
+      "category_id": 458,
+      "expected_sku": "p1:88949839",
+      "expected_name": "Диск SSD 2.5 SATA 512GB Netac SA500, NT01SA500-512G-S3X",
+      "expected_article": "NT01SA500-512G-S3X",
+      "manufacturer": "Netac",
+      "properties": {
+        "capacity": {
+          "value": 512,
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-512G-S3X. Published family specification and matching capacity variant 512 GB.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-512G-S3X. Published family specification and matching capacity variant 512 GB.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-512G-S3X. Published family specification and matching capacity variant 512 GB.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-512G-S3X. Published family specification and matching capacity variant 512 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 6234,
+      "category_id": 458,
+      "expected_sku": "p1:88923637",
+      "expected_name": "Твердотельный накопитель SSD M.2 1.92TB Exascend PE4 Enterprise PCIe 4.0 NVMe, EXPE4M1920GB",
+      "expected_article": "EXPE4M1920GB",
+      "manufacturer": "Exascend",
+      "properties": {
+        "capacity": {
+          "value": 1920,
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M1920GB. Published family specification and matching capacity variant 1920 GB.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M1920GB. Published family specification and matching capacity variant 1920 GB.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M1920GB. Published family specification and matching capacity variant 1920 GB.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "PCIe 4.0 x4 / NVMe",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M1920GB. Published family specification and matching capacity variant 1920 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 6578,
+      "category_id": 458,
+      "expected_sku": "p1:88940150",
+      "expected_name": "Диск SSD 2.5 SATA 1TB Lexar NS100, LNS100-1TRB",
+      "expected_article": "LNS100-1TRB",
+      "manufacturer": "Lexar",
+      "properties": {
+        "storage_connection": {
+          "value": "SATA",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://americas.lexar.com/product/ssd-ns100/",
+          "evidence": "Lexar, LNS100-1TRB. Published family specification and matching capacity variant 1000 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 6611,
+      "category_id": 458,
+      "expected_sku": "p1:88923641",
+      "expected_name": "Твердотельный накопитель SSD M.2 960GB Exascend PE4 Enterprise PCIe 4.0 NVMe, EXPE4M960GB",
+      "expected_article": "EXPE4M960GB",
+      "manufacturer": "Exascend",
+      "properties": {
+        "capacity": {
+          "value": 960,
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M960GB. Published family specification and matching capacity variant 960 GB.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M960GB. Published family specification and matching capacity variant 960 GB.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M960GB. Published family specification and matching capacity variant 960 GB.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "PCIe 4.0 x4 / NVMe",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M960GB. Published family specification and matching capacity variant 960 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 8268,
+      "category_id": 458,
+      "expected_sku": "p1:88943694",
+      "expected_name": "Диск SSD 2.5 SATA 128GB Lexar NS100, LNS100-128RB",
+      "expected_article": "LNS100-128RB",
+      "manufacturer": "Lexar",
+      "properties": {
+        "capacity": {
+          "value": 128,
+          "source_kind": "manufacturer_site",
+          "source_url": "https://americas.lexar.com/product/ssd-ns100/",
+          "evidence": "Lexar, LNS100-128RB. Published family specification and matching capacity variant 128 GB.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://americas.lexar.com/product/ssd-ns100/",
+          "evidence": "Lexar, LNS100-128RB. Published family specification and matching capacity variant 128 GB.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://americas.lexar.com/product/ssd-ns100/",
+          "evidence": "Lexar, LNS100-128RB. Published family specification and matching capacity variant 128 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 8340,
+      "category_id": 458,
+      "expected_sku": "p1:88945796",
+      "expected_name": "Диск SSD M.2 NVMe 7.68TB Exascend PE4, EXPE4M7680GB",
+      "expected_article": "EXPE4M7680GB",
+      "manufacturer": "Exascend",
+      "properties": {
+        "capacity": {
+          "value": 7680,
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M7680GB. Published family specification and matching capacity variant 7680 GB.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M7680GB. Published family specification and matching capacity variant 7680 GB.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M7680GB. Published family specification and matching capacity variant 7680 GB.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "PCIe 4.0 x4 / NVMe",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M7680GB. Published family specification and matching capacity variant 7680 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 11635,
+      "category_id": 458,
+      "expected_sku": "p1:58599",
+      "expected_name": "Твердотельный накопитель SSD 2.5 960GB Netac SA500 SATA, NT01SA500-960G-S3X",
+      "expected_article": "NT01SA500-960G-S3X",
+      "manufacturer": "Netac",
+      "properties": {
+        "capacity": {
+          "value": 960,
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-960G-S3X. Published family specification and matching capacity variant 960 GB.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-960G-S3X. Published family specification and matching capacity variant 960 GB.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-960G-S3X. Published family specification and matching capacity variant 960 GB.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-960G-S3X. Published family specification and matching capacity variant 960 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 14249,
+      "category_id": 458,
+      "expected_sku": "p1:55096",
+      "expected_name": "Твердотельный накопитель SSD 2.5 256GB Lexar NS100 SATA, LNS100-256RB",
+      "expected_article": "LNS100-256RB",
+      "manufacturer": "Lexar",
+      "properties": {
+        "capacity": {
+          "value": 256,
+          "source_kind": "manufacturer_site",
+          "source_url": "https://americas.lexar.com/product/ssd-ns100/",
+          "evidence": "Lexar, LNS100-256RB. Published family specification and matching capacity variant 256 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 18008,
+      "category_id": 458,
+      "expected_sku": "p1:58598",
+      "expected_name": "Твердотельный накопитель SSD 2.5 480GB Netac SA500 SATA, NT01SA500-480G-S3X",
+      "expected_article": "NT01SA500-480G-S3X",
+      "manufacturer": "Netac",
+      "properties": {
+        "capacity": {
+          "value": 480,
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-480G-S3X. Published family specification and matching capacity variant 480 GB.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "SATA",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-480G-S3X. Published family specification and matching capacity variant 480 GB.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "2.5\"",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-480G-S3X. Published family specification and matching capacity variant 480 GB.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "SATA III",
+          "source_kind": "manufacturer_site",
+          "source_url": "https://www.netac.com/index.php/index/show?catname=indm2ngff&id=152&lang=en",
+          "evidence": "Netac, NT01SA500-480G-S3X. Published family specification and matching capacity variant 480 GB.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 19645,
+      "category_id": 458,
+      "expected_sku": "p1:88923638",
+      "expected_name": "Твердотельный накопитель SSD M.2 3.84TB Exascend PE4 Enterprise PCIe 4.0 NVMe, EXPE4M3840GB",
+      "expected_article": "EXPE4M3840GB",
+      "manufacturer": "Exascend",
+      "properties": {
+        "capacity": {
+          "value": 3840,
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M3840GB. Published family specification and matching capacity variant 3840 GB.",
+          "expected_before": null
+        },
+        "storage_connection": {
+          "value": "M.2",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M3840GB. Published family specification and matching capacity variant 3840 GB.",
+          "expected_before": null
+        },
+        "storage_form_factor": {
+          "value": "M.2 2280",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M3840GB. Published family specification and matching capacity variant 3840 GB.",
+          "expected_before": null
+        },
+        "storage_interface": {
+          "value": "PCIe 4.0 x4 / NVMe",
+          "source_kind": "manufacturer_document",
+          "source_url": "https://exascend.com/wp-content/uploads/2023/02/exascend-pe4-series-datasheet-v8.pdf",
+          "evidence": "Exascend, EXPE4M3840GB. Published family specification and matching capacity variant 3840 GB.",
+          "expected_before": null
+        }
+      }
+    }
+  ],
+  "conflicts": [],
+  "unresolved_state_guards": []
+}

@@ -1,0 +1,392 @@
+import hashlib,hmac,json,os,time
+from urllib.parse import parse_qs, urlsplit
+from types import SimpleNamespace
+from concurrent.futures import ThreadPoolExecutor
+import pytest
+from fastapi import FastAPI,Depends,HTTPException,Request
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine,select,text,func
+from sqlalchemy.engine import make_url
+from sqlalchemy.orm import sessionmaker
+from pydantic import SecretStr
+from app import tenant
+from app.db import Base,get_db
+from app.models import Organization,User,BuildOrder,BuildOrderContact,AuditLog
+from app.config import get_settings
+from app.order_views import order_router
+
+@pytest.fixture(scope='module')
+def engine():
+    source=make_url(os.environ['DATABASE_URL'])
+    admin=create_engine(source.set(database='postgres'),isolation_level='AUTOCOMMIT')
+    with admin.connect() as c:
+        if not c.scalar(text("SELECT 1 FROM pg_database WHERE datname='corelab_orders_test'")):c.execute(text('CREATE DATABASE corelab_orders_test'))
+    admin.dispose();e=create_engine(source.set(database='corelab_orders_test'));yield e;e.dispose()
+
+@pytest.fixture
+def api(engine):
+    Base.metadata.create_all(engine);factory=sessionmaker(engine,expire_on_commit=False)
+    def database():
+        with factory() as db:yield db
+    def admin(request:Request,db=Depends(get_db)):
+        role=request.headers.get('X-Test-Role','')
+        if role not in ('admin','chief_admin','platform_admin'):raise HTTPException(403)
+        org=int(request.headers.get('X-Test-Org','1'));db.info['organization_id']=org
+        return SimpleNamespace(id=int(request.headers.get('X-Test-User',org)),organization_id=org,role=role)
+    def csrf(request):
+        if request.headers.get('X-CSRF-Token')!='test':raise HTTPException(403)
+    app=FastAPI();app.include_router(order_router(admin,csrf));app.dependency_overrides[get_db]=database
+    with factory() as db:
+        for i in (1,2):db.add(Organization(id=i,name=f'Shop {i}',short_name=f'Shop {i}',mini_app_enabled=True))
+        db.flush()
+        for i in (1,2):db.add(User(id=i,username=f'user{i}',password_hash='fake',organization_id=i,role='admin'))
+        db.add(User(id=3,username='second_manager',password_hash='fake',organization_id=1,role='admin'))
+        db.commit()
+    yield TestClient(app),factory
+    Base.metadata.drop_all(engine)
+
+def payload():
+    return {'idempotency_key':'a'*64,'intent_hash':'b'*64,'name':'Тестовый клиент','contact':'orders-test@example.invalid','consent':True,'build_consent':True,'consent_version':'order-contact-v1','payment_method':'Удалённая оплата Kaspi',
+    'snapshot':{'city':'Алматы','purpose':'Для офиса','total':167784,'parts':[{'skuOver':'1','name':'Ryzen CPU','quantity':1,'price':167784}],
+        'pickupBranch':{'code':'ALP','name':'Филиал','readyDate':'2026-11-20'},'createdAt':'2026-11-16T13:00:00Z','calculatedAt':'2026-11-16T12:00:00Z','expiresAt':'2026-11-17T12:00:00Z','assemblyBusinessDays':2,'arrivalDate':'2026-11-18'}}
+
+def signed(data,org=1):
+    raw=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode();stamp=str(int(time.time()));digest=hashlib.sha256(raw).hexdigest()
+    auth=hmac.new(get_settings().session_secret.encode(),f'{stamp}:{org}:{digest}'.encode(),hashlib.sha256).hexdigest()
+    return {'content':raw,'headers':{'Content-Type':'application/json','X-CoreLab-AI-Timestamp':stamp,'X-CoreLab-AI-Auth':auth}}
+
+def test_durable_idempotent_encrypted_and_tenant_scoped(api):
+    client,factory=api;p=payload();r=client.post('/api/v1/internal/orders',**signed(p));assert r.status_code==200,r.text
+    oid=r.json()['id'];assert client.post('/api/v1/internal/orders',**signed(p)).json()['id']==oid
+    p['name']='Другой';p['intent_hash']='c'*64
+    assert client.post('/api/v1/internal/orders',**signed(p)).status_code==409
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrder))==1
+        encrypted=db.scalar(select(BuildOrderContact)).ciphertext
+        assert 'orders-test' not in encrypted and 'Тестовый' not in encrypted
+        assert 'orders-test' not in json.dumps(db.scalar(select(BuildOrder)).snapshot)
+    assert client.get('/api/v1/admin/orders').status_code==403
+    assert client.get(f'/api/v1/admin/orders/{oid}',headers={'X-Test-Role':'admin','X-Test-Org':'2'}).status_code==404
+    headers={'X-Test-Role':'admin'}
+    assert client.get('/api/v1/admin/orders',headers=headers).json()['items'][0]['id']==oid
+    detail=client.get(f'/api/v1/admin/orders/{oid}',headers=headers)
+    assert detail.json()['customer'] is None and detail.json()['can_view_customer'] is False
+    assert detail.headers['cache-control']=='no-store'
+    assert client.patch(f'/api/v1/admin/orders/{oid}',headers=headers,json={'status':'in_progress'}).status_code==403
+    headers['X-CSRF-Token']='test'
+    assert client.patch(f'/api/v1/admin/orders/{oid}',headers=headers,json={'status':'completed'}).status_code==409
+    assert client.patch(f'/api/v1/admin/orders/{oid}',headers=headers,json={'status':'in_progress'}).json()['assigned_user_id']==1
+    detail=client.get(f'/api/v1/admin/orders/{oid}',headers=headers).json()
+    assert detail['can_view_customer'] is True and detail['customer']['contact']=='orders-test@example.invalid'
+    assert client.patch(f'/api/v1/admin/orders/{oid}',headers=headers,json={'status':'paid'}).status_code==422
+    assert client.post('/api/v1/internal/orders',json=payload()).status_code==403
+
+
+@pytest.mark.parametrize('intercity', [False, True])
+def test_over_shop_checkout_is_visible_as_one_new_order_and_returns_saved_link(api, intercity):
+    client, factory = api
+    data = payload()
+    data['payment_method'] = 'Оплата на сайте OVER'
+    data['consent_version'] = 'order-site-v1'
+    for key in ('name', 'contact', 'consent'):
+        del data[key]
+    route = '/api/v1/internal/orders'
+    assert client.post(route, **signed(data)).status_code == 422
+    data['snapshot']['checkoutUrl'] = 'https://over-shop.kz/konfigurator/?b=cpu-73210'
+    if intercity:
+        data['snapshot']['intercityDelivery'] = True
+        data['snapshot']['deliveryTerms'] = 'Укажите город доставки при оформлении на сайте OVER.'
+    assert client.post(route + '?organization_id=2', **signed(data, org=2)).status_code == 422
+    created = client.post(route, **signed(data))
+    assert created.status_code == 200, created.text
+    assert created.json()['status'] == 'new'
+    query = parse_qs(urlsplit(created.json()['checkout_url']).query)
+    assert query == {
+        'b': ['cpu-73210'], 'utm_source': ['over_miniapp'], 'utm_medium': ['referral'],
+        'utm_campaign': ['pc_configurator'], 'quote_ref': query['quote_ref'],
+    }
+    assert len(query['quote_ref'][0]) == 32
+    assert client.post(route, **signed(data)).json() == created.json()
+    receipt = {key: data[key] for key in ('idempotency_key', 'intent_hash')}
+    assert client.post(route + '/receipt', **signed(receipt)).json() == created.json()
+    orders = client.get('/api/v1/admin/orders', headers={'X-Test-Role': 'admin'}).json()['items']
+    assert len(orders) == 1
+    assert orders[0]['status'] == 'new'
+    assert orders[0]['tracking_status'] == 'website_handoff'
+    assert orders[0]['payment_method'] == 'Оплата на сайте OVER'
+    assert orders[0]['total'] == data['snapshot']['total']
+    assert orders[0]['city'] == ('Другой город' if intercity else 'Алматы')
+    detail = client.get(f"/api/v1/admin/orders/{created.json()['id']}", headers={'X-Test-Role': 'admin'}).json()
+    assert detail['customer'] is None
+    assert detail['consent_version'] == 'quote-v1;order-site-v1'
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrderContact)) == 0
+
+
+def website_signature(data, secret, *, timestamp=None):
+    raw = json.dumps(data, separators=(',', ':')).encode()
+    stamp = str(timestamp if timestamp is not None else int(time.time()))
+    signature = hmac.new(secret.encode(), stamp.encode() + b'.' + raw, hashlib.sha256).hexdigest()
+    return {'content': raw, 'headers': {
+        'Content-Type': 'application/json', 'X-Over-Shop-Timestamp': stamp, 'X-Over-Shop-Signature': signature,
+    }}
+
+
+def test_saved_quote_is_promoted_once_and_confirmed_by_the_website(api, monkeypatch):
+    client, factory = api
+    secret = 'over-order-webhook-test-secret-32-bytes'
+    monkeypatch.setattr(get_settings(), 'over_shop_webhook_secret', SecretStr(secret))
+    route = '/api/v1/internal/orders'
+    callback = route + '/over-shop-confirmation'
+    listing = '/api/v1/admin/orders'
+    admin = {'X-Test-Role': 'admin', 'X-CSRF-Token': 'test'}
+
+    calculation = payload()
+    for key in ('name', 'contact', 'consent'):
+        del calculation[key]
+    calculation.update(payment_method='Оплата на сайте OVER', consent_version='calculation-only-v1', quote_hash='d'*64)
+    first = client.post(route, **signed(calculation))
+    assert first.status_code == 200, first.text
+    oid = first.json()['id']
+    assert 'checkout_url' not in first.json()
+    details = client.get(f'{listing}/{oid}', headers=admin).json()
+    assert details['tracking_status'] == 'calculation_only'
+    assert details['customer'] is None
+    confirmation = {'quote_ref': details['quote_ref'], 'order_number': 'OVER-5042'}
+    assert client.post(callback, **website_signature(confirmation, secret)).status_code == 404
+    assert client.patch(f'{listing}/{oid}', headers=admin, json={'status':'in_progress'}).status_code == 409
+
+    handoff = {**calculation, 'consent_version': 'order-site-v1', 'intent_hash': 'e'*64,
+               'snapshot': {**calculation['snapshot'], 'checkoutUrl': 'https://over-shop.kz/konfigurator/?b=cpu-73210'}}
+    receipt = {key: handoff[key] for key in ('idempotency_key', 'intent_hash', 'quote_hash')}
+    assert client.post(route + '/receipt', **signed(receipt)).status_code == 404
+    assert client.post(route + '/receipt', **signed({**receipt, 'quote_hash':'f'*64})).status_code == 409
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(lambda data: client.post(route, **signed(data)), [handoff, calculation, handoff]))
+    assert all(r.status_code == 200 and r.json()['id'] == oid for r in results), [r.text for r in results]
+    assert results[0].json() == results[2].json()
+    assert parse_qs(urlsplit(results[0].json()['checkout_url']).query)['quote_ref'] == [confirmation['quote_ref']]
+    assert client.get(listing + '?status=calculation_only', headers=admin).json()['items'] == []
+    assert client.get(listing + '?status=website_handoff', headers=admin).json()['items'][0]['id'] == oid
+
+    assert client.post(callback, json=confirmation).status_code == 403
+    assert client.post(callback, **website_signature(confirmation, 'different-key')).status_code == 403
+    assert client.post(callback, **website_signature(confirmation, secret, timestamp=int(time.time())-301)).status_code == 403
+    for _ in range(2):
+        received = client.post(callback, **website_signature(confirmation, secret))
+        assert received.status_code == 200, received.text
+        assert received.json() == {'status': 'website_order_placed'}
+    assert client.post(callback, **website_signature({**confirmation, 'order_number':'OVER-5043'}, secret)).status_code == 409
+    other = client.post(route, **signed({**handoff, 'idempotency_key': 'f'*64})).json()
+    other_ref = parse_qs(urlsplit(other['checkout_url']).query)['quote_ref'][0]
+    assert client.post(callback, **website_signature({**confirmation, 'quote_ref':other_ref}, secret)).status_code == 409
+    assert client.post(route, **signed(calculation)).json()['id'] == oid
+    rows = client.get(listing + '?status=website_order_placed', headers=admin).json()['items']
+    assert [(row['id'], row['website_order_number']) for row in rows] == [(oid, 'OVER-5042')]
+    assert client.get(listing + '?status=website_order_placed', headers={**admin, 'X-Test-Org':'2'}).json()['items'] == []
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrder)) == 2
+        assert db.scalar(select(func.count()).select_from(BuildOrderContact)) == 0
+        assert db.scalar(select(func.count()).select_from(AuditLog).where(AuditLog.action=='order.website_order_placed')) == 1
+
+
+def test_calculation_pdf_contains_durable_token_and_reopen_keeps_the_same_order(api, monkeypatch):
+    from io import BytesIO
+    from pypdf import PdfReader
+
+    client, _ = api
+    monkeypatch.setattr(get_settings(), 'mini_app_public_url', 'https://mini.example/mini-app/')
+    route = '/api/v1/internal/orders'
+    details = '/api/v1/admin/orders'
+    admin = {'X-Test-Role': 'admin'}
+    calculation = payload()
+    for key in ('name', 'contact', 'consent'):
+        del calculation[key]
+    calculation.update(payment_method='Оплата на сайте OVER', consent_version='calculation-only-v1', quote_hash='d'*64)
+    started_at = int(time.time() * 1000) - 86400000
+    calculation['snapshot']['journey'] = {'startedAt': started_at, 'firstOfferMs': 12000, 'totalMs': 21000}
+    first = client.post(route, **signed(calculation))
+    assert first.status_code == 200, first.text
+    oid, token = first.json()['id'], first.json()['resume_token']
+    assert client.post(route + '/resume', **signed({'token': token})).json()['snapshot']['total'] == 167784
+    bad = token[:-1] + ('0' if token[-1] != '0' else '1')
+    assert client.post(route + '/resume', **signed({'token': bad})).status_code == 404
+    assert client.post(route + '/resume?organization_id=2', **signed({'token': token}, org=2)).status_code == 404
+    pdf = client.post(route + '/pdf', **signed({'resume_token': token}))
+    assert pdf.status_code == 200, pdf.text
+    reader = PdfReader(BytesIO(pdf.content))
+    urls = [a.get_object()['/A']['/URI'] for page in reader.pages for a in page.get('/Annots', [])]
+    assert urls and all(url == 'https://mini.example/mini-app/#resume='+token for url in urls)
+    assert 'Ссылка для оформления в pc_configurator' in reader.pages[0].extract_text()
+    assert client.get(f'{details}/{oid}', headers=admin).json()['snapshot']['journey']['firstOfferMs'] == 12000
+
+    fresh = {**calculation['snapshot'], 'checkoutUrl':'https://over-shop.kz/konfigurator/?b=cpu-73210'}
+    changed_parts = [{**fresh['parts'][0], 'skuOver':'other'}]
+    assert client.post(route + '/resume', **signed({'token': token, 'handoff': {**fresh, 'parts': changed_parts}})).status_code == 409
+    confirmed = client.post(route + '/resume', **signed({'token': token, 'handoff': fresh}))
+    assert confirmed.status_code == 200 and confirmed.json()['id'] == oid
+    assert parse_qs(urlsplit(confirmed.json()['checkout_url']).query)['quote_ref'] == [token.split('.')[0]]
+    assert client.post(route + '/resume', **signed({'token': token, 'handoff': fresh})).json() == confirmed.json()
+    row = client.get(f'{details}/{oid}', headers=admin).json()
+    assert row['tracking_status'] == 'website_handoff'
+    assert row['snapshot']['journey']['firstOfferMs'] == 12000
+    assert row['snapshot']['journey']['totalMs'] >= 86400000
+
+
+def test_urgent_flag_is_visible_in_saved_order(api):
+    client, _ = api
+    data = payload()
+    data['snapshot']['urgent'] = True
+    data['snapshot']['sameDayAssembly'] = True
+    created = client.post('/api/v1/internal/orders', **signed(data))
+    assert created.status_code == 200
+    order_id = created.json()['id']
+    headers = {'X-Test-Role': 'admin'}
+    row = client.get('/api/v1/admin/orders', headers=headers).json()['items'][0]
+    assert (row['total'], row['pickup_branch'], row['ready_date'], row['urgent']) == (167784, 'Филиал', '2026-11-20', True)
+    assert 'customer' not in row
+    detail = client.get(f'/api/v1/admin/orders/{order_id}', headers=headers).json()
+    assert detail['urgent'] is True
+    assert detail['snapshot']['sameDayAssembly'] is True
+
+
+def test_concurrent_submission_and_contact_expiry(api,monkeypatch):
+    client,factory=api;p=payload()
+    with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(lambda _:client.post('/api/v1/internal/orders',**signed(p)),range(3)))
+    assert all(r.status_code==200 for r in results),[r.text for r in results]
+    assert len({r.json()['id'] for r in results})==1
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrderContact))==1
+        db.scalar(select(BuildOrderContact)).expires_at=int(time.time())-1;db.commit()
+    from app import validity_worker
+    monkeypatch.setattr(validity_worker,'SessionLocal',factory);validity_worker.sweep()
+    oid=results[0].json()['id'];url=f'/api/v1/admin/orders/{oid}'
+    headers={'X-Test-Role':'admin','X-CSRF-Token':'test'}
+    assert client.patch(url,headers=headers,json={'status':'in_progress'}).status_code==200
+    details=client.get(url,headers=headers).json()
+    assert details['can_view_customer'] is True and details['customer'] is None
+    with factory() as db:assert db.scalar(select(BuildOrderContact)).ciphertext==''
+
+
+def test_pdf_access_and_required_quote_dates(api):
+    from pypdf import PdfReader
+    from io import BytesIO
+    client,_=api;p=payload();oid=client.post('/api/v1/internal/orders',**signed(p)).json()['id']
+    url=f'/api/v1/admin/orders/{oid}'
+    manager={'X-Test-Role':'admin','X-CSRF-Token':'test'}
+    def pdf_text(r):
+        assert r.status_code==200,r.text
+        assert r.headers['cache-control']=='no-store'
+        return '\n'.join(page.extract_text() for page in PdfReader(BytesIO(r.content)).pages)
+    assert client.get(url+'/pdf',headers={'X-Test-Role':'admin','X-Test-Org':'2'}).status_code==404
+    for stage in ('new','in_progress','released'):
+        if stage!='new':
+            status='in_progress' if stage=='in_progress' else 'new'
+            assert client.patch(url,headers=manager,json={'status':status}).status_code==200
+        pdf=pdf_text(client.get(url+'/pdf',headers=manager))
+        assert '16.11.2026 17:00' in pdf and '17.11.2026 17:00' in pdf and '20.11.2026' in pdf
+        assert ('orders-test@example.invalid' in pdf)==(stage=='in_progress')
+        assert ('Тестовый клиент' in pdf)==(stage=='in_progress')
+        if stage=='in_progress':
+            for role in ('admin','chief_admin','platform_admin'):
+                other=pdf_text(client.get(url+'/pdf?audience=manager',headers={'X-Test-Role':role,'X-Test-User':'3'}))
+                assert 'orders-test@example.invalid' not in other and 'Тестовый клиент' not in other
+            customer_copy=pdf_text(client.post('/api/v1/internal/orders/pdf',**signed({'idempotency_key':'a'*64})))
+            assert 'orders-test@example.invalid' not in customer_copy and 'Тестовый клиент' not in customer_copy
+    assert client.post('/api/v1/internal/orders/pdf',**signed({'idempotency_key':'c'*64})).status_code==404
+
+
+def test_pdf_preview_does_not_create_an_order(api):
+    client,factory=api;p=payload()
+    r=client.post('/api/v1/internal/orders/preview-pdf',**signed({'snapshot':p['snapshot'],'payment_method':p['payment_method']}))
+    assert r.status_code==200,r.text
+    from pypdf import PdfReader
+    from io import BytesIO
+    assert 'Расчёт без заявки' in '\n'.join(x.extract_text() for x in PdfReader(BytesIO(r.content)).pages)
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrder))==0
+        assert db.scalar(select(func.count()).select_from(BuildOrderContact))==0
+    p['build_consent']=False
+    assert client.post('/api/v1/internal/orders',**signed(p)).status_code==422
+
+
+def test_preview_includes_every_offer_and_order_pdf_only_selected(api):
+    from copy import deepcopy
+    from io import BytesIO
+    from pypdf import PdfReader
+    client,factory=api
+    order=payload()
+    offers=[deepcopy(order['snapshot']) for _ in range(3)]
+    for i,s in enumerate(offers,1):
+        s['parts'][0]['name']=f'Test CPU {i}'
+        s['parts'][0]['price']=s['total']=100000*i
+        if i < 3:
+            s['memoryTradeoff']=f'Вариант {i}: DDR4‑2400 с задержкой 12,5 нс.'
+    preview=client.post('/api/v1/internal/orders/preview-pdf',**signed({'snapshots':offers,'payment_method':'В рассрочку'}))
+    assert preview.status_code==200
+    pages=PdfReader(BytesIO(preview.content)).pages
+    assert len(pages)==3
+    for i,page in enumerate(pages,1):
+        text=page.extract_text()
+        assert f'Вариант {i} из 3' in text and f'Test CPU {i}' in text
+        assert ('Преимущества этой сборки' in text) == (i < 3)
+        if i < 3:
+            assert f'Вариант {i}: DDR4-2400 с задержкой 12,5 нс.' in text
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrder))==0
+    order['snapshot']=offers[1]
+    assert client.post('/api/v1/internal/orders',**signed(order)).status_code==200
+    response=client.post('/api/v1/internal/orders/pdf',**signed({'idempotency_key':order['idempotency_key']}))
+    assert response.status_code==200
+    text=' '.join(page.extract_text() for page in PdfReader(BytesIO(response.content)).pages)
+    assert 'Test CPU 2' in text and 'Test CPU 1' not in text and 'Test CPU 3' not in text
+    assert 'Вариант 2: DDR4-2400 с задержкой 12,5 нс.' in text
+
+
+def test_two_managers_claim_release_and_handoff(api):
+    client,_=api
+    oid=client.post('/api/v1/internal/orders',**signed(payload())).json()['id']
+    url=f'/api/v1/admin/orders/{oid}'
+    def headers(uid):
+        return {'X-Test-Role':'admin','X-Test-User':str(uid),'X-CSRF-Token':'test'}
+    def change(uid,status):
+        return client.patch(url,headers=headers(uid),json={'status':status})
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        responses=list(pool.map(lambda uid:change(uid,'in_progress'),(1,3)))
+    assert sorted(r.status_code for r in responses)==[200,409]
+    winner=next(r.json()['assigned_user_id'] for r in responses if r.status_code==200)
+    other=3 if winner==1 else 1
+    detail=client.get(url,headers=headers(other)).json()
+    assert detail['assigned_username'] in ('user1','second_manager')
+    assert detail['customer'] is None and detail['can_view_customer'] is False
+    assert client.get(url,headers={**headers(other),'X-Test-Role':'chief_admin'}).json()['customer'] is None
+    assert client.get('/api/v1/admin/orders?assignment=mine',headers=headers(other)).json()['items']==[]
+    assert change(winner,'in_progress').status_code==200
+    for status in ('completed','cancelled','new'):
+        assert change(other,status).status_code==409
+    assert change(winner,'new').json()['assigned_user_id'] is None
+    assert client.get(url,headers=headers(winner)).json()['customer'] is None
+    assert client.get('/api/v1/admin/orders?assignment=free',headers=headers(other)).json()['items'][0]['id']==oid
+    assert change(other,'in_progress').json()['assigned_to_me']
+    assert change(other,'completed').json()['status']=='completed'
+    assert client.get(url,headers=headers(other)).json()['customer']['contact']=='orders-test@example.invalid'
+    assert client.get(url,headers=headers(winner)).json()['customer'] is None
+
+
+def test_cancelling_an_unclaimed_order_does_not_assign_it_or_open_contacts(api):
+    client,_=api
+    oid=client.post('/api/v1/internal/orders',**signed(payload())).json()['id']
+    url=f'/api/v1/admin/orders/{oid}'
+    headers={'X-Test-Role':'admin','X-CSRF-Token':'test'}
+    response=client.patch(url,headers=headers,json={'status':'cancelled'})
+    assert response.status_code==200 and response.json()['assigned_user_id'] is None
+    assert client.get(url,headers=headers).json()['customer'] is None
+
+
+def test_confirmed_quote_accepts_bonus_prices_with_two_decimals():
+    from app.order_views import OrderInput
+    from app.order_pdf import money
+    snapshot = {"parts": [{"price": 1299.95, "quantity": 1}, {"price": 500.02, "quantity": 1}],
+                "total": 1799.97, "pickupBranch": {"code": "PAV"}}
+    assert OrderInput.verified_snapshot(snapshot) == snapshot
+    assert money(snapshot["total"]) == "1 799,97 ₸"

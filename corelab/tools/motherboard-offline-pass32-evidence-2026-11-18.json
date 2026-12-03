@@ -1,0 +1,205 @@
+{
+  "organization_id": 1,
+  "group": "motherboard",
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 3796,
+      "expected_article": "Z790 D",
+      "expected_name": "Материнская плата Gigabyte Z790 D",
+      "expected_sku": "p1:88928487",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/Z790-D-rev-10-12",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Z790 D, Exact wired Z790 D is explicitly named in GIGABYTE shared manual https://manuals.plus/m/513fffc131f0b080d88a46c2263386aab74c37a7b81e6ea4084509628f2fd66d_optim.pdf. Top-side headers and two 5 V D_LED connectors in section 7. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/Z790-D-rev-10-12",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Z790 D, Exact wired Z790 D is explicitly named in GIGABYTE shared manual https://manuals.plus/m/513fffc131f0b080d88a46c2263386aab74c37a7b81e6ea4084509628f2fd66d_optim.pdf. Top-side headers and two 5 V D_LED connectors in section 7. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 10106,
+      "expected_article": "Z790 EAGLE",
+      "expected_name": "Материнская плата Gigabyte Z790 EAGLE",
+      "expected_sku": "p1:88948367",
+      "properties": {
+        "motherboard_lighting_headers": {
+          "value": [
+            "2 x 3-pin 5V ARGB"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/Z790-EAGLE-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Z790 EAGLE, Exact wired Z790 EAGLE is included in manufacturer guide https://manuals.plus/m/6026f1c6fc92083ce630e55969183bdaab213f6916d23faa6f9b696924a30ceb_optim.pdf. Two 5 V D_LED connectors and component-side layout. lighting_headers: ['2 x 3-pin 5V ARGB']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/Z790-EAGLE-rev-10/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "Z790 EAGLE, Exact wired Z790 EAGLE is included in manufacturer guide https://manuals.plus/m/6026f1c6fc92083ce630e55969183bdaab213f6916d23faa6f9b696924a30ceb_optim.pdf. Two 5 V D_LED connectors and component-side layout. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 16204,
+      "expected_article": "X870E AORUS PRO X3D",
+      "expected_name": "Материнская плата Gigabyte X870E AORUS PRO X3D",
+      "expected_sku": "p1:88943071",
+      "properties": {
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO-X3D/sp",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "X870E AORUS PRO X3D, GIGABYTE shared manufacturer manual https://api.tehnoteka.rs/uploads/2025/12/uputstvo-za-upotrebu-en-gigabyte-x870e-aorus-pro-x-ice-maticna-ploca-6954457087826.pdf explicitly labels X870E AORUS PRO X3D and ICE and places internal headers on the component side. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 19113,
+      "expected_article": "PRIME H610M-R D4-SI",
+      "expected_name": "Материнская плата ASUS PRIME H610M-R D4-SI",
+      "expected_sku": "p1:57851",
+      "properties": {
+        "motherboard_socket": {
+          "value": "LGA1700",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. socket: LGA1700."
+        },
+        "motherboard_chipset": {
+          "value": "Intel H610",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. chipset: Intel H610."
+        },
+        "motherboard_form_factor": {
+          "value": "Micro-ATX",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. form_factor: Micro-ATX."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. memory_type: DDR4."
+        },
+        "motherboard_memory_slots": {
+          "value": 2,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. memory_slots: 2."
+        },
+        "motherboard_max_memory_gb": {
+          "value": 64,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. max_memory_gb: 64."
+        },
+        "motherboard_pcie_x16": {
+          "value": "PCIe 4.0 x16",
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. pcie_x16: PCIe 4.0 x16."
+        },
+        "motherboard_m2_slots": {
+          "value": 1,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. m2_slots: 1."
+        },
+        "motherboard_sata_ports": {
+          "value": 4,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. sata_ports: 4."
+        },
+        "motherboard_m2_interfaces": {
+          "value": [
+            "M.2 Key M: 2242/2260/2280 PCIe 3.0 x4 (NVMe only)"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. m2_interfaces: ['M.2 Key M: 2242/2260/2280 PCIe 3.0 x4 (NVMe only)']."
+        },
+        "motherboard_cpu_power_connectors": {
+          "value": [
+            "1 x 4-pin CPU"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. cpu_power_connectors: ['1 x 4-pin CPU']."
+        },
+        "motherboard_internal_usb_headers": {
+          "value": [
+            "2 x USB 2.0 9-pin",
+            "1 x USB 3.2 Gen1 19-pin"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. internal_usb_headers: ['2 x USB 2.0 9-pin', '1 x USB 3.2 Gen1 19-pin']."
+        },
+        "motherboard_lighting_headers": {
+          "value": [
+            "none"
+          ],
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. lighting_headers: ['none']."
+        },
+        "motherboard_rear_connector": {
+          "value": false,
+          "source_url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_H610M-R_D4/E19850_PRIME_H610M-R_D4_WEB.pdf?model=PRIME+H610M-R+D4",
+          "source_kind": "manufacturer_document",
+          "expected_before": null,
+          "evidence": "PRIME H610M-R D4-SI, The exact D4-SI catalog designation is the system-integrator SKU 90MB1B40-M0ECY0 and is linked by the distributor to ASUS PRIME H610M-R D4. Exact SKU specs https://catalog.asbis.hu/en/product/main-board-desktop-90mb1b40-m0ecy0 agree with the ASUS guide. The complete connector list and board diagram contain no ARGB/RGB. rear_connector: False."
+        }
+      }
+    },
+    {
+      "product_id": 22605,
+      "expected_article": "B850 A ELITE-P ICE",
+      "expected_name": "Материнская плата Gigabyte B850 AORUS ELITE-P ICE AM5 WiFi7 ATX",
+      "expected_sku": "p1:88951034",
+      "properties": {
+        "motherboard_fan_headers": {
+          "value": [
+            "1 x CPU_FAN 4-pin PWM DC 2 A",
+            "3 x SYS_FAN1~3 4-pin PWM DC 2 A",
+            "1 x FAN4_PUMP 4-pin PWM DC 2 A",
+            "1 x CPU_OPT 4-pin PWM DC 2 A"
+          ],
+          "source_url": "https://www.gigabyte.com/Motherboard/B850-AORUS-ELITE-P-ICE",
+          "source_kind": "manufacturer_site",
+          "expected_before": null,
+          "evidence": "B850 A ELITE-P ICE, Exact GIGABYTE B850 AORUS ELITE-P ICE cooling overview lists six PWM/DC headers, 24 W at 12 V each. Exact Internal I/O list gives CPU, CPU/pump, three system and one system/pump. Board markings corroborate FAN4_PUMP and CPU_OPT. fan_headers: ['1 x CPU_FAN 4-pin PWM DC 2 A', '3 x SYS_FAN1~3 4-pin PWM DC 2 A', '1 x FAN4_PUMP 4-pin PWM DC 2 A', '1 x CPU_OPT 4-pin PWM DC 2 A']."
+        }
+      }
+    }
+  ]
+}

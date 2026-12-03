@@ -1,0 +1,352 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "group": "ram",
+  "products": [
+    {
+      "product_id": 2847,
+      "expected_sku": "p1:88942347",
+      "expected_name": "Оперативная память DDR5 6000/16Gb Patriot VIPER VENOM, PVV516G60C30",
+      "expected_article": "PVV516G60C30",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Product_Sheet_Viper_Venom_V26_Q3a_b76ebb043d.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PVV516G60C30. Patriot Viper Venom desktop DDR5 datasheet explicitly lists exact SKU under Non-RGB Single / RGB Single with 1x16GB and rated speed."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Product_Sheet_Viper_Venom_V26_Q3a_b76ebb043d.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PVV516G60C30. Patriot Viper Venom desktop DDR5 datasheet explicitly lists exact SKU under Non-RGB Single / RGB Single with 1x16GB and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Product_Sheet_Viper_Venom_V26_Q3a_b76ebb043d.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PVV516G60C30. Patriot Viper Venom desktop DDR5 datasheet explicitly lists exact SKU under Non-RGB Single / RGB Single with 1x16GB and rated speed."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Product_Sheet_Viper_Venom_V26_Q3a_b76ebb043d.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PVV516G60C30. Patriot Viper Venom desktop DDR5 datasheet explicitly lists exact SKU under Non-RGB Single / RGB Single with 1x16GB and rated speed."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Product_Sheet_Viper_Venom_V26_Q3a_b76ebb043d.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PVV516G60C30. Patriot Viper Venom desktop DDR5 datasheet explicitly lists exact SKU under Non-RGB Single / RGB Single with 1x16GB and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 14789,
+      "expected_sku": "p1:88945823",
+      "expected_name": "Оперативная память DDR5 5600/16Gb Patriot Viper Venom RGB, PVVR516G56C36",
+      "expected_article": "PVVR516G56C36",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Product_Sheet_Viper_Venom_V26_Q3a_b76ebb043d.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PVVR516G56C36. Patriot Viper Venom desktop DDR5 datasheet explicitly lists exact SKU under Non-RGB Single / RGB Single with 1x16GB and rated speed."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Product_Sheet_Viper_Venom_V26_Q3a_b76ebb043d.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PVVR516G56C36. Patriot Viper Venom desktop DDR5 datasheet explicitly lists exact SKU under Non-RGB Single / RGB Single with 1x16GB and rated speed."
+        },
+        "memory_frequency": {
+          "value": 5600,
+          "expected_before": null,
+          "source_url": "https://patriot-cms-media.sgp1.cdn.digitaloceanspaces.com/Product_Sheet_Viper_Venom_V26_Q3a_b76ebb043d.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "PVVR516G56C36. Patriot Viper Venom desktop DDR5 datasheet explicitly lists exact SKU under Non-RGB Single / RGB Single with 1x16GB and rated speed."
+        }
+      }
+    },
+    {
+      "product_id": 25086,
+      "expected_sku": "p1:88950186",
+      "expected_name": "Оперативная память DDR5 6000/32Gb (2x16Gb) Lexar THOR Black, LD5U16G60C38LG-RGD",
+      "expected_article": "LD5U16G60C38LG-RGD",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1207/documents/14082/lexar-productsheet-thor-oc-ddr5-udimm-desktop-memory-202504.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U16G60C38LG-RGD. Exact THOR OC DDR5 SKU in Lexar logistics table, 16GBx2; 6000 CL38, black variant."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1207/documents/14082/lexar-productsheet-thor-oc-ddr5-udimm-desktop-memory-202504.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U16G60C38LG-RGD. Exact THOR OC DDR5 SKU in Lexar logistics table, 16GBx2; 6000 CL38, black variant."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1207/documents/14082/lexar-productsheet-thor-oc-ddr5-udimm-desktop-memory-202504.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U16G60C38LG-RGD. Exact THOR OC DDR5 SKU in Lexar logistics table, 16GBx2; 6000 CL38, black variant."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1207/documents/14082/lexar-productsheet-thor-oc-ddr5-udimm-desktop-memory-202504.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U16G60C38LG-RGD. Exact THOR OC DDR5 SKU in Lexar logistics table, 16GBx2; 6000 CL38, black variant."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1207/documents/14082/lexar-productsheet-thor-oc-ddr5-udimm-desktop-memory-202504.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U16G60C38LG-RGD. Exact THOR OC DDR5 SKU in Lexar logistics table, 16GBx2; 6000 CL38, black variant."
+        },
+        "component_color": {
+          "value": "Чёрный",
+          "expected_before": null,
+          "source_url": "https://resources.lexar.com/download/1207/documents/14082/lexar-productsheet-thor-oc-ddr5-udimm-desktop-memory-202504.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "LD5U16G60C38LG-RGD. Exact THOR OC DDR5 SKU in Lexar logistics table, 16GBx2; 6000 CL38, black variant."
+        }
+      }
+    },
+    {
+      "product_id": 12290,
+      "expected_sku": "p1:88933692",
+      "expected_name": "Оперативная память DDR5 6000/32Gb (2x16Gb) Corsair Vengeance White, CMK32GX5M2E6000Z36W",
+      "expected_article": "CMK32GX5M2E6000Z36W",
+      "properties": {
+        "module_count": {
+          "value": 2,
+          "expected_before": null,
+          "source_url": "https://www.littlebit-tech.nl/media/productattach/c/m/cmk32gx5m2e6000z36w.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "CMK32GX5M2E6000Z36W. Original Corsair technical sheet lists exact ordering code, 2x16GB, DDR5-6000 and 288-pin DIMM. Distributor mirror."
+        },
+        "memory_type": {
+          "value": "DDR5",
+          "expected_before": null,
+          "source_url": "https://www.littlebit-tech.nl/media/productattach/c/m/cmk32gx5m2e6000z36w.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "CMK32GX5M2E6000Z36W. Original Corsair technical sheet lists exact ordering code, 2x16GB, DDR5-6000 and 288-pin DIMM. Distributor mirror."
+        },
+        "memory_form_factor": {
+          "value": "DIMM",
+          "expected_before": null,
+          "source_url": "https://www.littlebit-tech.nl/media/productattach/c/m/cmk32gx5m2e6000z36w.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "CMK32GX5M2E6000Z36W. Original Corsair technical sheet lists exact ordering code, 2x16GB, DDR5-6000 and 288-pin DIMM. Distributor mirror."
+        },
+        "capacity": {
+          "value": 32,
+          "expected_before": null,
+          "source_url": "https://www.littlebit-tech.nl/media/productattach/c/m/cmk32gx5m2e6000z36w.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "CMK32GX5M2E6000Z36W. Original Corsair technical sheet lists exact ordering code, 2x16GB, DDR5-6000 and 288-pin DIMM. Distributor mirror."
+        },
+        "memory_frequency": {
+          "value": 6000,
+          "expected_before": null,
+          "source_url": "https://www.littlebit-tech.nl/media/productattach/c/m/cmk32gx5m2e6000z36w.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "CMK32GX5M2E6000Z36W. Original Corsair technical sheet lists exact ordering code, 2x16GB, DDR5-6000 and 288-pin DIMM. Distributor mirror."
+        },
+        "component_color": {
+          "value": "Белый",
+          "expected_before": null,
+          "source_url": "https://www.littlebit-tech.nl/media/productattach/c/m/cmk32gx5m2e6000z36w.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "CMK32GX5M2E6000Z36W. Original Corsair technical sheet lists exact ordering code, 2x16GB, DDR5-6000 and 288-pin DIMM. Distributor mirror."
+        }
+      }
+    },
+    {
+      "product_id": 3631,
+      "expected_sku": "p1:88947526",
+      "expected_name": "Оперативная память DDR4 3200/16Gb Hiksemi Armor Purple, HSC416U32Z2",
+      "expected_article": "HSC416U32Z2",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        },
+        "capacity": {
+          "value": 16,
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC416U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        }
+      }
+    },
+    {
+      "product_id": 19985,
+      "expected_sku": "p1:88947528",
+      "expected_name": "Оперативная память DDR4 3200/8Gb Hiksemi Armor Purple, HSC408U32Z2",
+      "expected_article": "HSC408U32Z2",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        },
+        "capacity": {
+          "value": 8,
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        },
+        "memory_frequency": {
+          "value": 3200,
+          "expected_before": null,
+          "source_url": "https://device.report/m/e2e0ab0d66e8fadd0688272d946f133fea7b4444c9b78454ab24f2266266bc24.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "HSC408U32Z2. HIKSEMI ARMOR DDR4 original U10 datasheet with exact model and one module per ordering code; colour varies by revision."
+        }
+      }
+    },
+    {
+      "product_id": 3814,
+      "expected_sku": "p1:88916873",
+      "expected_name": "Оперативная память DDR4 2666/4Gb Netac Basic, NTBSD4P26SP-04",
+      "expected_article": "NTBSD4P26SP-04",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P26SP-04. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        },
+        "memory_type": {
+          "value": "DDR4",
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P26SP-04. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P26SP-04. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        },
+        "capacity": {
+          "value": 4,
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P26SP-04. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        },
+        "memory_frequency": {
+          "value": 2666,
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P26SP-04. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        }
+      }
+    },
+    {
+      "product_id": 13980,
+      "expected_sku": "p1:58606",
+      "expected_name": "Оперативная память DDR4 2666/16Gb Netac Basic, NTBSD4P26SP-16",
+      "expected_article": "NTBSD4P26SP-16",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P26SP-16. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P26SP-16. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        }
+      }
+    },
+    {
+      "product_id": 14713,
+      "expected_sku": "p1:60613",
+      "expected_name": "Оперативная память DDR4 3200/16Gb Netac Basic, NTBSD4P32SP-16",
+      "expected_article": "NTBSD4P32SP-16",
+      "properties": {
+        "module_count": {
+          "value": 1,
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P32SP-16. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        },
+        "memory_form_factor": {
+          "value": "UDIMM",
+          "expected_before": null,
+          "source_url": "https://v4.cecdn.yun300.cn/100001_2111025007/Basic%20DDR4%20UDIMM%20Datasheet.pdf",
+          "source_kind": "manufacturer_document",
+          "evidence": "NTBSD4P32SP-16. Netac Basic DDR4 288-pin UDIMM datasheet lists exact ordering part and capacity of the individual desktop module."
+        }
+      }
+    }
+  ]
+}

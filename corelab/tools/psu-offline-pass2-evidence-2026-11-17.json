@@ -1,0 +1,106 @@
+{
+  "organization_id": 1,
+  "api_calls": 0,
+  "products": [
+    {
+      "product_id": 77,
+      "expected_sku": "p1:88959381",
+      "expected_name": "Блок питания Cougar GES 850 850W",
+      "expected_article": "GES 850",
+      "category_id": 146,
+      "manufacturer": "Cougar",
+      "properties": {
+        "psu_pcie_connectors": {
+          "value": [
+            "16 pin (12V-2x6)",
+            "3 x 6+2 pin"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/5f4108a9ed8bd21a/power-supply-cougar-ges-850-31gk0856433p-black/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer model/code: Cougar GES 850 / 31GK085.6433P. Graphics Card Power Connectors (PCI-E): 16 pin (12V-2x6), 3 x 6+2 pin. Physical published connector inventory; separate GPU cable counts are unknown and NOT equated to plug counts.",
+          "expected_before": {
+            "value_string": null,
+            "value_number": null,
+            "value_boolean": null,
+            "value_json": [
+              {
+                "raw": "PCIe 6+2-pin × 3",
+                "kind": "pcie_8",
+                "count": 3,
+                "cables": null
+              },
+              {
+                "raw": "12V-2x6 × 1",
+                "kind": "pcie_16",
+                "count": 1,
+                "cables": null
+              }
+            ],
+            "value_state": "known",
+            "source_url": null,
+            "source_kind": "manufacturer_site",
+            "updated_at": "2026-10-24T09:59:26.367945+00:00"
+          }
+        }
+      }
+    },
+    {
+      "product_id": 838,
+      "expected_sku": "p1:88939568",
+      "expected_name": "Блок питания GamerStorm PF650L 650W, R-PF650L-HE0B-WGEU",
+      "expected_article": "R-PF650L-HE0B-WGEU",
+      "category_id": 146,
+      "manufacturer": "GamerStorm",
+      "properties": {
+        "psu_pcie_connectors": {
+          "value": [
+            "2 x 6+2 pin"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/4471817762e6d582/power-supply-deepcool-gamerstorm-pf650l-r-pf650l-he0b-wgeu-black/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer model/code: DEEPCOOL GamerStorm PF650L / R-PF650L-HE0B-WGEU. Graphics Card Power Connectors (PCI-E): 2 x 6+2 pin. Physical published connector inventory; separate GPU cable counts are unknown and NOT equated to plug counts.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 8654,
+      "expected_sku": "p1:88945696",
+      "expected_name": "Блок питания Thermaltake Toughpower GF A3 650W, PS-TPD-0650FNFAGE-H",
+      "expected_article": "PS-TPD-0650FNFAGE-H",
+      "category_id": 146,
+      "manufacturer": "Thermaltake",
+      "properties": {
+        "psu_pcie_connectors": {
+          "value": [
+            "16 pin (12VHPWR)",
+            "4 x 6+2 pin"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/85e0f5c7f256d9cb/power-supply-thermaltake-toughpower-gf-a3-gold-650w-tt-premium-edition-ps-tpd-0650fnfage-h-black/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer model/code: Thermaltake TOUGHPOWER GF A3 Gold 650W - TT Premium Edition / PS-TPD-0650FNFAGE-H. Graphics Card Power Connectors (PCI-E): 16 pin (12VHPWR), 4 x 6+2 pin. Physical published connector inventory; separate GPU cable counts are unknown and NOT equated to plug counts.",
+          "expected_before": null
+        }
+      }
+    },
+    {
+      "product_id": 834,
+      "expected_sku": "p1:88939569",
+      "expected_name": "Блок питания GamerStorm PF750L 750W, R-PF750L-HE0B-WGEU",
+      "expected_article": "R-PF750L-HE0B-WGEU",
+      "category_id": 146,
+      "manufacturer": "GamerStorm",
+      "properties": {
+        "psu_pcie_connectors": {
+          "value": [
+            "2 x 6+2 pin"
+          ],
+          "source_url": "https://dns-shop.ge/en/product/ac8a09f762e5d582/power-supply-deepcool-gamerstorm-pf750l-r-pf750l-he0b-wgeu-black/",
+          "source_kind": "manual",
+          "evidence": "DNS exact manufacturer model/code: DEEPCOOL GamerStorm PF750L / R-PF750L-HE0B-WGEU. Graphics Card Power Connectors (PCI-E): 2 x 6+2 pin. Physical published connector inventory; separate GPU cable counts are unknown and NOT equated to plug counts.",
+          "expected_before": null
+        }
+      }
+    }
+  ]
+}
