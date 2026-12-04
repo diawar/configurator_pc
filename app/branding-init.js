@@ -20,7 +20,18 @@
   } catch { /* optional */ }
   root.classList.toggle('brand-pending', !cached);
   const ready = () => root.classList.remove('brand-pending');
-  const timeout = setTimeout(ready, 6000);
-  globalThis.corelabTheme = { apply, ready: () => { clearTimeout(timeout); ready(); } };
+  const launch = document.getElementById?.('app-launch');
+  const launchLogo = document.getElementById?.('app-launch-logo');
+  if (launchLogo) {
+    launchLogo.addEventListener('load', () => { launchLogo.hidden = false; }, { once: true });
+    launchLogo.src = `api/branding/logo?organization_id=${organizationId}`;
+  }
+  function finishLaunch() {
+    clearTimeout(timeout);
+    ready();
+    if (launch) launch.hidden = true;
+  }
+  const timeout = setTimeout(finishLaunch, 6000);
+  globalThis.corelabTheme = { apply, ready, finishLaunch };
   window.addEventListener('storage', event => { if (event.key === key) apply(event.newValue, false); });
 })();

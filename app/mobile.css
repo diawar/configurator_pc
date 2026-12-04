@@ -9,6 +9,28 @@ body {
   padding: 24px 16px;
 }
 .sidebar, .context-panel { display: none; }
+.app-launch {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 13px;
+  background: #fcfcf9;
+  color: #656d60;
+  font-size: 13px;
+  animation: launch-timeout 0s 8s forwards;
+}
+.app-launch[hidden] { display: none; }
+.app-launch::after { content: ""; width: 24px; height: 3px; border-radius: 3px; background: var(--accent, #fb7602); }
+#app-launch-logo { object-fit: contain; }
+#app-launch-logo, .app-launch::after { animation: launch-pulse 1.4s ease-in-out infinite alternate; }
+@keyframes launch-pulse { from { transform: scale(.9); opacity: .65; } to { transform: scale(1); opacity: 1; } }
+@keyframes launch-timeout { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  #app-launch-logo, .app-launch::after { animation: none; }
+}
 main {
   height: min(880px, calc(var(--app-viewport-height, 100dvh) - 48px));
   min-height: 0;

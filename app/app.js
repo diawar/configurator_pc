@@ -402,11 +402,17 @@ function pcAssemblyLoader(label='Подбираем комплектующие')
 const telegramLaunch=Boolean(window.Telegram?.WebApp?.initData||new URLSearchParams((window.location.hash||'').slice(1)).has('tgWebAppData'));
 let telegramReady;
 let orderContactVersion=0;
-if(telegramLaunch&&!window.Telegram?.WebApp){
+if(telegramLaunch&&window.Telegram?.WebApp)window.Telegram.WebApp.ready?.();
+else if(telegramLaunch){
   telegramReady=new Promise(resolve=>{
     const script=document.createElement('script');
     script.src='https://telegram.org/js/telegram-web-app.js';
-    script.onload=()=>resolve(window.Telegram?.WebApp);script.onerror=()=>resolve(null);
+    script.onload=()=>{
+      const telegram=window.Telegram?.WebApp;
+      telegram?.ready?.();
+      resolve(telegram);
+    };
+    script.onerror=()=>resolve(null);
     document.head.append(script);
   });
 }
@@ -3151,6 +3157,7 @@ input.addEventListener('input',()=>{
 $('#restart').addEventListener('click',()=>$('#reset-dialog').showModal());
 $('#cancel-reset').addEventListener('click',()=>$('#reset-dialog').close());
 $('#confirm-reset').addEventListener('click',()=>{$('#reset-dialog').close();reset(true);});
+let initialChat;
 if(demoMode&&new URLSearchParams(window.location.search).get('preview')==='telegram'){
   state={step:'proposal'};
   messages.replaceChildren();
@@ -3158,7 +3165,7 @@ if(demoMode&&new URLSearchParams(window.location.search).get('preview')==='teleg
   buildNotificationCard(waiting);
   noInput('Предпросмотр экрана ожидания');
   $('#restart').hidden=true;
-}else void (async()=>{
+}else initialChat=(async()=>{
   if(telegramReady)await telegramReady;
   const savedChat=readChat();
   reset();
@@ -3172,7 +3179,7 @@ if(demoMode&&new URLSearchParams(window.location.search).get('preview')==='teleg
   else restoreChat(savedChat);
   globalThis.addEventListener?.('pagehide',saveChat);
 })();
-loadBranding();
+const initialBranding=loadBranding();
 function showDialogueConnection(connected,label=connected?'Диалог подключён':'Диалог выключен'){
   const element=$('#connection-status').querySelector?.('.ai-connection');
   if(element){element.className='ai-connection'+(connected?'':' is-off');element.innerHTML='<b>AI</b> '+escapeHTML(label);}
@@ -3224,3 +3231,4 @@ async function updateStatus(){
   updateWelcomeStart();
 }
 statusPromise=updateStatus();
+void Promise.allSettled([initialChat,initialBranding,statusPromise]).then(()=>globalThis.corelabTheme?.finishLaunch());
