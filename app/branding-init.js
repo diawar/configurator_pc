@@ -21,11 +21,6 @@
   root.classList.toggle('brand-pending', !cached);
   const ready = () => root.classList.remove('brand-pending');
   const launch = document.getElementById?.('app-launch');
-  const launchLogo = document.getElementById?.('app-launch-logo');
-  if (launchLogo) {
-    launchLogo.addEventListener('load', () => { launchLogo.hidden = false; }, { once: true });
-    launchLogo.src = `api/branding/logo?organization_id=${organizationId}`;
-  }
   function finishLaunch() {
     clearTimeout(timeout);
     ready();

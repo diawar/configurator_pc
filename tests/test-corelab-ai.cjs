@@ -566,6 +566,7 @@ test('HTTP endpoint enforces same origin, JSON, size and server-only secrets',as
     const status=await (await fetch(base+'/api/status')).json();assert.deepEqual(status,{ready:true,buildsReady:false,builderAvailable:true,catalogLoaded:true,cities:[]});
     const index=await (await fetch(base)).text();
     assert.match(index,/<link rel="icon" type="image\/png" sizes="64x64" href="corelab-logo\.png\?v=over-chip">/);
+    assert.match(index,/<img class="catalog-loading-icon" src="corelab-logo\.png\?v=over-chip"[^>]*fetchpriority="high">/);
     const favicon=await fetch(base+'/corelab-logo.png?v=over-chip');
     assert.equal(favicon.status,200);
     assert.match(favicon.headers.get('content-type'),/image\/png/);

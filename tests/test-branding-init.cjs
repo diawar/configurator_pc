@@ -7,22 +7,17 @@ const code = fs.readFileSync(path.join(__dirname,'../app/branding-init.js'),'utf
 function bootstrap(search, entries = {}, denied = false) {
   const store = new Map(Object.entries(entries)), styles = {}, classes = new Set();
   const launch = { hidden: false };
-  const logo = { hidden: true, addEventListener(event, handler) { this[event] = handler; } };
   let timeout;
   const context = vm.createContext({location:{search},URLSearchParams,window:{addEventListener(){}},
     localStorage:{getItem:k=>{if(denied)throw Error('denied');return store.get(k)},setItem:(k,v)=>store.set(k,v)},
-    document:{getElementById:id=>({'app-launch':launch,'app-launch-logo':logo}[id]),
+    document:{getElementById:id=>id==='app-launch'?launch:null,
       documentElement:{style:{setProperty:(k,v)=>styles[k]=v},classList:{toggle:(k,on)=>on?classes.add(k):classes.delete(k),remove:k=>classes.delete(k)}}},
     setTimeout:fn=>{timeout=fn;return 1},clearTimeout(){} });
   vm.runInContext(code,context);
-  return {context,store,styles,classes,timeout,launch,logo};
+  return {context,store,styles,classes,timeout,launch};
 }
-test('the startup screen loads the current organization logo and releases on readiness or timeout',()=>{
+test('the startup screen releases on readiness or timeout',()=>{
   const a=bootstrap('?organization_id=12');
-  assert.equal(a.logo.src,'api/branding/logo?organization_id=12');
-  assert.equal(a.logo.hidden,true);
-  a.logo.load();
-  assert.equal(a.logo.hidden,false);
   a.context.corelabTheme.ready();
   assert.equal(a.launch.hidden,false);
   a.context.corelabTheme.finishLaunch();

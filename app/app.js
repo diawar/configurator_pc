@@ -35,9 +35,11 @@ let openingSavedCalculation=false;
 let brandingReady=demoMode;
 function updateWelcomeStart(){
   if(!welcomeStart||state?.step!=='welcome')return;
-  welcomeStart.disabled=openingSavedCalculation||!brandingReady||catalogState==='loading';
-  welcomeStart.querySelector('strong').textContent=catalogState==='unavailable'?'Повторить загрузку':'Старт';
-  welcomeStart.querySelector('small').hidden=catalogState==='unavailable';
+  const loading=catalogState==='loading';
+  welcomeStart.disabled=openingSavedCalculation||!brandingReady||loading;
+  welcomeStart.setAttribute('aria-busy',String(loading));
+  welcomeStart.querySelector('strong').textContent=loading?'Загружаем каталог…':catalogState==='unavailable'?'Повторить загрузку':'Старт';
+  welcomeStart.querySelector('small').hidden=catalogState!=='ready';
 }
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₸';
 function clubSavingsMarkup(pricing){
@@ -3150,7 +3152,7 @@ function reset(clearSavedCalculation=false) {
   state={step:'welcome',partPreferences:{coolerType:null,skus:{}}};messages.replaceChildren();noInput('Нажмите «Старт» — обсудим Ваши задачи');
   input.removeAttribute('aria-invalid');
   const box=bot('<h1 id="welcome-heading">'+(brandingReady?welcomeHeading():'')+'</h1><p class="muted welcome-copy">Поможем выбрать то, что подходит именно Вам. Расскажите о своих задачах — найдём решение вместе.</p><div class="welcome-meta"><span>'+icon('arrow-up-right')+' Быстрый подбор</span><span>'+icon('check')+' Понятные рекомендации</span></div>');
-  const start=document.createElement('button');start.className='primary start';start.innerHTML='<span class="start-copy"><strong>Старт</strong><small>Начнём с Ваших задач</small></span><span class="start-arrow">'+icon('arrow-right')+'</span>';
+  const start=document.createElement('button');start.className='primary start';start.innerHTML='<span class="start-copy"><strong>Старт</strong><small>Начнём с Ваших задач</small></span><img class="catalog-loading-icon" src="corelab-logo.png?v=over-chip" alt="" width="42" height="42"><span class="start-arrow">'+icon('arrow-right')+'</span>';
   welcomeStart=start;updateWelcomeStart();
   start.addEventListener('click',()=>{
     if(state.step!=='welcome'||start!==welcomeStart||openingSavedCalculation||!brandingReady||catalogState==='loading')return;
