@@ -17,7 +17,9 @@ from sqlalchemy.orm import Session
 from .config import get_settings
 from .db import get_db
 from .dialogue_views import _authenticated
-from .models import BuildOrder, BuildOrderContact, Organization, AuditLog, User
+from .mini_integration import public_url
+from .models import BuildOrder, BuildOrderContact, MiniAppIntegration, Organization, AuditLog, User
+from .order_telegram import TelegramDeliveryInput, queue_telegram_delivery
 
 PAYMENTS = ('В рассрочку','Рассрочка Kaspi', 'Удалённая оплата Kaspi', 'Удалённая оплата картой')
 CONSENT_VERSION = 'order-contact-v1'
@@ -52,6 +54,7 @@ class OrderInput(BaseModel):
     snapshot: dict
     intent_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
     quote_hash: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
+    telegram: TelegramDeliveryInput | None = None
 
     @field_validator('name','contact')
     @classmethod
@@ -255,7 +258,7 @@ def order_router(admin_user,verify_csrf):
     async def create(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
         raw=await request.body()
         _authenticated(request,organization_id,raw)
-        if len(raw)>70000: raise HTTPException(413,'Request too large')
+        if len(raw)>80000: raise HTTPException(413,'Request too large')
         org=db.get(Organization,organization_id)
         if not org or not org.is_active or not org.mini_app_enabled or org.onboarding_required: raise HTTPException(404,'Organization not found')
         try: body=OrderInput.model_validate_json(raw)
@@ -316,6 +319,9 @@ def order_router(admin_user,verify_csrf):
                 db.add(row)
                 db.flush()
                 db.add(AuditLog(organization_id=organization_id,action=event,object_type='build_order',object_id=str(row.id),details={}))
+                if body.telegram:
+                    link = resume_url(row, public_url(db.get(MiniAppIntegration, organization_id))) if calculation_only else None
+                    queue_telegram_delivery(db, row, body.telegram, calculation_only=calculation_only, resume_link=link)
                 db.commit()
                 return order_receipt(row)
             except IntegrityError:
@@ -341,12 +347,13 @@ def order_router(admin_user,verify_csrf):
     async def resume(request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
         raw = await request.body()
         _authenticated(request, organization_id, raw)
-        if len(raw) > 70000:
+        if len(raw) > 80000:
             raise HTTPException(413, 'Request too large')
         try:
             body = json.loads(raw)
-            if not isinstance(body, dict) or set(body) not in ({'token'}, {'token', 'handoff'}):
+            if not isinstance(body, dict) or set(body) not in ({'token'}, {'token', 'handoff'}, {'token', 'handoff', 'telegram'}):
                 raise ValueError()
+            telegram = TelegramDeliveryInput.model_validate(body['telegram']) if 'telegram' in body else None
             handoff = body.get('handoff')
             if 'handoff' in body:
                 handoff = OrderInput.verified_snapshot(handoff)
@@ -375,6 +382,7 @@ def order_router(admin_user,verify_csrf):
         row.consent_version = 'quote-v1;' + SITE_CONSENT_VERSION
         db.add(AuditLog(organization_id=organization_id, action='order.website_handoff',
                         object_type='build_order', object_id=str(row.id), details={'resumed': True}))
+        queue_telegram_delivery(db, row, telegram)
         db.commit()
         return order_receipt(row)
 
@@ -458,8 +466,6 @@ def order_router(admin_user,verify_csrf):
         except (ValueError,TypeError):raise HTTPException(422,'Invalid receipt') from None
         row = resumable_order(db, organization_id, token) if token else existing_order(db, organization_id, data['idempotency_key'])
         if row is None or token and row.status == 'cancelled':raise HTTPException(404,'Заявка не найдена')
-        from .mini_integration import public_url
-        from .models import MiniAppIntegration
         return pdf_response(row,db.get(Organization,organization_id),
                             configured_url=public_url(db.get(MiniAppIntegration,organization_id)))
 

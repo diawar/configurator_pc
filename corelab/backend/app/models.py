@@ -370,3 +370,15 @@ class BuildOrder(OrganizationOwned, Base):
     assigned_user_id: Mapped[int | None] = mapped_column(ForeignKey('users.id'))
     consent_version: Mapped[str] = mapped_column(String(40), nullable=False)
     created_at: Mapped[object] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class BuildOrderTelegramDelivery(Base):
+    __tablename__ = "build_order_telegram_deliveries"
+    __table_args__ = (UniqueConstraint("order_id", "kind", name="uq_build_order_telegram_stage"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    order_id: Mapped[int] = mapped_column(ForeignKey("build_orders.id", ondelete="CASCADE"), nullable=False)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    payload: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
+    due_at: Mapped[int | None] = mapped_column(BigInteger, index=True)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")

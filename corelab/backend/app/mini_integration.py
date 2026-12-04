@@ -6,6 +6,7 @@ import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
+from uuid import uuid4
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -104,6 +105,26 @@ def telegram_call(token, method, payload=None, *, timeout=6):
     body = json.dumps(payload or {}, separators=(",", ":")).encode()
     request = Request(f"https://api.telegram.org/bot{token}/{method}", data=body,
                       headers={"Content-Type": "application/json"})
+    return telegram_response(request, timeout)
+
+
+def telegram_order_document(token, chat_id, order_id, caption, pdf):
+    boundary = uuid4().hex
+    fields = {"chat_id": str(chat_id), "caption": caption}
+    body = b"".join(
+        f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
+        for name, value in fields.items()
+    )
+    body += (
+        f'--{boundary}\r\nContent-Disposition: form-data; name="document"; filename="pc-configuration-{order_id}.pdf"\r\n'
+        'Content-Type: application/pdf\r\n\r\n'
+    ).encode() + pdf + f"\r\n--{boundary}--\r\n".encode()
+    request = Request(f"https://api.telegram.org/bot{token}/sendDocument", data=body,
+                      headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    return telegram_response(request, timeout=10)
+
+
+def telegram_response(request, timeout):
     try:
         with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
             result = json.load(response)

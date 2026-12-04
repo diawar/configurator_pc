@@ -517,7 +517,7 @@ const server=http.createServer(async (req,res)=>{
     const admission=chatRequestLimiter.acquire(clientAddress(req),{newSession:false});
     if(!admission.allowed){json(429,{error:'rate_limited'});return;}
     try{
-      const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>12000){json(413,{error:'request_too_large'});return;}chunks.push(chunk);}
+      const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>20000){json(413,{error:'request_too_large'});return;}chunks.push(chunk);}
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json(400,{error:'invalid_order'});return;}
       const {submitOrder,resumeOrder}=require('./order-checkout.cjs');
       const options={organizationId,chatService,

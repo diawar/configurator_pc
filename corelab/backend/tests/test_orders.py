@@ -1,5 +1,5 @@
 import hashlib,hmac,json,os,time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 import pytest
@@ -11,7 +11,7 @@ from sqlalchemy.orm import sessionmaker
 from pydantic import SecretStr
 from app import tenant
 from app.db import Base,get_db
-from app.models import Organization,User,BuildOrder,BuildOrderContact,AuditLog
+from app.models import Organization,User,BuildOrder,BuildOrderContact,BuildOrderTelegramDelivery,AuditLog
 from app.config import get_settings
 from app.order_views import order_router
 
@@ -231,6 +231,57 @@ def test_calculation_pdf_contains_durable_token_and_reopen_keeps_the_same_order(
     assert row['tracking_status'] == 'website_handoff'
     assert row['snapshot']['journey']['firstOfferMs'] == 12000
     assert row['snapshot']['journey']['totalMs'] >= 86400000
+
+
+def test_telegram_pdf_for_calculation_and_checkout_survives_retries(api, monkeypatch):
+    from app import order_telegram
+
+    client, factory = api
+    route = '/api/v1/internal/orders'
+    alias, chat_id, token = 'over_test_bot', 123456789, 'test-token-for-calculations'
+    monkeypatch.setattr(get_settings(), 'telegram_bots_json',
+                        SecretStr(json.dumps({alias: {'token': token, 'organization_id': 1}})))
+    monkeypatch.setattr(get_settings(), 'mini_app_public_url', 'https://mini.example/mini-app/')
+    init = {'auth_date': str(int(time.time())), 'user': json.dumps({'id': chat_id})}
+    key = hmac.new(b'WebAppData', token.encode(), hashlib.sha256).digest()
+    signature = hmac.new(key, '\n'.join(f'{name}={value}' for name, value in sorted(init.items())).encode(),
+                         hashlib.sha256).hexdigest()
+    telegram = {'alias': alias, 'init_data': urlencode({**init, 'hash': signature})}
+    calculation = payload()
+    for field in ('name', 'contact', 'consent'):
+        calculation.pop(field)
+    calculation.update(payment_method='Оплата на сайте OVER', consent_version='calculation-only-v1',
+                       quote_hash='d'*64, telegram=telegram)
+    response = client.post(route, **signed(calculation))
+    assert response.status_code == 200, response.text
+    receipt = response.json()
+    assert client.post(route, **signed(calculation)).json() == receipt
+    handoff = {**calculation['snapshot'], 'checkoutUrl': 'https://over-shop.kz/konfigurator/?b=cpu-73210'}
+    resume = {'token': receipt['resume_token'], 'handoff': handoff, 'telegram': telegram}
+    response = client.post(route + '/resume', **signed(resume))
+    assert response.status_code == 200 and response.json()['id'] == receipt['id']
+    assert client.post(route + '/resume', **signed(resume)).json() == response.json()
+    forged = {**calculation, 'idempotency_key': 'e'*64, 'telegram': {**telegram, 'init_data': telegram['init_data'] + 'bad'}}
+    assert client.post(route, **signed(forged)).status_code == 200
+    with factory() as db:
+        queued = db.scalars(select(BuildOrderTelegramDelivery).order_by(BuildOrderTelegramDelivery.id)).all()
+        assert [item.kind for item in queued] == ['calculation', 'order']
+        assert queued[0].payload['resume_link'].endswith(receipt['resume_token'])
+    delivered = []
+    def send(bot_token, to, order_id, caption, pdf):
+        assert bot_token == token and to == chat_id and order_id == receipt['id']
+        assert pdf.startswith(b'%PDF')
+        if caption.startswith('Расчёт') and not delivered:
+            delivered.append('retry')
+            raise HTTPException(429)
+        delivered.append(caption)
+    monkeypatch.setattr(order_telegram, 'telegram_order_document', send)
+    now = int(time.time()) + 1
+    for offset in (0, 0, 16, 30):
+        order_telegram.deliver_pending_order(factory, now=lambda: now + offset)
+    assert delivered == ['retry', f"Заявка №{receipt['id']} сохранена.", f"Расчёт №{receipt['id']} сохранён."]
+    with factory() as db:
+        assert all(item.payload is None and item.due_at is None for item in db.scalars(select(BuildOrderTelegramDelivery)))
 
 
 def test_urgent_flag_is_visible_in_saved_order(api):

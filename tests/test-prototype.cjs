@@ -1148,11 +1148,30 @@ for(const telegramLaunch of [false,true])test('OVER pickup submits no contact an
   await p.run('startOrder()');
   assert.equal(sent.length,1);
   assert.equal(sent[0].consentVersion,'order-site-v1');
+  assert.equal(sent[0].telegramDelivery?.initData,telegramLaunch?'telegram-launch':undefined);
   for(const field of ['name','contact','consent'])assert.ok(!(field in sent[0]));
   confirmOrder();
   await submission;
   assert.equal(p.run('state.orderId'),12);
   assert.equal(telegramLaunch?opened[0]:p.run('window.redirected'),expectedUrl);
+});
+
+test('saving a calculation goes ahead if the user declines Telegram write access',async()=>{
+ const sent=[];
+ const p=prototype({search:'?bot=over_test_bot',telegram:{initData:'signed-session',
+  requestWriteAccess:resolve=>resolve(false)},
+  fetcher:async(url,request)=>{
+   if(url.startsWith('api/orders?'))sent.push(JSON.parse(request.body));
+   return {ok:true,json:async()=>({id:12,status:'new'})};
+  }});
+ p.run(`Object.assign(state,{sessionId:'a'.repeat(48),currentBuild:{paymentPricing:'p1',total:100000,
+  parts:[{skuOver:'1234',quantity:1,price:100000,name:'CPU'}],
+  pickupBranch:{code:'OVER_PAV',name:'OVER PAV',readyDate:'2026-12-09'}}});finish(null);`);
+ await p.run('keepCalculationOnly()');
+ assert.equal(sent.length,1);
+ assert.equal(sent[0].action,'calculation_only');
+ assert.equal(sent[0].telegramDelivery,undefined);
+ assert.equal(p.run('state.step'),'calculation');
 });
 
 test('a legacy delivery policy asks for the destination and restores the delivery details',async()=>{

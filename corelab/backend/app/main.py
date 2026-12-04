@@ -58,16 +58,18 @@ async def lifespan(app: FastAPI):
     from .memory_profiles import sync_missing
     from .p1_sync import run_p1_worker
     from .product_links import run_product_links_worker
+    from .order_telegram import deliver_pending_order
     stop = asyncio.Event()
     worker = asyncio.create_task(run_worker(stop))
     profiles = asyncio.create_task(run_worker(stop, run=sync_missing))
     p1 = asyncio.create_task(run_p1_worker(stop))
     product_links = asyncio.create_task(run_product_links_worker(stop))
+    order_telegram = asyncio.create_task(run_worker(stop, run=deliver_pending_order, interval=2))
     try:
         yield
     finally:
         stop.set()
-        await asyncio.gather(worker, profiles, p1, product_links)
+        await asyncio.gather(worker, profiles, p1, product_links, order_telegram)
 
 
 app = FastAPI(title="pc_configurator", version="0.1.0", lifespan=lifespan)

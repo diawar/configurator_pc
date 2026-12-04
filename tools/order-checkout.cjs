@@ -45,6 +45,12 @@ function customerSnapshot(snapshot){
  const {resumeContext,journey,tasks,checkoutUrl,...build}=snapshot;
  return {...build,paymentPricing:'p1'};
 }
+function telegramDelivery(body){
+ const data=body?.telegramDelivery;
+ if(typeof data?.initData!=='string'||!data.initData||data.initData.length>8192)return {};
+ const alias=typeof data.alias==='string'&&/^[a-z0-9_]{1,32}$/i.test(data.alias)?data.alias:undefined;
+ return {telegram:{init_data:data.initData,alias}};
+}
 async function resumeOrder(body,{organizationId,revalidate,post=internalPost,now=Date.now}){
  const token=body.resumeToken;
  if(organizationId!==1||typeof token!=='string'||!resumeTokenPattern.test(token))return {status:404,payload:{error:'saved_quote_not_found'}};
@@ -76,7 +82,7 @@ async function resumeOrder(body,{organizationId,revalidate,post=internalPost,now
   if(!unchanged||body.confirmation!==undefined)
    return {status:200,payload:{id,build:customerSnapshot(handoff),confirmation}};
  }
- return post('/api/v1/internal/orders/resume',organizationId,{token,handoff});
+ return post('/api/v1/internal/orders/resume',organizationId,{token,handoff,...telegramDelivery(body)});
 }
 async function submitOrder(body,{organizationId,chatService,revalidate,post=internalPost,now=Date.now}){
  const receivedAt=now();
@@ -138,7 +144,7 @@ async function submitOrder(body,{organizationId,chatService,revalidate,post=inte
  return post('/api/v1/internal/orders',organizationId,{idempotency_key,intent_hash,quote_hash,
    ...(!siteCheckout&&!calculationOnly?{name,contact,consent:true}:{}),build_consent:true,
    consent_version:calculationOnly?'calculation-only-v1':siteCheckout?'order-site-v1':body.consentVersion,
-   payment_method:siteCheckout?overShopPayment:body.paymentMethod,snapshot});
+   payment_method:siteCheckout?overShopPayment:body.paymentMethod,snapshot,...telegramDelivery(body)});
 }
 async function internalPost(path,organizationId,data){
  const raw=JSON.stringify(data),stamp=String(Math.floor(Date.now()/1000)),digest=crypto.createHash('sha256').update(raw).digest('hex');

@@ -2580,6 +2580,22 @@ function showOrderReceipt(){
   pdf.addEventListener('click',download);
   return download;
 }
+let orderTelegramPermission;
+async function orderTelegramDelivery(){
+  const telegram=telegramLaunch&&window.Telegram?.WebApp;
+  const initData=telegram?.initData;
+  if(typeof initData!=='string'||!initData||initData.length>8192)return {};
+  if(!telegram.initDataUnsafe?.user?.allows_write_to_pm&&telegram.isVersionAtLeast?.('6.9')!==false&&typeof telegram.requestWriteAccess==='function'){
+    orderTelegramPermission??=new Promise(resolve=>{
+      const timeout=setTimeout(()=>resolve(false),12000);
+      const done=allowed=>{clearTimeout(timeout);resolve(allowed===true);};
+      try{telegram.requestWriteAccess(done);}catch{done(false);}
+    });
+    if(!await orderTelegramPermission)return {};
+  }
+  const alias=new URLSearchParams(window.location.search).get('bot');
+  return {telegramDelivery:{initData,...(alias?{alias}:{})}};
+}
 async function sendOrder(event){
   event?.preventDefault();
   const fromCalculation=state.step==='calculation';
@@ -2606,13 +2622,15 @@ async function sendOrder(event){
     button.setAttribute('aria-busy','true');
   }
   try{
+    const telegram=await orderTelegramDelivery();
+    if(currentGeneration!==generation)return;
     const resumed=fromCalculation&&Boolean(savedCalculationRequest());
     const request=resumed?{action:'resume_checkout',resumeToken:state.resumeToken,confirmation:state.resumeConfirmation}:{
       sessionId:state.sessionId,requestId:state.orderRequestId,...contactDetails,buildConsent:true,
       consentVersion:siteCheckout?'order-site-v1':'order-contact-v1',paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),
       journey:journeyData()
     };
-    const response=await fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
+    const response=await fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...request,...telegram})});
     const result=await response.json();if(currentGeneration!==generation)return;
     if(resumed&&response.ok&&result.completed){
       $('#order-panel').hidden=true;state.step='finished';
@@ -2847,9 +2865,11 @@ async function keepCalculationOnly(){
   $('#order-form').hidden=true;$('#order-actions').hidden=false;note.hidden=false;
   progress.textContent='Сохраняем расчёт…';
   try{
+    const telegram=await orderTelegramDelivery();
+    if(currentGeneration!==generation)return;
     const response=await fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       action:'calculation_only',sessionId:state.sessionId,requestId:state.orderRequestId,buildConsent:true,
-      paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),journey:journeyData()
+      paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),journey:journeyData(),...telegram
     })});
     const result=await response.json();
     if(currentGeneration!==generation)return;
