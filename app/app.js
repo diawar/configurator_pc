@@ -59,13 +59,13 @@ async function loadBranding(){
     const response=await fetch(apiUrl('api/branding'), {cache:'no-store',signal});
     if(!response.ok)throw new Error('branding_unavailable');
     const branding=await response.json();
-    organizationName=(branding.short_name||branding.name||'Магазин').trim();
+    organizationName=branding.short_name?.trim()||branding.name?.trim()||'Магазин';
     if(Array.isArray(branding.welcome_headline)&&branding.welcome_headline.length===3&&branding.welcome_headline.every(line=>typeof line==='string'&&line.trim())) welcomeHeadline=branding.welcome_headline;
     document.title=`${appName} — подбор компьютера`;
     const color=/^#[0-9a-fA-F]{6}$/.test(branding.primary_color)?branding.primary_color:'#ff416c';
     if(globalThis.corelabTheme)globalThis.corelabTheme.apply(color);
     else document.documentElement.style.setProperty('--accent',color);
-    document.querySelectorAll('.brand-name').forEach(node=>{node.textContent=appName;});
+    document.querySelectorAll('.brand-name').forEach(node=>{node.textContent=organizationName;});
     document.querySelectorAll('.assistant-name').forEach(node=>{node.textContent=organizationName;});
     const logo=branding.logo_url?apiUrl('api/branding/logo'):null;
     if(logo){
@@ -80,7 +80,7 @@ async function loadBranding(){
       image.onerror=()=>document.documentElement.classList.toggle('logo-loading',false);
       image.src=logo;
     }else document.documentElement.classList.toggle('logo-loading',false);
-    $('.brand').setAttribute('aria-label',`${appName} — главная`);
+    $('.brand').setAttribute('aria-label',`${organizationName} — главная`);
   }catch{
     document.documentElement.classList.toggle('logo-loading',false);
     document.querySelectorAll('.brand-name').forEach(node=>{node.textContent=appName;});

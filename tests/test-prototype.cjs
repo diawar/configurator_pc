@@ -2369,17 +2369,21 @@ test('start waits for the catalogue, then retries an unavailable catalogue befor
  p.choose('Алматы');assert.equal(p.run('state.city'),'Алматы');
 });
 
-test('welcome waits for the organization headline without showing the default headline first',async()=>{
+test('welcome waits for the organization branding and shows its short name in the header',async()=>{
  let loadBrand;
  const p=prototype({search:'',fetcher:url=>url.startsWith('api/branding')
    ?new Promise(resolve=>{loadBrand=resolve})
    :Promise.resolve({ok:true,json:async()=>({catalogLoaded:true,builderAvailable:true,cities:['Алматы']})})});
+ const brandNames=[{textContent:''},{textContent:''}];
+ p.run('document').querySelectorAll=selector=>selector==='.brand-name'?brandNames:[];
  await p.run('statusPromise');
  const welcome=p.elements.get('#messages').lastElementChild;
  assert.match(welcome.innerHTML,/<h1 id="welcome-heading"><\/h1>/);
  assert.equal(welcome.lastElementChild.disabled,true);
- loadBrand({ok:true,json:async()=>({short_name:'OVER',welcome_headline:['Низкие цены','Большой выбор','Подбор ПК']})});
+ loadBrand({ok:true,json:async()=>({name:'ТОО OVER-SHOP.KZ',short_name:'OVER',welcome_headline:['Низкие цены','Большой выбор','Подбор ПК']})});
  await new Promise(setImmediate);
+ assert.deepEqual(brandNames.map(node=>node.textContent),['OVER','OVER']);
+ assert.equal(p.elements.get('.brand').attrs['aria-label'],'OVER — главная');
  assert.equal(p.elements.get('#welcome-heading').innerHTML,'Низкие цены<br>Большой выбор<br><em>Подбор ПК</em>');
  assert.equal(welcome.lastElementChild.disabled,false);
  p.run('reset()');
