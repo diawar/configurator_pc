@@ -564,7 +564,14 @@ test('HTTP endpoint enforces same origin, JSON, size and server-only secrets',as
   const base=`http://127.0.0.1:${server.address().port}`;
   try{
     const status=await (await fetch(base+'/api/status')).json();assert.deepEqual(status,{ready:true,buildsReady:false,builderAvailable:true,catalogLoaded:true,cities:[]});
-    const logo=await fetch(base+'/corelab-logo.png');assert.equal(logo.status,200);assert.match(logo.headers.get('content-type'),/image\/png/);assert.deepEqual([...new Uint8Array(await logo.arrayBuffer()).slice(0,8)],[137,80,78,71,13,10,26,10]);
+    const index=await (await fetch(base)).text();
+    assert.match(index,/<link rel="icon" type="image\/png" sizes="64x64" href="corelab-logo\.png\?v=over-chip">/);
+    const favicon=await fetch(base+'/corelab-logo.png?v=over-chip');
+    assert.equal(favicon.status,200);
+    assert.match(favicon.headers.get('content-type'),/image\/png/);
+    const icon=Buffer.from(await favicon.arrayBuffer());
+    assert.deepEqual([...icon.subarray(0,8)],[137,80,78,71,13,10,26,10]);
+    assert.deepEqual([icon.readUInt32BE(16),icon.readUInt32BE(20)],[64,64]);
     const catalogStatus=await (await fetch(base+'/api/catalog/status')).json();
     assert.equal(catalogStatus.catalogLoaded,true);assert.equal(catalogStatus.catalogSource,'test');
     assert.ok(catalogStatus.itemCount>0);assert.equal(catalogStatus.buildsReady,false);

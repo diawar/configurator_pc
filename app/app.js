@@ -75,7 +75,6 @@ async function loadBranding(){
         document.documentElement.style.setProperty('--brand-logo',`url("${logo}")`);
         document.documentElement.classList.toggle('has-brand-logo',true);
         document.documentElement.classList.toggle('logo-loading',false);
-        $('#app-icon').href=logo;
       };
       image.onerror=()=>document.documentElement.classList.toggle('logo-loading',false);
       image.src=logo;
