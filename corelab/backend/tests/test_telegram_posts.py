@@ -1,0 +1,101 @@
+from collections import Counter
+from base64 import b64encode
+from io import BytesIO
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.testclient import TestClient
+from PIL import Image
+
+from app import telegram_posts
+from app.db import get_db
+from app.models import Organization
+from app.organization_operations import Operations
+from app.telegram_posts import catalogue_price
+
+
+def offer(dealers, *, price_bonus=None, city_prices=None):
+    return SimpleNamespace(
+        price_bonus=price_bonus,
+        raw_data={"dealersData": dealers, "overCityPrices": city_prices or []},
+    )
+
+
+def operations(routes):
+    return Operations.model_validate({
+        "branches": [
+            {"code": "A", "name": "Филиал Алматы", "city": "Алматы", "source_label": "ALP"},
+            {"code": "P", "name": "Филиал Павлодар", "city": "Павлодар", "source_label": "PAV"},
+        ],
+        "routes": routes,
+    })
+
+
+def test_selects_city_bonus_and_multiplies_saved_quantity():
+    stock = [
+        ("cpu", offer(["ALP (1)"], price_bonus=41000, city_prices=[{"city": "Павлодар", "bonusPrice": 42000}])),
+        ("fans", offer(["PAV (3)"], price_bonus=2500.25)),
+    ]
+    result = catalogue_price(Counter(cpu=1, fans=2), stock, operations([
+        {"from_branch": "A", "to_branch": "P", "workdays": 3},
+    ]), "Павлодар", p1=True)
+    assert result == {"available": True, "club_price": "47000.50"}
+
+
+def test_ignores_stock_that_has_no_route_or_not_enough_units():
+    stock = [
+        ("cpu", offer(["ALP (5)"], price_bonus=40000)),
+        ("fans", offer(["PAV (1)", "ALP (5)"], price_bonus=2500)),
+    ]
+    assert catalogue_price(Counter(cpu=1, fans=2), stock, operations([]), "Павлодар", p1=True) == {
+        "available": False, "club_price": None,
+    }
+
+
+def test_does_not_report_partial_club_price():
+    stock = [
+        ("cpu", offer(["PAV (2)"], price_bonus=40000)),
+        ("fans", offer(["PAV (2)"])),
+    ]
+    assert catalogue_price(Counter(cpu=1, fans=2), stock, operations([]), "Павлодар", p1=True) == {
+        "available": True, "club_price": None,
+    }
+
+
+def test_publish_requires_csrf_and_current_city_price(monkeypatch):
+    org = SimpleNamespace(id=1, operations=operations([]).model_dump(mode="json"))
+    db = SimpleNamespace(get=lambda model, _: org if model is Organization else None,
+                         scalar=lambda _: "build_ready",
+                         execute=lambda _: [("p1:1", offer(["PAV (2)"], price_bonus=42000))])
+    row = SimpleNamespace(id=8, status="build_ready", snapshot={
+        "city": "Павлодар", "parts": [{"name": "Процессор", "skuOver": "1", "quantity": 1}],
+    })
+    monkeypatch.setattr(telegram_posts, "load_admin_order", lambda *_: row)
+    monkeypatch.setattr(telegram_posts, "publishing_token", lambda _: "token")
+    send = Mock(return_value={"message_id": 23, "url": "https://t.me/over_shop_kz/23"})
+    monkeypatch.setattr(telegram_posts, "deliver_post", send)
+
+    def admin():
+        return SimpleNamespace(id=7, organization_id=1)
+
+    def csrf(request: Request):
+        if request.headers.get("X-CSRF-Token") != "test":
+            raise HTTPException(403)
+
+    app = FastAPI()
+    app.include_router(telegram_posts.telegram_posts_router(admin, csrf))
+    app.dependency_overrides[get_db] = lambda: db
+    client = TestClient(app)
+    photo = BytesIO()
+    Image.new("RGB", (1080, 1080)).save(photo, "JPEG")
+    body = {"order_id": 8, "city": "Павлодар", "club_price": "41000",
+            "caption": "Готовый ПК", "photo": b64encode(photo.getvalue()).decode()}
+    url = "/api/v1/admin/telegram-posts/publish"
+    assert client.post(url, json=body).status_code == 403
+    assert client.post(url, json=body, headers={"X-CSRF-Token": "test"}).status_code == 409
+    send.assert_not_called()
+    assert client.post(url, json={**body, "club_price": "42000"}, headers={"X-CSRF-Token": "test"}).json() == {
+        "message_id": 23, "url": "https://t.me/over_shop_kz/23",
+    }
+    send.assert_called_once()

@@ -11,6 +11,7 @@ class Organization(Base):
     short_name: Mapped[str | None] = mapped_column(String(100))
     welcome_headline: Mapped[list[str] | None] = mapped_column(JSONB)
     product_links: Mapped[dict | None] = mapped_column(JSONB)
+    telegram_posts_token: Mapped[str | None] = mapped_column(Text)
     mini_app_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     ai_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
     primary_color: Mapped[str] = mapped_column(String(7), nullable=False, default="#ff416c", server_default="#ff416c")
@@ -382,6 +383,14 @@ class BuildOrderTelegramDelivery(Base):
     payload: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     due_at: Mapped[int | None] = mapped_column(BigInteger, index=True)
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+
+
+class TelegramChannelPublication(OrganizationOwned, Base):
+    __tablename__ = "telegram_channel_publications"
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id", ondelete="CASCADE"), primary_key=True)
+    content_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    message_id: Mapped[int | None] = mapped_column(BigInteger)
+    created_at: Mapped[object] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class ManagerTelegramLink(Base):

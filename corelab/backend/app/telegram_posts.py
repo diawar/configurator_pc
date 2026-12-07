@@ -1,0 +1,182 @@
+"""Telegram drafts, current catalogue data, and confirmed channel publication."""
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from decimal import Decimal, ROUND_HALF_UP
+import re
+
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
+from sqlalchemy import or_, select
+from sqlalchemy.orm import Session
+
+from .data_encryption import encrypt
+from .db import get_db
+from .mini_views import builder_offers, no_cache, p1_city_prices
+from .models import AuditLog, BuildOrder, Organization, Product, SupplierOffer, TelegramChannelPublication
+from .order_views import TRACKING_STATUS, load_admin_order
+from .organization_operations import Operations
+from .telegram_publishing import (
+    CHANNEL, PUBLISHER, TOKEN_PURPOSE, PostInput, TokenInput, can_publish, deliver_post,
+    photo_bytes, post_hash, publisher_identity, publishing_token, read_post, receipt_result,
+)
+
+
+READY_TRACKING = ("build_ready", "calculation_only", "website_handoff", "website_order_placed")
+PURPOSES = {"Для игр": "gaming", "Для офиса": "office", "Для работы и творчества": "creative"}
+
+
+def catalogue_price(quantities, offers, operations, city, *, p1):
+    """Require an eligible supply route and enough stock for each SKU."""
+    active = {branch.code: branch for branch in operations.branches if branch.active and branch.city}
+    destinations = [b.code for b in active.values() if b.kind == "branch" and b.city == city]
+    incoming = defaultdict(set)
+    for route in operations.routes:
+        incoming[route.to_branch].add(route.from_branch)
+
+    candidates = []
+    for destination in destinations:
+        codes = incoming[destination] | {destination}
+        labels = {active[code].source_label or code for code in codes if code in active}
+        prices = defaultdict(list)
+        in_stock = set()
+        for sku, offer in offers:
+            dealers = offer.raw_data.get("dealersData")
+            if not isinstance(dealers, list):
+                continue
+            # Match the same dealer rows and single-source quantities as the builder.
+            for dealer in dealers:
+                match = re.match(r"^(.*?)\s+\(([0-9]{1,12})\)", dealer) if isinstance(dealer, str) else None
+                if match and match[1].strip() in labels and int(match[2]) >= quantities[sku]:
+                    break
+            else:
+                continue
+            in_stock.add(sku)
+            regional = p1_city_prices(offer.raw_data).get(city, {}) if p1 else {}
+            price = regional.get("priceBonus", offer.price_bonus)
+            if price is not None and price > 0:
+                prices[sku].append(Decimal(str(price)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+        if in_stock == quantities.keys() and prices.keys() == quantities.keys():
+            candidates.append(sum(min(prices[sku]) * qty for sku, qty in quantities.items()))
+        elif in_stock == quantities.keys():
+            candidates.append(None)
+
+    totals = [price for price in candidates if price is not None]
+    return {"available": bool(candidates), "club_price": str(min(totals)) if totals else None}
+
+
+def telegram_posts_router(admin_user, verify_csrf):
+    router = APIRouter(prefix="/api/v1/admin/telegram-posts")
+
+    def publisher_org(db, user):
+        if user.organization_id != 1:
+            raise HTTPException(404, "Канал публикаций не настроен.")
+        return db.get(Organization, user.organization_id)
+
+    def integration_state(token, check):
+        state = "not_configured"
+        if token and not check:
+            state = "configured"
+        if token and check:
+            try:
+                state = "ready" if can_publish(token, publisher_identity(token)) else "missing_rights"
+            except HTTPException as error:
+                state = "invalid_token" if error.status_code == 422 else "unavailable"
+        return {"status": state, "channel": CHANNEL, "bot": f"@{PUBLISHER}"}
+
+    @router.get("/integration")
+    def integration(response: Response, check: bool = False,
+                    user=Depends(admin_user), db: Session = Depends(get_db)):
+        no_cache(response)
+        org = publisher_org(db, user)
+        return integration_state(publishing_token(org), check)
+
+    @router.put("/integration", dependencies=[Depends(verify_csrf)])
+    def save_integration(body: TokenInput, response: Response, user=Depends(admin_user), db: Session = Depends(get_db)):
+        no_cache(response)
+        org = publisher_org(db, user)
+        token = body.token.get_secret_value().strip()
+        bot_id = publisher_identity(token)
+        ready = can_publish(token, bot_id)
+        org.telegram_posts_token = encrypt(token.encode(), TOKEN_PURPOSE)
+        db.add(AuditLog(organization_id=org.id, user_id=user.id, action="telegram_posts.integration_saved",
+                        object_type="organization", object_id=str(org.id), details={"bot": PUBLISHER, "channel": CHANNEL}))
+        db.commit()
+        return {"status": "ready" if ready else "missing_rights", "channel": CHANNEL, "bot": f"@{PUBLISHER}"}
+
+    @router.get("/calculations")
+    def recent(response: Response, user=Depends(admin_user), db: Session = Depends(get_db)):
+        no_cache(response)
+        query = select(BuildOrder.id, BuildOrder.snapshot["city"].astext, BuildOrder.created_at).where(
+            BuildOrder.organization_id == user.organization_id,
+            BuildOrder.status != "cancelled",
+            or_(TRACKING_STATUS.in_(READY_TRACKING), TRACKING_STATUS.is_(None)),
+            BuildOrder.snapshot["parts"][0].is_not(None),
+        ).order_by(BuildOrder.id.desc()).limit(30)
+        return {"items": [{"id": id_, "city": city, "created_at": created} for id_, city, created in db.execute(query)]}
+
+    @router.get("/calculations/{order_id}")
+    def calculation(response: Response, order_id: int = Path(ge=1, le=2147483647),
+                    city: str | None = Query(None, max_length=120),
+                    user=Depends(admin_user), db: Session = Depends(get_db)):
+        no_cache(response)
+        row = load_admin_order(db, user.organization_id, order_id)
+        tracking = db.scalar(select(TRACKING_STATUS).where(BuildOrder.id == row.id))
+        if row.status == "cancelled" or tracking is not None and tracking not in READY_TRACKING:
+            raise HTTPException(422, "Выберите готовый расчёт.")
+        snapshot = row.snapshot
+        parts = []
+        quantities = Counter()
+        for part in snapshot.get("parts") or []:
+            if not isinstance(part, dict):
+                raise HTTPException(422, "Состав расчёта не удалось сверить.")
+            name, sku, qty = part.get("name"), str(part.get("skuOver") or ""), part.get("quantity")
+            if not isinstance(name, str) or not sku or type(qty) is not int or qty < 1:
+                raise HTTPException(422, "Состав расчёта не удалось сверить.")
+            parts.append({"name": name, "quantity": qty, "sku": sku, "category": part.get("category")})
+            quantities[sku] += qty
+        if not parts:
+            raise HTTPException(422, "В расчёте пока нет готовой сборки.")
+
+        org = db.get(Organization, user.organization_id)
+        operations = Operations.model_validate(org.operations or {})
+        cities = sorted({b.city for b in operations.branches if b.active and b.kind == "branch" and b.city})
+        destination = next((b.city for b in operations.branches if b.code == operations.intercity_branch_code), None)
+        saved_city = snapshot.get("city")
+        if city is not None and city not in cities:
+            raise HTTPException(422, "Выберите город из списка действующих филиалов.")
+        city = city or (saved_city if saved_city in cities else destination)
+        city = city or ("Алматы" if "Алматы" in cities else next(iter(cities), ""))
+        p1 = user.organization_id == 1
+        keys = {f"p1:{sku}" if p1 else sku: sku for sku in quantities}
+        query = builder_offers(select(Product.sku, SupplierOffer), user.organization_id).where(Product.sku.in_(keys))
+        offers = [(keys[sku], offer) for sku, offer in db.execute(query)]
+        return {
+            "id": row.id, "city": city, "cities": cities, "parts": parts,
+            "purpose": PURPOSES.get(str(snapshot.get("purpose"))),
+            "checked_at": datetime.now(timezone.utc),
+            **catalogue_price(quantities, offers, operations, city, p1=p1),
+        }
+
+    @router.post("/publish", dependencies=[Depends(verify_csrf)])
+    def publish(response: Response, user=Depends(admin_user), body: PostInput = Depends(read_post),
+                db: Session = Depends(get_db)):
+        no_cache(response)
+        org = publisher_org(db, user)
+        if len(body.caption.encode("utf-16-le")) // 2 > 1024:
+            raise HTTPException(422, "Подпись к фото должна быть не длиннее 1024 знаков.")
+        photo = photo_bytes(body)
+        content_hash = post_hash(body, photo)
+        receipt = db.get(TelegramChannelPublication, (org.id, content_hash))
+        if receipt:
+            return receipt_result(receipt)
+        token = publishing_token(org)
+        if not token:
+            raise HTTPException(409, "Подключите бота для публикаций.")
+        latest = calculation(response, body.order_id, body.city, user, db)
+        if not latest["available"] or latest["club_price"] is None:
+            raise HTTPException(409, "Цена или наличие изменились. Проверьте расчёт перед публикацией.")
+        if Decimal(body.club_price) != Decimal(latest["club_price"]):
+            raise HTTPException(409, "Клубная цена изменилась. Обновите расчёт и подтвердите новую сумму.")
+        return deliver_post(db, org.id, content_hash, token, body.caption, photo)
+
+    return router
