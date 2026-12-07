@@ -2,10 +2,20 @@
 
 const appName='Over AI Конфигуратор ПК';
 
-async function replyToStart(message, alias, call, {publicUrl,organizationId=1}={}) {
+async function replyToStart(message, alias, call, {publicUrl,organizationId=1,linkManager}={}) {
   if (message?.chat?.type !== 'private' || !Number.isSafeInteger(message.chat.id)) return;
-  const command = /^\/start(?:@([a-z0-9_]+))?(?:\s|$)/i.exec(message.text || '');
+  const command = /^\/start(?:@([a-z0-9_]+))?(?:\s+(\S+))?(?:\s|$)/i.exec(message.text || '');
   if (!command || (command[1] && command[1].toLowerCase() !== alias.toLowerCase())) return;
+  if (command[2]?.startsWith('manager_')) {
+    if (message.from?.id !== message.chat.id) return;
+    const code = /^manager_([a-zA-Z0-9_-]{32})$/.exec(command[2])?.[1];
+    const result = code && linkManager ? await linkManager({code,chat_id:message.chat.id}) : null;
+    const text = result?.status === 'linked' ? 'Telegram подключён. Сюда будут приходить новые заявки.' :
+      result?.status === 'occupied' ? 'Этот Telegram уже подключён к другой учётной записи менеджера.' :
+      'Ссылка недействительна. Получите новую в разделе «Заявки» в админке.';
+    await call('sendMessage',{chat_id:message.chat.id,text});
+    return;
+  }
   let menu;
   if(publicUrl){
     const url=new URL(publicUrl);
@@ -40,8 +50,11 @@ async function poll(alias, token, broker=null, organizationId=1) {
   for (;;) {
     try {
       const settings=broker?await broker.config(organizationId):null;
-      const currentAlias=settings?.bot_username||alias;
-      if(settings&&!settings.aliases.includes(currentAlias))throw Error('telegram_bot_unavailable');
+      const currentAlias=settings?.bot_username||(settings?.aliases.length===1?settings.aliases[0]:alias);
+      if(settings&&!settings.aliases.includes(currentAlias)){
+        await require('node:timers/promises').setTimeout(5000);
+        continue;
+      }
       if(previousAlias!==currentAlias){offset=undefined;previousAlias=currentAlias;}
       const call=broker?async(method,data)=>{
         if(method==='getChatMenuButton')return (await broker.call(organizationId,'menu',currentAlias,data)).menu;
@@ -55,7 +68,8 @@ async function poll(alias, token, broker=null, organizationId=1) {
       }
       for (const update of updates) {
         try {
-          await replyToStart(update.message,currentAlias,call,{organizationId,publicUrl:settings?.public_url});
+          await replyToStart(update.message,currentAlias,call,{organizationId,publicUrl:settings?.public_url,
+            linkManager:broker?(data=>broker.call(organizationId,'manager_link',currentAlias,data)):null});
         } catch (error) {
           const status=error.telegramStatus||error.status;
           if ((!broker&&error.method!=='sendMessage')||![400,403].includes(status))throw error;

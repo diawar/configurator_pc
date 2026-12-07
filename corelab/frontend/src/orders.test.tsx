@@ -1,7 +1,39 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
+import { MemoryRouter } from 'react-router-dom'
 import { OrdersPage } from './orders'
+import { ManagerTelegram } from './manager-telegram'
+
+function renderOrders(path = '/admin/orders') { return render(<MemoryRouter initialEntries={[path]}><OrdersPage /></MemoryRouter>) }
 afterEach(()=>{cleanup();vi.unstubAllGlobals();sessionStorage.clear();document.cookie='corelab_csrf=; Max-Age=0; path=/'})
+it('opens the order from a staff Telegram link',async()=>{
+ const detail={id:42,status:'new',total:64000,city:'Алматы',ready_date:'2026-12-07',payment_method:'В рассрочку',
+  snapshot:{pickupBranch:{},parts:[]},customer:null}
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>({
+  ok:true,json:async()=>String(input).endsWith('/42')?detail:{items:[]},
+ })))
+ renderOrders('/admin/orders?order=42')
+ expect(await screen.findByRole('heading',{name:'Заявка №42'})).toBeInTheDocument()
+ fireEvent.click(screen.getByRole('button',{name:'Закрыть карточку заявки'}))
+ expect(screen.queryByRole('heading',{name:'Заявка №42'})).not.toBeInTheDocument()
+})
+it('a manager can start a personal Telegram connection and disconnect it',async()=>{
+ const url='https://t.me/test_bot?start=manager_demo'
+ let linked=false
+ vi.stubGlobal('fetch',vi.fn(async(_input:RequestInfo|URL,options?:RequestInit)=>{
+  if(options?.method==='POST')return {ok:true,json:async()=>({url,expires_at:Date.now()/1000+600})}
+  if(options?.method==='DELETE')linked=false
+  return {ok:true,json:async()=>({available:true,linked})}
+ }))
+ render(<ManagerTelegram/>)
+ fireEvent.click(await screen.findByRole('button',{name:'Подключить Telegram'}))
+ expect(await screen.findByRole('link',{name:'Открыть бота'})).toHaveAttribute('href',url)
+ linked=true
+ fireEvent(window,new Event('focus'))
+ expect(await screen.findByText('Подключены')).toBeInTheDocument()
+ fireEvent.click(screen.getByRole('button',{name:'Отключить'}))
+ expect(await screen.findByRole('button',{name:'Подключить Telegram'})).toBeInTheDocument()
+})
 it('shows pickup terms in the queue and reveals the customer only after claiming with CSRF',async()=>{
  let status='new';const calls:{url:string;init?:RequestInit}[]=[]
  document.cookie='corelab_csrf=csrf; path=/'
@@ -12,7 +44,7 @@ it('shows pickup terms in the queue and reveals the customer only after claiming
   if(url.endsWith('/7'))return {ok:true,json:async()=>({...item(),can_view_customer:status==='in_progress',customer:status==='new'?null:{name:'Проверочный клиент',contact:'test@example.invalid'},snapshot:{parts:[{skuOver:'1',name:'CPU',quantity:1,price:167784}],pickupBranch:{name:'OVER AS'}}})}
   return {ok:true,json:async()=>({items:[item()]})}
  }))
- render(<OrdersPage/>);const order=await screen.findByText('№7')
+ renderOrders();const order=await screen.findByText('№7')
  expect(screen.getByText('OVER AS')).toBeInTheDocument()
  expect(screen.getByText('20.11.2026')).toBeInTheDocument()
  expect(screen.getByText(/167\s*784 ₸/)).toBeInTheDocument()
@@ -39,7 +71,7 @@ it('lists automatic stages and shows the website order number without manager co
   {ok:true,json:async()=>({...row,quote_ref:ref,customer:null,snapshot:{parts:[],pickupBranch:{name:'OVER PAV'},journey:{firstOfferMs:23000,totalMs:112000}}})}:
   {ok:true,json:async()=>({items:[row]})})
  vi.stubGlobal('fetch',fetcher)
- render(<OrdersPage/>)
+ renderOrders()
  expect(await screen.findByText('Заказ №OVER-5042')).toBeInTheDocument()
  expect(screen.getByRole('option',{name:'Только расчёт'})).toBeInTheDocument()
  expect(screen.getByRole('option',{name:'Переход на сайт OVER'})).toBeInTheDocument()
@@ -54,7 +86,7 @@ it('lists automatic stages and shows the website order number without manager co
  await waitFor(()=>expect(fetcher.mock.calls.some(([url])=>String(url).includes('status=website_order_placed'))).toBe(true))
 })
 it('reports a failed request instead of claiming successful creation',async()=>{
- vi.stubGlobal('fetch',vi.fn(async()=>({ok:false})));render(<OrdersPage/>);expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось загрузить заявки')
+ vi.stubGlobal('fetch',vi.fn(async()=>({ok:false})));renderOrders();expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось загрузить заявки')
 })
 
 it('shows the last step and reason for an automatic calculation failure',async()=>{
@@ -64,7 +96,7 @@ it('shows the last step and reason for an automatic calculation failure',async()
  vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>String(input).endsWith('/13')?
   {ok:true,json:async()=>({...row,customer:null,snapshot:{parts:[],pickupBranch:{},tracking:{attempt:2}}})}:
   {ok:true,json:async()=>({items:[row]})}))
- render(<OrdersPage/>)
+ renderOrders()
  expect(screen.getByRole('option',{name:'Расчёт не завершён'})).toBeInTheDocument()
  fireEvent.click(await screen.findByText('№13'))
  expect(await screen.findByText('Каталог временно недоступен')).toBeInTheDocument()
@@ -82,7 +114,7 @@ it('keeps the last opened order when an earlier detail arrives late',async()=>{
   if(url.endsWith('/2'))return {ok:true,json:async()=>detail(2)}
   return {ok:true,json:async()=>({items:[row(1),row(2)]})}
  }))
- render(<OrdersPage/>)
+ renderOrders()
  fireEvent.click(await screen.findByText('№1'));fireEvent.click(screen.getByText('№2'))
  await screen.findByRole('heading',{name:'Заявка №2'})
  await act(async()=>resolveFirst({ok:true,json:async()=>detail(1)}))

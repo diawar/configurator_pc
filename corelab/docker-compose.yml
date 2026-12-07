@@ -72,7 +72,6 @@ services:
   telegram_start:
     image: node:22-alpine
     restart: unless-stopped
-    profiles: [telegram]
     working_dir: /workspace
     command: ["node", "tools/telegram-start.cjs"]
     environment:
@@ -81,6 +80,9 @@ services:
       CORELAB_INTERNAL_API: http://backend:8000
       CORELAB_INTERNAL_SECRET: ${CORELAB_INTERNAL_SECRET:-}
       SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+    depends_on:
+      backend:
+        condition: service_healthy
     volumes:
       - ../tools:/workspace/tools:ro
 

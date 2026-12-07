@@ -313,3 +313,5 @@ app.include_router(customer_build_router)
 
 from .order_views import order_router
 app.include_router(order_router(staff_user, verify_csrf))
+from .manager_telegram import manager_telegram_router
+app.include_router(manager_telegram_router(staff_user, verify_csrf))

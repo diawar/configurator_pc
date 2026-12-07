@@ -5,3 +5,4 @@
 .orders-urgent { display: inline-block; margin: .25rem 0 .15rem; padding: .15rem .45rem; border-radius: .4rem; background: #fff1df; color: #8b3d10; font-weight: 700; font-size: .75rem; }
 .orders-detail-heading .orders-urgent { margin-inline-start: .5rem; }
 .orders-table td:nth-child(2) { min-width: 135px; width: auto; white-space: normal; overflow-wrap: anywhere; }
+.orders-telegram { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; font-size: 12px; }

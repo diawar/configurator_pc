@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
 from .db import SessionLocal
+from .manager_telegram import MANAGER_NOTICE_PREFIX, send_manager_notice
 from .mini_auth import validate_init_data
 from .mini_integration import bot_entry, integration_metadata, telegram_order_document
 from .models import BuildOrder, BuildOrderTelegramDelivery, MiniAppIntegration, Organization
@@ -71,20 +72,23 @@ def deliver_pending_order(session_factory=SessionLocal, *, now=time.time):
         bot = organization_bot(db, payload["alias"], order.organization_id)
         delivery.attempts += 1
         if org and org.is_active and order.status != "cancelled" and bot:
-            calculation_only = delivery.kind == "calculation"
-            saved = SimpleNamespace(id=order.id, snapshot=payload["snapshot"], payment_method=payload["payment_method"])
             try:
-                pdf = render_order_pdf(saved, org, calculation_only=calculation_only, resume_link=payload["resume_link"])
-                caption = f"Расчёт №{order.id} сохранён." if calculation_only else f"Заявка №{order.id} сохранена."
-                telegram_order_document(bot["token"], payload["chat_id"], order.id, caption, pdf)
+                if delivery.kind.startswith(MANAGER_NOTICE_PREFIX):
+                    send_manager_notice(db, order, payload, bot["token"])
+                else:
+                    calculation_only = delivery.kind == "calculation"
+                    saved = SimpleNamespace(id=order.id, snapshot=payload["snapshot"], payment_method=payload["payment_method"])
+                    pdf = render_order_pdf(saved, org, calculation_only=calculation_only, resume_link=payload["resume_link"])
+                    caption = f"Расчёт №{order.id} сохранён." if calculation_only else f"Заявка №{order.id} сохранена."
+                    telegram_order_document(bot["token"], payload["chat_id"], order.id, caption, pdf)
             except HTTPException as error:
                 if (error.status_code == 429 or error.status_code >= 500) and delivery.attempts <= len(RETRY_DELAYS):
                     delivery.due_at = int(now()) + RETRY_DELAYS[delivery.attempts - 1]
                     db.commit()
                     return
-                logger.warning("Telegram PDF delivery failed for order %s (HTTP %s)", order.id, error.status_code)
+                logger.warning("Telegram delivery failed for order %s (HTTP %s)", order.id, error.status_code)
             except Exception as error:
-                logger.warning("Telegram PDF generation failed for order %s (%s)", order.id, type(error).__name__)
+                logger.warning("Telegram delivery failed for order %s (%s)", order.id, type(error).__name__)
         delivery.payload = None
         delivery.due_at = None
         db.commit()

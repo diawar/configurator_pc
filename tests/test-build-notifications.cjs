@@ -3,7 +3,19 @@ const test=require('node:test'),assert=require('node:assert/strict'),crypto=requ
 const {once}=require('node:events');
 const {createServer}=require('../tools/preview-app.cjs');
 const {createBuildNotifications}=require('../tools/build-notifications.cjs');
+const {replyToStart}=require('../tools/telegram-start.cjs');
 const bots={shop:{token:'test-token',organization_id:1}};
+test('manager deep links connect the private chat without opening the customer menu',async()=>{
+ const delivery=[],claims=[];
+ const user={chat:{type:'private',id:123},from:{id:123},text:'/start manager_'+ 'm'.repeat(32)};
+ const options={linkManager:async data=>{claims.push(data);return {status:'linked'};}};
+ const send=async(method,data)=>delivery.push({method,data});
+ await replyToStart({...user,from:{id:321}},'shop',send,options);
+ await replyToStart(user,'shop',send,options);
+ assert.deepEqual(claims,[{code:'m'.repeat(32),chat_id:123}]);
+ assert.deepEqual(delivery.map(({method})=>method),['sendMessage']);
+ assert.match(delivery[0].data.text,/Telegram подключён/);
+});
 function signed(){
   const p=new URLSearchParams({auth_date:String(Math.floor(Date.now()/1000)),user:JSON.stringify({id:123})});
   const secret=crypto.createHmac('sha256','WebAppData').update(bots.shop.token).digest();

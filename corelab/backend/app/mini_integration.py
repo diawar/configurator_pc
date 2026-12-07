@@ -169,6 +169,9 @@ def telegram_operation(db, organization_id, operation, alias, data):
         raise HTTPException(404, "Бот организации недоступен.")
     token = bot["token"]
     db.rollback()
+    if operation == "manager_link":
+        from .manager_telegram import claim_manager_link
+        return claim_manager_link(db, organization_id, alias, data)
     if operation == "verify":
         from .mini_auth import validate_init_data
         if not isinstance(data.get("init_data"), str):

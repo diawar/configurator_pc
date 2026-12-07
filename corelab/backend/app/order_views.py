@@ -19,6 +19,7 @@ from .config import get_settings
 from .calculation_tracking import AUTOMATIC_CALCULATION, BUILD_STATUSES, automatic_status, order_progress, record_calculation
 from .db import get_db
 from .dialogue_views import _authenticated
+from .manager_telegram import queue_manager_notices
 from .mini_integration import public_url
 from .models import BuildOrder, BuildOrderContact, BuildOrderTelegramDelivery, MiniAppIntegration, Organization, AuditLog, User
 from .order_telegram import TelegramDeliveryInput, queue_telegram_delivery
@@ -366,6 +367,8 @@ def order_router(admin_user,verify_csrf):
                 if body.telegram:
                     link = resume_url(row, public_url(db.get(MiniAppIntegration, organization_id))) if calculation_only else None
                     queue_telegram_delivery(db, row, body.telegram, calculation_only=calculation_only, resume_link=link)
+                if not calculation_only and not site_checkout:
+                    queue_manager_notices(db, row)
                 db.commit()
                 return order_receipt(row)
             except IntegrityError:
@@ -451,6 +454,8 @@ def order_router(admin_user,verify_csrf):
             BuildOrderTelegramDelivery.order_id == row.id, BuildOrderTelegramDelivery.kind == 'order'))
         if not previous_pdf:
             queue_telegram_delivery(db, row, telegram)
+        if manager:
+            queue_manager_notices(db, row)
         db.commit()
         return order_receipt(row)
 

@@ -382,3 +382,15 @@ class BuildOrderTelegramDelivery(Base):
     payload: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     due_at: Mapped[int | None] = mapped_column(BigInteger, index=True)
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+
+
+class ManagerTelegramLink(Base):
+    __tablename__ = "manager_telegram_links"
+    __table_args__ = (UniqueConstraint("bot_username", "chat_id", name="uq_manager_telegram_chat"),)
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    bot_username: Mapped[str] = mapped_column(String(32), nullable=False)
+    chat_id: Mapped[int | None] = mapped_column(BigInteger)
+    code_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    expires_at: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    admin_origin: Mapped[str | None] = mapped_column(String(300))

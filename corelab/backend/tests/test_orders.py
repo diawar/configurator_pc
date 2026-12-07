@@ -14,6 +14,8 @@ from app.db import Base,get_db
 from app.models import Organization,User,BuildOrder,BuildOrderContact,BuildOrderTelegramDelivery,AuditLog
 from app.config import get_settings
 from app.order_views import order_router
+from app.manager_telegram import manager_telegram_router
+from app.mini_views import mini_router
 
 @pytest.fixture(scope='module')
 def engine():
@@ -30,12 +32,16 @@ def api(engine):
         with factory() as db:yield db
     def admin(request:Request,db=Depends(get_db)):
         role=request.headers.get('X-Test-Role','')
-        if role not in ('admin','chief_admin','platform_admin'):raise HTTPException(403)
+        if role not in ('admin','chief_admin','platform_admin','manager'):raise HTTPException(403)
         org=int(request.headers.get('X-Test-Org','1'));db.info['organization_id']=org
         return SimpleNamespace(id=int(request.headers.get('X-Test-User',org)),organization_id=org,role=role)
-    def csrf(request):
+    def csrf(request: Request):
         if request.headers.get('X-CSRF-Token')!='test':raise HTTPException(403)
-    app=FastAPI();app.include_router(order_router(admin,csrf));app.dependency_overrides[get_db]=database
+    app=FastAPI()
+    app.include_router(order_router(admin,csrf))
+    app.include_router(manager_telegram_router(admin,csrf))
+    app.include_router(mini_router())
+    app.dependency_overrides[get_db]=database
     with factory() as db:
         for i in (1,2):db.add(Organization(id=i,name=f'Shop {i}',short_name=f'Shop {i}',mini_app_enabled=True))
         db.flush()
@@ -54,6 +60,80 @@ def signed(data,org=1):
     raw=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode();stamp=str(int(time.time()));digest=hashlib.sha256(raw).hexdigest()
     auth=hmac.new(get_settings().session_secret.encode(),f'{stamp}:{org}:{digest}'.encode(),hashlib.sha256).hexdigest()
     return {'content':raw,'headers':{'Content-Type':'application/json','X-CoreLab-AI-Timestamp':stamp,'X-CoreLab-AI-Auth':auth}}
+
+
+def test_manager_telegram_link_and_private_order_notices(api, monkeypatch):
+    from app import manager_telegram, order_telegram
+
+    client, factory = api
+    alias = 'test_over_bot'
+    monkeypatch.setattr(get_settings(), 'telegram_bots_json',
+                        SecretStr(json.dumps({alias: {'token': 'test-only', 'organization_id': 1}})))
+    with factory() as db:
+        db.add_all(User(id=i, username=f'manager{i}', password_hash='fake', organization_id=1, role='manager')
+                   for i in (4, 5, 6))
+        db.commit()
+    profile = '/api/v1/admin/manager-telegram'
+    internal = '/api/v1/internal/mini-app/telegram'
+    orders = '/api/v1/internal/orders'
+    headers = {'X-Test-Role': 'manager', 'X-Test-User': '4', 'Origin': 'https://admin.example.lan'}
+    assert client.post(profile, headers=headers).status_code == 403
+    headers['X-CSRF-Token'] = 'test'
+    assert client.post(profile, headers={**headers, 'X-Test-Role': 'chief_admin'}).status_code == 403
+
+    def link(user_id, chat_id):
+        staff = {**headers, 'X-Test-User': str(user_id)}
+        issued = client.post(profile, headers=staff)
+        assert issued.status_code == 200, issued.text
+        url = urlsplit(issued.json()['url'])
+        assert (url.hostname, url.path) == ('t.me', f'/{alias}')
+        code = parse_qs(url.query)['start'][0].removeprefix('manager_')
+        request = {'operation': 'manager_link', 'alias': alias, 'data': {'code': code, 'chat_id': chat_id}}
+        assert client.post(internal, json=request).status_code == 403
+        assert client.post(internal + '?organization_id=2', **signed(request, org=2)).status_code == 404
+        assert client.post(internal, **signed(request)).json() == {'status': 'linked'}
+        request['data']['chat_id'] += 1
+        assert client.post(internal, **signed(request)).json() == {'status': 'expired'}
+        assert client.get(profile, headers=staff).json() == {'available': True, 'linked': True}
+    link(4, 914)
+    link(5, 915)
+
+    saved = payload()
+    for field in ('name', 'contact', 'consent'):
+        del saved[field]
+    saved.update(consent_version='calculation-only-v1', payment_method='Оплата на сайте OVER',
+                 idempotency_key='e'*64, quote_hash='d'*64)
+    calculation = client.post(orders, **signed(saved))
+    assert calculation.status_code == 200, calculation.text
+    submitted = client.post(orders, **signed(payload()))
+    assert submitted.status_code == 200, submitted.text
+    order_id = submitted.json()['id']
+    assert client.post(orders, **signed(payload())).json()['id'] == order_id
+    with factory() as db:
+        deliveries = db.scalars(select(BuildOrderTelegramDelivery)).all()
+        assert {(row.order_id, row.kind) for row in deliveries} == {(order_id, 'mgr:4'), (order_id, 'mgr:5')}
+
+    sent = []
+    monkeypatch.setattr(manager_telegram, 'telegram_call', lambda _token, method, data: sent.append((method, data)))
+    for _ in range(3):
+        order_telegram.deliver_pending_order(factory)
+    assert {data['chat_id'] for _, data in sent} == {914, 915}
+    assert len(sent) == 2
+    for method, data in sent:
+        assert method == 'sendMessage'
+        assert f'Новая заявка №{order_id}' in data['text']
+        assert '167 784 ₸' in data['text'] and 'orders-test' not in data['text']
+        assert data['reply_markup']['inline_keyboard'][0][0]['url'] == f'https://admin.example.lan/admin/orders?order={order_id}'
+
+    resume = {'token': calculation.json()['resume_token'], 'handoff': payload()['snapshot'],
+              'manager': {key: payload()[key] for key in ('name', 'contact', 'consent', 'payment_method')}}
+    promoted = client.post(orders+'/resume', **signed(resume))
+    assert promoted.json()['id'] == calculation.json()['id']
+    assert client.delete(profile, headers=headers).json() == {'linked': False}
+    for _ in range(3):
+        order_telegram.deliver_pending_order(factory)
+    assert [data['chat_id'] for _, data in sent].count(914) == 1
+    assert [data['chat_id'] for _, data in sent].count(915) == 2
 
 def test_durable_idempotent_encrypted_and_tenant_scoped(api):
     client,factory=api;p=payload();r=client.post('/api/v1/internal/orders',**signed(p));assert r.status_code==200,r.text

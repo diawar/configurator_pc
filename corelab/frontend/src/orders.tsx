@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { useOutletContext, useSearchParams } from 'react-router-dom'
 import { adminFetch as fetch } from './admin-fetch'
 import { AppIcon } from './icons'
+import { ManagerTelegram } from './manager-telegram'
 import './catalog.css'
 import './orders.css'
 const API=import.meta.env.VITE_API_URL??''
@@ -49,6 +51,9 @@ function duration(ms?:number) {
 }
 function owner(row:Summary){return row.assigned_to_me?'Вы':row.assigned_username||(row.assigned_user_id?'Сотрудник №'+row.assigned_user_id:'Без ответственного')}
 export function OrdersPage(){
+ const role=useOutletContext<{role?:string}|null>()?.role
+ const [query,setQuery]=useSearchParams()
+ const orderFromLink=query.get('order')
  const [items,setItems]=useState<Summary[]>([]),[selected,setSelected]=useState<Detail|null>(null),[status,setStatus]=useState(''),[assignment,setAssignment]=useState('all'),[page,setPage]=useState(1),[error,setError]=useState(''),[busy,setBusy]=useState(false)
  const listVersion=useRef(0),detailVersion=useRef(0),filterVersion=useRef(0)
  function closeDetail(){detailVersion.current++;setSelected(null)}
@@ -75,6 +80,13 @@ export function OrdersPage(){
    if(version===detailVersion.current)setSelected(data)
   }catch{if(version===detailVersion.current)setError('Не удалось открыть заявку')}
  }
+ useEffect(()=>{
+  if(orderFromLink&&/^[1-9]\d{0,9}$/.test(orderFromLink)&&Number(orderFromLink)<=2147483647)void open(Number(orderFromLink))
+ },[orderFromLink])
+ function closeLinkedDetail(){
+  closeDetail()
+  if(orderFromLink)setQuery(previous=>{const next=new URLSearchParams(previous);next.delete('order');return next},{replace:true})
+ }
  async function change(next:string){if(!selected||busy)return;const detail=detailVersion.current,filter=filterVersion.current;setBusy(true);setError('');try{
   const csrf=decodeURIComponent(document.cookie.split('; ').find(x=>x.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)||'');
   const r=await fetch(`${API}/api/v1/admin/orders/${selected.id}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({status:next})});if(r.status===409){const message=(await r.json()).detail;if(detail===detailVersion.current){await open(selected.id);if(detailVersion.current===detail+1)setError(message)}if(filter===filterVersion.current)await load();return}if(!r.ok)throw Error();if(detail===detailVersion.current)await open(selected.id);if(filter===filterVersion.current)await load()
@@ -82,6 +94,7 @@ export function OrdersPage(){
  async function pdf(){if(!selected)return;try{const r=await fetch(`${API}/api/v1/admin/orders/${selected.id}/pdf`,{credentials:'include'});if(!r.ok)throw Error();const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download=`order-${selected.id}-configuration.pdf`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch{setError('Не удалось скачать PDF')}}
  return <section className="catalog-page orders-page">
   <div className="catalog-heading"><div><p className="catalog-kicker">ЗАЯВКИ ИЗ MINI APP</p><h1>Заявки</h1><p>Расчёты и заявки клиентов.</p></div><button className="catalog-button" onClick={()=>{void load();if(selected)void open(selected.id)}}><AppIcon name="refresh-cw" />Обновить</button></div>
+  {role==='manager'&&<ManagerTelegram/>}
   <div className="catalog-toolbar orders-toolbar"><label className="catalog-select-label">Статус<select value={status} onChange={e=>{const next=e.target.value;setStatus(next);setPage(1);if(Object.hasOwn(trackingLabels,next))setAssignment('all')}}><option value="">Все статусы</option>{Object.entries({...legacyLabels,...trackingLabels}).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>{(assignment!=='all'||items.some(row=>!row.tracking_status))&&<label className="catalog-select-label">Ответственный<select value={assignment} onChange={e=>{setAssignment(e.target.value);setPage(1)}}><option value="all">Все заявки</option><option value="free">Свободные</option><option value="mine">Мои</option></select></label>}<span className="catalog-found">{items.length>30?'30+ заявок на странице':`На странице: ${items.length}`}</span></div>
   {error&&<p className="orders-error" role="alert">{error}</p>}
   <div className={`orders-layout${selected?' has-detail':''}`}>
@@ -98,7 +111,7 @@ export function OrdersPage(){
     <div className="catalog-pagination orders-pagination"><span>Страница {page}</span><div><button className="catalog-button" disabled={page===1} onClick={()=>setPage(page-1)}><AppIcon name="arrow-left" />Назад</button><button className="catalog-button" disabled={items.length<=30} onClick={()=>setPage(page+1)}>Далее<AppIcon name="arrow-right" /></button></div></div>
    </div>
    {selected&&<article className="orders-detail" aria-label={`Заявка ${selected.id}`}>
-    <div className="orders-detail-heading"><div><p className="catalog-kicker">КАРТОЧКА ЗАЯВКИ</p><h2>Заявка №{selected.id}</h2><OrderStatus row={selected}/>{selected.urgent&&<span className="orders-urgent">Срочно</span>}</div><button className="catalog-button orders-close" aria-label="Закрыть карточку заявки" onClick={closeDetail}><AppIcon name="x" /></button></div>
+    <div className="orders-detail-heading"><div><p className="catalog-kicker">КАРТОЧКА ЗАЯВКИ</p><h2>Заявка №{selected.id}</h2><OrderStatus row={selected}/>{selected.urgent&&<span className="orders-urgent">Срочно</span>}</div><button className="catalog-button orders-close" aria-label="Закрыть карточку заявки" onClick={closeLinkedDetail}><AppIcon name="x" /></button></div>
     {!selected.tracking_status?.startsWith('build_')&&<div className="orders-document"><button className="catalog-button" onClick={()=>void pdf()}><AppIcon name="file-spreadsheet" />{selected.customer?'Скачать PDF':'Скачать PDF без контактов'}</button>{!selected.tracking_status&&<span>Ответственный · {owner(selected)}</span>}</div>}
     {selected.last_step&&<section className="orders-detail-section"><h3>Ход расчёта</h3><dl className="orders-meta">
      <div><dt>Последний шаг</dt><dd>{stepLabels[selected.last_step]}{selected.last_step_at&&<small>{new Date(selected.last_step_at*1000).toLocaleString('ru-RU')}</small>}</dd></div>

@@ -18,6 +18,7 @@ export function LoginPage() {
   const [mfa, setMfa] = useState<{ mode: 'verify' | 'setup'; secret?: string; enrollment?: string }>()
   const [recovery, setRecovery] = useState<{ session: Session; codes: string[] }>()
   const navigate = useNavigate()
+  const location = useLocation()
   useEffect(() => {
     const previousTitle = document.title
     document.title = `Вход — ${APP_NAME}`
@@ -26,7 +27,9 @@ export function LoginPage() {
   function enterWorkspace(session: Session) {
     if (session.organization) rememberColor(session.organization.id, session.organization.primary_color)
     sessionStorage.setItem('corelab_session', JSON.stringify(session))
-    navigate(session.role === 'platform_admin' ? '/admin/organizations' : session.role === 'manager' ? '/admin/orders' : session.onboarding_required ? '/admin/setup' : '/admin/catalog', { replace: true })
+    const from = location.state?.from
+    const managerDestination = typeof from === 'string' && /^\/admin\/orders\?order=[1-9]\d{0,9}$/.test(from) ? from : '/admin/orders'
+    navigate(session.role === 'platform_admin' ? '/admin/organizations' : session.role === 'manager' ? managerDestination : session.onboarding_required ? '/admin/setup' : '/admin/catalog', { replace: true })
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -128,7 +131,7 @@ export function AdminLayout() {
       setSession(current); sessionStorage.setItem('corelab_session', JSON.stringify(current))
     }).catch(() => { sessionStorage.removeItem('corelab_session'); setSession(null) })
   }, [])
-  if (!session) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />
+  if (!session) return <Navigate to="/admin/login" replace state={{ from: location.pathname + location.search }} />
   if (session.must_change_password) return <PasswordChange onComplete={() => {
     const updated = { ...session, must_change_password: false }
     sessionStorage.setItem('corelab_session', JSON.stringify(updated)); setSession(updated)
@@ -159,7 +162,7 @@ export function AdminLayout() {
     {!isManager && menuItem('/admin/logs', 'Журнал', <AppIcon name="history" />)}
     {!isManager && menuItem('/admin/settings', 'Настройки', <AppIcon name="settings" />)}
   </nav>{setupLocked && <p className="onboarding-nav-note"><AppIcon name="shield-check" />Разделы откроются после настройки организации.</p>}<div className="sidebar-foot">{session.organization?.name ?? 'Организация'}</div></aside>
-    <div className="main-column"><header><span>{platformPage ? `Администрирование ${APP_NAME}` : session.organization?.name ?? 'Панель управления'}</span><div className="user-menu"><span className="avatar">{session.username.slice(0, 1).toUpperCase()}</span><span>{session.username} · {roleLabel(session.role)}</span><button onClick={logout}>Выйти</button></div></header><main className="content">{session.role === 'platform_admin' && !platformPage && <div className="platform-context"><AppIcon name="shield-check" /><span>{roleLabel(session.role)} · {session.organization?.name}</span><Link to="/admin/organizations">Сменить организацию</Link></div>}{setupLocked && isManager ? <p>Администратор компании ещё настраивает организацию.</p> : <Outlet context={{ catalogReadOnly: !canEditCatalog(session.role), catalogToolsVisible: !isManager }} />}</main></div>
+    <div className="main-column"><header><span>{platformPage ? `Администрирование ${APP_NAME}` : session.organization?.name ?? 'Панель управления'}</span><div className="user-menu"><span className="avatar">{session.username.slice(0, 1).toUpperCase()}</span><span>{session.username} · {roleLabel(session.role)}</span><button onClick={logout}>Выйти</button></div></header><main className="content">{session.role === 'platform_admin' && !platformPage && <div className="platform-context"><AppIcon name="shield-check" /><span>{roleLabel(session.role)} · {session.organization?.name}</span><Link to="/admin/organizations">Сменить организацию</Link></div>}{setupLocked && isManager ? <p>Администратор компании ещё настраивает организацию.</p> : <Outlet context={{ catalogReadOnly: !canEditCatalog(session.role), catalogToolsVisible: !isManager, role: session.role }} />}</main></div>
   </div>
 }
 
