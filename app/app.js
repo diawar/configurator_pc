@@ -102,26 +102,16 @@ async function loadBranding(){
 
 const isIntercityDelivery=value=>value?.intercityDelivery===true||Boolean(value?.deliveryCity);
 
-const overWarehouseAddresses={
-  PAV:'г. Павлодар, ул. Желтоксан, 7 (бывшая Володарского)',
-  ALP:'г. Алматы, проспект Абылай хана, 7 (вход со стороны ул. Тузова)',
-  AS:'г. Астана, проспект Республики, 72 (со стороны Республики)'
-};
-function overWarehouseAddress(code){
-  return overWarehouseAddresses[code?.toUpperCase().replace(/^OVER[_ -]+/,'')]||'';
-}
 function pickupAddress(branch){
-  const address=branch?.address?.trim();
-  return address||(organizationId===1?overWarehouseAddress(branch?.code):'');
+  return warehouseAddress(branch,organizationId);
 }
 function restoreWarehouseLabels(value){
   if(organizationId!==1)return value;
-  const formerLabel=/\bOVER[ _-]+(PAV|ALP|AS|Павлодар|Алматы|Астана)(?![\p{L}\p{N}_])/giu;
-  const cities={павлодар:'PAV',алматы:'ALP',астана:'AS'};
+  const formerLabel=/\bOVER[ _-]+(?:PAV|ALP|AS|Павлодар|Алматы|Астана)(?![\p{L}\p{N}_])/giu;
   return value
     .replace(/(<strong>)OVER[ _-]+(?:PAV|ALP|AS|Павлодар|Алматы|Астана)<\/strong>, (.+?)\. Готовность:/giu,'$1$2</strong>. Готовность:')
     .replace(/\bOVER[ _-]+(?:PAV|ALP|AS|Павлодар|Алматы|Астана) · ([^<>]+?) · готовность/giu,'$1 · готовность')
-    .replace(formerLabel,(_,label)=>overWarehouseAddress(cities[label.toLowerCase()]||label));
+    .replace(formerLabel,overPickupAddress);
 }
 function refreshBrief() {
 

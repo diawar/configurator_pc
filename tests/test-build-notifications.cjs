@@ -66,7 +66,8 @@ test('a subscribed calculation finishes after its response stream closes and sen
    pickupOptions:[{name:'OVER PAV',address}]}}});
  const message=await receipt;assert.equal(message.id,123);assert.match(message.text,/SSD NVMe/);
  assert.match(message.text,/Клубная цена \(при оплате сразу\) — 750\s700 ₸ · скидка 4,86\s*% · экономия 38\s320 ₸/);
- assert.ok(message.text.includes(address));
+ assert.ok(message.text.includes('<b>'+address+'</b>'));
+ assert.doesNotMatch(message.text,/OVER PAV/);
 });
 test('refresh rejoins one running calculation without a Telegram subscription',async t=>{
  let complete,workerSignal,calls=0;
@@ -105,12 +106,30 @@ test('OVER Telegram offers direct intercity customers to the manager checkout',a
  const sent=[];
  const notifications=createBuildNotifications({bots,menuUrl:async()=>'https://mini.example/mini-app/',send:async(...args)=>sent.push(args)});
  await notifications.deliver(1,{id:123,alias:'shop'},{status:200,payload:{build:{
-   city:'Алматы',intercityDelivery:true,paymentPricing:'p1',total:618115,parts:[],
+   city:'Алматы',deliveryCity:'Шымкент',intercityDelivery:true,paymentPricing:'p1',total:618115,parts:[],
+   pickupBranch:{code:'OVER_ALP',name:'OVER ALP',readyDate:'2026-12-09'},
    deliveryPolicy:{terms:'Согласуйте доставку с менеджером.'}
  }}},'offer-key');
  assert.equal(sent.length,1);
  assert.match(sent[0][2],/Срок и стоимость доставки согласует менеджер OVER/);
+ assert.match(sent[0][2],/Город доставки — Шымкент/);
+ assert.match(sent[0][2],/г\. Алматы, проспект Абылай хана, 7 \(вход со стороны ул\. Тузова\)/);
+ assert.doesNotMatch(sent[0][2],/OVER ALP/);
  assert.equal(sent[0][3].inline_keyboard[0][0].text,'Оформить с доставкой');
+});
+
+test('Telegram pickup quotes resolve legacy OVER labels and prefer a configured address',async()=>{
+ const sent=[];
+ const notifications=createBuildNotifications({bots,send:async(_token,_id,text)=>sent.push(text)});
+ const offer={city:'Астана',total:600000,parts:[],pickupOptions:[
+   {name:'OVER AS',readyDate:'2026-12-09',total:600000},
+   {code:'OVER_PAV',name:'OVER PAV',address:'  г. Павлодар, ул. Желтоксан, 7  ',readyDate:'2026-12-10',total:601000}
+ ]};
+ await notifications.deliver(1,{id:123,alias:'shop'},{status:200,payload:{build:offer}});
+ assert.match(sent[0],/<b>г\. Астана, проспект Республики, 72 \(со стороны Республики\)<\/b>/);
+ assert.match(sent[0],/<b>г\. Павлодар, ул\. Желтоксан, 7<\/b>/);
+ assert.doesNotMatch(sent[0],/OVER (AS|PAV)|бывшая Володарского/);
+ assert.match(sent[0],/Итого в этом филиале — 601\s000 ₸/);
 });
 
 test('a late Telegram subscription sends the completed calculation once',async()=>{

@@ -136,6 +136,23 @@ function isOverShopQuote(build,organizationId){
 }
 const managerDeliveryTerms='Срок и стоимость доставки согласует менеджер OVER.';
 
+const overPickupAddresses=new Map([
+  ['PAV','г. Павлодар, ул. Желтоксан, 7 (бывшая Володарского)'],
+  ['ALP','г. Алматы, проспект Абылай хана, 7 (вход со стороны ул. Тузова)'],
+  ['AS','г. Астана, проспект Республики, 72 (со стороны Республики)']
+]);
+const overPickupCityCodes=new Map([['ПАВЛОДАР','PAV'],['АЛМАТЫ','ALP'],['АСТАНА','AS']]);
+function overPickupAddress(label){
+  if(typeof label!=='string')return '';
+  const key=label.trim().toUpperCase().replace(/^OVER[_ -]+/,'');
+  return overPickupAddresses.get(overPickupCityCodes.get(key)||key)||'';
+}
+function warehouseAddress(branch,organizationId){
+  const address=typeof branch?.address==='string'?branch.address.trim():'';
+  if(address||organizationId!==1)return address;
+  return overPickupAddress(branch?.code)||overPickupAddress(branch?.name);
+}
+
 function overShopConfiguration(parts){
   const picks=new Map();
   const remaining=[];
@@ -157,4 +174,4 @@ function overShopConfiguration(parts){
 }
 
 if(typeof module!=='undefined')module.exports={orderedQuoteParts,quotePartInstalledFans,distinctCaseQuotes,uniqueBenefitPoints,
-  bonusQuoteTotal,clubQuotePricing,paymentPricedBuild,paymentQuoteIdentity,overShopConfiguration,isOverShopQuote,managerDeliveryTerms};
+  bonusQuoteTotal,clubQuotePricing,paymentPricedBuild,paymentQuoteIdentity,overShopConfiguration,isOverShopQuote,managerDeliveryTerms,warehouseAddress};
