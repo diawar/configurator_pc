@@ -191,11 +191,16 @@ def test_saved_quote_is_promoted_once_and_confirmed_by_the_website(api, monkeypa
 
 
 def test_website_handoff_resumes_as_the_same_manager_request(api, monkeypatch):
+    from io import BytesIO
+    from pypdf import PdfReader
+
     client, factory = api
     secret = 'over-order-webhook-test-secret-32-bytes'
     monkeypatch.setattr(get_settings(), 'over_shop_webhook_secret', SecretStr(secret))
     route = '/api/v1/internal/orders'
     original = payload()
+    original['snapshot']['parts'].append({'skuOver':'2','name':'ОЗУ Kingston','quantity':2,'price':80000})
+    original['snapshot']['total'] += 80000
     manager = {key: original[key] for key in ('name', 'contact', 'consent', 'payment_method')}
     handoff = {key:value for key,value in original.items() if key not in ('name','contact','consent')}
     handoff.update(payment_method='Оплата на сайте OVER', consent_version='order-site-v1',
@@ -217,6 +222,11 @@ def test_website_handoff_resumes_as_the_same_manager_request(api, monkeypatch):
     with factory() as db:
         assert db.scalar(select(func.count()).select_from(BuildOrder)) == 1
         assert db.scalar(select(func.count()).select_from(BuildOrderContact)) == 1
+        assert db.get(BuildOrder, oid).snapshot['parts'][1]['quantity'] == 2
+    document = client.post(route+'/pdf', **signed(key))
+    assert document.status_code == 200, document.text
+    pdf_text = ' '.join(' '.join(page.extract_text().split()) for page in PdfReader(BytesIO(document.content)).pages)
+    assert 'ОЗУ Kingston 2 80 000' in pdf_text
     note = {'quote_ref':token.split('.')[0],'order_number':'OVER-42'}
     assert client.post(route+'/over-shop-confirmation', **website_signature(note,secret)).status_code == 200
     assert client.post(route+'/resume', **signed(request)).json() == {'completed':True,'id':oid}

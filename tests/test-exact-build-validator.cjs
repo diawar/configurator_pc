@@ -107,6 +107,19 @@ test('speculative rejection uses exact slot limits and retains the price for a f
   assert.equal(validator.rejectCandidate(proposal),null);
   assert.ok(validator.validate(proposal).ok);
 });
+test('a memory kit consumes its module count for each purchased unit',()=>{
+  const {rows,validator,proposal}=setup(rows=>{
+    const board=rows.find(row=>row.category==='Материнские платы').component.facts.motherboardSpecifications.value;
+    board.memorySlots=2;
+    const memory=rows.find(row=>row.category==='Оперативная память');
+    Object.assign(memory.component.facts.memorySpecifications.value,{capacityGB:32,moduleCount:2});
+    memory.offer.quantity=3;
+  });
+  const sku=rows.find(row=>row.category==='Оперативная память').skuOver;
+  assert.ok(validator.validate(proposal).ok);
+  proposal.parts.find(part=>part.skuOver===sku).quantity=2;
+  assert.ok(validator.validate(proposal).violations.some(issue=>issue.code==='memory_capacity_exceeded'));
+});
 test('unknown and duplicate SKU, invalid quantities and missing parts are rejected without substitution',()=>{
   for(const mutate of [p=>p.parts[0].skuOver='foreign',p=>p.parts.push({...p.parts[0]}),p=>p.parts[0].quantity=0,p=>p.parts.pop()]){
     const {validator,proposal}=setup();mutate(proposal);assert.equal(validator.validate(proposal).ok,false);

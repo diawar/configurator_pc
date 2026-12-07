@@ -94,7 +94,7 @@ function paymentPricedBuild(build,method){
   const key=full?'bonusPrice':'loanPrice';
   if(!build.parts?.length||build.parts.some(part=>!Number.isFinite(part[key])||part[key]<=0))return null;
   const total=build.parts.reduce((sum,part)=>sum+Math.round(part[key]*100),0)/100;
-  return {...build,total,parts:build.parts.map(part=>({...part,price:part[key]})),
+  return {...build,total,parts:build.parts.map(part=>({...part,price:Math.round(part[key]*100)/100})),
     ...(build.pickupBranch?{pickupBranch:{...build.pickupBranch,total}}:{})};
 }
 

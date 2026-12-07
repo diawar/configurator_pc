@@ -364,7 +364,9 @@ function bonusPriceForQuantity(unitPrice,quantity){
 }
 
 function loanPriceForQuantity(offer,quantity){
-  return Number.isFinite(offer.loanPrice)?{loanPrice:offer.loanPrice*quantity}:{};
+  if(!Number.isFinite(offer.loanPrice))return {};
+  const totalCents=Math.round(offer.loanPrice*100)*quantity;
+  return Number.isSafeInteger(totalCents)?{loanPrice:totalCents/100}:{};
 }
 
 function getOffer(product,warehouses,destinationCity,options={}){

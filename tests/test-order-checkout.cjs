@@ -42,7 +42,7 @@ test('a saved calculation confirms the new price before sending the same exact p
  t.after(()=>{if(oldSecret===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=oldSecret;});
  const {build}=setup();
  const snapshot={...build,expiresAt:'2020-01-01',
-  parts:build.parts.map(part=>({...part,productUrl:'https://over-shop.kz/catalog/cpus/73210/'}))};
+  parts:build.parts.map(part=>({...part,category:'Оперативная память',quantity:2,productUrl:'https://over-shop.kz/catalog/ram/73210/'}))};
  const fresh={...snapshot,expiresAt:build.expiresAt,total:180000,parts:[{...snapshot.parts[0],price:180000}]};
  const token='a'.repeat(32)+'.'+'b'.repeat(32);
  const body={action:'resume_checkout',resumeToken:token,paymentMethod:'В рассрочку',
@@ -50,7 +50,7 @@ test('a saved calculation confirms the new price before sending the same exact p
  const commits=[];
  const options={organizationId:1,
   revalidate:async request=>{
-    assert.deepEqual(request.proposalParts,[{skuOver:'sku',quantity:1}]);
+    assert.deepEqual(request.proposalParts,[{skuOver:'sku',quantity:2}]);
     return {status:200,payload:{build:fresh}};
   },
   post:async(path,org,data)=>{
@@ -67,8 +67,24 @@ test('a saved calculation confirms the new price before sending the same exact p
  assert.equal(confirmed.payload.id,50);
  assert.equal(commits.length,1);
  assert.equal(commits[0].handoff.total,180000);
+ assert.equal(commits[0].handoff.parts[0].quantity,2);
  assert.equal(commits[0].handoff.checkoutUrl,undefined);
  assert.equal(commits[0].manager.contact,body.contact);
+});
+
+test('installment prices for multiple identical modules use integer minor units, including saved quotes',async()=>{
+ const {loanPriceForQuantity}=require('../tools/pc-builder.cjs');
+ const {paymentPricedBuild}=require('../app/quote-part-order.js');
+ const quantity=3,unitLoanPrice=10000.05;
+ assert.equal(loanPriceForQuantity({loanPrice:unitLoanPrice},quantity).loanPrice,30000.15);
+ const {build}=setup();
+ const oldLoanPrice=unitLoanPrice*quantity;
+ assert.notEqual(oldLoanPrice,30000.15);
+ Object.assign(build,{budgetPayment:'full',parts:[{...build.parts[0],category:'Оперативная память',quantity,loanPrice:oldLoanPrice}]});
+ const priced=paymentPricedBuild(build,'В рассрочку');
+ assert.equal(priced.parts[0].quantity,3);
+ assert.equal(priced.parts[0].price,30000.15);
+ assert.equal(priced.total,30000.15);
 });
 
 test('confirmed urgent checkout persists its flag and invalidates a changed date',async()=>{
