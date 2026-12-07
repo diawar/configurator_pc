@@ -15,6 +15,7 @@ from sqlalchemy import case, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from .config import get_settings
+from .calculation_tracking import AUTOMATIC_CALCULATION, BUILD_STATUSES, automatic_status, order_progress, record_calculation
 from .db import get_db
 from .dialogue_views import _authenticated
 from .mini_integration import public_url
@@ -34,10 +35,11 @@ SAVED_CALCULATION = 'quote-v1;' + CALCULATION_CONSENT_VERSION
 TRACKING_STATUS = case(
     (BuildOrder.website_order_number.is_not(None), 'website_order_placed'),
     (BuildOrder.consent_version == SAVED_CALCULATION, 'calculation_only'),
+    (BuildOrder.consent_version == AUTOMATIC_CALCULATION, automatic_status()),
     (BuildOrder.payment_method == OVER_SHOP_PAYMENT, 'website_handoff'),
     else_=None,
 )
-TRACKING_VALUES = {'calculation_only', 'website_handoff', 'website_order_placed'}
+TRACKING_VALUES = {'calculation_only', 'website_handoff', 'website_order_placed'} | BUILD_STATUSES
 OVER_SHOP_UTM = {
     'utm_source': 'over_miniapp',
     'utm_medium': 'referral',
@@ -143,6 +145,7 @@ class StatusInput(BaseModel):
 def summary(row,user,username=None,tracking_status=None):
     branch = row.snapshot.get('pickupBranch') or {}
     city = row.snapshot['city']
+    tracking = row.snapshot.get('tracking', {})
     if row.snapshot.get('intercityDelivery') is True:
         city = row.snapshot.get('deliveryCity') or 'Другой город'
     return {'id':row.id,'status':row.status,'created_at':row.created_at.isoformat(),
@@ -151,6 +154,8 @@ def summary(row,user,username=None,tracking_status=None):
             'ready_date':branch.get('readyDate') or row.snapshot.get('readyDate'),
             'payment_method':row.payment_method,'assigned_user_id':row.assigned_user_id,
             'tracking_status':tracking_status,'website_order_number':row.website_order_number,
+            'last_step':tracking.get('step'),'last_step_at':tracking.get('updatedAt'),
+            'failure_reason':tracking.get('reason') or ('calculation_interrupted' if tracking_status=='build_unfinished' else None),
             'assigned_username':username,'assigned_to_me':row.assigned_user_id==user.id,
             'can_release':row.status=='in_progress' and (row.assigned_user_id==user.id or user.role in ('chief_admin','platform_admin'))}
 
@@ -254,7 +259,7 @@ def existing_order(db, organization_id, key, *, lock=False):
 
 
 def previous_receipt(row, body, calculation_only):
-    if row is None:
+    if row is None or row.consent_version == AUTOMATIC_CALCULATION:
         return None
     same_quote = row.quote_hash is not None and body.quote_hash is not None and hmac.compare_digest(row.quote_hash, body.quote_hash)
     if row.consent_version == SAVED_CALCULATION and not calculation_only:
@@ -268,6 +273,28 @@ def previous_receipt(row, body, calculation_only):
 
 def order_router(admin_user,verify_csrf):
     router=APIRouter()
+
+    @router.post('/api/v1/internal/orders/calculation')
+    async def calculation(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
+        raw=await request.body()
+        _authenticated(request,organization_id,raw)
+        if len(raw)>100000: raise HTTPException(413,'Request too large')
+        try:
+            data=json.loads(raw)
+            event=data['event']
+            profile=data['request']
+            output=data.get('output')
+            if (event not in ('start','heartbeat','result','step','revise') or not isinstance(profile,dict)
+                or event in ('result','revise') and (not isinstance(output,dict) or not isinstance(output.get('payload'),dict))):
+                raise ValueError()
+        except (ValueError,TypeError,KeyError,AttributeError):
+            raise HTTPException(422,'Invalid calculation event') from None
+        org=db.get(Organization,organization_id)
+        if not org or not org.is_active or not org.mini_app_enabled or org.onboarding_required:
+            raise HTTPException(404,'Organization not found')
+        record_calculation(db,organization_id,profile,event,output=output,active_until=int(time.time())+120)
+        db.commit()
+        return {'ok':True}
 
     @router.post('/api/v1/internal/orders')
     async def create(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
@@ -300,7 +327,7 @@ def order_router(admin_user,verify_csrf):
             previous = previous_receipt(row, body, calculation_only)
             if previous is not None:
                 return previous
-            if row is not None and (
+            if row is not None and row.consent_version != AUTOMATIC_CALCULATION and (
                 row.snapshot['pickupBranch']['code'] != body.snapshot['pickupBranch']['code']
                 or row.snapshot.get('intercityDelivery') != body.snapshot.get('intercityDelivery')
             ):
@@ -309,6 +336,8 @@ def order_router(admin_user,verify_csrf):
             event = 'order.calculation_saved' if calculation_only else 'order.website_handoff' if site_checkout else 'order.created'
             if row is None:
                 row = BuildOrder(organization_id=organization_id, idempotency_key=body.idempotency_key)
+            elif row.consent_version == AUTOMATIC_CALCULATION:
+                row.status = 'new'
             row.payload_hash = body.intent_hash
             row.quote_hash = body.quote_hash
             if (calculation_only or site_checkout) and row.quote_ref is None:
@@ -319,7 +348,8 @@ def order_router(admin_user,verify_csrf):
                 journey = {**journey, **prior_journey, 'totalMs': max(
                     prior_journey.get('totalMs', 0), journey.get('totalMs', 0)
                 )}
-            row.snapshot = {**body.snapshot, **({'journey': journey} if journey else {})}
+            tracking = order_progress((row.snapshot or {}).get('tracking'), calculation_only=calculation_only)
+            row.snapshot = {**body.snapshot, **({'journey': journey} if journey else {}), **tracking}
             row.payment_method = body.payment_method
             row.consent_version = 'quote-v1;' + (SITE_CONSENT_VERSION if site_checkout else body.consent_version)
             try:
@@ -397,7 +427,8 @@ def order_router(admin_user,verify_csrf):
         journey = dict(saved.get('journey', {}))
         if journey.get('startedAt'):
             journey['totalMs'] = max(journey.get('totalMs', 0), int(time.time() * 1000) - journey['startedAt'])
-        row.snapshot = {**handoff, **({'journey': journey} if journey else {})}
+        tracking = order_progress(saved.get('tracking'), calculation_only=False)
+        row.snapshot = {**handoff, **({'journey': journey} if journey else {}), **tracking}
         if manager:
             contact = stored_order_contact(organization_id, manager)
             db.add(contact)
@@ -494,13 +525,16 @@ def order_router(admin_user,verify_csrf):
                 raise ValueError()
         except (ValueError,TypeError):raise HTTPException(422,'Invalid receipt') from None
         row = resumable_order(db, organization_id, token) if token else existing_order(db, organization_id, data['idempotency_key'])
-        if row is None or token and row.status == 'cancelled':raise HTTPException(404,'Заявка не найдена')
+        if row is None or row.consent_version == AUTOMATIC_CALCULATION or token and row.status == 'cancelled':
+            raise HTTPException(404,'Заявка не найдена')
         return pdf_response(row,db.get(Organization,organization_id),
                             configured_url=public_url(db.get(MiniAppIntegration,organization_id)))
 
     @router.get('/api/v1/admin/orders/{order_id}/pdf')
     def manager_pdf(order_id:int,user=Depends(admin_user),db:Session=Depends(get_db)):
         row=load_admin_order(db,user.organization_id,order_id)
+        if row.consent_version == AUTOMATIC_CALCULATION:
+            raise HTTPException(404,'PDF доступен после сохранения расчёта')
         from .mini_integration import public_url
         from .models import MiniAppIntegration
         document=pdf_response(row,db.get(Organization,user.organization_id),customer=order_customer(db,row,user),
@@ -543,7 +577,7 @@ def order_router(admin_user,verify_csrf):
         verify_csrf(request)
         row=db.scalar(select(BuildOrder).where(BuildOrder.id==order_id,BuildOrder.organization_id==user.organization_id).with_for_update())
         if row is None: raise HTTPException(404,'Заявка не найдена')
-        if row.consent_version == SAVED_CALCULATION or row.payment_method == OVER_SHOP_PAYMENT:
+        if row.consent_version in (SAVED_CALCULATION,AUTOMATIC_CALCULATION) or row.payment_method == OVER_SHOP_PAYMENT:
             raise HTTPException(409, 'Статус обновляется автоматически')
         if row.status=='in_progress' and row.assigned_user_id not in (None,user.id):
             if not (body.status=='new' and user.role in ('chief_admin','platform_admin')):

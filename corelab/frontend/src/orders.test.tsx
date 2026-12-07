@@ -57,6 +57,21 @@ it('reports a failed request instead of claiming successful creation',async()=>{
  vi.stubGlobal('fetch',vi.fn(async()=>({ok:false})));render(<OrdersPage/>);expect(await screen.findByRole('alert')).toHaveTextContent('Не удалось загрузить заявки')
 })
 
+it('shows the last step and reason for an automatic calculation failure',async()=>{
+ const row={id:13,status:'build_error',tracking_status:'build_error',last_step:'calculating',
+  failure_reason:'corelab_catalog_unavailable',created_at:'2026-12-03T08:00:00Z',total:null,
+  city:'Павлодар',payment_method:'Не выбран',assigned_user_id:null}
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>String(input).endsWith('/13')?
+  {ok:true,json:async()=>({...row,customer:null,snapshot:{parts:[],pickupBranch:{},tracking:{attempt:2}}})}:
+  {ok:true,json:async()=>({items:[row]})}))
+ render(<OrdersPage/>)
+ expect(screen.getByRole('option',{name:'Расчёт не завершён'})).toBeInTheDocument()
+ fireEvent.click(await screen.findByText('№13'))
+ expect(await screen.findByText('Каталог временно недоступен')).toBeInTheDocument()
+ expect(screen.getAllByText('Подбор комплектующих')).toHaveLength(2)
+ expect(screen.queryByText('Взять в работу')).not.toBeInTheDocument()
+})
+
 it('keeps the last opened order when an earlier detail arrives late',async()=>{
  const row=(id:number)=>({id,status:'new',created_at:'2026-11-20',total:100,city:'Алматы',payment_method:'В рассрочку',assigned_user_id:null})
  const detail=(id:number)=>({...row(id),customer:null,snapshot:{parts:[],pickupBranch:{name:'Филиал',readyDate:'2026-11-20'}}})

@@ -4,6 +4,7 @@ const {zeroDayAssemblyText}=require('./branch-calendar.cjs');
 const {requestedUrgency,localStockRequested}=require('./urgent-build.cjs');
 const {requestedColorScope}=require('./build-color.cjs');
 const crypto = require('node:crypto');
+const {calculationIdentity}=require('./calculation-identity.cjs');
 const {validatePartPreferences} = require('./part-preferences.cjs');
 const {analyzeGames}=require('./game-context.cjs');
 const {parseBuildIntake,skipsTaskQuestions}=require('../app/build-intake.js');
@@ -269,6 +270,9 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       calculatedAt:request.proposalParts?(prior?.calculatedAt||prior?.createdAt||build.createdAt):build.createdAt,
       ...(request.proposalParts&&prior?.total===build.total&&Date.parse(prior.expiresAt)<Date.parse(build.expiresAt)?{expiresAt:prior.expiresAt}:{})};
     session.buildPreferences=validatePartPreferences(request.partPreferences);
+    const tracking=calculationIdentity(request);
+    if(tracking&&(!session.calculationTracking||session.calculationTracking.calculationId!==tracking.calculationId||
+       tracking.calculationAttempt>=session.calculationTracking.calculationAttempt))session.calculationTracking=tracking;
     session.builderError=null;
     session.touched=now();
     sessionStore?.save(sessionId,session);
@@ -720,7 +724,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
           const option=require('./case-quote-options.cjs').quoteWithCase(offer,caseSku);
           if(!option||!(Date.parse(option.expiresAt)>now()))return null;
         }
-        return {sessionId,profile:s.profile,partPreferences:s.buildPreferences,build:{...offers[0],variants:offers.slice(1)}};
+        return {sessionId,profile:s.profile,partPreferences:s.buildPreferences,...s.calculationTracking,build:{...offers[0],variants:offers.slice(1)}};
       }
       return null;
     },
@@ -728,7 +732,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       const session=sessions.get(id),build=session?.verifiedBuild||session?.previousBuild;
       return build?structuredClone(build):null;
     },
-    recordedCheckout:id=>{const s=sessions.get(id);return s?.verifiedBuild?structuredClone({build:s.verifiedBuild,...(s.localCheckout?{localCheckout:true}:{}),quotedOffers:s.quotedOffers,selectedOffer:s.selectedOffer,profile:s.profile,partPreferences:s.buildPreferences||{coolerType:null,skus:{},...(s.workloadProfile?{workloadProfile:s.workloadProfile}:{})}}):null;},
+    recordedCheckout:id=>{const s=sessions.get(id);return s?.verifiedBuild?structuredClone({build:s.verifiedBuild,...s.calculationTracking,...(s.localCheckout?{localCheckout:true}:{}),quotedOffers:s.quotedOffers,selectedOffer:s.selectedOffer,profile:s.profile,partPreferences:s.buildPreferences||{coolerType:null,skus:{},...(s.workloadProfile?{workloadProfile:s.workloadProfile}:{})}}):null;},
     pruneExpiredSessions,
     isBusy:()=>[...sessions.values()].some(session=>session.busy)};
 }

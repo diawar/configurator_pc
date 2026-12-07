@@ -3,6 +3,7 @@ const {orderedQuoteParts,quotePartInstalledFans,distinctCaseQuotes,clubQuotePric
 const crypto=require('node:crypto');
 const {quoteWithCase}=require('./case-quote-options.cjs');
 const {isIntercityDelivery,normalizeDeliveryCity}=require('./organization-logistics.cjs');
+const {calculationIdentity,orderKey}=require('./calculation-identity.cjs');
 const payments=new Set(['В рассрочку','Рассрочка Kaspi','Удалённая оплата Kaspi','Удалённая оплата картой']);
 const overShopPayment='Оплата на сайте OVER';
 function orderParts(build){
@@ -124,7 +125,9 @@ async function submitOrder(body,{organizationId,chatService,revalidate,post=inte
   return {status:409,payload:{error:'delivery_confirmation_required'}};
  const secret=process.env.SESSION_SECRET;if(!secret)throw Error('not_configured');
  const hash=v=>crypto.createHmac('sha256',secret).update(JSON.stringify(v)).digest('hex');
- const idempotency_key=hash([organizationId,body.sessionId,body.requestId]);
+ if(saved?.calculationId&&body.calculationId&&body.calculationId!==saved.calculationId)
+  return {status:409,payload:{error:'quote_changed'}};
+ const idempotency_key=orderKey(organizationId,saved?.calculationId?{...body,calculationId:saved.calculationId}:body,secret);
  const intent=[idempotency_key,manager?.name??null,manager?.contact??null,body.paymentMethod,body.quote];
  if(requestedCity&&!calculationOnly)intent.push(requestedCity);
  const intent_hash=hash(intent);
@@ -161,11 +164,28 @@ async function submitOrder(body,{organizationId,chatService,revalidate,post=inte
    ...manager,build_consent:true,consent_version:calculationOnly?'calculation-only-v1':body.consentVersion,
    payment_method:unpricedCalculation?overShopPayment:body.paymentMethod,snapshot,...telegramDelivery(body)});
 }
-async function internalPost(path,organizationId,data){
+async function internalPost(path,organizationId,data,timeoutMs=15000){
  const raw=JSON.stringify(data),stamp=String(Math.floor(Date.now()/1000)),digest=crypto.createHash('sha256').update(raw).digest('hex');
  const signature=crypto.createHmac('sha256',process.env.CORELAB_INTERNAL_SECRET||process.env.SESSION_SECRET).update(`${stamp}:${organizationId}:${digest}`).digest('hex');
- const response=await fetch(`${process.env.CORELAB_INTERNAL_API}${path}?organization_id=${organizationId}`,{method:'POST',headers:{'Content-Type':'application/json','X-CoreLab-AI-Timestamp':stamp,'X-CoreLab-AI-Auth':signature},body:raw,signal:AbortSignal.timeout(15000),redirect:'error'});
+ const response=await fetch(`${process.env.CORELAB_INTERNAL_API}${path}?organization_id=${organizationId}`,{method:'POST',headers:{'Content-Type':'application/json','X-CoreLab-AI-Timestamp':stamp,'X-CoreLab-AI-Auth':signature},body:raw,signal:AbortSignal.timeout(timeoutMs),redirect:'error'});
  return {status:response.status,payload:await response.json()};
+}
+async function reportCalculation(organizationId,body,event,output){
+ const identity=calculationIdentity(body);
+ if(!identity||!process.env.CORELAB_INTERNAL_API||!process.env.SESSION_SECRET)return false;
+ const request={...identity,city:body.city,purpose:body.purpose,budget:body.budget,
+   step:body.step,stepVersion:body.stepVersion};
+ let result;
+ if(output){
+  const {build,error}=output.payload||{};
+  const fields=['city','purpose','budget','total','readyDate','expiresAt','intercityDelivery','deliveryCity','urgent',
+   'arrivalDate','assemblyBusinessDays','maxTransferBusinessDays','pickupBranch','minimumEstimate'];
+  const quote=build?.parts?.length?{...Object.fromEntries(fields.map(key=>[key,build[key]])),
+   parts:build.parts.slice(0,40).map(({skuOver,name,quantity,price})=>({skuOver,name,quantity,price}))}:undefined;
+  result={status:output.status,payload:{build:quote,error}};
+ }
+ try{return (await internalPost('/api/v1/internal/orders/calculation',organizationId,{event,request,output:result},2500)).status===200;}
+ catch{return false;}
 }
 async function downloadOrderPdf(body,organizationId,chatService){
  const calculation=body?.preview===true&&body.scope==='calculation';
@@ -204,11 +224,11 @@ async function downloadOrderPdf(body,organizationId,chatService){
  path='/api/v1/internal/orders/preview-pdf';data={snapshots:offers,payment_method:calculation?null:body.paymentMethod};
  }else{
    path='/api/v1/internal/orders/pdf';
-   data=resumed?{resume_token:body.resumeToken}:{idempotency_key:crypto.createHmac('sha256',secret).update(JSON.stringify([organizationId,body.sessionId,body.requestId])).digest('hex')};
+   data=resumed?{resume_token:body.resumeToken}:{idempotency_key:orderKey(organizationId,body,secret)};
  }
  const raw=JSON.stringify(data),stamp=String(Math.floor(Date.now()/1000)),digest=crypto.createHash('sha256').update(raw).digest('hex');
  const signature=crypto.createHmac('sha256',process.env.CORELAB_INTERNAL_SECRET||secret).update(`${stamp}:${organizationId}:${digest}`).digest('hex');
  const r=await fetch(`${process.env.CORELAB_INTERNAL_API}${path}?organization_id=${organizationId}`,{method:'POST',headers:{'Content-Type':'application/json','X-CoreLab-AI-Timestamp':stamp,'X-CoreLab-AI-Auth':signature},body:raw,signal:AbortSignal.timeout(15000),redirect:'error'});
  return {status:r.status,bytes:r.ok?Buffer.from(await r.arrayBuffer()):null};
 }
-module.exports={submitOrder,resumeOrder,quoteIdentity,downloadOrderPdf,resumeTokenPattern};
+module.exports={submitOrder,resumeOrder,quoteIdentity,downloadOrderPdf,resumeTokenPattern,reportCalculation};

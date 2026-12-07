@@ -543,7 +543,7 @@ test('startup status checks compact stock and never downloads the product feed',
     const url=`http://127.0.0.1:${mini.address().port}/api/status`;
     const response=await fetch(url);
     assert.equal(response.status,200);
-    assert.deepEqual(await response.json(),{ready:true,buildsReady:false,builderAvailable:true,catalogLoaded:true,cities:['Павлодар']});
+    assert.deepEqual(await response.json(),{ready:true,buildsReady:false,builderAvailable:true,catalogLoaded:true,cities:['Павлодар'],calculationTracking:true});
     assert.deepEqual(requests.sort(),['/api/v1/internal/ai/status','/api/v1/internal/builder/availability']);
     operations.routes=[];
     const status=await (await fetch(url)).json();

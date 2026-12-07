@@ -29,6 +29,7 @@ let aiAvailable=!noAiMode,customerBuildQueue=false,aiFallbackReason=null,aiFallb
 let organizationCities=null;
 let intercityAssembly=null;
 let statusPromise;
+let calculationTrackingEnabled=false;
 let catalogState=demoMode?'ready':'loading';
 let welcomeStart;
 let openingSavedCalculation=false;
@@ -126,6 +127,17 @@ function journeyData(){
   if(!Number.isSafeInteger(state.journeyStartedAt))return;
   return {totalMs:Math.max(0,Date.now()-state.journeyStartedAt),firstOfferMs:state.firstOfferMs};
 }
+function calculationReference(){
+  return state.calculationId?{calculationId:state.calculationId,calculationAttempt:state.calculationAttempt}:{};
+}
+function trackCalculationStep(step){
+  if(!state.calculationId||state.calculationLastStep===step)return;
+  state.calculationLastStep=step;
+  state.calculationStepVersion=Math.max(Date.now(),(state.calculationStepVersion||0)+1);
+  const body={action:'track_calculation_step',...calculationReference(),step,stepVersion:state.calculationStepVersion};
+  void fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
+    body:JSON.stringify(body)}).catch(()=>{});
+}
 function saveChat(){
   if(restoringChat||!state)return;
   try{
@@ -157,9 +169,9 @@ function readChat(){
       if(request?.customerQueue===true&&request.buildEngine==='ai'&&
          /^[a-f0-9]{48}$/.test(request.sessionId||'')&&/^[a-f0-9]{48}$/.test(request.requestId||'')&&
          Number.isFinite(ticket.startedAt)&&Date.now()-ticket.startedAt<=86400000&&ticket.startedAt<=Date.now()){
-        const {sessionId,city,purpose,tasks,budget,cpu,graphicsPreference,partPreferences,intercityDelivery,deliveryCity}=request;
+        const {sessionId,city,purpose,tasks,budget,cpu,graphicsPreference,partPreferences,intercityDelivery,deliveryCity,calculationId,calculationAttempt}=request;
         return {version:1,savedAt:Date.now(),state:{step:'proposal',sessionId,city,purpose,tasks,budget,cpu,graphicsPreference,
-          partPreferences,intercityDelivery,deliveryCity,aiSelectionSent:true,pendingBuild:ticket,
+          partPreferences,intercityDelivery,deliveryCity,calculationId,calculationAttempt,aiSelectionSent:true,pendingBuild:ticket,
           journeyStartedAt:ticket.journeyStartedAt,firstSelectionStartedAt:ticket.firstSelectionStartedAt},transcript:[]};
       }
       if(queuedRaw)localStorage.removeItem(queuedBuildStorageKey());
@@ -954,6 +966,7 @@ function canEditDraft(edit){
 function openBuildEditor(){
   const source=state.currentBuild;
   if(!source?.parts?.length||busy)return;
+  trackCalculationStep('editing');
   noInput();
   const request={sessionId:state.sessionId,quoteDate:state.variantQuoteDate,variant:state.variantIndex??0,
     caseSku:state.caseSelections?.[state.variantIndex??0]};
@@ -1447,6 +1460,7 @@ function backFromBuildEditor(){
     approved:edit.approved||edit.previousApproval||null});
   else savedEditorDrafts.delete(key);
   closeBuildEditor();
+  trackCalculationStep('proposal');
   if(!activeChoice)offerCheckout();
 }
 
@@ -1460,7 +1474,7 @@ async function checkoutFromBuildEditor(){
     try{
       const response=await fetch(apiUrl('api/pc-build'),{
         method:'POST',headers:{'Content-Type':'application/json','X-Build-Confirm-Replacement':'1'},
-        signal:AbortSignal.timeout(15000),body:JSON.stringify({sessionId:state.sessionId,replacementId})
+        signal:AbortSignal.timeout(15000),body:JSON.stringify({sessionId:state.sessionId,replacementId,...calculationReference()})
       });
       if(assemblyEditor!==edit)return;
       if(!response.ok)throw Error('editor_confirmation_failed');
@@ -1519,6 +1533,7 @@ $('#editor-keep-date').addEventListener('change',event=>{
 $('#editor-more').addEventListener('click',()=>void loadEditorChoices(true));
 
 function offerCheckout(current=()=>state.currentBuild){
+  trackCalculationStep('proposal');
   if(isIntercityDelivery(state)||isIntercityDelivery(current())){
     const label=usesManagerDelivery()?'Оформить с доставкой':'Согласовать доставку';
     choices('Подходит эта сборка?', [{label,value:'delivery',checkout:true}, {label:'Изменить сборку',value:'edit',silent:true}], value=>{
@@ -1572,7 +1587,7 @@ function presentReplacement(result,requestGeneration){
     try{
       const response=await fetch(apiUrl('api/pc-build'),{method:'POST',
         headers:{'Content-Type':'application/json','X-Build-Confirm-Replacement':'1'},
-        body:JSON.stringify({sessionId:state.sessionId,replacementId:replacement.id})});
+        body:JSON.stringify({sessionId:state.sessionId,replacementId:replacement.id,...calculationReference()})});
       if(requestGeneration!==generation)return;
       if(response.status===409){buttons.remove();bot('<p>Предпросмотр устарел. Запросите замену ещё раз.</p>');offerCheckout();return;}
       if(!response.ok)throw Error('replacement_confirmation_failed');
@@ -1661,8 +1676,14 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
   let controller=new AbortController();
   let requestTimer,preservePendingBuild=false;
   try{
+    if((calculationTrackingEnabled||state.calculationId)&&!resumeRequest&&!savedQuote&&!previewReplacement&&!deliveryDeadline){
+      state.calculationId??=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
+      state.calculationAttempt=(state.calculationAttempt||0)+1;
+      state.calculationLastStep=null;
+    }
     const request=resumeRequest||{sessionId:state.sessionId,city:state.city,purpose:state.purpose,budget:state.budget,cpu:state.cpu,tasks:state.tasks||'',
         requestId:globalThis.crypto?.getRandomValues?Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join(''):undefined,
+        ...(!previewReplacement&&!deliveryDeadline?calculationReference():{}),
         graphicsPreference:state.graphicsPreference||null,partPreferences:state.partPreferences||null,
         buildEngine:noAiMode?'local':'ai',
         ...(noAiMode&&state.budgetPayment?{budgetPayment:state.budgetPayment}:{}),
@@ -2293,6 +2314,7 @@ function askPayment(fromCalculation=false) {
   if(!state.currentBuild){bot('<p>Не могу перейти к оплате, пока нет рассчитанной и проверенной сборки.</p>');return;}
   if(!demoMode&&!state.currentBuild.pickupBranch){askPickup();return;}
   state.step='payment';
+  trackCalculationStep('payment');
   $('#order-panel').hidden=true;
   bot(`<p>Сборка согласована. ${transferTiming(state.currentBuild)} ${assemblyTiming(state.currentBuild)}</p>`);
   const full=paymentPricedBuild(state.currentBuild,'Полная оплата');
@@ -2327,6 +2349,7 @@ function askPickup() {
     bot('<p>Нет подтверждённых вариантов получения. Нужно обновить подбор.</p>');
     state.step='proposal';textMode('Обсудить сборку…','Попросите обновить предложение.');return;
   }
+  trackCalculationStep('pickup');
   choices('Где Вам удобно получить компьютер?', options.map(branch=>({
     value:branch.code,
     label:`${branch.name}${branch.address?` · ${branch.address}`:''} · готовность ${branch.readyDate.split('-').reverse().join('.')} · ${money(branch.total)}`,
@@ -2341,7 +2364,7 @@ async function selectPickup(code) {
       .map(part=>[part.category,String(part.skuOver)]));
     const response=await fetch(apiUrl('api/pc-build'),{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({sessionId:state.sessionId,city:state.city,purpose:state.purpose,budget:state.budget,cpu:state.cpu,
-        tasks:state.tasks||'',graphicsPreference:state.graphicsPreference||null,pickupBranch:code,
+        tasks:state.tasks||'',graphicsPreference:state.graphicsPreference||null,pickupBranch:code,...calculationReference(),
         buildEngine:noAiMode?'local':'ai',...(noAiMode&&original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
         proposalParts:original.parts.map(({skuOver,quantity})=>({skuOver,quantity})),
         partPreferences:{...state.partPreferences,skus:{...state.partPreferences?.skus,...skus}}})});
@@ -2403,7 +2426,7 @@ async function confirmCurrentBuild(){
   try{
     const response=await fetch(apiUrl('api/pc-build'),{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({sessionId:state.sessionId,city:state.city,purpose:state.purpose,budget:acceptedBudget,cpu:state.cpu,
-        tasks:state.tasks||'',graphicsPreference:state.graphicsPreference||null,
+        tasks:state.tasks||'',graphicsPreference:state.graphicsPreference||null,...calculationReference(),
         ...(intercity?{intercityDelivery:true,pickupBranch:original.pickupBranch?.code}:{}),
         buildEngine:noAiMode?'local':'ai',...(noAiMode&&original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
         proposalParts:original.parts.map(({skuOver,quantity})=>({skuOver,quantity})),
@@ -2447,6 +2470,7 @@ function finish(method,calculationOnly=false) {
   const priced=paymentPricedBuild(state.currentBuild,method);
   if(!priced){bot('<p>Клубная цена недоступна. Выберите рассрочку или обновите расчёт.</p>');askPayment();return;}
   state.step=calculationOnly?'calculation':'order';
+  if(!calculationOnly)trackCalculationStep('review');
   $('#order-title').textContent=calculationOnly?'Расчёт завершён':'Расчёт стоимости готов';
   $('#order-form').hidden=true;$('#order-actions').hidden=calculationOnly;$('#order-calculation-actions').hidden=!calculationOnly;
   $('#order-download-calculation').disabled=false;$('#order-calculation-only').disabled=false;
@@ -2556,7 +2580,7 @@ function showOrderReceipt(){
   messageActions.add(pdf);
   const receiptGeneration=generation;
   const active=()=>receiptGeneration===generation&&!pdf.disabled;
-  const request=savedCalculationRequest()||{sessionId:state.sessionId,requestId:state.orderRequestId,preview:false};
+  const request=savedCalculationRequest()||{sessionId:state.sessionId,requestId:state.orderRequestId,preview:false,...calculationReference()};
   const fileName=`pc-configuration-${state.orderId}.pdf`;
   let loading=false,downloadLink=null;
   const download=async()=>{
@@ -2627,7 +2651,7 @@ async function sendOrder(event){
     const resumed=Boolean(savedCalculationRequest());
     const request={
       ...(resumed?{action:'resume_checkout',resumeToken:state.resumeToken,confirmation:state.resumeConfirmation}:
-        {sessionId:state.sessionId,requestId:state.orderRequestId}),
+        {sessionId:state.sessionId,requestId:state.orderRequestId,...calculationReference()}),
       ...contactDetails,buildConsent:true,consentVersion:'order-contact-v1',paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),
       journey:journeyData()
     };
@@ -2828,6 +2852,7 @@ async function startOrder(draft={}){
   destination.required=intercity;
   if(intercity)destination.value=draft.deliveryCity||state.currentBuild.deliveryCity||'';
   $('#order-form').hidden=false;$('#order-actions').hidden=true;
+  trackCalculationStep('contact');
   $('#order-calculation-note').hidden=true;$('#order-pdf-error').hidden=true;
   (hasName?(canShare?$('#order-share-phone'):$('#order-contact')):name).focus();
 }
@@ -2873,7 +2898,7 @@ async function keepCalculationOnly(){
     const telegram=await orderTelegramDelivery();
     if(currentGeneration!==generation)return;
     const response=await fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      action:'calculation_only',sessionId:state.sessionId,requestId:state.orderRequestId,buildConsent:true,
+      action:'calculation_only',sessionId:state.sessionId,requestId:state.orderRequestId,buildConsent:true,...calculationReference(),
       paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),journey:journeyData(),...telegram
     })});
     const result=await response.json();
@@ -3082,6 +3107,7 @@ async function openTelegramOffer(params,savedChat){
     const data=await r.json();
     const previous=savedChat?.state?.sessionId===data.sessionId?savedChat.state:null;
     state={...data.profile,sessionId:data.sessionId,step:'proposal',aiSelectionSent:true,partPreferences:data.partPreferences,
+      calculationId:data.calculationId,calculationAttempt:data.calculationAttempt,
       journeyStartedAt:previous?.journeyStartedAt,firstSelectionStartedAt:previous?.firstSelectionStartedAt,firstOfferMs:previous?.firstOfferMs,
       ...(isIntercityDelivery(data.build)?{intercityDelivery:true}:{}),...(data.build.deliveryCity?{deliveryCity:data.build.deliveryCity}:{}),
       variantIndex:variant,variantQuoteDate:data.build.createdAt,...(caseSku?{caseSelections:{[variant]:caseSku}}:{})};
@@ -3247,6 +3273,7 @@ async function updateStatus(){
     organizationCities=Array.isArray(status.cities)?status.cities.filter(city=>typeof city==='string'&&city.trim()):[];
     intercityAssembly=organizationCities.includes(status.intercityAssembly?.city)&&typeof status.intercityAssembly?.delivery?.terms==='string'&&status.intercityAssembly.delivery.terms.trim()?status.intercityAssembly:null;
     customerBuildQueue=status.customerBuildQueue===true;
+    calculationTrackingEnabled=status.calculationTracking===true;
     aiFallbackReason=status.aiFallbackReason||null;
     aiFallbackToken=status.catalogFallbackToken||null;
     if(customerBuildQueue)noAiMode=state?.catalogMode===true;

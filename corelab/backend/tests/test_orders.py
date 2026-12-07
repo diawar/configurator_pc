@@ -316,6 +316,61 @@ def test_calculation_link_creates_one_manager_request_with_encrypted_contacts(ap
         assert db.scalar(select(func.count()).select_from(BuildOrderContact)) == 1
         assert db.scalar(select(func.count()).select_from(BuildOrder)) == 1
 
+def test_automatic_calculation_tracks_failure_retry_step_and_promotes_one_row(api):
+    from app.calculation_tracking import calculation_key
+
+    client, factory = api
+    route = '/api/v1/internal/orders'
+    profile = {'calculationId':'f'*48,'calculationAttempt':1,'city':'Алматы','purpose':'Для игр','budget':180000}
+    headers = {'X-Test-Role':'admin'}
+    p = payload()
+
+    def track(event, request=profile, output=None):
+        result = client.post(route+'/calculation', **signed({'event':event,'request':request,'output':output}))
+        assert result.status_code == 200, result.text
+
+    def item(status):
+        items = client.get('/api/v1/admin/orders?status='+status, headers=headers).json()['items']
+        assert len(items) == 1
+        return items[0]
+
+    track('start')
+    oid = item('build_running')['id']
+    with factory() as db:
+        row = db.get(BuildOrder, oid)
+        row.snapshot = {**row.snapshot, 'tracking': {**row.snapshot['tracking'],'activeUntil':1}}
+        db.commit()
+    assert item('build_unfinished')['failure_reason'] == 'calculation_interrupted'
+    track('result', output={'status':503,'payload':{'error':'corelab_catalog_unavailable'}})
+    assert item('build_error')['failure_reason'] == 'corelab_catalog_unavailable'
+    second = {**profile,'calculationAttempt':2}
+    track('start', second)
+    track('result', second, {'status':422,'payload':{'error':'budget_too_low'}})
+    assert item('build_no_fit')['id'] == oid
+    third = {**profile,'calculationAttempt':3}
+    track('start', third)
+    track('result', third, {'status':200,'payload':{'build':p['snapshot']}})
+    track('result', second, {'status':503,'payload':{'error':'build_timeout'}})
+    track('step', {**third,'step':'contact','stepVersion':int(time.time()*1000)})
+    revised = {**p['snapshot'],'total':160000,'parts':[{**p['snapshot']['parts'][0],'price':160000}]}
+    track('revise', third, {'status':200,'payload':{'build':revised}})
+    recorded = item('build_ready')
+    assert (recorded['id'],recorded['last_step'],recorded['total']) == (oid,'contact',160000)
+    assert client.get('/api/v1/admin/orders?assignment=free',headers=headers).json()['items'] == []
+    p['idempotency_key'] = calculation_key(1, profile['calculationId'])
+    p['quote_hash'] = 'c'*64
+    saved = {key:value for key,value in p.items() if key not in ('name','contact','consent')}
+    saved['consent_version'] = 'calculation-only-v1'
+    assert client.post(route, **signed(saved)).json()['id'] == oid
+    assert item('calculation_only')['last_step'] == 'saved'
+    p['intent_hash'] = 'd'*64
+    assert client.post(route, **signed(p)).json()['id'] == oid
+    track('start', {**third,'calculationAttempt':4})
+    assert item('new')['last_step'] == 'submitted'
+    assert client.get('/api/v1/admin/orders',headers=headers).json()['items'][0]['id'] == oid
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrder)) == 1
+
 def test_urgent_flag_is_visible_in_saved_order(api):
     client, _ = api
     data = payload()

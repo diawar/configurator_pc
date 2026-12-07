@@ -3,11 +3,12 @@ import time
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
+from sqlalchemy import select
 from sqlalchemy.orm import sessionmaker
 
 from app import customer_build_jobs as jobs
 from app.db import Base, get_db
-from app.models import Organization
+from app.models import BuildOrder, Organization
 from test_orders import engine, signed  # existing isolated PostgreSQL fixture
 
 
@@ -51,6 +52,22 @@ def test_idempotent_intake_and_owner_scoped_status(client):
     assert call(client, "enqueue", request("c", "d")[1]).json()["position"] == 2
     assert call(client, "status", key, org=2).status_code == 404
     assert call(client, "status", request("d", "b")[0]).status_code == 404
+
+
+def test_offline_customer_gets_one_automatic_result_after_worker_finishes(client, engine):
+    _, first = request("a", "b")
+    first["request"].update(calculationId="e"*48, calculationAttempt=1, city="Алматы")
+    assert call(client, "enqueue", first).status_code == 200
+    job = call(client, "claim").json()["job"]
+    lease = {"id": job["id"], "lease": job["lease"]}
+    output = {"status": 200, "payload": {"build": {"total": 84000,
+              "parts": [{"skuOver": "123", "name": "CPU", "quantity": 1, "price": 84000}]}}}
+    assert call(client, "finish", {**lease, **output}).status_code == 200
+    with sessionmaker(engine)() as db:
+        row = db.scalars(select(BuildOrder)).one()
+        assert row.status == "build_ready"
+        assert row.snapshot["total"] == 84000
+        assert row.snapshot["tracking"]["step"] == "ready"
 
 
 def test_recover_expired_worker_lease_and_retry_with_same_id(client, monkeypatch):

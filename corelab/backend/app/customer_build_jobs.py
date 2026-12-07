@@ -12,6 +12,7 @@ from sqlalchemy import and_, delete, func, or_, select, text, update
 from sqlalchemy.orm import Session
 
 from .config import get_settings
+from .calculation_tracking import record_calculation
 from .db import get_db
 from .dialogue_views import _authenticated
 from .models import CustomerBuildJob as Job, Organization
@@ -73,11 +74,14 @@ def job_for(db, org, key, *, lock=False):
 
 
 def expire(db, now):
-    db.execute(update(Job).where(or_(
+    expired = {"status": 409, "payload": {"error": "build_queue_expired"}}
+    expired_jobs = db.execute(update(Job).where(or_(
         and_(Job.state == "waiting", Job.deadline <= now),
         and_(Job.state == "running", Job.lease_until <= now, Job.deadline <= now),
     )).values(state="done", phase="expired", finished_at=now, lease=None, lease_until=None,
-              result={"status": 409, "payload": {"error": "build_queue_expired"}}))
+              result=expired).returning(Job.organization_id, Job.request_data))
+    for organization_id, request in expired_jobs:
+        record_calculation(db, organization_id, json.loads(request['wire']), 'result', output=expired, now=now)
     db.execute(delete(Job).where(Job.finished_at <= now - RETENTION_SECONDS))
 
 
@@ -153,6 +157,7 @@ async def customer_jobs(action: Literal["enqueue", "status", "claim", "progress"
         row.result = {"status": status, "payload": payload}
         row.elapsed_ms = change.elapsedMs if status == 200 else None
         recipient = row.recipient
+        record_calculation(db, organization_id, json.loads(row.request_data['wire']), 'result', output=row.result, now=now)
         db.commit()
         return {"recipient": recipient, "result": row.result}
 
@@ -183,6 +188,7 @@ async def customer_jobs(action: Literal["enqueue", "status", "claim", "progress"
             attempts=0, created_at=now, next_attempt=now, deadline=now + WAIT_SECONDS)
         db.add(row)
         db.flush()
+        record_calculation(db, organization_id, key.request, 'start', active_until=row.deadline + LEASE_SECONDS, now=now)
         result = public_view(db, row, now)
         db.commit()
         return result

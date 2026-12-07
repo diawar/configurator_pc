@@ -728,6 +728,33 @@ test('an edited build goes straight to pickup after checkout in the editor',asyn
   assert.equal(card.children[0].textContent,'Скачать PDF заявки');
 });
 
+test('a calculation retry and its checkout steps keep the same calculation identity',async()=>{
+  const requests=[],steps=[];
+  const quote={city:'Павлодар',budget:700000,total:600000,createdAt:new Date().toISOString(),
+    expiresAt:new Date(Date.now()+60000).toISOString(),readyDate:'2026-12-09',
+    parts:[{skuOver:'101',category:'Корпуса',name:'Корпус',quantity:1,price:600000}]};
+  const p=prototype({search:'?no_ai=1',fetcher:async(url,options)=>{
+    if(url.startsWith('api/pc-build')){
+      requests.push(JSON.parse(options.body));
+      return requests.length===1?{status:503,ok:false,json:async()=>({error:'corelab_catalog_unavailable'})}:
+        {status:200,ok:true,json:async()=>({build:quote})};
+    }
+    if(url.startsWith('api/orders?'))steps.push(JSON.parse(options.body));
+    return {ok:true,json:async()=>({})};
+  }});
+  await p.run('statusPromise');
+  p.run("calculationTrackingEnabled=true;Object.assign(state,{step:'proposal',city:'Павлодар',purpose:'Для игр',budget:700000,cpu:'AMD',sessionId:'a'.repeat(48)})");
+  await p.run('loadProposal()');
+  await p.run('loadProposal()');
+  assert.match(requests[0].calculationId,/^[a-f0-9]{48}$/);
+  assert.equal(requests[1].calculationId,requests[0].calculationId);
+  assert.deepEqual(requests.map(request=>request.calculationAttempt),[1,2]);
+  assert.deepEqual(steps.map(({action,step,calculationId,calculationAttempt})=>
+    ({action,step,calculationId,calculationAttempt})),[{
+    action:'track_calculation_step',step:'proposal',calculationId:requests[0].calculationId,calculationAttempt:2,
+  }]);
+});
+
 test('calculation-only finishes the OVER flow and restores the PDF and restart actions',async()=>{
   const storage=chatStorage(),calls=[],redirects=[];
   const fetcher=async (url,request)=>{

@@ -448,7 +448,7 @@ const server=http.createServer(async (req,res)=>{
       const aiStatus=serviceFor(organizationId).status();
       if(!providedChatService)aiStatus.ready=provider?.ready===true;
       const catalog=data?statusFromCatalog(data,organizationId):{catalogLoaded:false,builderAvailable:false,cities:[]};
-      json(200,{...aiStatus,...catalog,...(customerQueue?{customerBuildQueue:true,
+      json(200,{...aiStatus,...catalog,...(!injectedServices&&process.env.CORELAB_INTERNAL_API?{calculationTracking:true}:{}),...(customerQueue?{customerBuildQueue:true,
         ...(provider?.ready===false?{aiFallbackReason:'ai_provider_unavailable',catalogFallbackToken:issueCatalogFallback(organizationId)}:{})}:{})});
     }catch{json(503,{error:'status_unavailable'});}
     return;
@@ -519,7 +519,11 @@ const server=http.createServer(async (req,res)=>{
     try{
       const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>20000){json(413,{error:'request_too_large'});return;}chunks.push(chunk);}
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json(400,{error:'invalid_order'});return;}
-      const {submitOrder,resumeOrder}=require('./order-checkout.cjs');
+      const {submitOrder,resumeOrder,reportCalculation}=require('./order-checkout.cjs');
+      if(body?.action==='track_calculation_step'){
+        await reportCalculation(organizationId,body,'step');
+        json(200,{ok:true});return;
+      }
       const options={organizationId,chatService,
         revalidate:async(request,referenceBuild,exact)=>{
           if(!exact)
@@ -606,6 +610,8 @@ const server=http.createServer(async (req,res)=>{
           payload={...identity,alias:body.alias,userId:id};
         }
         const output=await customerQueue.post(queueAction,organizationId,payload);
+        if(queueAction==='enqueue'&&output.status>=400&&output.payload?.error!=='calculation_in_progress')
+          await require('./order-checkout.cjs').reportCalculation(organizationId,body,'result',output);
         if(queueAction==='enqueue'&&output.status===200)customerQueue.kick();
         if(queueAction==='notify'&&output.payload?.result)
           void deliverQueuedBuild(organizationId,identity,{alias:body.alias,id:payload.userId},output.payload.result).catch(()=>{});
@@ -646,6 +652,8 @@ const server=http.createServer(async (req,res)=>{
       if(req.headers['x-build-confirm-replacement']==='1'){
         if(!/^[a-f0-9]{48}$/.test(body?.replacementId||'')){json(400,{error:'invalid_request'});return;}
         const confirmed=chatService.confirmReplacement?.(body.sessionId,body.replacementId);
+        if(confirmed)
+          await require('./order-checkout.cjs').reportCalculation(organizationId,body,'revise',{status:200,payload:confirmed});
         json(confirmed?200:409,confirmed||{error:'replacement_preview_expired'});return;
       }
       if(req.headers['x-build-delivery-dates']==='1'){
@@ -797,7 +805,23 @@ const server=http.createServer(async (req,res)=>{
       };
       detachedBuild=Boolean(jobKey);
       buildsByClient.set(buildClient,clientJobs+1);
-      job.result=run();
+      const tracked=Boolean(require('./calculation-identity.cjs').calculationIdentity(body));
+      job.result=(async()=>{
+        const report=(event,output)=>require('./order-checkout.cjs').reportCalculation(organizationId,body,event,output);
+        const revision=tracked&&Array.isArray(body.proposalParts);
+        const opening=tracked&&!revision?report('start'):null;
+        const heartbeat=opening?setInterval(()=>void report('heartbeat'),30000).unref():null;
+        try{
+          const output=await run();
+          if(revision&&output.status===200)await report('revise',output);
+          if(opening&&output.status!==202){
+            await opening;
+            if(!await report('result',output))
+              setTimeout(()=>void report('result',output),5000).unref();
+          }
+          return output;
+        }finally{clearInterval(heartbeat);}
+      })();
       if(jobKey)activeBuilds.set(jobKey,job);
       let output;
       try{output=await job.result;}
