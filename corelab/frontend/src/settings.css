@@ -85,6 +85,10 @@
   .settings-users-heading > button { justify-self: start; }
 }
 .settings-user-form { border-top: 1px solid var(--line); padding-top: 14px; }
+.settings-user-dialog { width: min(420px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 18px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.settings-user-dialog::backdrop { background: #262e2855; }
+.settings-user-dialog form { margin: 0; }
+.settings-user-dialog h3 { margin: 0; font-size: 14px; }
 .settings-branding { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .settings-users-section, .settings-card .settings-branding { margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 9px; background: #fafaf8; }
 .settings-users-section .settings-users-heading { margin-top: 0; }

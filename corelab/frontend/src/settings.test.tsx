@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { SettingsPage } from './settings'
 
@@ -12,6 +12,8 @@ beforeEach(() => {
   aiEnabled = true
   profiles = [{ id: 1, username: 'Diawar86', role: 'chief_admin', must_change_password: false }]
   document.cookie = 'corelab_csrf=settings-test'
+  HTMLDialogElement.prototype.showModal = function () { this.open = true }
+  HTMLDialogElement.prototype.close = function () { this.open = false }
   vi.stubGlobal('fetch', fetchMock)
   fetchMock.mockImplementation(async (url: string, options?: RequestInit) => {
     if (url.endsWith('/ai/active')) return { ok: true, json: async () => ({ provider: 'openai', enabled: aiEnabled }) }
@@ -126,6 +128,7 @@ it('saves an OpenRouter model for all AI functions', async () => {
 it('lets the company administrator create a manager', async () => {
   render(<MemoryRouter><SettingsPage /></MemoryRouter>)
   fireEvent.click(await screen.findByRole('button', { name: 'Добавить менеджера' }))
+  expect(screen.getByRole('dialog', { name: 'Новый менеджер' })).toBeVisible()
   expect(screen.getAllByText('Администратор компании').length).toBeGreaterThan(0)
   fireEvent.change(screen.getByLabelText('Логин профиля'), { target: { value: 'sales-manager' } })
   fireEvent.change(screen.getByLabelText('Пароль профиля'), { target: { value: 'temporary-password-123' } })
@@ -133,6 +136,34 @@ it('lets the company administrator create a manager', async () => {
   expect(await screen.findByText('Менеджер · Смена пароля при входе')).toBeInTheDocument()
   const call = fetchMock.mock.calls.find(([url, options]) => String(url).endsWith('/users') && options?.method === 'POST')!
   expect(JSON.parse(String(call[1]?.body))).toEqual({ username: 'sales-manager', password: 'temporary-password-123' })
+})
+
+it('opens the selected manager in a modal and displays save errors there', async () => {
+  profiles.push({ id: 2, username: 'old-manager', role: 'manager', must_change_password: false })
+  const original = fetchMock.getMockImplementation()!
+  fetchMock.mockImplementation(async (url: string, options?: RequestInit) => {
+    if (!url.endsWith('/users/2') || options?.method !== 'PATCH') return original(url, options)
+    const { username } = JSON.parse(String(options.body))
+    if (username === 'taken-login') return { ok: false, json: async () => ({ detail: 'Такой логин уже занят' }) }
+    profiles[1] = { ...profiles[1], username }
+    return { ok: true, json: async () => profiles[1] }
+  })
+  render(<MemoryRouter><SettingsPage /></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Изменить' }))
+  const dialog = screen.getByRole('dialog', { name: 'Изменить профиль' })
+  const fields = within(dialog)
+  const login = fields.getByLabelText('Логин профиля')
+  expect(login).toHaveValue('old-manager')
+  expect(fields.getByLabelText('Пароль профиля')).not.toBeRequired()
+  fireEvent.change(login, { target: { value: 'taken-login' } })
+  fireEvent.click(fields.getByRole('button', { name: 'Сохранить профиль' }))
+  expect(await fields.findByRole('alert')).toHaveTextContent('Такой логин уже занят')
+  fireEvent.change(login, { target: { value: 'new-manager' } })
+  fireEvent.click(fields.getByRole('button', { name: 'Сохранить профиль' }))
+  expect(await screen.findByText('new-manager')).toBeInTheDocument()
+  await waitFor(() => expect(dialog).not.toHaveAttribute('open'))
+  const changes = fetchMock.mock.calls.filter(([url, options]) => String(url).endsWith('/users/2') && options?.method === 'PATCH')
+  expect(JSON.parse(String(changes.at(-1)?.[1].body))).toEqual({ username: 'new-manager', password: null })
 })
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); fetchMock.mockReset() })
 
