@@ -521,8 +521,8 @@ const server=http.createServer(async (req,res)=>{
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json(400,{error:'invalid_order'});return;}
       const {submitOrder,resumeOrder}=require('./order-checkout.cjs');
       const options={organizationId,chatService,
-        revalidate:async(request,referenceBuild,siteCheckout)=>{
-          if(!siteCheckout)
+        revalidate:async(request,referenceBuild,exact)=>{
+          if(!exact)
             return queuedBuild(request,organizationId,{signal:controller.signal,referenceBuild});
           const catalog=await buildDataProvider(organizationId,{timeoutMs:30000,closeConnection:true,
             skus:request.proposalParts.map(part=>part.skuOver)});

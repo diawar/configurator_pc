@@ -677,12 +677,11 @@ test('an edited build goes straight to pickup after checkout in the editor',asyn
   const edited={...source,createdAt:'2026-12-01T05:00:00Z',manualEdit:true,total:618115,parts:[replacement],
     pickupOptions:[{code:'PAV',name:'OVER Павлодар',readyDate:source.readyDate,total:618115}]};
   const calls=[],submissions=[],storage=chatStorage();
-  const checkoutUrl='https://over-shop.kz/konfigurator/?b=case-74002&utm_source=over_miniapp&utm_medium=referral&utm_campaign=pc_configurator&quote_ref='+'c'.repeat(32);
   const p=prototype({search:'',storage,fetcher:async(url,request)=>{
     if(url.startsWith('api/orders?')){
       submissions.push(JSON.parse(request.body));
       return submissions.length===1?{ok:false,json:async()=>({error:'order_store_unavailable'})}:
-        {ok:true,json:async()=>({id:42,status:'new',checkout_url:checkoutUrl})};
+        {ok:true,json:async()=>({id:42,status:'new'})};
     }
     if(!url.startsWith('api/pc-build'))return {ok:true,json:async()=>({})};
     const action=request.headers['X-Build-Editor'];
@@ -706,43 +705,36 @@ test('an edited build goes straight to pickup after checkout in the editor',asyn
   assert.equal(calls[0].headers['X-Build-Confirm-Replacement'],'1');
   assert.deepEqual(calls[1].body.proposalParts,[{skuOver:'102',quantity:1}]);
   await p.run("selectPickup('PAV')");
-  assert.equal(p.run('state.step'),'order');
-  assert.equal(p.run('state.method'),null);
-  assert.equal(p.elements.get('#order-start').textContent,'Оформить на сайте OVER');
-  p.run('var siteCheckoutUrl;window.location.assign=url=>{siteCheckoutUrl=url}');
+  assert.equal(p.run('state.step'),'payment');
+  p.choose('В рассрочку');
   await p.run('startOrder()');
-  assert.equal(p.run('siteCheckoutUrl'),undefined);
-  assert.equal(p.elements.get('#order-form').hidden,true);
-  assert.equal(p.run('state.step'),'order');
-  assert.match(p.elements.get('#order-site-error').textContent,/Не удалось сохранить заявку/);
-  await p.run('startOrder()');
-  assert.equal(p.run('siteCheckoutUrl'),checkoutUrl);
+  assert.equal(p.elements.get('#order-form').hidden,false);
+  p.elements.get('#order-name').value='Алия';
+  p.elements.get('#order-contact').value='buyer@example.invalid';
+  await p.run('sendOrder()');
+  assert.match(p.elements.get('#order-error').textContent,/Не удалось сохранить заявку/);
+  await p.run('sendOrder()');
   assert.equal(p.run('state.orderId'),42);
   assert.equal(p.run('state.step'),'finished');
   assert.equal(submissions.length,2);
   assert.deepEqual(submissions[0],submissions[1]);
-  assert.equal(submissions[1].paymentMethod,null);
+  assert.equal(submissions[1].paymentMethod,'В рассрочку');
   assert.deepEqual(submissions[1].quote.parts,[['102',1,618115]]);
-  for(const field of ['name','contact','consent'])assert.ok(!(field in submissions[1]));
   const restored=prototype({search:'',storage,fetcher:async()=>({ok:true,json:async()=>({})})});
   assert.equal(restored.run('state.step'),'finished');
   assert.equal(restored.run('state.orderId'),42);
   const card=restored.elements.get('#messages').lastElementChild.lastElementChild;
-  assert.match(card.innerHTML,/Заявка сохранена.*Заявка №42/);
-  assert.equal(card.children[0].textContent,'Продолжить на сайте OVER');
-  restored.run('var redirected;window.location.assign=url=>{redirected=url}');
-  card.children[0].events.click();
-  assert.equal(restored.run('redirected'),checkoutUrl);
+  assert.match(card.innerHTML,/Ваша заявка принята.*Заявка №42/);
+  assert.equal(card.children[0].textContent,'Скачать PDF заявки');
 });
 
 test('calculation-only finishes the OVER flow and restores the PDF and restart actions',async()=>{
   const storage=chatStorage(),calls=[],redirects=[];
-  const checkoutUrl='https://over-shop.kz/konfigurator/?b=case-74002&utm_source=over_miniapp&utm_medium=referral&utm_campaign=pc_configurator&quote_ref='+'c'.repeat(32);
   const fetcher=async (url,request)=>{
     if(!url.startsWith('api/orders'))return {ok:true,json:async()=>({})};
     calls.push(JSON.parse(request.body));
     if(url.startsWith('api/orders/pdf'))return {ok:true,json:async()=>({token:'b'.repeat(48)})};
-    return {ok:true,json:async()=>({id:38,status:'new',checkout_url:checkoutUrl})};
+    return {ok:true,json:async()=>({id:38,status:'new'})};
   };
   const telegram={initData:'test',downloadFile(){},openLink:url=>redirects.push(url),isVersionAtLeast:()=>true};
   const options={search:'',storage,telegram,location:{href:'https://mini.example/mini-app/',protocol:'https:'},fetcher};
@@ -753,12 +745,12 @@ test('calculation-only finishes the OVER flow and restores the PDF and restart a
     pickupBranch:{code:'PAV',name:'OVER Павлодар',readyDate:'2026-12-09'},
     parts:[{category:'Корпуса',name:'Корпус',skuOver:'74002',quantity:1,price:618115,
       productUrl:'https://over-shop.kz/catalog/case/74002/'}]}});
-    finish(null);keepCalculationOnly();`);
+    finish('В рассрочку');keepCalculationOnly();`);
   assert.equal(p.run('state.step'),'calculation');
   assert.equal(p.elements.get('#order-title').textContent,'Расчёт завершён');
   assert.equal(p.elements.get('#order-actions').hidden,true);
   assert.equal(p.elements.get('#order-calculation-actions').hidden,false);
-  assert.equal(calls.length,1);
+  assert.equal(calls.length,2);
   assert.equal(calls[0].action,'calculation_only');
   for(const key of ['name','contact','consent'])assert.ok(!(key in calls[0]));
   const restored=prototype(options);
@@ -766,17 +758,14 @@ test('calculation-only finishes the OVER flow and restores the PDF and restart a
   assert.equal(restored.elements.get('#order-title').textContent,'Расчёт завершён');
   await restored.elements.get('#order-download-calculation').events.click();
   await new Promise(setImmediate);
-  assert.equal(calls.length,2);
-  assert.equal(calls[1].scope,'selected');
-  assert.equal(calls[1].preview,true);
+  assert.equal(calls.length,3);
+  assert.equal(calls[2].scope,'selected');
+  assert.equal(calls[2].preview,true);
   assert.equal(restored.elements.get('#order-handoff-calculation').hidden,false);
-  await restored.run('sendOrder()');
-  assert.deepEqual(redirects,[checkoutUrl]);
-  assert.equal(calls[2].requestId,calls[0].requestId);
-  assert.equal(restored.run('state.step'),'finished');
+  assert.deepEqual(redirects,[]);
 });
 
-test('opening a saved calculation in a new session shows an updated price before continuing to OVER',async()=>{
+test('opening a saved calculation in a new session shows an updated price before sending a manager request',async()=>{
   const token='b'.repeat(32)+'.'+'c'.repeat(32);
   const previous={paymentPricing:'p1',total:100,expiresAt:'2020-01-01',parts:[
     {skuOver:'74002',name:'Корпус',category:'Корпуса',quantity:1,price:100,productUrl:'https://over-shop.kz/catalog/case/74002/'}
@@ -784,22 +773,26 @@ test('opening a saved calculation in a new session shows an updated price before
   const updated={...previous,total:150,parts:[{...previous.parts[0],price:150}]};
   const calls=[];
   const href='https://mini.example/mini-app/#resume='+token;
-  const checkoutUrl='https://over-shop.kz/konfigurator/?b=case-74002&utm_source=over_miniapp&utm_medium=referral&utm_campaign=pc_configurator&quote_ref='+'b'.repeat(32);
   const p=prototype({search:'',location:{href,hash:'#resume='+token,protocol:'https:'},fetcher:async(url,opts)=>{
-    if(!url.startsWith('api/orders'))return {ok:true,json:async()=>({})};
+    if(!url.startsWith('api/orders?'))return {ok:true,json:async()=>({})};
     const body=JSON.parse(opts.body);calls.push(body);
-    return {ok:true,json:async()=>body.action==='resume_view'?{id:42,build:previous}:
-      body.confirmation?{id:42,status:'new',checkout_url:checkoutUrl}:{id:42,build:updated,confirmation:'a'.repeat(64)}};
+    return {ok:true,json:async()=>body.action==='resume_view'?{id:42,build:previous,paymentMethod:'В рассрочку'}:
+      body.confirmation?{id:42,status:'new'}:{id:42,build:updated,confirmation:'a'.repeat(64)}};
   }});
   await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'calculation');
   assert.equal(p.run('state.currentBuild.total'),100);
   p.run('var navigated;window.location.assign=url=>{navigated=url}');
+  await p.run('startOrder()');
+  p.elements.get('#order-name').value='Алия';
+  p.elements.get('#order-contact').value='buyer@example.invalid';
   await p.run('sendOrder()');
   assert.equal(p.run('state.currentBuild.total'),150);
   assert.equal(p.run('navigated'),undefined);
   await p.run('sendOrder()');
-  assert.equal(p.run('navigated'),checkoutUrl);
+  assert.equal(p.run('navigated'),undefined);
+  assert.equal(p.run('state.orderId'),42);
+  assert.equal(calls[2].contact,'buyer@example.invalid');
   assert.equal(calls[2].resumeToken,token);
   assert.equal(calls[2].confirmation,'a'.repeat(64));
 });
@@ -1061,7 +1054,7 @@ test('city buttons use the organization directory and do not substitute Almaty',
   assert.equal(p.run('state.city'),'Караганда');
 });
 
-for(const edit of [false,true])test('OVER sends an intercity '+(edit?'edited':'initial')+' build to site checkout without collecting a city',async()=>{
+for(const edit of [false,true])test('OVER sends an intercity '+(edit?'edited':'initial')+' build to the manager with the delivery city',async()=>{
   const expiresAt=new Date(Date.now()+60000).toISOString();
   const part={category:'Корпуса',skuOver:'101',name:'Исходный корпус',quantity:1,price:400000,
     productUrl:'https://over-shop.kz/catalog/case/74001/'};
@@ -1073,13 +1066,12 @@ for(const edit of [false,true])test('OVER sends an intercity '+(edit?'edited':'i
     deliveryPolicy:{terms:'Согласуйте доставку с менеджером.'}};
   const edited={...source,total:420000,manualEdit:true,parts:[replacement]};
   const chosen=edit?edited:source;
-  const handoff='https://over-shop.kz/konfigurator/?b=case-'+(edit?'74002':'74001');
   const saved=[];
   let confirm;
   const p=prototype({search:'?no_ai=1',fetcher:async(url,request)=>{
     if(url.startsWith('api/orders?')){
       saved.push(JSON.parse(request.body));
-      return {ok:true,json:async()=>({id:81,status:'new',checkout_url:handoff})};
+      return {ok:true,json:async()=>({id:81,status:'new'})};
     }
     if(!url.startsWith('api/pc-build'))return {ok:true,json:async()=>({})};
     const action=request.headers['X-Build-Editor'];
@@ -1102,38 +1094,44 @@ for(const edit of [false,true])test('OVER sends an intercity '+(edit?'edited':'i
     p.choose('Оформить с доставкой');
     await new Promise(setImmediate);
   }
+  assert.equal(p.run('state.step'),'payment');
+  p.choose('В рассрочку');
   assert.equal(p.run('state.step'),'order');
-  assert.equal(p.run('state.method'),null);
   assert.equal(confirm.intercityDelivery,true);
   assert.equal(confirm.pickupBranch,branch.code);
   assert.equal(confirm.deliveryCity,undefined);
   assert.equal(confirm.proposalParts[0].skuOver,chosen.parts[0].skuOver);
-  assert.equal(p.elements.get('#order-start').textContent,'Оформить на сайте OVER');
+  assert.equal(p.elements.get('#order-start').textContent,'Оформить заказ');
   const terms=p.elements.get('#order-terms').children;
-  assert.equal(terms.find(row=>row.children[0].textContent==='Город доставки').children[1].textContent,'Укажете на сайте OVER');
+  assert.equal(terms.find(row=>row.children[0].textContent==='Город доставки').children[1].textContent,'Укажете в заявке');
   assert.equal(terms.find(row=>row.children[0].textContent==='Филиал сборки').children[1].textContent,branch.name);
   assert.doesNotMatch(p.run('JSON.stringify(transcript)'),/В какой город или населённый пункт|Согласуйте доставку с менеджером/);
   p.run("var redirected;window.location.assign=url=>{redirected=url}");
   await p.run('startOrder()');
-  assert.equal(p.elements.get('#order-form').hidden,true);
-  assert.equal(p.run('redirected'),handoff);
+  assert.equal(p.elements.get('#order-form').hidden,false);
+  assert.equal(p.elements.get('#order-delivery-city').required,true);
+  p.elements.get('#order-name').value='Алия';
+  p.elements.get('#order-contact').value='buyer@example.invalid';
+  p.elements.get('#order-delivery-city').value='Шымкент';
+  await p.run('sendOrder()');
+  assert.equal(p.run('redirected'),undefined);
   assert.equal(saved.length,1);
-  assert.equal(saved[0].paymentMethod,null);
-  assert.equal(saved[0].consentVersion,'order-site-v1');
-  for(const field of ['name','contact','consent'])assert.ok(!(field in saved[0]));
+  assert.equal(saved[0].paymentMethod,'В рассрочку');
+  assert.equal(saved[0].consentVersion,'order-contact-v1');
+  assert.equal(saved[0].deliveryCity,'Шымкент');
+  assert.equal(saved[0].quote.parts[0][0],chosen.parts[0].skuOver);
 });
 
-for(const telegramLaunch of [false,true])test('OVER pickup submits no contact and opens the site in '+(telegramLaunch?'Telegram':'a browser'),async()=>{
+for(const telegramLaunch of [false,true])test('OVER pickup sends the manager a request from '+(telegramLaunch?'Telegram':'a browser'),async()=>{
   const opened=[],sent=[];
   let confirmOrder;
-  const expectedUrl='https://over-shop.kz/konfigurator/?b=cpu-73210';
   const p=prototype({search:telegramLaunch?'':'?no_ai=1',
     telegram:telegramLaunch?{initData:'telegram-launch',openLink:url=>opened.push(url),
       requestContact(){assert.fail('Checkout requested a phone number');}}:undefined,
     fetcher:async(url,request)=>{
       if(!url.startsWith('api/orders?'))return {ok:true,json:async()=>({})};
       sent.push(JSON.parse(request.body));
-      return new Promise(resolve=>{confirmOrder=()=>resolve({ok:true,json:async()=>({id:12,status:'new',checkout_url:expectedUrl})});});
+      return new Promise(resolve=>{confirmOrder=()=>resolve({ok:true,json:async()=>({id:12,status:'new'})});});
     }});
   p.run(`window.location.assign=url=>{window.redirected=url;};
     Object.assign(state,{sessionId:'a'.repeat(48),currentBuild:{
@@ -1141,19 +1139,26 @@ for(const telegramLaunch of [false,true])test('OVER pickup submits no contact an
       parts:[{category:'Процессоры',skuOver:'1234',name:'Ryzen',quantity:1,price:100000,
         productUrl:'https://over-shop.kz/catalog/cpu/73210/'}]
     }});
-    finish(null);`);
-  const submission=p.run('startOrder()');
-  assert.equal(p.elements.get('#order-form').hidden,true);
-  assert.equal(p.elements.get('#order-start').textContent,'Сохраняем заявку…');
+    finish('В рассрочку');`);
   await p.run('startOrder()');
+  assert.equal(p.elements.get('#order-form').hidden,false);
+  assert.equal(p.elements.get('#order-delivery-city-entry').hidden,true);
+  p.elements.get('#order-name').value='Алия';
+  p.elements.get('#order-contact').value='buyer@example.invalid';
+  const submission=p.run('sendOrder()');
+  await new Promise(setImmediate);
+  assert.equal(p.elements.get('#order-confirm').textContent,'Сохраняем заявку…');
+  await p.run('sendOrder()');
   assert.equal(sent.length,1);
-  assert.equal(sent[0].consentVersion,'order-site-v1');
+  assert.equal(sent[0].consentVersion,'order-contact-v1');
   assert.equal(sent[0].telegramDelivery?.initData,telegramLaunch?'telegram-launch':undefined);
-  for(const field of ['name','contact','consent'])assert.ok(!(field in sent[0]));
+  assert.equal(sent[0].contact,'buyer@example.invalid');
+  assert.equal(sent[0].deliveryCity,undefined);
   confirmOrder();
   await submission;
   assert.equal(p.run('state.orderId'),12);
-  assert.equal(telegramLaunch?opened[0]:p.run('window.redirected'),expectedUrl);
+  assert.deepEqual(opened,[]);
+  assert.equal(p.run('window.redirected'),undefined);
 });
 
 test('saving a calculation goes ahead if the user declines Telegram write access',async()=>{
@@ -1191,7 +1196,7 @@ test('a legacy delivery policy asks for the destination and restores the deliver
       ],maxTransferBusinessDays:1,assemblyBusinessDays:2,
       createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+60000).toISOString()}})};
   };
-  const p=prototype({search:'?no_ai=1',storage,fetcher});
+  const p=prototype({search:'?no_ai=1&organization_id=2',storage,fetcher});
   await p.run('statusPromise');
   p.start();
   p.choose('Другой город');
@@ -1200,7 +1205,6 @@ test('a legacy delivery policy asks for the destination and restores the deliver
   assert.equal(p.run('state.deliveryCity'),undefined);
   p.choose('Для офиса');
   p.run('submit("Word и Excel");submit("450000");state.sessionId="test-session"');
-  p.choose('В рассрочку');
   p.choose('AMD');
   for(let i=0;i<10&&p.run('busy');i++)await new Promise(setImmediate);
   assert.equal(requests[0].body.intercityDelivery,true);
@@ -1223,7 +1227,7 @@ test('a legacy delivery policy asks for the destination and restores the deliver
   assert.equal(requests[1].body.deliveryCity,'Шымкент');
   assert.equal(p.run('state.currentBuild.total'),400000);
 
-  const restored=prototype({search:'?no_ai=1',storage,fetcher});
+  const restored=prototype({search:'?no_ai=1&organization_id=2',storage,fetcher});
   await restored.run('statusPromise');
   const message=restored.elements.get('#messages').lastElementChild.innerHTML;
   assert.match(message,/<strong>Шымкент<\/strong>/);

@@ -1,8 +1,8 @@
 'use strict';
-const {orderedQuoteParts,quotePartInstalledFans,distinctCaseQuotes,clubQuotePricing,paymentPricedBuild,paymentQuoteIdentity:quoteIdentity,overShopConfiguration,isOverShopQuote,overShopDeliveryTerms}=require('../app/quote-part-order.js');
+const {orderedQuoteParts,quotePartInstalledFans,distinctCaseQuotes,clubQuotePricing,paymentPricedBuild,paymentQuoteIdentity:quoteIdentity,managerDeliveryTerms}=require('../app/quote-part-order.js');
 const crypto=require('node:crypto');
 const {quoteWithCase}=require('./case-quote-options.cjs');
-const {isIntercityDelivery}=require('./organization-logistics.cjs');
+const {isIntercityDelivery,normalizeDeliveryCity}=require('./organization-logistics.cjs');
 const payments=new Set(['В рассрочку','Рассрочка Kaspi','Удалённая оплата Kaspi','Удалённая оплата картой']);
 const overShopPayment='Оплата на сайте OVER';
 function orderParts(build){
@@ -11,10 +11,10 @@ function orderParts(build){
    return installedFans?{...part,installedFans}:part;
  });
 }
-function checkoutRequest(original,saved){
+function checkoutRequest(original,saved,deliveryCity){
  const p=saved.profile;
  return {city:original.city,purpose:original.purpose,tasks:original.tasks,cpu:p.cpu||'На усмотрение специалиста',budget:Math.max(p.budget||0,Math.ceil(original.total)),
-  ...(isIntercityDelivery(original)?{intercityDelivery:true}:{}),
+  ...(isIntercityDelivery(original)?{intercityDelivery:true,...(deliveryCity?{deliveryCity}:{})}:{}),
   ...(saved.localCheckout&&original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
   graphicsPreference:p.graphicsPreference||null,pickupBranch:original.pickupBranch.code,
   proposalParts:original.parts.map(({skuOver,quantity})=>({skuOver,quantity})),
@@ -22,12 +22,13 @@ function checkoutRequest(original,saved){
     ...(Number.isFinite(saved.partPreferences?.maxTotal)&&saved.partPreferences.maxTotal<original.total?{maxTotal:Math.ceil(original.total)}:{})},
   buildEngine:saved.localCheckout?'local':'ai'};
 }
-function orderSnapshot(build,original,verified,checkoutUrl){
+function orderSnapshot(build,original,verified,deliveryCity){
  const {city,purpose,tasks,budget,total,pickupBranch,rulesVersion,calendarVersion,createdAt}=build;
  return {city,purpose,tasks,budget,total,urgent:original.urgent===true||build.urgent===true,parts:orderParts(build),pickupBranch,rulesVersion,calendarVersion,createdAt,expiresAt:original.expiresAt,calculatedAt:original.calculatedAt||original.createdAt,
    ...(original.memoryTradeoff?{memoryTradeoff:original.memoryTradeoff}:{}),
-   ...(checkoutUrl?{checkoutUrl:checkoutUrl.href}:{}),
-   ...(isIntercityDelivery(build)?{intercityDelivery:true,deliveryTerms:overShopDeliveryTerms}:{}),
+   ...(build.budgetPayment?{budgetPayment:build.budgetPayment}:{}),
+   ...(isIntercityDelivery(build)?{intercityDelivery:true,deliveryTerms:managerDeliveryTerms,
+     ...(deliveryCity?{deliveryCity}:{})}:{}),
    clubPricing:clubQuotePricing(verified),
    sameDayAssembly:build.sameDayAssembly===true,maxTransferBusinessDays:build.maxTransferBusinessDays,assemblyBusinessDays:build.assemblyBusinessDays,totalBusinessDays:build.totalBusinessDays,arrivalDate:build.arrivalDate,readyDate:build.readyDate};
 }
@@ -51,65 +52,82 @@ function telegramDelivery(body){
  const alias=typeof data.alias==='string'&&/^[a-z0-9_]{1,32}$/i.test(data.alias)?data.alias:undefined;
  return {telegram:{init_data:data.initData,alias}};
 }
+function managerContact(body){
+ if(body.consent!==true||body.consentVersion!=='order-contact-v1'||!payments.has(body.paymentMethod)||
+    typeof body.name!=='string'||typeof body.contact!=='string')return null;
+ const name=body.name.trim(),contact=body.contact.trim();
+ const phone=/^[+\d\s()\-]+$/.test(contact)&&/^\d{10,15}$/.test(contact.replace(/\D/g,''));
+ if(!name||name.length>100||contact.length>120||/[\u0000-\u001f]/u.test(name+contact)||
+    !phone&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))return null;
+ return {name,contact,consent:true};
+}
 async function resumeOrder(body,{organizationId,revalidate,post=internalPost,now=Date.now}){
  const token=body.resumeToken;
  if(organizationId!==1||typeof token!=='string'||!resumeTokenPattern.test(token))return {status:404,payload:{error:'saved_quote_not_found'}};
  const saved=await post('/api/v1/internal/orders/resume',organizationId,{token});
  if(saved.status!==200||!saved.payload.snapshot)return saved;
- const {snapshot,id}=saved.payload;
- if(body.action==='resume_view')return {status:200,payload:{id,build:customerSnapshot(snapshot)}};
+ const {snapshot,id,payment_method}=saved.payload;
+ if(body.action==='resume_view')return {status:200,payload:{id,build:customerSnapshot(snapshot),
+   paymentMethod:payments.has(payment_method)?payment_method:null}};
+ const manager=managerContact(body);
+ if(!manager||body.buildConsent!==true)return {status:400,payload:{error:'invalid_contact'}};
+ const intercity=isIntercityDelivery(snapshot);
+ const deliveryCity=intercity?normalizeDeliveryCity(body.deliveryCity):null;
+ if(intercity&&!deliveryCity)return {status:400,payload:{error:'invalid_delivery_city'}};
  const context=snapshot.resumeContext||{profile:{budget:snapshot.budget},localCheckout:true};
- const result=await revalidate(checkoutRequest(snapshot,context),snapshot,true);
+ const result=await revalidate(checkoutRequest(snapshot,context,deliveryCity),snapshot,true);
  if(result.status>=500)return {status:503,payload:{error:'order_store_unavailable'}};
- const build=result.payload?.build;
- if(result.status!==200||!build||!Number.isFinite(Date.parse(build.expiresAt))||
-    build.pickupBranch?.code!==snapshot.pickupBranch.code||isIntercityDelivery(build)!==isIntercityDelivery(snapshot))return unavailableSavedQuote;
+ const verified=result.payload?.build;
+ if(result.status!==200||!verified||!Number.isFinite(Date.parse(verified.expiresAt))||Date.parse(verified.expiresAt)<=now()||
+    verified.pickupBranch?.code!==snapshot.pickupBranch.code||isIntercityDelivery(verified)!==intercity)return unavailableSavedQuote;
  const partsKey=quote=>JSON.stringify(quoteIdentity(quote).parts.map(row=>row.slice(0,2)));
- if(partsKey(build)!==partsKey(snapshot))return unavailableSavedQuote;
- const checkoutUrl=overShopConfiguration(build.parts).url;
- if(!checkoutUrl)return {status:409,payload:{error:'site_checkout_unavailable'}};
- const handoff=orderSnapshot(build,build,build,checkoutUrl);
- // Pin the price, branch and rules that were visible on this screen. Recheck
- // the exact components again on confirmation before creating a site handoff.
+ if(partsKey(verified)!==partsKey(snapshot))return unavailableSavedQuote;
+ const method=body.paymentMethod;
+ const build=paymentPricedBuild(verified,method);
+ if(!build)return {status:409,payload:{error:'payment_price_unavailable'}};
+ const handoff=orderSnapshot(build,verified,verified,deliveryCity);
+ const identity=quoteIdentity(verified,method);
+ // Bind confirmation to the displayed price, pickup branch and delivery city.
  const confirmation=crypto.createHmac('sha256',process.env.SESSION_SECRET).update(JSON.stringify([
-  token,quoteIdentity(build),clubQuotePricing(build),build.pickupBranch.code,build.rulesVersion,build.calendarVersion,checkoutUrl.href
+  token,method,deliveryCity,identity,clubQuotePricing(verified),build.pickupBranch.code,build.rulesVersion,build.calendarVersion
  ])).digest('hex');
  if(body.confirmation!==confirmation){
   const due=Date.parse(snapshot.expiresAt);
-  const unchanged=Number.isFinite(due)&&due>now()&&JSON.stringify(quoteIdentity(build))===JSON.stringify(quoteIdentity(snapshot))&&
-   JSON.stringify(clubQuotePricing(build))===JSON.stringify(snapshot.clubPricing)&&
+  const unchanged=Number.isFinite(due)&&due>now()&&JSON.stringify(identity)===JSON.stringify(quoteIdentity(snapshot,method))&&
+   JSON.stringify(body.quote)===JSON.stringify(identity)&&JSON.stringify(clubQuotePricing(verified))===JSON.stringify(snapshot.clubPricing)&&
    build.rulesVersion===snapshot.rulesVersion&&build.calendarVersion===snapshot.calendarVersion;
   if(!unchanged||body.confirmation!==undefined)
-   return {status:200,payload:{id,build:customerSnapshot(handoff),confirmation}};
+   return {status:200,payload:{id,build:customerSnapshot(orderSnapshot(verified,verified,verified,deliveryCity)),confirmation}};
  }
- return post('/api/v1/internal/orders/resume',organizationId,{token,handoff,...telegramDelivery(body)});
+ return post('/api/v1/internal/orders/resume',organizationId,{token,handoff,
+   manager:{...manager,payment_method:method},...telegramDelivery(body)});
 }
 async function submitOrder(body,{organizationId,chatService,revalidate,post=internalPost,now=Date.now}){
  const receivedAt=now();
- const siteCheckout=organizationId===1&&body?.paymentMethod===null;
  const calculationOnly=body?.action==='calculation_only';
+ const unpricedCalculation=calculationOnly&&organizationId===1&&body.paymentMethod===null;
  if(!body||!/^[a-f0-9]{48}$/.test(body.sessionId||'')||!/^[a-f0-9]{48}$/.test(body.requestId||'')||body.buildConsent!==true||
     (body.action!==undefined&&!calculationOnly))
   return {status:400,payload:{error:'invalid_order'}};
- if(calculationOnly&&(!siteCheckout&&!payments.has(body.paymentMethod)||
+ if(calculationOnly&&(!unpricedCalculation&&!payments.has(body.paymentMethod)||
     ['name','contact','consent'].some(field=>Object.hasOwn(body,field))))
   return {status:400,payload:{error:'invalid_order'}};
- const contactless=calculationOnly||siteCheckout&&body.consentVersion==='order-site-v1';
- let name,contact;
- if(!contactless){
-  if(body.consent!==true||body.consentVersion!=='order-contact-v1'||(!siteCheckout&&!payments.has(body.paymentMethod))||typeof body.name!=='string'||!body.name.trim()||body.name.length>100||typeof body.contact!=='string'||body.contact.length>120)
-   return {status:400,payload:{error:'invalid_order'}};
-  name=body.name.trim();contact=body.contact.trim();
-  const phone=/^[+\d\s()\-]+$/.test(contact)&&contact.replace(/\D/g,'').length>=10&&contact.replace(/\D/g,'').length<=15;
-  if(!phone&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))return {status:400,payload:{error:'invalid_contact'}};
- }
+ if(!calculationOnly&&body.paymentMethod===null)
+  return {status:409,payload:{error:'manager_checkout_required'}};
+ const manager=calculationOnly?null:managerContact(body);
+ if(!calculationOnly&&!manager)return {status:400,payload:{error:'invalid_contact'}};
  const saved=chatService.recordedCheckout?.(body.sessionId);
  const intercity=isIntercityDelivery(saved?.build);
- if(intercity&&!siteCheckout&&!calculationOnly)return {status:409,payload:{error:'delivery_confirmation_required'}};
+ const requestedCity=normalizeDeliveryCity(body.deliveryCity);
+ const deliveryCity=intercity?requestedCity||normalizeDeliveryCity(saved.build.deliveryCity):null;
+ if(intercity&&!calculationOnly&&(organizationId!==1||!requestedCity))
+  return {status:409,payload:{error:'delivery_confirmation_required'}};
  const secret=process.env.SESSION_SECRET;if(!secret)throw Error('not_configured');
  const hash=v=>crypto.createHmac('sha256',secret).update(JSON.stringify(v)).digest('hex');
  const idempotency_key=hash([organizationId,body.sessionId,body.requestId]);
- const intent_hash=hash([idempotency_key,name??null,contact??null,body.paymentMethod,body.quote]);
+ const intent=[idempotency_key,manager?.name??null,manager?.contact??null,body.paymentMethod,body.quote];
+ if(requestedCity&&!calculationOnly)intent.push(requestedCity);
+ const intent_hash=hash(intent);
  const quote_hash=hash([idempotency_key,body.paymentMethod,body.quote]);
  const prior=await post('/api/v1/internal/orders/receipt',organizationId,
   {idempotency_key,intent_hash,quote_hash,...(calculationOnly?{calculation_only:true}:{})});
@@ -123,7 +141,7 @@ async function submitOrder(body,{organizationId,chatService,revalidate,post=inte
  if(!originalQuote)return {status:409,payload:{error:'payment_price_unavailable'}};
  if(!Number.isFinite(Date.parse(original.expiresAt||''))||now()>=Date.parse(original.expiresAt||0)||JSON.stringify(body.quote)!==JSON.stringify(originalQuote))return {status:409,payload:{error:'quote_changed'}};
  if(!calculationOnly){
-  const result=await revalidate(checkoutRequest(original,saved),original,siteCheckout);
+  const result=await revalidate(checkoutRequest(original,saved,deliveryCity),original,organizationId===1);
   if(result.status>=500)return {status:503,payload:{error:'order_store_unavailable'}};
   verified=result.payload?.build;
   build=paymentPricedBuild(verified,body.paymentMethod);
@@ -131,20 +149,17 @@ async function submitOrder(body,{organizationId,chatService,revalidate,post=inte
      JSON.stringify(quoteIdentity(build))!==JSON.stringify(body.quote)||build.rulesVersion!==original.rulesVersion||build.calendarVersion!==original.calendarVersion)
    return {status:409,payload:{error:'quote_changed'}};
  }
- const checkoutUrl=siteCheckout&&!calculationOnly?overShopConfiguration(build.parts).url:null;
- if(siteCheckout&&!calculationOnly&&!checkoutUrl)return {status:409,payload:{error:'site_checkout_unavailable'}};
- const snapshot=orderSnapshot(build,original,verified,checkoutUrl);
+ const snapshot=orderSnapshot(build,original,verified,deliveryCity);
  const journey=journeyTiming(body.journey,receivedAt,now());
  if(journey)snapshot.journey=journey;
- if(calculationOnly&&siteCheckout){
+ if(calculationOnly&&organizationId===1){
   snapshot.resumeContext={profile:{cpu:saved.profile?.cpu,budget:saved.profile?.budget,graphicsPreference:saved.profile?.graphicsPreference},
    partPreferences:saved.partPreferences,localCheckout:saved.localCheckout===true};
   if(original.budgetPayment)snapshot.budgetPayment=original.budgetPayment;
  }
  return post('/api/v1/internal/orders',organizationId,{idempotency_key,intent_hash,quote_hash,
-   ...(!siteCheckout&&!calculationOnly?{name,contact,consent:true}:{}),build_consent:true,
-   consent_version:calculationOnly?'calculation-only-v1':siteCheckout?'order-site-v1':body.consentVersion,
-   payment_method:siteCheckout?overShopPayment:body.paymentMethod,snapshot,...telegramDelivery(body)});
+   ...manager,build_consent:true,consent_version:calculationOnly?'calculation-only-v1':body.consentVersion,
+   payment_method:unpricedCalculation?overShopPayment:body.paymentMethod,snapshot,...telegramDelivery(body)});
 }
 async function internalPost(path,organizationId,data){
  const raw=JSON.stringify(data),stamp=String(Math.floor(Date.now()/1000)),digest=crypto.createHash('sha256').update(raw).digest('hex');
@@ -177,9 +192,8 @@ async function downloadOrderPdf(body,organizationId,chatService){
  const offers=priced.map((b,index)=>{
    const branch=b.pickupBranch||b.pickupOptions?.find(o=>o.total===b.total&&o.code===saved.build.pickupBranch?.code)||b.pickupOptions?.find(o=>o.total===b.total);
    const intercity=isIntercityDelivery(b);
-   const websiteDelivery=intercity&&isOverShopQuote(b,organizationId);
-   const deliveryTerms=websiteDelivery?overShopDeliveryTerms:b.deliveryPolicy?.terms;
-   return {city:b.city,...(intercity?{intercityDelivery:true}:{}),...(!websiteDelivery&&b.deliveryCity?{deliveryCity:b.deliveryCity}:{}),
+   const deliveryTerms=intercity?(organizationId===1?managerDeliveryTerms:b.deliveryPolicy?.terms):null;
+   return {city:b.city,...(intercity?{intercityDelivery:true}:{}),...(b.deliveryCity?{deliveryCity:b.deliveryCity}:{}),
      ...(deliveryTerms?{deliveryTerms}:{}),parts:orderParts(b).map(({skuOver,name,quantity,price,installedFans})=>({skuOver,name,quantity,price,...(installedFans?{installedFans}:{})})),total:b.total,
      clubPricing:clubQuotePricing(variants[index]),
      ...(b.memoryTradeoff?{memoryTradeoff:b.memoryTradeoff}:{}),

@@ -101,7 +101,7 @@ test('Telegram receives each verified variant with its own parts and price once'
  assert.match(messages[1],/Вариант 2 из 3[\s\S]*125 ₸[\s\S]*SSD на 2 ТБ[\s\S]*На 25 ₸ дороже варианта 1[\s\S]*места для дисков[\s\S]*Корпус B/);
  assert.match(messages[2],/Вариант 3 из 3[\s\S]*На 20 ₸ дешевле варианта 1[\s\S]*ОЗУ — 16 ГБ вместо 32 ГБ[\s\S]*01\.12\.2026/);
 });
-test('OVER Telegram offers hand off intercity delivery to the website',async()=>{
+test('OVER Telegram offers direct intercity customers to the manager checkout',async()=>{
  const sent=[];
  const notifications=createBuildNotifications({bots,menuUrl:async()=>'https://mini.example/mini-app/',send:async(...args)=>sent.push(args)});
  await notifications.deliver(1,{id:123,alias:'shop'},{status:200,payload:{build:{
@@ -109,8 +109,7 @@ test('OVER Telegram offers hand off intercity delivery to the website',async()=>
    deliveryPolicy:{terms:'Согласуйте доставку с менеджером.'}
  }}},'offer-key');
  assert.equal(sent.length,1);
- assert.match(sent[0][2],/Укажите город доставки при оформлении на сайте OVER/);
- assert.doesNotMatch(sent[0][2],/с менеджером/);
+ assert.match(sent[0][2],/Срок и стоимость доставки согласует менеджер OVER/);
  assert.equal(sent[0][3].inline_keyboard[0][0].text,'Оформить с доставкой');
 });
 

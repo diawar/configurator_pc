@@ -134,7 +134,7 @@ function overShopProductId(part){
 function isOverShopQuote(build,organizationId){
   return organizationId===1&&(build?.paymentPricing==='p1'||Boolean(build?.parts?.some(overShopProductId)));
 }
-const overShopDeliveryTerms='Укажите город доставки при оформлении на сайте OVER.';
+const managerDeliveryTerms='Срок и стоимость доставки согласует менеджер OVER.';
 
 function overShopConfiguration(parts){
   const picks=new Map();
@@ -157,4 +157,4 @@ function overShopConfiguration(parts){
 }
 
 if(typeof module!=='undefined')module.exports={orderedQuoteParts,quotePartInstalledFans,distinctCaseQuotes,uniqueBenefitPoints,
-  bonusQuoteTotal,clubQuotePricing,paymentPricedBuild,paymentQuoteIdentity,overShopConfiguration,isOverShopQuote,overShopDeliveryTerms};
+  bonusQuoteTotal,clubQuotePricing,paymentPricedBuild,paymentQuoteIdentity,overShopConfiguration,isOverShopQuote,managerDeliveryTerms};

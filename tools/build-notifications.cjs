@@ -1,5 +1,5 @@
 'use strict';
-const {orderedQuoteParts,uniqueBenefitPoints,clubQuotePricing,isOverShopQuote,overShopDeliveryTerms}=require('../app/quote-part-order.js');
+const {orderedQuoteParts,uniqueBenefitPoints,clubQuotePricing,managerDeliveryTerms}=require('../app/quote-part-order.js');
 const crypto=require('node:crypto');
 const {isIntercityDelivery}=require('./organization-logistics.cjs');
 const {zeroDayAssemblyText}=require('./branch-calendar.cjs');
@@ -102,11 +102,11 @@ function createBuildNotifications({bots={},send=sendResult,menuUrl=getMenuUrl,pr
         else link.searchParams.delete('caseSku');
         return [{text,...(style?{style}:{}),web_app:{url:link.href}}];
       };
-      const websiteDelivery=isIntercityDelivery(offer)&&isOverShopQuote(offer,org);
-      const chooseLabel=websiteDelivery?'Оформить с доставкой':isIntercityDelivery(offer)?'Открыть расчёт':'Выбрать предложение';
+      const managerDelivery=isIntercityDelivery(offer)&&org===1;
+      const chooseLabel=managerDelivery?'Оформить с доставкой':isIntercityDelivery(offer)?'Открыть расчёт':'Выбрать предложение';
       const buttons=url?[button('choose',chooseLabel,'success'),button('edit','Изменить сборку','primary'),
         ...options.map((option,i)=>button('case',`Корпус ${i+1} · ${money(option.total)}`,null,option.caseAppearance.sku))]:null;
-      const pages=quoteMessages(offer,index,offers.length,build.city,build.total,websiteDelivery);
+      const pages=quoteMessages(offer,index,offers.length,build.city,build.total,managerDelivery);
       for(const [page,text] of pages.entries())
         await notify(text,page===pages.length-1&&buttons?{inline_keyboard:buttons}:undefined);
     }
@@ -171,7 +171,7 @@ const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₸';
 function caseAlternatives(offer){
   return (offer.caseOptions||[]).filter(option=>option.caseAppearance?.sku&&option.caseAppearance.name&&Number.isFinite(option.total));
 }
-function quoteMessages(offer,index,count,city,baseTotal,websiteDelivery=false){
+function quoteMessages(offer,index,count,city,baseTotal,managerDelivery=false){
   const stamp=v=>Number.isFinite(Date.parse(v))?new Intl.DateTimeFormat('ru-RU',{timeZone:'Asia/Almaty',dateStyle:'short',timeStyle:'short'}).format(new Date(v)):null;
   const day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split('-').reverse().join('.'):null;
   const lines=[],line=(value,bold=false)=>lines.push({value:String(value),bold});
@@ -179,8 +179,8 @@ function quoteMessages(offer,index,count,city,baseTotal,websiteDelivery=false){
   if(city)line('Город сборки — '+city);
   const intercity=isIntercityDelivery(offer);
   if(intercity){
-    if(!websiteDelivery&&offer.deliveryCity)line('Город доставки — '+offer.deliveryCity);
-    line(websiteDelivery?overShopDeliveryTerms:offer.deliveryPolicy?.terms||'Срок и стоимость доставки согласует продавец.');
+    if(offer.deliveryCity)line('Город доставки — '+offer.deliveryCity);
+    line(managerDelivery?managerDeliveryTerms:offer.deliveryPolicy?.terms||'Срок и стоимость доставки согласует продавец.');
   }
   line('Итого — '+money(offer.total),true);
   const club=clubQuotePricing(offer);

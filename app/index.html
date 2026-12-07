@@ -100,10 +100,9 @@
       <h3 class="order-parts-heading">Состав сборки</h3>
       <ul id="order-summary" aria-label="Комплектующие"></ul>
       <div class="checkout-totals"><dl id="order-terms"></dl></div>
-      <p id="order-site-note" class="checkout-notice" hidden></p>
       <div class="checkout-actions" id="order-actions"><button class="choice checkout-cta" id="order-start" type="button">Оформить заказ</button><button class="quiet" id="order-calculation-only" type="button">Пока только расчёт</button></div>
       <p id="order-site-error" class="budget-alert" role="alert"></p>
-      <div class="checkout-actions" id="order-calculation-actions" hidden><button class="choice checkout-cta" id="order-download-calculation" type="button">Скачать PDF</button><button class="quiet" id="order-handoff-calculation" type="button" hidden>Оформить на сайте OVER</button><button class="quiet" id="order-new-calculation" type="button">Начать новый расчёт</button></div>
+      <div class="checkout-actions" id="order-calculation-actions" hidden><button class="choice checkout-cta" id="order-download-calculation" type="button">Скачать PDF</button><button class="quiet" id="order-handoff-calculation" type="button">Оформить заказ</button><button class="quiet" id="order-new-calculation" type="button">Начать новый расчёт</button></div>
       <p id="order-calculation-note" class="checkout-notice" role="status" hidden><span id="order-calculation-status"></span> <a id="order-calculation-pdf" target="_blank" rel="noopener noreferrer" hidden>Скачать PDF</a></p>
       <p id="order-pdf-error" class="budget-alert" role="alert" hidden></p>
       <form id="order-form" hidden>
@@ -122,6 +121,9 @@
         <div id="order-contact-entry" class="checkout-field">
           <label for="order-contact">Телефон или email</label><input id="order-contact" maxlength="120" autocomplete="tel" required placeholder="+7 … или email">
         </div>
+        <div id="order-delivery-city-entry" class="checkout-field" hidden>
+          <label for="order-delivery-city">Город или населённый пункт доставки</label><input id="order-delivery-city" maxlength="120" autocomplete="address-level2">
+        </div>
         <p class="checkout-notice" id="order-confirmation-notice">Вы подтверждаете состав, стоимость и срок готовности сборки и соглашаетесь на обработку имени и контакта для оформления заявки. Контакты хранятся до 90 дней и доступны ответственному менеджеру выбранного магазина. Менеджер свяжется с Вами. Оплата сейчас не списывается.</p>
         <p class="budget-alert" id="order-error" role="alert"></p><button class="primary" id="order-confirm" type="submit" aria-describedby="order-confirmation-notice">Подтвердить заказ</button>
         <button class="quiet checkout-contact-link" id="order-back-to-calculation" type="button">Вернуться к расчёту</button>
@@ -133,8 +135,8 @@
   <dialog id="reset-dialog"><h2>Начать заново?</h2><p>Текущий диалог будет очищен.</p><div class="dialog-actions"><button class="primary reset-keep" id="cancel-reset" type="button">Продолжить диалог</button><button class="primary" id="confirm-reset">Начать заново</button></div></dialog>
   <script src="lucide-icons.js" defer></script>
   <script src="viewport.js?v=editor-compact" defer></script>
-  <script src="quote-part-order.js?v=comparable-benefits" defer></script>
+  <script src="quote-part-order.js?v=manager-checkout" defer></script>
   <script src="build-intake.js?v=two-ssds" defer></script>
-  <script src="app.js?v=catalog-launch" defer></script>
+  <script src="app.js?v=manager-checkout" defer></script>
 </body>
 </html>

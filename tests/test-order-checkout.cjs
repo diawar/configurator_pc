@@ -36,7 +36,7 @@ for(const problem of ['consent','buildConsent','price','expired','session'])test
  }finally{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;}
 });
 
-test('a saved calculation prompts for the new price before handing off the same exact parts',async t=>{
+test('a saved calculation confirms the new price before sending the same exact parts to the manager',async t=>{
  const oldSecret=process.env.SESSION_SECRET;
  process.env.SESSION_SECRET='test-only';
  t.after(()=>{if(oldSecret===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=oldSecret;});
@@ -45,7 +45,8 @@ test('a saved calculation prompts for the new price before handing off the same 
   parts:build.parts.map(part=>({...part,productUrl:'https://over-shop.kz/catalog/cpus/73210/'}))};
  const fresh={...snapshot,expiresAt:build.expiresAt,total:180000,parts:[{...snapshot.parts[0],price:180000}]};
  const token='a'.repeat(32)+'.'+'b'.repeat(32);
- const body={action:'resume_checkout',resumeToken:token};
+ const body={action:'resume_checkout',resumeToken:token,paymentMethod:'В рассрочку',
+  buildConsent:true,consentVersion:'order-contact-v1',consent:true,name:'Тест',contact:'test@example.invalid'};
  const commits=[];
  const options={organizationId:1,
   revalidate:async request=>{
@@ -53,7 +54,7 @@ test('a saved calculation prompts for the new price before handing off the same 
     return {status:200,payload:{build:fresh}};
   },
   post:async(path,org,data)=>{
-    if(data.handoff){commits.push(data.handoff);return {status:200,payload:{id:50,checkout_url:data.handoff.checkoutUrl}};}
+    if(data.handoff){commits.push(data);return {status:200,payload:{id:50,status:'new'}};}
     return {status:200,payload:{id:50,snapshot}};
   }};
  const original=await resumeOrder({...body,action:'resume_view'},options);
@@ -65,7 +66,9 @@ test('a saved calculation prompts for the new price before handing off the same 
  const confirmed=await resumeOrder({...body,confirmation:updated.payload.confirmation},options);
  assert.equal(confirmed.payload.id,50);
  assert.equal(commits.length,1);
- assert.equal(commits[0].total,180000);
+ assert.equal(commits[0].handoff.total,180000);
+ assert.equal(commits[0].handoff.checkoutUrl,undefined);
+ assert.equal(commits[0].manager.contact,body.contact);
 });
 
 test('confirmed urgent checkout persists its flag and invalidates a changed date',async()=>{
@@ -212,42 +215,41 @@ test('calculation PDF sends each variant with its own club price and savings',as
  }
 });
 
-for(const intercity of [false,true])test('OVER site checkout saves '+(intercity?'a delivery':'a pickup')+' request and reuses the receipt',async()=>{
+for(const intercity of [false,true])test('OVER manager checkout saves '+(intercity?'a delivery':'a pickup')+' request and reuses the receipt',async()=>{
  const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';
  try{
   const f=setup();
-  Object.assign(f.build.parts[0],{productUrl:'https://over-shop.kz/catalog/cpu/73210/'});
-  if(intercity)f.build.intercityDelivery=true;
-  f.body.paymentMethod=null;
-  f.body.consentVersion='order-site-v1';
-  for(const field of ['name','contact','consent'])delete f.body[field];
+  if(intercity){f.build.intercityDelivery=true;f.body.deliveryCity='Шымкент';}
+  f.body.paymentMethod='В рассрочку';
   f.body.quote=quoteIdentity(f.build);
   let stored,receipt,writes=0,checks=0;
   const options={organizationId:1,chatService:f.chatService,
-    revalidate:async request=>{
+    revalidate:async(request,_quote,exact)=>{
       checks++;
+      assert.equal(exact,true);
       assert.equal(request.intercityDelivery,intercity||undefined);
-      assert.equal(request.deliveryCity,undefined);
+      assert.equal(request.deliveryCity,intercity?'Шымкент':undefined);
       assert.equal(request.pickupBranch,f.build.pickupBranch.code);
       return {status:200,payload:{build:f.build}};
     },
     post:async(path,_org,data)=>{
       if(path.endsWith('/receipt'))return receipt||{status:404};
       stored=data;writes++;
-      return receipt={status:200,payload:{id:37,status:'new',checkout_url:data.snapshot.checkoutUrl}};
+      return receipt={status:200,payload:{id:37,status:'new'}};
     }};
   const first=await submitOrder(f.body,options);
-  assert.deepEqual(first.payload,{id:37,status:'new',checkout_url:'https://over-shop.kz/konfigurator/?b=cpu-73210'});
-  assert.equal(stored.payment_method,'Оплата на сайте OVER');
-  assert.equal(stored.consent_version,'order-site-v1');
-  for(const field of ['name','contact','consent'])assert.ok(!(field in stored));
+  assert.deepEqual(first.payload,{id:37,status:'new'});
+  assert.equal(stored.payment_method,'В рассрочку');
+  assert.equal(stored.consent_version,'order-contact-v1');
+  assert.equal(stored.contact,f.body.contact);
+  assert.equal(stored.snapshot.checkoutUrl,undefined);
   assert.equal(stored.snapshot.total,f.build.total);
   assert.equal(stored.snapshot.intercityDelivery,intercity||undefined);
-  if(intercity)assert.match(stored.snapshot.deliveryTerms,/город доставки.*сайте OVER/);
+  if(intercity)assert.equal(stored.snapshot.deliveryCity,'Шымкент');
   assert.deepEqual(await submitOrder(f.body,options),first);
   assert.equal(writes,1);
   assert.equal(checks,1);
-  assert.equal((await submitOrder(f.body,{...options,organizationId:2})).status,400);
+  assert.equal((await submitOrder({...f.body,paymentMethod:null},options)).payload.error,'manager_checkout_required');
  }finally{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;}
 });
 

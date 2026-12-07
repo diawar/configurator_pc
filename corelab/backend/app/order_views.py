@@ -22,8 +22,10 @@ from .models import BuildOrder, BuildOrderContact, MiniAppIntegration, Organizat
 from .order_telegram import TelegramDeliveryInput, queue_telegram_delivery
 
 PAYMENTS = ('В рассрочку','Рассрочка Kaspi', 'Удалённая оплата Kaspi', 'Удалённая оплата картой')
+ManagerPayment = Literal['В рассрочку','Рассрочка Kaspi','Удалённая оплата Kaspi','Удалённая оплата картой']
 CONSENT_VERSION = 'order-contact-v1'
 SITE_CONSENT_VERSION = 'order-site-v1'
+MANAGER_ORDER = 'quote-v1;' + CONSENT_VERSION
 OVER_SHOP_PAYMENT = 'Оплата на сайте OVER'
 RESUME_TOKEN = r'^[a-f0-9]{32}\.[a-f0-9]{32}$'
 OVER_SHOP_CONFIG_URL = r'https://over-shop\.kz/konfigurator/\?b=[a-z_]+-[1-9]\d*(?:\.[a-z_]+-[1-9]\d*)*'
@@ -42,19 +44,11 @@ OVER_SHOP_UTM = {
     'utm_campaign': 'pc_configurator',
 }
 
-class OrderInput(BaseModel):
+class OrderContactInput(BaseModel):
     model_config=ConfigDict(extra='forbid')
-    idempotency_key: str = Field(pattern=r'^[a-f0-9]{48,64}$')
     name: str | None = Field(default=None,min_length=1,max_length=100)
     contact: str | None = Field(default=None,min_length=5,max_length=120)
     consent: Literal[True] | None = None
-    build_consent: Literal[True]
-    consent_version: Literal[CONSENT_VERSION,SITE_CONSENT_VERSION,CALCULATION_CONSENT_VERSION]
-    payment_method: Literal['В рассрочку','Рассрочка Kaspi','Удалённая оплата Kaspi','Удалённая оплата картой',OVER_SHOP_PAYMENT]
-    snapshot: dict
-    intent_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
-    quote_hash: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
-    telegram: TelegramDeliveryInput | None = None
 
     @field_validator('name','contact')
     @classmethod
@@ -72,6 +66,22 @@ class OrderInput(BaseModel):
         email=re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',value)
         if not (phone or email): raise ValueError('Телефон или email')
         return value
+
+class ManagerResumeInput(OrderContactInput):
+    name: str = Field(min_length=1,max_length=100)
+    contact: str = Field(min_length=5,max_length=120)
+    consent: Literal[True]
+    payment_method: ManagerPayment
+
+class OrderInput(OrderContactInput):
+    idempotency_key: str = Field(pattern=r'^[a-f0-9]{48,64}$')
+    build_consent: Literal[True]
+    consent_version: Literal[CONSENT_VERSION,SITE_CONSENT_VERSION,CALCULATION_CONSENT_VERSION]
+    payment_method: ManagerPayment | Literal[OVER_SHOP_PAYMENT]
+    snapshot: dict
+    intent_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    quote_hash: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
+    telegram: TelegramDeliveryInput | None = None
 
     @field_validator('snapshot')
     @classmethod
@@ -182,7 +192,7 @@ def resume_signature(organization_id, quote_ref):
 
 
 def resume_token(row):
-    if row.quote_ref and row.organization_id == 1 and row.payment_method == OVER_SHOP_PAYMENT:
+    if row.quote_ref and row.organization_id == 1 and row.consent_version == SAVED_CALCULATION:
         return f'{row.quote_ref}.{resume_signature(row.organization_id, row.quote_ref)}'
     return None
 
@@ -214,8 +224,7 @@ def resumable_order(db, organization_id, token, *, lock=False):
         return None
     query = select(BuildOrder).join(Organization, Organization.id == BuildOrder.organization_id).where(
         BuildOrder.organization_id == organization_id, BuildOrder.quote_ref == quote_ref,
-        BuildOrder.payment_method == OVER_SHOP_PAYMENT,
-        BuildOrder.consent_version.in_((SAVED_CALCULATION, 'quote-v1;' + SITE_CONSENT_VERSION)),
+        BuildOrder.consent_version.in_((SAVED_CALCULATION, MANAGER_ORDER, 'quote-v1;' + SITE_CONSENT_VERSION)),
         Organization.is_active, Organization.mini_app_enabled, Organization.onboarding_required.is_(False),
     )
     return db.scalar(query.with_for_update(of=BuildOrder) if lock else query)
@@ -231,6 +240,12 @@ def order_receipt(row):
         tracking = {**OVER_SHOP_UTM, 'quote_ref': row.quote_ref}
         receipt['checkout_url'] = row.snapshot['checkoutUrl'] + '&' + urlencode(tracking)
     return receipt
+
+def stored_order_contact(organization_id, details):
+    ciphertext = encrypt(json.dumps({'name':details.name,'contact':details.contact},
+                                    ensure_ascii=False).encode(), 'corelab-order-contact-v1')
+    return BuildOrderContact(organization_id=organization_id, ciphertext=ciphertext,
+                             expires_at=int(time.time())+90*86400)
 
 
 def existing_order(db, organization_id, key, *, lock=False):
@@ -278,6 +293,8 @@ def order_router(admin_user,verify_csrf):
                 raise HTTPException(422, 'Некорректная ссылка на сборку OVER')
         elif body.consent_version != CONSENT_VERSION or body.consent is not True or body.name is None or body.contact is None:
             raise HTTPException(422, 'Проверьте контакт и подтверждённое предложение')
+        elif body.snapshot.get('intercityDelivery') and not body.snapshot.get('deliveryCity'):
+            raise HTTPException(422, 'Укажите город доставки')
         for attempt in range(2):
             row = existing_order(db, organization_id, body.idempotency_key, lock=True)
             previous = previous_receipt(row, body, calculation_only)
@@ -288,13 +305,7 @@ def order_router(admin_user,verify_csrf):
                 or row.snapshot.get('intercityDelivery') != body.snapshot.get('intercityDelivery')
             ):
                 raise HTTPException(409, 'Request conflict')
-            contact = None
-            if not site_checkout and not calculation_only:
-                contact = BuildOrderContact(
-                    organization_id=organization_id,
-                    ciphertext=encrypt(json.dumps({'name':body.name,'contact':body.contact},ensure_ascii=False).encode(), 'corelab-order-contact-v1'),
-                    expires_at=int(time.time())+90*86400,
-                )
+            contact = stored_order_contact(organization_id, body) if not site_checkout and not calculation_only else None
             event = 'order.calculation_saved' if calculation_only else 'order.website_handoff' if site_checkout else 'order.created'
             if row is None:
                 row = BuildOrder(organization_id=organization_id, idempotency_key=body.idempotency_key)
@@ -351,13 +362,19 @@ def order_router(admin_user,verify_csrf):
             raise HTTPException(413, 'Request too large')
         try:
             body = json.loads(raw)
-            if not isinstance(body, dict) or set(body) not in ({'token'}, {'token', 'handoff'}, {'token', 'handoff', 'telegram'}):
+            if (not isinstance(body, dict) or 'token' not in body
+                or set(body) - {'token', 'handoff', 'manager', 'telegram'}
+                or 'handoff' not in body and set(body) != {'token'}):
                 raise ValueError()
             telegram = TelegramDeliveryInput.model_validate(body['telegram']) if 'telegram' in body else None
+            manager = ManagerResumeInput.model_validate(body['manager']) if 'manager' in body else None
             handoff = body.get('handoff')
             if 'handoff' in body:
                 handoff = OrderInput.verified_snapshot(handoff)
-                if not re.fullmatch(OVER_SHOP_CONFIG_URL, handoff.get('checkoutUrl', '')):
+                if manager:
+                    if 'checkoutUrl' in handoff or handoff.get('intercityDelivery') and not handoff.get('deliveryCity'):
+                        raise ValueError()
+                elif not re.fullmatch(OVER_SHOP_CONFIG_URL, handoff.get('checkoutUrl', '')):
                     raise ValueError()
         except (ValueError, AttributeError, TypeError):
             raise HTTPException(422, 'Invalid saved calculation request') from None
@@ -366,10 +383,12 @@ def order_router(admin_user,verify_csrf):
             raise HTTPException(404, 'Saved calculation not found')
         if row.website_order_number:
             return {'completed': True, 'id': row.id}
+        if row.consent_version == MANAGER_ORDER:
+            return {**order_receipt(row), 'manager_submitted': True, 'payment_method': row.payment_method}
         if row.consent_version != SAVED_CALCULATION:
             return order_receipt(row)
         if handoff is None:
-            return {'id': row.id, 'snapshot': row.snapshot}
+            return {'id': row.id, 'snapshot': row.snapshot, 'payment_method': row.payment_method}
         saved = row.snapshot
         parts = lambda quote: sorted((str(part['skuOver']), part['quantity']) for part in quote['parts'])
         if (parts(saved) != parts(handoff) or saved['pickupBranch']['code'] != handoff['pickupBranch']['code']
@@ -379,8 +398,18 @@ def order_router(admin_user,verify_csrf):
         if journey.get('startedAt'):
             journey['totalMs'] = max(journey.get('totalMs', 0), int(time.time() * 1000) - journey['startedAt'])
         row.snapshot = {**handoff, **({'journey': journey} if journey else {})}
-        row.consent_version = 'quote-v1;' + SITE_CONSENT_VERSION
-        db.add(AuditLog(organization_id=organization_id, action='order.website_handoff',
+        if manager:
+            contact = stored_order_contact(organization_id, manager)
+            db.add(contact)
+            db.flush()
+            row.contact_id = contact.id
+            row.payment_method = manager.payment_method
+            row.consent_version = MANAGER_ORDER
+        else:
+            row.payment_method = OVER_SHOP_PAYMENT
+            row.consent_version = 'quote-v1;' + SITE_CONSENT_VERSION
+        event = 'order.created' if manager else 'order.website_handoff'
+        db.add(AuditLog(organization_id=organization_id, action=event,
                         object_type='build_order', object_id=str(row.id), details={'resumed': True}))
         queue_telegram_delivery(db, row, telegram)
         db.commit()

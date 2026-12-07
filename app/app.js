@@ -270,13 +270,12 @@ function restoreChat(saved){
     if(state.catalogFallbackReason&&!state.catalogMode)offerCatalogFallback(state.catalogFallbackReason,state.catalogFallbackJob);
     else showBuildReady();
   }else if(['order','calculation'].includes(step)&&state.sessionId&&state.currentBuild?.pickupBranch?.readyDate&&
-    Array.isArray(state.currentBuild.parts)&&Date.parse(state.currentBuild.expiresAt)>Date.now()&&
-    (usesOverShopCheckout(state.currentBuild)||
-     ['В рассрочку','Удалённая оплата Kaspi','Удалённая оплата картой','Рассрочка Kaspi'].includes(state.method))){
+    Array.isArray(state.currentBuild.parts)&&Date.parse(state.currentBuild.expiresAt)>Date.now()){
     // Restore the displayed offer only. Submission still revalidates the server quote.
-    finish(usesOverShopCheckout(state.currentBuild)?null:state.method==='Рассрочка Kaspi'?'В рассрочку':state.method,step==='calculation');
+    if(state.method||step==='calculation')finish(state.method==='Рассрочка Kaspi'?'В рассрочку':state.method,step==='calculation');
+    else askPayment();
   }else if(['deliverycity','delivery'].includes(step)&&isIntercityDelivery(state)&&Date.parse(state.currentBuild?.expiresAt)>Date.now()){
-    if(usesOverShopCheckout(state.currentBuild)){
+    if(usesManagerDelivery()){
       state.step='proposal';
       offerCheckout();
     }else if(step==='delivery'&&state.deliveryCity)showDeliveryContact();else askDeliveryCity();
@@ -831,7 +830,7 @@ async function offerDeliveryDates(requested,currentGeneration=generation,changeR
   const source=state.currentBuild;
   if(isIntercityDelivery(state)){
     const ready=source?.readyDate;
-    const terms=usesOverShopCheckout(source)?overShopDeliveryTerms:'Срок и стоимость доставки уточнит продавец.';
+    const terms=usesManagerDelivery()?managerDeliveryTerms:'Срок и стоимость доставки уточнит продавец.';
     bot(`<p>${ready?`Ориентир готовности к отправке — ${formatDeliveryDate(ready)}. `:''}${terms}</p>`);
     return;
   }
@@ -1157,7 +1156,7 @@ function renderEditorDraft(){
   undo.hidden=!edit.history.length;
   undo.disabled=!canEditDraft(edit);
   const checkout=$('#editor-checkout');
-  checkout.textContent=isIntercityDelivery(edit.source)&&!usesOverShopCheckout(edit.source)?'Согласовать доставку':'Оформить';
+  checkout.textContent=isIntercityDelivery(edit.source)&&!usesManagerDelivery()?'Согласовать доставку':'Оформить';
   checkout.disabled=edit.checking||!edit.approved||!(Date.parse(edit.approved.expiresAt)>Date.now());
 }
 
@@ -1521,7 +1520,7 @@ $('#editor-more').addEventListener('click',()=>void loadEditorChoices(true));
 
 function offerCheckout(current=()=>state.currentBuild){
   if(isIntercityDelivery(state)||isIntercityDelivery(current())){
-    const label=usesOverShopCheckout(current())?'Оформить с доставкой':'Согласовать доставку';
+    const label=usesManagerDelivery()?'Оформить с доставкой':'Согласовать доставку';
     choices('Подходит эта сборка?', [{label,value:'delivery',checkout:true}, {label:'Изменить сборку',value:'edit',silent:true}], value=>{
       if(state.currentBuild!==current()||state.step!=='proposal')return;
       if(value==='delivery')void confirmCurrentBuild();
@@ -1944,7 +1943,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
     ].filter(Boolean).join(' '):null;
     const timing=delivery?`${transferTiming(build,branchName)} ${assemblyTiming(build,true)}`:
       urgentNote??(build.pickupOptions?.length>1?'Срок зависит от филиала. При выборе филиала покажем дату и стоимость.':`${transferTiming(build)} ${assemblyTiming(build)}`);
-    const deliveryTerms=delivery?usesOverShopCheckout(build)?`<p class="note">${overShopDeliveryTerms}</p>`:
+    const deliveryTerms=delivery?usesManagerDelivery()?`<p class="note">${managerDeliveryTerms}</p>`:
       deliveryTermsMarkup(build.deliveryPolicy||intercityAssembly?.delivery):'';
     const noise=result.noiseComparison;
     const noiseNote=noise&&Number.isFinite(noise.previousDba)&&Number.isFinite(noise.selectedDba)
@@ -2290,11 +2289,11 @@ function showProposal() {
   textMode('Обсудить сборку…','Для просмотра следующего этапа напишите «Сборка устраивает». Изменения пока не рассчитываются.');
   refreshBrief();
 }
-function askPayment() {
+function askPayment(fromCalculation=false) {
   if(!state.currentBuild){bot('<p>Не могу перейти к оплате, пока нет рассчитанной и проверенной сборки.</p>');return;}
   if(!demoMode&&!state.currentBuild.pickupBranch){askPickup();return;}
-  if(usesOverShopCheckout(state.currentBuild)){finish(null);return;}
   state.step='payment';
+  $('#order-panel').hidden=true;
   bot(`<p>Сборка согласована. ${transferTiming(state.currentBuild)} ${assemblyTiming(state.currentBuild)}</p>`);
   const full=paymentPricedBuild(state.currentBuild,'Полная оплата');
   const installment=paymentPricedBuild(state.currentBuild,'В рассрочку');
@@ -2302,12 +2301,22 @@ function askPayment() {
     bot(full?`<p>Полная оплата — <strong>${money(full.total)}</strong>. В рассрочку — <strong>${money(installment?.total)}</strong>.</p>`:
       '<p>Для части деталей нет клубной цены. Для этой сборки доступна рассрочка.</p>');
   }
-  choices('Как Вам удобнее оплатить?', [...(full?['Полная оплата']:[]),...(installment?['В рассрочку']:[])], value=>{
+  const methods=[...(full?['Полная оплата']:[]),...(installment?['В рассрочку']:[])];
+  if(!methods.length){
+    bot('<p>Цена оплаты пока недоступна. Обновите расчёт или начните новый подбор.</p>');
+    noInput('');
+    return;
+  }
+  const select=method=>{
+    finish(method,fromCalculation);
+    if(fromCalculation)void startOrder();
+  };
+  choices('Как Вам удобнее оплатить?', methods, value=>{
     state.payment=value;
-    if(value==='В рассрочку') finish(value);
+    if(value==='В рассрочку') select(value);
     else {
       state.step='method';
-      choices('Выберите способ оплаты', ['Удалённая оплата Kaspi','Удалённая оплата картой'], finish);
+      choices('Выберите способ оплаты', ['Удалённая оплата Kaspi','Удалённая оплата картой'], select);
     }
   });
 }
@@ -2377,7 +2386,7 @@ async function confirmCurrentBuild(){
   if(busy||!state.currentBuild)return;
   const original=state.currentBuild;
   const intercity=isIntercityDelivery(state)||isIntercityDelivery(original);
-  if(intercity&&!usesOverShopCheckout(original)){askDeliveryCity();return;}
+  if(intercity&&!usesManagerDelivery()){askDeliveryCity();return;}
   disableMessageActions();
   if(Date.now()>=Date.parse(original.expiresAt||0)){
     state.currentBuild=null;
@@ -2416,7 +2425,7 @@ async function confirmCurrentBuild(){
     state.budget=acceptedBudget;state.partPreferences=acceptedPreferences;
     if(noAiMode&&typeof result.sessionId==='string')state.sessionId=result.sessionId;
     state.currentBuild=result.build;state.buildCriteria=buildCriteriaKey();
-    if(intercity)finish(null);
+    if(intercity)askPayment();
     else askPickup();
   }catch{
     if(currentGeneration===generation){
@@ -2427,14 +2436,13 @@ async function confirmCurrentBuild(){
     if(currentGeneration===generation){busy=false;input.readOnly=false;form.querySelector('button').disabled=false;}
   }
 }
-function usesOverShopCheckout(build){
-  return !demoMode&&isOverShopQuote(build,organizationId);
+function usesManagerDelivery(){
+  return !demoMode&&organizationId===1;
 }
 function finish(method,calculationOnly=false) {
   state.method=method;
   if(demoMode){state.step='finished';bot('<p>Демонстрация завершена. Реальная заявка не отправлена.</p>');noInput();refreshBrief();return;}
   if(!state.currentBuild?.pickupBranch){bot('<p>Сначала выберите филиал получения.</p>');askPickup();return;}
-  const siteCheckout=method===null&&usesOverShopCheckout(state.currentBuild);
   const intercity=isIntercityDelivery(state.currentBuild);
   const priced=paymentPricedBuild(state.currentBuild,method);
   if(!priced){bot('<p>Клубная цена недоступна. Выберите рассрочку или обновите расчёт.</p>');askPayment();return;}
@@ -2444,18 +2452,12 @@ function finish(method,calculationOnly=false) {
   $('#order-download-calculation').disabled=false;$('#order-calculation-only').disabled=false;
   $('#order-calculation-note').hidden=!calculationOnly;
   $('#order-calculation-status').textContent=calculationOnly?calculationSaveNote():'';
-  const orderStart=$('#order-start'),siteNote=$('#order-site-note');
-  const configuration=siteCheckout?overShopConfiguration(priced.parts):null;
-  orderStart.textContent=siteCheckout?'Оформить на сайте OVER':'Оформить заказ';
-  orderStart.disabled=siteCheckout&&!configuration.url;orderStart.removeAttribute('aria-busy');
+  const orderStart=$('#order-start');
+  orderStart.textContent='Оформить заказ';
+  orderStart.disabled=false;
   const orderHandoff=$('#order-handoff-calculation');
-  orderHandoff.hidden=!calculationOnly||siteCheckout&&!configuration?.url;
-  orderHandoff.textContent=orderStart.textContent;
-  orderHandoff.disabled=false;orderHandoff.removeAttribute('aria-busy');
-  siteNote.hidden=!siteCheckout||calculationOnly;
-  siteNote.textContent=!siteCheckout?'':!configuration.url?'Состав этой сборки можно сохранить в PDF.':
-    configuration.remaining.length?'На сайте добавьте отдельно: '+configuration.remaining.join(', ')+'.':
-    intercity?'Город доставки и способ оплаты можно указать на сайте.':'Способ оплаты можно выбрать на сайте.';
+  orderHandoff.hidden=!calculationOnly;
+  orderHandoff.disabled=false;
   $('#order-calculation-pdf').hidden=true;$('#order-pdf-error').hidden=true;
   const shareHost=$('#checkout-share');
   shareHost.innerHTML=shareIcon('Поделиться PDF выбранной сборки');
@@ -2479,14 +2481,14 @@ function finish(method,calculationOnly=false) {
   const terms=$('#order-terms');
   terms.replaceChildren();
   const branch=state.currentBuild.pickupBranch;
-  const club=siteCheckout?clubQuotePricing(priced):null;
+  const club=method===null?clubQuotePricing(priced):null;
   for(const [label,value] of [
     ['Итого',money(priced.total)],
     ...(club&&club.total!==priced.total?[['Клубная цена',money(club.total)]]:[]),
     [intercity?'Филиал сборки':'Получение',branch.name],
-    ...(intercity?[['Город доставки','Укажете на сайте OVER']]:branch.address?[['Адрес',branch.address]]:[]),
+    ...(intercity?[['Город доставки',priced.deliveryCity||'Укажете в заявке']]:branch.address?[['Адрес',branch.address]]:[]),
     [intercity?'Ориентировочная готовность к отправке':'Ориентировочная дата готовности',branch.readyDate.split('-').reverse().join('.')],
-    ...(!siteCheckout?[['Способ оплаты',method]]:[])
+    ...(method?[['Способ оплаты',method]]:[])
   ]){
     const row=document.createElement('div');
     const term=document.createElement('dt');
@@ -2497,12 +2499,11 @@ function finish(method,calculationOnly=false) {
     terms.append(row);
   }
   const identity=paymentQuoteIdentity(state.currentBuild,method);
-  const key=JSON.stringify(siteCheckout?[method,identity,branch.code,...(intercity?['delivery']:[])]:[method,identity]);
+  const key=JSON.stringify([method,identity,branch.code,intercity]);
   if(state.orderQuoteKey!==key||!state.orderRequestId){
     state.orderQuoteKey=key;state.orderRequestId=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
   }
-  if(!restoringChat&&!siteCheckout&&!calculationOnly)bot(`<p>Способ оплаты: <strong>${escapeHTML(method)}</strong>. Выберите: оформить заказ или пока оставить только расчёт.</p>`);
-  noInput(siteCheckout?'':'Контакты вводятся только в форме заявки.');
+  noInput('');
   clearOrderContact();$('#order-name').value='';$('#order-error').textContent='';$('#order-site-error').textContent='';$('#order-panel').hidden=false;
   refreshBrief();saveChat();
 }
@@ -2600,60 +2601,62 @@ async function orderTelegramDelivery(){
 }
 async function sendOrder(event){
   event?.preventDefault();
-  const fromCalculation=state.step==='calculation';
-  const siteCheckout=state.method===null&&usesOverShopCheckout(state.currentBuild);
-  if(busy||!(state.step==='order'||fromCalculation&&siteCheckout)||!state.currentBuild?.pickupBranch)return;
-  const button=$(siteCheckout?(fromCalculation?'#order-handoff-calculation':'#order-start'):'#order-confirm');
-  const error=$(siteCheckout?'#order-site-error':'#order-error');
-  if(siteCheckout?(button.disabled||button.hidden):$('#order-form').hidden)return;
-  let contactDetails;
-  if(!siteCheckout){
-    const name=$('#order-name').value.trim(),contact=$('#order-contact').value.trim();
-    if(!name||!contact){
-      error.textContent='Укажите имя и телефон или email для менеджера.';
-      if(!name)editOrderName();else showManualOrderContact();
-      return;
-    }
-    contactDetails={name,contact,consent:true};
+  if(busy||state.step!=='order'||!state.method||!state.currentBuild?.pickupBranch||$('#order-form').hidden)return;
+  const button=$('#order-confirm'),error=$('#order-error');
+  const name=$('#order-name').value.trim(),contact=$('#order-contact').value.trim();
+  if(!name||!contact){
+    error.textContent='Укажите имя и телефон или email для менеджера.';
+    if(!name)editOrderName();else showManualOrderContact();
+    return;
   }
+  const intercity=isIntercityDelivery(state.currentBuild),destination=$('#order-delivery-city');
+  const deliveryCity=intercity?destination.value.trim():null;
+  if(intercity&&!deliveryCity){
+    error.textContent='Укажите город или населённый пункт доставки.';
+    destination.focus();
+    return;
+  }
+  const contactDetails={name,contact,consent:true,...(deliveryCity?{deliveryCity}:{})};
   const currentGeneration=generation,buttonText=button.textContent;
   busy=true;button.disabled=true;error.textContent='';
-  if(siteCheckout){
-    $('#order-calculation-only').disabled=true;
-    button.textContent='Сохраняем заявку…';
-    button.setAttribute('aria-busy','true');
-  }
+  button.textContent='Сохраняем заявку…';
+  button.setAttribute('aria-busy','true');
   try{
     const telegram=await orderTelegramDelivery();
     if(currentGeneration!==generation)return;
-    const resumed=fromCalculation&&Boolean(savedCalculationRequest());
-    const request=resumed?{action:'resume_checkout',resumeToken:state.resumeToken,confirmation:state.resumeConfirmation}:{
-      sessionId:state.sessionId,requestId:state.orderRequestId,...contactDetails,buildConsent:true,
-      consentVersion:siteCheckout?'order-site-v1':'order-contact-v1',paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),
+    const resumed=Boolean(savedCalculationRequest());
+    const request={
+      ...(resumed?{action:'resume_checkout',resumeToken:state.resumeToken,confirmation:state.resumeConfirmation}:
+        {sessionId:state.sessionId,requestId:state.orderRequestId}),
+      ...contactDetails,buildConsent:true,consentVersion:'order-contact-v1',paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),
       journey:journeyData()
     };
     const response=await fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...request,...telegram})});
     const result=await response.json();if(currentGeneration!==generation)return;
-    if(resumed&&response.ok&&result.completed){
+    if(resumed&&response.ok&&(result.completed||result.checkout_url)){
       $('#order-panel').hidden=true;state.step='finished';
-      bot('<p>Заказ по этому расчёту уже оформлен на сайте OVER.</p>');noInput('');return;
+      bot(`<p>${result.completed?'Заказ по этому расчёту уже оформлен на сайте OVER.':'По этому расчёту уже был переход на сайт OVER.'}</p>`);
+      noInput('');return;
     }
     if(resumed&&response.ok&&result.build&&typeof result.confirmation==='string'){
       state.currentBuild=result.build;state.resumeConfirmation=result.confirmation;
-      finish(null,true);
-      $('#order-calculation-status').textContent='Проверили сборку. Проверьте актуальные цену и дату, затем подтвердите переход на сайт.';
-      $('#order-title').focus();
+      finish(state.method);
+      busy=false;
+      await startOrder(contactDetails);
+      if(currentGeneration===generation)error.textContent='Проверьте актуальные цену и срок, затем подтвердите заявку.';
       return;
     }
     if(resumed&&!response.ok){
       error.textContent=response.status===404?'Сохранённый расчёт недоступен.':
         result.error==='saved_parts_unavailable'?'Эту комплектацию сейчас нельзя собрать. Чтобы подобрать замену, начните новый расчёт.':
-        result.error==='site_checkout_unavailable'?'Эту сборку пока нельзя передать на сайт.':
+        result.error==='invalid_contact'?'Укажите корректное имя и телефон или email.':
+        result.error==='invalid_delivery_city'?'Проверьте название города или населённого пункта.':
+        result.error==='payment_price_unavailable'?'Клубная цена недоступна. Откройте расчёт заново и выберите способ оплаты.':
         'Не удалось проверить условия. Попробуйте ещё раз.';
       return;
     }
     if(!response.ok||!Number.isSafeInteger(result.id)){
-      error.textContent=result.error==='quote_changed'?'Цена, наличие или срок изменились. Обновите расчёт и подтвердите условия заново.':result.error==='payment_price_unavailable'?'Клубная цена недоступна. Обновите расчёт или выберите рассрочку.':result.error==='invalid_contact'?'Укажите корректный телефон или email.':result.error==='site_checkout_unavailable'?'Состав пока нельзя передать на сайт. Сохраните PDF расчёта или обновите предложение.':result.error==='confirmed_quote_required'?'Сеанс предложения истёк. Обновите расчёт перед оформлением.':'Не удалось сохранить заявку. Повторите отправку — дубликат не создастся.';
+      error.textContent=result.error==='quote_changed'?'Цена, наличие или срок изменились. Обновите расчёт и подтвердите условия заново.':result.error==='payment_price_unavailable'?'Клубная цена недоступна. Обновите расчёт или выберите рассрочку.':result.error==='invalid_contact'?'Укажите корректное имя и телефон или email.':result.error==='delivery_confirmation_required'?'Проверьте название города или населённого пункта.':result.error==='confirmed_quote_required'?'Сеанс предложения истёк. Обновите расчёт перед оформлением.':'Не удалось сохранить заявку. Повторите отправку — дубликат не создастся.';
       if(['quote_changed','confirmed_quote_required','payment_price_unavailable'].includes(result.error)){
         $('#order-panel').hidden=true;clearOrderContact();state.step='proposal';state.currentBuild=null;
         bot('<p>Перед отправкой заявки нужно обновить предложение.</p>');textMode('Обновить расчёт…','Напишите «Обновить расчёт».');
@@ -2662,22 +2665,16 @@ async function sendOrder(event){
     }
     state.orderId=result.id;state.orderTotal=paymentPricedBuild(state.currentBuild,state.method)?.total;state.step='finished';$('#order-panel').hidden=true;$('#order-name').value='';clearOrderContact();
     state.orderStatus=result.status;
-    const checkoutUrl=siteCheckout?confirmedOverShopUrl(result.checkout_url):null;
-    state.orderSiteUrl=checkoutUrl?.href??null;
+    state.orderSiteUrl=null;
+    try{localStorage.removeItem(savedCalculationKey());}catch{}
     const download=showOrderReceipt();
     refreshBrief();saveChat();
-    if(checkoutUrl&&result.status!=='cancelled'){
-      try{localStorage.removeItem(savedCalculationKey());}catch{}
-      try{openOverShop(checkoutUrl);}catch{/* The receipt keeps a button for another attempt. */}
-    }else if(!siteCheckout&&download)await download();
+    if(download)await download();
   }catch{if(currentGeneration===generation)error.textContent='Не удалось получить подтверждение. Повторите отправку — дубликат не создастся.';}
   finally{
     if(currentGeneration===generation){
       busy=false;button.disabled=false;
-      if(siteCheckout){
-        button.textContent=buttonText;button.removeAttribute('aria-busy');
-        $('#order-calculation-only').disabled=false;
-      }
+      button.textContent=buttonText;button.removeAttribute('aria-busy');
     }
   }
 }
@@ -2777,7 +2774,7 @@ async function downloadClientPdf(preview,active=()=>true){
   $('#order-pdf-error').hidden=true;
   try{
     const request=savedCalculationRequest()||{sessionId:state.sessionId,requestId:state.orderRequestId,preview,paymentMethod:state.method,
-      ...(state.method===null&&usesOverShopCheckout(state.currentBuild)?{scope:'selected'}:{}),
+      scope:'selected',
       caseSelections:state.caseSelections,variantQuoteDate:state.variantQuoteDate};
     await downloadPdfFile(request,'pc-configuration-proposal.pdf',active);
     return true;
@@ -2791,6 +2788,7 @@ async function downloadClientPdf(preview,active=()=>true){
 }
 function clearOrderContact(){
   orderContactVersion++;
+  $('#order-delivery-city').value='';$('#order-delivery-city').required=false;
   $('#order-contact').value='';$('#order-contact').required=true;
   $('#order-contact-entry').hidden=false;$('#order-telegram-contact').hidden=true;
   $('#order-share-phone').disabled=false;$('#order-share-phone').hidden=false;
@@ -2804,25 +2802,31 @@ function showManualOrderContact(){
   $('#order-contact-entry').hidden=false;$('#order-contact').required=true;
   $('#order-manual-contact').hidden=true;$('#order-contact').focus();
 }
-async function startOrder(){
+async function startOrder(draft={}){
   if(busy||!['order','calculation'].includes(state.step)||!$('#order-form').hidden)return;
-  const siteCheckout=state.method===null&&usesOverShopCheckout(state.currentBuild);
-  if(siteCheckout)return sendOrder();
+  if(!state.method){askPayment(state.step==='calculation');return;}
   if(state.step==='calculation')finish(state.method);
   const version=orderContactVersion;
   const telegram=telegramLaunch?(window.Telegram?.WebApp||await telegramReady):null;
   if(version!==orderContactVersion||busy||state.step!=='order'||!$('#order-form').hidden)return;
   const profile=telegram?.initData?telegram.initDataUnsafe?.user:null;
   const name=$('#order-name');
+  if(draft.name)name.value=draft.name;
   if(!name.value.trim()&&profile){
     name.value=[profile.first_name,profile.last_name].map(value=>typeof value==='string'?value.trim():'').filter(Boolean).join(' ').slice(0,100);
   }
   const hasName=Boolean(name.value.trim());
   $('#order-name-preview').textContent=name.value;
   $('#order-name-summary').hidden=!hasName;$('#order-name-entry').hidden=hasName;
-  const canShare=Boolean(telegram?.initData&&telegram.isVersionAtLeast?.('6.9')&&typeof telegram.requestContact==='function');
+  const canShare=!draft.contact&&Boolean(telegram?.initData&&telegram.isVersionAtLeast?.('6.9')&&typeof telegram.requestContact==='function');
+  if(draft.contact)$('#order-contact').value=draft.contact;
   $('#order-telegram-contact').hidden=!canShare;$('#order-manual-contact').hidden=!canShare;
   $('#order-contact-entry').hidden=canShare;$('#order-contact').required=!canShare;
+  const intercity=isIntercityDelivery(state.currentBuild);
+  $('#order-delivery-city-entry').hidden=!intercity;
+  const destination=$('#order-delivery-city');
+  destination.required=intercity;
+  if(intercity)destination.value=draft.deliveryCity||state.currentBuild.deliveryCity||'';
   $('#order-form').hidden=false;$('#order-actions').hidden=true;
   $('#order-calculation-note').hidden=true;$('#order-pdf-error').hidden=true;
   (hasName?(canShare?$('#order-share-phone'):$('#order-contact')):name).focus();
@@ -2859,7 +2863,6 @@ function calculationSaveNote(){
 }
 async function keepCalculationOnly(){
   if(busy||state.step!=='order'||!state.currentBuild?.pickupBranch)return;
-  const siteCheckout=state.method===null&&usesOverShopCheckout(state.currentBuild);
   const button=$('#order-calculation-only'),progress=$('#order-calculation-status'),note=$('#order-calculation-note');
   const error=$($('#order-form').hidden?'#order-site-error':'#order-error');
   const currentGeneration=generation;
@@ -2890,7 +2893,7 @@ async function keepCalculationOnly(){
   }finally{
     if(currentGeneration===generation){busy=false;button.disabled=false;}
   }
-  if(currentGeneration===generation&&!siteCheckout&&state.step==='calculation')return downloadCalculationPdf();
+  if(currentGeneration===generation&&state.step==='calculation')return downloadCalculationPdf();
 }
 async function downloadCalculationPdf(){
   const complete=state.step==='calculation';
@@ -2913,7 +2916,7 @@ async function downloadCalculationPdf(){
       return;
     }
     const request=savedCalculationRequest()||{sessionId:state.sessionId,requestId:state.orderRequestId,paymentMethod:state.method,
-      ...(state.method===null&&usesOverShopCheckout(state.currentBuild)?{scope:'selected'}:{}),
+      scope:'selected',
       caseSelections:state.caseSelections,variantQuoteDate:state.variantQuoteDate};
     const {url}=await requestPdfLink(request);
     if(version!==orderContactVersion||!$('#order-form').hidden)return;
@@ -2934,6 +2937,7 @@ $('#order-download-calculation').addEventListener('click',()=>void downloadCalcu
 $('#order-new-calculation').addEventListener('click',()=>{if(state.step==='calculation')reset(true);});
 $('#order-back-to-calculation').addEventListener('click',()=>{
   if(busy||$('#order-form').hidden)return;
+  if(savedCalculationRequest()){finish(state.method,true);return;}
   return keepCalculationOnly();
 });
 $('#order-edit-name').addEventListener('click',editOrderName);
@@ -3086,7 +3090,7 @@ async function openTelegramOffer(params,savedChat){
     const clean=new URL(window.location.href);
     for(const key of ['offer','action','variant','caseSku'])clean.searchParams.delete(key);
     history.replaceState(null,'',clean.href);
-    if(action==='choose'&&(!isIntercityDelivery(data.build)||usesOverShopCheckout(state.currentBuild)))await confirmCurrentBuild();
+    if(action==='choose'&&(!isIntercityDelivery(data.build)||usesManagerDelivery()))await confirmCurrentBuild();
     else if(action==='edit')openBuildEditor();
   }catch{bot('<p>Предложение недоступно. Проверьте, что открыли его в том же аккаунте Telegram и срок расчёта ещё действует.</p>');}
 }
@@ -3106,9 +3110,13 @@ async function openSavedCalculation(token,{explicit=false}={}){
     if(!response.ok)throw Error('saved_calculation_unavailable');
     const result=await response.json();
     if(currentGeneration!==generation)return;
-    if(result.completed){
+    if(result.completed||result.manager_submitted){
       try{localStorage.removeItem(savedCalculationKey());}catch{}
-      bot('<p>Заказ по этому расчёту уже оформлен на сайте OVER.</p>');return;
+      if(result.completed){bot('<p>Заказ по этому расчёту уже оформлен на сайте OVER.</p>');return;}
+      state.method=result.payment_method;
+      state.orderId=result.id;state.orderStatus=result.status;
+      state.step='finished';state.resumeToken=token;
+      showOrderReceipt();refreshBrief();return;
     }
     const checkoutUrl=confirmedOverShopUrl(result.checkout_url);
     if(checkoutUrl){
@@ -3124,7 +3132,7 @@ async function openSavedCalculation(token,{explicit=false}={}){
       globalThis.history.replaceState(null,'',clean.href);
     }
     state.currentBuild=result.build;
-    finish(null,true);
+    finish(result.paymentMethod||null,true);
     $('#order-calculation-status').textContent='Расчёт сохранён. Перед оформлением проверим цену, наличие и срок.';
   }catch{
     if(currentGeneration===generation&&explicit)
@@ -3192,7 +3200,7 @@ if(demoMode&&new URLSearchParams(window.location.search).get('preview')==='teleg
   reset();
   const launch=new URLSearchParams(window.location.search);
   const fromLink=new URLSearchParams((window.location.hash||'').slice(1)).get('resume');
-  let recent=savedChat?.state?.step==='calculation'?savedChat.state.resumeToken:null;
+  let recent=['calculation','order','payment','method'].includes(savedChat?.state?.step)?savedChat.state.resumeToken:null;
   if(!savedChat)try{recent=localStorage.getItem(savedCalculationKey());}catch{}
   if(!demoMode&&savedTokenPattern.test(fromLink||''))void openSavedCalculation(fromLink,{explicit:true});
   else if(launch.has('offer'))void openTelegramOffer(launch,savedChat);

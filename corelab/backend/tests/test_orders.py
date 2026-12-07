@@ -284,6 +284,38 @@ def test_telegram_pdf_for_calculation_and_checkout_survives_retries(api, monkeyp
         assert all(item.payload is None and item.due_at is None for item in db.scalars(select(BuildOrderTelegramDelivery)))
 
 
+def test_calculation_link_creates_one_manager_request_with_encrypted_contacts(api):
+    client, factory = api
+    route = '/api/v1/internal/orders'
+    p = payload()
+    manager = {key: p.pop(key) for key in ('name', 'contact', 'consent')}
+    manager['payment_method'] = p['payment_method']
+    p['consent_version'] = 'calculation-only-v1'
+    p['quote_hash'] = 'c'*64
+    p['snapshot']['intercityDelivery'] = True
+    saved = client.post(route, **signed(p))
+    assert saved.status_code == 200, saved.text
+    oid, token = saved.json()['id'], saved.json()['resume_token']
+    handoff = {**p['snapshot'], 'deliveryCity': 'Шымкент'}
+    data = {'token': token, 'handoff': handoff, 'manager': manager}
+    first = client.post(route+'/resume', **signed(data))
+    assert first.status_code == 200, first.text
+    assert first.json() == {'id': oid, 'status': 'new'}
+    repeated = client.post(route+'/resume', **signed(data))
+    assert repeated.json()['manager_submitted'] is True
+    assert 'checkout_url' not in repeated.json()
+    assert client.post(route+'/resume?organization_id=2', **signed({'token': token}, org=2)).status_code == 404
+    orders = client.get('/api/v1/admin/orders?status=new&assignment=free', headers={'X-Test-Role':'admin'}).json()['items']
+    assert [(order['id'],order['city']) for order in orders] == [(oid,'Шымкент')]
+    with factory() as db:
+        row = db.get(BuildOrder, oid)
+        assert row.snapshot['deliveryCity'] == 'Шымкент'
+        assert row.payment_method == manager['payment_method']
+        assert row.consent_version == 'quote-v1;order-contact-v1'
+        assert manager['contact'] not in json.dumps(row.snapshot)
+        assert db.scalar(select(func.count()).select_from(BuildOrderContact)) == 1
+        assert db.scalar(select(func.count()).select_from(BuildOrder)) == 1
+
 def test_urgent_flag_is_visible_in_saved_order(api):
     client, _ = api
     data = payload()
