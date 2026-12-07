@@ -87,6 +87,44 @@ test('installment prices for multiple identical modules use integer minor units,
  assert.equal(priced.total,30000.15);
 });
 
+for(const [category,quantity] of [['Жесткие диски 3.5" (для ПК)',2],['Твердотельные диски (SSD)',3]]){
+ test(`saved calculations retain manual validation for ${quantity} units of ${category}`,async t=>{
+  const previous=process.env.SESSION_SECRET;
+  process.env.SESSION_SECRET='test-only';
+  t.after(()=>{if(previous===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=previous;});
+  const {build,body,chatService}=setup();
+  build.manualEdit=true;
+  build.parts[0]={...build.parts[0],category,quantity};
+  let snapshot,handoff;
+  const options={organizationId:1,chatService,
+   revalidate:async(request,reference)=>{
+    assert.equal(reference.manualEdit,true);
+    assert.deepEqual(request.proposalParts,[{skuOver:'sku',quantity}]);
+    return {status:200,payload:{build}};
+   },
+   post:async(path,_organization,data)=>{
+    if(path.endsWith('/receipt'))return {status:404};
+    if(path.endsWith('/resume')){
+     if(!data.handoff)return {status:200,payload:{snapshot}};
+     handoff=data.handoff;
+    }else snapshot=data.snapshot;
+    return {status:200,payload:{id:12}};
+   }};
+  const quote=quoteIdentity(build);
+  const calculation={sessionId:body.sessionId,requestId:body.requestId,buildConsent:true,
+   action:'calculation_only',paymentMethod:null,quote};
+  assert.equal((await submitOrder(calculation,options)).status,200);
+  assert.equal(snapshot.manualEdit,true);
+  const resume={...body,quote,action:'resume_checkout',resumeToken:'a'.repeat(32)+'.'+'b'.repeat(32)};
+  assert.equal((await resumeOrder(resume,options)).status,200);
+  assert.equal(handoff.parts[0].quantity,quantity);
+  delete snapshot.manualEdit;
+  handoff=null;
+  assert.equal((await resumeOrder(resume,options)).status,200);
+  assert.equal(handoff.parts[0].quantity,quantity);
+ });
+}
+
 test('confirmed urgent checkout persists its flag and invalidates a changed date',async()=>{
  const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';
  try{

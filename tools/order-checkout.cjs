@@ -26,6 +26,7 @@ function checkoutRequest(original,saved,deliveryCity){
 function orderSnapshot(build,original,verified,deliveryCity){
  const {city,purpose,tasks,budget,total,pickupBranch,rulesVersion,calendarVersion,createdAt}=build;
  return {city,purpose,tasks,budget,total,urgent:original.urgent===true||build.urgent===true,parts:orderParts(build),pickupBranch,rulesVersion,calendarVersion,createdAt,expiresAt:original.expiresAt,calculatedAt:original.calculatedAt||original.createdAt,
+   ...(build.manualEdit===true?{manualEdit:true}:{}),
    ...(original.memoryTradeoff?{memoryTradeoff:original.memoryTradeoff}:{}),
    ...(build.budgetPayment?{budgetPayment:build.budgetPayment}:{}),
    ...(isIntercityDelivery(build)?{intercityDelivery:true,deliveryTerms:managerDeliveryTerms,
@@ -43,6 +44,14 @@ function journeyTiming(data,receivedAt,now){
 }
 const resumeTokenPattern=/^[a-f0-9]{32}\.[a-f0-9]{32}$/;
 const unavailableSavedQuote={status:409,payload:{error:'saved_parts_unavailable'}};
+function savedQuoteReference(snapshot){
+ // Earlier saved calculations did not persist manualEdit. Only the editor could confirm these storage quantities.
+ if(snapshot.manualEdit!==undefined)return snapshot;
+ const multipleHdds=snapshot.parts.some(part=>part.category==='Жесткие диски 3.5" (для ПК)'&&part.quantity>1);
+ const ssdCount=snapshot.parts.filter(part=>part.category==='Твердотельные диски (SSD)')
+  .reduce((total,part)=>total+part.quantity,0);
+ return multipleHdds||ssdCount>2?{...snapshot,manualEdit:true}:snapshot;
+}
 function customerSnapshot(snapshot){
  const {resumeContext,journey,tasks,checkoutUrl,...build}=snapshot;
  return {...build,paymentPricing:'p1'};
@@ -82,7 +91,7 @@ async function resumeOrder(body,{organizationId,revalidate,post=internalPost,now
  const deliveryCity=intercity?normalizeDeliveryCity(body.deliveryCity):null;
  if(intercity&&!deliveryCity)return {status:400,payload:{error:'invalid_delivery_city'}};
  const context=snapshot.resumeContext||{profile:{budget:snapshot.budget},localCheckout:true};
- const result=await revalidate(checkoutRequest(snapshot,context,deliveryCity),snapshot,true);
+ const result=await revalidate(checkoutRequest(snapshot,context,deliveryCity),savedQuoteReference(snapshot),true);
  if(result.status>=500)return {status:503,payload:{error:'order_store_unavailable'}};
  const verified=result.payload?.build;
  if(result.status!==200||!verified||!Number.isFinite(Date.parse(verified.expiresAt))||Date.parse(verified.expiresAt)<=now()||
