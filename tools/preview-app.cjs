@@ -539,7 +539,7 @@ const server=http.createServer(async (req,res)=>{
             });
           });
         }};
-      const output=await (['resume_view','resume_checkout'].includes(body?.action)?resumeOrder:submitOrder)(body,options);
+      const output=await (['resume_view','resume_checkout','resume_legacy'].includes(body?.action)?resumeOrder:submitOrder)(body,options);
       json(output.status,output.payload);
     }catch{json(503,{error:'order_store_unavailable'});}
     return;

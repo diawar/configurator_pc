@@ -11,7 +11,7 @@ from uuid import uuid4
 from .data_encryption import decrypt, encrypt
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import case, select
+from sqlalchemy import and_, case, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from .config import get_settings
@@ -19,7 +19,7 @@ from .calculation_tracking import AUTOMATIC_CALCULATION, BUILD_STATUSES, automat
 from .db import get_db
 from .dialogue_views import _authenticated
 from .mini_integration import public_url
-from .models import BuildOrder, BuildOrderContact, MiniAppIntegration, Organization, AuditLog, User
+from .models import BuildOrder, BuildOrderContact, BuildOrderTelegramDelivery, MiniAppIntegration, Organization, AuditLog, User
 from .order_telegram import TelegramDeliveryInput, queue_telegram_delivery
 
 PAYMENTS = ('В рассрочку','Рассрочка Kaspi', 'Удалённая оплата Kaspi', 'Удалённая оплата картой')
@@ -27,6 +27,7 @@ ManagerPayment = Literal['В рассрочку','Рассрочка Kaspi','У�
 CONSENT_VERSION = 'order-contact-v1'
 SITE_CONSENT_VERSION = 'order-site-v1'
 MANAGER_ORDER = 'quote-v1;' + CONSENT_VERSION
+WEBSITE_HANDOFF = 'quote-v1;' + SITE_CONSENT_VERSION
 OVER_SHOP_PAYMENT = 'Оплата на сайте OVER'
 RESUME_TOKEN = r'^[a-f0-9]{32}\.[a-f0-9]{32}$'
 OVER_SHOP_CONFIG_URL = r'https://over-shop\.kz/konfigurator/\?b=[a-z_]+-[1-9]\d*(?:\.[a-z_]+-[1-9]\d*)*'
@@ -197,7 +198,8 @@ def resume_signature(organization_id, quote_ref):
 
 
 def resume_token(row):
-    if row.quote_ref and row.organization_id == 1 and row.consent_version == SAVED_CALCULATION:
+    legacy_manager = row.consent_version == MANAGER_ORDER and row.snapshot.get('previousWebsiteHandoff') is True
+    if row.quote_ref and row.organization_id == 1 and (row.consent_version in (SAVED_CALCULATION, WEBSITE_HANDOFF) or legacy_manager):
         return f'{row.quote_ref}.{resume_signature(row.organization_id, row.quote_ref)}'
     return None
 
@@ -229,7 +231,7 @@ def resumable_order(db, organization_id, token, *, lock=False):
         return None
     query = select(BuildOrder).join(Organization, Organization.id == BuildOrder.organization_id).where(
         BuildOrder.organization_id == organization_id, BuildOrder.quote_ref == quote_ref,
-        BuildOrder.consent_version.in_((SAVED_CALCULATION, MANAGER_ORDER, 'quote-v1;' + SITE_CONSENT_VERSION)),
+        BuildOrder.consent_version.in_((SAVED_CALCULATION, MANAGER_ORDER, WEBSITE_HANDOFF)),
         Organization.is_active, Organization.mini_app_enabled, Organization.onboarding_required.is_(False),
     )
     return db.scalar(query.with_for_update(of=BuildOrder) if lock else query)
@@ -415,7 +417,8 @@ def order_router(admin_user,verify_csrf):
             return {'completed': True, 'id': row.id}
         if row.consent_version == MANAGER_ORDER:
             return {**order_receipt(row), 'manager_submitted': True, 'payment_method': row.payment_method}
-        if row.consent_version != SAVED_CALCULATION:
+        legacy = row.consent_version == WEBSITE_HANDOFF
+        if legacy and handoff is not None and manager is None:
             return order_receipt(row)
         if handoff is None:
             return {'id': row.id, 'snapshot': row.snapshot, 'payment_method': row.payment_method}
@@ -428,7 +431,8 @@ def order_router(admin_user,verify_csrf):
         if journey.get('startedAt'):
             journey['totalMs'] = max(journey.get('totalMs', 0), int(time.time() * 1000) - journey['startedAt'])
         tracking = order_progress(saved.get('tracking'), calculation_only=False)
-        row.snapshot = {**handoff, **({'journey': journey} if journey else {}), **tracking}
+        row.snapshot = {**handoff, **({'journey': journey} if journey else {}), **tracking,
+                        **({'previousWebsiteHandoff': True} if legacy else {})}
         if manager:
             contact = stored_order_contact(organization_id, manager)
             db.add(contact)
@@ -442,9 +446,30 @@ def order_router(admin_user,verify_csrf):
         event = 'order.created' if manager else 'order.website_handoff'
         db.add(AuditLog(organization_id=organization_id, action=event,
                         object_type='build_order', object_id=str(row.id), details={'resumed': True}))
-        queue_telegram_delivery(db, row, telegram)
+        previous_pdf = legacy and db.scalar(select(BuildOrderTelegramDelivery.id).where(
+            BuildOrderTelegramDelivery.order_id == row.id, BuildOrderTelegramDelivery.kind == 'order'))
+        if not previous_pdf:
+            queue_telegram_delivery(db, row, telegram)
         db.commit()
         return order_receipt(row)
+
+    @router.post('/api/v1/internal/orders/legacy-resume')
+    async def legacy_resume(request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
+        raw=await request.body()
+        _authenticated(request,organization_id,raw)
+        if len(raw)>500: raise HTTPException(413,'Request too large')
+        try:
+            value=json.loads(raw)
+            key=value['idempotency_key']
+            if not isinstance(key,str) or not re.fullmatch(r'[a-f0-9]{64}',key):
+                raise ValueError()
+        except (ValueError,TypeError,KeyError):
+            raise HTTPException(422,'Invalid receipt') from None
+        row=existing_order(db,organization_id,key)
+        legacy = row and (row.consent_version == WEBSITE_HANDOFF or row.snapshot.get('previousWebsiteHandoff') is True)
+        if not legacy or row.status=='cancelled' or not (token := resume_token(row)):
+            raise HTTPException(404,'Saved calculation not found')
+        return {'resume_token':token}
 
     @router.post('/api/v1/internal/orders/over-shop-confirmation')
     async def website_order(request: Request, db: Session = Depends(get_db)):
@@ -468,8 +493,9 @@ def order_router(admin_user,verify_csrf):
         except ValueError:
             raise HTTPException(422, 'Invalid website order') from None
         row = db.scalar(select(BuildOrder).where(
-            BuildOrder.organization_id == 1, BuildOrder.payment_method == OVER_SHOP_PAYMENT,
-            BuildOrder.quote_ref == body.quote_ref, BuildOrder.consent_version == 'quote-v1;' + SITE_CONSENT_VERSION,
+            BuildOrder.organization_id == 1, BuildOrder.quote_ref == body.quote_ref,
+            or_(BuildOrder.consent_version == WEBSITE_HANDOFF,
+                and_(BuildOrder.consent_version == MANAGER_ORDER, BuildOrder.snapshot['previousWebsiteHandoff'].as_boolean().is_(True))),
         ).with_for_update())
         if row is None:
             raise HTTPException(404, 'Quote handoff not found')
@@ -577,7 +603,7 @@ def order_router(admin_user,verify_csrf):
         verify_csrf(request)
         row=db.scalar(select(BuildOrder).where(BuildOrder.id==order_id,BuildOrder.organization_id==user.organization_id).with_for_update())
         if row is None: raise HTTPException(404,'Заявка не найдена')
-        if row.consent_version in (SAVED_CALCULATION,AUTOMATIC_CALCULATION) or row.payment_method == OVER_SHOP_PAYMENT:
+        if row.consent_version in (SAVED_CALCULATION,AUTOMATIC_CALCULATION) or row.payment_method == OVER_SHOP_PAYMENT or row.website_order_number:
             raise HTTPException(409, 'Статус обновляется автоматически')
         if row.status=='in_progress' and row.assigned_user_id not in (None,user.id):
             if not (body.status=='new' and user.role in ('chief_admin','platform_admin')):

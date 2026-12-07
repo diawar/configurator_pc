@@ -63,6 +63,12 @@ function managerContact(body){
  return {name,contact,consent:true};
 }
 async function resumeOrder(body,{organizationId,revalidate,post=internalPost,now=Date.now}){
+ if(body.action==='resume_legacy'){
+  if(organizationId!==1||!/^[a-f0-9]{48}$/.test(body.sessionId||'')||!/^[a-f0-9]{48}$/.test(body.requestId||''))
+   return {status:404,payload:{error:'saved_quote_not_found'}};
+  return post('/api/v1/internal/orders/legacy-resume',organizationId,
+   {idempotency_key:orderKey(organizationId,body,process.env.SESSION_SECRET)});
+ }
  const token=body.resumeToken;
  if(organizationId!==1||typeof token!=='string'||!resumeTokenPattern.test(token))return {status:404,payload:{error:'saved_quote_not_found'}};
  const saved=await post('/api/v1/internal/orders/resume',organizationId,{token});
@@ -114,7 +120,7 @@ async function submitOrder(body,{organizationId,chatService,revalidate,post=inte
     ['name','contact','consent'].some(field=>Object.hasOwn(body,field))))
   return {status:400,payload:{error:'invalid_order'}};
  if(!calculationOnly&&body.paymentMethod===null)
-  return {status:409,payload:{error:'manager_checkout_required'}};
+  return {status:409,payload:{error:'manager_checkout_required',message:'Откройте Mini App заново, чтобы оформить заявку через менеджера.'}};
  const manager=calculationOnly?null:managerContact(body);
  if(!calculationOnly&&!manager)return {status:400,payload:{error:'invalid_contact'}};
  const saved=chatService.recordedCheckout?.(body.sessionId);

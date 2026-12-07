@@ -792,6 +792,38 @@ test('calculation-only finishes the OVER flow and restores the PDF and restart a
   assert.deepEqual(redirects,[]);
 });
 
+test('a historical site receipt restores its calculation in the Mini App',async()=>{
+  const token='a'.repeat(32)+'.'+'b'.repeat(32);
+  const requestId='b'.repeat(48);
+  const requests=[];
+  const build={paymentPricing:'p1',total:180000,expiresAt:'2026-12-09T00:00:00Z',
+    pickupBranch:{code:'OVER_PAV',name:'OVER PAV',readyDate:'2026-12-09'},
+    parts:[{skuOver:'123',category:'Корпуса',name:'Корпус',quantity:1,price:180000}]};
+  const p=prototype({search:'',fetcher:async(url,options)=>{
+    if(!url.startsWith('api/orders'))return {ok:true,json:async()=>({})};
+    const body=JSON.parse(options.body);requests.push(body);
+    return {ok:true,json:async()=>body.action==='resume_legacy'?{resume_token:token}:{id:12,build,paymentMethod:null}};
+  }});
+  await p.run('statusPromise');
+  p.run(`window.location.assign=()=>{throw Error('Unexpected site redirect')};
+    Object.assign(state,{step:'finished',method:null,orderStatus:'new',orderId:12,sessionId:'a'.repeat(48),
+      orderRequestId:'${requestId}',orderSiteUrl:'https://over-shop.kz/konfigurator/?b=case-123'});
+    showOrderReceipt();`);
+  const card=p.elements.get('#messages').lastElementChild.lastElementChild;
+  assert.equal(card.children[0].textContent,'Продолжить оформление');
+  await card.children[0].events.click();
+  assert.deepEqual(requests.map(body=>body.action),['resume_legacy','resume_view']);
+  assert.equal(requests[0].requestId,requestId);
+  assert.equal(requests[1].resumeToken,token);
+  assert.equal(p.run('state.step'),'calculation');
+  assert.equal(p.elements.get('#order-start').textContent,'Оформить заказ');
+  await p.run('startOrder()');
+  assert.equal(p.run('state.step'),'payment');
+  p.choose('В рассрочку');
+  await new Promise(setImmediate);
+  assert.equal(p.elements.get('#order-form').hidden,false);
+});
+
 test('opening a saved calculation in a new session shows an updated price before sending a manager request',async()=>{
   const token='b'.repeat(32)+'.'+'c'.repeat(32);
   const previous={paymentPricing:'p1',total:100,expiresAt:'2020-01-01',parts:[

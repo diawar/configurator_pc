@@ -190,6 +190,37 @@ def test_saved_quote_is_promoted_once_and_confirmed_by_the_website(api, monkeypa
         assert db.scalar(select(func.count()).select_from(AuditLog).where(AuditLog.action=='order.website_order_placed')) == 1
 
 
+def test_website_handoff_resumes_as_the_same_manager_request(api, monkeypatch):
+    client, factory = api
+    secret = 'over-order-webhook-test-secret-32-bytes'
+    monkeypatch.setattr(get_settings(), 'over_shop_webhook_secret', SecretStr(secret))
+    route = '/api/v1/internal/orders'
+    original = payload()
+    manager = {key: original[key] for key in ('name', 'contact', 'consent', 'payment_method')}
+    handoff = {key:value for key,value in original.items() if key not in ('name','contact','consent')}
+    handoff.update(payment_method='Оплата на сайте OVER', consent_version='order-site-v1',
+                   snapshot={**original['snapshot'],'checkoutUrl':'https://over-shop.kz/konfigurator/?b=cpu-73210'})
+    created = client.post(route, **signed(handoff)).json()
+    oid = created['id']
+    key = {'idempotency_key':original['idempotency_key']}
+    assert client.post(route+'/legacy-resume?organization_id=2', **signed(key,org=2)).status_code == 404
+    access = client.post(route+'/legacy-resume', **signed(key))
+    assert access.status_code == 200, access.text
+    token = access.json()['resume_token']
+    quote = client.post(route+'/resume', **signed({'token':token})).json()
+    assert quote['id'] == oid and 'snapshot' in quote and 'checkout_url' not in quote
+    request = {'token':token,'handoff':original['snapshot'],'manager':manager}
+    promoted = client.post(route+'/resume', **signed(request))
+    assert promoted.json() == {'id':oid,'status':'new'}
+    assert client.post(route+'/resume', **signed(request)).json()['manager_submitted'] is True
+    assert client.post(route+'/legacy-resume', **signed(key)).json()['resume_token'] == token
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrder)) == 1
+        assert db.scalar(select(func.count()).select_from(BuildOrderContact)) == 1
+    note = {'quote_ref':token.split('.')[0],'order_number':'OVER-42'}
+    assert client.post(route+'/over-shop-confirmation', **website_signature(note,secret)).status_code == 200
+    assert client.post(route+'/resume', **signed(request)).json() == {'completed':True,'id':oid}
+
 def test_calculation_pdf_contains_durable_token_and_reopen_keeps_the_same_order(api, monkeypatch):
     from io import BytesIO
     from pypdf import PdfReader

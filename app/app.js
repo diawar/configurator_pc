@@ -2531,23 +2531,9 @@ function finish(method,calculationOnly=false) {
   clearOrderContact();$('#order-name').value='';$('#order-error').textContent='';$('#order-site-error').textContent='';$('#order-panel').hidden=false;
   refreshBrief();saveChat();
 }
-function confirmedOverShopUrl(value){
-  const url=publicDeliveryUrl(value);
-  if(url?.origin==='https://over-shop.kz'&&url.pathname==='/konfigurator/'&&
-     /^\?b=[a-z_]+-[1-9]\d*(?:\.[a-z_]+-[1-9]\d*)*(?:&utm_source=over_miniapp&utm_medium=referral&utm_campaign=pc_configurator&quote_ref=[a-f0-9]{32})?$/.test(url.search)&&!url.hash)return url;
-  return null;
-}
-function openOverShop(url){
-  const telegram=telegramLaunch?window.Telegram?.WebApp:null;
-  if(typeof telegram?.openLink==='function'){
-    try{telegram.openLink(url.href);return;}catch{}
-  }
-  window.location.assign(url.href);
-}
 function showOrderReceipt(){
   const cancelled=state.orderStatus==='cancelled';
   const siteOrder=state.method===null;
-  const checkoutUrl=confirmedOverShopUrl(state.orderSiteUrl);
   const title=cancelled?'Заявка отменена.':siteOrder?'Заявка сохранена':'Ваша заявка принята.';
   const total=state.orderTotal??state.currentBuild?.total;
   const date=state.currentBuild?.pickupBranch?.readyDate||state.currentBuild?.readyDate;
@@ -2558,29 +2544,46 @@ function showOrderReceipt(){
   ].filter(Boolean);
   const card=document.createElement('section');
   card.className='order-receipt';
-  const receiptNote=siteOrder?(checkoutUrl?'Завершите оформление и выберите способ оплаты на сайте OVER.':
-    'Заявка сохранена. Ссылка на конфигуратор пока недоступна.'):'В рабочее время с вами свяжется наш менеджер и согласует способ оплаты и варианты получения заказа.';
+  const receiptNote=siteOrder?'Расчёт можно открыть заново и оформить через менеджера.':
+    'В рабочее время с вами свяжется наш менеджер и согласует способ оплаты и варианты получения заказа.';
   card.innerHTML=`<h3>${title}</h3><p class="order-receipt-number">Заявка №${escapeHTML(state.orderId)}</p>${cancelled?'':'<p>'+receiptNote+'</p>'}${terms.length?'<dl>'+terms.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')+'</dl>':''}`;
   bot('',true).append(card);
   noInput('');
   if(cancelled)return null;
-  if(checkoutUrl){
-    const shop=editorButton('Продолжить на сайте OVER',()=>openOverShop(checkoutUrl));
-    shop.className='choice choice-checkout order-receipt-site';
-    card.append(shop);
-    messageActions.add(shop);
-  }
-
   const pdf=document.createElement('button');
   pdf.type='button';pdf.className='primary order-receipt-download';
   pdf.textContent='Скачать PDF заявки';
   const status=document.createElement('p');
   status.className='order-receipt-pdf-status';status.setAttribute('role','status');
-  card.append(pdf,status);
-  messageActions.add(pdf);
   const receiptGeneration=generation;
   const active=()=>receiptGeneration===generation&&!pdf.disabled;
   const request=savedCalculationRequest()||{sessionId:state.sessionId,requestId:state.orderRequestId,preview:false,...calculationReference()};
+  if(siteOrder){
+    const reopen=editorButton('Продолжить оформление',async()=>{
+      if(reopen.disabled||receiptGeneration!==generation)return;
+      reopen.disabled=true;
+      status.textContent='Открываем расчёт…';
+      try{
+        let token=request.resumeToken;
+        if(!token){
+          const response=await fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({action:'resume_legacy',...request})});
+          if(!response.ok)throw Error('saved_calculation_unavailable');
+          token=(await response.json()).resume_token;
+        }
+        if(receiptGeneration!==generation)return;
+        if(!savedTokenPattern.test(token||''))throw Error('saved_calculation_unavailable');
+        status.textContent='';
+        await openSavedCalculation(token,{explicit:true});
+      }catch{if(receiptGeneration===generation)status.textContent='Не удалось открыть расчёт. Попробуйте ещё раз.';}
+      finally{if(receiptGeneration===generation)reopen.disabled=false;}
+    });
+    reopen.className='choice choice-checkout order-receipt-site';
+    card.append(reopen);
+    messageActions.add(reopen);
+  }
+  card.append(pdf,status);
+  messageActions.add(pdf);
   const fileName=`pc-configuration-${state.orderId}.pdf`;
   let loading=false,downloadLink=null;
   const download=async()=>{
@@ -2689,7 +2692,6 @@ async function sendOrder(event){
     }
     state.orderId=result.id;state.orderTotal=paymentPricedBuild(state.currentBuild,state.method)?.total;state.step='finished';$('#order-panel').hidden=true;$('#order-name').value='';clearOrderContact();
     state.orderStatus=result.status;
-    state.orderSiteUrl=null;
     try{localStorage.removeItem(savedCalculationKey());}catch{}
     const download=showOrderReceipt();
     refreshBrief();saveChat();
@@ -3142,12 +3144,6 @@ async function openSavedCalculation(token,{explicit=false}={}){
       state.method=result.payment_method;
       state.orderId=result.id;state.orderStatus=result.status;
       state.step='finished';state.resumeToken=token;
-      showOrderReceipt();refreshBrief();return;
-    }
-    const checkoutUrl=confirmedOverShopUrl(result.checkout_url);
-    if(checkoutUrl){
-      state.method=null;state.orderId=result.id;state.orderStatus=result.status;
-      state.orderSiteUrl=checkoutUrl.href;state.step='finished';state.resumeToken=token;
       showOrderReceipt();refreshBrief();return;
     }
     if(typeof result.build?.pickupBranch?.readyDate!=='string'||!Array.isArray(result.build.parts))throw Error('missing_calculation');
