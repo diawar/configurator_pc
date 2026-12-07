@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from fastapi.responses import JSONResponse
 
 from .ai_research import decrypt_key, openai_request
+from .app_brand import APP_NAME
 from .config import get_settings
 from .db import get_db
 from .kimi import active_provider, request as kimi_request
@@ -83,7 +84,7 @@ def _provider(db, organization_id):
         raise HTTPException(404, "Organization not found")
     row = active_provider(db, organization_id)
     if row is None:
-        raise HTTPException(409, "API-ключ ИИ не задан в настройках pc_configurator")
+        raise HTTPException(409, f"API-ключ ИИ не задан в настройках {APP_NAME}")
     return row
 
 

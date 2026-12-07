@@ -51,24 +51,29 @@ const stages = ['Знакомство', 'Ваши задачи', 'Пожелан
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const organizationId = (()=>{const value=Number(new URLSearchParams(window.location.search).get('organization_id')||1);return Number.isSafeInteger(value)&&value>0?value:1;})();
 const apiUrl = path => `${path}?organization_id=${organizationId}`;
-const appName='pc_configurator';
+const appName='Over AI Конфигуратор ПК';
 const savedTokenPattern=/^[a-f0-9]{32}\.[a-f0-9]{32}$/;
 let organizationName = 'Магазин';
 let welcomeHeadline = ['Ваши задачи.', 'Ваш характер.', 'Ваш компьютер.'];
 function welcomeHeading(){return welcomeHeadline.map((line,index)=>index===2?`<em>${escapeHTML(line)}</em>`:escapeHTML(line)).join('<br>');}
+function showBrandName(name){
+  document.documentElement.classList.toggle('app-name-branding',name===appName);
+  document.querySelectorAll('.brand-name').forEach(node=>{node.textContent=name;});
+}
 async function loadBranding(){
   const signal=AbortSignal.timeout(6000);
   try{
     const response=await fetch(apiUrl('api/branding'), {cache:'no-store',signal});
     if(!response.ok)throw new Error('branding_unavailable');
     const branding=await response.json();
-    organizationName=branding.short_name?.trim()||branding.name?.trim()||'Магазин';
+    const name=branding.short_name?.trim()||branding.name?.trim()||'Магазин';
+    organizationName=name==='pc_configurator'?appName:name;
     if(Array.isArray(branding.welcome_headline)&&branding.welcome_headline.length===3&&branding.welcome_headline.every(line=>typeof line==='string'&&line.trim())) welcomeHeadline=branding.welcome_headline;
-    document.title=`${appName} — подбор компьютера`;
+    document.title=appName;
     const color=/^#[0-9a-fA-F]{6}$/.test(branding.primary_color)?branding.primary_color:'#ff416c';
     if(globalThis.corelabTheme)globalThis.corelabTheme.apply(color);
     else document.documentElement.style.setProperty('--accent',color);
-    document.querySelectorAll('.brand-name').forEach(node=>{node.textContent=organizationName;});
+    showBrandName(organizationName);
     document.querySelectorAll('.assistant-name').forEach(node=>{node.textContent=organizationName;});
     const logo=branding.logo_url?apiUrl('api/branding/logo'):null;
     if(logo){
@@ -85,7 +90,7 @@ async function loadBranding(){
     $('.brand').setAttribute('aria-label',`${organizationName} — главная`);
   }catch{
     document.documentElement.classList.toggle('logo-loading',false);
-    document.querySelectorAll('.brand-name').forEach(node=>{node.textContent=appName;});
+    showBrandName(appName);
   }finally{
     brandingReady=true;
     const heading=$('#welcome-heading');
@@ -97,12 +102,33 @@ async function loadBranding(){
 
 const isIntercityDelivery=value=>value?.intercityDelivery===true||Boolean(value?.deliveryCity);
 
+const overWarehouseAddresses={
+  PAV:'г. Павлодар, ул. Желтоксан, 7 (бывшая Володарского)',
+  ALP:'г. Алматы, проспект Абылай хана, 7 (вход со стороны ул. Тузова)',
+  AS:'г. Астана, проспект Республики, 72 (со стороны Республики)'
+};
+function overWarehouseAddress(code){
+  return overWarehouseAddresses[code?.toUpperCase().replace(/^OVER[_ -]+/,'')]||'';
+}
+function pickupAddress(branch){
+  const address=branch?.address?.trim();
+  return address||(organizationId===1?overWarehouseAddress(branch?.code):'');
+}
+function restoreWarehouseLabels(value){
+  if(organizationId!==1)return value;
+  const formerLabel=/\bOVER[ _-]+(PAV|ALP|AS|Павлодар|Алматы|Астана)(?![\p{L}\p{N}_])/giu;
+  const cities={павлодар:'PAV',алматы:'ALP',астана:'AS'};
+  return value
+    .replace(/(<strong>)OVER[ _-]+(?:PAV|ALP|AS|Павлодар|Алматы|Астана)<\/strong>, (.+?)\. Готовность:/giu,'$1$2</strong>. Готовность:')
+    .replace(/\bOVER[ _-]+(?:PAV|ALP|AS|Павлодар|Алматы|Астана) · ([^<>]+?) · готовность/giu,'$1 · готовность')
+    .replace(formerLabel,(_,label)=>overWarehouseAddress(cities[label.toLowerCase()]||label));
+}
 function refreshBrief() {
 
   const stage = {welcome:0,intake:1,need:1,city:1,intercity:1,purpose:1,tasks:1,resolution:2,budget:2,cpu:2,proposal:3,deliverycity:4,delivery:4,pickup:4,payment:4,method:4,order:4,calculation:4,finished:4}[state.step];
   $('#progress').innerHTML = stages.map((label,index) => `<div class="step ${index===stage?'active':index<stage?'done':''}" ${index===stage?'aria-current="step"':''}><b>${index<stage?icon('check'):String(index+1).padStart(2,'0')}</b>${label}</div>`).join('');
   const delivery=isIntercityDelivery(state);
-  const entries = [[delivery?'Город сборки':'Город',state.city],['Город доставки',state.deliveryCity],['Задачи',state.purpose],['Разрешение',state.partPreferences?.gamingResolution],['Бюджет',state.budget ? money(state.budget) : ''],['Процессор',state.cpu],['Платформа',state.partPreferences?.platformPreference],['Видеокарта от',state.graphicsPreference],[delivery?'Филиал сборки':'Получение',state.currentBuild?.pickupBranch?.name],['Адрес',delivery?null:state.currentBuild?.pickupBranch?.address],['Оплата',state.method]];
+  const entries = [[delivery?'Город сборки':'Город',state.city],['Город доставки',state.deliveryCity],['Задачи',state.purpose],['Разрешение',state.partPreferences?.gamingResolution],['Бюджет',state.budget ? money(state.budget) : ''],['Процессор',state.cpu],['Платформа',state.partPreferences?.platformPreference],['Видеокарта от',state.graphicsPreference],[delivery?'Филиал сборки':'Получение',pickupAddress(state.currentBuild?.pickupBranch)],['Оплата',state.method]];
   $('#brief').innerHTML = entries.filter(([,value])=>value).map(([label,value])=>`<div><dt>${label}</dt><dd>${escapeHTML(value)}</dd></div>`).join('');
   saveChat();
 }
@@ -193,7 +219,7 @@ function readChat(){
 }
 // Stored markup is untrusted: keep formatting only, never scripts, attributes or controls.
 function restoredMarkup(html){
-  html=String(html);
+  html=restoreWarehouseLabels(String(html));
   if(html.includes('class="proposal"'))html=html
     .replace(/<fieldset class="case-switch">[\s\S]*?<\/fieldset>/g,'')
     .replace(/<button\b([^>]*\bdata-offer="\d+"[^>]*)>([\s\S]*?)<\/button>/g,(_,attributes,label)=>
@@ -264,7 +290,7 @@ function restoreChat(saved){
     }
   }
   activeChoice=null;messages.replaceChildren();
-  for(const row of transcript){if(row.role==='user')user(row.text);else bot(restoredMarkup(row.html));}
+  for(const row of transcript){if(row.role==='user')user(restoreWarehouseLabels(row.text));else bot(restoredMarkup(row.html));}
   const hasOrderReceipt=state.step==='finished'&&Number.isSafeInteger(state.orderId)&&state.orderId>0&&
     (savedCalculationRequest()||/^[a-f0-9]{48}$/.test(state.sessionId)&&/^[a-f0-9]{48}$/.test(state.orderRequestId));
   if(!hasOrderReceipt&&!state.pendingBuild?.request?.customerQueue&&Date.now()-saved.savedAt>=3600000){
@@ -737,10 +763,11 @@ function readinessBenefits(offers,index){
       if(!groups.has(other))groups.set(other,[]);
       groups.get(other).push(i+1);
     });
-    if(!groups.size)continue;
+    const address=pickupAddress(branch);
+    if(!groups.size||branch&&!address)continue;
     const format=d=>d.split('-').reverse().join('.');
     const comparisons=[...groups].map(([d,ids])=>(ids.length===1?'вариант ':'варианты ')+ids.join(' и ')+' — '+format(d));
-    points.push('Ориентировочная готовность'+(branch?' ('+branch.name+')':'')+' — '+format(own)+'. '+comparisons.join(', ').replace(/^в/, 'В')+'.');
+    points.push('Ориентировочная готовность'+(address?' ('+address+')':'')+' — '+format(own)+'. '+comparisons.join(', ').replace(/^в/, 'В')+'.');
   }
   return points;
 }
@@ -828,11 +855,11 @@ function assemblyTiming(build,intercity=false){
   }
   return intercity?`Сборка — до ${workingDays(days)} после поступления деталей.`:`На сборку потребуется до ${workingDays(days)}.`;
 }
-function transferTiming(build,branchName){
+function transferTiming(build,intercity=false){
   const days=build.maxTransferBusinessDays;
-  if(days===0)return branchName?'Все комплектующие есть в филиале.':'Комплектующие в наличии.';
+  if(days===0)return intercity?'Все комплектующие есть в филиале.':'Комплектующие в наличии.';
   if(!Number.isInteger(days))return '';
-  const label=branchName?`Перемещение комплектующих в ${escapeHTML(branchName)}`:'Доставка комплектующих';
+  const label=intercity?'Перемещение комплектующих':'Доставка комплектующих';
   return `${label} — до ${workingDays(days)}.`;
 }
 const deliveryDateMarkup=(date,label='Ориентир готовности')=>date
@@ -1937,8 +1964,8 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
     const renderOffer=build=>{
     const city=build.city;
     const delivery=isIntercityDelivery(state);
-    const branchName=build.pickupBranch?.name||city;
-    const shipping=delivery?`<p class="note">Филиал сборки — ${escapeHTML(branchName)}.${state.deliveryCity?` Город доставки — <strong>${escapeHTML(state.deliveryCity)}</strong>.`:''}</p>`:'';
+    const address=pickupAddress(build.pickupBranch);
+    const shipping=delivery&&(address||state.deliveryCity)?`<p class="note">${address?`Филиал сборки — ${escapeHTML(address)}. `:''}${state.deliveryCity?` Город доставки — <strong>${escapeHTML(state.deliveryCity)}</strong>.`:''}</p>`:'';
     const hasBonusPrice=part=>Number.isFinite(part.bonusPrice)&&part.bonusPrice>0;
     const clubPricing=clubQuotePricing(build);
     const bonusTotal=clubPricing?.total??null;
@@ -1956,13 +1983,15 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
     const advantages=offerBenefits(offers,active,readiness,offers.length===originals.length&&offers.every((offer,i)=>offer===originals[i]));
     const usbWarnings=Array.isArray(build.warnings)?build.warnings.filter(value=>typeof value==='string'&&!(build.minimumEstimate&&build.overBudget&&value.startsWith('Для минимального подходящего варианта не хватает '))).map(value=>`<p class="budget-alert">${escapeHTML(value)}</p>`).join(''):'';
     const urgent=build.urgency;
+    const urgentBranch=build.pickupOptions?.find(branch=>branch.code===urgent?.branchCode);
+    const urgentAddress=pickupAddress(urgentBranch||build.pickupBranch||{code:urgent?.branchCode});
     const urgentNote=urgent&&build.readyDate?[
-      urgent.branchName&&!delivery?`Выдача в ${escapeHTML(urgent.branchName)}.`:'',
+      urgentAddress&&!delivery?`Выдача: ${escapeHTML(urgentAddress)}.`:'',
       urgent.mode==='local'?(build.sameDayAssembly?'Все детали есть в филиале.':'Все детали есть в городе.'):
         `Нужно привезти: ${(urgent.transfers||[]).map(part=>escapeHTML(part.name)+(part.quantity>1?` × ${part.quantity}`:'')).join(', ')}.`,
       build.assemblyBusinessDays===0||build.sameDayAssembly===true?assemblyTiming(build):''
     ].filter(Boolean).join(' '):null;
-    const timing=delivery?`${transferTiming(build,branchName)} ${assemblyTiming(build,true)}`:
+    const timing=delivery?`${transferTiming(build,true)} ${assemblyTiming(build,true)}`:
       urgentNote??(build.pickupOptions?.length>1?'Срок зависит от филиала. При выборе филиала покажем дату и стоимость.':`${transferTiming(build)} ${assemblyTiming(build)}`);
     const deliveryTerms=delivery?usesManagerDelivery()?`<p class="note">${managerDeliveryTerms}</p>`:
       deliveryTermsMarkup(build.deliveryPolicy||intercityAssembly?.delivery):'';
@@ -2112,9 +2141,7 @@ function intercityContact(city,build){
   if(whatsapp){
     const message=['Здравствуйте! Подскажите, пожалуйста, срок и стоимость доставки системного блока.',`Город доставки — ${city}.`];
     if(build){
-      const assemblyCity=build.pickupBranch?.city||build.city;
-      const branch=build.pickupBranch?.name;
-      const assembly=branch&&assemblyCity&&branch!==assemblyCity?`${branch} (${assemblyCity})`:branch||assemblyCity;
+      const assembly=pickupAddress(build.pickupBranch);
       message.push(`Расчёт — ${money(build.total)}.`);
       if(assembly)message.push(`Филиал сборки — ${assembly}.`);
       const readyDate=build.readyDate||build.pickupBranch?.readyDate;
@@ -2352,7 +2379,7 @@ function askPickup() {
   trackCalculationStep('pickup');
   choices('Где Вам удобно получить компьютер?', options.map(branch=>({
     value:branch.code,
-    label:`${branch.name}${branch.address?` · ${branch.address}`:''} · готовность ${branch.readyDate.split('-').reverse().join('.')} · ${money(branch.total)}`,
+    label:`${pickupAddress(branch)||'Адрес уточняется'} · готовность ${branch.readyDate.split('-').reverse().join('.')} · ${money(branch.total)}`,
   })), code=>{void selectPickup(code);});
 }
 async function selectPickup(code) {
@@ -2383,7 +2410,7 @@ async function selectPickup(code) {
     if(noAiMode&&typeof result.sessionId==='string')state.sessionId=result.sessionId;
     state.currentBuild=build;
     const branch=build.pickupBranch;
-    bot(`<p>Получение: <strong>${escapeHTML(branch.name)}</strong>${branch.address?`, ${escapeHTML(branch.address)}`:''}. Готовность: ${branch.readyDate.split('-').reverse().join('.')}. Стоимость: ${money(build.total)}.</p>`);
+    bot(`<p>Получение: <strong>${escapeHTML(pickupAddress(branch)||'Адрес уточняется')}</strong>. Готовность: ${branch.readyDate.split('-').reverse().join('.')}. Стоимость: ${money(build.total)}.</p>`);
     const quoted=original.pickupOptions.find(b=>b.code===code);
     if(build.total!==original.total||!quoted||quoted.readyDate!==branch.readyDate||quoted.total!==build.total){
       choices('Подтверждаете стоимость и срок для этого филиала?', ['Подтвердить','Выбрать другой филиал'], value=>{
@@ -2509,8 +2536,8 @@ function finish(method,calculationOnly=false) {
   for(const [label,value] of [
     ['Итого',money(priced.total)],
     ...(club&&club.total!==priced.total?[['Клубная цена',money(club.total)]]:[]),
-    [intercity?'Филиал сборки':'Получение',branch.name],
-    ...(intercity?[['Город доставки',priced.deliveryCity||'Укажете в заявке']]:branch.address?[['Адрес',branch.address]]:[]),
+    [intercity?'Филиал сборки':'Получение',pickupAddress(branch)||'Адрес уточняется'],
+    ...(intercity?[['Город доставки',priced.deliveryCity||'Укажете в заявке']]:[]),
     [intercity?'Ориентировочная готовность к отправке':'Ориентировочная дата готовности',branch.readyDate.split('-').reverse().join('.')],
     ...(method?[['Способ оплаты',method]]:[])
   ]){
@@ -2584,7 +2611,7 @@ function showOrderReceipt(){
   }
   card.append(pdf,status);
   messageActions.add(pdf);
-  const fileName=`pc-configuration-${state.orderId}.pdf`;
+  const fileName=`${appName} — заявка ${state.orderId}.pdf`;
   let loading=false,downloadLink=null;
   const download=async()=>{
     if(loading||!active())return;
@@ -2802,7 +2829,7 @@ async function downloadClientPdf(preview,active=()=>true){
     const request=savedCalculationRequest()||{sessionId:state.sessionId,requestId:state.orderRequestId,preview,paymentMethod:state.method,
       scope:'selected',
       caseSelections:state.caseSelections,variantQuoteDate:state.variantQuoteDate};
-    await downloadPdfFile(request,'pc-configuration-proposal.pdf',active);
+    await downloadPdfFile(request,`${appName} — расчёт.pdf`,active);
     return true;
   }catch{
     if(!active())return false;

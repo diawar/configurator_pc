@@ -18,6 +18,7 @@ from .catalog_views import ProductAttributeInput, _source_id, _stored_attribute_
 from .ai_research import _approved_retailer
 from .config import get_settings
 from .db import get_db
+from .app_brand import APP_NAME
 from .models import Attribute, AuditLog, Category, Product, ProductAttribute, PropertyRule
 from .property_engine import RuleDefinition, condition_value, normalize, alternative_values_satisfy, unpack
 from .memory_profiles import fill
@@ -232,7 +233,7 @@ def render_xls_rows(rows, instructions=None):
     book = xlwt.Workbook(encoding='utf-8')
     info = book.add_sheet('Инструкция')
     instructions = instructions if instructions is not None else [
-        'Заполнение отсутствующих обязательных характеристик pc_configurator',
+        f'Заполнение отсутствующих обязательных характеристик {APP_NAME}',
         'Одна строка — одно свойство товара. Сохраните файл в формате XLS (Excel 97–2003).',
         'Заполните только «Новое значение», «Ссылка на источник» и при необходимости «Примечание».',
         'Не меняйте ID, SKU, артикул, код свойства, служебные столбцы, названия листов и заголовки.',

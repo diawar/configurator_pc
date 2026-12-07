@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 from .ai_research import _approved_retailer
 from .db import get_db
 from .config import get_settings
+from .app_brand import APP_NAME
 from .models import (Attribute, AuditLog, CatalogSource, Category, Product,
                      CategoryAttribute, ProductAttribute, ProductSourceLink,
                      PropertyRule, SupplierOffer, ValidationReason, product_categories)
@@ -113,7 +114,7 @@ def _canonical_hash(value):
 def _bulk_attribute_plan(db, body, *, lock_products=False):
     source_id = _source_id(db)
     if source_id is None:
-        raise HTTPException(409, "Каталог pc_configurator ещё не загружен")
+        raise HTTPException(409, f"Каталог {APP_NAME} ещё не загружен")
     query = select(Product).where(Product.id.in_(body.product_ids), Product.source_id == source_id).order_by(Product.id)
     if lock_products:
         query = query.with_for_update()
@@ -657,7 +658,7 @@ def catalog_router(admin_dependency, csrf_dependency, *, read_dependency=None):
                 "attributes": _attributes(db, [product_id])[product_id],
                 "available_attributes": _available_attributes(db, product),
                 "validation_reasons": reasons,
-                "offers": [{"source": source_name, "sku": offer.sku,
+                "offers": [{"source": APP_NAME if source_name == "pc_configurator" else source_name, "sku": offer.sku,
                             "price": str(offer.price) if offer.price is not None else None,
                             **({"price_bonus": str(offer.price_bonus)} if offer.price_bonus and offer.price_bonus > 0 else {}),
                             "currency": offer.currency, "is_current": offer.is_current}

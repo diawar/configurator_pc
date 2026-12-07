@@ -1,5 +1,7 @@
 'use strict';
 
+const appName='Over AI Конфигуратор ПК';
+
 async function replyToStart(message, alias, call, {publicUrl,organizationId=1}={}) {
   if (message?.chat?.type !== 'private' || !Number.isSafeInteger(message.chat.id)) return;
   const command = /^\/start(?:@([a-z0-9_]+))?(?:\s|$)/i.exec(message.text || '');
@@ -9,7 +11,7 @@ async function replyToStart(message, alias, call, {publicUrl,organizationId=1}={
     const url=new URL(publicUrl);
     url.searchParams.set('organization_id',String(organizationId));
     url.searchParams.set('bot',alias);
-    menu={type:'web_app',text:'Открыть pc_configurator',web_app:{url:url.href}};
+    menu={type:'web_app',text:`Открыть ${appName}`,web_app:{url:url.href}};
   }else{
     const chatMenu=await call('getChatMenuButton',{chat_id:message.chat.id});
     menu=chatMenu?.type==='default'?await call('getChatMenuButton',{}):chatMenu;
@@ -17,8 +19,8 @@ async function replyToStart(message, alias, call, {publicUrl,organizationId=1}={
   if (menu?.type !== 'web_app' || !menu.web_app?.url?.startsWith('https://')) throw Error('launch_button_unavailable');
   await call('sendMessage', {
     chat_id: message.chat.id,
-    text: 'Откройте pc_configurator, чтобы подобрать ПК.',
-    reply_markup: {inline_keyboard: [[{text: menu.text, web_app: {url: menu.web_app.url}}]]},
+    text: `Откройте ${appName}, чтобы подобрать ПК.`,
+    reply_markup: {inline_keyboard: [[{text: menu.text.replace(/\bpc_configurator\b/g,appName), web_app: {url: menu.web_app.url}}]]},
   });
 }
 

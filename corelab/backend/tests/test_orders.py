@@ -1,5 +1,5 @@
 import hashlib,hmac,json,os,time
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 import pytest
@@ -245,6 +245,7 @@ def test_calculation_pdf_contains_durable_token_and_reopen_keeps_the_same_order(
         del calculation[key]
     calculation.update(payment_method='Оплата на сайте OVER', consent_version='calculation-only-v1', quote_hash='d'*64)
     started_at = int(time.time() * 1000) - 86400000
+    calculation['snapshot']['pickupBranch'].update(code='OVER_ALP', name='OVER ALP')
     calculation['snapshot']['journey'] = {'startedAt': started_at, 'firstOfferMs': 12000, 'totalMs': 21000}
     first = client.post(route, **signed(calculation))
     assert first.status_code == 200, first.text
@@ -258,7 +259,15 @@ def test_calculation_pdf_contains_durable_token_and_reopen_keeps_the_same_order(
     reader = PdfReader(BytesIO(pdf.content))
     urls = [a.get_object()['/A']['/URI'] for page in reader.pages for a in page.get('/Annots', [])]
     assert urls and all(url == 'https://mini.example/mini-app/#resume='+token for url in urls)
-    assert 'Ссылка для оформления в pc_configurator' in reader.pages[0].extract_text()
+    name = 'Over AI Конфигуратор ПК'
+    page_text = reader.pages[0].extract_text()
+    assert page_text.count(name) >= 3
+    assert f'Ссылка для оформления в {name}' in page_text
+    assert 'Адрес получения: г. Алматы, проспект Абылай хана, 7' in page_text
+    assert 'OVER ALP' not in page_text
+    assert reader.metadata.author == name
+    assert reader.metadata.title.startswith(name)
+    assert unquote(pdf.headers['Content-Disposition']).endswith(f"filename*=UTF-8''{name} - {oid}.pdf")
     assert client.get(f'{details}/{oid}', headers=admin).json()['snapshot']['journey']['firstOfferMs'] == 12000
 
     fresh = {**calculation['snapshot'], 'checkoutUrl':'https://over-shop.kz/konfigurator/?b=cpu-73210'}

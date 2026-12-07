@@ -6,7 +6,7 @@ import json
 import re
 import time
 from typing import Literal
-from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.parse import quote, urlencode, urlsplit, urlunsplit
 from uuid import uuid4
 from .data_encryption import decrypt, encrypt
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import and_, case, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from .app_brand import APP_NAME
 from .config import get_settings
 from .calculation_tracking import AUTOMATIC_CALCULATION, BUILD_STATUSES, automatic_status, order_progress, record_calculation
 from .db import get_db
@@ -515,10 +516,12 @@ def order_router(admin_user,verify_csrf):
 
     def pdf_response(row,org,*,customer=None,configured_url=None):
         from .order_pdf import render_order_pdf
+        filename = quote(f'{APP_NAME} - {row.id}.pdf')
         return Response(render_order_pdf(row,org,customer=customer,resume_link=resume_url(row,configured_url),
                                          calculation_only=getattr(row, 'consent_version', None) == SAVED_CALCULATION),
                         media_type='application/pdf',headers={
-            'Content-Disposition':f'attachment; filename="pc-configurator-order-{row.id}-configuration.pdf"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
+            'Content-Disposition': f"""attachment; filename="configuration-{row.id}.pdf"; filename*=UTF-8''{filename}""",
+            'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
 
     @router.post('/api/v1/internal/orders/preview-pdf')
     async def preview_pdf(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):

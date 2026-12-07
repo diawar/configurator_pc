@@ -214,6 +214,7 @@ header > div { min-width: 0; }
 .mobile-brand { display: inline-flex; align-items: center; gap: 6px; width: auto; max-width: 100%; min-height: 32px; vertical-align: middle; letter-spacing: 0; }
 .mobile-brand .brand-logo { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 6px; }
 .mobile-brand .brand-name { line-height: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-name-branding .mobile-brand .brand-name { font-size: 14px; line-height: 1.15; white-space: normal; }
 @media (max-width: 360px) {
   #conversation { padding-right: 16px; padding-left: 16px; }
   .message h1 { font-size: 33px; }

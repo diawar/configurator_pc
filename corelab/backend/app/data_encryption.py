@@ -7,6 +7,7 @@ from cryptography.fernet import Fernet, InvalidToken
 from fastapi import HTTPException
 from sqlalchemy import select
 
+from .app_brand import APP_NAME
 from .config import Settings, get_settings
 
 PREFIX = "v2:"
@@ -15,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 def _cipher(secret: str, purpose: str) -> Fernet:
     if not secret or secret == Settings.model_fields["session_secret"].default:
-        raise HTTPException(503, "Настройте ключ шифрования pc_configurator")
+        raise HTTPException(503, f"Настройте ключ шифрования {APP_NAME}")
     key = hashlib.sha256(f"{purpose}:{secret}".encode()).digest()
     return Fernet(base64.urlsafe_b64encode(key))
 

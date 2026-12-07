@@ -1,5 +1,6 @@
 import { adminFetch as fetch } from './admin-fetch'
 import { AppIcon } from './icons'
+import { APP_NAME } from './app-name'
 import { canEditCatalog, roleLabel } from './roles'
 import { FormEvent, ReactNode, useEffect, useLayoutEffect, useState } from 'react'
 import { E2E_COLOR, initialColor, rememberColor, themeStyle, validColor } from './organization-theme'
@@ -8,7 +9,6 @@ import './auth.css'
 import './onboarding.css'
 
 const API = import.meta.env.VITE_API_URL ?? ''
-const APP_NAME = 'pc_configurator'
 type Session = { username: string; role: string; organization_context?: string; onboarding_required?: boolean; organization?: { id: number; name: string; short_name?: string | null; logo_url?: string | null; primary_color?: string }; csrf_token?: string; must_change_password?: boolean }
 
 export function LoginPage() {
@@ -75,7 +75,7 @@ export function LoginPage() {
       </button>
     </div>
     {mfa?.mode === 'setup' && <div className="over-auth-mfa">
-      <p className="over-auth-description">Добавьте учётную запись pc_configurator в приложение-аутентификатор по этому ключу. Выберите код по времени.</p>
+      <p className="over-auth-description">Добавьте учётную запись {APP_NAME} в приложение-аутентификатор по этому ключу. Выберите код по времени.</p>
       <code>{mfa.secret}</code>
     </div>}
     {mfa && <>
@@ -151,7 +151,7 @@ export function AdminLayout() {
   }
   if (!color && !setupLocked) return <main className="content" role="status">Загрузка оформления организации…</main>
   return <div className={`admin-shell${setupLocked ? ' onboarding-shell' : ''}`} style={themeStyle(color || E2E_COLOR)}><aside className="sidebar"><div className={`brand${setupLocked ? ' onboarding-brand' : ''}`}>{brandLogo&&<span className="brand-mark small"><img src={brandLogo} alt={session.organization?.short_name?.trim() || session.organization?.name || ''} /></span>}<span>{APP_NAME}</span></div><p className="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</p><nav aria-label="Рабочее пространство">
-    {session.role === 'platform_admin' && <>{menuItem('/admin/organizations', 'Организации', <AppIcon name="globe" />)}{menuItem('/admin/platform-users', 'Пользователи pc_configurator', <AppIcon name="user-plus" />)}</>}
+    {session.role === 'platform_admin' && <>{menuItem('/admin/organizations', 'Организации', <AppIcon name="globe" />)}{menuItem('/admin/platform-users', `Пользователи ${APP_NAME}`, <AppIcon name="user-plus" />)}</>}
     {menuItem('/admin/catalog', 'Каталог', <AppIcon name="layout-grid" />)}
     {!isManager && menuItem('/admin/properties', 'Свойства и значения', <AppIcon name="sliders-horizontal" />)}
     {!isManager && menuItem('/admin/sources', 'Источники', <AppIcon name="arrow-left-right" />)}
@@ -159,7 +159,7 @@ export function AdminLayout() {
     {!isManager && menuItem('/admin/logs', 'Журнал', <AppIcon name="history" />)}
     {!isManager && menuItem('/admin/settings', 'Настройки', <AppIcon name="settings" />)}
   </nav>{setupLocked && <p className="onboarding-nav-note"><AppIcon name="shield-check" />Разделы откроются после настройки организации.</p>}<div className="sidebar-foot">{session.organization?.name ?? 'Организация'}</div></aside>
-    <div className="main-column"><header><span>{platformPage ? 'Администрирование pc_configurator' : session.organization?.name ?? 'Панель управления'}</span><div className="user-menu"><span className="avatar">{session.username.slice(0, 1).toUpperCase()}</span><span>{session.username} · {roleLabel(session.role)}</span><button onClick={logout}>Выйти</button></div></header><main className="content">{session.role === 'platform_admin' && !platformPage && <div className="platform-context"><AppIcon name="shield-check" /><span>{roleLabel(session.role)} · {session.organization?.name}</span><Link to="/admin/organizations">Сменить организацию</Link></div>}{setupLocked && isManager ? <p>Администратор компании ещё настраивает организацию.</p> : <Outlet context={{ catalogReadOnly: !canEditCatalog(session.role), catalogToolsVisible: !isManager }} />}</main></div>
+    <div className="main-column"><header><span>{platformPage ? `Администрирование ${APP_NAME}` : session.organization?.name ?? 'Панель управления'}</span><div className="user-menu"><span className="avatar">{session.username.slice(0, 1).toUpperCase()}</span><span>{session.username} · {roleLabel(session.role)}</span><button onClick={logout}>Выйти</button></div></header><main className="content">{session.role === 'platform_admin' && !platformPage && <div className="platform-context"><AppIcon name="shield-check" /><span>{roleLabel(session.role)} · {session.organization?.name}</span><Link to="/admin/organizations">Сменить организацию</Link></div>}{setupLocked && isManager ? <p>Администратор компании ещё настраивает организацию.</p> : <Outlet context={{ catalogReadOnly: !canEditCatalog(session.role), catalogToolsVisible: !isManager }} />}</main></div>
   </div>
 }
 

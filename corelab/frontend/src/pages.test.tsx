@@ -6,9 +6,9 @@ import { AdminLayout, LoginPage } from './pages'
 describe('admin routing smoke', () => {
   it('shows login screen', () => {
     render(<MemoryRouter initialEntries={['/admin/login']}><LoginPage /></MemoryRouter>)
-    expect(document.title).toBe('Вход — pc_configurator')
+    expect(document.title).toBe('Вход — Over AI Конфигуратор ПК')
     expect(screen.getByRole('heading', { name: 'Вход' })).toBeInTheDocument()
-    expect(screen.getByText('pc_configurator')).toBeInTheDocument()
+    expect(screen.getByText('Over AI Конфигуратор ПК')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Войти' })).toBeInTheDocument()
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
     expect(screen.getByLabelText('Логин')).toBeInTheDocument()

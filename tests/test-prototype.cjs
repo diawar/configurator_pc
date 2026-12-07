@@ -1091,10 +1091,12 @@ test('pickup is chosen after consent and changed terms require confirmation befo
   p.run('submit("Сборка устраивает")');await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'pickup');
   assert.equal(p.run('state.currentBuild.pickupBranch'),null);
-  p.choose('Южный филиал · Тестовая, 2 · готовность 05.11.2026 · 490\u00a0000 ₸');
+  p.choose('Тестовая, 2 · готовность 05.11.2026 · 490\u00a0000 ₸');
   await new Promise(setImmediate);
   assert.equal(bodies.at(-1).pickupBranch,'B');
   assert.equal(bodies.at(-1).partPreferences.skus['Процессоры'],'1');
+  assert.match(p.run('JSON.stringify(transcript)'),/Получение: <strong>Тестовая, 2<\/strong>/);
+  assert.doesNotMatch(p.run('JSON.stringify(transcript)'),/Южный филиал/);
   assert.equal(p.run('state.step'),'pickup');
   p.choose('Подтвердить');
   assert.equal(p.run('state.step'),'payment');
@@ -1163,7 +1165,9 @@ for(const edit of [false,true])test('OVER sends an intercity '+(edit?'edited':'i
   assert.equal(p.elements.get('#order-start').textContent,'Оформить заказ');
   const terms=p.elements.get('#order-terms').children;
   assert.equal(terms.find(row=>row.children[0].textContent==='Город доставки').children[1].textContent,'Укажете в заявке');
-  assert.equal(terms.find(row=>row.children[0].textContent==='Филиал сборки').children[1].textContent,branch.name);
+  assert.equal(terms.find(row=>row.children[0].textContent==='Филиал сборки').children[1].textContent,
+    'г. Алматы, проспект Абылай хана, 7 (вход со стороны ул. Тузова)');
+  assert.doesNotMatch(p.run('JSON.stringify(transcript)'),/OVER Алматы/);
   assert.doesNotMatch(p.run('JSON.stringify(transcript)'),/В какой город или населённый пункт|Согласуйте доставку с менеджером/);
   p.run("var redirected;window.location.assign=url=>{redirected=url}");
   await p.run('startOrder()');
@@ -1242,7 +1246,7 @@ test('a legacy delivery policy asks for the destination and restores the deliver
   const storage=chatStorage();
   const requests=[];
   const delivery={terms:'Доставка JetLogistic. Срок и стоимость согласует менеджер.',terms_url:'https://over-shop.kz/help/delivery/',contact_url:'https://wa.me/77710130020'};
-  const branch={code:'OVER_ALP',name:'OVER ALP',city:'Алматы',readyDate:'2026-12-03',total:400000,delivery};
+  const branch={code:'OVER_ALP',name:'OVER ALP',city:'Алматы',address:'г. Алматы, проспект Абылай хана, 7',readyDate:'2026-12-03',total:400000,delivery};
   const fetcher=async (url,options)=>{
     if(url.startsWith('api/status'))return {ok:true,json:async()=>({
       ready:false,catalogLoaded:true,builderAvailable:true,cities:['Павлодар','Алматы'],intercityAssembly:branch})};
@@ -1269,7 +1273,9 @@ test('a legacy delivery policy asks for the destination and restores the deliver
   assert.equal(requests[0].body.intercityDelivery,true);
   assert.equal(requests[0].body.deliveryCity,undefined);
   const quote=p.elements.get('#messages').children.map(element=>element.innerHTML).join('');
-  assert.match(quote,/Перемещение комплектующих в OVER ALP — до 1 рабочего дня/);
+  assert.match(quote,/Перемещение комплектующих — до 1 рабочего дня/);
+  assert.match(quote,/Филиал сборки — г\. Алматы, проспект Абылай хана, 7/);
+  assert.doesNotMatch(quote,/OVER ALP/);
   assert.match(quote,/Сборка — до 2 рабочих дней после поступления деталей/);
   assert.match(quote,/Ориентир готовности к отправке/);
   assert.match(quote,/Доставка JetLogistic/);
@@ -1293,7 +1299,7 @@ test('a legacy delivery policy asks for the destination and restores the deliver
   const contact=new URL(message.match(/href="(https:\/\/wa\.me\/[^"]+)"/)[1].replaceAll('&amp;','&'));
   assert.equal(contact.pathname,'/77710130020');
   assert.match(contact.searchParams.get('text'),/^Город доставки — Шымкент\.$/m);
-  assert.match(contact.searchParams.get('text'),/^Филиал сборки — OVER ALP \(Алматы\)\.$/m);
+  assert.match(contact.searchParams.get('text'),/^Филиал сборки — г\. Алматы, проспект Абылай хана, 7\.$/m);
   assert.match(contact.searchParams.get('text'),/^Ориентир готовности к отправке — 3 декабря\.$/m);
   assert.match(contact.searchParams.get('text'),/Тестовая память · арт\. 12345 · 2 шт\./);
   assert.equal(restored.run('form.hidden'),true);
@@ -1326,7 +1332,7 @@ test('an organization without delivery terms offers only its pickup cities',asyn
 
 test('another seller can calculate a delivery quote from the branch in its only city',async()=>{
   const requests=[];
-  const branch={code:'KRG',city:'Караганда',name:'Филиал Караганды',readyDate:'2026-12-10',total:250000,
+  const branch={code:'KRG',city:'Караганда',name:'Филиал Караганды',address:'г. Караганда, ул. Тестовая, 3',readyDate:'2026-12-10',total:250000,
     delivery:{terms:'Курьерская доставка по тарифу перевозчика.'}};
   const p=prototype({search:'?no_ai=1&organization_id=2',fetcher:async(url,options)=>{
     if(url.startsWith('api/status'))return {ok:true,json:async()=>({cities:[branch.city],intercityAssembly:branch,catalogLoaded:true,builderAvailable:true})};
@@ -1347,7 +1353,7 @@ test('another seller can calculate a delivery quote from the branch in its only 
   assert.equal(requests[0].intercityDelivery,true);
   assert.equal(requests[0].deliveryCity,undefined);
   const markup=p.elements.get('#messages').children.map(element=>element.innerHTML).join('\n');
-  assert.match(markup,/Филиал сборки — Филиал Караганды/);
+  assert.match(markup,/Филиал сборки — г\. Караганда, ул\. Тестовая, 3/);
   assert.doesNotMatch(markup,/Город доставки —/);
   assert.match(markup,/Ориентир готовности к отправке/);
   assert.match(markup,/Курьерская доставка по тарифу перевозчика/);
@@ -1782,10 +1788,10 @@ test('an above-budget quote closes through explicit price acceptance, exact reva
  p.choose(p.run('`Оформить за ${money(state.currentBuild.total)}`'));await new Promise(setImmediate);
  assert.equal(bodies.length,2);assert.equal(bodies[1].budget,167784);assert.equal(bodies[1].partPreferences.maxTotal,167784);assert.ok(bodies[1].proposalParts);
  assert.equal(p.run('state.step'),'pickup');assert.equal(p.run('state.budget'),167784);
- p.choose('Филиал Алматы · Адрес · готовность 18.11.2026 · '+p.run('money(167784)'));await new Promise(setImmediate);
+ p.choose('Адрес · готовность 18.11.2026 · '+p.run('money(167784)'));await new Promise(setImmediate);
  assert.equal(p.run('state.step'),'payment');assert.equal(bodies.length,3);assert.equal(bodies[2].budget,167784);assert.equal(bodies[2].pickupBranch,'ALP');
  p.run('finish("Удалённая оплата Kaspi")');
- const address=p.elements.get('#order-terms').children.find(row=>row.children[0].textContent==='Адрес');
+ const address=p.elements.get('#order-terms').children.find(row=>row.children[0].textContent==='Получение');
  assert.equal(address.children[1].textContent,'Адрес');
 });
 
@@ -1981,7 +1987,7 @@ test('calculation-only saves without contacts and downloads the preview PDF',asy
  assert.equal(requests.length,2);assert.equal(requests[0].body.action,'calculation_only');
  assert.equal(requests[1].body.preview,true);
  assert.ok(requests.every(request=>!('contact' in request.body)));
- assert.equal(p.run('downloaded.length'),1);assert.equal(p.run('downloaded[0].name'),'pc-configuration-proposal.pdf');
+ assert.equal(p.run('downloaded.length'),1);assert.equal(p.run('downloaded[0].name'),'Over AI Конфигуратор ПК — расчёт.pdf');
  assert.equal(p.run('document.querySelector("#order-form").hidden'),true);
  assert.equal(p.run('document.querySelector("#order-contact").value'),'');
  assert.equal(p.run('state.step'),'calculation');assert.equal(p.run('state.orderId'),undefined);
@@ -2465,11 +2471,21 @@ test('welcome waits for the organization branding and shows its short name in th
  loadBrand({ok:true,json:async()=>({name:'ТОО OVER-SHOP.KZ',short_name:'OVER',welcome_headline:['Низкие цены','Большой выбор','Подбор ПК']})});
  await new Promise(setImmediate);
  assert.deepEqual(brandNames.map(node=>node.textContent),['OVER','OVER']);
+ assert.equal(p.run('document.title'),'Over AI Конфигуратор ПК');
  assert.equal(p.elements.get('.brand').attrs['aria-label'],'OVER — главная');
  assert.equal(p.elements.get('#welcome-heading').innerHTML,'Низкие цены<br>Большой выбор<br><em>Подбор ПК</em>');
  assert.equal(welcome.lastElementChild.disabled,false);
  p.run('reset()');
  assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/Низкие цены/);
+});
+
+test('a restored chat displays addresses in place of former OVER warehouse labels',()=>{
+ const p=prototype();
+ const address='г. Астана, проспект Республики, 72 (со стороны Республики)';
+ assert.equal(p.run('restoredMarkup("<p>Получение: <strong>OVER AS</strong>. Готовность: 10.12.2026.</p>")'),
+  `<p>Получение: <strong>${address}</strong>. Готовность: 10.12.2026.</p>`);
+ assert.equal(p.run('restoredMarkup("<p>Получение: <strong>OVER PAV</strong>, г. Павлодар, ул. Желтоксан, 7. Готовность: 10.12.2026.</p>")'),
+  '<p>Получение: <strong>г. Павлодар, ул. Желтоксан, 7</strong>. Готовность: 10.12.2026.</p>');
 });
 
 test('a detailed message at the tasks step starts urgent calculation and shows its delivery details',async()=>{

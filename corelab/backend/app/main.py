@@ -13,6 +13,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
+from .app_brand import APP_NAME
 from .config import get_settings
 from . import admin_mfa
 from .db import get_db
@@ -72,7 +73,7 @@ async def lifespan(app: FastAPI):
         await asyncio.gather(worker, profiles, p1, product_links, order_telegram)
 
 
-app = FastAPI(title="pc_configurator", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title=APP_NAME, version="0.1.0", lifespan=lifespan)
 mini_app_dir = next((path for path in (
     Path(__file__).resolve().parents[2] / "mini-app",
     Path(__file__).resolve().parent.parent / "mini-app",

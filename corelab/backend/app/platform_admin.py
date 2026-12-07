@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from typing import Literal
 from sqlalchemy.orm import Session
 from .db import get_db
+from .app_brand import APP_NAME
 from .models import AuditLog, Organization, User, CatalogSource
 from .security import issue_organization_context, hash_password
 
@@ -111,7 +112,7 @@ def platform_router(admin_dependency, csrf_dependency):
         except IntegrityError:
             db.rollback(); raise HTTPException(409, "Название организации уже занято") from None
         db.add(User(organization_id=org.id, username=body.username, password_hash=hash_password(body.password), role="chief_admin", must_change_password=True))
-        db.add(CatalogSource(organization_id=org.id, code="corelab", name="pc_configurator", endpoint="local://corelab/catalog"))
+        db.add(CatalogSource(organization_id=org.id, code="corelab", name=APP_NAME, endpoint="local://corelab/catalog"))
         db.info["organization_id"] = org.id
         from .property_service import ensure_defaults
         ensure_defaults(db)

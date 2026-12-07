@@ -12,10 +12,17 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle, Spacer, KeepTogether, PageBreak
 
+from .app_brand import APP_NAME
+
 FONT_DIR=Path(__file__).parent/'assets'
 for name,file in [('CoreLab','DejaVuSans.ttf'),('CoreLabBold','DejaVuSans-Bold.ttf')]:
     if name not in pdfmetrics.getRegisteredFontNames(): pdfmetrics.registerFont(TTFont(name,str(FONT_DIR/file)))
 LOCAL=timezone(timedelta(hours=5))
+OVER_WAREHOUSE_ADDRESSES = {
+    'PAV': 'г. Павлодар, ул. Желтоксан, 7 (бывшая Володарского)',
+    'ALP': 'г. Алматы, проспект Абылай хана, 7 (вход со стороны ул. Тузова)',
+    'AS': 'г. Астана, проспект Республики, 72 (со стороны Республики)',
+}
 def date(value,clock=False):
     if not value:return 'Не указан'
     try:
@@ -40,7 +47,6 @@ def ordered_parts(parts):
 
 def render_order_pdf(row,organization,*,customer=None,resume_link=None,calculation_only=False):
     s=row.snapshot;branch=s['pickupBranch']
-    brand='pc_configurator'
     operations = getattr(organization, 'operations', None) or {}
     branch_addresses = {
         branch['code']: branch['address']
@@ -67,7 +73,7 @@ def render_order_pdf(row,organization,*,customer=None,resume_link=None,calculati
         link_font_size = max(6, min(7.5, 500 * 7.5 / url_width))
         styles.add(ParagraphStyle('ResumeLinkRU',parent=styles['SmallRU'],fontSize=link_font_size,leading=10))
     P=lambda v,style='BodyRU':Paragraph(escape(str(v)),styles[style])
-    stream=BytesIO();doc=SimpleDocTemplate(stream,pagesize=(595.28,841.89),leftMargin=40,rightMargin=40,topMargin=106 if resume_link else 112,bottomMargin=55,title=f'{brand} - сборка ПК - заявка {row.id}',author=brand)
+    stream=BytesIO();doc=SimpleDocTemplate(stream,pagesize=(595.28,841.89),leftMargin=40,rightMargin=40,topMargin=106 if resume_link else 112,bottomMargin=55,title=f'{APP_NAME} - сборка ПК - заявка {row.id}',author=APP_NAME)
     def page(canvas,document):
         canvas.saveState();canvas.setFillColor(accent);canvas.rect(0,827,595.28,15,fill=1,stroke=0)
         x=40
@@ -75,12 +81,12 @@ def render_order_pdf(row,organization,*,customer=None,resume_link=None,calculati
             try:canvas.drawImage(ImageReader(BytesIO(organization.logo_data)),40,759,width=38,height=38,preserveAspectRatio=True,anchor='c',mask='auto');x=90
             except Exception:pass
         canvas.setFillColor(ink);font_size=15
-        while font_size>9 and pdfmetrics.stringWidth(str(brand),'CoreLabBold',font_size)>310:font_size-=.5
-        canvas.setFont('CoreLabBold',font_size);canvas.drawString(x,786,str(brand)[:60])
+        while font_size>9 and pdfmetrics.stringWidth(APP_NAME,'CoreLabBold',font_size)>310:font_size-=.5
+        canvas.setFont('CoreLabBold',font_size);canvas.drawString(x,786,APP_NAME)
         canvas.setFont('CoreLab',8);canvas.setFillColor(muted);canvas.drawString(x,769,'ПЕРСОНАЛЬНЫЙ ПОДБОР КОМПЬЮТЕРА')
         canvas.setFont('CoreLabBold',8);canvas.drawRightString(555,786,('ОБРАЗЕЦ | ' if s.get('sample') else '')+'КОНФИГУРАЦИЯ ПК')
         canvas.setStrokeColor(colors.HexColor('#e2e8f0'));canvas.line(40,749,555,749);canvas.line(40,42,555,42)
-        canvas.setFont('CoreLab',7);canvas.drawString(40,28,f'{brand} | {reference}');canvas.drawRightString(555,28,f'{document.page}')
+        canvas.setFont('CoreLab',7);canvas.drawString(40,28,f'{APP_NAME} | {reference}');canvas.drawRightString(555,28,f'{document.page}')
         canvas.restoreState()
     story=[]
     offers=getattr(row,'offers',[row.snapshot]) if not row.id else [row.snapshot]
@@ -98,7 +104,7 @@ def render_order_pdf(row,organization,*,customer=None,resume_link=None,calculati
         validity.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),colors.HexColor('#eef2ff')),('BOX',(0,0),(-1,-1),.7,accent),('LEFTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,0),10),('BOTTOMPADDING',(0,1),(-1,1),8)]))
         story += [validity,P('Время Алматы (UTC+5). После указанного срока цена и наличие требуют новой проверки.','SmallRU')]
         if resume_link:
-            caption = P('Ссылка для оформления в pc_configurator','ResumeHeadingRU')
+            caption = P(f'Ссылка для оформления в {APP_NAME}','ResumeHeadingRU')
             link = Paragraph(f'<link href={quoteattr(resume_link)} color="#894207">{escape(resume_link)}</link>', styles['ResumeLinkRU'])
             story.append(KeepTogether([caption, link]))
         story += [P('Комплектация','SectionRU')]
@@ -148,9 +154,12 @@ def render_order_pdf(row,organization,*,customer=None,resume_link=None,calculati
         else:
             assembly = f'Сборка: до {assembly_days} раб. дн. после поступления комплектующих.'
         ready_label = 'Готовность к отправке' if intercity else 'Готовность к выдаче'
-        branch_label = 'Филиал сборки' if intercity else 'Филиал'
-        address = branch.get('address') or branch_addresses.get(branch.get('code'))
-        story += [P(delivery,'ScheduleRU'),P(assembly,'ScheduleRU'),P(f'{ready_label}: {date(branch.get("readyDate") or s.get("readyDate"))}','BoldRU'),P(f'{branch_label}: {branch["name"]}'+(f', {address}' if address and not intercity else ''),'ScheduleRU')]
+        address_label = 'Адрес сборки' if intercity else 'Адрес получения'
+        code = branch.get('code', '')
+        address = (branch.get('address') or '').strip() or branch_addresses.get(code)
+        if not address and getattr(organization, 'id', None) == 1:
+            address = OVER_WAREHOUSE_ADDRESSES.get(code.upper().removeprefix('OVER_'))
+        story += [P(delivery,'ScheduleRU'),P(assembly,'ScheduleRU'),P(f'{ready_label}: {date(branch.get("readyDate") or s.get("readyDate"))}','BoldRU'),P(f'{address_label}: {address or "уточняется"}','ScheduleRU')]
         if intercity:
             if destination:
                 story.append(P(f'Город доставки: {destination}','ScheduleRU'))
