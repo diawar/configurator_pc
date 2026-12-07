@@ -34,7 +34,7 @@ it('ignores invalid colors and chooses readable text for light and dark backgrou
   expect(themeStyle('#222222')).toMatchObject({'--on-accent':'#ffffff'})
 })
 
-it('revalidates cached indigo and uses e2e until a saved company color arrives during setup', async () => {
+it('shows the application name and revalidates the company color during setup', async () => {
   const current = {username:'admin',role:'chief_admin',onboarding_required:true,organization:{id:2,name:'New',primary_color:'#5146e5'}}
   sessionStorage.setItem('corelab_session',JSON.stringify(current))
   localStorage.setItem('corelab:brand-color:2','#5146e5')
@@ -43,8 +43,7 @@ it('revalidates cached indigo and uses e2e until a saved company color arrives d
   const view=render(<MemoryRouter initialEntries={['/admin/setup']}><AdminLayout /></MemoryRouter>)
   const shell=()=>view.container.querySelector('.admin-shell') as HTMLElement
   expect(shell().style.getPropertyValue('--accent')).toBe(E2E_COLOR)
-  expect(screen.getByRole('img',{name:'Логотип e2e'})).toHaveTextContent('e2e')
-  expect(view.container.querySelector('.brand')?.textContent).toBe('e2eend-to-end')
+  expect(view.container.querySelector('.brand')?.textContent).toBe('Over AI Конфигуратор ПК')
   await act(async()=>resolve({ok:true,json:async()=>({...current,organization:{...current.organization,primary_color:'#123456'}})}))
   expect(shell().style.getPropertyValue('--accent')).toBe('#123456')
   act(()=>rememberColor(2,'#5146e5'))
