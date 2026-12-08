@@ -69,6 +69,47 @@ def test_chief_cannot_enter_other_company_or_grant_platform_role(client):
     assert result.status_code == 422
 
 
+def test_company_admin_profile_management_from_organization_settings(client):
+    root_id, org_id, chief_id = platform_fixture()
+    path = f'/api/v1/admin/settings/users/{chief_id}'
+    body = {"username": "second-chief", "password": "updated-password-123"}
+    chief_headers = login(client, "second-chief", "second-password-long")
+    assert client.patch(path, json=body, headers=chief_headers).status_code == 409
+    assert client.delete(path, headers=chief_headers).status_code == 409
+    with db.SessionLocal() as session:
+        peer = User(organization_id=org_id, username="peer-admin", role="chief_admin",
+                    password_hash=hash_password("peer-password-123"), is_active=False)
+        session.add(peer)
+        session.commit()
+        peer_id = peer.id
+
+    headers = login(client, "platform-owner", "root-password-long")
+    assert client.patch(path, json=body, headers=headers).status_code == 404
+    assert client.delete(path, headers=headers).status_code == 404
+    entered = client.post('/api/v1/admin/platform/organization-context', json={"organization_id": org_id}, headers=headers)
+    context = {**headers, "X-CoreLab-Organization-Context": entered.json()["organization_context"]}
+    assert client.delete(path, headers=context).status_code == 409
+    edited = client.patch(path, json=body, headers=context)
+    assert edited.status_code == 200
+    assert edited.json()["role"] == "chief_admin"
+    assert edited.json()["must_change_password"]
+    with db.SessionLocal() as session:
+        assert verify_password(session.get(User, chief_id).password_hash, body["password"])
+        session.get(User, peer_id).is_active = True
+        session.commit()
+
+    peer_headers = login(client, "peer-admin", "peer-password-123")
+    assert client.patch(path, json=body, headers=peer_headers).status_code == 404
+    assert client.delete(path, headers=peer_headers).status_code == 404
+    headers = login(client, "platform-owner", "root-password-long")
+    context["X-CSRF-Token"] = headers["X-CSRF-Token"]
+    assert client.delete(path, headers=context).json() == {"deleted": True}
+    with db.SessionLocal() as session:
+        assert session.get(User, chief_id) is None
+        assert session.get(User, root_id).is_active
+        assert session.get(User, peer_id).is_active
+
+
 def test_platform_user_management_revocation_and_last_chief_protection(client):
     root_id, org_id, chief_id = platform_fixture()
     headers = login(client,"platform-owner","root-password-long")

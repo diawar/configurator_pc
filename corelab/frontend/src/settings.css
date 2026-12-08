@@ -115,8 +115,6 @@
 .settings-branding-short-name { grid-column: 1 / -1; display: grid; justify-items: start; gap: 10px; }
 .settings-branding-short-name input { max-width: 320px; }
 .settings-branding-short-name > .catalog-button { width: max-content; }
-.settings-delete-confirm { margin-top: 12px; padding: 14px; background: #fff6e6; border-radius: 8px; }
-.settings-delete-confirm button { margin-right: 8px; }
 @media (max-width: 600px) { .settings-card { padding: 15px; } .settings-card-heading { flex-direction: column; } .settings-branding-controls { grid-template-columns: 1fr; } }
 .settings-user-row { padding-block: 10px; }
 .settings-card .mini-app-availability { display: flex; align-items: center; gap: 8px; }

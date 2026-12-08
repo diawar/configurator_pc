@@ -167,6 +167,10 @@ export function AdminLayout() {
     await fetch(`${API}/api/v1/admin/auth/logout`, { method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': decodeURIComponent(csrf) } }).catch(() => undefined)
     sessionStorage.removeItem('corelab_session'); setSession(null); navigate('/admin/login', { replace: true })
   }
+  function openPasswordChange() {
+    setPasswordChanged(false)
+    setChangingPassword(true)
+  }
   if (!color && !setupLocked) return <main className="content" role="status">Загрузка оформления организации…</main>
   return <div className={`admin-shell${setupLocked ? ' onboarding-shell' : ''}`} style={themeStyle(color || E2E_COLOR)}><aside className="sidebar"><div className={`brand${setupLocked ? ' onboarding-brand' : ''}`}>{brandLogo&&<span className="brand-mark small"><img src={brandLogo} alt={session.organization?.short_name?.trim() || session.organization?.name || ''} /></span>}<span>{APP_NAME}</span></div><p className="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</p><nav aria-label="Рабочее пространство">
     {session.role === 'platform_admin' && <>{menuItem('/admin/organizations', 'Организации', <AppIcon name="globe" />)}{menuItem('/admin/platform-users', `Пользователи ${APP_NAME}`, <AppIcon name="user-plus" />)}</>}
@@ -184,14 +188,14 @@ export function AdminLayout() {
         <div className="user-menu">
           <span className="avatar">{session.username.slice(0, 1).toUpperCase()}</span>
           <span>{session.username} · {roleLabel(session.role)}</span>
-          <button type="button" aria-haspopup="dialog" onClick={() => { setPasswordChanged(false); setChangingPassword(true) }}>Сменить пароль</button>
+          <button type="button" aria-haspopup="dialog" onClick={openPasswordChange}>Сменить пароль</button>
           <button type="button" onClick={logout}>Выйти</button>
         </div>
       </header>
       <main className="content">
         {passwordChanged && <p className="settings-message" role="status">Пароль успешно изменён.</p>}
         {session.role === 'platform_admin' && !platformPage && <div className="platform-context"><AppIcon name="shield-check" /><span>{roleLabel(session.role)} · {session.organization?.name}</span><Link to="/admin/organizations">Сменить организацию</Link></div>}
-        {setupLocked && isManager ? <p>Администратор компании ещё настраивает организацию.</p> : <Outlet context={{ catalogReadOnly: !canEditCatalog(session.role), catalogToolsVisible: !isManager, role: session.role, organization: session.organization, username: session.username }} />}
+        {setupLocked && isManager ? <p>Администратор компании ещё настраивает организацию.</p> : <Outlet context={{ catalogReadOnly: !canEditCatalog(session.role), catalogToolsVisible: !isManager, role: session.role, organization: session.organization, username: session.username, openPasswordChange }} />}
       </main>
     </div>
     {changingPassword && <PasswordChange onCancel={() => setChangingPassword(false)} onComplete={() => {

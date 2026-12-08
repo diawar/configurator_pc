@@ -64,6 +64,14 @@ class OrganizationCreate(BaseModel):
         return value.strip() if isinstance(value, str) else value
 
 
+def require_replacement_company_admin(target: User, users: list[User]) -> None:
+    if target.role == "chief_admin" and target.is_active and not any(
+        user.id != target.id and user.organization_id == target.organization_id
+        and user.role == "chief_admin" and user.is_active for user in users
+    ):
+        raise HTTPException(409, "Сначала назначьте другого администратора компании")
+
+
 def platform_router(admin_dependency, csrf_dependency):
     router = APIRouter(prefix="/api/v1/admin/platform")
 
@@ -145,9 +153,8 @@ def platform_router(admin_dependency, csrf_dependency):
         if row is None: raise HTTPException(404, "Пользователь не найден")
         if row.id == user.id and (body.role != "platform_admin" or not body.is_active or body.password):
             raise HTTPException(409, "Нельзя отключить свою учётную запись, понизить свою роль или сбросить собственный пароль")
-        if row.role == "chief_admin" and row.is_active and (body.role != "chief_admin" or not body.is_active):
-            if not any(other.id != row.id and other.organization_id == row.organization_id and other.role == "chief_admin" and other.is_active for other in rows):
-                raise HTTPException(409, "Сначала назначьте другого администратора компании")
+        if body.role != "chief_admin" or not body.is_active:
+            require_replacement_company_admin(row, rows)
         old_role = row.role
         row.username, row.role, row.is_active = body.username, body.role, body.is_active
         if body.password:

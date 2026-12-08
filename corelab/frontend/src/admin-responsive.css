@@ -180,14 +180,6 @@ body:has(.admin-shell) { min-width: 0; }
     width: fit-content;
     max-width: 100%;
   }
-  .admin-shell .settings-delete-confirm {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-  .admin-shell .settings-delete-confirm > p { flex-basis: 100%; }
-  .admin-shell .settings-delete-confirm > button { margin: 0; }
   .admin-shell .catalog-bulk-actions .catalog-button { flex: 0 1 auto; }
   .admin-shell .user-menu { margin-left: auto; justify-content: flex-end; }
 }

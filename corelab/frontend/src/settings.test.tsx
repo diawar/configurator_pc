@@ -1,15 +1,17 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Outlet, Route, Routes } from 'react-router-dom'
 import { SettingsPage } from './settings'
 
 const fetchMock = vi.fn()
 let configured = false
 let aiEnabled = true
+let organizationRole = 'chief_admin'
 let profiles: { id: number; username: string; role: string; must_change_password: boolean }[] = []
 beforeEach(() => {
   configured = false
   aiEnabled = true
+  organizationRole = 'chief_admin'
   profiles = [{ id: 1, username: 'Diawar86', role: 'chief_admin', must_change_password: false }]
   document.cookie = 'corelab_csrf=settings-test'
   HTMLDialogElement.prototype.showModal = function () { this.open = true }
@@ -24,7 +26,7 @@ beforeEach(() => {
     }
     if (url.endsWith('/kimi')) return { ok: true, json: async () => ({ provider: 'Kimi', configured: options?.method === 'PUT', model_id: 'kimi-k2.6' }) }
     if (url.endsWith('/openrouter')) return { ok: true, json: async () => ({ provider: 'OpenRouter', configured: options?.method === 'PUT', model_id: 'moonshotai/kimi-k2.5' }) }
-    if (url.endsWith('/organization')) return { ok: true, json: async () => ({ id: 1, name: 'ТОО "OVER-SHOP.KZ"', role: 'chief_admin' }) }
+    if (url.endsWith('/organization')) return { ok: true, json: async () => ({ id: 1, name: 'ТОО "OVER-SHOP.KZ"', role: organizationRole }) }
     if (url.endsWith('/users') && options?.method === 'POST') {
       const body = JSON.parse(String(options.body))
       profiles.push({ id: 2, username: body.username, role: 'manager', must_change_password: true })
@@ -165,6 +167,42 @@ it('opens the selected manager in a modal and displays save errors there', async
   const changes = fetchMock.mock.calls.filter(([url, options]) => String(url).endsWith('/users/2') && options?.method === 'PATCH')
   expect(JSON.parse(String(changes.at(-1)?.[1].body))).toEqual({ username: 'new-manager', password: null })
 })
+
+it('opens the own password form from the company administrator row and disables self-deletion', async () => {
+  profiles[0].username = 'over_admin'
+  const openPasswordChange = vi.fn()
+  render(<MemoryRouter initialEntries={['/settings']}><Routes>
+    <Route element={<Outlet context={{ username: 'over_admin', openPasswordChange }} />}>
+      <Route path="/settings" element={<SettingsPage />} />
+    </Route>
+  </Routes></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Изменить' }))
+  expect(openPasswordChange).toHaveBeenCalledOnce()
+  expect(screen.getByRole('button', { name: 'Удалить' })).toBeDisabled()
+})
+
+it('lets the platform administrator reset and confirm deletion of a company administrator', async () => {
+  organizationRole = 'platform_admin'
+  profiles[0].username = 'over_admin'
+  render(<MemoryRouter><SettingsPage /></MemoryRouter>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Изменить' }))
+  const editor = within(screen.getByRole('dialog', { name: 'Изменить профиль' }))
+  expect(editor.getByLabelText('Логин профиля')).toHaveValue('over_admin')
+  fireEvent.change(editor.getByLabelText('Пароль профиля'), { target: { value: 'temporary-password-123' } })
+  fireEvent.click(editor.getByRole('button', { name: 'Сохранить профиль' }))
+  await screen.findByText('Профиль изменён.')
+  const edit = fetchMock.mock.calls.find(([url, options]) => String(url).endsWith('/users/1') && options?.method === 'PATCH')!
+  expect(JSON.parse(String(edit[1].body))).toEqual({ username: 'over_admin', password: 'temporary-password-123' })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Удалить' }))
+  const confirmation = within(screen.getByRole('dialog', { name: 'Удалить профиль' }))
+  expect(confirmation.getByText(/Удалить учётную запись over_admin/)).toBeInTheDocument()
+  expect(fetchMock.mock.calls.some(([url, options]) => String(url).endsWith('/users/1') && options?.method === 'DELETE')).toBe(false)
+  fireEvent.click(confirmation.getByRole('button', { name: 'Подтвердить удаление' }))
+  await screen.findByText('Профиль удалён.')
+  expect(fetchMock.mock.calls.some(([url, options]) => String(url).endsWith('/users/1') && options?.method === 'DELETE')).toBe(true)
+})
+
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); fetchMock.mockReset() })
 
 it('selects Luna from a visible dropdown and saves without entering the existing key', async () => {

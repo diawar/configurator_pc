@@ -18,6 +18,7 @@ from PIL import Image, UnidentifiedImageError
 from .ai_research import OPENAI_MODEL_DEFAULT, decrypt_key, encrypt_key, verify_model_access
 from .db import get_db
 from .models import AIProviderSetting, AuditLog, Organization, User
+from .platform_admin import require_replacement_company_admin
 from .logo_palette import logo_palette
 from hashlib import sha256
 from .security import hash_password
@@ -106,6 +107,15 @@ def user_view(user):
 
 def current_organization_id(db, user):
     return db.info.get("organization_id", getattr(user, "organization_id", 1))
+
+
+def require_managed_user(row, actor):
+    if row is not None and row.id == actor.id:
+        raise HTTPException(409, "Нельзя изменить или удалить собственный профиль этим способом")
+    if row is None or not (
+        row.role == "manager" or (row.role == "chief_admin" and actor.role == "platform_admin")
+    ):
+        raise HTTPException(404, "Профиль не найден")
 
 
 def settings_router(admin_dependency, chief_dependency, csrf_dependency, *, catalog_edit_dependency=None):
@@ -442,8 +452,7 @@ def settings_router(admin_dependency, chief_dependency, csrf_dependency, *, cata
     def update_user(user_id: int, body: UserUpdateInput, db: Session = Depends(get_db), chief=Depends(chief_dependency)):
         row = db.scalar(select(User).where(User.id == user_id, User.organization_id == chief.organization_id)
                         .with_for_update())
-        if row is None or row.role != 'manager':
-            raise HTTPException(404, "Профиль не найден")
+        require_managed_user(row, chief)
         old_username = row.username
         row.username = body.username.strip()
         if body.password is not None:
@@ -462,10 +471,11 @@ def settings_router(admin_dependency, chief_dependency, csrf_dependency, *, cata
 
     @router.delete("/users/{user_id}", dependencies=[Depends(csrf_dependency)])
     def delete_user(user_id: int, db: Session = Depends(get_db), chief=Depends(chief_dependency)):
-        row = db.scalar(select(User).where(User.id == user_id, User.organization_id == chief.organization_id)
-                        .with_for_update())
-        if row is None or row.role != 'manager':
-            raise HTTPException(404, "Профиль не найден")
+        rows = list(db.scalars(select(User).where(User.organization_id == chief.organization_id)
+                               .order_by(User.id).with_for_update()))
+        row = next((user for user in rows if user.id == user_id), None)
+        require_managed_user(row, chief)
+        require_replacement_company_admin(row, rows)
         username = row.username
         db.delete(row)
         db.add(AuditLog(user_id=chief.id, action="settings.user_deleted", object_type="user",

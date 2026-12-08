@@ -1,6 +1,7 @@
 import { canEditCatalog, canManageOrganization, roleLabel, type UserRole } from './roles'
 import { adminFetch as fetch } from './admin-fetch'
 import { FormEvent, useEffect, useRef, useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import { AppIcon } from './icons'
 import { E2E_COLOR, rememberColor } from './organization-theme'
 import './settings.css'
@@ -159,6 +160,7 @@ export function SettingsPage() {
 }
 
 function OrganizationUsers() {
+  const account = useOutletContext<{ username: string; openPasswordChange: () => void } | null>()
   const logoInput = useRef<HTMLInputElement>(null)
   const profileDialog = useRef<HTMLDialogElement>(null)
   const [organization, setOrganization] = useState<Organization | null>(null)
@@ -187,9 +189,9 @@ function OrganizationUsers() {
   useEffect(() => {
     const dialog = profileDialog.current
     if (!dialog) return
-    if (editing && !dialog.open) dialog.showModal()
-    else if (!editing && dialog.open) dialog.close()
-  }, [editing])
+    if ((editing || deleting) && !dialog.open) dialog.showModal()
+    else if (!editing && !deleting && dialog.open) dialog.close()
+  }, [editing, deleting])
 
   function openEditor(profile?: Profile) {
     setEditing(profile ?? { id: 0, username: '', role: 'manager', must_change_password: true })
@@ -198,7 +200,7 @@ function OrganizationUsers() {
     setError(''); setMessage('')
   }
   function closeEditor() {
-    setEditing(null); setPassword(''); setError('')
+    setEditing(null); setDeleting(null); setPassword(''); setError('')
   }
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -213,11 +215,11 @@ function OrganizationUsers() {
     finally { setBusy(false) }
   }
   async function deleteProfile() {
-    if (!deleting) return
+    if (!deleting || busy) return
     setBusy(true); setError(''); setMessage('')
     try {
       await api(`/users/${deleting.id}`, 'DELETE')
-      setDeleting(null); await refresh(); setMessage('Профиль удалён.')
+      closeEditor(); await refresh(); setMessage('Профиль удалён.')
     } catch (reason) { setError(reason instanceof Error ? reason.message : 'Не удалось удалить профиль') }
     finally { setBusy(false) }
   }
@@ -283,8 +285,23 @@ function OrganizationUsers() {
     <div className="settings-card-heading"><div><h2 id="organization-settings-title">Организация</h2><p>{organization?.name ?? 'Загружаем организацию…'}</p></div>
       {organization && <span className="settings-status connected">{roleLabel(organization.role)}</span>}</div>
     <div className="settings-users-section"><div className="settings-users-heading"><h3>Пользователи</h3>{canManageOrganization(organization?.role) && <button className="catalog-button button-cta" type="button" aria-haspopup="dialog" disabled={busy} onClick={() => openEditor()}><AppIcon name="user-plus" />Добавить менеджера</button>}</div>
-    <div className="settings-users-list">{users.map(profile => <div key={profile.id} className="settings-user-row"><div><strong>{profile.username}</strong><small>{roleLabel(profile.role)}{profile.must_change_password ? ' · Смена пароля при входе' : ''}</small></div>
-      {canManageOrganization(organization?.role) && profile.role === 'manager' && <div className="settings-inline-actions"><button className="catalog-button" type="button" aria-haspopup="dialog" disabled={busy} onClick={() => openEditor(profile)}><AppIcon name="pencil" />Изменить</button><button className="catalog-button settings-danger" type="button" onClick={() => { setDeleting(profile); setError('') }}><AppIcon name="trash" />Удалить</button></div>}</div>)}</div>
+    <div className="settings-users-list">{users.map(profile => {
+      const ownCompanyAdmin = profile.role === 'chief_admin' && profile.username === account?.username
+      const canManageProfile = canManageOrganization(organization?.role) && (profile.role === 'manager'
+        || (profile.role === 'chief_admin' && organization?.role === 'platform_admin'))
+      return <div key={profile.id} className="settings-user-row">
+        <div><strong>{profile.username}</strong><small>{roleLabel(profile.role)}{profile.must_change_password ? ' · Смена пароля при входе' : ''}</small></div>
+        {(ownCompanyAdmin || canManageProfile) && <div className="settings-inline-actions">
+          <button className="catalog-button" type="button" aria-haspopup="dialog" disabled={busy} onClick={() => {
+            if (ownCompanyAdmin) account?.openPasswordChange()
+            else openEditor(profile)
+          }}><AppIcon name="pencil" />Изменить</button>
+          <button className="catalog-button settings-danger" type="button" aria-haspopup="dialog" disabled={busy || ownCompanyAdmin} title={ownCompanyAdmin ? 'Удалить администратора компании может главный администратор' : undefined} onClick={() => {
+            setDeleting(profile); setError(''); setMessage('')
+          }}><AppIcon name="trash" />Удалить</button>
+        </div>}
+      </div>
+    })}</div>
     </div><div className="settings-branding">
       <h3>Оформление организации</h3>
       <p className="settings-help">Сокращённое название, цвет и логотип используются в админке и Mini App этой организации.</p>
@@ -323,14 +340,22 @@ function OrganizationUsers() {
     }}>
     {editing && <form onSubmit={saveProfile}><h3 id="profile-dialog-title">{editing.id ? 'Изменить профиль' : 'Новый менеджер'}</h3>
       <label>Логин<input aria-label="Логин профиля" value={username} onChange={event => setUsername(event.target.value)} disabled={busy} required minLength={3} maxLength={80} pattern={String.raw`[a-zA-Z0-9._\-]+`} /></label>
-      <label>{editing.id ? 'Новый пароль (необязательно)' : 'Временный пароль'}<input aria-label="Пароль профиля" type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} disabled={busy} required={!editing.id} minLength={8} pattern={String.raw`.*[\p{P}\p{S}].*`} title="Минимум 8 символов и хотя бы один спецсимвол" /></label>
-      <p className="settings-help">Менеджер работает с заявками и просматривает каталог.</p>
+      <label>{editing.id ? 'Новый пароль (необязательно)' : 'Временный пароль'}<input aria-label="Пароль профиля" type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} disabled={busy} required={!editing.id} minLength={8} maxLength={256} pattern={String.raw`.*[\p{P}\p{S}].*`} title="Минимум 8 символов и хотя бы один спецсимвол" /></label>
+      {editing.role === 'manager' && <p className="settings-help">Менеджер работает с заявками и просматривает каталог.</p>}
       <p className="settings-help">После создания или смены пароля пользователь задаст свой пароль при входе.</p>
       {error && <p className="settings-message error" role="alert">{error}</p>}
       <div className="property-actions"><button className="catalog-button button-cta" disabled={busy}><AppIcon name="save" />{busy ? 'Сохраняем…' : 'Сохранить профиль'}</button><button className="catalog-button" type="button" disabled={busy} onClick={closeEditor}><AppIcon name="x" />Отмена</button></div></form>}
+      {deleting && <form onSubmit={event => { event.preventDefault(); void deleteProfile() }}>
+        <h3 id="profile-dialog-title">Удалить профиль</h3>
+        <p>Удалить учётную запись {deleting.username}? Пользователь больше не сможет войти.</p>
+        {error && <p className="settings-message error" role="alert">{error}</p>}
+        <div className="property-actions">
+          <button className="catalog-button" type="button" disabled={busy} onClick={closeEditor}><AppIcon name="x" />Отмена</button>
+          <button className="catalog-button settings-danger button-danger" disabled={busy}><AppIcon name="trash" />Подтвердить удаление</button>
+        </div>
+      </form>}
     </dialog>
-    {deleting && <div className="settings-delete-confirm" role="dialog" aria-label="Удалить профиль"><p>Удалить профиль {deleting.username}? Пользователь больше не сможет войти.</p><button className="catalog-button" type="button" disabled={busy} onClick={() => setDeleting(null)}><AppIcon name="x" />Отмена</button><button className="catalog-button settings-danger button-danger" type="button" disabled={busy} onClick={() => void deleteProfile()}><AppIcon name="trash" />Подтвердить удаление</button></div>}
-    {error && !editing && <p className="settings-message error" role="alert">{error}</p>}
+    {error && !editing && !deleting && <p className="settings-message error" role="alert">{error}</p>}
     {message && <p className="settings-message" role="status">{message}</p>}
   </section>
 }
