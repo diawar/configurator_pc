@@ -2,7 +2,7 @@ import { adminFetch as fetch } from './admin-fetch'
 import { AppIcon } from './icons'
 import { APP_NAME } from './app-name'
 import { canEditCatalog, roleLabel } from './roles'
-import { FormEvent, ReactNode, useEffect, useLayoutEffect, useState } from 'react'
+import { FormEvent, ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { E2E_COLOR, initialColor, rememberColor, themeStyle, validColor } from './organization-theme'
 import { Link, matchPath, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import './auth.css'
@@ -90,29 +90,44 @@ export function LoginPage() {
   </AuthFrame>
 }
 
-function AuthFrame({ title, description, submitLabel, disabled, onSubmit, children }: {
+function AuthFrame({ title, description, submitLabel, disabled, onSubmit, onCancel, children }: {
   title: string
   description?: string
   submitLabel: string
   disabled?: boolean
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  onCancel?: () => void
   children: ReactNode
 }) {
-  return <main className="over-auth-page">
-    <form className="over-auth-card" aria-labelledby="auth-heading" onSubmit={onSubmit}>
-      <div className="over-auth-brand">{APP_NAME}</div>
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => { if (dialog.current && !dialog.current.open) dialog.current.showModal() }, [])
+  function dismiss() {
+    if (disabled) return
+    dialog.current?.close()
+    onCancel?.()
+  }
+  const form = <form className="over-auth-card" aria-labelledby="auth-heading" onSubmit={onSubmit}>
+      {!onCancel && <div className="over-auth-brand">{APP_NAME}</div>}
       <h1 id="auth-heading">{title}</h1>
       {description && <p className="over-auth-description">{description}</p>}
       {children}
       <button className="over-auth-submit" type="submit" disabled={disabled}>{submitLabel}</button>
+      {onCancel && <button className="catalog-button" type="button" disabled={disabled} onClick={dismiss}>Отмена</button>}
     </form>
-  </main>
+  return onCancel
+    ? <dialog ref={dialog} className="over-auth-dialog" aria-labelledby="auth-heading" onCancel={event => {
+      event.preventDefault()
+      dismiss()
+    }}>{form}</dialog>
+    : <main className="over-auth-page">{form}</main>
 }
 
 export function AdminLayout() {
   const location = useLocation(); const navigate = useNavigate()
   const [session, setSession] = useState<Session | null>(() => { try { return JSON.parse(sessionStorage.getItem('corelab_session') ?? 'null') } catch { return null } })
   const [color, setColor] = useState<string | null>(() => initialColor(session?.organization?.id, session?.organization?.primary_color))
+  const [changingPassword, setChangingPassword] = useState(false)
+  const [passwordChanged, setPasswordChanged] = useState(false)
   useLayoutEffect(() => {
     const id = session?.organization?.id
     const update = (event: Event) => { const detail = (event as CustomEvent).detail; if (detail.id === id && validColor(detail.color)) setColor(detail.color) }
@@ -163,28 +178,65 @@ export function AdminLayout() {
     {!isManager && menuItem('/admin/logs', 'Журнал', <AppIcon name="history" />)}
     {!isManager && menuItem('/admin/settings', 'Настройки', <AppIcon name="settings" />)}
   </nav>{setupLocked && <p className="onboarding-nav-note"><AppIcon name="shield-check" />Разделы откроются после настройки организации.</p>}<div className="sidebar-foot">{session.organization?.name ?? 'Организация'}</div></aside>
-    <div className="main-column"><header><span>{platformPage ? `Администрирование ${APP_NAME}` : session.organization?.name ?? 'Панель управления'}</span><div className="user-menu"><span className="avatar">{session.username.slice(0, 1).toUpperCase()}</span><span>{session.username} · {roleLabel(session.role)}</span><button onClick={logout}>Выйти</button></div></header><main className="content">{session.role === 'platform_admin' && !platformPage && <div className="platform-context"><AppIcon name="shield-check" /><span>{roleLabel(session.role)} · {session.organization?.name}</span><Link to="/admin/organizations">Сменить организацию</Link></div>}{setupLocked && isManager ? <p>Администратор компании ещё настраивает организацию.</p> : <Outlet context={{ catalogReadOnly: !canEditCatalog(session.role), catalogToolsVisible: !isManager, role: session.role, organization: session.organization, username: session.username }} />}</main></div>
+    <div className="main-column">
+      <header>
+        <span>{platformPage ? `Администрирование ${APP_NAME}` : session.organization?.name ?? 'Панель управления'}</span>
+        <div className="user-menu">
+          <span className="avatar">{session.username.slice(0, 1).toUpperCase()}</span>
+          <span>{session.username} · {roleLabel(session.role)}</span>
+          <button type="button" aria-haspopup="dialog" onClick={() => { setPasswordChanged(false); setChangingPassword(true) }}>Сменить пароль</button>
+          <button type="button" onClick={logout}>Выйти</button>
+        </div>
+      </header>
+      <main className="content">
+        {passwordChanged && <p className="settings-message" role="status">Пароль успешно изменён.</p>}
+        {session.role === 'platform_admin' && !platformPage && <div className="platform-context"><AppIcon name="shield-check" /><span>{roleLabel(session.role)} · {session.organization?.name}</span><Link to="/admin/organizations">Сменить организацию</Link></div>}
+        {setupLocked && isManager ? <p>Администратор компании ещё настраивает организацию.</p> : <Outlet context={{ catalogReadOnly: !canEditCatalog(session.role), catalogToolsVisible: !isManager, role: session.role, organization: session.organization, username: session.username }} />}
+      </main>
+    </div>
+    {changingPassword && <PasswordChange onCancel={() => setChangingPassword(false)} onComplete={() => {
+      setChangingPassword(false)
+      setPasswordChanged(true)
+    }} />}
   </div>
 }
 
-function PasswordChange({ onComplete }: { onComplete: () => void }) {
+function PasswordChange({ onComplete, onCancel }: { onComplete: () => void; onCancel?: () => void }) {
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   useEffect(() => {
+    if (onCancel) return
     const previousTitle = document.title
     document.title = `Смена пароля — ${APP_NAME}`
     return () => { document.title = previousTitle }
   }, [])
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setError('')
+    event.preventDefault()
+    if (busy) return
+    setError('')
+    setBusy(true)
     const data = new FormData(event.currentTarget)
     const csrf = document.cookie.split('; ').find(x => x.startsWith('corelab_csrf='))?.split('=').slice(1).join('=') ?? ''
     const response = await fetch(`${API}/api/v1/admin/auth/change-password`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': decodeURIComponent(csrf) }, body: JSON.stringify({ current_password: data.get('current_password'), new_password: data.get('new_password') }) }).catch(() => null)
-    if (!response?.ok) { setError('Проверьте текущий пароль; новый пароль должен содержать не менее 8 символов и хотя бы один спецсимвол.'); return }
-    onComplete()
+    if (response?.ok) {
+      onComplete()
+      return
+    }
+    const detail = response ? (await response.json().catch(() => null))?.detail : null
+    if (response?.status === 401 && detail === 'Current password is incorrect') {
+      setError('Текущий пароль введён неверно.')
+    } else if (response?.status === 401 || response?.status === 403) {
+      setError('Войдите в админку заново и повторите смену пароля.')
+    } else if (response?.status === 422) {
+      setError('Проверьте требования к новому паролю.')
+    } else {
+      setError('Не удалось сохранить пароль. Попробуйте ещё раз.')
+    }
+    setBusy(false)
   }
-  return <AuthFrame title="Смените пароль" description="Перед продолжением задайте постоянный пароль из 8 или более символов, включая хотя бы один спецсимвол." onSubmit={submit} submitLabel="Сохранить пароль">
-    <label>Текущий пароль<input name="current_password" type="password" autoComplete="current-password" required /></label>
-    <label>Новый пароль<input name="new_password" type="password" autoComplete="new-password" minLength={8} pattern={String.raw`.*[\p{P}\p{S}].*`} title="Минимум 8 символов и хотя бы один спецсимвол" required /></label>
+  return <AuthFrame title={onCancel ? 'Смена пароля' : 'Смените пароль'} description="Новый пароль должен содержать от 8 до 256 символов, включая хотя бы один спецсимвол." onSubmit={submit} onCancel={onCancel} disabled={busy} submitLabel={busy ? 'Сохраняем…' : 'Сохранить пароль'}>
+    <label>Текущий пароль<input name="current_password" type="password" autoComplete="current-password" maxLength={256} disabled={busy} required /></label>
+    <label>Новый пароль<input name="new_password" type="password" autoComplete="new-password" minLength={8} maxLength={256} pattern={String.raw`.*[\p{P}\p{S}].*`} title="Минимум 8 символов и хотя бы один спецсимвол" disabled={busy} required /></label>
     {error && <p className="over-auth-error" role="alert">{error}</p>}
   </AuthFrame>
 }

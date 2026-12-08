@@ -1,8 +1,11 @@
 body:has(.over-auth-page) { min-width: 0; }
 
-.over-auth-page {
+.over-auth-page, .over-auth-dialog {
   --over-orange: #fb7602;
   --over-auth-accent: #a64b06;
+}
+
+.over-auth-page {
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
@@ -21,6 +24,18 @@ body:has(.over-auth-page) { min-width: 0; }
   border-radius: 10px;
   background: #fff;
 }
+
+.over-auth-dialog {
+  width: min(320px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+}
+.over-auth-dialog::backdrop { background: #262e2855; }
+.over-auth-dialog .over-auth-card { width: 100%; border: 0; }
+.over-auth-dialog .catalog-button { justify-content: center; }
 
 .over-auth-brand { color: var(--over-auth-accent); font-size: 13px; font-weight: 700; line-height: 18px; }
 .over-auth-card h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; line-height: 1.25; }

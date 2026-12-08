@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { AdminLayout, LoginPage } from './pages'
 
@@ -49,5 +49,42 @@ describe('admin routing smoke', () => {
     sessionStorage.clear()
     render(<MemoryRouter initialEntries={['/admin/catalog']}><Routes><Route path="/admin/login" element={<LoginPage />} /><Route path="/admin" element={<AdminLayout />}><Route path="catalog" element={<h1>Каталог</h1>} /></Route></Routes></MemoryRouter>)
     expect(await screen.findByRole('heading', { name: 'Вход' })).toBeInTheDocument()
+  })
+
+  it('lets an administrator change their own password after login', async () => {
+    const session = { username: 'over_admin', role: 'chief_admin', must_change_password: false, organization: { id: 1, name: 'OVER', primary_color: '#fb7602' } }
+    sessionStorage.setItem('corelab_session', JSON.stringify(session))
+    document.cookie = 'corelab_csrf=test-csrf; path=/'
+    const showModal = HTMLDialogElement.prototype.showModal
+    HTMLDialogElement.prototype.showModal = function () { this.open = true }
+    const request = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => session })
+      .mockResolvedValueOnce({ ok: false, status: 401, json: async () => ({ detail: 'Current password is incorrect' }) })
+      .mockResolvedValueOnce({ ok: true })
+    vi.stubGlobal('fetch', request)
+    try {
+      render(<MemoryRouter initialEntries={['/admin/catalog']}><Routes>
+        <Route path="/admin" element={<AdminLayout />}><Route path="catalog" element={<h1>Каталог</h1>} /></Route>
+      </Routes></MemoryRouter>)
+      fireEvent.click(await screen.findByRole('button', { name: 'Сменить пароль' }))
+      const dialog = within(screen.getByRole('dialog', { name: 'Смена пароля' }))
+      fireEvent.change(dialog.getByLabelText('Текущий пароль'), { target: { value: 'wrong-password!' } })
+      fireEvent.change(dialog.getByLabelText('Новый пароль'), { target: { value: 'new-test-password!' } })
+      fireEvent.click(dialog.getByRole('button', { name: 'Сохранить пароль' }))
+      expect(await dialog.findByRole('alert')).toHaveTextContent('Текущий пароль введён неверно.')
+      fireEvent.change(dialog.getByLabelText('Текущий пароль'), { target: { value: 'current-test-password!' } })
+      fireEvent.click(dialog.getByRole('button', { name: 'Сохранить пароль' }))
+      expect(await screen.findByText('Пароль успешно изменён.')).toBeInTheDocument()
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Каталог' })).toBeInTheDocument()
+      expect(request.mock.calls[2][0]).toBe('/api/v1/admin/auth/change-password')
+      expect(request.mock.calls[2][1]).toMatchObject({ method: 'POST', credentials: 'include', headers: { 'X-CSRF-Token': 'test-csrf' } })
+      expect(JSON.parse(request.mock.calls[2][1].body)).toEqual({ current_password: 'current-test-password!', new_password: 'new-test-password!' })
+    } finally {
+      vi.unstubAllGlobals()
+      HTMLDialogElement.prototype.showModal = showModal
+      document.cookie = 'corelab_csrf=; max-age=0; path=/'
+      sessionStorage.clear()
+    }
   })
 })
