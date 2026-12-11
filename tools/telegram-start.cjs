@@ -11,7 +11,7 @@ async function replyToStart(message, alias, call, {publicUrl,organizationId=1,li
     const code = /^manager_([a-zA-Z0-9_-]{32})$/.exec(command[2])?.[1];
     const result = code && linkManager ? await linkManager({code,chat_id:message.chat.id}) : null;
     const text = result?.status === 'linked' ? 'Telegram подключён. Сюда будут приходить новые заявки.' :
-      result?.status === 'occupied' ? 'Этот Telegram уже подключён к другой учётной записи менеджера.' :
+      result?.status === 'occupied' ? 'Этот Telegram уже подключён к другой учётной записи.' :
       'Ссылка недействительна. Получите новую в разделе «Заявки» в админке.';
     await call('sendMessage',{chat_id:message.chat.id,text});
     return;

@@ -18,6 +18,7 @@ from .models import BuildOrderTelegramDelivery, ManagerTelegramLink, MiniAppInte
 
 MANAGER_NOTICE_PREFIX = "mgr:"
 LINK_TTL = 10 * 60
+SUBSCRIBER_ROLES = ("manager", "chief_admin")
 
 
 def _available_bot(db, organization_id):
@@ -29,11 +30,11 @@ def _available_bot(db, organization_id):
     return username if username and BOT_NAME.fullmatch(username) else None
 
 
-def _manager_query(organization_id):
+def _subscriber_query(organization_id):
     return (
         select(ManagerTelegramLink)
         .join(User, User.id == ManagerTelegramLink.user_id)
-        .where(User.organization_id == organization_id, User.role == "manager", User.is_active)
+        .where(User.organization_id == organization_id, User.role.in_(SUBSCRIBER_ROLES), User.is_active)
     )
 
 
@@ -59,7 +60,7 @@ def claim_manager_link(db, organization_id, alias, data):
     if (not isinstance(code, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{32}", code)
             or type(chat_id) is not int or not 0 < chat_id < 2**52):
         return {"status": "expired"}
-    link = db.scalar(_manager_query(organization_id).where(
+    link = db.scalar(_subscriber_query(organization_id).where(
         ManagerTelegramLink.code_hash == _hash(code),
         ManagerTelegramLink.bot_username == alias,
         ManagerTelegramLink.expires_at > int(time.time()),
@@ -78,20 +79,20 @@ def claim_manager_link(db, organization_id, alias, data):
 def manager_telegram_router(staff_dependency, verify_csrf):
     router = APIRouter(prefix="/api/v1/admin/manager-telegram")
 
-    def manager(user=Depends(staff_dependency)):
-        if user.role != "manager":
-            raise HTTPException(403, "Привязка доступна менеджерам")
+    def subscriber(user=Depends(staff_dependency)):
+        if user.role not in SUBSCRIBER_ROLES:
+            raise HTTPException(403, "Привязка доступна менеджерам и администраторам компании")
         return user
 
     @router.get("")
-    def status(response: Response, db: Session = Depends(get_db), user=Depends(manager)):
+    def status(response: Response, db: Session = Depends(get_db), user=Depends(subscriber)):
         response.headers["Cache-Control"] = "no-store"
         bot = _available_bot(db, user.organization_id)
         link = db.get(ManagerTelegramLink, user.id)
         return {"available": bool(bot), "linked": bool(link and link.chat_id and link.bot_username == bot)}
 
     @router.post("", dependencies=[Depends(verify_csrf)])
-    def start(request: Request, response: Response, db: Session = Depends(get_db), user=Depends(manager)):
+    def start(request: Request, response: Response, db: Session = Depends(get_db), user=Depends(subscriber)):
         bot = _available_bot(db, user.organization_id)
         if not bot:
             raise HTTPException(409, "Для организации нужно подключить бота Telegram")
@@ -114,7 +115,7 @@ def manager_telegram_router(staff_dependency, verify_csrf):
         return {"url": f"https://t.me/{bot}?start=manager_{code}", "expires_at": expires_at}
 
     @router.delete("", dependencies=[Depends(verify_csrf)])
-    def disconnect(db: Session = Depends(get_db), user=Depends(manager)):
+    def disconnect(db: Session = Depends(get_db), user=Depends(subscriber)):
         db.execute(select(User.id).where(User.id == user.id).with_for_update())
         db.execute(delete(ManagerTelegramLink).where(ManagerTelegramLink.user_id == user.id))
         db.commit()
@@ -129,7 +130,7 @@ def queue_manager_notices(db, order):
     bot = _available_bot(db, order.organization_id)
     if not bot:
         return
-    links = db.scalars(_manager_query(order.organization_id).where(
+    links = db.scalars(_subscriber_query(order.organization_id).where(
         ManagerTelegramLink.chat_id.is_not(None), ManagerTelegramLink.bot_username == bot,
     ))
     due = int(time.time())
@@ -143,7 +144,7 @@ def queue_manager_notices(db, order):
 def send_manager_notice(db, order, payload, token):
     if order.status != "new" or order.assigned_user_id is not None or order.website_order_number:
         return
-    link = db.scalar(_manager_query(order.organization_id).where(
+    link = db.scalar(_subscriber_query(order.organization_id).where(
         ManagerTelegramLink.user_id == payload["user_id"],
         ManagerTelegramLink.chat_id == payload["chat_id"],
         ManagerTelegramLink.bot_username == payload["alias"],

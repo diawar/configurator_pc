@@ -62,7 +62,7 @@ def signed(data,org=1):
     return {'content':raw,'headers':{'Content-Type':'application/json','X-CoreLab-AI-Timestamp':stamp,'X-CoreLab-AI-Auth':auth}}
 
 
-def test_manager_telegram_link_and_private_order_notices(api, monkeypatch):
+def test_staff_telegram_link_and_private_order_notices(api, monkeypatch):
     from app import manager_telegram, order_telegram
 
     client, factory = api
@@ -71,7 +71,8 @@ def test_manager_telegram_link_and_private_order_notices(api, monkeypatch):
                         SecretStr(json.dumps({alias: {'token': 'test-only', 'organization_id': 1}})))
     with factory() as db:
         db.add_all(User(id=i, username=f'manager{i}', password_hash='fake', organization_id=1, role='manager')
-                   for i in (4, 5, 6))
+                   for i in (4, 5))
+        db.add(User(id=6, username='over_admin', password_hash='fake', organization_id=1, role='chief_admin'))
         db.commit()
     profile = '/api/v1/admin/manager-telegram'
     internal = '/api/v1/internal/mini-app/telegram'
@@ -79,10 +80,10 @@ def test_manager_telegram_link_and_private_order_notices(api, monkeypatch):
     headers = {'X-Test-Role': 'manager', 'X-Test-User': '4', 'Origin': 'https://admin.example.lan'}
     assert client.post(profile, headers=headers).status_code == 403
     headers['X-CSRF-Token'] = 'test'
-    assert client.post(profile, headers={**headers, 'X-Test-Role': 'chief_admin'}).status_code == 403
+    assert client.post(profile, headers={**headers, 'X-Test-Role': 'platform_admin'}).status_code == 403
 
-    def link(user_id, chat_id):
-        staff = {**headers, 'X-Test-User': str(user_id)}
+    def link(user_id, chat_id, role='manager'):
+        staff = {**headers, 'X-Test-User': str(user_id), 'X-Test-Role': role}
         issued = client.post(profile, headers=staff)
         assert issued.status_code == 200, issued.text
         url = urlsplit(issued.json()['url'])
@@ -95,8 +96,10 @@ def test_manager_telegram_link_and_private_order_notices(api, monkeypatch):
         request['data']['chat_id'] += 1
         assert client.post(internal, **signed(request)).json() == {'status': 'expired'}
         assert client.get(profile, headers=staff).json() == {'available': True, 'linked': True}
+        return staff
     link(4, 914)
     link(5, 915)
+    company_admin = link(6, 916, 'chief_admin')
 
     saved = payload()
     for field in ('name', 'contact', 'consent'):
@@ -111,14 +114,16 @@ def test_manager_telegram_link_and_private_order_notices(api, monkeypatch):
     assert client.post(orders, **signed(payload())).json()['id'] == order_id
     with factory() as db:
         deliveries = db.scalars(select(BuildOrderTelegramDelivery)).all()
-        assert {(row.order_id, row.kind) for row in deliveries} == {(order_id, 'mgr:4'), (order_id, 'mgr:5')}
+        assert {(row.order_id, row.kind) for row in deliveries} == {
+            (order_id, 'mgr:4'), (order_id, 'mgr:5'), (order_id, 'mgr:6'),
+        }
 
     sent = []
     monkeypatch.setattr(manager_telegram, 'telegram_call', lambda _token, method, data: sent.append((method, data)))
     for _ in range(3):
         order_telegram.deliver_pending_order(factory)
-    assert {data['chat_id'] for _, data in sent} == {914, 915}
-    assert len(sent) == 2
+    assert {data['chat_id'] for _, data in sent} == {914, 915, 916}
+    assert len(sent) == 3
     for method, data in sent:
         assert method == 'sendMessage'
         assert f'Новая заявка №{order_id}' in data['text']
@@ -130,10 +135,12 @@ def test_manager_telegram_link_and_private_order_notices(api, monkeypatch):
     promoted = client.post(orders+'/resume', **signed(resume))
     assert promoted.json()['id'] == calculation.json()['id']
     assert client.delete(profile, headers=headers).json() == {'linked': False}
+    assert client.delete(profile, headers=company_admin).json() == {'linked': False}
     for _ in range(3):
         order_telegram.deliver_pending_order(factory)
     assert [data['chat_id'] for _, data in sent].count(914) == 1
     assert [data['chat_id'] for _, data in sent].count(915) == 2
+    assert [data['chat_id'] for _, data in sent].count(916) == 1
 
 def test_durable_idempotent_encrypted_and_tenant_scoped(api):
     client,factory=api;p=payload();r=client.post('/api/v1/internal/orders',**signed(p));assert r.status_code==200,r.text

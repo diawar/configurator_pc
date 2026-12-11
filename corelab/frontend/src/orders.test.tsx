@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Outlet, Route, Routes } from 'react-router-dom'
 import { OrdersPage } from './orders'
 import { ManagerTelegram } from './manager-telegram'
 
@@ -32,6 +32,17 @@ it('a manager can start a personal Telegram connection and disconnect it',async(
  fireEvent(window,new Event('focus'))
  expect(await screen.findByText('Подключены')).toBeInTheDocument()
  fireEvent.click(screen.getByRole('button',{name:'Отключить'}))
+ expect(await screen.findByRole('button',{name:'Подключить Telegram'})).toBeInTheDocument()
+})
+it('shows the Telegram connection in the company administrator’s order list',async()=>{
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>({
+  ok:true,json:async()=>String(input).endsWith('/manager-telegram')?{available:true,linked:false}:{items:[]},
+ })))
+ render(<MemoryRouter initialEntries={['/admin/orders']}><Routes>
+  <Route element={<Outlet context={{role:'chief_admin'}}/>}>
+   <Route path="/admin/orders" element={<OrdersPage/>}/>
+  </Route>
+ </Routes></MemoryRouter>)
  expect(await screen.findByRole('button',{name:'Подключить Telegram'})).toBeInTheDocument()
 })
 it('shows pickup terms in the queue and reveals the customer only after claiming with CSRF',async()=>{
