@@ -12,7 +12,7 @@ const {createChatService, corelabAIStatus, AIError} = require('./corelab-ai.cjs'
 const {createCorelabData} = require('./corelab-data.cjs');
 const {buildPc,getOffers,gamingBudgetError} = require('./pc-builder.cjs');
 const {isUrgent, prioritizesLocalStock, planUrgent, planEarliestBuild, scopeData, urgencyDetails}=require('./urgent-build.cjs');
-const {catalogBuildOptions}=require('./catalog-build-options.cjs');
+const {catalogBuildOptions,strongerGamingBuild}=require('./catalog-build-options.cjs');
 const {CASE_MENU_VERSION,withCaseMenus}=require('./case-quote-options.cjs');
 const {organizationWarehouses,intercityAssemblyBranch,intercityDeliveryPolicy,withIntercityBuild,isIntercityDelivery,normalizeDeliveryCity}=require('./organization-logistics.cjs');
 const {getPopularGames,refreshPopularGames}=require('./game-context.cjs');
@@ -126,7 +126,9 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
     const branch=branches.find(b=>b.code===selected?.code);
     const searchData=scopeData(localData,urgentPlan||earliestPlan);
     const request={...body,tasks:body.tasks||'',partPreferences:options.partPreferences};
-    const variants=catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
+    const comparePerformance=body.purpose==='Для игр'&&Boolean(earliestPlan)&&!body.changeRequest;
+    const performanceOffer=comparePerformance?strongerGamingBuild(build,{data:localData,branch,organizationId,request}):null;
+    const variants=performanceOffer?[performanceOffer]:catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
       officeCpuAlternatives:minimizeOfficeCaseCost,request,urgencyPlan:urgentPlan});
     if(branch){
       const scope={organizationId,city:build.city,pickupBranch:branch.code,request};
@@ -142,7 +144,9 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
         memoryTradeoff:memoryTradeoff(offer.parts,inventory,verify,offer.warnings,offer.readyDate)}));
       const context={scope:{organizationId,city:build.city,pickupBranch:branch.code,request},
         data:localData,searchData,branch,urgencyPlan:urgentPlan};
-      const [main,...alternatives]=withCaseMenus(offers,offers.map(()=>context));
+      if(performanceOffer)offers[0].offerRole='earliest';
+      const contexts=offers.map(offer=>offer.offerRole==='performance'?{...context,searchData:localData}:context);
+      const [main,...alternatives]=withCaseMenus(offers,contexts);
       build={...main,...(alternatives.length?{variants:alternatives}:{})};
     }else if(variants.length)build.variants=variants;
   }

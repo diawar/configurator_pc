@@ -809,3 +809,42 @@ test('local stock alone does not qualify for same-day assembly',async t=>{
  assert.equal(result.payload.build.sameDayAssembly,undefined);
  assert.equal(result.payload.build.urgent,undefined);
 });
+
+test('gaming quotes keep fast local stock and offer a measured GPU upgrade with a compatible PSU',async()=>{
+ const {calculateBuildResponse}=require('../tools/preview-app.cjs');
+ const f=fixture(), target=f.data.getBranches()[0];
+ target.city='Астана';
+ const fast=createBuildFixture().getBuildCandidates().find(r=>r.product.name==='GeForce RTX 5070');
+ const faster=structuredClone(fast), psu=structuredClone(f.rows.find(r=>r.category==='Блоки питания'));
+ faster.skuOver=faster.product.skuOver='90';
+ faster.product.name='GeForce RTX 5080';
+ Object.assign(faster.component.facts.graphicsCardSpecifications.value,{gpu:'GeForce RTX 5080',memoryGB:16,recommendedPsuW:850});
+ faster.offer={...fast.offer,price:1100000,days:5,supplier:'REMOTE',local:false};
+ psu.skuOver=psu.product.skuOver='91';
+ psu.component.facts.powerSupplySpecifications.value.ratedPowerW=850;
+ psu.offer={...psu.offer,price:85000,days:5,supplier:'REMOTE',local:false};
+ f.rows.push(fast,faster,psu);
+ f.parts.push({skuOver:fast.skuOver,quantity:1});
+ f.data.getOperations=()=>({assembly_workdays:1,branches:[target,{code:'REMOTE',city:'Алматы',active:true}],
+   routes:[{from_branch:'REMOTE',to_branch:target.code,workdays:5}]});
+ const body={...f.body,city:'Астана',purpose:'Для игр',tasks:'Full HD',budget:4000000};
+ const local=calculateBuildResponse({...body,buildEngine:'local'},f.data);
+ const ai=await calculateAiBuildResponse(body,{organizationId:1,loadData:async()=>f.data,
+   providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ for(const result of [local,ai]){
+   assert.equal(result.status,200,JSON.stringify(result.payload));
+   const main=result.payload.build;
+   assert.equal(main.offerRole,'earliest');
+   assert.equal(main.variants.length,1);
+   const [upgrade]=main.variants;
+   assert.equal(upgrade.offerRole,'performance');
+   assert.ok(upgrade.parts.some(part=>part.skuOver===faster.skuOver));
+   assert.ok(upgrade.parts.some(part=>part.skuOver===psu.skuOver));
+   assert.ok(upgrade.readyDate>main.readyDate);
+   assert.ok(upgrade.total>main.total&&upgrade.total<=body.budget);
+   assert.equal(upgrade.deliveryPriority,undefined);
+ }
+ const tight=calculateBuildResponse({...body,buildEngine:'local',budget:650000},f.data);
+ assert.equal(tight.status,200);
+ assert.ok(!(tight.payload.build.variants||[]).some(variant=>variant.offerRole==='performance'));
+});

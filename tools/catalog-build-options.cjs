@@ -3,7 +3,7 @@
 const {CATEGORY_FACT,buildPc}=require('./pc-builder.cjs');
 const {createExactBuildValidator}=require('./exact-build-validator.cjs');
 const {buildAdvantages}=require('./build-advantages.cjs');
-const {buildGameBenchmark,cpuEvidence,gpuEvidence}=require('./performance-evidence.cjs');
+const {buildGameBenchmark,cpuEvidence,gpuEvidence,gpuRankingValue}=require('./performance-evidence.cjs');
 const {timings}=require('./component-budget.cjs');
 const {caseAppearance}=require('./case-quote-options.cjs');
 const {urgencyDetails}=require('./urgent-build.cjs');
@@ -168,17 +168,83 @@ function* officeProcessorOptions(main,rows,index,budget,request,localData,branch
   }
 }
 
+const psu='Блоки питания';
+const minimumGpuGain=0.15;
+
+function strongerGamingBuild(primary,{data,branch,organizationId,request,signal}){
+  if(!branch||request.purpose!=='Для игр'||primary.overBudget||request.partPreferences?.skus?.[gpu])return null;
+  const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
+  const currentGpu=primary.parts.find(part=>part.category===gpu);
+  const currentPsu=primary.parts.find(part=>part.category===psu);
+  if(!currentGpu||!currentPsu)return null;
+  const {deliveryPriority,...unrestricted}=request;
+  const rows=data.getBuildCandidates(primary.city,branch.code);
+  const index=new Map(rows.map(row=>[row.skuOver,row]));
+  const evidence=row=>gpuEvidence(spec(row),request.tasks,request.partPreferences?.gamingResolution);
+  const baseline=evidence(index.get(currentGpu.skuOver));
+  const score=gpuRankingValue(baseline);
+  if(!(score>0))return null;
+  const resolution=baseline.metric.split(' ')[0];
+  const fixed=primary.parts.filter(part=>part!==currentGpu&&part!==currentPsu);
+  const remaining=budget-primary.total+currentGpu.price+currentPsu.price;
+  const baseDays=Math.max(0,...fixed.map(part=>part.transferBusinessDays));
+  const supplies=rows.filter(row=>row.category===psu&&row.offer.quantity>0&&row.offer.price<remaining);
+  const graphics=rows.filter(row=>row.category===gpu&&row.offer.quantity>0&&row.offer.price<remaining)
+    .map(row=>({row,measurement:evidence(row)}))
+    .filter(({measurement})=>measurement?.metric.startsWith(resolution+' ')&&
+      gpuRankingValue(measurement)>=score*(1+minimumGpuGain))
+    .sort((a,b)=>gpuRankingValue(b.measurement)-gpuRankingValue(a.measurement)||
+      a.row.offer.days-b.row.offer.days||a.row.offer.price-b.row.offer.price);
+  if(!graphics.length||!supplies.length)return null;
+
+  const verify=buildVerifier({organizationId,city:primary.city,request:unrestricted,localData:data});
+  const originalParts=fixed.map(({skuOver,quantity})=>({skuOver,quantity}));
+  let best=null;
+  for(const {row,measurement} of graphics){
+    signal?.throwIfAborted();
+    const rating=gpuRankingValue(measurement);
+    if(best&&rating<best.rating)break;
+    const readyFloor=Math.max(baseDays,row.offer.days);
+    const choices=supplies.filter(power=>power.offer.price+row.offer.price<=remaining&&
+      spec(power).ratedPowerW>=spec(row).recommendedPsuW)
+      .sort((a,b)=>Math.max(readyFloor,a.offer.days)-Math.max(readyFloor,b.offer.days)||
+        Number(b.skuOver===currentPsu.skuOver)-Number(a.skuOver===currentPsu.skuOver)||a.offer.price-b.offer.price);
+    for(const power of choices){
+      signal?.throwIfAborted();
+      const parts=[...originalParts,{skuOver:row.skuOver,quantity:1},{skuOver:power.skuOver,quantity:1}];
+      const option=verify(branch.code,parts);
+      if(!option.ok||option.total>budget||!option.warnings.every(w=>(primary.warnings||[]).includes(w)))continue;
+      if(!best||option.schedule.readyDate<best.option.schedule.readyDate||
+        option.schedule.readyDate===best.option.schedule.readyDate&&option.total<best.option.total){
+        best={option,rating,measurement};
+      }
+      break;
+    }
+  }
+  if(!best)return null;
+  const percent=Math.round(100*(best.rating/score-1));
+  const displayResolution=resolution==='1080p'?'Full HD':resolution;
+  const tradeoff=best.measurement.gpu+' примерно на '+percent+'% выше '+baseline.gpu+
+    ' в рейтинге видеокарт для '+displayResolution+'. Фактический FPS зависит от игры и настроек.';
+  return {...catalogOffer({...primary,deliveryPriority:undefined},{data,branch,request:unrestricted,
+    option:best.option,rows,index,verify,budget,tradeoff}),offerRole:'performance'};
+}
+
+function buildVerifier(scope){
+  const validators=new Map();
+  return (code,parts)=>{
+    if(!validators.has(code))validators.set(code,createExactBuildValidator({...scope,pickupBranch:code}));
+    const validator=validators.get(code);
+    return validator.validate({snapshotId:validator.snapshotId,parts});
+  };
+}
+
 function catalogBuildOptions(primary,{data,searchData=data,branch,organizationId,request,seeds=[],check,urgencyPlan,signal,
   officeCpuAlternatives=false}){
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
   if(!branch||primary.overBudget||primary.total>budget)return [];
   const scope={organizationId,city:primary.city,request,localData:searchData};
-  const validators=new Map();
-  const verify=check||((code,parts)=>{
-    if(!validators.has(code))validators.set(code,createExactBuildValidator({...scope,pickupBranch:code}));
-    const validator=validators.get(code);
-    return validator.validate({snapshotId:validator.snapshotId,parts});
-  });
+  const verify=check||buildVerifier(scope);
   const main=verify(branch.code,primary.parts);
   if(!main.ok||main.total!==primary.total)return [];
   const rows=searchData.getBuildCandidates(primary.city,branch.code);
@@ -211,31 +277,33 @@ function catalogBuildOptions(primary,{data,searchData=data,branch,organizationId
       picked.push(candidate);
     }
   }
-  const productRows=new Map(data.getBuildCandidates(primary.city,branch.code).map(row=>[row.skuOver,row]));
-  return picked.map(({option,tradeoff})=>{
-    const parts=option.parts.map(p=>({...p,productUrl:productRows.get(p.skuOver)?.product?.productUrl||null,
-      ...(urgencyPlan?{inCity:index.get(p.skuOver)?.offer.local===true}:{})}));
-    const pickupOptions=[];
-    for(const target of data.getBranches(primary.city)){
-      const verified=target.code===branch.code?option:verify(target.code,parts);
-      if(!verified.ok||verified.total>budget||!verified.warnings.every(w=>option.warnings.includes(w)))continue;
-      pickupOptions.push({code:target.code,name:target.name,city:target.city,address:target.address,total:verified.total,
-        ...verified.schedule,maxTransferBusinessDays:Math.max(...verified.parts.map(p=>p.transferBusinessDays))});
-    }
-    const enclosure=caseAppearance(index.get(parts.find(p=>p.category==='Корпуса')?.skuOver));
-    const gameBenchmark=buildGameBenchmark(parts,rows,request);
-    const {city,purpose,tasks,createdAt,expiresAt,priceValidDays,assemblyFree,rulesVersion,urgent,paymentPricing,budgetPayment,deliveryPriority}=primary;
-    return {city,purpose,tasks,budget:request.budget,effectiveBudget:budget,createdAt,expiresAt,priceValidDays,assemblyFree,rulesVersion,urgent,
-      ...(paymentPricing?{paymentPricing}:{}),...(budgetPayment?{budgetPayment}:{}),
-      total:option.total,overBudget:false,parts,...(option.bios?{bios:option.bios}:{}),warnings:option.warnings,...option.schedule,
-      maxTransferBusinessDays:Math.max(...parts.map(p=>p.transferBusinessDays)),advantages:buildAdvantages(parts,rows,request),
-      pickupOptions,pickupBranch:primary.pickupBranch?pickupOptions.find(p=>p.code===branch.code):null,
-      ...(enclosure?{caseAppearance:{...enclosure,branchCode:branch.code}}:{}),
-      ...(urgencyPlan?{urgency:urgencyDetails(data,city,branch,parts,urgencyPlan)}:{}),
-      ...(gameBenchmark?{gameBenchmark}:{}),...(deliveryPriority?{deliveryPriority}:{}),
-      comparisonVersion:1,catalogTradeoff:[tradeoff,...verifiedOptionDetails(primary,parts,index,request)].filter(Boolean).join(' '),
-      catalogFallback:true,buildEngine:'validated'};
-  });
+  return picked.map(({option,tradeoff})=>catalogOffer(primary,{data,branch,request,option,rows,index,verify,budget,tradeoff,urgencyPlan}));
 }
 
-module.exports={catalogBuildOptions,verifiedGamingDetails};
+function catalogOffer(primary,{data,branch,request,option,rows,index,verify,budget,tradeoff,urgencyPlan}){
+  const productRows=new Map(data.getBuildCandidates(primary.city,branch.code).map(row=>[row.skuOver,row]));
+  const parts=option.parts.map(p=>({...p,productUrl:productRows.get(p.skuOver)?.product?.productUrl||null,
+    ...(urgencyPlan?{inCity:index.get(p.skuOver)?.offer.local===true}:{})}));
+  const pickupOptions=[];
+  for(const target of data.getBranches(primary.city)){
+    const verified=target.code===branch.code?option:verify(target.code,parts);
+    if(!verified.ok||verified.total>budget||!verified.warnings.every(w=>option.warnings.includes(w)))continue;
+    pickupOptions.push({code:target.code,name:target.name,city:target.city,address:target.address,total:verified.total,
+      ...verified.schedule,maxTransferBusinessDays:Math.max(...verified.parts.map(p=>p.transferBusinessDays))});
+  }
+  const enclosure=caseAppearance(index.get(parts.find(p=>p.category==='Корпуса')?.skuOver));
+  const gameBenchmark=buildGameBenchmark(parts,rows,request);
+  const {city,purpose,tasks,createdAt,expiresAt,priceValidDays,assemblyFree,rulesVersion,urgent,paymentPricing,budgetPayment,deliveryPriority}=primary;
+  return {city,purpose,tasks,budget:request.budget,effectiveBudget:budget,createdAt,expiresAt,priceValidDays,assemblyFree,rulesVersion,urgent,
+    ...(paymentPricing?{paymentPricing}:{}),...(budgetPayment?{budgetPayment}:{}),
+    total:option.total,overBudget:false,parts,...(option.bios?{bios:option.bios}:{}),warnings:option.warnings,...option.schedule,
+    maxTransferBusinessDays:Math.max(...parts.map(p=>p.transferBusinessDays)),advantages:buildAdvantages(parts,rows,request),
+    pickupOptions,pickupBranch:primary.pickupBranch?pickupOptions.find(p=>p.code===branch.code):null,
+    ...(enclosure?{caseAppearance:{...enclosure,branchCode:branch.code}}:{}),
+    ...(urgencyPlan?{urgency:urgencyDetails(data,city,branch,parts,urgencyPlan)}:{}),
+    ...(gameBenchmark?{gameBenchmark}:{}),...(deliveryPriority?{deliveryPriority}:{}),
+    comparisonVersion:1,catalogTradeoff:[tradeoff,...verifiedOptionDetails(primary,parts,index,request)].filter(Boolean).join(' '),
+    catalogFallback:true,buildEngine:'validated'};
+}
+
+module.exports={catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails};

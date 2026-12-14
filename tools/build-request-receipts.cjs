@@ -94,6 +94,8 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
           ...(quote.choiceSummary?{choiceSummary:quote.choiceSummary}:{}),
           createdAt:quote.createdAt,expiresAt:quote.expiresAt,
           ...(quote.catalogFallback?{catalogFallback:true,catalogTradeoff:quote.catalogTradeoff}:{}),
+          ...(quote.offerRole?{offerRole:quote.offerRole}:{}),
+          ...(quote.deliveryPriority?{deliveryPriority:quote.deliveryPriority}:{}),
           ...(quote.caseAppearance?{caseAppearance:quote.caseAppearance}:{}),
           ...(quote.urgency?{urgency:quote.urgency,readyDate:quote.readyDate,sameDayAssembly:quote.sameDayAssembly}:{})
         }));

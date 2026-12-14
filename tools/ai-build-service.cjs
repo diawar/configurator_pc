@@ -11,7 +11,7 @@ const {partKey,offerComparison}=require('./customer-offer-comparison.cjs');
 const {isUrgent, prioritizesLocalStock, scopeData, planUrgent, planEarliestBuild, withQuantityOffers, offerForQuantity, urgencyDetails}=require('./urgent-build.cjs');
 const {withCaseMenus,quoteWithCase,findQuotedComposition,caseAppearance}=require('./case-quote-options.cjs');
 const {findDeadlineBuild,validDeliveryDate}=require('./delivery-deadline.cjs');
-const {catalogBuildOptions,verifiedGamingDetails}=require('./catalog-build-options.cjs');
+const {catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails}=require('./catalog-build-options.cjs');
 const {isIntercityDelivery}=require('./organization-logistics.cjs');
 
 async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
@@ -48,7 +48,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
       restored.push({...fresh,choiceExplanation:saved.choiceExplanation,customerTradeoff:saved.customerTradeoff,
         ...(saved.choiceSummary?{choiceSummary:saved.choiceSummary}:{}),
         ...(saved.catalogFallback?{catalogFallback:true,catalogTradeoff:saved.catalogTradeoff}:{}),
-        createdAt:saved.createdAt,expiresAt:saved.expiresAt});
+        ...(saved.offerRole?{offerRole:saved.offerRole}:{}),createdAt:saved.createdAt,expiresAt:saved.expiresAt});
     }
     const [main,...variants]=withCaseMenus(restored,caseContexts);
     return {status:200,payload:{partPreferences:preferences,build:{...main,variants,buildEngine:main.catalogFallback?'validated':'ai'}}};
@@ -417,6 +417,8 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
     const shipment=offerForQuantity(verifiedRows?.get(part.skuOver),part.quantity);
     return {...part,...(prioritizeLocal&&shipment?{inCity:shipment.local===true}:{}),productUrl:row?.product.productUrl||null};
   });
+  const showPerformanceAlternative=request.variantCount>1&&request.purpose==='Для игр'&&Boolean(earliestPlan)&&
+    !prioritizeLocal&&!deadline&&!body.changeRequest;
   const variants=[],variantCaseContexts=[],comparisons=[];
   if(request.variantCount>1&&decisionReport?.audit?.accepted&&!scope.minimumEstimate){
     const measurements=verifiedRows??new Map(rows.map(row=>[row.skuOver,row]));
@@ -504,7 +506,19 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
     ...(editedComposition?{manualEdit:true}:{}),buildEngine:body.proposalParts||catalogFallback||localCpuReplacement?'validated':'ai'};
   const caseContext={scope:{...scope,request:{...request,coolingReserve:true}},data,searchData,branch,urgencyPlan};
   onCaseContext?.(caseContext);
-  if(catalogFallback&&request.variantCount>1&&!scope.minimumEstimate){
+  if(showPerformanceAlternative&&!scope.minimumEstimate){
+    const upgrade=strongerGamingBuild(build,{data,branch,organizationId,request,signal});
+    if(upgrade){
+      build.offerRole='earliest';
+      const {deliveryPriority,...unrestricted}=caseContext.scope.request;
+      const upgradeContext={...caseContext,scope:{...caseContext.scope,request:unrestricted},searchData:data,urgencyPlan:null};
+      variants.splice(0,variants.length,upgrade);
+      variantCaseContexts.splice(0,variantCaseContexts.length,upgradeContext);
+      delete build.choiceExplanation;
+      build.variants=variants;
+    }
+  }
+  if(!build.offerRole&&catalogFallback&&request.variantCount>1&&!scope.minimumEstimate){
     const checkCatalogOption=(code,parts)=>blockedCatalogSelections.has(compositionKey(parts))?{ok:false}:check(code,parts);
     const catalogVariants=catalogBuildOptions(build,{data,searchData,branch,organizationId,request,seeds:catalogSeeds,check:checkCatalogOption,urgencyPlan,signal});
     if(catalogVariants.length){

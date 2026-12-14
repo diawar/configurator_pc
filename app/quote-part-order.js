@@ -49,10 +49,11 @@ function caseQuoteKey(quote){
 // Work with whole validated quotes. Keep the most offers, then keep the saved
 // choices, then change as few original cases as possible.
 function distinctCaseQuotes(offers,selections={},confirmedIndex=-1){
+  const comparePerformance=offers.some(offer=>offer.offerRole==='performance');
   let best={items:[],saved:0,cases:0,original:0};
   function visit(index,items,used,saved,original){
     if(index===offers.length){
-      const cases=new Set(items.map(({quote})=>quoteCaseSku(quote)).filter(Boolean)).size;
+      const cases=comparePerformance?0:new Set(items.map(({quote})=>quoteCaseSku(quote)).filter(Boolean)).size;
       if(items.length>best.items.length||items.length===best.items.length&&
           (saved>best.saved||saved===best.saved&&(cases>best.cases||cases===best.cases&&original>best.original))){
         best={items:[...items],saved,cases,original};

@@ -169,11 +169,11 @@ function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan}){
         maxTransferBusinessDays:Math.max(...result.parts.map(p=>p.transferBusinessDays))});
     }
     const {city,purpose,tasks,budget,effectiveBudget,createdAt,expiresAt,rulesVersion,assemblyFree,
-      priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,gameBenchmark,paymentPricing,budgetPayment,deliveryPriority}=build;
+      priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,offerRole,gameBenchmark,paymentPricing,budgetPayment,deliveryPriority}=build;
     const expanded=checked.parts.map(part=>({...part,productUrl:bySku.get(part.skuOver)?.product.productUrl||null,
       ...(urgencyPlan?{inCity:index.get(part.skuOver)?.offer.local===true}:{})}));
     return {city,purpose,tasks,budget,effectiveBudget,createdAt,expiresAt,rulesVersion,assemblyFree,
-      priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,total:checked.total,overBudget:false,
+      priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,offerRole,total:checked.total,overBudget:false,
       ...(paymentPricing?{paymentPricing}:{}),...(budgetPayment?{budgetPayment}:{}),
       ...(gameBenchmark?{gameBenchmark}:{}),
       ...(deliveryPriority?{deliveryPriority}:{}),
@@ -210,6 +210,8 @@ function assignCase(slot,owners,visited=new Set()){
 }
 
 function withCaseMenus(offers,contexts){
+  if(offers.length>1&&offers.some(offer=>offer.offerRole==='performance'))
+    return offers.map((offer,index)=>withCaseMenus([offer],[contexts[index]])[0]);
   const groups=offers.map((build,i)=>caseChoices(build,contexts[i]));
   const baseOwners=new Map();
   for(const group of groups){
