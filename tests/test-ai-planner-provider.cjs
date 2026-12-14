@@ -12,6 +12,39 @@ test('final hybrid comparison with SSD guidance fits the dialogue instruction li
    assert.match(instructions,/TBW/);
  }
 });
+test('Astana gaming build can send a near-budget shortlist and final comparison within the API limit',async()=>{
+ const base=process.env.CORELAB_INTERNAL_API,secret=process.env.CORELAB_INTERNAL_SECRET;
+ process.env.CORELAB_INTERNAL_API='http://internal';process.env.CORELAB_INTERNAL_SECRET='test';
+ try{
+  const options=['initial','upgrade'].map((id,i)=>({id,total:2400000+i*900000,parts:[{skuOver:id,quantity:1}]}));
+  const first={hybrid:true,request:{city:'Астана',purpose:'Для игр',budget:4000000,budgetPolicy:'budget_target',variantCount:3},
+   directCatalog:{groups:[{category:'Видеокарты',items:[{skuOver:'gpu-1'},{skuOver:'gpu-2'}]}]},
+   selectionOptions:{options},coolingComparisons:{},comparisonRequirements:[{key:'value',kind:'budget_target_value',optionIds:['upgrade']}]};
+  const provider=createPlannerProvider({organizationId:1,structuredCommands:true,serverFacts:true,fetcher:async(_url,{body})=>{
+   const {instructions,schema}=JSON.parse(body);
+   assert.ok([...instructions].length<=12000);
+   assert.match(instructions,/Independent audit must accept/);
+   if(schema.properties.action.enum.length===1&&schema.properties.action.enum[0]==='shortlist'){
+    assert.match(instructions,/replacePool:true/);
+    assert.doesNotMatch(instructions,/Преимущества этой сборки/);
+    const nominations=Object.fromEntries(Object.entries(schema.properties.nominations.properties).map(([category,field])=>[category,field.items.enum||[]]));
+    return {ok:true,json:async()=>({action:'shortlist',replacePool:true,skus:[],nominations})};
+   }
+   assert.match(instructions,/Преимущества этой сборки/);
+   return {ok:true,json:async()=>({action:'choose',optionId:'initial',revisionOptionId:null,skus:[],limitations:[],
+    summary:'Подбор под заданный бюджет.',requiredComparisons:{value:'Компромисс по фактическим характеристикам.'},
+    comparisons:[{optionId:'upgrade',reason:'Сравнение комплектующих для игр.'}]})};
+  }});
+  const run=state=>provider({input:[{role:'user',content:JSON.stringify(state)}],selectionRecovery:true});
+  const shortlist=await run({...first,nearBudgetChallenge:{pending:true,targetBudget:4000000}});
+  assert.equal(shortlist.action,'shortlist');
+  const review=await run({...first,finalReview:{...options[0],remainingBudget:1600000},auditCorrection:{findings:[]}});
+  assert.equal(review.action,'review');
+ }finally{
+  if(base===undefined)delete process.env.CORELAB_INTERNAL_API;else process.env.CORELAB_INTERNAL_API=base;
+  if(secret===undefined)delete process.env.CORELAB_INTERNAL_SECRET;else process.env.CORELAB_INTERNAL_SECRET=secret;
+ }
+});
 test('availability read can recover once from a network failure without retrying a generation POST',async()=>{
  let reads=0;
  const status=await fetchProviderAvailability(async(_url,options)=>{

@@ -8,6 +8,7 @@ const {packCatalogInput}=require('./ai-catalog-wire.cjs');
 const {createPlannerCooldown}=require('./planner-cooldown.cjs');
 const {comparableFactFields}=require('./ai-build-decision.cjs');
 const {requiresDiscreteGpu}=require('./workload-profile.cjs');
+const MAX_DIALOGUE_INSTRUCTION_CHARS=12000;
 function signedHeaders(secret,organizationId,body){
   const timestamp=String(Math.floor(Date.now()/1000));
   const digest=crypto.createHash('sha256').update(body).digest('hex');
@@ -165,13 +166,17 @@ function createPlannerProvider({organizationId,runId,fetcher=fetch,minIntervalMs
     const base=process.env.CORELAB_INTERNAL_API,secret=process.env.CORELAB_INTERNAL_SECRET||process.env.SESSION_SECRET;
     if(!base||!secret)throw Error('ai_not_configured');
     if(structuredCommands||decisionAuditMode)instructions+='\n'+require('./storage-power-quality.cjs').guidance;
+    if(selectionRecovery)instructions+="\nFinish the current step concisely. Keep every required comparison and address the outstanding findings. Avoid repeating shared facts.";
+    // The backend counts Unicode code points, not JavaScript UTF-16 units.
+    const instructionsChars=Array.from(instructions).length;
+    if(instructionsChars>MAX_DIALOGUE_INSTRUCTION_CHARS)throw Object.assign(Error('ai_context_limit'),{
+      contextUsage:{instructionsChars,limit:MAX_DIALOGUE_INSTRUCTION_CHARS}});
     const splitTurns=items=>packCatalogInput(items).flatMap(turn=>{const chunks=[];for(let i=0;i<turn.content.length;i+=9000)chunks.push({role:turn.role,content:turn.content.slice(i,i+9000)});return chunks;});
     // Use the same lossless reference encoding for ordinary dispute audits
     // as for oversized audit requests. packAuditInput keeps the smaller form.
     const packedDisputes=decisionAuditMode&&disputeAudit;
     let turns=splitTurns(packedDisputes?packAuditInput(input):input);
     const explanationId=explanationMode?crypto.createHash('sha256').update(JSON.stringify({instructions,input:turns,schema})).digest('hex'):null;
-    if(selectionRecovery)instructions+="\nFinish the current step concisely. Keep every required comparison and address the outstanding findings. Avoid repeating shared facts.";
     const serialize=()=>JSON.stringify({instructions,input:turns,schema,...(runId?{build_run_id:runId,build_stage:decisionAuditMode?(auditRecovery?"audit_retry":"audit"):"selection"}:{}),...(provider?{expected_provider:provider}:{}),...(decisionAuditMode?{mode:auditRecovery?'audit_recovery':provider==='openai'?'audit_fast':'planner'}:explanationMode?{mode:'explanation',request_id:explanationId}:structuredCommands?{mode:selectionRecovery&&provider==='openai'?'selection_recovery':openaiEffort==='low'&&provider!=='kimi'&&!carefulSelection||provider==='openai'&&directWire&&!directWire.choosing?'planner_fast':reasoning?(comparison?'planner_review':'planner'):'dialogue'}:comparisonMode?{mode:provider==='openai'?'planner_fast':'planner'}:{})});
     let body=serialize();
     const maxBodyBytes=decisionAuditMode||serverFacts&&JSON.parse(input[0].content).directCatalog?256000:40000;
