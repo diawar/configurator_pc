@@ -19,6 +19,42 @@ class ExportError(Exception):
     pass
 
 
+# OVER, site s1, individual customer. LOCATION is a string with leading zeros.
+LOCATIONS = {"Алматы": "0000000278", "Павлодар": "0000000335", "Астана": "0000000363"}
+
+
+def order_city(payload):
+    if payload.get("intercityDelivery") or payload.get("deliveryCity") or payload.get("city") == "Другой город":
+        return "Алматы"
+    city = payload.get("city")
+    if city not in LOCATIONS:
+        raise ExportError("Не определён город заказа Битрикс")
+    return city
+
+
+def city_properties(city):
+    return {"REGION": (24, city), "LOCATION": (6, LOCATIONS[city])}
+
+
+def check_city(order, city, *, update=None):
+    changes = []
+    for code, (prop_id, value) in city_properties(city).items():
+        rows = [row for row in order.get("propertyValues") or []
+                if row.get("code") == code or str(row.get("orderPropsId")) == str(prop_id)]
+        if (len(rows) != 1 or rows[0].get("code") != code
+                or str(rows[0].get("orderPropsId")) != str(prop_id)):
+            raise ExportError("Не подтверждено свойство города Битрикс: " + code)
+        row = rows[0]
+        if row.get("value") != value:
+            if not update or not row.get("id"):
+                raise ExportError("Город в Битрикс не совпадает с расчётом: " + code)
+            changes.append((row["id"], value))
+    for row_id, value in changes:
+        update.call("sale.propertyvalue.update", id=row_id, fields={"value": value})
+    if changes:
+        check_city(update.call("sale.order.get", id=order["id"])["order"], city)
+
+
 def flatten(value, prefix=""):
     if isinstance(value, dict):
         return [(k, v) for key, item in value.items()
@@ -79,7 +115,7 @@ def enqueue(db, order):
     org = db.get(Organization, order.organization_id)
     if not org.bitrix_webhook_ciphertext or db.get(BitrixOrderExport, order.id):
         return
-    payload = {k: order.snapshot[k] for k in ('parts','total','city','deliveryCity','pickupBranch','readyDate') if k in order.snapshot}
+    payload = {k: order.snapshot[k] for k in ('parts','total','city','intercityDelivery','deliveryCity','pickupBranch','readyDate') if k in order.snapshot}
     job = BitrixOrderExport(order_id=order.id, payload=payload, due_at=int(time.time()))
     db.add(job)
     return job
@@ -87,6 +123,9 @@ def enqueue(db, order):
 
 def export_step(job, client, items, persist):
     """Persist intent before each non-idempotent call. Reconcile it after disconnect."""
+    city = order_city(job.payload)
+    delivery = job.payload.get("deliveryCity")
+    delivery_note = f"Город доставки клиента: {delivery}. " if delivery else ""
     key = job.payload.get("bitrixTestKey") or f"over-ai-{job.order_id}"
     remote = client.call("sale.order.list", filter={"xmlId": key}, select=["id", "accountNumber", "userId"])["orders"]
     if len(remote) > 1:
@@ -101,7 +140,7 @@ def export_step(job, client, items, persist):
         result = client.call("sale.order.add", fields=dict(lid="s1", currency="KZT", personTypeId=1,
             userId=6369, xmlId=key, comments=f"Over AI Конфигуратор ПК. Заявка №{job.order_id}. "
             f"https://pc-configurator-admin.overclockers.kz/admin/orders?order={job.order_id}\n"
-            f"Город: {job.payload.get('deliveryCity') or job.payload.get('city', '')}. "
+            f"Город: {city}. {delivery_note}"
             f"Получение: {job.payload.get('pickupBranch', {}).get('address', '')}. "
             f"Готовность: {job.payload.get('readyDate', '')}. Способ оплаты согласует менеджер."))
         remote = [result["order"]]
@@ -117,6 +156,11 @@ def export_step(job, client, items, persist):
     expected = {f"{key}:{i}" for i in range(len(items))}
     if any(r.get("xmlId") not in expected for r in rows):
         raise ExportError("Состав заказа в Битрикс изменён. Автоматическая перезапись запрещена")
+    # Correct defaults only on a new, empty order. Never reroute an existing basket.
+    details = client.call("sale.order.get", id=job.remote_id)["order"]
+    editable = not (rows or details.get("basketItems") or job.payload.get("bitrixTestKey")
+                    or details.get("canceled") == "Y" or details.get("payed") == "Y")
+    check_city(details, city, update=client if editable else None)
     for i, item in enumerate(items):
         item_key = f"{key}:{i}"
         matches = [r for r in rows if r.get("xmlId") == item_key]
@@ -146,6 +190,7 @@ def export_step(job, client, items, persist):
             job.operation = ""
         persist()
     confirmed = client.call("sale.order.get", id=job.remote_id)["order"]
+    check_city(confirmed, city)
     if Decimal(str(confirmed["price"])) != Decimal(str(job.payload["total"])):
         raise ExportError("Итог Битрикс не совпадает с расчётом")
     if job.payload.get('bitrixTestKey'):

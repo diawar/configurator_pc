@@ -63,8 +63,12 @@ def bitrix_settings_router(admin, csrf):
 
     @router.get("")
     def status(user=Depends(admin), db: Session = Depends(get_db)):
+        from .bitrix_orders import LOCATIONS, order_city
+
         org = db.get(Organization, user.organization_id)
-        return {"configured": bool(org.bitrix_webhook_ciphertext)}
+        return {"configured": bool(org.bitrix_webhook_ciphertext),
+                "order_regions": {city: order_city({"city": city})
+                                  for city in (*LOCATIONS, "Другой город")}}
 
     @router.put("", dependencies=[Depends(csrf)])
     async def save(request: Request, user=Depends(admin), db: Session = Depends(get_db)):
