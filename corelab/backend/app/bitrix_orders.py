@@ -127,9 +127,18 @@ def export_step(job, client, items, persist):
                 raise ExportError("Ответ на добавление позиции потерян. Требуется сверка")
             job.operation = item_key
             persist()
-            row = client.call("sale.basketitem.add", fields={**item, "orderId": job.remote_id, "xmlId": item_key})["basketItem"]
+            # The catalog method fills CommerceML identities and the product provider.
+            # Arbitrary basket rows can display correctly but import as another item in 1C.
+            fields = {k: item[k] for k in ('productId', 'quantity', 'currency', 'price')}
+            row = client.call("sale.basketitem.addCatalogProduct", fields={**fields, "orderId": job.remote_id, "xmlId": item_key})["basketItem"]
         else:
             row = matches[0]
+        identity = r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
+        if (row.get('module') != 'catalog'
+                or not re.fullmatch(identity + '(?:#' + identity + ')?', str(row.get('productXmlId') or ''))
+                or not re.fullmatch(identity, str(row.get('catalogXmlId') or ''))
+                or row.get('productProviderClass', '').lstrip('\\') != 'Bitrix\\Catalog\\Product\\CatalogProvider'):
+            raise ExportError('Не подтверждены идентификаторы товара для обмена с 1С. Требуется сверка')
         if (int(row["productId"]) != item["productId"] or Decimal(str(row["quantity"])) != item["quantity"]
                 or Decimal(str(row["price"])) != Decimal(item["price"])):
             raise ExportError("Цена или количество в Битрикс не совпадает с расчётом")

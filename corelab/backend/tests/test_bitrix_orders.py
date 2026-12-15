@@ -41,9 +41,13 @@ class Remote:
             return {'order': self.order}
         if method == 'sale.basketitem.list':
             return {'basketItems': self.rows}
-        if method == 'sale.basketitem.add':
+        if method == 'sale.basketitem.addCatalogProduct':
             self.adds += 1
-            row = {**params['fields'], 'id': 678}
+            assert 'name' not in params['fields'] and 'module' not in params['fields']
+            row = {**params['fields'], 'id': 678, 'module': 'catalog',
+                   'productXmlId': 'f6474142-cbe9-11ef-b10d-a8a1595902d2',
+                   'catalogXmlId': 'f598e3d5-a1e5-4577-9b6e-c7d70b130f87',
+                   'productProviderClass': '\\Bitrix\\Catalog\\Product\\CatalogProvider'}
             self.rows.append(row)
             if self.disconnect == 'basket':
                 raise TimeoutError()
@@ -94,3 +98,18 @@ def test_modified_basket_is_not_overwritten():
     with pytest.raises(ExportError, match='изменён'):
         export_step(job(), remote, [], lambda: None)
     assert remote.adds == 0
+
+
+@pytest.mark.parametrize('field,value', [('productXmlId', ''), ('productXmlId', 'over-p1-auto-123'),
+    ('catalogXmlId', ''), ('productProviderClass', ''), ('module', '1c_exchange')])
+def test_missing_commerceml_identity_is_not_reported_sent(field, value):
+    remote = Remote()
+    entry = job()
+    items = [{'productId': 69352, 'quantity': 3, 'price': '2433', 'currency': 'KZT'}]
+    export_step(entry, remote, items, lambda: None)
+    remote.rows[0][field] = value
+    entry.state = 'queued'
+    with pytest.raises(ExportError, match='идентификаторы'):
+        export_step(entry, remote, items, lambda: None)
+    assert entry.state != 'sent'
+    assert remote.adds == 1
