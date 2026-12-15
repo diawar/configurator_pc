@@ -38,11 +38,12 @@ def decrypt(value: str, purpose: str) -> bytes:
 def rotate_legacy_data(db):
     if not get_settings().corelab_data_secret:
         return
-    from .models import AIProviderSetting, BuildOrderContact, P1SyncSetting
+    from .models import AIProviderSetting, BuildOrderContact, Organization, P1SyncSetting
 
     fields = ((AIProviderSetting, AIProviderSetting.encrypted_api_key, "corelab-ai-settings-v1"),
               (P1SyncSetting, P1SyncSetting.encrypted_token, "corelab-ai-settings-v1"),
-              (BuildOrderContact, BuildOrderContact.ciphertext, "corelab-order-contact-v1"))
+              (BuildOrderContact, BuildOrderContact.ciphertext, "corelab-order-contact-v1"),
+              (Organization, Organization.bitrix_webhook_ciphertext, "bitrix-sale-webhook-v1"))
     for model, field, purpose in fields:
         query = select(model).where(field.is_not(None), field != "", ~field.startswith(PREFIX)).with_for_update()
         for row in db.scalars(query):

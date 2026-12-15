@@ -302,6 +302,8 @@ app.include_router(values_router(admin_user, verify_csrf, edit_dependency=catalo
 from .settings_views import public_branding_router, settings_router
 app.include_router(settings_router(admin_user, chief_admin_user, verify_csrf, catalog_edit_dependency=catalog_editor))
 app.include_router(public_branding_router())
+from .bitrix_settings import bitrix_settings_router
+app.include_router(bitrix_settings_router(chief_admin_user, verify_csrf))
 
 from .mini_views import mini_router, mini_admin_router
 app.include_router(mini_router())

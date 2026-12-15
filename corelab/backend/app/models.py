@@ -12,6 +12,7 @@ class Organization(Base):
     welcome_headline: Mapped[list[str] | None] = mapped_column(JSONB)
     product_links: Mapped[dict | None] = mapped_column(JSONB)
     telegram_posts_token: Mapped[str | None] = mapped_column(Text)
+    bitrix_webhook_ciphertext: Mapped[str | None] = mapped_column(Text)
     mini_app_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     ai_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
     primary_color: Mapped[str] = mapped_column(String(7), nullable=False, default="#ff416c", server_default="#ff416c")

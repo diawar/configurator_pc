@@ -8,6 +8,7 @@ import './settings.css'
 import { MiniAppSettings } from './mini-app-settings'
 import { OrganizationOperations } from './organization-operations'
 import { ProductLinksSettings } from './product-links-settings'
+import { BitrixSettings } from './bitrix-settings'
 
 const API = import.meta.env.VITE_API_URL ?? ''
 const MODEL_OPTIONS: Record<string, { id: string; label: string }[]> = {
@@ -129,6 +130,7 @@ export function SettingsPage() {
     <OrganizationUsers />
     <OrganizationOperations editable={canManageOrganization(organization?.role)} />
     <MiniAppSettings />
+    {canManageOrganization(organization?.role) && <BitrixSettings key={organization?.id} request={api} />}
     <ProductLinksSettings editable={canEditCatalog(organization?.role)} />
     <section className="settings-card" aria-labelledby="openai-settings-title">
       <div className="settings-card-heading"><div><h2 id="openai-settings-title">AI для мини приложения</h2><p>Для характеристик AI ищет официальные страницы; в мини-приложении отвечает клиенту.</p></div>
