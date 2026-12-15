@@ -637,6 +637,15 @@ def order_router(admin_user,verify_csrf):
             job.payload={**job.payload,'bitrixTestKey':key}
             db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.bitrix_test',
                 object_type='build_order',object_id=str(row.id),details={'source_order_id':source.id}))
+        else:
+            # Recheck a previous test against the live basket after a release or 1C exchange.
+            # Keep its remote identity and write intent, so this never creates a duplicate.
+            job = db.get(BitrixOrderExport, row.id)
+            if job is not None and job.state in ('sent', 'error'):
+                job.state = 'queued'
+                job.error = None
+                job.attempts = 0
+                job.due_at = int(time.time())
         db.commit()
         return {'id':row.id,'bitrix':export_summary(db.get(BitrixOrderExport,row.id))}
 
