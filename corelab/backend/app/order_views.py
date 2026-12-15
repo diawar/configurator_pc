@@ -23,6 +23,8 @@ from .manager_telegram import queue_manager_notices
 from .mini_integration import public_url
 from .models import BuildOrder, BuildOrderContact, BuildOrderTelegramDelivery, MiniAppIntegration, Organization, AuditLog, User
 from .order_telegram import TelegramDeliveryInput, queue_telegram_delivery
+from .bitrix_orders import enqueue as enqueue_bitrix, export_summary
+from .models import BitrixOrderExport
 
 PAYMENTS = ('В рассрочку','Рассрочка Kaspi', 'Удалённая оплата Kaspi', 'Удалённая оплата картой')
 ManagerPayment = Literal['В рассрочку','Рассрочка Kaspi','Удалённая оплата Kaspi','Удалённая оплата картой']
@@ -145,13 +147,13 @@ class StatusInput(BaseModel):
     model_config=ConfigDict(extra='forbid')
     status: Literal['new','in_progress','completed','cancelled']
 
-def summary(row,user,username=None,tracking_status=None):
+def summary(row,user,username=None,tracking_status=None,bitrix=None):
     branch = row.snapshot.get('pickupBranch') or {}
     city = row.snapshot['city']
     tracking = row.snapshot.get('tracking', {})
     if row.snapshot.get('intercityDelivery') is True:
         city = row.snapshot.get('deliveryCity') or 'Другой город'
-    return {'id':row.id,'status':row.status,'created_at':row.created_at.isoformat(),
+    return {'id':row.id,'status':row.status,'created_at':row.created_at.isoformat(),'bitrix':export_summary(bitrix),
             'total':row.snapshot['total'],'city':city,'urgent':row.snapshot.get('urgent') is True,
             'pickup_branch':branch.get('name') or branch.get('code'),
             'ready_date':branch.get('readyDate') or row.snapshot.get('readyDate'),
@@ -367,7 +369,8 @@ def order_router(admin_user,verify_csrf):
                 if body.telegram:
                     link = resume_url(row, public_url(db.get(MiniAppIntegration, organization_id))) if calculation_only else None
                     queue_telegram_delivery(db, row, body.telegram, calculation_only=calculation_only, resume_link=link)
-                if not calculation_only and not site_checkout:
+                if not calculation_only:
+                    enqueue_bitrix(db, row)
                     queue_manager_notices(db, row)
                 db.commit()
                 return order_receipt(row)
@@ -454,8 +457,8 @@ def order_router(admin_user,verify_csrf):
             BuildOrderTelegramDelivery.order_id == row.id, BuildOrderTelegramDelivery.kind == 'order'))
         if not previous_pdf:
             queue_telegram_delivery(db, row, telegram)
-        if manager:
-            queue_manager_notices(db, row)
+        enqueue_bitrix(db, row)
+        queue_manager_notices(db, row)
         db.commit()
         return order_receipt(row)
 
@@ -590,7 +593,10 @@ def order_router(admin_user,verify_csrf):
             query = query.where(TRACKING_STATUS == status)
         elif status:
             query = query.where(TRACKING_STATUS.is_(None), BuildOrder.status == status)
-        return {'items':[summary(row,user,name,tracking) for row,name,tracking in db.execute(query.order_by(BuildOrder.id.desc()).offset((page-1)*30).limit(31))]}
+        rows=list(db.execute(query.order_by(BuildOrder.id.desc()).offset((page-1)*30).limit(31)))
+        exports={job.order_id:job for job in db.scalars(select(BitrixOrderExport).where(
+            BitrixOrderExport.order_id.in_([row.id for row,_,_ in rows])))} if rows else {}
+        return {'items':[summary(row,user,name,tracking,exports.get(row.id)) for row,name,tracking in rows]}
 
     @router.get('/api/v1/admin/orders/{order_id}')
     def detail(order_id:int,response:Response,user=Depends(admin_user),db:Session=Depends(get_db)):
@@ -599,12 +605,40 @@ def order_router(admin_user,verify_csrf):
             BuildOrder.id == row.id, BuildOrder.organization_id == row.organization_id,
         ))
         payload={**summary(row,user,owner_name(db,row),tracking),'snapshot':row.snapshot,'quote_ref':row.quote_ref,
+                 'bitrix':export_summary(db.get(BitrixOrderExport, row.id)),
                  'customer':order_customer(db,row,user),'can_view_customer':can_view_customer(row,user),
                  'consent_version':row.consent_version}
         db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.viewed',object_type='build_order',object_id=str(row.id),details={}))
         db.commit()
         response.headers['Cache-Control']='no-store'
         return payload
+
+    @router.post('/api/v1/admin/orders/{order_id}/bitrix-test', dependencies=[Depends(verify_csrf)])
+    async def bitrix_test(order_id:int,request:Request,user=Depends(admin_user),db:Session=Depends(get_db)):
+        if user.role not in ('chief_admin','platform_admin') or user.organization_id != 1:
+            raise HTTPException(403, 'Только администратор организации OVER')
+        source=load_admin_order(db,user.organization_id,order_id)
+        data=await request.json()
+        if not isinstance(data,dict):
+            raise HTTPException(422,'Некорректный запрос')
+        key=data.get('existing_test_key')
+        if not isinstance(key,str) or not re.fullmatch(r'over-ai-test-[0-9]{8}-[1-9][0-9]*',key):
+            raise HTTPException(422,'Укажите ключ ранее созданного пробного заказа')
+        receipt_key=hashlib.sha256(key.encode()).hexdigest()
+        row=existing_order(db,user.organization_id,receipt_key,lock=True)
+        if row is None:
+            row=BuildOrder(organization_id=user.organization_id,idempotency_key=receipt_key,
+                payload_hash=receipt_key,quote_ref=uuid4().hex,snapshot={**source.snapshot,'bitrixTestKey':key},
+                payment_method=source.payment_method,consent_version=MANAGER_ORDER,status='new')
+            db.add(row);db.flush()
+            job=enqueue_bitrix(db,row)
+            if job is None:
+                raise HTTPException(409,'Сначала настройте вебхук Битрикс')
+            job.payload={**job.payload,'bitrixTestKey':key}
+            db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.bitrix_test',
+                object_type='build_order',object_id=str(row.id),details={'source_order_id':source.id}))
+        db.commit()
+        return {'id':row.id,'bitrix':export_summary(db.get(BitrixOrderExport,row.id))}
 
     @router.patch('/api/v1/admin/orders/{order_id}')
     def update(order_id:int,body:StatusInput,request:Request,user=Depends(admin_user),db:Session=Depends(get_db)):
