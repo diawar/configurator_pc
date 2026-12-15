@@ -124,7 +124,7 @@
         <div id="order-delivery-city-entry" class="checkout-field" hidden>
           <label for="order-delivery-city">Город или населённый пункт доставки</label><input id="order-delivery-city" maxlength="120" autocomplete="address-level2">
         </div>
-        <p class="checkout-notice" id="order-confirmation-notice">Вы подтверждаете состав, стоимость и срок готовности сборки и соглашаетесь на обработку имени и контакта для оформления заявки. Контакты хранятся до 90 дней и доступны ответственному менеджеру выбранного магазина. Менеджер свяжется с Вами. Оплата сейчас не списывается.</p>
+        <p class="checkout-notice" id="order-confirmation-notice">Вы подтверждаете состав, стоимость и срок готовности сборки и соглашаетесь на обработку имени и телефона или email для оформления заказа. Эти данные попадут в комментарий к заказу в Битриксе и 1С и будут доступны сотрудникам, работающим с заказом. В конфигураторе контакты хранятся до 90 дней. Менеджер свяжется с Вами. Оплата сейчас не списывается.</p>
         <p class="budget-alert" id="order-error" role="alert"></p><button class="primary" id="order-confirm" type="submit" aria-describedby="order-confirmation-notice">Подтвердить заказ</button>
         <button class="quiet checkout-contact-link" id="order-back-to-calculation" type="button">Вернуться к расчёту</button>
       </form>
@@ -137,6 +137,6 @@
   <script src="viewport.js?v=editor-compact" defer></script>
   <script src="quote-part-order.js?v=warehouse-addresses" defer></script>
   <script src="build-intake.js?v=two-ssds" defer></script>
-  <script src="app.js?v=warehouse-addresses" defer></script>
+  <script src="app.js?v=order-contact-v2" defer></script>
 </body>
 </html>

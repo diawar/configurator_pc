@@ -62,6 +62,17 @@ def signed(data,org=1):
     return {'content':raw,'headers':{'Content-Type':'application/json','X-CoreLab-AI-Timestamp':stamp,'X-CoreLab-AI-Auth':auth}}
 
 
+def test_new_checkout_comment_uses_encrypted_contact_without_copying_to_snapshot(api):
+    from app.bitrix_orders import customer_comment
+    client, factory = api
+    body = dict(payload(), consent_version='order-contact-v2')
+    receipt = client.post('/api/v1/internal/orders', **signed(body)).json()
+    with factory() as db:
+        row = db.get(BuildOrder, receipt['id'])
+        assert body['contact'] not in str(row.snapshot)
+        assert body['contact'] in customer_comment(db, row)
+
+
 def test_staff_telegram_link_and_private_order_notices(api, monkeypatch):
     from app import manager_telegram, order_telegram
 

@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
-from app.bitrix_orders import Client, ExportError, basket, export_step, flatten, order_city
+from app.bitrix_orders import customer_comment, Client, ExportError, basket, export_step, flatten, order_city
 
 
 @pytest.mark.parametrize("payload,expected", [
@@ -57,7 +57,7 @@ class Remote:
             assert 'id' not in fields
             assert fields['userId'] == 6369 and fields['xmlId'] == 'over-ai-42'
             self.comments = fields['comments']
-            self.props = {str(i*7): dict(p, code={24:'REGION',6:'LOCATION'}[p['orderPropsId']])
+            self.props = {str(i*7): dict(p, code={24:'REGION',6:'LOCATION',1:'FIO'}[p['orderPropsId']])
                           for i,p in enumerate(fields['propertyValues'])}
             self.rows = [dict(row, productXmlId='f6474142-cbe9-11ef-b10d-a8a1595902d2',
                               catalogXmlId='f598e3d5-a1e5-4577-9b6e-c7d70b130f87')
@@ -153,7 +153,7 @@ def test_region_and_location_before_basket(payload, region, location):
     items = basket(entry.payload, {'items': {'88945680': 'https://over-shop.kz/catalog/fans/69352/'}})
     for _ in range(2):
         export_step(entry, remote, items, lambda: None)
-    assert [p['value'] for p in remote.props.values()] == [region, location]
+    assert [p['value'] for p in remote.props.values()] == [region, location, 'Over AI Конфигуратор ПК']
     assert remote.rows[0]["quantity"] == 3
     assert remote.creates == remote.previews == 1
     if 'deliveryCity' in payload:
@@ -163,6 +163,7 @@ def test_region_and_location_before_basket(payload, region, location):
 @pytest.mark.parametrize("corrupt", [
     lambda o: o["propertyValues"]["0"].update(value="Алматы"),
     lambda o: o["propertyValues"]["7"].update(value="0000000278"),
+    lambda o: o["propertyValues"]["14"].update(value=""),
     lambda o: o["basketItems"].clear(),
     lambda o: o["basketItems"][0].update(quantity=1),
     lambda o: o["basketItems"][0].update(productXmlId=""),
@@ -176,3 +177,29 @@ def test_bad_preview_never_writes(corrupt):
     with pytest.raises(ExportError):
         export_step(entry, remote, items, lambda: None)
     assert remote.creates == 0 and not entry.operation and entry.state != 'sent'
+
+
+@pytest.mark.parametrize("value,label", [("+7 700 000 00 00", "Телефон"), ("test@example.invalid", "Email")])
+def test_customer_in_comments_only(value, label):
+    entry, remote = job(), Remote()
+    order = SimpleNamespace(organization_id=1, contact_id=4, consent_version="quote-v1;order-contact-v2")
+    contact = SimpleNamespace(organization_id=1, ciphertext="encrypted", expires_at=4102444800)
+    db = SimpleNamespace(get=lambda model, key: contact)
+    items = basket(sample(), {'items': {'88945680': 'https://over-shop.kz/catalog/fans/69352/'}})
+    import json
+    with patch("app.bitrix_orders.decrypt", return_value=json.dumps({"name": "Клиент Тест", "contact": value})) as decrypt:
+        for _ in range(2):
+            export_step(entry, remote, items, lambda: None, get_comment=lambda: customer_comment(db, order))
+        decrypt.assert_called_once()
+    assert f"Клиент: Клиент Тест. {label}: {value}\n" in remote.comments
+    assert value not in str(entry.payload) and value not in str(remote.props)
+    assert remote.creates == 1
+
+
+@pytest.mark.parametrize("version,org,expiry", [("v1", 1, 4102444800), ("v2", 2, 4102444800), ("v2", 1, 0)])
+def test_no_export_of_legacy_foreign_or_expired_contacts(version, org, expiry):
+    order = SimpleNamespace(organization_id=1, contact_id=4, consent_version="quote-v1;order-contact-" + version)
+    contact = SimpleNamespace(organization_id=org, ciphertext="encrypted", expires_at=expiry)
+    with patch("app.bitrix_orders.decrypt") as decrypt:
+        assert customer_comment(SimpleNamespace(get=lambda model, key: contact), order) == ""
+        decrypt.assert_not_called()

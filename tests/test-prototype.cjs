@@ -1180,7 +1180,7 @@ for(const edit of [false,true])test('OVER sends an intercity '+(edit?'edited':'i
   assert.equal(p.run('redirected'),undefined);
   assert.equal(saved.length,1);
   assert.equal(saved[0].paymentMethod,'В рассрочку');
-  assert.equal(saved[0].consentVersion,'order-contact-v1');
+  assert.equal(saved[0].consentVersion,'order-contact-v2');
   assert.equal(saved[0].deliveryCity,'Шымкент');
   assert.equal(saved[0].quote.parts[0][0],chosen.parts[0].skuOver);
 });
@@ -1213,7 +1213,7 @@ for(const telegramLaunch of [false,true])test('OVER pickup sends the manager a r
   assert.equal(p.elements.get('#order-confirm').textContent,'Сохраняем заявку…');
   await p.run('sendOrder()');
   assert.equal(sent.length,1);
-  assert.equal(sent[0].consentVersion,'order-contact-v1');
+  assert.equal(sent[0].consentVersion,'order-contact-v2');
   assert.equal(sent[0].telegramDelivery?.initData,telegramLaunch?'telegram-launch':undefined);
   assert.equal(sent[0].contact,'buyer@example.invalid');
   assert.equal(sent[0].deliveryCity,undefined);

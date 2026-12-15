@@ -11,7 +11,7 @@ from sqlalchemy import select
 from .bitrix_settings import HOST, PURPOSE, webhook_path
 from .data_encryption import decrypt
 from .db import SessionLocal
-from .models import BitrixOrderExport, BuildOrder, Organization
+from .models import BitrixOrderExport, BuildOrder, BuildOrderContact, Organization
 from .product_links import lookup
 
 
@@ -128,18 +128,40 @@ def enqueue(db, order):
 PROVIDER = r"\Bitrix\Catalog\Product\CatalogProvider"
 
 
-def order_fields(job, key, city, items):
+COMMENT_CONSENT = "order-contact-v2"
+BUYER_NAME = "Over AI Конфигуратор ПК"
+
+
+def customer_comment(db, order):
+    # Never copy personal data into the retry queue or export logs.
+    if order.organization_id != 1 or order.consent_version != "quote-v1;" + COMMENT_CONSENT:
+        return ""
+    contact = db.get(BuildOrderContact, order.contact_id) if order.contact_id else None
+    if (not contact or contact.organization_id != order.organization_id
+            or not contact.ciphertext or contact.expires_at <= time.time()):
+        return ""
+    data = json.loads(decrypt(contact.ciphertext, "corelab-order-contact-v1"))
+    # Avoid HTML and bracketed service markers interpreted by the 1C import.
+    def clean(value):
+        return " ".join(re.sub(r"[\[\]<>]", " ", value).split())
+    value = clean(data["contact"])
+    label = "Email" if "@" in value else "Телефон"
+    return f"Клиент: {clean(data['name'])}. {label}: {value}\n"
+
+
+def order_fields(job, key, city, items, comment=""):
     delivery = job.payload.get("deliveryCity")
     delivery_note = f"Город доставки клиента: {delivery}. " if delivery else ""
     return {"order": {
         "lid": "s1", "currency": "KZT", "personTypeId": 1, "userId": 6369, "xmlId": key,
         "comments": (f"Over AI Конфигуратор ПК. Заявка №{job.order_id}. "
+                     f"\n{comment}"
                      f"https://pc-configurator-admin.overclockers.kz/admin/orders?order_id={job.order_id}\n"
                      f"Город: {city}. {delivery_note}"
                      f"Получение: {job.payload.get('pickupBranch', {}).get('address', '')}. "
                      f"Готовность: {job.payload.get('readyDate', '')}. Способ оплаты согласует менеджер."),
         "propertyValues": [{"orderPropsId": pid, "value": val}
-                           for pid, val in city_properties(city).values()],
+                           for pid, val in (*city_properties(city).values(), (1, BUYER_NAME))],
         "basketItems": [
             {"productId": item["productId"], "quantity": item["quantity"], "price": item["price"],
              "currency": item["currency"], "module": "catalog", "productProviderClass": PROVIDER,
@@ -148,12 +170,18 @@ def order_fields(job, key, city, items):
     }}
 
 
-def verify_order(order, job, key, city, items):
+def verify_order(order, job, key, city, items, *, check_buyer=True):
     if int(order["userId"]) != 6369 or order.get("xmlId") != key:
         raise ExportError("Не подтверждён покупатель или ключ заказа Битрикс")
     if order.get("canceled") == "Y":
         raise ExportError("Заказ в Битриксе отменён")
     check_city(order, city)
+    if check_buyer:
+        buyers = [row for row in collection(order.get("propertyValues"))
+                  if row.get("code") == "FIO" or str(row.get("orderPropsId")) == "1"]
+        if (len(buyers) != 1 or buyers[0].get("code") != "FIO"
+                or str(buyers[0].get("orderPropsId")) != "1" or buyers[0].get("value") != BUYER_NAME):
+            raise ExportError("Не подтверждено имя контрагента Битрикс")
     rows = collection(order.get("basketItems"))
     by_key = {row.get("xmlId"): row for row in rows}
     if not items or len(rows) != len(items) or set(by_key) != {f"{key}:{i}" for i in range(len(items))}:
@@ -173,7 +201,7 @@ def verify_order(order, job, key, city, items):
         raise ExportError("Итог Битрикс не совпадает с расчётом")
 
 
-def export_step(job, client, items, persist):
+def export_step(job, client, items, persist, *, get_comment=None):
     """Preview without saving, create in one write, reconcile retries read-only."""
     city = order_city(job.payload)
     key = job.payload.get("bitrixTestKey") or f"over-ai-{job.order_id}"
@@ -189,7 +217,7 @@ def export_step(job, client, items, persist):
             raise ExportError("Ответ на создание потерян. Повтор заблокирован до сверки заказа")
         if not items:
             raise ExportError("Нельзя создать пустой заказ")
-        fields = order_fields(job, key, city, items)
+        fields = order_fields(job, key, city, items, get_comment() if get_comment else "")
         preview = client.call("sale.order.tryModify", fields=fields)["order"]
         verify_order(preview, job, key, city, items)
         job.operation = "create"
@@ -201,7 +229,7 @@ def export_step(job, client, items, persist):
     job.remote_number = str(order.get("accountNumber") or job.remote_id)
     persist()
     confirmed = client.call("sale.order.get", id=job.remote_id)["order"]
-    verify_order(confirmed, job, key, city, items)
+    verify_order(confirmed, job, key, city, items, check_buyer=not remote or bool(job.operation))
     job.operation = ""
     job.state = "sent"
     job.error = None
@@ -241,7 +269,8 @@ def deliver_pending_bitrix(session_factory=SessionLocal):
                 if job.state != 'sent':
                     job.due_at = int(time.time()) + 600
                 db.commit()
-            export_step(job, Client(path, order_city(job.payload)), items, persist)
+            export_step(job, Client(path, order_city(job.payload)), items, persist,
+                        get_comment=lambda: customer_comment(db, order))
         except Exception as exc:
             job.state = "error"
             job.error = str(exc) if isinstance(exc, ExportError) else "Нет подтверждённого ответа Битрикс"

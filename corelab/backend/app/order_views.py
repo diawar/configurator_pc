@@ -23,7 +23,7 @@ from .manager_telegram import queue_manager_notices
 from .mini_integration import public_url
 from .models import BuildOrder, BuildOrderContact, BuildOrderTelegramDelivery, MiniAppIntegration, Organization, AuditLog, User
 from .order_telegram import TelegramDeliveryInput, queue_telegram_delivery
-from .bitrix_orders import enqueue as enqueue_bitrix, export_summary
+from .bitrix_orders import COMMENT_CONSENT, enqueue as enqueue_bitrix, export_summary
 from .models import BitrixOrderExport
 
 PAYMENTS = ('В рассрочку','Рассрочка Kaspi', 'Удалённая оплата Kaspi', 'Удалённая оплата картой')
@@ -31,6 +31,7 @@ ManagerPayment = Literal['В рассрочку','Рассрочка Kaspi','У�
 CONSENT_VERSION = 'order-contact-v1'
 SITE_CONSENT_VERSION = 'order-site-v1'
 MANAGER_ORDER = 'quote-v1;' + CONSENT_VERSION
+MANAGER_ORDERS = (MANAGER_ORDER, 'quote-v1;' + COMMENT_CONSENT)
 WEBSITE_HANDOFF = 'quote-v1;' + SITE_CONSENT_VERSION
 OVER_SHOP_PAYMENT = 'Оплата на сайте OVER'
 RESUME_TOKEN = r'^[a-f0-9]{32}\.[a-f0-9]{32}$'
@@ -79,11 +80,12 @@ class ManagerResumeInput(OrderContactInput):
     contact: str = Field(min_length=5,max_length=120)
     consent: Literal[True]
     payment_method: ManagerPayment
+    consent_version: Literal[CONSENT_VERSION,COMMENT_CONSENT] = CONSENT_VERSION
 
 class OrderInput(OrderContactInput):
     idempotency_key: str = Field(pattern=r'^[a-f0-9]{48,64}$')
     build_consent: Literal[True]
-    consent_version: Literal[CONSENT_VERSION,SITE_CONSENT_VERSION,CALCULATION_CONSENT_VERSION]
+    consent_version: Literal[CONSENT_VERSION,COMMENT_CONSENT,SITE_CONSENT_VERSION,CALCULATION_CONSENT_VERSION]
     payment_method: ManagerPayment | Literal[OVER_SHOP_PAYMENT]
     snapshot: dict
     intent_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
@@ -202,7 +204,7 @@ def resume_signature(organization_id, quote_ref):
 
 
 def resume_token(row):
-    legacy_manager = row.consent_version == MANAGER_ORDER and row.snapshot.get('previousWebsiteHandoff') is True
+    legacy_manager = row.consent_version in MANAGER_ORDERS and row.snapshot.get('previousWebsiteHandoff') is True
     if row.quote_ref and row.organization_id == 1 and (row.consent_version in (SAVED_CALCULATION, WEBSITE_HANDOFF) or legacy_manager):
         return f'{row.quote_ref}.{resume_signature(row.organization_id, row.quote_ref)}'
     return None
@@ -235,7 +237,7 @@ def resumable_order(db, organization_id, token, *, lock=False):
         return None
     query = select(BuildOrder).join(Organization, Organization.id == BuildOrder.organization_id).where(
         BuildOrder.organization_id == organization_id, BuildOrder.quote_ref == quote_ref,
-        BuildOrder.consent_version.in_((SAVED_CALCULATION, MANAGER_ORDER, WEBSITE_HANDOFF)),
+        BuildOrder.consent_version.in_((SAVED_CALCULATION, *MANAGER_ORDERS, WEBSITE_HANDOFF)),
         Organization.is_active, Organization.mini_app_enabled, Organization.onboarding_required.is_(False),
     )
     return db.scalar(query.with_for_update(of=BuildOrder) if lock else query)
@@ -324,7 +326,7 @@ def order_router(admin_user,verify_csrf):
             checkout_url = body.snapshot.get('checkoutUrl')
             if organization_id != 1 or not isinstance(checkout_url, str) or not re.fullmatch(OVER_SHOP_CONFIG_URL, checkout_url):
                 raise HTTPException(422, 'Некорректная ссылка на сборку OVER')
-        elif body.consent_version != CONSENT_VERSION or body.consent is not True or body.name is None or body.contact is None:
+        elif body.consent_version not in (CONSENT_VERSION, COMMENT_CONSENT) or body.consent is not True or body.name is None or body.contact is None:
             raise HTTPException(422, 'Проверьте контакт и подтверждённое предложение')
         elif body.snapshot.get('intercityDelivery') and not body.snapshot.get('deliveryCity'):
             raise HTTPException(422, 'Укажите город доставки')
@@ -422,7 +424,7 @@ def order_router(admin_user,verify_csrf):
             raise HTTPException(404, 'Saved calculation not found')
         if row.website_order_number:
             return {'completed': True, 'id': row.id}
-        if row.consent_version == MANAGER_ORDER:
+        if row.consent_version in MANAGER_ORDERS:
             return {**order_receipt(row), 'manager_submitted': True, 'payment_method': row.payment_method}
         legacy = row.consent_version == WEBSITE_HANDOFF
         if legacy and handoff is not None and manager is None:
@@ -446,7 +448,7 @@ def order_router(admin_user,verify_csrf):
             db.flush()
             row.contact_id = contact.id
             row.payment_method = manager.payment_method
-            row.consent_version = MANAGER_ORDER
+            row.consent_version = 'quote-v1;' + manager.consent_version
         else:
             row.payment_method = OVER_SHOP_PAYMENT
             row.consent_version = 'quote-v1;' + SITE_CONSENT_VERSION
@@ -504,7 +506,7 @@ def order_router(admin_user,verify_csrf):
         row = db.scalar(select(BuildOrder).where(
             BuildOrder.organization_id == 1, BuildOrder.quote_ref == body.quote_ref,
             or_(BuildOrder.consent_version == WEBSITE_HANDOFF,
-                and_(BuildOrder.consent_version == MANAGER_ORDER, BuildOrder.snapshot['previousWebsiteHandoff'].as_boolean().is_(True))),
+                and_(BuildOrder.consent_version.in_(MANAGER_ORDERS), BuildOrder.snapshot['previousWebsiteHandoff'].as_boolean().is_(True))),
         ).with_for_update())
         if row is None:
             raise HTTPException(404, 'Quote handoff not found')

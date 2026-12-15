@@ -7,7 +7,7 @@ const {createServer}=require('../tools/preview-app.cjs');
 function setup(){
  const build={city:'Алматы',purpose:'Для офиса',tasks:'Word',total:167784,budget:167784,rulesVersion:'v1',calendarVersion:'c1',createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+86400000).toISOString(),
   parts:[{skuOver:'sku',quantity:1,price:167784,name:'CPU',category:'Процессоры'}],pickupBranch:{code:'ALP',name:'Филиал',readyDate:'2026-11-20'}};
- return {build,body:{sessionId:'a'.repeat(48),requestId:'b'.repeat(48),name:'Тест',contact:'test@example.invalid',paymentMethod:'Удалённая оплата Kaspi',consent:true,buildConsent:true,consentVersion:'order-contact-v1',quote:quoteIdentity(build)},chatService:{recordedCheckout:()=>({build,profile:{cpu:'AMD',budget:130000}})}};
+ return {build,body:{sessionId:'a'.repeat(48),requestId:'b'.repeat(48),name:'Тест',contact:'test@example.invalid',paymentMethod:'Удалённая оплата Kaspi',consent:true,buildConsent:true,consentVersion:'order-contact-v2',quote:quoteIdentity(build)},chatService:{recordedCheckout:()=>({build,profile:{cpu:'AMD',budget:130000}})}};
 }
 test('an intercity calculation cannot be submitted as a pickup order',async()=>{
  const {build,body,chatService}=setup();
@@ -46,7 +46,7 @@ test('a saved calculation confirms the new price before sending the same exact p
  const fresh={...snapshot,expiresAt:build.expiresAt,total:180000,parts:[{...snapshot.parts[0],price:180000}]};
  const token='a'.repeat(32)+'.'+'b'.repeat(32);
  const body={action:'resume_checkout',resumeToken:token,paymentMethod:'В рассрочку',
-  buildConsent:true,consentVersion:'order-contact-v1',consent:true,name:'Тест',contact:'test@example.invalid'};
+  buildConsent:true,consentVersion:'order-contact-v2',consent:true,name:'Тест',contact:'test@example.invalid'};
  const commits=[];
  const options={organizationId:1,
   revalidate:async request=>{
@@ -70,6 +70,7 @@ test('a saved calculation confirms the new price before sending the same exact p
  assert.equal(commits[0].handoff.parts[0].quantity,2);
  assert.equal(commits[0].handoff.checkoutUrl,undefined);
  assert.equal(commits[0].manager.contact,body.contact);
+ assert.equal(commits[0].manager.consent_version,'order-contact-v2');
 });
 
 test('installment prices for multiple identical modules use integer minor units, including saved quotes',async()=>{
@@ -294,7 +295,7 @@ for(const intercity of [false,true])test('OVER manager checkout saves '+(interci
   const first=await submitOrder(f.body,options);
   assert.deepEqual(first.payload,{id:37,status:'new'});
   assert.equal(stored.payment_method,'В рассрочку');
-  assert.equal(stored.consent_version,'order-contact-v1');
+  assert.equal(stored.consent_version,'order-contact-v2');
   assert.equal(stored.contact,f.body.contact);
   assert.equal(stored.snapshot.checkoutUrl,undefined);
   assert.equal(stored.snapshot.total,f.build.total);

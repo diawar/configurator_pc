@@ -63,7 +63,7 @@ function telegramDelivery(body){
  return {telegram:{init_data:data.initData,alias}};
 }
 function managerContact(body){
- if(body.consent!==true||body.consentVersion!=='order-contact-v1'||!payments.has(body.paymentMethod)||
+ if(body.consent!==true||!['order-contact-v1','order-contact-v2'].includes(body.consentVersion)||!payments.has(body.paymentMethod)||
     typeof body.name!=='string'||typeof body.contact!=='string')return null;
  const name=body.name.trim(),contact=body.contact.trim();
  const phone=/^[+\d\s()\-]+$/.test(contact)&&/^\d{10,15}$/.test(contact.replace(/\D/g,''));
@@ -116,7 +116,7 @@ async function resumeOrder(body,{organizationId,revalidate,post=internalPost,now
    return {status:200,payload:{id,build:customerSnapshot(orderSnapshot(verified,verified,verified,deliveryCity)),confirmation}};
  }
  return post('/api/v1/internal/orders/resume',organizationId,{token,handoff,
-   manager:{...manager,payment_method:method},...telegramDelivery(body)});
+   manager:{...manager,payment_method:method,consent_version:body.consentVersion},...telegramDelivery(body)});
 }
 async function submitOrder(body,{organizationId,chatService,revalidate,post=internalPost,now=Date.now}){
  const receivedAt=now();

@@ -2689,7 +2689,7 @@ async function sendOrder(event){
     const request={
       ...(resumed?{action:'resume_checkout',resumeToken:state.resumeToken,confirmation:state.resumeConfirmation}:
         {sessionId:state.sessionId,requestId:state.orderRequestId,...calculationReference()}),
-      ...contactDetails,buildConsent:true,consentVersion:'order-contact-v1',paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),
+      ...contactDetails,buildConsent:true,consentVersion:'order-contact-v2',paymentMethod:state.method,quote:paymentQuoteIdentity(state.currentBuild,state.method),
       journey:journeyData()
     };
     const response=await fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...request,...telegram})});
