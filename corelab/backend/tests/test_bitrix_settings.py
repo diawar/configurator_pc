@@ -28,6 +28,7 @@ def test_only_checks_declared_methods_on_bitrix_host():
         ).encode())),
         Mock(status=403),
         Mock(status=302),
+        Mock(status=403),
     ]
     with patch("app.bitrix_settings.HTTPSConnection") as connect:
         connect.return_value.getresponse.side_effect = replies
@@ -38,6 +39,6 @@ def test_only_checks_declared_methods_on_bitrix_host():
         ("POST", path + "/method.get.json", f"name={method}") for method in METHODS
     ]
     assert not result["ok"]
-    assert [method["http_status"] for method in result["methods"]] == [200, 403, 302]
+    assert [method["http_status"] for method in result["methods"]] == [200, 403, 302, 403]
     assert result["methods"][0]["available"] is True
     assert "example-token" not in json.dumps(result)

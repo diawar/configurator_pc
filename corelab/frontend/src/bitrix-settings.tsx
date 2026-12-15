@@ -88,7 +88,7 @@ export function BitrixSettings({ request }: { request: Request }) {
     </form>
     {error && <p className="settings-message error" role="alert">{error}</p>}
     {result && <div role="status">
-      <p>{result.ok ? 'Подключение работает. Все три метода доступны.' : 'Подключение не прошло полную проверку.'}</p>
+      <p>{result.ok ? 'Подключение работает. Все необходимые методы доступны.' : 'Подключение не прошло полную проверку.'}</p>
       <ul>{result.methods.map(method => <li key={method.method}><code>{method.method}</code> — {methodStatus(method)}</li>)}</ul>
     </div>}
   </section>

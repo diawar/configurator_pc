@@ -16,7 +16,7 @@ from .models import AuditLog, Organization
 HOST = "over-shop.kz"
 PURPOSE = "bitrix-sale-webhook-v1"
 WEBHOOK = re.compile(r"https://over-shop\.kz(/rest/[1-9][0-9]{0,18}/[A-Za-z0-9_-]{8,256})/?")
-METHODS = ("sale.order.add", "sale.order.modify", "sale.order.list")
+METHODS = ("sale.order.tryModify", "sale.order.modify", "sale.order.list", "sale.order.get")
 MAX_RESPONSE = 16_384
 
 
