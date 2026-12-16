@@ -1,4 +1,5 @@
 """Durable order export. Ambiguous writes are reconciled, never blindly repeated."""
+from datetime import date
 from decimal import Decimal
 from http.client import HTTPSConnection
 import json
@@ -154,22 +155,18 @@ def customer_comment(db, order):
     # Avoid HTML and bracketed service markers interpreted by the 1C import.
     def clean(value):
         return " ".join(re.sub(r"[\[\]<>]", " ", value).split())
-    value = clean(data["contact"])
-    label = "Email" if "@" in value else "Телефон"
-    return f"Клиент: {clean(data['name'])}. {label}: {value}\n"
+    return "\n".join(filter(None, (clean(data["name"]), clean(data["contact"]))))
 
 
-def order_fields(job, key, city, items, comment=""):
-    delivery = job.payload.get("deliveryCity")
-    delivery_note = f"Город доставки клиента: {delivery}. " if delivery else ""
+def order_fields(job, key, city, items, contact="", *, payment_method=None, missing=()):
+    ready = job.payload.get("readyDate")
+    if ready:
+        ready = date.fromisoformat(ready).strftime("%d.%m.%Y")
+    lines = (f"№{job.order_id}", contact.strip(), job.payload.get("deliveryCity") or city,
+             payment_method, ready)
     return {"order": {
         "lid": "s1", "currency": "KZT", "personTypeId": 1, "userId": 6369, "xmlId": key,
-        "comments": (f"Over AI Конфигуратор ПК. Заявка №{job.order_id}. "
-                     f"\n{comment}"
-                     f"https://pc-configurator-admin.overclockers.kz/admin/orders?order_id={job.order_id}\n"
-                     f"Город: {city}. {delivery_note}"
-                     f"Получение: {job.payload.get('pickupBranch', {}).get('address', '')}. "
-                     f"Готовность: {job.payload.get('readyDate', '')}. Способ оплаты согласует менеджер."),
+        "comments": partial_note(items, missing) + "\n".join(filter(None, lines)),
         "propertyValues": [{"orderPropsId": pid, "value": val}
                            for pid, val in (*city_properties(city).values(), (1, BUYER_NAME))],
         "basketItems": [
@@ -232,7 +229,7 @@ def verify_order(order, job, key, city, items, *, check_buyer=True, missing=(), 
         raise ExportError("Итог Битрикс не совпадает с расчётом")
 
 
-def export_step(job, client, items, persist, *, get_comment=None, missing=None):
+def export_step(job, client, items, persist, *, get_comment=None, missing=None, payment_method=None):
     """Preview without saving, create in one write, reconcile retries read-only."""
     plan = job.payload.get("partialExport")
     if plan:
@@ -253,7 +250,7 @@ def export_step(job, client, items, persist, *, get_comment=None, missing=None):
         if not items:
             raise ExportError("Нельзя создать пустой заказ")
         contact = get_comment() if get_comment else ""
-        fields = order_fields(job, key, city, items, partial_note(items, missing) + contact)
+        fields = order_fields(job, key, city, items, contact, payment_method=payment_method, missing=missing)
         preview = client.call("sale.order.tryModify", fields=fields)["order"]
         bad = set()
         verify_order(preview, job, key, city, items, missing=missing, bad_guids=bad)
@@ -262,7 +259,7 @@ def export_step(job, client, items, persist, *, get_comment=None, missing=None):
                 raise ExportError("Нет товаров с подтверждённым GUID для 1С. Заказ не создан")
             missing.extend(dict(items[i], reason="не подтверждён GUID для 1С") for i in sorted(bad))
             items = [item for i, item in enumerate(items) if i not in bad]
-            fields = order_fields(job, key, city, items, partial_note(items, missing) + contact)
+            fields = order_fields(job, key, city, items, contact, payment_method=payment_method, missing=missing)
             preview = client.call("sale.order.tryModify", fields=fields)["order"]
             verify_order(preview, job, key, city, items, missing=missing)
         if missing:
@@ -322,7 +319,7 @@ def deliver_pending_bitrix(session_factory=SessionLocal):
                     job.due_at = int(time.time()) + 600
                 db.commit()
             export_step(job, Client(path, order_city(job.payload)), items, persist,
-                        get_comment=lambda: customer_comment(db, order), missing=missing)
+                        get_comment=lambda: customer_comment(db, order), missing=missing, payment_method=order.payment_method)
         except Exception as exc:
             job.state = "error"
             job.error = str(exc) if isinstance(exc, ExportError) else "Нет подтверждённого ответа Битрикс"

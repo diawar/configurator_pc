@@ -156,8 +156,7 @@ def test_region_and_location_before_basket(payload, region, location):
     assert [p['value'] for p in remote.props.values()] == [region, location, 'Over AI Конфигуратор ПК']
     assert remote.rows[0]["quantity"] == 3
     assert remote.creates == remote.previews == 1
-    if 'deliveryCity' in payload:
-        assert 'Семей' in remote.comments
+    assert remote.comments.splitlines() == ['№42', payload.get('deliveryCity', region)]
 
 
 @pytest.mark.parametrize("corrupt", [
@@ -179,9 +178,11 @@ def test_bad_preview_never_writes(corrupt):
     assert remote.creates == 0 and not entry.operation and entry.state != 'sent'
 
 
-@pytest.mark.parametrize("value,label", [("+7 700 000 00 00", "Телефон"), ("test@example.invalid", "Email")])
-def test_customer_in_comments_only(value, label):
+@pytest.mark.parametrize("value", ["+7 700 000 00 00", "test@example.invalid"])
+@pytest.mark.parametrize("payment", ["Рассрочка Kaspi", "Удалённая оплата картой", "В рассрочку", "Удалённая оплата Kaspi"])
+def test_customer_in_comments_only(value, payment):
     entry, remote = job(), Remote()
+    entry.payload.update(readyDate="2026-12-18", pickupBranch={"address": "Адрес склада"})
     order = SimpleNamespace(organization_id=1, contact_id=4, consent_version="quote-v1;order-contact-v2")
     contact = SimpleNamespace(organization_id=1, ciphertext="encrypted", expires_at=4102444800)
     db = SimpleNamespace(get=lambda model, key: contact)
@@ -189,9 +190,9 @@ def test_customer_in_comments_only(value, label):
     import json
     with patch("app.bitrix_orders.decrypt", return_value=json.dumps({"name": "Клиент Тест", "contact": value})) as decrypt:
         for _ in range(2):
-            export_step(entry, remote, items, lambda: None, get_comment=lambda: customer_comment(db, order))
+            export_step(entry, remote, items, lambda: None, get_comment=lambda: customer_comment(db, order), payment_method=payment)
         decrypt.assert_called_once()
-    assert f"Клиент: Клиент Тест. {label}: {value}\n" in remote.comments
+    assert remote.comments == f"№42\nКлиент Тест\n{value}\nАлматы\n{payment}\n18.12.2026"
     assert value not in str(entry.payload) and value not in str(remote.props)
     assert remote.creates == 1
 
@@ -222,14 +223,18 @@ def test_partial_order_and_retry():
     remote.corrupt = preview
     remote.disconnect = 'order'
     with pytest.raises(TimeoutError):
-        export_step(entry, remote, items, lambda: None, missing=missing, get_comment=lambda: 'private@example.invalid\n')
+        export_step(entry, remote, items, lambda: None, missing=missing, payment_method='Рассрочка Kaspi',
+                    get_comment=lambda: 'private@example.invalid\n')
     assert 'private@example.invalid' not in str(entry.payload)
     export_step(entry, remote, [], lambda: None)
     assert entry.state == 'sent' and remote.creates == 1 and remote.previews == 2
     assert len(remote.rows) == 1 and remote.rows[0]['quantity'] == 3
     entry.attempts = 2
     warning = export_summary(entry)['warning']
-    assert warning in remote.comments
+    assert remote.comments.startswith(warning)
+    assert remote.comments.endswith('№42\nprivate@example.invalid\nАлматы\nРассрочка Kaspi')
+    assert 'Patriot · 1 шт. × 25 729 ₸ = 25 729 ₸' in warning
+    assert 'ASRock · 1 шт. × 42 870 ₸ = 42 870 ₸' in warning
     for text in ['SKU 88945818', 'SKU 52833', '75 898 ₸', '7 299 ₸', '68 599 ₸', 'нет в sku.xml', 'GUID']:
         assert text in warning
 
