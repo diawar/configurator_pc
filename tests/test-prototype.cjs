@@ -1623,6 +1623,30 @@ test('straight to calculation with AI explains the budget refusal and accepts a 
   assert.ok(requests.every(({body})=>body.buildEngine==='ai'));
 });
 
+test('a budget below 100,000 is corrected before any calculation',async()=>{
+  const requests=[];
+  const p=prototype({search:'',fetcher:async(url,opts)=>{
+    if(url.startsWith('api/branding'))return {ok:true,json:async()=>({short_name:'OVER'})};
+    if(url.startsWith('api/status'))return {ok:true,json:async()=>({catalogLoaded:true,cities:['Павлодар'],ready:true,builderAvailable:true})};
+    const body=JSON.parse(opts.body);
+    requests.push(body.selection?.budget??body.budget);
+    if(url.startsWith('api/chat'))return {ok:true,json:async()=>({sessionId:'test-session',
+      profile:{...body.profile,...body.selection},action:{kind:'rebuild'}})};
+    return new Response(JSON.stringify({type:'result',status:422,payload:{error:'budget_too_low',priceFloor:120000}})+'\n',
+      {headers:{'Content-Type':'application/x-ndjson'}});
+  }});
+  await p.run('statusPromise');p.start();await new Promise(setImmediate);
+  p.choose('Павлодар');p.choose('Для офиса');p.run('submit("Без уточнений")');
+  for(const input of ['720','1000','1200','99 999']){
+    p.run(`submit(${JSON.stringify(input)})`);
+    assert.equal(p.run('state.step'),'budget');
+    assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/Укажите бюджет на системный блок от 100\s*000/);
+  }
+  assert.deepEqual(requests,[]);
+  p.run('submit("100 000")');await new Promise(setImmediate);
+  assert.deepEqual(requests,[100000,100000]);
+});
+
 test('an unconfirmed office build shows the catalog example and asks for a new budget',async()=>{
   const p=prototype({search:'',fetcher:async(url,opts)=>{
     if(url.startsWith('api/branding'))return {ok:true,json:async()=>({short_name:'OVER'})};

@@ -323,6 +323,7 @@ function restoreChat(saved){
   else if(step==='cpu')choices('Какого производителя процессора Вы предпочитаете?', ['AMD','Intel','На усмотрение специалиста'],chooseCpu);
   else if(step==='budget-payment')continueIntake();
   else if(step==='resolution')askResolution();
+  else if(step==='budget-confirm')askBudget();
   else if(step==='budget')textMode('Введите сумму в ₸','Например, 500 000 ₸',true);
   else textMode('Напишите сообщение…','Продолжите обсуждение Ваших задач.');
   if(saved.interrupted&&!resume&&!hasOrderReceipt)bot('<p>Страница была обновлена во время запроса. При необходимости отправьте сообщение повторно.</p>');
@@ -408,6 +409,16 @@ function askBudget(preface='',question='На какой бюджет Вы рас
   state.step='budget';
   bot(preface+`<p>${question}</p><p class="muted">Укажите сумму в тенге только на системный блок.</p>`);
   textMode('Введите сумму в ₸','Например, 500 000 ₸',true);
+}
+const minimumBuildBudget=100000;
+function isBelowMinimumBudget(amount){
+  return Number.isSafeInteger(amount)&&amount>0&&amount<minimumBuildBudget;
+}
+function askForMinimumBudget(amount){
+  state.budget=null;
+  delete state.pendingBudgetAmount;
+  askBudget(`<p>Вы указали ${money(amount)}.</p>`,`Укажите бюджет на системный блок от ${money(minimumBuildBudget)}.`);
+  refreshBrief();
 }
 function askResolution(preface=''){
   if(state.partPreferences?.gamingResolution||nextBuildQuestion(state)!=='resolution'){continueIntake(preface);return;}
@@ -575,6 +586,7 @@ async function aiTurn(message, selection, stageOverride=null) {
     Object.assign(state,profile);
     if(result.skippedTaskQuestions)state.skippedTaskQuestions=message;
     if(result.partPreferences)state.partPreferences=result.partPreferences;
+    if(isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
     const replyHtml=`<p>${escapeHTML(result.reply).replace(/\n/g,'<br>')}</p>`;
     const advanceFromTasks=state.step==='tasks'&&result.tasksClear;
     if(!advanceFromTasks&&!((stageOverride==='initial_build'||state.step==='proposal')&&
@@ -1687,6 +1699,7 @@ async function waitForQueuedBuild(request,signal,pending,waiting,notice){
 }
 
 async function loadProposal(requestGeneration=generation,changeRequest=null,originalMessage=null,selectionStartedAt=Date.now(),resumeRequest=null,savedQuote=null,deliveryDeadline=null,{showCheckoutPrompt=true}={}) {
+  if(!resumeRequest&&!savedQuote&&isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
   if(!state.budget||!state.cpu||!state.city||!state.purpose)return;
   const ownsBusy=!busy;
   if(ownsBusy){busy=true;input.readOnly=true;form.querySelector('button').disabled=true;}
@@ -2233,6 +2246,7 @@ function collectIntake(text){
   state.intakeText=[state.intakeText,text].filter(Boolean).join('\n').slice(0,1900);
 }
 function continueIntake(preface=''){
+  if(isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
   const question=nextBuildQuestion(state);
   if(noAiMode&&!demoMode&&organizationId===1&&state.budget&&!state.budgetPayment&&(question==='cpu'||question==='build')){
     state.step='budget-payment';
@@ -3040,7 +3054,22 @@ function submit(text) {
       input.setAttribute('aria-invalid','true');
       return;
     }
+    if(isBelowMinimumBudget(amount)){
+      input.removeAttribute('aria-invalid');
+      user(text);input.value='';resizeAnswer();
+      askForMinimumBudget(amount);
+      return;
+    }
     state.budget=amount;
+  }
+  if(state.step==='proposal'){
+    const digits=text.replace(/\s/g,'');
+    const amount=/^\d+$/.test(digits)?Number(digits):parseBuildIntake(text).budget;
+    if(isBelowMinimumBudget(amount)){
+      user(text);input.value='';resizeAnswer();
+      askForMinimumBudget(amount);
+      return;
+    }
   }
   input.removeAttribute('aria-invalid');
   const pending=state.step==='proposal'&&pendingProposalAction?.build===state.currentBuild?pendingProposalAction:null;
@@ -3063,7 +3092,7 @@ function submit(text) {
     state.pendingAI=null;
     state.skippedTaskQuestions=text;
     if(!state.purpose)state.purpose='Для офиса';
-    if(state.budget)bot(`<p>Подберу сборку под бюджет ${money(state.budget)}.</p>`);
+    if(state.budget&&!isBelowMinimumBudget(state.budget))bot(`<p>Подберу сборку под бюджет ${money(state.budget)}.</p>`);
     continueIntake();
     refreshBrief();
     return;
@@ -3079,6 +3108,11 @@ function submit(text) {
       break;
     case 'tasks':
       collectIntake(text);
+      if(isBelowMinimumBudget(state.budget)){
+        state.tasks=parseBuildIntake(text).tasks||state.tasks;
+        askForMinimumBudget(state.budget);
+        break;
+      }
       if(demoMode||!aiAvailable&&(!customerBuildQueue||aiFallbackReason||noAiMode)){state.tasks=text;continueIntake();}
       else void aiTurn(text);
       break;
