@@ -4,6 +4,7 @@ import logging
 import time
 from types import SimpleNamespace
 
+from .customer_wishes import visible_snapshot
 from cryptography.fernet import InvalidToken
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -53,7 +54,7 @@ def queue_telegram_delivery(db, order, delivery, *, calculation_only=False, resu
         return
     db.add(BuildOrderTelegramDelivery(
         order_id=order.id, kind="calculation" if calculation_only else "order", due_at=int(time.time()),
-        payload={"alias": alias, "chat_id": json.loads(data["user"])["id"], "snapshot": order.snapshot,
+        payload={"alias": alias, "chat_id": json.loads(data["user"])["id"], "snapshot": visible_snapshot(order.snapshot),
                  "payment_method": order.payment_method, "resume_link": resume_link},
     ))
 

@@ -306,6 +306,7 @@ def builder_product_feed(db, organization_id, organization, sku_over):
         if not category:
             continue
         item = products.setdefault(sku, {"skuOver": sku, "name": product.name,
+            **({"imageUrl": product.image_url} if product.image_url else {}),
             "productUrl": (organization.product_links or {}).get('items', {}).get(sku),
             "article": product.manufacturer_article, "manufacturer": product.manufacturer,
             "category": category, "attributes": {}, "offers": []})

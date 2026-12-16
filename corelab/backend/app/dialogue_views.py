@@ -248,6 +248,14 @@ def internal_dialogue_router():
         row = _provider(db, organization_id)
         if data.get("expected_provider") is not None and data["expected_provider"] != row.provider:
             raise HTTPException(409, "AI provider changed; restart selection")
+        photos = data.get("photos", [])
+        if (not isinstance(photos, list) or len(photos) > 4 or any(
+                not isinstance(url, str) or len(url) > 500 or ".." in url or
+                not re.fullmatch(r"https://over-shop\.kz/upload/[\w./-]+\.(?:jpe?g|webp|png)", url, re.I) for url in photos)):
+            raise HTTPException(422, "Invalid product photos")
+        if photos and row.provider == "openai" and stage == "selection":
+            turns = [*turns, {"role": "user", "content": [
+                {"type": "input_image", "image_url": url, "detail": "low"} for url in photos]}]
         provider_data = row.provider, row.model_id, row.encrypted_api_key
         db.rollback()
         from types import SimpleNamespace

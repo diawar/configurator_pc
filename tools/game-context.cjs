@@ -56,7 +56,7 @@ async function refreshPopularGames(fetcher=fetch){
 }
 
 function analyzeGames(tasks){
-  const text=String(tasks||'');
+  const text=String(tasks||'').replace(/(?:в\s+стиле|стиль|дизайн|оформление)\s*[:—-]?\s*["«]?(?:киберпанк[а-я]*|cyberpunk)|(?:киберпанк[а-я]*|cyberpunk)[ -]+(?:стил[ьяе]|дизайн|корпус)/giu,'');
   const matches=TITLES.filter(([,pattern])=>pattern.test(text));
   const dynamic=popularNames.filter(name=>text.toLocaleLowerCase('ru-RU').includes(name.toLocaleLowerCase('ru-RU'))&&
     !TITLES.some(([,pattern])=>pattern.test(name)));

@@ -107,6 +107,25 @@ test('AI chooses exact inspected SKUs and fresh server data forms the public quo
  assert.equal(result.payload.build.pickupOptions[0].maxTransferBusinessDays,0);
  assert.equal(JSON.stringify(result).includes('untrusted explanation'),false);
 });
+test('original wishes reach selection and independent final review without leaking into the quote',async()=>{
+ const f=fixture();
+ const conversation=[{role:'user',text:'Хочу тихий ПК'}];
+ let reviewed=false,seen=false;
+ const select=reviewedProvider(f);
+ const result=await calculateAiBuildResponse({...f.body,conversation},{organizationId:1,loadData:async()=>f.data,
+  providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):o.comparisonMode?async({input})=>{
+   const ctx=JSON.parse(input[0].content);
+   assert.deepEqual(ctx.conversation,conversation);
+   assert.equal(ctx.options[0].total,240000);
+   reviewed=true;
+   return {choice:0,reason:'нет замеров',findings:[{status:'unknown'}]};
+  }:async args=>{seen||=args.input.some(t=>t.content.includes('Хочу тихий ПК'));return select(args);}});
+ assert.equal(result.status,200);
+ assert.equal(seen,true);
+ assert.equal(reviewed,true);
+ assert.equal(result.payload.wishAudit.state,'reviewed');
+ assert.equal(JSON.stringify(result.payload.build).includes('Хочу тихий ПК'),false);
+});
 test('invalid confirmation profile is rejected before reading catalog or calling AI',async()=>{
  const f=fixture();
  const result=await calculateAiBuildResponse({...f.body,budget:-1,proposalParts:f.parts},{organizationId:1,

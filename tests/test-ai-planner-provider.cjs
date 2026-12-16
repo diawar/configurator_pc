@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),crypto=requ
 const {createPlannerProvider,fetchProviderAvailability}=require('../tools/ai-planner-provider.cjs');
 test('final hybrid comparison with SSD guidance fits the dialogue instruction limit',()=>{
  const options=['primary','endurance'].map((id,i)=>({id,total:1000+i,parts:[{skuOver:id,quantity:1}]}));
- const first={hybrid:true,request:{budgetPolicy:'budget_target',budget:1500,variantCount:3},
+ const first={hybrid:true,request:{customerWishes:'любые пожелания',budgetPolicy:'budget_target',budget:1500,variantCount:3},
    selectionOptions:{options},finalReview:options[0],comparisonRequirements:[
      {key:'r0',kind:'budget_target_value',optionIds:['endurance']}]};
  for(const auditCorrection of [null,{findings:['Compare the SSD premium.']}]){
@@ -17,7 +17,7 @@ test('Astana gaming build can send a near-budget shortlist and final comparison 
  process.env.CORELAB_INTERNAL_API='http://internal';process.env.CORELAB_INTERNAL_SECRET='test';
  try{
   const options=['initial','upgrade'].map((id,i)=>({id,total:2400000+i*900000,parts:[{skuOver:id,quantity:1}]}));
-  const first={hybrid:true,request:{city:'Астана',purpose:'Для игр',budget:4000000,budgetPolicy:'budget_target',variantCount:3},
+  const first={hybrid:true,request:{customerWishes:'стиль аниме',city:'Астана',purpose:'Для игр',budget:4000000,budgetPolicy:'budget_target',variantCount:3},
    directCatalog:{groups:[{category:'Видеокарты',items:[{skuOver:'gpu-1'},{skuOver:'gpu-2'}]}]},
    selectionOptions:{options},coolingComparisons:{},comparisonRequirements:[{key:'value',kind:'budget_target_value',optionIds:['upgrade']}]};
   const provider=createPlannerProvider({organizationId:1,structuredCommands:true,serverFacts:true,fetcher:async(_url,{body})=>{

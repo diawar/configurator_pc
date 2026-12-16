@@ -209,9 +209,9 @@ function assignCase(slot,owners,visited=new Set()){
   return false;
 }
 
-function withCaseMenus(offers,contexts){
+function withCaseMenus(offers,contexts,limit=2){
   if(offers.length>1&&offers.some(offer=>offer.offerRole==='performance'))
-    return offers.map((offer,index)=>withCaseMenus([offer],[contexts[index]])[0]);
+    return offers.map((offer,index)=>withCaseMenus([offer],[contexts[index]],limit)[0]);
   const groups=offers.map((build,i)=>caseChoices(build,contexts[i]));
   const baseOwners=new Map();
   for(const group of groups){
@@ -235,7 +235,7 @@ function withCaseMenus(offers,contexts){
     group.upgradeCandidates=available.slice();
     group.alternatives=[];
     const usedKinds=new Set([group.base.choice.kind]);
-    while(group.alternatives.length<2&&available.length){
+    while(group.alternatives.length<limit&&available.length){
       const different=available.findIndex(choice=>choice.kind!=='other'&&!usedKinds.has(choice.kind));
       const [alternative]=available.splice(Math.max(0,different),1);
       group.alternatives.push(alternative);

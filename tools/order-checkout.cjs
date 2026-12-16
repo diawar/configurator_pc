@@ -189,7 +189,7 @@ async function reportCalculation(organizationId,body,event,output){
  const identity=calculationIdentity(body);
  if(!identity||!process.env.CORELAB_INTERNAL_API||!process.env.SESSION_SECRET)return false;
  const request={...identity,city:body.city,purpose:body.purpose,budget:body.budget,
-   step:body.step,stepVersion:body.stepVersion};
+   step:body.step,stepVersion:body.stepVersion,conversation:body.conversation,tasks:body.tasks};
  let result;
  if(output){
   const {build,error}=output.payload||{};
@@ -197,7 +197,7 @@ async function reportCalculation(organizationId,body,event,output){
    'arrivalDate','assemblyBusinessDays','maxTransferBusinessDays','pickupBranch','minimumEstimate'];
   const quote=build?.parts?.length?{...Object.fromEntries(fields.map(key=>[key,build[key]])),
    parts:build.parts.slice(0,40).map(({skuOver,name,quantity,price})=>({skuOver,name,quantity,price}))}:undefined;
-  result={status:output.status,payload:{build:quote,error}};
+  result={status:output.status,payload:{build:quote,error,wishAudit:output.payload?.wishAudit}};
  }
  try{return (await internalPost('/api/v1/internal/orders/calculation',organizationId,{event,request,output:result},2500)).status===200;}
  catch{return false;}

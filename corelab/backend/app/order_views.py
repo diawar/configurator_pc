@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from .app_brand import APP_NAME
 from .config import get_settings
 from .calculation_tracking import AUTOMATIC_CALCULATION, BUILD_STATUSES, automatic_status, order_progress, record_calculation
+from .customer_wishes import visible_snapshot
 from .db import get_db
 from .dialogue_views import _authenticated
 from .manager_telegram import queue_manager_notices
@@ -430,7 +431,7 @@ def order_router(admin_user,verify_csrf):
         if legacy and handoff is not None and manager is None:
             return order_receipt(row)
         if handoff is None:
-            return {'id': row.id, 'snapshot': row.snapshot, 'payment_method': row.payment_method}
+            return {'id': row.id, 'snapshot': visible_snapshot(row.snapshot), 'payment_method': row.payment_method}
         saved = row.snapshot
         parts = lambda quote: sorted((str(part['skuOver']), part['quantity']) for part in quote['parts'])
         if (parts(saved) != parts(handoff) or saved['pickupBranch']['code'] != handoff['pickupBranch']['code']
@@ -606,7 +607,8 @@ def order_router(admin_user,verify_csrf):
         tracking = db.scalar(select(TRACKING_STATUS).where(
             BuildOrder.id == row.id, BuildOrder.organization_id == row.organization_id,
         ))
-        payload={**summary(row,user,owner_name(db,row),tracking),'snapshot':row.snapshot,'quote_ref':row.quote_ref,
+        payload={**summary(row,user,owner_name(db,row),tracking),'snapshot':visible_snapshot(row.snapshot,
+                 allow_dialogue=user.role in ('chief_admin','platform_admin') or can_view_customer(row,user)),'quote_ref':row.quote_ref,
                  'bitrix':export_summary(db.get(BitrixOrderExport, row.id)),
                  'customer':order_customer(db,row,user),'can_view_customer':can_view_customer(row,user),
                  'consent_version':row.consent_version}

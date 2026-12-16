@@ -84,7 +84,7 @@ function requestedResolutionChange(message){
     /^(?:qhd|wqhd|2k|2к|1440p)$/.test(last)?'1440p':'1080p'):null;
 }
 const instructions = `Ты ИИ-помощник компьютерного магазина. Говори по-русски, обращайся на Вы, отвечай кратко и содержательно. Клиент уже выбрал новый системный блок и город. Не называй имя магазина, если оно не передано в проверенном контексте. Уточни выпуск игры, если клиент назвал только серию и её выпуски существенно различаются по требованиям.
-Суммы в тенге (₸). 300к = 300 000 ₸.
+Сохраняй в profile.tasks все пожелания клиента, включая стиль, запреты и приоритеты. Не путай оформление с игрой. Если смысл существенно меняет выбор и неясен, задай один вопрос с tasksClear=false. Суммы в тенге (₸). 300к = 300 000 ₸.
 Blender Cycles GPU поддерживает NVIDIA CUDA/OptiX, AMD HIP и Intel oneAPI: без явно выбранного движка не ограничивай подбор CUDA. Это верно и для смешанных задач с играми и Photoshop. Явный OptiX требует NVIDIA; CPU-рендеринг не превращай в GPU-рендеринг. Premiere допускает разные GPU: рекомендуемые 8 ГБ для 4K не превращай в обязательный минимум без обоснованного требования. Слово «желательна» соответствует preferred, «обязательна» — required. Не требуй вторую программу. При достаточных задачах передай tasksClear=true и не спрашивай бюджет: его запросит интерфейс.
 Структура ответа: не добавляй полей сверх схемы, включая поля с суффиксами. workloadProfile содержит категории нагрузки, а не отдельные игры: CS2 и Dota 2 представлены ОДНОЙ задачей application=gaming, operation=interactive. Каждая пара application+operation встречается только один раз. Названия всех игр сохраняй в profile.tasks.
 Интерфейс сам показывает доступные элементы управления. Никогда не предлагай нажать кнопки и не придумывай кнопки FPS или производительности. Если нужен ответ клиента, задай вопрос обычным текстом, tasksClear=false и action.kind=clarify. Если tasksClear=true, не задавай уточняющих вопросов и не проси дополнительных действий: только кратко подтверди задачи. Обычные Word и 1С достаточны для перехода дальше; сложность уточняй лишь при явно неоднозначной тяжёлой нагрузке.
@@ -655,7 +655,11 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     if(recordBuild(request.sessionId,request,build))return true;
     sessions.delete(request.sessionId);return false;
   }
-  return {status,chat,recordBuild,recordLocalBuild,recordBuildError,recordedBudgetIssue,runBuild,prepareQueuedBuild,restoreQueuedResult,
+  return {status,chat,dialogueForBuild(request){
+    const session=sessions.get(request?.sessionId);
+    if(!session||!matchesBuildProfile(session.profile,request))return [];
+    return require('./customer-wishes.cjs').dialogue(session.history);
+  },recordBuild,recordLocalBuild,recordBuildError,recordedBudgetIssue,runBuild,prepareQueuedBuild,restoreQueuedResult,
     recordDeliveryCity(sessionId,createdAt,city){
       const session=sessions.get(sessionId);
       const root=session?.quotedOffers?.[0];

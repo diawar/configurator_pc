@@ -6,6 +6,22 @@ import { ManagerTelegram } from './manager-telegram'
 
 function renderOrders(path = '/admin/orders') { return render(<MemoryRouter initialEntries={[path]}><OrdersPage /></MemoryRouter>) }
 afterEach(()=>{cleanup();vi.unstubAllGlobals();sessionStorage.clear();document.cookie='corelab_csrf=; Max-Age=0; path=/'})
+it('shows the initial audit and dialogue separately after a manual change',async()=>{
+ const detail={id:40,status:'new',city:'Астана',total:500000,customer:null,
+  snapshot:{pickupBranch:{},parts:[],tracking:{attempt:1,preferences:{
+   changed:true,turns:[{role:'user',text:'В стиле аниме или киберпанк'}],
+   audit:{state:'reviewed',reason:'Сравнили корпуса',findings:[{wish:'Стиль',priority:'preferred',
+    interpretation:'Панорамное стекло',status:'partial',evidence:'Нет тематического рисунка'}]}}}}}
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>({
+  ok:true,json:async()=>String(input).endsWith('/40')?detail:{items:[]},
+ })))
+ renderOrders('/admin/orders?order=40')
+ expect(await screen.findByText('Анализ пожеланий клиента')).toBeInTheDocument()
+ expect(screen.getByText(/Состав изменён после проверки/)).toBeInTheDocument()
+ expect(screen.getByText('Частично')).toBeInTheDocument()
+ fireEvent.click(screen.getByText(/Переписка при подборе/))
+ expect(screen.getByText('В стиле аниме или киберпанк')).toBeVisible()
+})
 it('opens the order from a staff Telegram link',async()=>{
  const detail={id:42,status:'new',total:64000,city:'Алматы',ready_date:'2026-12-07',payment_method:'В рассрочку',
   snapshot:{pickupBranch:{},parts:[]},customer:null}

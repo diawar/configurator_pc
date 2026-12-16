@@ -581,6 +581,13 @@ const server=http.createServer(async (req,res)=>{
       let size=0;const chunks=[];
       for await(const chunk of req){size+=chunk.length;if(size>8192)throw new Error('request_too_large');chunks.push(chunk);}
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json(400,{error:'invalid_request'});return;}
+      if(body&&typeof body==='object'){
+        delete body.conversation;
+        if(!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&body.city){
+          const turns=chatService.dialogueForBuild?.(body);
+          if(turns?.length)body.conversation=turns;
+        }
+      }
       const buildClient=clientAddress(req);
       const acceptBuildRequest=(limiter=buildRequestLimiter,options)=>{
         const admission=limiter.acquire(buildClient,options);
@@ -822,6 +829,10 @@ const server=http.createServer(async (req,res)=>{
             await opening;
             if(!await report('result',output))
               setTimeout(()=>void report('result',output),5000).unref();
+          }
+          if(output.payload?.wishAudit){
+            const {wishAudit,...payload}=output.payload;
+            return {...output,payload};
           }
           return output;
         }finally{clearInterval(heartbeat);}

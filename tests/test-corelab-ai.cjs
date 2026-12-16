@@ -13,6 +13,9 @@ test('daily dialogue quota hands a complete request to the catalog builder',asyn
  const response=await service.chat({stage:'initial_build',buildEngine:'ai',profile:{...profile,tasks:'Cyberpunk 2077'},
    selection,message:'Подберите ПК'});
  assert.equal(response.catalogFallback,true);
+ const request={...response.profile,sessionId:response.sessionId};
+ assert.equal(service.dialogueForBuild(request)[0].text,'Подберите ПК');
+ assert.deepEqual(service.dialogueForBuild({...request,budget:900000}),[]);
  assert.equal(response.action.kind,'rebuild');
  assert.equal(response.profile.budget,780000);
 });

@@ -154,10 +154,12 @@ async def customer_jobs(action: Literal["enqueue", "status", "claim", "progress"
         if change.retryAfterMs:
             status, payload = 409, {"error": "build_queue_expired"}
         row.state, row.phase, row.finished_at = "done", "done", now
+        audit = payload.pop('wishAudit', None)
         row.result = {"status": status, "payload": payload}
         row.elapsed_ms = change.elapsedMs if status == 200 else None
         recipient = row.recipient
-        record_calculation(db, organization_id, json.loads(row.request_data['wire']), 'result', output=row.result, now=now)
+        record_calculation(db, organization_id, json.loads(row.request_data['wire']), 'result',
+                           output={'status': status, 'payload': {**payload, 'wishAudit': audit}}, now=now)
         db.commit()
         return {"recipient": recipient, "result": row.result}
 

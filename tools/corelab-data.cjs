@@ -84,6 +84,7 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
         result.push({skuOver:item.skuOver,category:item.category,component,
           ...(largerOffers.length?{largerOffers}:{}),
           product:{skuOver:item.skuOver,name:item.name,article:item.article,manufacturer:item.manufacturer,
+            ...(item.imageUrl?{imageUrl:item.imageUrl}:{}),
             productUrl:typeof item.productUrl==='string'&&/^https:\/\//i.test(item.productUrl)?item.productUrl:null},offer});
       }
     }

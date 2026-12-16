@@ -93,9 +93,12 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
     try{preferences=resolvePartChange(body.changeRequest,data.getBuildCandidates(body.city,branch.code),preferences,localCpuReplacement?original:referenceBuild);}
     catch(error){return {status:422,payload:partChangeErrorPayload(error)};}
   }
+  const assessWishes=body.conversation?.length&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&
+    !body.catalogOnly&&body.buildEngine!=='local'&&!restoreOffers?.length&&!manualEdit&&!fixedComposition;
   const request={city:body.city,purpose:body.purpose,budget:body.budget,budgetPolicy:'budget_target',
     cpu:editedComposition?'На усмотрение специалиста':body.cpu,
     ...(editedComposition?{manualEdit:true}:{}),
+    ...(assessWishes?{customerWishes:body.conversation.filter(t=>t.role==='user').map(t=>t.text).join('\n').slice(-1600)}:{}),
     tasks:body.tasks||'',graphicsPreference:body.graphicsPreference||null,partPreferences:preferences,
     ...(body.buildEngine==='local'?{buildEngine:'local',budgetPayment:body.budgetPayment,minimizeOfficeCaseCost:true}:{}),
     assemblyCapabilities:{biosUpdate:process.env.BUILDER_BIOS_UPDATE_AVAILABLE!=='false'}};
@@ -552,8 +555,30 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
         removed:changed(original.parts,build.parts),added:changed(build.parts,original.parts)}}};
   }
   if(!includeCaseOptions)return {status:200,payload:{partPreferences:request.partPreferences,build}};
-  const [main,...alternatives]=withCaseMenus([build,...variants],[caseContext,...variantCaseContexts]);
-  return {status:200,payload:{partPreferences:request.partPreferences,
+  const auditWishes=assessWishes&&!catalogFallback&&!scope.minimumEstimate&&!build.overBudget;
+  const offers=withCaseMenus([build,...variants],[caseContext,...variantCaseContexts],auditWishes?7:2);
+  let wishAudit;
+  if(auditWishes){
+    try{
+      wishAudit=await require('./customer-wishes.cjs').review({offers,request,conversation:body.conversation,rows,signal,
+        provider:providerFactory({organizationId,runId,comparisonMode:true})});
+    }catch(error){
+      if(signal?.aborted)throw error;
+      wishAudit={state:'unavailable',reason:'ИИ не завершил проверку пожеланий. Показана технически проверенная сборка.'};
+    }
+  }
+  if(auditWishes)for(const offer of offers){
+    if(!offer.caseOptions)continue;
+    const upgrade=offer.caseOptions.find(o=>o.caseUpgradeBenefits);
+    offer.caseOptions=offer.caseOptions.filter(o=>o!==upgrade).slice(0,2);
+    if(upgrade)offer.caseOptions.push(upgrade);
+  }
+  const [main,...alternatives]=offers;
+  if(wishAudit?.findings){
+    const missing=wishAudit.findings.filter(f=>f.priority==='required'&&f.status!=='met');
+    if(missing.length)main.preferenceNotes=missing.map(f=>f.evidence);
+  }
+  return {status:200,payload:{...(wishAudit?{wishAudit}:{}),partPreferences:request.partPreferences,
     build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
 }
 module.exports={calculateAiBuildResponse};

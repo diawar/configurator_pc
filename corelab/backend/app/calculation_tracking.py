@@ -9,6 +9,7 @@ import time
 from sqlalchemy import BigInteger, case, cast, func, select
 from sqlalchemy.dialects.postgresql import insert
 
+from .customer_wishes import dialogue_record
 from .config import get_settings
 from .models import BuildOrder
 
@@ -107,7 +108,7 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
         return
 
     last_failure = old.get('lastFailure')
-    tracking = {'attempt': attempt, 'updatedAt': now}
+    tracking = {'attempt': attempt, 'updatedAt': now, **dialogue_record(request, output)}
     if last_failure:
         tracking['lastFailure'] = last_failure
     if event == 'start':
