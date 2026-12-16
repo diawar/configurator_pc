@@ -12,7 +12,7 @@ from sqlalchemy import select
 from .bitrix_settings import HOST, PURPOSE, webhook_path
 from .data_encryption import decrypt
 from .db import SessionLocal
-from .models import BitrixOrderExport, BuildOrder, BuildOrderContact, Organization
+from .models import AuditLog, BitrixOrderExport, BuildOrder, BuildOrderContact, Organization
 from .product_links import lookup
 
 
@@ -277,19 +277,86 @@ def export_step(job, client, items, persist, *, get_comment=None, missing=None, 
     verify_order(confirmed, job, key, city, items, check_buyer=not remote or bool(job.operation), missing=missing)
     job.operation = ""
     job.state = "sent"
+    job.check_at = int(time.time()) + CHECK_INTERVAL
     job.error = None
     job.due_at = None
     persist()
 
 
-def export_summary(job):
+CHECK_INTERVAL = 15 * 60
+
+
+def export_summary(job, *, detail=False):
     if not job:
         return None
     plan = job.payload.get("partialExport")
-    return {"state": job.state, "number": job.remote_number, "id": job.remote_id,
+    remote = getattr(job, "remote_status", None) or {}
+    return {"remoteStatus": remote if detail else {"cancelled": remote.get("cancelled", False)},
+            "state": job.state, "number": job.remote_number, "id": job.remote_id,
             "warning": partial_note(plan["items"], plan["missing"]) if plan else None,
             "error": job.error, "attempts": job.attempts,
             "url": f"https://over-shop.kz/bitrix/admin/sale_order_view.php?ID={job.remote_id}&lang=ru" if job.remote_id else None}
+
+
+def read_remote_status(client, remote_id, key):
+    remote = client.call("sale.order.get", id=remote_id)["order"]
+    if (str(remote.get("id")) != str(remote_id) or str(remote.get("userId")) != "6369"
+            or remote.get("xmlId") != key or remote.get("canceled") not in ("Y", "N")):
+        raise ExportError("Не подтверждён статус заказа Битрикса")
+    status = {"cancelled": remote["canceled"] == "Y", "checkedAt": int(time.time())}
+    if status["cancelled"]:
+        for field in ("dateCanceled", "reasonCanceled"):
+            value = remote.get(field)
+            if isinstance(value, str) and value.strip():
+                status[field] = value.strip()[:500]
+    return status
+
+
+def check_bitrix_cancellation(session_factory=SessionLocal):
+    # Only a confirmed export may enter this read-only queue. Never retry a sale write here.
+    now = int(time.time())
+    with session_factory() as db:
+        db.info["organization_id"] = 1
+        job = db.scalar(select(BitrixOrderExport).join(BuildOrder).where(
+            BuildOrder.organization_id == 1, BuildOrder.status != "cancelled",
+            BitrixOrderExport.state == "sent", BitrixOrderExport.remote_id.is_not(None),
+            BitrixOrderExport.check_at <= now,
+        ).order_by(BitrixOrderExport.check_at, BitrixOrderExport.order_id)
+            .with_for_update(of=BitrixOrderExport, skip_locked=True).limit(1))
+        if not job:
+            return
+        order_id, remote_id = job.order_id, job.remote_id
+        key = job.payload.get("bitrixTestKey") or f"over-ai-{order_id}"
+        city_payload = job.payload
+        secret = db.scalar(select(Organization.bitrix_webhook_ciphertext).where(Organization.id == 1))
+        lease = now + 120
+        job.check_at = lease
+        db.commit()
+        try:
+            client = Client(decrypt(secret, PURPOSE).decode(), order_city(city_payload))
+            status = read_remote_status(client, remote_id, key)
+        except Exception:
+            # No provider response, secret or exception text in the admin UI or logs.
+            status = None
+
+        order = db.get(BuildOrder, order_id, with_for_update=True, populate_existing=True)
+        job = db.get(BitrixOrderExport, order_id, with_for_update=True, populate_existing=True)
+        if (not order or not job or job.check_at != lease or job.remote_id != remote_id
+                or job.state != "sent" or order.status == "cancelled"):
+            return
+        job.check_at = now + CHECK_INTERVAL
+        if status is None:
+            job.remote_status = {**(job.remote_status or {}), "checkFailed": True}
+        else:
+            job.remote_status = status
+            if status["cancelled"]:
+                job.check_at = None
+                db.add(AuditLog(organization_id=order.organization_id, action="order.status_changed",
+                                object_type="build_order", object_id=str(order.id),
+                                details={"status": "cancelled", "previous_status": order.status,
+                                         "source": "bitrix", "remote_id": remote_id}))
+                order.status = "cancelled"
+        db.commit()
 
 
 def deliver_pending_bitrix(session_factory=SessionLocal):

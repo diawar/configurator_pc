@@ -6,6 +6,19 @@ import { ManagerTelegram } from './manager-telegram'
 
 function renderOrders(path = '/admin/orders') { return render(<MemoryRouter initialEntries={[path]}><OrdersPage /></MemoryRouter>) }
 afterEach(()=>{cleanup();vi.unstubAllGlobals();sessionStorage.clear();document.cookie='corelab_csrf=; Max-Age=0; path=/'})
+it('shows cancellation details from Bitrix without offering local order actions',async()=>{
+ const detail={id:77,status:'cancelled',city:'Алматы',total:500000,customer:null,
+  snapshot:{pickupBranch:{},parts:[]},bitrix:{state:'sent',number:'199887',attempts:1,
+   remoteStatus:{cancelled:true,dateCanceled:'2026-12-16',reasonCanceled:'Отказ клиента'}}}
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>({
+  ok:true,json:async()=>String(input).endsWith('/77')?detail:{items:[]},
+ })))
+ renderOrders('/admin/orders?order=77')
+ expect(await screen.findByText('Заказ отменён в Битриксе')).toBeVisible()
+ expect(screen.getByText('Отказ клиента')).toBeVisible()
+ expect(screen.getByText('16.12.2026')).toBeVisible()
+ expect(screen.queryByText('Взять в работу')).toBeNull()
+})
 it('shows the initial audit and dialogue separately after a manual change',async()=>{
  const detail={id:40,status:'new',city:'Астана',total:500000,customer:null,
   snapshot:{pickupBranch:{},parts:[],tracking:{attempt:1,preferences:{

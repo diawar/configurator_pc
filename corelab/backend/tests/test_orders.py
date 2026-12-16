@@ -62,6 +62,63 @@ def signed(data,org=1):
     return {'content':raw,'headers':{'Content-Type':'application/json','X-CoreLab-AI-Timestamp':stamp,'X-CoreLab-AI-Auth':auth}}
 
 
+def test_bitrix_cancel_sync_is_read_only_and_keeps_history(api, monkeypatch):
+    from app import bitrix_orders as sync
+    from app.models import BitrixOrderExport
+    client, factory = api
+    snapshot = payload()['snapshot']
+    snapshot['tracking'] = {'attempt': 1, 'preferences': {'turns': [{'role':'user','text':'ПК'}]}}
+    with factory() as db:
+        row = BuildOrder(organization_id=1, idempotency_key='a'*64, payload_hash='b'*64,
+                         payment_method='В рассрочку', consent_version='quote-v1;order-contact-v2',
+                         snapshot=snapshot, status='in_progress', assigned_user_id=1)
+        db.add(row)
+        db.flush()
+        oid = row.id
+        db.add(BitrixOrderExport(order_id=oid, payload=snapshot, remote_id=123, remote_number='456', state='sent'))
+        db.commit()
+    calls = []
+    remote = dict(id='123', userId='6369', xmlId='wrong', canceled='Y')
+    def get(self, method, **params):
+        calls.append((method, params))
+        return {'order': remote}
+    monkeypatch.setattr(sync.Client, 'call', get)
+    monkeypatch.setattr(sync, 'decrypt', lambda *_: b'/rest/6369/example-token')
+    now = int(time.time())
+    monkeypatch.setattr(sync, 'time', SimpleNamespace(time=lambda: now))
+    sync.check_bitrix_cancellation(factory)
+    with factory() as db:
+        assert db.get(BuildOrder, oid).status == 'in_progress'
+        assert db.get(BitrixOrderExport, oid).remote_status['checkFailed']
+    remote.update(xmlId=f'over-ai-{oid}', canceled='N')
+    now += 900
+    sync.check_bitrix_cancellation(factory)
+    with factory() as db:
+        assert db.get(BitrixOrderExport, oid).check_at == now + 900
+        assert db.get(BuildOrder, oid).status == 'in_progress'
+    remote.update(canceled='Y', dateCanceled='2026-12-16T15:00:00+05:00', reasonCanceled='Отказ клиента')
+    now += 899
+    sync.check_bitrix_cancellation(factory)
+    assert len(calls) == 2
+    now += 1
+    sync.check_bitrix_cancellation(factory)
+    now += 1800
+    sync.check_bitrix_cancellation(factory)
+    assert calls == [('sale.order.get', {'id':123})]*3
+    with factory() as db:
+        assert db.get(BuildOrder, oid).snapshot == snapshot
+        job = db.get(BitrixOrderExport, oid)
+        assert job.check_at is None and job.state == 'sent' and job.attempts == 0
+    headers = {'X-Test-Role':'admin'}
+    url = '/api/v1/admin/orders'
+    items = client.get(url+'?status=cancelled', headers=headers).json()['items']
+    assert [r['id'] for r in items] == [oid]
+    assert items[0]['bitrix']['remoteStatus'] == {'cancelled':True}
+    detail = client.get(f'{url}/{oid}', headers=headers).json()
+    assert detail['bitrix']['remoteStatus']['reasonCanceled'] == 'Отказ клиента'
+    assert detail['bitrix']['remoteStatus']['dateCanceled'] == remote['dateCanceled']
+
+
 def test_new_checkout_comment_uses_encrypted_contact_without_copying_to_snapshot(api):
     from app.bitrix_orders import customer_comment
     client, factory = api

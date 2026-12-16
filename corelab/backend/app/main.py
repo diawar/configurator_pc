@@ -60,19 +60,20 @@ async def lifespan(app: FastAPI):
     from .p1_sync import run_p1_worker
     from .product_links import run_product_links_worker
     from .order_telegram import deliver_pending_order
-    from .bitrix_orders import deliver_pending_bitrix
+    from .bitrix_orders import deliver_pending_bitrix, check_bitrix_cancellation
     stop = asyncio.Event()
     worker = asyncio.create_task(run_worker(stop))
     profiles = asyncio.create_task(run_worker(stop, run=sync_missing))
     p1 = asyncio.create_task(run_p1_worker(stop))
     product_links = asyncio.create_task(run_product_links_worker(stop))
     order_telegram = asyncio.create_task(run_worker(stop, run=deliver_pending_order, interval=2))
+    bitrix_checks = asyncio.create_task(run_worker(stop, run=check_bitrix_cancellation, interval=1))
     bitrix_orders = asyncio.create_task(run_worker(stop, run=deliver_pending_bitrix, interval=5))
     try:
         yield
     finally:
         stop.set()
-        await asyncio.gather(worker, profiles, p1, product_links, order_telegram, bitrix_orders)
+        await asyncio.gather(worker, profiles, p1, product_links, order_telegram, bitrix_orders, bitrix_checks)
 
 
 app = FastAPI(title=APP_NAME, version="0.1.0", lifespan=lifespan)

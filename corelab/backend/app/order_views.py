@@ -40,6 +40,7 @@ OVER_SHOP_CONFIG_URL = r'https://over-shop\.kz/konfigurator/\?b=[a-z_]+-[1-9]\d*
 CALCULATION_CONSENT_VERSION = 'calculation-only-v1'
 SAVED_CALCULATION = 'quote-v1;' + CALCULATION_CONSENT_VERSION
 TRACKING_STATUS = case(
+    (BuildOrder.status == 'cancelled', None),
     (BuildOrder.website_order_number.is_not(None), 'website_order_placed'),
     (BuildOrder.consent_version == SAVED_CALCULATION, 'calculation_only'),
     (BuildOrder.consent_version == AUTOMATIC_CALCULATION, automatic_status()),
@@ -609,7 +610,7 @@ def order_router(admin_user,verify_csrf):
         ))
         payload={**summary(row,user,owner_name(db,row),tracking),'snapshot':visible_snapshot(row.snapshot,
                  allow_dialogue=user.role in ('chief_admin','platform_admin') or can_view_customer(row,user)),'quote_ref':row.quote_ref,
-                 'bitrix':export_summary(db.get(BitrixOrderExport, row.id)),
+                 'bitrix':export_summary(db.get(BitrixOrderExport, row.id), detail=True),
                  'customer':order_customer(db,row,user),'can_view_customer':can_view_customer(row,user),
                  'consent_version':row.consent_version}
         db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.viewed',object_type='build_order',object_id=str(row.id),details={}))

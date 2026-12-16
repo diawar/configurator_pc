@@ -384,6 +384,8 @@ class BitrixOrderExport(Base):
     due_at: Mapped[int | None] = mapped_column(BigInteger, index=True)
     remote_id: Mapped[int | None] = mapped_column(Integer)
     remote_number: Mapped[str | None] = mapped_column(String(64))
+    check_at: Mapped[int | None] = mapped_column(BigInteger, server_default="0", index=True)
+    remote_status: Mapped[dict | None] = mapped_column(JSONB)
     error: Mapped[str | None] = mapped_column(String(500))
 
 

@@ -7,7 +7,8 @@ import './catalog.css'
 import './orders.css'
 const API=import.meta.env.VITE_API_URL??''
 type TrackingStatus='calculation_only'|'website_handoff'|'website_order_placed'|'build_running'|'build_ready'|'build_unfinished'|'build_no_fit'|'build_error'
-type Summary={bitrix?:{state:string;number?:string;id?:number;url?:string;error?:string;warning?:string;attempts:number}|null;id:number;status:string;tracking_status?:TrackingStatus|null;website_order_number?:string|null;created_at:string;total:number|null;city:string;pickup_branch:string|null;ready_date:string|null;urgent?:boolean;payment_method:string;assigned_username?:string|null;assigned_to_me?:boolean;can_release?:boolean;assigned_user_id:number|null;last_step?:string|null;last_step_at?:number|null;failure_reason?:string|null}
+type RemoteStatus={cancelled?:boolean;dateCanceled?:string;reasonCanceled?:string;checkFailed?:boolean;checkedAt?:number}
+type Summary={bitrix?:{state:string;number?:string;id?:number;url?:string;error?:string;warning?:string;attempts:number;remoteStatus?:RemoteStatus}|null;id:number;status:string;tracking_status?:TrackingStatus|null;website_order_number?:string|null;created_at:string;total:number|null;city:string;pickup_branch:string|null;ready_date:string|null;urgent?:boolean;payment_method:string;assigned_username?:string|null;assigned_to_me?:boolean;can_release?:boolean;assigned_user_id:number|null;last_step?:string|null;last_step_at?:number|null;failure_reason?:string|null}
 type Finding={wish:string;priority:string;interpretation:string;status:string;evidence:string}
 type Review={reason:string;findings?:Finding[]
  changes?:{from:number;to:number;reason:string;added:string[]}[]
@@ -52,7 +53,7 @@ function CustomerPreferences({data}:{data:Preferences}){
   </details>}
  </section>
 }
-type Detail=Summary & {bitrix?:{state:string;number?:string;id?:number;url?:string;error?:string;warning?:string;attempts:number}|null;quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
+type Detail=Summary & {quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
 const trackingLabels:Record<TrackingStatus,string>={
  build_running:'Расчёт выполняется',
  build_ready:'Расчёт готов',
@@ -78,6 +79,19 @@ const failureLabels:Record<string,string>={
 }
 function failureLabel(reason:string){return failureLabels[reason]??('Сбой подбора ('+reason+')')}
 const legacyLabels:Record<string,string>={new:'Новая',in_progress:'В работе',completed:'Завершена',cancelled:'Отменена'}
+function BitrixSync({sync}:{sync?:RemoteStatus}){
+ if(!sync)return null
+ const when=sync.dateCanceled
+ const stamp=when&&new Date(when)
+ return <>
+  {sync.cancelled&&<dl className="orders-meta">
+    {when&&<div><dt>Дата отмены</dt><dd>{stamp&&Number.isFinite(stamp.getTime())?(when.length===10?date(when):stamp.toLocaleString('ru-RU')):when}</dd></div>}
+    {sync.reasonCanceled&&<div><dt>Причина</dt><dd style={{overflowWrap:'anywhere'}}>{sync.reasonCanceled}</dd></div>}
+  </dl>}
+  {sync.checkedAt&&<p className="orders-note">Сверено с Битриксом {new Date(sync.checkedAt*1000).toLocaleString('ru-RU')}</p>}
+  {sync.checkFailed&&<p role="alert">Не удалось проверить статус в Битриксе. Повторим автоматически.</p>}
+ </>
+}
 function OrderStatus({row}:{row:Summary}){
  const status=row.tracking_status??row.status
  const label=row.tracking_status?trackingLabels[row.tracking_status]:legacyLabels[row.status]
@@ -179,7 +193,7 @@ export function OrdersPage(){
      <div><dt>{selected.snapshot.intercityDelivery?'Готовность к отправке':'Готовность'}</dt><dd>{date(selected.ready_date)}</dd></div>
      <div><dt>Оплата</dt><dd>{selected.payment_method}</dd></div>
     </dl>{selected.tracking_status!=='calculation_only'&&<p className="orders-note">{selected.snapshot.checkoutUrl?'Способ оплаты выбирается на сайте OVER.':'Способ выбран клиентом. Поступление оплаты не подтверждено.'}</p>}</section>}
-    {selected.bitrix&&<section className="orders-detail-section"><h3>Заказ в Битрикс</h3><p>{selected.bitrix.state==='sent'?(selected.bitrix.warning?'Передан частично':'Передан'):selected.bitrix.state==='error'?'Ошибка передачи':selected.bitrix.state==='cancelled'?'Передача отменена':'Ожидает передачи'}</p>{selected.bitrix.url&&<p><a href={selected.bitrix.url} target="_blank" rel="noopener noreferrer">Заказ №{selected.bitrix.number}</a></p>}{selected.bitrix.warning&&<p role="alert" style={{whiteSpace:'pre-line'}}>{selected.bitrix.warning}</p>}{selected.bitrix.error&&<p role="alert">{selected.bitrix.error}</p>}<button className="catalog-button" onClick={()=>void open(selected.id)}>Обновить состояние</button></section>}
+    {selected.bitrix&&<section className="orders-detail-section"><h3>Заказ в Битрикс</h3><p>{selected.bitrix.remoteStatus?.cancelled?'Заказ отменён в Битриксе':selected.bitrix.state==='sent'?(selected.bitrix.warning?'Передан частично':'Передан'):selected.bitrix.state==='error'?'Ошибка передачи':selected.bitrix.state==='cancelled'?'Передача отменена':'Ожидает передачи'}</p><BitrixSync sync={selected.bitrix.remoteStatus}/>{selected.bitrix.url&&<p><a href={selected.bitrix.url} target="_blank" rel="noopener noreferrer">Заказ №{selected.bitrix.number}</a></p>}{selected.bitrix.warning&&<p role="alert" style={{whiteSpace:'pre-line'}}>{selected.bitrix.warning}</p>}{selected.bitrix.error&&<p role="alert">{selected.bitrix.error}</p>}<button className="catalog-button" onClick={()=>{void open(selected.id);void load()}}>Обновить состояние</button></section>}
     {(role==='platform_admin'||role==='chief_admin')&&<details className="orders-detail-section"><summary>Проверка интеграции Битрикс</summary><p>Связать копию расчёта с ранее созданным пробным заказом. Исходная заявка клиента сохранится.</p><form onSubmit={async e=>{e.preventDefault();const key=(e.currentTarget.elements.namedItem('test_key') as HTMLInputElement).value;setBusy(true);try{const csrf=decodeURIComponent(document.cookie.split('; ').find(c=>c.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)??'');const r=await fetch(API+'/api/v1/admin/orders/'+selected.id+'/bitrix-test',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({existing_test_key:key})});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Не удалось запустить проверку');await load();await open(data.id)}catch(reason){setError(reason instanceof Error?reason.message:'Не удалось запустить проверку')}finally{setBusy(false)}}}><label>Ключ пробного заказа<input name="test_key" required pattern="over-ai-test-[0-9]{8}-[1-9][0-9]*" /></label><button className="catalog-button" disabled={busy}>Сверить пробный заказ</button></form></details>}
     {selected.snapshot.tracking?.preferences&&<CustomerPreferences data={selected.snapshot.tracking.preferences}/>}
     {selected.snapshot.parts.length>0&&<section className="orders-detail-section"><h3>Комплектация</h3><ul className="orders-parts">{selected.snapshot.parts.map(p=><li key={p.skuOver}><div><span>{p.name}</span><small>Артикул {p.skuOver} · {p.quantity} шт.</small></div><strong>{money(p.price)}</strong></li>)}</ul><div className="orders-total"><span>Итого</span><strong>{money(selected.total)}</strong></div></section>}
