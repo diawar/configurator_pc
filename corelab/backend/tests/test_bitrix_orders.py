@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
-from app.bitrix_orders import customer_comment, Client, ExportError, basket, export_step, flatten, order_city
+from app.bitrix_orders import export_summary, customer_comment, Client, ExportError, basket, export_step, flatten, order_city
 
 
 @pytest.mark.parametrize("payload,expected", [
@@ -203,3 +203,46 @@ def test_no_export_of_legacy_foreign_or_expired_contacts(version, org, expiry):
     with patch("app.bitrix_orders.decrypt") as decrypt:
         assert customer_comment(SimpleNamespace(get=lambda model, key: contact), order) == ""
         decrypt.assert_not_called()
+
+
+def test_partial_order_and_retry():
+    entry, remote = job(), Remote()
+    entry.payload['parts'].extend([
+        dict(skuOver='88945818', name='Patriot', price=25729, quantity=1),
+        dict(skuOver='52833', name='ASRock', price=42870, quantity=1)])
+    entry.payload['total'] += 68599
+    links = {'items': {'88945680': 'https://over-shop.kz/catalog/fans/69352/',
+                       '52833': 'https://over-shop.kz/catalog/board/29955/'}}
+    missing = []
+    items = basket(entry.payload, links, missing=missing)
+    def preview(o):
+        if len(o['basketItems']) == 2:
+            o['basketItems'][1]['productXmlId'] = '52833'
+            o['price'] += 42870
+    remote.corrupt = preview
+    remote.disconnect = 'order'
+    with pytest.raises(TimeoutError):
+        export_step(entry, remote, items, lambda: None, missing=missing, get_comment=lambda: 'private@example.invalid\n')
+    assert 'private@example.invalid' not in str(entry.payload)
+    export_step(entry, remote, [], lambda: None)
+    assert entry.state == 'sent' and remote.creates == 1 and remote.previews == 2
+    assert len(remote.rows) == 1 and remote.rows[0]['quantity'] == 3
+    entry.attempts = 2
+    warning = export_summary(entry)['warning']
+    assert warning in remote.comments
+    for text in ['SKU 88945818', 'SKU 52833', '75 898 ₸', '7 299 ₸', '68 599 ₸', 'нет в sku.xml', 'GUID']:
+        assert text in warning
+
+
+def test_partial_without_comment_never_saved():
+    remote, entry = Remote(), job()
+    entry.payload['parts'].append(dict(skuOver='123', name='RAM', price=1000, quantity=1))
+    entry.payload['total'] += 1000
+    missing = []
+    items = basket(entry.payload, {'items': {'88945680': 'https://over-shop.kz/catalog/fans/69352/'}}, missing=missing)
+    remote.corrupt = lambda o: o.update(comments='')
+    with pytest.raises(ExportError, match='комментарий'):
+        export_step(entry, remote, items, lambda: None, missing=missing)
+    assert not remote.creates
+    with pytest.raises(ExportError, match='Нет проверенных'):
+        basket(entry.payload, {}, missing=[])

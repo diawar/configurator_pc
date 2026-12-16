@@ -93,22 +93,32 @@ class Client:
             connection.close()
 
 
-def basket(snapshot, links):
+def subtotal(items):
+    return sum((Decimal(item["price"]) * item["quantity"] for item in items), Decimal(0))
+
+
+def basket(snapshot, links, *, missing=None):
     items = []
     for part in snapshot["parts"]:
         url = lookup(links, str(part["skuOver"]))
         match = re.fullmatch(r"https://over-shop\.kz/catalog/[^?#]+/([1-9][0-9]*)/", url or "")
-        if not match:
-            raise ExportError("Нет однозначного товара OVER для SKU " + str(part["skuOver"]))
         quantity = part["quantity"]
         if type(quantity) is not int or not 1 <= quantity <= 20:
             raise ExportError("Некорректное количество")
         unit = Decimal(str(part["price"])) / quantity
         if unit != unit.quantize(Decimal(".01")):
             raise ExportError("Цена за единицу требует округления")
-        items.append(dict(productId=int(match[1]), quantity=quantity, price=str(unit),
-                          name=part["name"], module="catalog", currency="KZT"))
-    if not items or sum(Decimal(i["price"]) * i["quantity"] for i in items) != Decimal(str(snapshot["total"])):
+        item = dict(sku=str(part["skuOver"]), quantity=quantity, price=str(unit),
+                    name=part["name"], module="catalog", currency="KZT")
+        if not match:
+            if url or missing is None:
+                raise ExportError("Нет однозначного товара OVER для SKU " + item["sku"])
+            missing.append(dict(item, reason="нет в sku.xml"))
+            continue
+        items.append(dict(item, productId=int(match[1])))
+    if not items:
+        raise ExportError("Нет проверенных товаров для передачи в Битрикс. Проверьте sku.xml")
+    if subtotal(items) + subtotal(missing or []) != Decimal(str(snapshot["total"])):
         raise ExportError("Сумма позиций не совпадает с расчётом")
     return items
 
@@ -170,7 +180,22 @@ def order_fields(job, key, city, items, comment=""):
     }}
 
 
-def verify_order(order, job, key, city, items, *, check_buyer=True):
+def partial_note(items, missing):
+    if not missing:
+        return ""
+    def tenge(value):
+        return f"{value:,.2f}".replace(",", " ").removesuffix(".00").replace(".", ",") + " ₸"
+    lines = ["ВНИМАНИЕ! Неполный заказ. До оплаты и отгрузки добавьте вручную:",
+             f"Полный итог сборки {tenge(subtotal(items) + subtotal(missing))}. "
+             f"В заказе {tenge(subtotal(items))}. Не добавлено на {tenge(subtotal(missing))}."]
+    for item in missing:
+        title = " ".join(re.sub(r"[\[\]<>]", " ", item["name"]).split())
+        lines.append(f"SKU {item['sku']} · {title} · {item['quantity']} шт. × "
+                     f"{tenge(Decimal(item['price']))} = {tenge(subtotal([item]))} · {item['reason']}")
+    return "\n".join(lines) + "\n"
+
+
+def verify_order(order, job, key, city, items, *, check_buyer=True, missing=(), bad_guids=None):
     if int(order["userId"]) != 6369 or order.get("xmlId") != key:
         raise ExportError("Не подтверждён покупатель или ключ заказа Битрикс")
     if order.get("canceled") == "Y":
@@ -190,19 +215,29 @@ def verify_order(order, job, key, city, items, *, check_buyer=True):
         row = by_key[f"{key}:{i}"]
         identity = r'[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
         if (row.get('module') != 'catalog'
-                or not re.fullmatch(identity + '(?:#' + identity + ')?', str(row.get('productXmlId') or ''))
                 or not re.fullmatch(identity, str(row.get('catalogXmlId') or ''))
                 or row.get('productProviderClass', '').lstrip('\\') != 'Bitrix\\Catalog\\Product\\CatalogProvider'):
             raise ExportError('Не подтверждены идентификаторы товара для обмена с 1С. Требуется сверка')
+        if not re.fullmatch(identity + '(?:#' + identity + ')?', str(row.get('productXmlId') or '')):
+            if bad_guids is None:
+                raise ExportError('Не подтверждены идентификаторы товара для обмена с 1С. Требуется сверка')
+            bad_guids.add(i)
         if (int(row["productId"]) != item["productId"] or Decimal(str(row["quantity"])) != item["quantity"]
                 or Decimal(str(row["price"])) != Decimal(item["price"])):
             raise ExportError("Цена или количество в Битрикс не совпадает с расчётом")
-    if Decimal(str(order["price"])) != Decimal(str(job.payload["total"])):
+    if missing and " ".join(partial_note(items, missing).split()) not in " ".join((order.get("comments") or "").split()):
+        raise ExportError("Битрикс не подтвердил комментарий с недостающими товарами")
+    if (Decimal(str(order["price"])) != subtotal(items)
+            or subtotal(items) + subtotal(missing) != Decimal(str(job.payload["total"]))):
         raise ExportError("Итог Битрикс не совпадает с расчётом")
 
 
-def export_step(job, client, items, persist, *, get_comment=None):
+def export_step(job, client, items, persist, *, get_comment=None, missing=None):
     """Preview without saving, create in one write, reconcile retries read-only."""
+    plan = job.payload.get("partialExport")
+    if plan:
+        items, missing = plan["items"], plan["missing"]
+    missing = list(missing or [])
     city = order_city(job.payload)
     key = job.payload.get("bitrixTestKey") or f"over-ai-{job.order_id}"
     remote = client.call("sale.order.list", filter={"xmlId": key}, select=["id", "accountNumber", "userId"])["orders"]
@@ -217,9 +252,22 @@ def export_step(job, client, items, persist, *, get_comment=None):
             raise ExportError("Ответ на создание потерян. Повтор заблокирован до сверки заказа")
         if not items:
             raise ExportError("Нельзя создать пустой заказ")
-        fields = order_fields(job, key, city, items, get_comment() if get_comment else "")
+        contact = get_comment() if get_comment else ""
+        fields = order_fields(job, key, city, items, partial_note(items, missing) + contact)
         preview = client.call("sale.order.tryModify", fields=fields)["order"]
-        verify_order(preview, job, key, city, items)
+        bad = set()
+        verify_order(preview, job, key, city, items, missing=missing, bad_guids=bad)
+        if bad:
+            if len(bad) == len(items):
+                raise ExportError("Нет товаров с подтверждённым GUID для 1С. Заказ не создан")
+            missing.extend(dict(items[i], reason="не подтверждён GUID для 1С") for i in sorted(bad))
+            items = [item for i, item in enumerate(items) if i not in bad]
+            fields = order_fields(job, key, city, items, partial_note(items, missing) + contact)
+            preview = client.call("sale.order.tryModify", fields=fields)["order"]
+            verify_order(preview, job, key, city, items, missing=missing)
+        if missing:
+            # Persist the exact selection before the write, without the customer comment.
+            job.payload = {**job.payload, "partialExport": {"items": items, "missing": missing}}
         job.operation = "create"
         persist()
         order = client.call("sale.order.modify", fields=fields)["order"]
@@ -229,7 +277,7 @@ def export_step(job, client, items, persist, *, get_comment=None):
     job.remote_number = str(order.get("accountNumber") or job.remote_id)
     persist()
     confirmed = client.call("sale.order.get", id=job.remote_id)["order"]
-    verify_order(confirmed, job, key, city, items, check_buyer=not remote or bool(job.operation))
+    verify_order(confirmed, job, key, city, items, check_buyer=not remote or bool(job.operation), missing=missing)
     job.operation = ""
     job.state = "sent"
     job.error = None
@@ -240,7 +288,9 @@ def export_step(job, client, items, persist, *, get_comment=None):
 def export_summary(job):
     if not job:
         return None
+    plan = job.payload.get("partialExport")
     return {"state": job.state, "number": job.remote_number, "id": job.remote_id,
+            "warning": partial_note(plan["items"], plan["missing"]) if plan else None,
             "error": job.error, "attempts": job.attempts,
             "url": f"https://over-shop.kz/bitrix/admin/sale_order_view.php?ID={job.remote_id}&lang=ru" if job.remote_id else None}
 
@@ -263,14 +313,16 @@ def deliver_pending_bitrix(session_factory=SessionLocal):
         job.attempts += 1
         db.commit()  # Claim lease covers all bounded network calls, also across application workers.
         try:
-            items = basket(job.payload, org.product_links)
+            missing = []
+            plan = job.payload.get("partialExport")
+            items = plan["items"] if plan else basket(job.payload, org.product_links, missing=missing)
             path = decrypt(org.bitrix_webhook_ciphertext, PURPOSE).decode()
             def persist():
                 if job.state != 'sent':
                     job.due_at = int(time.time()) + 600
                 db.commit()
             export_step(job, Client(path, order_city(job.payload)), items, persist,
-                        get_comment=lambda: customer_comment(db, order))
+                        get_comment=lambda: customer_comment(db, order), missing=missing)
         except Exception as exc:
             job.state = "error"
             job.error = str(exc) if isinstance(exc, ExportError) else "Нет подтверждённого ответа Битрикс"
