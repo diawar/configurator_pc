@@ -364,6 +364,31 @@ test('combined and perforated front panels have distinct case types',()=>{
   assert.equal(caseAppearance(row).kind,'vented');
 });
 
+test('desk request puts the smallest compatible on-time footprint first and avoids oversized switches',async()=>{
+ const {request,proposalParts,context}=fixture();
+ const rows=context.initialData.getBuildCandidates();
+ const base=rows.find(r=>r.skuOver==='8');
+ function add(sku,w,h,d,days=0){
+   const row=structuredClone(base);row.skuOver=sku;row.product.name=sku;
+   Object.assign(row.component.facts.caseSpecifications.value,{widthMm:w,heightMm:h,depthMm:d});
+   if(days)Object.assign(row.offer,{days,local:false,supplier:'Склад'});
+   rows.push(row);return row;
+ }
+ add('desk',210,380,350);
+ add('low',215,290,350);
+ add('wide',286,300,340);
+ add('late',180,350,340,5);
+ add('invalid',160,350,300).component.facts.caseSpecifications.value.maxGpuLengthMm=120;
+ const response=await calculateAiBuildResponse({...request,proposalParts,tasks:'Хочу маленький компьютер, который не занимает много места на столе. GTA V максимум'},
+   {...context,includeCaseOptions:true});
+ const build=response.payload.build;
+ assert.equal(build.caseAppearance.sku,'desk');
+ assert.deepEqual(build.caseOptions.map(o=>o.caseAppearance.sku),['low']);
+ assert.equal(build.total,build.parts.reduce((n,p)=>n+p.price,0));
+ assert.ok(build.total<=request.budget);
+ const small=await calculateAiBuildResponse({...request,proposalParts,rankBy:['volume']},{...context,includeCaseOptions:true});
+ assert.equal(small.payload.build.caseAppearance.sku,'low');
+});
 test('a compatible case with an unspecified panel remains selectable within the budget',async()=>{
   const {request,proposalParts,context}=fixture();
   const response=await calculateAiBuildResponse({...request,proposalParts},{...context,includeCaseOptions:true});

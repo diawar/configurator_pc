@@ -37,7 +37,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
       const quote=await calculateAiBuildResponse({...body,changeRequest:null,proposalParts:parts,
         ...(saved.urgency?.branchCode?{pickupBranch:saved.urgency.branchCode}:{})},{
         organizationId,initialData:data,loadData:async()=>data,signal,referenceBuild:saved,includeCaseOptions:false,
-        onCaseContext:context=>caseContexts.push(context)
+        onCaseContext:context=>caseContexts.push({...context,preserveCase:true})
       });
       if(quote.status!==200)return quote;
       const fresh=quote.payload.build;
@@ -98,6 +98,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
   const request={city:body.city,purpose:body.purpose,budget:body.budget,budgetPolicy:'budget_target',
     cpu:editedComposition?'На усмотрение специалиста':body.cpu,
     ...(editedComposition?{manualEdit:true}:{}),
+    ...(body.rankBy?.length?{rankBy:body.rankBy}:{}),
     ...(assessWishes?{customerWishes:body.conversation.filter(t=>t.role==='user').map(t=>t.text).join('\n').slice(-1600)}:{}),
     tasks:body.tasks||'',graphicsPreference:body.graphicsPreference||null,partPreferences:preferences,
     ...(body.buildEngine==='local'?{buildEngine:'local',budgetPayment:body.budgetPayment,minimizeOfficeCaseCost:true}:{}),

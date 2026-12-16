@@ -583,9 +583,12 @@ const server=http.createServer(async (req,res)=>{
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json(400,{error:'invalid_request'});return;}
       if(body&&typeof body==='object'){
         delete body.conversation;
+        delete body.rankBy;
         if(!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&body.city){
           const turns=chatService.dialogueForBuild?.(body);
           if(turns?.length)body.conversation=turns;
+          const rankBy=chatService.prioritiesForBuild?.(body);
+          if(rankBy?.length)body.rankBy=rankBy;
         }
       }
       const buildClient=clientAddress(req);

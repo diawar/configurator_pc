@@ -39,7 +39,7 @@ const cp=uniq(group('Процессоры',(s,c)=>(!pins[c.category]||pins[c.cat
  (!['AMD','Intel'].includes(request.cpu)||c.manufacturer===request.cpu)&&s.cores>=6&&c.price<(gaming?budget:budget*.32)),
  c=>c.name.replace(/ (OEM|BOX).*$/i,'')),byCpu=new Map();
 const cases=group('Корпуса',(s,c)=>!pins[c.category]||pins[c.category]===c.skuOver);
-const casesFor=enclosureSearch(cases,request.purpose);
+const casesFor=enclosureSearch(cases,request.purpose,request);
 const caseWidthLimits=[...new Set(cases.map(c=>c.specifications.maxMicroAtxBoardWidthMm).filter(width=>width>0))];
 const ss=uniq(group('Твердотельные',(s,c)=>s.capacityGB>=1000&&c.price<budget*.33),c=>Math.round(c.specifications.capacityGB/1000)+'-'+(/nvme/i.test(c.specifications.interface))).slice(0,9);
 const {allowedCpuChipsets}=tool('cpu-chipset-policy');

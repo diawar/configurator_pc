@@ -848,8 +848,10 @@ function caseChoicesMarkup(original,selected){
     const active=box.sku===meta.sku;
     const delta=option.total-original.total;
     const price=delta===0?(option===original?'Исходная цена':'Та же цена'):(delta>0?'+':'−')+money(Math.abs(delta));
+    const [width,,depth]=box.dimensions||[];
+    const footprint=width&&depth?`<small>На столе ${Number(width)} × ${Number(depth)} мм</small>`:'';
     const details=upgrade?`<small>${escapeHTML(box.name)} · ${escapeHTML(benefits.join(' · '))}</small>`:'';
-    return `<button type="button"${upgrade?' class="case-switch-upgrade"':''} data-case-sku="${escapeHTML(box.sku)}" aria-pressed="${active}"><strong>${escapeHTML(label)}</strong><small>${price}${upgrade?' · Срок тот же':''}</small>${details}</button>`;
+    return `<button type="button"${upgrade?' class="case-switch-upgrade"':''} data-case-sku="${escapeHTML(box.sku)}" aria-pressed="${active}"><strong>${escapeHTML(label)}</strong><small>${price}${upgrade?' · Срок тот же':''}</small>${footprint}${details}</button>`;
   }).join(''):'';
   const dimensions=meta.dimensions?.length===3?` · ${meta.dimensions.map(escapeHTML).join(' × ')} мм (Ш × В × Г)`:'';
   const installed=installedCaseFans(meta);

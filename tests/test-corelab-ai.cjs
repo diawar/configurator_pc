@@ -7,6 +7,22 @@ const configuration=()=>({provider:'openai',model:'test-model',apiKey:'unit-test
 const result=(changes={})=>({reply:'Уточните, в какие игры Вы играете?',tasksClear:false,profile:{...profile},
   action:{kind:'answer',platformSocket:null,changeRequest:null},...changes});
 
+test('gaming intake confirms the personal brief without offering integrated graphics',async()=>{
+ const tasks='Компактный ПК для GTA V, приоритет — максимальная производительность';
+ const confirmation='Подберу компактный игровой ПК для GTA V с приоритетом максимальной производительности.';
+ for(const mode of ['preferred','not_required','required']){
+  const service=createChatService({config:configuration,provider:async()=>result({
+   reply:mode==='preferred'?confirmation:'Сравним варианты со встроенной и дискретной графикой.',
+   tasksClear:true,profile:{...profile,tasks},action:{kind:'answer',platformSocket:null,changeRequest:null,
+    rankBy:['deskArea'],workloadGpu:{mode,minVramGB:0,technology:null}}})});
+  const response=await service.chat({stage:'tasks',profile,message:tasks});
+  assert.deepEqual(service.prioritiesForBuild({...response.profile,sessionId:response.sessionId}),['deskArea']);
+  assert.equal(response.partPreferences.workloadGpu.mode,'required');
+  assert.match(response.reply,/компактн.*GTA V.*производительн/iu);
+  assert.doesNotMatch(response.reply,/встроенн|дискретн/iu);
+  if(mode==='preferred')assert.equal(response.reply,confirmation);
+ }
+});
 test('daily dialogue quota hands a complete request to the catalog builder',async()=>{
  const service=createChatService({config:configuration,provider:async()=>{throw Object.assign(Error(),{code:'ai_daily_limit'});}});
  const selection={cpu:'AMD',budget:780000};

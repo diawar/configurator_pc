@@ -18,18 +18,22 @@ function redundantTaskQuestion(reply,workload){
   return questions.length>0&&questions.every(q=>
     /бюджет/iu.test(q)||/ещ[её][^?？]{0,60}(?:программ|задач|игр)/iu.test(q));
 }
-function taskAcknowledgement(tasks,gpu){
+function taskAcknowledgement(tasks,gpu,purpose,reply=''){
   const description=String(tasks||'').replace(/[.!?\s]+$/u,'');
+  if(purpose==='Для игр'){
+    if(/^Подберу\s/iu.test(reply)&&reply.length<=320&&!/[?？₸₽<>]|https?:|гарантир|\d+\s*fps|в наличии/iu.test(reply))return reply;
+    return description?'При подборе игрового ПК учту Ваши пожелания: '+description+'.':'Подберу игровой ПК с учётом Ваших пожеланий.';
+  }
   const graphics=gpu?.mode==='required'?'Для подбора нужна дискретная видеокарта.':
     gpu?.mode==='preferred'?'При подборе сравним варианты со встроенной и дискретной графикой.':
     gpu?.mode==='not_required'?'Дискретная видеокарта не является обязательным условием подбора.':'';
   return `Учёл Ваши задачи: ${description}.${graphics?' '+graphics:''}`;
 }
-function taskClarification(reply,tasks,gpu,workload){
+function taskClarification(reply,tasks,gpu,workload,purpose){
   const questions=reply.match(/[^.!?\n]*[?？]/gu)||[];
   const question=questions.find(q=>!redundantTaskQuestion(q,workload));
   if(question&&(!tasks.trim()||question.trim()===reply.trim()))return question.trim();
-  return question?taskAcknowledgement(tasks,gpu)+' '+question.trim():reply;
+  return question?taskAcknowledgement(tasks,gpu,purpose)+' '+question.trim():reply;
 }
 function smallFineTuningAssumption(messages){
   const last=String(messages.at(-1)||'').trim();

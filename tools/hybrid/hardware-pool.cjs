@@ -43,7 +43,8 @@ function boardPool(cards,caseWidthLimits=[]){
   return {all:cards,features:[...new Set([cards[0],...features.values()].filter(Boolean))]};
 }
 
-function enclosureSearch(cards,purpose){
+function enclosureSearch(cards,purpose,request={}){
+  const priority=require('../candidate-priorities.cjs').casePriority(request);
   const known=cards.filter(c=>requiredCaseFans(c.specifications.preinstalledFans,purpose)!==null);
   const widthLimited=known.some(c=>c.specifications.maxMicroAtxBoardWidthMm>0);
   const boardCache=new Map(),coolerCache=new Map(),fitCache=new Map();
@@ -68,7 +69,11 @@ function enclosureSearch(cards,purpose){
           format&&formats.some(f=>String(f).toUpperCase().startsWith(format));
       });
       const equipped=all.find(c=>requiredCaseFans(c.specifications.preinstalledFans,purpose)===0);
-      return {all,features:[...new Set([all[0],equipped].filter(Boolean))]};
+      // Leave all in ascending price order: the minimum-cost scan uses early exits.
+      const preferred=priority?all.map(card=>({card,rank:priority.measure(card.specifications)}))
+        .filter(x=>Number.isFinite(x.rank[0])).sort((a,b)=>priority.compare(a.rank,b.rank))
+        .slice(0,3).map(x=>x.card):[];
+      return {all,features:[...new Set([...preferred,all[0],equipped].filter(Boolean))]};
     });
   };
 }

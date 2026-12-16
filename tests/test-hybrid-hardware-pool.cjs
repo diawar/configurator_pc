@@ -151,6 +151,11 @@ test('search all enclosures against actual GPU, board, cooling and PSU before sa
  const result=search(b,k,g,p);
  assert.equal(result.all.length,4);
  assert.deepEqual(result.features,[cards[10],cards[13]]);
+ Object.assign(cards[12].specifications,{widthMm:210,depthMm:350,heightMm:380});
+ Object.assign(cards[10].specifications,{widthMm:286,depthMm:340,heightMm:300});
+ const ranked=enclosureSearch(cards,'Для игр',{rankBy:['deskArea']})(b,k,g,p);
+ assert.equal(ranked.features[0],cards[12]);
+ assert.deepEqual(ranked.all,result.all);
  assert.equal(search(b,card('aio',{radiatorSizeMm:360}),g,p).all.length,0);
  assert.equal(search(b,card('aio',{radiatorSizeMm:240}),g,p).all.length,4);
  assert.equal(search(b,k,g,card('long psu',{lengthMm:160,formFactor:'ATX'})).all.length,0);

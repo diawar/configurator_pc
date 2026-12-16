@@ -194,11 +194,23 @@ function createAiCatalogSession({localData,organizationId,city,pickupBranch,requ
     const minima=new Map(required.map(c=>[c,Math.min(...eligible.filter(r=>r.category===c).map(r=>r.offer.price))]));
     const minimum=[...minima.values()].reduce((a,b)=>a+b,0);
     const fields=['socket','cores','threads','memoryTypes','memoryType','capacityGB','moduleCount','speedMTs','timings','profiles','memoryProfiles','gpu','memoryGB','tdpW','pptW','maxTurboPowerW','officialCpuSupport','formFactor','mountingSockets','heightMm','lengthMm','ratedPowerW','tbw','efficiencyCertification','cybeneticsNoise230VDba','recommendedPsuW','motherboardFormFactors','maxCpuCoolerHeightMm','maxGpuLengthMm','preinstalledFans','fanMounts','interface','recordedPcie8CableCount','recordedPcie16CableCount','recordedM2NvmeSizes','recordedM2SataSizes','hasRecordedCpuFanHeader'];
+    const ranking=require('./candidate-priorities.cjs');
+    const priorities=ranking.priorities(request);
     const groups=[...new Set(eligible.map(r=>r.category))].sort().map(category=>{
       const rows=eligible.filter(r=>r.category===category&&r.offer.price+minimum-(minima.get(category)||0)<=ceiling).sort((a,b)=>a.offer.price-b.offer.price||a.skuOver.localeCompare(b.skuOver));
-      const used=fields.filter(k=>rows.some(r=>searchableSpec(r)[k]!==undefined));
+      if(priorities.length){
+        const keys=category==='Корпуса'?ranking.casePriority(request)?.keys||[]:
+          priorities.filter(k=>['noiseDba','capacityGB','memoryGB','tbw','ratedPowerW'].includes(k));
+        const ranks=new Map(rows.map(r=>[r,ranking.rank(keys,spec(r))]));
+        rows.sort((a,b)=>ranking.compare(ranks.get(a),ranks.get(b)));
+      }
+      const extra=category==='Корпуса'&&priorities.length?['widthMm','depthMm','frontPanel','sidePanel']:[];
+      if(priorities.includes('noiseDba'))extra.push('noiseDba');
+      const used=[...fields,...extra].filter(k=>rows.some(r=>searchableSpec(r)[k]!==undefined));
       return {category,minimumOtherRequiredCategories:minimum-(minima.get(category)||0),items:rows.map(r=>{
-        const s=searchableSpec(r);return {skuOver:r.skuOver,price:r.offer.price,stock:r.offer.quantity,name:clean(r.component?.officialModel||r.product?.name).slice(0,65),...Object.fromEntries(used.filter(k=>s[k]!==undefined&&s[k]!==null).map(k=>k==='officialCpuSupport'?['officialCpuSupportSummary',supportSummary(s[k])]:[k,s[k]]))};
+        const s=searchableSpec(r);
+        const area=category==='Корпуса'&&priorities.length&&s.widthMm>0&&s.depthMm>0?s.widthMm*s.depthMm/100:null;
+        return {...(area?{deskAreaCm2:area,...(s.heightMm>0?{volumeL:Math.round(area*s.heightMm/100)/100}:{})}:{}),skuOver:r.skuOver,price:r.offer.price,stock:r.offer.quantity,name:clean(r.component?.officialModel||r.product?.name).slice(0,65),...Object.fromEntries(used.filter(k=>s[k]!==undefined&&s[k]!==null).map(k=>k==='officialCpuSupport'?['officialCpuSupportSummary',supportSummary(s[k])]:[k,s[k]]))};
       })};
     });
     return {groups,total:groups.reduce((n,g)=>n+g.items.length,0),excluded:'Only offers whose unit price plus minimum prices of other required categories exceeds the total ceiling. This optimistic lower bound is not a compatible build. All remaining platforms and brands are included; unknown values are null. Full selected/alternative cards are loaded and validated by the server.'};

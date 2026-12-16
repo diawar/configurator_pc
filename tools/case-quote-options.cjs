@@ -78,7 +78,7 @@ function caseUpgradeBenefits(before,after,oldParts,newParts,{creative,board,inde
   return benefits.slice(0,2);
 }
 
-function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan}){
+function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preserveCase=false}){
   const {city,request}=scope;
   const requestedStyle=requestedArgbPanoramicCase(request.tasks);
   const main=casePart(build.parts);
@@ -139,6 +139,24 @@ function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan}){
   }
   group.candidates.sort((a,b)=>Number(a.kind==='other')-Number(b.kind==='other')||Number(b.equipped)-Number(a.equipped)||
     a.checked.schedule.readyDate.localeCompare(b.checked.schedule.readyDate)||a.checked.total-b.checked.total||a.sku.localeCompare(b.sku));
+  const priority=!preserveCase&&!build.manualEdit&&!request.manualEdit&&require('./candidate-priorities.cjs').casePriority(request);
+  if(priority){
+    // Compare only complete validated builds. Keep the same hardware, budget
+    // and promised date. Panel diversity must not outrank an explicit preference.
+    const ranked=[original,...group.candidates.filter(c=>c.checked.schedule.readyDate<=build.readyDate)];
+    for(const c of ranked)c.rank=priority.measure(index.get(c.sku).component.facts.caseSpecifications.value);
+    ranked.sort((a,b)=>priority.compare(a.rank,b.rank)||
+      (a.original?build.total:a.checked.total)-(b.original?build.total:b.checked.total));
+    const styled=requestedStyle?ranked.filter(c=>c.matchesRequestedStyle):[];
+    const pool=styled.length?styled:ranked;
+    const key=priority.keys[0],best=pool[0].rank[0];
+    if(Number.isFinite(best)){
+      // Keep similarly small alternatives, without presenting a full-size
+      // upgrade as an improvement for a space-constrained build.
+      const size=['deskArea','volume','widthMm','depthMm','heightMm'].includes(key);
+      group.ranked=pool.filter(c=>size?c.rank[0]<=best*1.10:c.rank[0]===best);
+    }
+  }
   const bySku=new Map(data.getBuildCandidates(city,branch.code).map(row=>[row.skuOver,row]));
   const specsFor=sku=>index.get(sku)?.component?.facts?.caseSpecifications?.value;
   const creative=build.purpose==='Для работы и творчества'&&build.parts.some(part=>part.category==='Видеокарты');
@@ -215,6 +233,11 @@ function withCaseMenus(offers,contexts,limit=2){
   const groups=offers.map((build,i)=>caseChoices(build,contexts[i]));
   const baseOwners=new Map();
   for(const group of groups){
+    if(group.ranked){
+      group.preferred=group.ranked;
+      group.base={choice:group.ranked[0]};
+      continue;
+    }
     const choices=[group.original,...group.candidates];
     group.preferred=choices.filter(choice=>choice.matchesRequestedStyle);
     group.base={choices:()=>group.preferred.length?group.preferred:choices};
@@ -230,6 +253,10 @@ function withCaseMenus(offers,contexts,limit=2){
   }
   const active=groups.filter(group=>group.base.choice);
   for(const group of active){
+    if(group.ranked){
+      group.alternatives=group.ranked.slice(1,limit+1);
+      continue;
+    }
     const available=group.candidates.filter(choice=>choice.sku!==group.base.choice.sku&&
       (!group.preferred.length||choice.matchesRequestedStyle));
     group.upgradeCandidates=available.slice();
@@ -252,10 +279,14 @@ function withCaseMenus(offers,contexts,limit=2){
     if(group.requestedStyle)build.caseStyleChecked=true;
     delete build.variants;
     delete build.caseOptions;
-    if(changed){delete build.choiceExplanation;delete build.customerTradeoff;}
-    const upgrade=group.upgrade?.(build,group.upgradeCandidates);
+    if(changed){delete build.choiceExplanation;delete build.customerTradeoff;delete build.choiceSummary;}
+    const upgrade=!group.ranked&&group.upgrade?.(build,group.upgradeCandidates);
     const choices=(group.alternatives||[]).filter(option=>option!==upgrade?.option);
-    const options=choices.map(option=>group.quote(option));
+    const options=choices.map(option=>{
+      if(!option.original)return group.quote(option);
+      const {variants,caseOptions,choiceExplanation,customerTradeoff,choiceSummary,...prior}=group.build;
+      return {...prior,caseMenuVersion:CASE_MENU_VERSION};
+    });
     if(upgrade)options.push(group.quote(upgrade.option,{from:build,benefits:upgrade.benefits}));
     if(options.length){
       if(build.caseAppearance&&!build.caseAppearance.kind&&build.caseAppearance.dimensions&&

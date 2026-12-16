@@ -3,6 +3,18 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const {createAiCatalogSession}=require('../tools/ai-catalog-session.cjs');
 const {createBuildFixture}=require('./fixtures/pc-build-fixture.cjs');
 const request={budget:1000000,cpu:'AMD',purpose:'Для офиса'};
+test('desk space takes priority over price in the initial catalog, with actual footprint and litres',()=>{
+ const rows=createBuildFixture().getBuildCandidates(),base=rows.find(r=>r.category==='Корпуса');
+ Object.assign(base.component.facts.caseSpecifications.value,{widthMm:286,heightMm:300,depthMm:340});
+ const small=structuredClone(base);small.skuOver='compact';small.offer.price+=1000;
+ Object.assign(small.component.facts.caseSpecifications.value,{widthMm:210,heightMm:380,depthMm:350});
+ rows.push(small);
+ const view=rankBy=>createAiCatalogSession({localData:{getBuildCandidates:()=>rows},organizationId:1,city:'Алматы',
+   request:{...request,rankBy}}).overview().groups.find(g=>g.category==='Корпуса').items[0];
+ assert.equal(view([]).skuOver,base.skuOver);
+ const first=view(['deskArea']);
+ assert.equal(first.skuOver,'compact');assert.equal(first.deskAreaCm2,735);assert.equal(first.volumeL,27.93);
+});
 test('measurement filters expose evidence availability without excluding unmeasured products',()=>{
  const rows=createBuildFixture().getBuildCandidates(),known=rows.find(r=>r.category==='Видеокарты');
  const unknown=structuredClone(known);unknown.skuOver='unmeasured';unknown.component.facts.graphicsCardSpecifications.value.gpu='Unmeasured GPU';rows.push(unknown);
