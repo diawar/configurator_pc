@@ -147,6 +147,28 @@ test('a stalled office review explains the cost of the checked catalog minimum',
  assert.deepEqual(output,{status:422,payload:{error:'office_budget_example',exampleTotal:240000,budgetLimit:130000}});
 });
 
+test('two empty office pools switch to full catalog research without another nomination',async()=>{
+ const f=fixture();
+ const {createAiCatalogSession}=require('../tools/ai-catalog-session.cjs');
+ const {createAiBuildPlanner}=require('../tools/ai-build-planner.cjs');
+ const request={...f.body,budget:130000};
+ const catalog=createAiCatalogSession({organizationId:1,city:request.city,pickupBranch:'PAV',request,localData:f.data});
+ let calls=0;
+ const result=await createAiBuildPlanner({catalog,serverFacts:true,hybridStart:{options:[],fallback:'minimum_unproven'},
+   provider:async({input})=>{
+     calls++;
+     if(calls<=2)return {action:'shortlist',arguments:JSON.stringify({skus:[f.parts[calls-1].skuOver]}),explanation:''};
+     const initial=JSON.parse(input[0].content);
+     assert.equal(initial.request.budgetPolicy,'minimum_required');
+     assert.ok(initial.selectionOptions.options.some(option=>option.total===240000));
+     return {action:'stop',arguments:'{}',explanation:''};
+   }}).run({requestId:'office-empty-pools'});
+ assert.equal(calls,3);
+ assert.equal(result.code,'no_proposal');
+ assert.ok(result.trace.some(entry=>entry.action==='office_catalog_minimum'&&entry.optionCount>0));
+ assert.equal(result.minimumCandidates[0].total,240000);
+});
+
 test('provider failure never falls back to legacy SKU selection',async()=>{
  const f=fixture();const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
   providerFactory:()=>async()=>{throw Error('ai_http_429');}});

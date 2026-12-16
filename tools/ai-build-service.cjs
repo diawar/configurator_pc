@@ -356,12 +356,17 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
       return {status:503,payload:{error:'ai_audit_context_unavailable',reasons:['Объём данных для независимой проверки превысил лимит. Ваши пожелания сохранены.']}};
     if(!selection&&['ai_context_limit','context_limit'].includes(result.providerError||result.code))return {status:503,payload:{error:'ai_catalog_context_unavailable',reasons:['Техническая ошибка обработки каталога. Ваши пожелания сохранены; менять бюджет или задачи не требуется.']}};
     if(!selection&&!body.changeRequest&&!referenceBuild&&request.purpose==='Для офиса'&&
-        ['call_limit','no_progress','proposal_limit'].includes(result.code)&&!result.providerError&&catalogueSeed?.minimum?.parts&&
-        !result.blockedSelections?.includes(compositionKey(catalogueSeed.minimum.parts))){
+        ['call_limit','no_progress','proposal_limit','no_proposal'].includes(result.code)&&!result.providerError){
       const minimumView=catalog.forMinimumEstimate();
-      const checked=minimumView.validate({snapshotId:minimumView.snapshotId,parts:catalogueSeed.minimum.parts});
-      if(checked.ok&&checked.total>budgetLimit){
-        return {status:422,payload:{error:'office_budget_example',exampleTotal:checked.total,budgetLimit}};
+      const candidates=[catalogueSeed?.minimum,...(result.minimumCandidates||[])].filter(Boolean);
+      let leastChecked=Infinity;
+      for(const {parts} of candidates){
+        if(result.blockedSelections?.includes(compositionKey(parts)))continue;
+        const checked=minimumView.validate({snapshotId:minimumView.snapshotId,parts});
+        if(checked.ok)leastChecked=Math.min(leastChecked,checked.total);
+      }
+      if(Number.isFinite(leastChecked)&&leastChecked>budgetLimit){
+        return {status:422,payload:{error:'office_budget_example',exampleTotal:leastChecked,budgetLimit}};
       }
     }
     if(!selection&&['call_limit','no_progress'].includes(result.code)&&result.lastAuditFindings?.length)return {status:422,payload:{error:'ai_quality_unresolved',

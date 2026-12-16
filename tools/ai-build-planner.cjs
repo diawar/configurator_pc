@@ -302,7 +302,27 @@ function createAiBuildPlanner({catalog,hybridStart=null,findBudgetOptions=null,p
         basis:initial.finalReview?'current_ai_choice':'all_options_before_first_choice'});
       history[0].content=JSON.stringify(initial);
     };
-    const finish=(code,extra={})=>({ok:code==='validated',code,...(repairStart&&['no_progress','call_limit','context_limit'].includes(code)?{repairStart:{...repairStart,blockedSelections:[...blockedSelections],rejectedStructures:[...rejectedComparisonStructures],rejectedSubmissions:[...rejectedSubmissions]}}:{}),calls,proposals,trace,timings,elapsedMs:Date.now()-startedAt,minimumEstimate,...(lastAuditFindings.length?{lastAuditFindings}:{}),...(blockedSelections.size?{blockedSelections:[...blockedSelections]}:{}),...(validatedBaseline&&code!=='validated'?{validatedFallback:validatedBaseline,qualityReviewComplete:false}:{}),...extra});
+    const finish=(code,extra={})=>({ok:code==='validated',code,...(repairStart&&['no_progress','call_limit','context_limit'].includes(code)?{repairStart:{...repairStart,blockedSelections:[...blockedSelections],rejectedStructures:[...rejectedComparisonStructures],rejectedSubmissions:[...rejectedSubmissions]}}:{}),calls,proposals,trace,timings,elapsedMs:Date.now()-startedAt,minimumEstimate,...(minimumResearch?.candidates.length?{minimumCandidates:minimumResearch.candidates}:{}),...(lastAuditFindings.length?{lastAuditFindings}:{}),...(blockedSelections.size?{blockedSelections:[...blockedSelections]}:{}),...(validatedBaseline&&code!=='validated'?{validatedFallback:validatedBaseline,qualityReviewComplete:false}:{}),...extra});
+    let emptyOfficePools=0;
+    const openMinimumResearch=()=>{
+      catalog=catalog.forMinimumEstimate();minimumEstimate=true;directCatalog=nominationOverview();
+      const initial=JSON.parse(history[0].content);initial.request=catalog.customerRequest();initial.directCatalog=directCatalog;
+      // Opening an advisory estimate changes the ceiling, not the AI's nominees.
+      // Reuse them immediately instead of charging another nomination turn.
+      initial.poolCards=[...poolSkus].map(s=>inspectedCards.get(s)).filter(Boolean);
+      initial.selectionOptions=require('./ai-selection-options.cjs').selectionOptions(catalog,initial.poolCards,{minimumEstimate:true});
+      if(initial.selectionOptions.options.length)initial.directCatalog={total:directCatalog.total,note:'Minimum estimate options reuse the AI nominations. Exact complete compositions and nominated cards are supplied; nominate additions only for a specific missing alternative.'};
+      minimumResearch=require('./ai-minimum-investigation.cjs').minimumInvestigation(catalog);
+      enrich(minimumResearch.candidates.flatMap(c=>c.parts.map(p=>p.skuOver)),'minimum-cost cross-platform research');
+      const existing=new Set(initial.selectionOptions.options.map(o=>compositionKey(o.parts)));
+      for(const c of minimumResearch.candidates)if(!existing.has(compositionKey(c.parts))){initial.selectionOptions.options.push({id:'m'+(initial.selectionOptions.options.length+1),...c,source:'catalogue_minimum_research'});existing.add(compositionKey(c.parts));}
+      initial.poolCards=[...new Set(initial.selectionOptions.options.flatMap(o=>o.parts.map(p=>p.skuOver)))].map(s=>inspectedCards.get(s)).filter(Boolean);
+      initial.minimumCostResearch=minimumResearch;
+      if(initial.selectionOptions.options.length)initial.directCatalog={total:directCatalog.total,note:'AI-nominated options and independent full-catalogue minimum-cost research are available for explicit AI choice; catalogue research does not publish a build.'};
+      history[0].content=JSON.stringify(initial);
+      finalChoicePending=planningUsed()>=planningLimit&&Boolean(initial.selectionOptions.options.length);
+      return initial.selectionOptions.options.length;
+    };
     try{
       if(hybridStart){
         const candidates=hybridStart.options;
@@ -485,25 +505,23 @@ function createAiBuildPlanner({catalog,hybridStart=null,findBudgetOptions=null,p
             if(research)exposeResearch();newEvidence=Boolean(added);
             output={candidateCount:poolCards.length,optionCount:options.options.length,retainedPreviousOptions:retainedPrevious?initial.selectionOptions.options.length:0,...(!options.options.length?{missing:options.missing,rejections:options.rejections,rejectionExamples:options.rejectionExamples,minimumEstimatePreview:options.minimumEstimatePreview,categoryMinimums:options.categoryMinimums,optimisticTotal:options.optimisticTotal,budgetShortfall:options.budgetShortfall,hint:'No compatible affordable complete combination in YOUR nominated candidates. Nominate alternatives from the exact prices/recorded facts; inspect cheaper platform/RAM/auxiliary allocations, not only a cheaper GPU. A failed candidate pool does not establish that the full catalogue is infeasible. The full catalogue is restored. Earlier feasible options are retained when available, but their final choice still needs independent audit. Repair the specific rejected constraints; do not repeat the same pool.'}:{})};
             trace.push({call:calls,action:'candidate_pool',candidateCount:poolCards.length,options:options.options.length,checks:options.checks,truncated:options.truncated,retainedPreviousOptions:retainedPrevious?initial.selectionOptions.options.length:0,...(!options.options.length?{missing:options.missing,rejections:options.rejections}:{})});
+            if(hybridStart?.fallback==='minimum_unproven'&&request.purpose==='Для офиса'&&
+                !minimumEstimate&&!validatedBaseline&&!retainedPrevious){
+              emptyOfficePools=options.options.length?0:emptyOfficePools+1;
+              if(emptyOfficePools===2){
+                const optionCount=openMinimumResearch();
+                trace.push({call:calls,action:'office_catalog_minimum',optionCount});
+                output={...output,minimumEstimate:true,optionCount,
+                  hint:'The nominated pools have no verified build. Compare the full-catalogue findings now; avoid repeating the same pool. Keep the original budget if a checked option fits.'};
+                newEvidence=true;
+              }
+            }
           }
           if(action.action==='minimum'){
             if(!directCatalog||minimumEstimate||validatedBaseline)throw Error('invalid_minimum_request');
-            catalog=catalog.forMinimumEstimate();minimumEstimate=true;directCatalog=nominationOverview();
-            const initial=JSON.parse(history[0].content);initial.request=catalog.customerRequest();initial.directCatalog=directCatalog;
-            // Opening an advisory estimate changes the ceiling, not the AI's nominees.
-            // Reuse them immediately instead of charging another nomination turn.
-            initial.poolCards=[...poolSkus].map(s=>inspectedCards.get(s)).filter(Boolean);
-            initial.selectionOptions=require('./ai-selection-options.cjs').selectionOptions(catalog,initial.poolCards,{minimumEstimate:true});
-            if(initial.selectionOptions.options.length)initial.directCatalog={total:directCatalog.total,note:'Minimum estimate options reuse the AI nominations. Exact complete compositions and nominated cards are supplied; nominate additions only for a specific missing alternative.'};
-            minimumResearch=require('./ai-minimum-investigation.cjs').minimumInvestigation(catalog);
-            enrich(minimumResearch.candidates.flatMap(c=>c.parts.map(p=>p.skuOver)),'minimum-cost cross-platform research');
-            const existing=new Set(initial.selectionOptions.options.map(o=>compositionKey(o.parts)));
-            for(const c of minimumResearch.candidates)if(!existing.has(compositionKey(c.parts))){initial.selectionOptions.options.push({id:'m'+(initial.selectionOptions.options.length+1),...c,source:'catalogue_minimum_research'});existing.add(compositionKey(c.parts));}
-            initial.poolCards=[...new Set(initial.selectionOptions.options.flatMap(o=>o.parts.map(p=>p.skuOver)))].map(s=>inspectedCards.get(s)).filter(Boolean);
-            initial.minimumCostResearch=minimumResearch;
-            if(initial.selectionOptions.options.length)initial.directCatalog={total:directCatalog.total,note:'AI-nominated options and independent full-catalogue minimum-cost research are available for explicit AI choice; catalogue research does not publish a build.'};
-            history[0].content=JSON.stringify(initial);newEvidence=true;
-            output={minimumEstimate:true,hint:'Find the least expensive documented complete build meeting the actual tasks and requirements. All catalog offers are now visible. The separate audit must verify both necessity of exceeding the original budget and cheaper feasible alternatives. This is an advisory estimate, never an in-budget quote or purchase approval.'};
+            openMinimumResearch();
+            newEvidence=true;
+            output={minimumEstimate:true,hint:'Compare the documented complete options under the independent audit. An above-budget estimate is advisory.'};
           }
           if(action.action==='stop'){
             if(validatedBaseline&&requireQualityEvidence)output={error:'quality_review_required',hint:'Search results alone do not justify a decision. Inspect a feasible full alternative, compare non-price facts, then finish with review. An unexplained stop cannot complete this selection.'};
