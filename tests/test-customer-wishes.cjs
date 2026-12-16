@@ -5,32 +5,76 @@ const {review,dialogue}=require('../tools/customer-wishes.cjs');
 const {analyzeGames}=require('../tools/game-context.cjs');
 const build=(sku,total=100,day=10)=>({total,readyDate:'2026-12-'+day,caseAppearance:{sku},parts:[{skuOver:sku,quantity:1,name:sku}]});
 const input=offers=>({offers,rows:[],request:{budget:150},conversation:[{role:'user',text:'стиль киберпанк'}]});
-const response=choice=>({choice,findings:[{status:'partial'}],reason:'Ближе к запросу'});
 test('style and game are distinct, sensitive fields and contacts stay out',()=>{
  assert.deepEqual(analyzeGames('в стиле киберпанк').titles,[]);
  assert.deepEqual(analyzeGames('играю в Cyberpunk 2077').titles,['Cyberpunk 2077']);
  const turns=dialogue([{role:'user',content:JSON.stringify({message:'Тихий ПК +7 777 111 22 33 x@example.org',profile:'secret'})}]);
  assert.deepEqual(turns,[{role:'user',text:'Тихий ПК [скрыто][скрыто]'}]);
 });
-test('only timely affordable validated cases can be promoted and are independently reviewed again',async()=>{
- const offers=[{...build('basic'),caseOptions:[build('late',120,11),build('expensive',180),build('glass',125)]}];
+const verdict=(choice,statuses)=>({choice,reason:'По размерам',findings:[{wish:'Маленький ПК',priority:'required',interpretation:'Площадь',
+ checks:Object.fromEntries(statuses.map((status,i)=>['v'+i,{status,evidence:'Обоснование '+i}]))}]});
+test('each build and each swap gets its own verdict, later performance date remains valid',async()=>{
+ const offers=[{...build('basic'),offerRole:'earliest',caseOptions:[build('late',120,11),build('expensive',180),build('small',125)]},
+  {...build('large',125,14),offerRole:'performance',caseOptions:[build('small',140,14),build('tiny',141,14)]}];
  let calls=0;
- const result=await review({...input(offers),provider:async({input})=>{
+ const audit=await review({...input(offers),provider:async({input})=>{
   const data=JSON.parse(input[0].content);
-  assert.deepEqual(data.options.map(x=>x.case.sku),['basic','glass']);
-  assert.equal(data.current,calls++);
-  return response(1);
+  if(!calls++){
+   assert.deepEqual(data.options.map(x=>x.case.sku),['basic','small']);
+   return verdict(0,['met','unknown']);
+  }
+  assert.equal(data.wishes[0].wish,'Маленький ПК');
+  assert.deepEqual(data.options.map(x=>x.case.sku),['large','small','tiny']);
+  return verdict(1,['unmet','met','met']);
  }});
  assert.equal(calls,2);
- assert.equal(offers[0].caseAppearance.sku,'glass');
- assert.equal(result.changes[0].to,125);
- assert.equal(offers[0].caseOptions[0].caseAppearance.sku,'basic');
+ assert.equal(offers[0].caseOptions,undefined);
+ assert.equal(offers[1].offerRole,'performance');
+ assert.equal(offers[1].caseAppearance.sku,'small');
+ assert.equal(offers[1].caseOptions[0].caseAppearance.sku,'tiny');
+ assert.equal(audit.groups[1].changes[0].to,140);
+ assert.equal(audit.groups[1].cases[1].findings[0].evidence,'Обоснование 2');
 });
-test('cycles, the two correction cap and invalid choices are handled',async()=>{
- const options=()=>[build('a'),build('b'),build('c'),build('d')];
- for(const list of [[1,0],[1,2,3]]){
-  const result=await review({...input(options()),provider:async()=>response(list.shift())});
-  assert.equal(list.length,0);assert.equal(result.state,'unresolved');
+test('five days preferred over six without overriding wishes or deadlines',async()=>{
+ for(const city of ['Павлодар','Астана']){
+  for(const strict of [false,true]){
+   const offers=[{...build('local'),city,...(strict?{offerRole:'earliest'}:{}),caseOptions:[
+    {...build('standard',110,18),city,maxTransferBusinessDays:5},
+    {...build('long',105,19),city,maxTransferBusinessDays:6}]}];
+   await review({...input(offers),provider:async({input})=>{
+    const cases=JSON.parse(input[0].content).options.map(x=>x.case.sku);
+    assert.deepEqual(cases,strict?['local']:['local','standard','long']);
+    return strict?verdict(0,['met']):verdict(2,['partial','met','met']);
+   }});
+   assert.equal(offers[0].caseAppearance.sku,strict?'local':'standard');
+   if(!strict){
+    assert.equal(offers[0].caseOptions[0].caseAppearance.sku,'long');
+    await review({...input(offers),provider:async()=>verdict(1,['unmet','met'])});
+    assert.equal(offers[0].caseAppearance.sku,'long');
+   }
+  }
  }
- await assert.rejects(review({...input(options()),provider:async()=>response(12)}),/invalid_wish_audit/);
+});
+test('only fully matching groups remain and a missing check never passes',async()=>{
+ const offers=[build('a'),build('b'),{...build('c'),caseOptions:[build('d')]}];
+ let calls=0;
+ const audit=await review({...input(offers),provider:async()=>verdict(0,[calls++?'met':'unmet'])});
+ assert.equal(calls,3);assert.equal(audit.omitted,2);
+ assert.deepEqual(offers.map(o=>o.caseAppearance.sku),['b']);
+ await assert.rejects(review({...input([build('a')]),provider:async()=>verdict(3,['met'])}),/unavailable/);
+});
+test('when nothing fully matches the remaining compromise has an explicit explanation',async()=>{
+ const offers=[build('a'),build('b')];
+ const audit=await review({...input(offers),provider:async()=>verdict(0,['partial'])});
+ assert.equal(audit.state,'unresolved');assert.equal(offers.length,1);
+ assert.deepEqual(offers[0].preferenceNotes,['Обоснование 0']);
+});
+test('the same approved case can appear on distinct builds without automatic switches',()=>{
+ const {distinctCaseQuotes}=require('../app/quote-part-order.js');
+ const offers=['cpu1','cpu2','cpu3'].map(cpu=>{
+  const offer={...build('same'),wishesChecked:true,caseOptions:[build(cpu+'-alt')]};
+  offer.parts.push({skuOver:cpu,quantity:1});return offer;
+ });
+ assert.deepEqual(distinctCaseQuotes(offers).map(o=>o.quote.caseAppearance.sku),['same','same','same']);
+ assert.equal(distinctCaseQuotes(offers,{1:'cpu2-alt'})[1].quote.caseAppearance.sku,'cpu2-alt');
 });

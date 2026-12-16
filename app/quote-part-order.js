@@ -49,11 +49,11 @@ function caseQuoteKey(quote){
 // Work with whole validated quotes. Keep the most offers, then keep the saved
 // choices, then change as few original cases as possible.
 function distinctCaseQuotes(offers,selections={},confirmedIndex=-1){
-  const comparePerformance=offers.some(offer=>offer.offerRole==='performance');
+  const keepCases=offers.some(offer=>offer.offerRole==='performance'||offer.wishesChecked);
   let best={items:[],saved:0,cases:0,original:0};
   function visit(index,items,used,saved,original){
     if(index===offers.length){
-      const cases=comparePerformance?0:new Set(items.map(({quote})=>quoteCaseSku(quote)).filter(Boolean)).size;
+      const cases=keepCases?0:new Set(items.map(({quote})=>quoteCaseSku(quote)).filter(Boolean)).size;
       if(items.length>best.items.length||items.length===best.items.length&&
           (saved>best.saved||saved===best.saved&&(cases>best.cases||cases===best.cases&&original>best.original))){
         best={items:[...items],saved,cases,original};
@@ -65,7 +65,7 @@ function distinctCaseQuotes(offers,selections={},confirmedIndex=-1){
     for(const quote of options){
       const sku=quoteCaseSku(quote);
       const explicitSwap=quote!==offer&&sku===selections[index];
-      if(quote!==offer&&quote.caseUpgradeBenefits?.length&&!explicitSwap)continue;
+      if(quote!==offer&&(offer.wishesChecked||quote.caseUpgradeBenefits?.length)&&!explicitSwap)continue;
       const key=explicitSwap&&!quote.parts?.length?null:caseQuoteKey(quote);
       if(key&&used.has(key))continue;
       items.push({index,quote});

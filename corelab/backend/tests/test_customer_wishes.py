@@ -15,6 +15,13 @@ class PreferenceTests(TestCase):
         snapshot['parts'][0]['quantity'] = 1
         self.assertTrue(visible_snapshot(snapshot, allow_dialogue=True)['tracking']['preferences']['changed'])
 
+    def test_selected_replacement_in_second_group_is_not_a_manual_change(self):
+        audit = {'composition': [['1', 1]], 'groups': [
+            {'cases': [{'composition': [['1', 1]]}]},
+            {'cases': [{'composition': [['2', 1]]}, {'composition': [['3', 2]]}]}]}
+        snapshot = {'tracking': {'preferences': {'audit': audit}}, 'parts': [{'skuOver': '3', 'quantity': 2}]}
+        self.assertFalse(visible_snapshot(snapshot, allow_dialogue=True)['tracking']['preferences']['changed'])
+
     def test_failure_and_old_orders(self):
         self.assertEqual(dialogue_record({}, None), {})
         self.assertEqual(visible_snapshot({}), {})

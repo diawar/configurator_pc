@@ -8,28 +8,45 @@ import './orders.css'
 const API=import.meta.env.VITE_API_URL??''
 type TrackingStatus='calculation_only'|'website_handoff'|'website_order_placed'|'build_running'|'build_ready'|'build_unfinished'|'build_no_fit'|'build_error'
 type Summary={bitrix?:{state:string;number?:string;id?:number;url?:string;error?:string;warning?:string;attempts:number}|null;id:number;status:string;tracking_status?:TrackingStatus|null;website_order_number?:string|null;created_at:string;total:number|null;city:string;pickup_branch:string|null;ready_date:string|null;urgent?:boolean;payment_method:string;assigned_username?:string|null;assigned_to_me?:boolean;can_release?:boolean;assigned_user_id:number|null;last_step?:string|null;last_step_at?:number|null;failure_reason?:string|null}
+type Finding={wish:string;priority:string;interpretation:string;status:string;evidence:string}
+type Review={reason:string;findings?:Finding[]
+ changes?:{from:number;to:number;reason:string;added:string[]}[]
+ role?:string;readyDate?:string;cases?:{name:string;total:number;findings:Finding[]}[]}
 type Preferences={
  turns:{role:'assistant'|'user';text:string}[];changed:boolean
- audit?:{state:string;reason:string;findings?:{wish:string;priority:string;interpretation:string;status:string;evidence:string}[]
- changes?:{from:number;to:number;reason:string;added:string[]}[]}
+ audit?:Review & {state:string;groups?:Review[];omitted?:number}
 }
 const wishLabels:Record<string,string>={met:'Выполнено',partial:'Частично',unmet:'Не выполнено',unknown:'Нет данных'}
-function CustomerPreferences({data}:{data:Preferences}){
- const {audit,turns,changed}=data
- return <section className="orders-detail-section order-wishes"><h3>Анализ пожеланий клиента</h3>
-  {changed&&<p className="wish-warning">Состав изменён после проверки. Ниже приведён анализ исходного предложения.</p>}
-  {!audit&&<p>Проверка пожеланий не проводилась.</p>}
-  {audit?.findings?.map((item,i)=><div className="wish-item" key={i}>
+function Findings({items}:{items?:Finding[]}){
+ return <>{items?.map((item,i)=><div className="wish-item" key={i}>
    <strong>«{item.wish}»</strong>
    <small>{item.priority==='required'?'Обязательно':'Желательно'} · <b className={'wish-'+item.status}>{wishLabels[item.status]}</b></small>
    <p>{item.interpretation}</p><p>{item.evidence}</p>
-  </div>)}
-  {audit?.changes?.map((change,i)=><div className="wish-item" key={i}>
-   <strong>Корректировка {i+1} · {money(change.from)} → {money(change.to)}</strong>
-   <p>{change.added.join(', ')}</p><p>{change.reason}</p>
-  </div>)}
-  {audit?.state==='unresolved'&&<p className="wish-warning">Проверка остановлена без дальнейших замен. Остались замечания.</p>}
-  {audit&&<p>{audit.reason}</p>}
+  </div>)}</>
+}
+function CustomerPreferences({data}:{data:Preferences}){
+ const {audit,turns,changed}=data
+ const groups=audit?.groups??(audit?[audit]:[])
+ return <section className="orders-detail-section order-wishes"><h3>Анализ пожеланий клиента</h3>
+  {changed&&<p className="wish-warning">Состав изменён после проверки. Ниже приведён анализ исходного предложения.</p>}
+  {!audit&&<p>Проверка пожеланий не проводилась.</p>}
+  {groups.map((group,index)=>{
+   const first=group.cases?.[0]
+   const label=group.role==='performance'?'Мощнее':group.role==='earliest'?'Ранняя выдача':'Вариант '+(index+1)
+   const body=<>
+    <Findings items={group.findings}/>
+    {group.changes?.map((change,i)=><div className="wish-item" key={i}>
+     <strong>Корректировка {i+1} · {money(change.from)} → {money(change.to)}</strong>
+     <p>{change.added.join(', ')}</p><p>{change.reason}</p>
+    </div>)}
+    <p>{group.reason}</p>
+    {group.cases?.slice(1).map((c,i)=><details key={i}><summary>Замена · {c.name} · {money(c.total)}</summary>
+      <Findings items={c.findings}/></details>)}
+   </>
+   return first?<details key={index} open={index===0}><summary>{label} · {first.name} · {money(first.total)}</summary>{body}</details>:<div key={index}>{body}</div>
+  })}
+  {!!audit?.omitted&&<p>Скрыто вариантов после проверки — {audit.omitted}.</p>}
+  {audit?.state==='unresolved'&&<p className="wish-warning">Остались невыполненные требования. Клиенту показаны ограничения.</p>}
   {!!turns.length&&<details><summary>Переписка при подборе · {turns.length}</summary>
    {turns.map((t,i)=><div key={i} className="wish-item"><strong>{t.role==='user'?'Клиент':'Помощник'}</strong><p>{t.text}</p></div>)}
   </details>}

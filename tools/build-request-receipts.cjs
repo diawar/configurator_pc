@@ -87,9 +87,13 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
       }
       receipts[body.requestId]={fingerprint,parts:build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),partPreferences};
       if(build.catalogFallback)receipts[body.requestId].catalogFallback=true;
-      if((build.variants?.length||build.caseOptions?.length)&&!body.proposalParts){
+      if((build.wishesChecked||build.variants?.length||build.caseOptions?.length)&&!body.proposalParts){
         receipts[body.requestId].offers=[build,...(build.variants||[])].map(quote=>({
           parts:quote.parts.map(({skuOver,quantity,price,name})=>({skuOver,quantity,price,name})),
+          ...(quote.wishesChecked?{wishesChecked:true,preferenceNotes:quote.preferenceNotes,
+            caseOptions:(quote.caseOptions||[]).map(c=>({parts:c.parts.map(({skuOver,quantity,price,name})=>({skuOver,quantity,price,name})),
+              total:c.total,warnings:c.warnings,readyDate:c.readyDate,caseAppearance:c.caseAppearance,
+              preferenceNotes:c.preferenceNotes,caseUpgradeBenefits:c.caseUpgradeBenefits}))}:{}),
           total:quote.total,warnings:quote.warnings,choiceExplanation:quote.choiceExplanation,customerTradeoff:quote.customerTradeoff,
           ...(quote.choiceSummary?{choiceSummary:quote.choiceSummary}:{}),
           createdAt:quote.createdAt,expiresAt:quote.expiresAt,

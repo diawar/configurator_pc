@@ -592,6 +592,27 @@ test('three variants use distinct cases from whole saved quotes and keep the con
   assert.deepEqual(show([quote('a'),quote('a'),third],{},1),[[1,'a'],[2,'c']]);
 });
 
+test('restore never adds unchecked cases to an audited menu',async()=>{
+  const {request,proposalParts,context}=fixture();
+  const glass=context.initialData.getBuildCandidates().find(r=>r.skuOver==='glass');
+  const first=await calculateAiBuildResponse({...request,proposalParts},{...context,includeCaseOptions:true});
+  const saved=first.payload.build;
+  saved.wishesChecked=true;
+  saved.caseOptions=saved.caseOptions.filter(o=>o.caseAppearance.sku==='glass');
+  Object.assign(glass.offer,{days:0,local:true,supplier:'OVER PAV'});
+  saved.caseOptions[0].preferenceNotes=['Ограничение'];
+  const result=await calculateAiBuildResponse({...request,proposalParts},{...context,restoreOffers:[saved]});
+  assert.equal(result.status,200);
+  assert.deepEqual(result.payload.build.caseOptions.map(o=>o.caseAppearance.sku),['glass']);
+  assert.deepEqual(result.payload.build.caseOptions[0].preferenceNotes,['Ограничение']);
+  Object.assign(glass.offer,{days:5,local:false,supplier:'Склад'});
+  const standard=await calculateAiBuildResponse({...request,proposalParts},{...context,restoreOffers:[saved]});
+  assert.equal(standard.payload.build.caseOptions[0].maxTransferBusinessDays,5);
+  glass.offer.days=6;
+  const delayed=await calculateAiBuildResponse({...request,proposalParts},{...context,restoreOffers:[saved]});
+  assert.equal(delayed.status,200);
+  assert.equal(delayed.payload.build.caseOptions[0].maxTransferBusinessDays,6);
+});
 test('restore keeps a compatible requested ARGB aquarium in both different builds',async()=>{
   const {request,proposalParts,context}=fixture();
   request.tasks='Cyberpunk 2077. Нужен ARGB корпус-аквариум';

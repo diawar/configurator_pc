@@ -1,4 +1,5 @@
 'use strict';
+const {transferPriority}=require('./organization-logistics.cjs');
 const {createExactBuildValidator}=require('./exact-build-validator.cjs');
 const {caseFanOptions,fanCategory}=require('./case-fan-options.cjs');
 const {requiredCaseFans,fansPerUnit}=require('./case-airflow.cjs');
@@ -133,11 +134,12 @@ function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preser
       const equipped=!fan.parts.length&&/\b(?:front|side|bottom)\b|спереди|сбоку|снизу|передн|боков|нижн/iu.test(installed)&&
         /\b(?:rear|top)\b|сзади|сверху|задн|верхн/iu.test(installed);
       group.candidates.push({sku:meta.sku,kind,equipped,meta,checked,candidate,
+        late:transferPriority(city,Math.max(...checked.parts.map(p=>p.transferBusinessDays))),
         matchesRequestedStyle:matchesRequestedStyle(meta,requestedStyle)});
       break;
     }
   }
-  group.candidates.sort((a,b)=>Number(a.kind==='other')-Number(b.kind==='other')||Number(b.equipped)-Number(a.equipped)||
+  group.candidates.sort((a,b)=>a.late-b.late||Number(a.kind==='other')-Number(b.kind==='other')||Number(b.equipped)-Number(a.equipped)||
     a.checked.schedule.readyDate.localeCompare(b.checked.schedule.readyDate)||a.checked.total-b.checked.total||a.sku.localeCompare(b.sku));
   const priority=!preserveCase&&!build.manualEdit&&!request.manualEdit&&require('./candidate-priorities.cjs').casePriority(request);
   if(priority){
@@ -228,7 +230,7 @@ function assignCase(slot,owners,visited=new Set()){
 }
 
 function withCaseMenus(offers,contexts,limit=2){
-  if(offers.length>1&&offers.some(offer=>offer.offerRole==='performance'))
+  if(offers.length>1&&(contexts.some(c=>c.scope.request.customerWishes)||offers.some(offer=>offer.offerRole==='performance'||offer.wishesChecked)))
     return offers.map((offer,index)=>withCaseMenus([offer],[contexts[index]],limit)[0]);
   const groups=offers.map((build,i)=>caseChoices(build,contexts[i]));
   const baseOwners=new Map();
@@ -263,7 +265,7 @@ function withCaseMenus(offers,contexts,limit=2){
     group.alternatives=[];
     const usedKinds=new Set([group.base.choice.kind]);
     while(group.alternatives.length<limit&&available.length){
-      const different=available.findIndex(choice=>choice.kind!=='other'&&!usedKinds.has(choice.kind));
+      const different=available.findIndex(choice=>choice.late===available[0].late&&choice.kind!=='other'&&!usedKinds.has(choice.kind));
       const [alternative]=available.splice(Math.max(0,different),1);
       group.alternatives.push(alternative);
       usedKinds.add(alternative.kind);

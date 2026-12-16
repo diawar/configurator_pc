@@ -1,5 +1,15 @@
 'use strict';
 
+// Transfer time only. Assembly and non-working days are handled by the schedule.
+function transferPriority(city,days){
+  return (city==='Павлодар'||city==='Астана')&&days>5?1:0;
+}
+function caseWithinSchedule(base,option){
+  if(option.readyDate<=base.readyDate)return true;
+  return (base.city==='Павлодар'||base.city==='Астана')&&Number.isFinite(option.maxTransferBusinessDays)&&
+    !base.urgent&&!base.urgency&&!base.deliveryDeadline&&!base.deliveryPriority&&base.offerRole!=='earliest';
+}
+
 // The organization settings returned by CoreLab are the sole live routing source.
 function organizationWarehouses(operations, destinationBranch) {
   const branches = operations?.branches ?? [];
@@ -79,4 +89,4 @@ async function withIntercityBuild(body, data, organizationId, calculate) {
   return output;
 }
 
-module.exports = {organizationWarehouses,intercityAssemblyBranch,intercityDeliveryPolicy,withIntercityBuild,isIntercityDelivery,normalizeDeliveryCity,labelIntercityQuote};
+module.exports = {transferPriority,caseWithinSchedule,organizationWarehouses,intercityAssemblyBranch,intercityDeliveryPolicy,withIntercityBuild,isIntercityDelivery,normalizeDeliveryCity,labelIntercityQuote};

@@ -22,6 +22,20 @@ it('shows the initial audit and dialogue separately after a manual change',async
  fireEvent.click(screen.getByText(/Переписка при подборе/))
  expect(screen.getByText('В стиле аниме или киберпанк')).toBeVisible()
 })
+it('shows findings for the later performance build and each replacement',async()=>{
+ const findings=[{wish:'Небольшой корпус',priority:'required',interpretation:'Основание',status:'met',evidence:'735 см²'}]
+ const group={reason:'Проверено',findings,cases:[{name:'Wintek',total:760706,findings},{name:'Mini',total:761000,findings}]}
+ const detail={id:70,status:'new',city:'Астана',total:760706,customer:null,
+  snapshot:{pickupBranch:{},parts:[],tracking:{attempt:1,preferences:{changed:false,turns:[],
+   audit:{state:'reviewed',groups:[group,{...group,role:'performance'}]}}}}}
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>({
+  ok:true,json:async()=>String(input).endsWith('/70')?detail:{items:[]},
+ })))
+ renderOrders('/admin/orders?order=70')
+ fireEvent.click(await screen.findByText(/Мощнее · Wintek/))
+ fireEvent.click(screen.getAllByText(/Замена · Mini/)[1])
+ expect(screen.getAllByText('735 см²')[3]).toBeVisible()
+})
 it('opens the order from a staff Telegram link',async()=>{
  const detail={id:42,status:'new',total:64000,city:'Алматы',ready_date:'2026-12-07',payment_method:'В рассрочку',
   snapshot:{pickupBranch:{},parts:[]},customer:null}

@@ -118,7 +118,8 @@ test('original wishes reach selection and independent final review without leaki
    assert.deepEqual(ctx.conversation,conversation);
    assert.equal(ctx.options[0].total,240000);
    reviewed=true;
-   return {choice:0,reason:'нет замеров',findings:[{status:'unknown'}]};
+   return {choice:0,reason:'нет замеров',findings:[{wish:'Тишина',priority:'preferred',interpretation:'Низкий шум',
+     checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:'unknown',evidence:'Нет замеров шума'}]))}]};
   }:async args=>{seen||=args.input.some(t=>t.content.includes('Хочу тихий ПК'));return select(args);}});
  assert.equal(result.status,200);
  assert.equal(seen,true);
@@ -896,6 +897,19 @@ test('gaming quotes keep fast local stock and offer a measured GPU upgrade with 
    assert.ok(upgrade.total>main.total&&upgrade.total<=body.budget);
    assert.equal(upgrade.deliveryPriority,undefined);
  }
+ const delayed=structuredClone(faster);
+ delayed.skuOver=delayed.product.skuOver='92';
+ delayed.offer={...faster.offer,days:7,price:1000000,supplier:'SLOW'};
+ const operations=f.data.getOperations();
+ operations.branches.push({code:'SLOW',city:'Алматы',active:true});
+ operations.routes.push({from_branch:'SLOW',to_branch:target.code,workdays:7});
+ f.data.getOperations=()=>operations;
+ f.rows.push(delayed);
+ const upgradeFor=budget=>calculateBuildResponse({...body,buildEngine:'local',budget},f.data).payload.build.variants[0];
+ const preferred=upgradeFor(body.budget);
+ assert.ok(preferred.parts.some(p=>p.skuOver==='90'));
+ const fallback=upgradeFor(preferred.total-1);
+ assert.ok(fallback.parts.some(p=>p.skuOver==='92'));
  const tight=calculateBuildResponse({...body,buildEngine:'local',budget:650000},f.data);
  assert.equal(tight.status,200);
  assert.ok(!(tight.payload.build.variants||[]).some(variant=>variant.offerRole==='performance'));

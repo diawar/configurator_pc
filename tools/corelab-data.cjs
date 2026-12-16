@@ -3,7 +3,7 @@
 const path = require('node:path');
 const {validSku}=require('./catalog-sku.cjs');
 const {getOffers} = require('./pc-builder.cjs');
-const {organizationWarehouses} = require('./organization-logistics.cjs');
+const {organizationWarehouses,transferPriority} = require('./organization-logistics.cjs');
 const {boardEvidence}=require('./board-bios-evidence.cjs');
 
 function createCorelabData(items, root=path.join(__dirname,'..'), settings=null) {
@@ -70,7 +70,7 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
       });
       if(budgetPayment==='full')offers=offers.flatMap(offer=>offer.bonusPrice>0
         ? [{...offer,loanPrice:offer.price,price:offer.bonusPrice}] : []);
-      offers.sort((a,b)=>Number(b.local)-Number(a.local)||a.days-b.days||a.price-b.price);
+      offers.sort((a,b)=>transferPriority(city,a.days)-transferPriority(city,b.days)||Number(b.local)-Number(a.local)||a.days-b.days||a.price-b.price);
       const largerOffers=[];
       if(quantityOffers&&!allOffers&&offers.length){
         let stock=offers[0].quantity;

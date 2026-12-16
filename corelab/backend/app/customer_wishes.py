@@ -20,6 +20,9 @@ def visible_snapshot(snapshot, *, allow_dialogue=False):
     if allow_dialogue:
         audit = preferences.get('audit') or {}
         parts = sorted([[p['skuOver'], p['quantity']] for p in snapshot.get('parts', [])])
-        safe['preferences'] = {**preferences, 'changed': bool(audit.get('composition') and
-                                                           sorted(audit['composition']) != parts)}
+        reviewed = [case.get('composition') for group in audit.get('groups', []) for case in group.get('cases', [])]
+        if audit.get('composition'):
+            reviewed.append(audit['composition'])
+        safe['preferences'] = {**preferences, 'changed': bool(reviewed) and not any(
+            sorted(items) == parts for items in reviewed if items)}
     return {**snapshot, 'tracking': safe}

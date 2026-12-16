@@ -1,4 +1,5 @@
 'use strict';
+const {caseWithinSchedule}=require('./organization-logistics.cjs');
 const crypto=require('node:crypto');
 const {createAiCatalogSession}=require('./ai-catalog-session.cjs');
 const {createAiBuildPlanner,compositionKey}=require('./ai-build-planner.cjs');
@@ -45,12 +46,34 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
         !require('node:util').isDeepStrictEqual(fresh.warnings||[],saved.warnings||[])||
         saved.parts.some(p=>fresh.parts.find(q=>q.skuOver===p.skuOver)?.name!==p.name))
         return {status:422,payload:{error:'needs_review'}};
+      if(saved.wishesChecked){
+        fresh.wishesChecked=true;
+        fresh.caseMenuVersion=require('./case-quote-options.cjs').CASE_MENU_VERSION;
+        fresh.preferenceNotes=saved.preferenceNotes;
+        fresh.caseAppearance=saved.caseAppearance||fresh.caseAppearance;
+        // Revalidate only previously audited swaps. Rebuilding a menu from the
+        // entire catalogue here could expose new, unchecked cases on reconnect.
+        for(const option of saved.caseOptions||[]){
+          const recheck=await calculateAiBuildResponse({...body,changeRequest:null,
+            proposalParts:option.parts.map(({skuOver,quantity})=>({skuOver,quantity})),
+            pickupBranch:saved.urgency?.branchCode||body.pickupBranch},
+            {organizationId,initialData:data,loadData:async()=>data,signal,referenceBuild:option,includeCaseOptions:false});
+          const candidate=recheck.payload?.build;
+          if(!candidate||candidate.total!==option.total||!caseWithinSchedule({...fresh,offerRole:saved.offerRole,deliveryPriority:saved.deliveryPriority||fresh.deliveryPriority},candidate)||
+            partKey(candidate.parts)!==partKey(option.parts)||
+            !require('node:util').isDeepStrictEqual(candidate.warnings||[],option.warnings||[])||
+            option.parts.some(p=>candidate.parts.find(q=>q.skuOver===p.skuOver)?.name!==p.name))continue;
+          (fresh.caseOptions??=[]).push({...candidate,wishesChecked:true,caseAppearance:option.caseAppearance,
+            preferenceNotes:option.preferenceNotes,caseUpgradeBenefits:option.caseUpgradeBenefits,
+            createdAt:saved.createdAt,expiresAt:saved.expiresAt,offerRole:saved.offerRole});
+        }
+      }
       restored.push({...fresh,choiceExplanation:saved.choiceExplanation,customerTradeoff:saved.customerTradeoff,
         ...(saved.choiceSummary?{choiceSummary:saved.choiceSummary}:{}),
         ...(saved.catalogFallback?{catalogFallback:true,catalogTradeoff:saved.catalogTradeoff}:{}),
         ...(saved.offerRole?{offerRole:saved.offerRole}:{}),createdAt:saved.createdAt,expiresAt:saved.expiresAt});
     }
-    const [main,...variants]=withCaseMenus(restored,caseContexts);
+    const [main,...variants]=restored.every(o=>o.wishesChecked)?restored:withCaseMenus(restored,caseContexts);
     return {status:200,payload:{partPreferences:preferences,build:{...main,variants,buildEngine:main.catalogFallback?'validated':'ai'}}};
   }
   const branches=data.getBranches(body.city);
@@ -557,7 +580,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
   }
   if(!includeCaseOptions)return {status:200,payload:{partPreferences:request.partPreferences,build}};
   const auditWishes=assessWishes&&!catalogFallback&&!scope.minimumEstimate&&!build.overBudget;
-  const offers=withCaseMenus([build,...variants],[caseContext,...variantCaseContexts],auditWishes?7:2);
+  const offers=withCaseMenus([build,...variants],[caseContext,...variantCaseContexts],auditWishes?4:2);
   let wishAudit;
   if(auditWishes){
     try{
@@ -565,20 +588,12 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
         provider:providerFactory({organizationId,runId,comparisonMode:true})});
     }catch(error){
       if(signal?.aborted)throw error;
-      wishAudit={state:'unavailable',reason:'ИИ не завершил проверку пожеланий. Показана технически проверенная сборка.'};
+      return {status:503,payload:{error:'ai_audit_incomplete',
+        reasons:['Не удалось проверить пожелания для предложенных сборок. Повторите расчёт.'],
+        wishAudit:{state:'unavailable',reason:'Проверка пожеланий не завершена. Предложения не показаны.'}}};
     }
   }
-  if(auditWishes)for(const offer of offers){
-    if(!offer.caseOptions)continue;
-    const upgrade=offer.caseOptions.find(o=>o.caseUpgradeBenefits);
-    offer.caseOptions=offer.caseOptions.filter(o=>o!==upgrade).slice(0,2);
-    if(upgrade)offer.caseOptions.push(upgrade);
-  }
   const [main,...alternatives]=offers;
-  if(wishAudit?.findings){
-    const missing=wishAudit.findings.filter(f=>f.priority==='required'&&f.status!=='met');
-    if(missing.length)main.preferenceNotes=missing.map(f=>f.evidence);
-  }
   return {status:200,payload:{...(wishAudit?{wishAudit}:{}),partPreferences:request.partPreferences,
     build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
 }

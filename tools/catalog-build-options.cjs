@@ -1,5 +1,6 @@
 'use strict';
 
+const {transferPriority}=require('./organization-logistics.cjs');
 const {CATEGORY_FACT,buildPc}=require('./pc-builder.cjs');
 const {createExactBuildValidator}=require('./exact-build-validator.cjs');
 const {buildAdvantages}=require('./build-advantages.cjs');
@@ -203,7 +204,7 @@ function strongerGamingBuild(primary,{data,branch,organizationId,request,signal}
   for(const {row,measurement} of graphics){
     signal?.throwIfAborted();
     const rating=gpuRankingValue(measurement);
-    if(best&&rating<best.rating)break;
+    if(best&&!best.late&&rating<best.rating)break;
     const readyFloor=Math.max(baseDays,row.offer.days);
     const choices=supplies.filter(power=>power.offer.price+row.offer.price<=remaining&&
       spec(power).ratedPowerW>=spec(row).recommendedPsuW)
@@ -214,9 +215,11 @@ function strongerGamingBuild(primary,{data,branch,organizationId,request,signal}
       const parts=[...originalParts,{skuOver:row.skuOver,quantity:1},{skuOver:power.skuOver,quantity:1}];
       const option=verify(branch.code,parts);
       if(!option.ok||option.total>budget||!option.warnings.every(w=>(primary.warnings||[]).includes(w)))continue;
-      if(!best||option.schedule.readyDate<best.option.schedule.readyDate||
-        option.schedule.readyDate===best.option.schedule.readyDate&&option.total<best.option.total){
-        best={option,rating,measurement};
+      const late=transferPriority(primary.city,Math.max(...option.parts.map(p=>p.transferBusinessDays)));
+      const earlier=best&&(option.schedule.readyDate<best.option.schedule.readyDate||
+        option.schedule.readyDate===best.option.schedule.readyDate&&option.total<best.option.total);
+      if(!best||late<best.late||late===best.late&&rating===best.rating&&earlier){
+        best={option,rating,measurement,late};
       }
       break;
     }
