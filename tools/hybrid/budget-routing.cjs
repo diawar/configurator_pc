@@ -1,7 +1,8 @@
 'use strict';
 const officeReq=q=>q.purpose==='Для офиса';
 function search({tool,v,db,request,organizationId},target,{maxPrice=Infinity,integratedOnly=false}={}){
- const office=officeReq(request),mem=target.mem||(office?8:16),ssd=target.ssd||(office?240:1000);
+ const office=officeReq(request),mem=target.mem||(office?8:16);
+ const ssd=Math.max(target.ssd||(office?120:1000),request.requirements?.minSsdGB||0);
  const withinBudget=Number.isFinite(maxPrice);
  const req={...request,requirements:{...request.requirements,minMemoryGB:Math.max(mem,request.partPreferences?.minMemoryGB||0),minSsdGB:ssd},partPreferences:{...request.partPreferences,skus:request.partPreferences?.skus||{},minMemoryGB:Math.max(mem,request.partPreferences?.minMemoryGB||0)}};
  const pc=tool('pc-builder'),facts=r=>r.component?.facts?.[pc.CATEGORY_FACT[r.category]]?.value||{};

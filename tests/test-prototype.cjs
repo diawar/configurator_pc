@@ -1623,6 +1623,28 @@ test('straight to calculation with AI explains the budget refusal and accepts a 
   assert.ok(requests.every(({body})=>body.buildEngine==='ai'));
 });
 
+test('an unconfirmed office build shows the catalog example and asks for a new budget',async()=>{
+  const p=prototype({search:'',fetcher:async(url,opts)=>{
+    if(url.startsWith('api/branding'))return {ok:true,json:async()=>({short_name:'OVER'})};
+    if(url.startsWith('api/status'))return {ok:true,json:async()=>({catalogLoaded:true,cities:['Павлодар'],ready:true,builderAvailable:true})};
+    const body=JSON.parse(opts.body);
+    if(url.startsWith('api/chat'))return {ok:true,json:async()=>({sessionId:'test-session',
+      profile:{...body.profile,...body.selection},action:{kind:'rebuild'}})};
+    return new Response(JSON.stringify({type:'result',status:422,payload:{
+      error:'office_budget_example',budgetLimit:130000,exampleTotal:150141}})+'\n',
+      {headers:{'Content-Type':'application/x-ndjson'}});
+  }});
+  await p.run('statusPromise');p.start();await new Promise(setImmediate);
+  p.choose('Павлодар');p.choose('Для офиса');p.run('submit("Без уточнений")');
+  p.run('submit("130000")');await new Promise(setImmediate);
+  assert.equal(p.run('state.step'),'budget');
+  assert.equal(p.run('state.currentBuild'),null);
+  const refusal=p.elements.get('#messages').lastElementChild.innerHTML;
+  assert.match(refusal,/150\s*141/);
+  assert.match(refusal,/20\s*141/);
+  assert.match(refusal,/Укажите новый бюджет/);
+});
+
 test('a repeated low gaming budget can be corrected in the same dialogue',async()=>{
   const requests=[];
   const p=prototype({search:'?no_ai=1',fetcher:async(url,opts)=>{

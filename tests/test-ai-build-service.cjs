@@ -136,6 +136,17 @@ test('provider HTTP 422 produces a terminal calculation error',async()=>{
  assert.deepEqual(result,{status:503,payload:{error:'ai_review_request_failed'}});
 });
 
+test('a stalled office review explains the cost of the checked catalog minimum',async()=>{
+ const f=fixture();
+ const ssd=f.rows.find(row=>row.category==='Твердотельные диски (SSD)');
+ ssd.component.facts.solidStateDriveSpecifications.value.capacityGB=128;
+ const output=await productionCalculate({...f.body,budget:130000,queuePolicy:'ai_required'},{
+   organizationId:1,hybrid:true,loadData:async()=>f.data,
+   providerFactory:()=>async()=>({action:'details',arguments:JSON.stringify({skus:[ssd.skuOver]}),explanation:''})
+ });
+ assert.deepEqual(output,{status:422,payload:{error:'office_budget_example',exampleTotal:240000,budgetLimit:130000}});
+});
+
 test('provider failure never falls back to legacy SKU selection',async()=>{
  const f=fixture();const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>f.data,
   providerFactory:()=>async()=>{throw Error('ai_http_429');}});

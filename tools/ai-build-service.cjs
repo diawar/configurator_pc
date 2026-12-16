@@ -227,7 +227,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
       const started=performance.now();
       // This transient cache belongs to one running job. Even on a hit the
       // worker loads current stock and the planner validates its chosen parts.
-      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v10',catalog.snapshotId,branches,
+      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v11',catalog.snapshotId,branches,
         require('./performance-evidence.cjs').getBenchmarkData(),require('./game-context.cjs').getPopularGames(),
         new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Almaty'})])).digest('hex');
       stages.reusedStart=preparedStart?.key===key;
@@ -355,6 +355,15 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
     if(!selection&&result.trace?.at(-1)?.action==='decision_audit'&&result.trace.at(-1).error==='ai_context_limit')
       return {status:503,payload:{error:'ai_audit_context_unavailable',reasons:['Объём данных для независимой проверки превысил лимит. Ваши пожелания сохранены.']}};
     if(!selection&&['ai_context_limit','context_limit'].includes(result.providerError||result.code))return {status:503,payload:{error:'ai_catalog_context_unavailable',reasons:['Техническая ошибка обработки каталога. Ваши пожелания сохранены; менять бюджет или задачи не требуется.']}};
+    if(!selection&&!body.changeRequest&&!referenceBuild&&request.purpose==='Для офиса'&&
+        ['call_limit','no_progress','proposal_limit'].includes(result.code)&&!result.providerError&&catalogueSeed?.minimum?.parts&&
+        !result.blockedSelections?.includes(compositionKey(catalogueSeed.minimum.parts))){
+      const minimumView=catalog.forMinimumEstimate();
+      const checked=minimumView.validate({snapshotId:minimumView.snapshotId,parts:catalogueSeed.minimum.parts});
+      if(checked.ok&&checked.total>budgetLimit){
+        return {status:422,payload:{error:'office_budget_example',exampleTotal:checked.total,budgetLimit}};
+      }
+    }
     if(!selection&&['call_limit','no_progress'].includes(result.code)&&result.lastAuditFindings?.length)return {status:422,payload:{error:'ai_quality_unresolved',
       reasons:['В этот раз не удалось подготовить предложение. Ваши условия сохранены.']}};
     if(!selection)return {status:422,payload:{error:'ai_build_unavailable',

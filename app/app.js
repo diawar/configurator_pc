@@ -1846,6 +1846,16 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
         showBudgetIssue(request.budget,result.priceFloor);
         return;
       }
+      if(result.error==='office_budget_example'&&Number.isFinite(result.exampleTotal)&&
+        Number.isFinite(result.budgetLimit)&&result.exampleTotal>result.budgetLimit){
+        state.budget=null;
+        state.currentBuild=null;
+        delete state.unfinishedBuild;
+        askBudget(`<p>За ${money(result.budgetLimit)} не удалось подтвердить офисную сборку. По каталогу есть совместимый вариант за ${money(result.exampleTotal)}. Для него потребуется ещё ${money(result.exampleTotal-result.budgetLimit)}.</p>`,
+          'Укажите новый бюджет, чтобы продолжить.');
+        refreshBrief();
+        return;
+      }
       if(result.error==='catalog_fallback_no_build'||(noAiMode&&result.error==='build_request_interrupted')){
         showUnavailableProposal(changeRequest,result.error);return;
       }
