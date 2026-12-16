@@ -78,11 +78,14 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
     now = int(time.time()) if now is None else now
     query = select(BuildOrder).where(BuildOrder.organization_id == org,
                                     BuildOrder.idempotency_key == key).with_for_update()
-    if event in ('start', 'result'):
+    # PostgreSQL allocates a sequence value even for INSERT ... ON CONFLICT
+    # DO NOTHING. Reuse the locked record on results, retries and replays.
+    row = db.scalar(query)
+    if row is None and event in ('start', 'result'):
         db.execute(insert(BuildOrder).values(organization_id=org, idempotency_key=key, payload_hash=key,
                    consent_version=AUTOMATIC_CALCULATION, status='build_running', payment_method='Не выбран',
                    snapshot={}).on_conflict_do_nothing(index_elements=['organization_id', 'idempotency_key']))
-    row = db.scalar(query)
+        row = db.scalar(query)
     if row is None or row.consent_version != AUTOMATIC_CALCULATION:
         return
     old = row.snapshot.get('tracking', {})
