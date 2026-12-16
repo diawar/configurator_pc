@@ -34,6 +34,7 @@ function createCustomerBuildQueue({execute,notify,request=post,interval=3000}){
   async function tick(){
     if(closed||active||checking)return;
     checking=true;
+    let drain=false;
     try{
       const answer=await request('claim',1,{});
       const job=answer.payload?.job;
@@ -67,12 +68,13 @@ function createCustomerBuildQueue({execute,notify,request=post,interval=3000}){
         const finished=await request('finish',job.organizationId,{...ref,status:output.status,payload,
           elapsedMs:Math.min(3600000,Date.now()-now),...(retry?{retryAfterMs:delay,
             retryPhase:payload.error==='ai_temporarily_limited'?'provider_wait':'retry_wait'}:{})});
+        drain=finished.status===200;
         if(finished.status===200&&finished.payload.recipient&&finished.payload.result)
           void Promise.resolve(notify(job.organizationId,job.request,finished.payload.recipient,finished.payload.result)).catch(()=>{});
       }finally{clearInterval(timer);active=null;}
     }catch(error){
       console.warn(JSON.stringify({event:'customer_build_queue_error',type:error.name}));
-    }finally{checking=false;}
+    }finally{checking=false;if(drain&&!closed)setImmediate(()=>void tick());}
   }
   const timer=setInterval(()=>void tick(),interval).unref();
   return {post:request,kick:()=>void tick(),close(){closed=true;clearInterval(timer);active?.abort();}};

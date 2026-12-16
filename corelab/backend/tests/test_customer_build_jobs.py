@@ -40,6 +40,26 @@ def request(a, b, budget=500000):
     return key, {**key, "request": {**key, "buildEngine": "ai", "budget": budget}}
 
 
+def test_burst_fifty_distinct_sessions_then_replay(client, engine):
+    from concurrent.futures import ThreadPoolExecutor
+    from collections import Counter
+    from sqlalchemy import func
+    def enqueue(i):
+        key = {'sessionId': f'{i:048x}', 'requestId': f'{i+100:048x}'}
+        body = {**key, 'request': {**key, 'calculationAttempt': 1, 'calculationId': f'{i+200:048x}',
+                                    'city': 'Павлодар', 'budget': 500000, 'buildEngine':'ai'}}
+        return call(client, 'enqueue', body).status_code
+    start = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=50) as pool:
+        codes = Counter(pool.map(enqueue, range(1, 51)))
+    print('Burst admission, seconds:', round(time.perf_counter() - start, 2), codes)
+    assert codes == {200:50}
+    assert enqueue(51) == 429
+    assert enqueue(1) == 200
+    with sessionmaker(engine)() as db:
+        assert db.scalar(select(func.count()).select_from(BuildOrder)) == 50
+
+
 def test_idempotent_intake_and_owner_scoped_status(client):
     key, first = request("a", "b")
     response = call(client, "enqueue", first)

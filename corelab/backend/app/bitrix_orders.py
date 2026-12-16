@@ -304,6 +304,8 @@ def read_remote_status(client, remote_id, key):
             or remote.get("xmlId") != key or remote.get("canceled") not in ("Y", "N")):
         raise ExportError("Не подтверждён статус заказа Битрикса")
     status = {"cancelled": remote["canceled"] == "Y", "checkedAt": int(time.time())}
+    if remote.get("payed") in ("Y", "N"):
+        status["paid"] = remote["payed"] == "Y"
     if status["cancelled"]:
         for field in ("dateCanceled", "reasonCanceled"):
             value = remote.get(field)

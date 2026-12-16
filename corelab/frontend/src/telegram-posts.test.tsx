@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Outlet, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { TelegramPostsPage } from './telegram-posts'
+import { measuredFps, TelegramPostsPage } from './telegram-posts'
 
 vi.mock('./telegram-post-cover', async importOriginal => ({
   ...await importOriginal<typeof import('./telegram-post-cover')>(),
@@ -29,6 +29,16 @@ function openEditor() {
 
 afterEach(() => { cleanup(); localStorage.clear(); vi.unstubAllGlobals() })
 
+it('matches the exact GPU model and memory and never estimates a missing game test',()=>{
+ const calc={...calculation,purpose:'gaming' as const}
+ const sample=(name:string)=>measuredFps({...calc,parts:[{name:'Видеокарта '+name,quantity:1,sku:'3'}]})
+ expect(sample('Gigabyte Radeon RX 9070 GRE Gaming OC 12GB')?.fps).toBe('469,1')
+ expect(sample('GeForce RTX 5060 Ti 8GB')?.fps).toBe('374,3')
+ expect(sample('RTX 5060 Ti 16GB')?.fps).toBe('376,4')
+ expect(sample('RTX 5060 Ti')).toBeUndefined()
+ expect(sample('RTX 5060 Ti 12GB')).toBeUndefined()
+ expect(sample('RTX 3060 8GB')).toBeUndefined()
+})
 describe('Telegram post editor', () => {
   it('generates a draft from a calculation and refreshes city price when reopening it', async () => {
     const request = vi.fn(async (url: string) => ({
@@ -75,6 +85,26 @@ describe('Telegram post editor', () => {
     fireEvent.change(screen.getByLabelText('Разрешение и настройки'), { target: { value: 'Full HD · высокие' } })
     fireEvent.change(screen.getByLabelText('Источник'), { target: { value: 'Замер OVER' } })
     expect(preview).toHaveTextContent('CS2 — 120 FPS · Full HD · высокие · Замер OVER')
+  })
+
+  it('schedules only after confirmation and uses Kazakhstan time without publishing now', async () => {
+    const request=vi.fn(async(url:string)=>({ok:true,json:async()=>
+      url.includes('/integration?')?{status:'ready',channel:'@over_shop_kz'}:
+      url.endsWith('/calculations')||url.endsWith('/schedule')?{items:[]}:calculation}))
+    vi.stubGlobal('fetch',request)
+    openEditor()
+    fireEvent.change(screen.getByLabelText('Номер расчёта'), {target:{value:'8'}})
+    fireEvent.click(screen.getByRole('button',{name:'Загрузить'}))
+    const scheduled=new Date(Date.now()+86400000).toISOString().slice(0,10)+'T12:30'
+    fireEvent.change(screen.getByLabelText(/Отправить позже/),{target:{value:scheduled}})
+    const button=screen.getByRole('button',{name:'Запланировать'})
+    await waitFor(()=>expect(button).toBeEnabled())
+    fireEvent.click(button)
+    expect(request.mock.calls.some(([url])=>url.includes('schedule?'))).toBe(false)
+    fireEvent.click(screen.getByText('Да, запланировать'))
+    expect(await screen.findByText(/Пост запланирован/)).toBeVisible()
+    expect(request.mock.calls.some(([url])=>url.endsWith('schedule?due_at='+Date.parse(scheduled+':00+05:00')/1000))).toBe(true)
+    expect(request.mock.calls.some(([url])=>url.endsWith('/publish'))).toBe(false)
   })
 
   it('sends the post only after a separate confirmation and shows its channel link', async () => {

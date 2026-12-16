@@ -20,6 +20,7 @@ import './icons.css'
 import './admin-responsive.css'
 import './organization-theme.css'
 
+const SalesAnalytics = React.lazy(async () => ({ default: (await import('./sales-analytics')).SalesAnalytics }))
 const TelegramPostsPage = React.lazy(async () => ({ default: (await import('./telegram-posts')).TelegramPostsPage }))
 
 function App() {
@@ -36,6 +37,7 @@ function App() {
       <Route path="categories/:categoryId/properties" element={<PropertyRulesPage />} />
       <Route path="sources" element={<SourcesPage />} />
       <Route path="orders" element={<OrdersPage />} />
+      <Route path="analytics" element={<React.Suspense fallback={<p>Загрузка…</p>}><SalesAnalytics /></React.Suspense>} />
       <Route path="telegram-posts" element={<React.Suspense fallback={<p role="status">Загрузка публикаций…</p>}><TelegramPostsPage /></React.Suspense>} />
       <Route path="logs" element={<LogsPage />} />
       <Route path="settings" element={<SettingsPage />} />

@@ -6,6 +6,7 @@ import { postThemes, preparePostPhoto, renderPostCover, type PostTheme } from '.
 import { TelegramPostPublisher } from './telegram-post-publisher'
 import './catalog.css'
 import './telegram-posts.css'
+import cs2 from './post-cs2.json'
 
 type Part = { name: string; quantity: number; sku: string; category?: string | null }
 type Calculation = {
@@ -46,6 +47,21 @@ function hardwareLabel(part: Part, kind: 'cpu' | 'gpu') {
   return model?.[0] ?? part.name.replace(/^(?:Процессор|Видеокарта)\s+/i, '').slice(0, 46)
 }
 
+export function measuredFps(calc:Calculation, resolution='1080p'):Benchmark|undefined {
+  if(calc.purpose!=='gaming')return
+  const cards=calc.parts.filter(p=>p.category==='Видеокарты'||p.name.startsWith('Видеокарта '))
+  if(cards.length!==1||cards[0].quantity!==1||/laptop|mobile|мобильн/i.test(cards[0].name))return
+  const card=cards[0]
+  const gb=card.name.match(/(?:^|[\s,/(-])(\d{1,2})\s*(?:GB|ГБ)(?![a-zа-я])/i)?.[1]
+  const normalize=(s:string)=>s.toUpperCase().replace(/GEFORCE|RADEON|\s/g,'')
+  const model=normalize(hardwareLabel(card,'gpu'))
+  const row=cs2.observations.find(([name,size])=>normalize(String(name))===model&&size===Number(gb))
+  const sample=row?.[2+cs2.resolutions.indexOf(resolution)]
+  if(!Array.isArray(sample)||!sample[0])return
+  return {id:1,game:cs2.title,fps:String(sample[0]).replace('.',','),settings:resolution+' · '+cs2.preset,
+    source:cs2.source+' · тест видеокарты с '+cs2.testCpu+' · '+cs2.url}
+}
+
 function completeBenchmark({ game, fps, settings, source }: Benchmark) {
   return Boolean(game.trim() && /^\d{1,4}(?:[.,]\d)?$/.test(fps.trim())
     && Number(fps.replace(',', '.')) > 0 && settings.trim() && source.trim())
@@ -84,7 +100,9 @@ function Editor({ storageKey, brand, over }: { storageKey: string; brand: string
       setDraft(current => {
         if (current.orderId === result.id) return { ...current, city: result.city }
         const generatedTitle = result.purpose ? postTitle[result.purpose] : 'Готовая сборка ПК'
-        return { ...emptyDraft, orderId: result.id, city: result.city, title: generatedTitle }
+        const measured=measuredFps(result)
+        return { ...emptyDraft, orderId: result.id, city: result.city, title: generatedTitle,
+          benchmarks:measured?[measured]:[], shortParts:Boolean(measured) }
       })
     }).catch(reason => {
       if (!controller.signal.aborted) setCalculationError(reason instanceof Error ? reason.message : 'Не удалось получить расчёт.')
@@ -229,6 +247,13 @@ function Editor({ storageKey, brand, over }: { storageKey: string; brand: string
           </section>
           {gpu && <section className="telegram-post-section">
             <h2>FPS в играх</h2>
+            {calc&&measuredFps(calc)&&<>
+              <p className="catalog-muted">Counter-Strike 2 · тест видеокарты с {cs2.testCpu}. FPS этой сборки отдельно не измерялся.</p>
+              <div className="telegram-post-actions">{cs2.resolutions.map(res=><button type="button" key={res} className="catalog-button" onClick={()=>{
+                const sample=measuredFps(calc,res)
+                if(sample)update({benchmarks:[sample,...draft.benchmarks.filter(b=>b.id!==1)].slice(0,4)})
+              }}>{res}</button>)}</div>
+            </>}
             {draft.benchmarks.map((row, index) => <fieldset className="telegram-post-benchmark" key={row.id}>
               <legend>Замер {index + 1}</legend>
               <div className="telegram-post-benchmark-pair">

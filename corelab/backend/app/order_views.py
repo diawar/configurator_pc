@@ -150,6 +150,9 @@ class WebsiteOrderInput(BaseModel):
 class StatusInput(BaseModel):
     model_config=ConfigDict(extra='forbid')
     status: Literal['new','in_progress','completed','cancelled']
+    cancellation_reason: Literal['Цена или бюджет', 'Нет в наличии', 'Срок или доставка',
+                                 'Не удалось связаться', 'Оплата или кредит', 'Дубликат',
+                                 'Отказ клиента', 'Прочие причины'] | None = None
 
 def summary(row,user,username=None,tracking_status=None,bitrix=None):
     branch = row.snapshot.get('pickupBranch') or {}
@@ -668,6 +671,8 @@ def order_router(admin_user,verify_csrf):
             return summary(row,user,owner_name(db,row))
         allowed={'new':{'in_progress','cancelled'},'in_progress':{'in_progress','new','completed','cancelled'}}
         if body.status not in allowed.get(row.status,set()):raise HTTPException(409,'Статус заявки уже изменился')
+        if body.status == 'cancelled' and body.cancellation_reason:
+            row.snapshot = {**row.snapshot, 'cancellationReason': body.cancellation_reason}
         previous_owner=row.assigned_user_id
         row.status=body.status
         if body.status=='new':row.assigned_user_id=None

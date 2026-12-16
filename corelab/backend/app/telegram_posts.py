@@ -3,15 +3,19 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 import re
+import time
+import hashlib
+import json
+from sqlalchemy.exc import IntegrityError
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from .data_encryption import encrypt
-from .db import get_db
+from .db import get_db, SessionLocal
 from .mini_views import builder_offers, no_cache, p1_city_prices
-from .models import AuditLog, BuildOrder, Organization, Product, SupplierOffer, TelegramChannelPublication
+from .models import ScheduledPost, AuditLog, BuildOrder, Organization, Product, SupplierOffer, TelegramChannelPublication
 from .order_views import TRACKING_STATUS, load_admin_order
 from .organization_operations import Operations
 from .telegram_publishing import (
@@ -63,6 +67,45 @@ def catalogue_price(quantities, offers, operations, city, *, p1):
     totals = [price for price in candidates if price is not None]
     return {"available": bool(candidates), "club_price": str(min(totals)) if totals else None}
 
+
+def current_calculation(db, org_id, order_id, city):
+    row = load_admin_order(db, org_id, order_id)
+    tracking = db.scalar(select(TRACKING_STATUS).where(BuildOrder.id == row.id))
+    if row.status == "cancelled" or tracking is not None and tracking not in READY_TRACKING:
+        raise HTTPException(422, "Выберите готовый расчёт.")
+    snapshot = row.snapshot
+    parts = []
+    quantities = Counter()
+    for part in snapshot.get("parts") or []:
+        if not isinstance(part, dict):
+            raise HTTPException(422, "Состав расчёта не удалось сверить.")
+        name, sku, qty = part.get("name"), str(part.get("skuOver") or ""), part.get("quantity")
+        if not isinstance(name, str) or not sku or type(qty) is not int or qty < 1:
+            raise HTTPException(422, "Состав расчёта не удалось сверить.")
+        parts.append({"name": name, "quantity": qty, "sku": sku, "category": part.get("category")})
+        quantities[sku] += qty
+    if not parts:
+        raise HTTPException(422, "В расчёте пока нет готовой сборки.")
+
+    org = db.get(Organization, org_id)
+    operations = Operations.model_validate(org.operations or {})
+    cities = sorted({b.city for b in operations.branches if b.active and b.kind == "branch" and b.city})
+    destination = next((b.city for b in operations.branches if b.code == operations.intercity_branch_code), None)
+    saved_city = snapshot.get("city")
+    if city is not None and city not in cities:
+        raise HTTPException(422, "Выберите город из списка действующих филиалов.")
+    city = city or (saved_city if saved_city in cities else destination)
+    city = city or ("Алматы" if "Алматы" in cities else next(iter(cities), ""))
+    p1 = org_id == 1
+    keys = {f"p1:{sku}" if p1 else sku: sku for sku in quantities}
+    query = builder_offers(select(Product.sku, SupplierOffer), org_id).where(Product.sku.in_(keys))
+    offers = [(keys[sku], offer) for sku, offer in db.execute(query)]
+    return {
+        "id": row.id, "city": city, "cities": cities, "parts": parts,
+        "purpose": PURPOSES.get(str(snapshot.get("purpose"))),
+        "checked_at": datetime.now(timezone.utc),
+        **catalogue_price(quantities, offers, operations, city, p1=p1),
+    }
 
 def telegram_posts_router(admin_user, verify_csrf):
     router = APIRouter(prefix="/api/v1/admin/telegram-posts")
@@ -119,43 +162,7 @@ def telegram_posts_router(admin_user, verify_csrf):
                     city: str | None = Query(None, max_length=120),
                     user=Depends(admin_user), db: Session = Depends(get_db)):
         no_cache(response)
-        row = load_admin_order(db, user.organization_id, order_id)
-        tracking = db.scalar(select(TRACKING_STATUS).where(BuildOrder.id == row.id))
-        if row.status == "cancelled" or tracking is not None and tracking not in READY_TRACKING:
-            raise HTTPException(422, "Выберите готовый расчёт.")
-        snapshot = row.snapshot
-        parts = []
-        quantities = Counter()
-        for part in snapshot.get("parts") or []:
-            if not isinstance(part, dict):
-                raise HTTPException(422, "Состав расчёта не удалось сверить.")
-            name, sku, qty = part.get("name"), str(part.get("skuOver") or ""), part.get("quantity")
-            if not isinstance(name, str) or not sku or type(qty) is not int or qty < 1:
-                raise HTTPException(422, "Состав расчёта не удалось сверить.")
-            parts.append({"name": name, "quantity": qty, "sku": sku, "category": part.get("category")})
-            quantities[sku] += qty
-        if not parts:
-            raise HTTPException(422, "В расчёте пока нет готовой сборки.")
-
-        org = db.get(Organization, user.organization_id)
-        operations = Operations.model_validate(org.operations or {})
-        cities = sorted({b.city for b in operations.branches if b.active and b.kind == "branch" and b.city})
-        destination = next((b.city for b in operations.branches if b.code == operations.intercity_branch_code), None)
-        saved_city = snapshot.get("city")
-        if city is not None and city not in cities:
-            raise HTTPException(422, "Выберите город из списка действующих филиалов.")
-        city = city or (saved_city if saved_city in cities else destination)
-        city = city or ("Алматы" if "Алматы" in cities else next(iter(cities), ""))
-        p1 = user.organization_id == 1
-        keys = {f"p1:{sku}" if p1 else sku: sku for sku in quantities}
-        query = builder_offers(select(Product.sku, SupplierOffer), user.organization_id).where(Product.sku.in_(keys))
-        offers = [(keys[sku], offer) for sku, offer in db.execute(query)]
-        return {
-            "id": row.id, "city": city, "cities": cities, "parts": parts,
-            "purpose": PURPOSES.get(str(snapshot.get("purpose"))),
-            "checked_at": datetime.now(timezone.utc),
-            **catalogue_price(quantities, offers, operations, city, p1=p1),
-        }
+        return current_calculation(db, user.organization_id, order_id, city)
 
     @router.post("/publish", dependencies=[Depends(verify_csrf)])
     def publish(response: Response, user=Depends(admin_user), body: PostInput = Depends(read_post),
@@ -179,4 +186,93 @@ def telegram_posts_router(admin_user, verify_csrf):
             raise HTTPException(409, "Клубная цена изменилась. Обновите расчёт и подтвердите новую сумму.")
         return deliver_post(db, org.id, content_hash, token, body.caption, photo)
 
+    @router.get("/schedule")
+    def scheduled(response: Response, user=Depends(admin_user), db: Session = Depends(get_db)):
+        no_cache(response)
+        publisher_org(db, user)
+        rows = db.execute(select(ScheduledPost.id, ScheduledPost.order_id, ScheduledPost.state,
+                                 ScheduledPost.due_at, ScheduledPost.result).where(
+            ScheduledPost.organization_id == user.organization_id
+        ).order_by((ScheduledPost.state == "pending").desc(), ScheduledPost.due_at.desc()).limit(50))
+        return {"items": [dict(r._mapping) for r in rows]}
+
+    @router.delete("/schedule/{post_id}", dependencies=[Depends(verify_csrf)])
+    def cancel(post_id: int, user=Depends(admin_user), db: Session = Depends(get_db)):
+        publisher_org(db, user)
+        row = db.scalar(select(ScheduledPost).where(ScheduledPost.id == post_id,
+                        ScheduledPost.organization_id == user.organization_id).with_for_update())
+        if not row or row.state != "pending":
+            raise HTTPException(409, "Публикация уже обрабатывается или снята.")
+        db.delete(row)
+        db.commit()
+        return {"ok": True}
+
+    @router.post("/schedule", dependencies=[Depends(verify_csrf)])
+    def schedule(due_at: int, user=Depends(admin_user), body: PostInput = Depends(read_post),
+                 db: Session = Depends(get_db)):
+        org = publisher_org(db, user)
+        if not time.time() < due_at <= time.time()+31*86400:
+            raise HTTPException(422, "Выберите время в пределах ближайших 31 дня.")
+        if len(body.caption.encode("utf-16-le")) > 2048:
+            raise HTTPException(422, "Сократите подпись до 1024 знаков.")
+        if not publishing_token(org):
+            raise HTTPException(409, "Подключите бота для публикаций.")
+        photo = photo_bytes(body)
+        digest = post_hash(body, photo)
+        if db.get(TelegramChannelPublication, (org.id, digest)):
+            raise HTTPException(409, "Пост уже отправлялся. Проверьте канал.")
+        data = body.model_dump(exclude={"photo"})
+        data["composition"] = verify_draft(db, org.id, data)
+        row = db.scalar(select(ScheduledPost).where(ScheduledPost.content_hash == digest,
+                        ScheduledPost.organization_id == org.id).with_for_update())
+        if row and row.state != "blocked":
+            raise HTTPException(409, "Такая публикация уже запланирована или отправлена.")
+        if not row:
+            row = ScheduledPost(organization_id=org.id, order_id=body.order_id, content_hash=digest)
+            db.add(row)
+        row.due_at, row.photo, row.draft, row.state, row.result = due_at, photo, data, "pending", None
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(409, "Публикация уже запланирована.") from None
+        return {"id": row.id, "due_at": due_at}
+
     return router
+
+
+def verify_draft(db, org_id, draft):
+    latest = current_calculation(db, org_id, draft["order_id"], draft["city"])
+    if (not latest["available"] or latest["club_price"] is None
+            or Decimal(latest["club_price"]) != Decimal(draft["club_price"])):
+        raise HTTPException(409, "Изменились цена или наличие. Проверьте расчёт.")
+    digest = hashlib.sha256(json.dumps(latest["parts"], sort_keys=True).encode()).hexdigest()
+    if draft.get("composition", digest) != digest:
+        raise HTTPException(409, "Изменился состав сборки. Подготовьте пост заново.")
+    return digest
+
+
+def send_scheduled(session_factory=SessionLocal):
+    with session_factory() as db:
+        db.info["organization_id"] = 1
+        now = int(time.time())
+        row = db.scalar(select(ScheduledPost).where(ScheduledPost.organization_id == 1,
+            ScheduledPost.state == "pending", ScheduledPost.due_at <= now
+        ).order_by(ScheduledPost.due_at).with_for_update(skip_locked=True).limit(1))
+        if not row:
+            return
+        try:
+            if now - row.due_at > 900:
+                raise HTTPException(409, "Время публикации пропущено. Запланируйте заново.")
+            verify_draft(db, 1, row.draft)
+            token = publishing_token(db.get(Organization, 1))
+            if not token:
+                raise HTTPException(409, "Подключите бота для публикаций.")
+            # deliver_post commits the claim before sending. Never repeat an ambiguous send.
+            row.state = "sending"
+            receipt = deliver_post(db, 1, row.content_hash, token, row.draft["caption"], row.photo)
+            row.state, row.result = "published", receipt["url"]
+        except HTTPException as exc:
+            row.state, row.result = "blocked", str(exc.detail)[:500]
+        row.photo = None
+        db.commit()

@@ -53,7 +53,7 @@ function CustomerPreferences({data}:{data:Preferences}){
   </details>}
  </section>
 }
-type Detail=Summary & {quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
+type Detail=Summary & {quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{cancellationReason?:string;journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
 const trackingLabels:Record<TrackingStatus,string>={
  build_running:'Расчёт выполняется',
  build_ready:'Расчёт готов',
@@ -109,6 +109,7 @@ function duration(ms?:number) {
 }
 function owner(row:Summary){return row.assigned_to_me?'Вы':row.assigned_username||(row.assigned_user_id?'Сотрудник №'+row.assigned_user_id:'Без ответственного')}
 export function OrdersPage(){
+ const [cancelReason,setCancelReason]=useState('')
  const role=useOutletContext<{role?:string}|null>()?.role
  const [query,setQuery]=useSearchParams()
  const orderFromLink=query.get('order')
@@ -129,6 +130,7 @@ export function OrdersPage(){
   return ()=>{filterVersion.current++;listVersion.current++;detailVersion.current++}
  },[status,assignment,page])
  async function open(id:number){
+  setCancelReason('')
   const version=++detailVersion.current
   setSelected(null);setError('')
   try{
@@ -147,7 +149,7 @@ export function OrdersPage(){
  }
  async function change(next:string){if(!selected||busy)return;const detail=detailVersion.current,filter=filterVersion.current;setBusy(true);setError('');try{
   const csrf=decodeURIComponent(document.cookie.split('; ').find(x=>x.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)||'');
-  const r=await fetch(`${API}/api/v1/admin/orders/${selected.id}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({status:next})});if(r.status===409){const message=(await r.json()).detail;if(detail===detailVersion.current){await open(selected.id);if(detailVersion.current===detail+1)setError(message)}if(filter===filterVersion.current)await load();return}if(!r.ok)throw Error();if(detail===detailVersion.current)await open(selected.id);if(filter===filterVersion.current)await load()
+  const r=await fetch(`${API}/api/v1/admin/orders/${selected.id}`,{method:'PATCH',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({status:next,...(next==='cancelled'&&cancelReason?{cancellation_reason:cancelReason}:{})})});if(r.status===409){const message=(await r.json()).detail;if(detail===detailVersion.current){await open(selected.id);if(detailVersion.current===detail+1)setError(message)}if(filter===filterVersion.current)await load();return}if(!r.ok)throw Error();if(detail===detailVersion.current)await open(selected.id);if(filter===filterVersion.current)await load()
  }catch{if(detail===detailVersion.current)setError('Не удалось изменить статус. Обновите заявку и повторите.')}finally{setBusy(false)}}
  async function pdf(){if(!selected)return;try{const r=await fetch(`${API}/api/v1/admin/orders/${selected.id}/pdf`,{credentials:'include'});if(!r.ok)throw Error();const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download=`order-${selected.id}-configuration.pdf`;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch{setError('Не удалось скачать PDF')}}
  return <section className="catalog-page orders-page">
@@ -197,6 +199,14 @@ export function OrdersPage(){
     {(role==='platform_admin'||role==='chief_admin')&&<details className="orders-detail-section"><summary>Проверка интеграции Битрикс</summary><p>Связать копию расчёта с ранее созданным пробным заказом. Исходная заявка клиента сохранится.</p><form onSubmit={async e=>{e.preventDefault();const key=(e.currentTarget.elements.namedItem('test_key') as HTMLInputElement).value;setBusy(true);try{const csrf=decodeURIComponent(document.cookie.split('; ').find(c=>c.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)??'');const r=await fetch(API+'/api/v1/admin/orders/'+selected.id+'/bitrix-test',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({existing_test_key:key})});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Не удалось запустить проверку');await load();await open(data.id)}catch(reason){setError(reason instanceof Error?reason.message:'Не удалось запустить проверку')}finally{setBusy(false)}}}><label>Ключ пробного заказа<input name="test_key" required pattern="over-ai-test-[0-9]{8}-[1-9][0-9]*" /></label><button className="catalog-button" disabled={busy}>Сверить пробный заказ</button></form></details>}
     {selected.snapshot.tracking?.preferences&&<CustomerPreferences data={selected.snapshot.tracking.preferences}/>}
     {selected.snapshot.parts.length>0&&<section className="orders-detail-section"><h3>Комплектация</h3><ul className="orders-parts">{selected.snapshot.parts.map(p=><li key={p.skuOver}><div><span>{p.name}</span><small>Артикул {p.skuOver} · {p.quantity} шт.</small></div><strong>{money(p.price)}</strong></li>)}</ul><div className="orders-total"><span>Итого</span><strong>{money(selected.total)}</strong></div></section>}
+    {selected.snapshot.cancellationReason&&<p>Причина отмены · {selected.snapshot.cancellationReason}</p>}
+    {!selected.tracking_status&&(selected.status==='new'||(selected.status==='in_progress'&&(selected.assigned_to_me||!selected.assigned_user_id)))&&
+      <label className="catalog-select-label">Причина при отмене
+       <select value={cancelReason} onChange={e=>setCancelReason(e.target.value)}>
+        <option value="">Не указана</option>
+        {['Цена или бюджет','Нет в наличии','Срок или доставка','Не удалось связаться','Оплата или кредит','Дубликат','Отказ клиента','Прочие причины'].map(title=><option key={title}>{title}</option>)}
+       </select>
+      </label>}
     {!selected.tracking_status&&['new','in_progress'].includes(selected.status)&&<div className="orders-actions">{!selected.assigned_user_id&&<button className="catalog-button orders-primary" disabled={busy} onClick={()=>void change('in_progress')}><AppIcon name="check" />Взять в работу</button>}{selected.status==='in_progress'&&selected.assigned_to_me&&<button className="catalog-button orders-primary" disabled={busy} onClick={()=>void change('completed')}><AppIcon name="check" />Завершить</button>}{selected.can_release&&<button className="catalog-button" disabled={busy} onClick={()=>void change('new')}>Вернуть в очередь</button>}{(selected.status==='new'||selected.assigned_to_me||!selected.assigned_user_id)&&<button className="catalog-button orders-cancel" disabled={busy} onClick={()=>void change('cancelled')}>Отменить заявку</button>}</div>}
    </article>}
   </div>

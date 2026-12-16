@@ -8,6 +8,8 @@ type Integration = {
   bot: string
 }
 type Post = { order_id: number; city: string; club_price: string; caption: string }
+type Schedule={id:number;order_id:number;due_at:number;state:'pending'|'published'|'sending'|'blocked';result?:string}
+const scheduleLabels={pending:'Запланировано',sending:'Отправка не подтверждена',blocked:'Требует проверки',published:'Опубликовано'}
 type Receipt = { message_id: number; url: string }
 
 const labels: Record<Integration['status'], string> = {
@@ -47,8 +49,20 @@ export function TelegramPostPublisher({ post, preview, renderPhoto }: {
   const [publishError, setPublishError] = useState('')
   const [confirmation, setConfirmation] = useState<{ key: string; preview: string }>()
   const [published, setPublished] = useState<{ key: string; preview: string; receipt: Receipt }>()
+  const [when,setWhen]=useState('')
+  const [jobs,setJobs]=useState<Schedule[]>([])
+  const [notice,setNotice]=useState('')
+  async function refreshJobs(){
+    try{const list=await publisherRequest<{items:Schedule[]}>('schedule');setJobs(list.items??[])}
+    catch{setPublishError('Не удалось загрузить расписание.')}
+  }
+  useEffect(()=>{void refreshJobs()},[])
+  async function cancelJob(id:number){
+    try{await publisherRequest('schedule/'+id,{method:'DELETE',payload:{}});setNotice('Публикация снята.');await refreshJobs()}
+    catch(e){setPublishError((e as Error).message)}
+  }
   const inFlight = useRef(false)
-  const key = post && preview ? JSON.stringify(post) : ''
+  const key = post && preview ? JSON.stringify([post,when]) : ''
   const confirming = Boolean(key && confirmation?.key === key && confirmation.preview === preview)
   const receipt = published?.key === key && published.preview === preview ? published.receipt : undefined
 
@@ -96,6 +110,14 @@ export function TelegramPostPublisher({ post, preview, renderPhoto }: {
     try {
       const photo = (await renderPhoto()).split(',')[1]
       if (!photo) throw new Error('Не удалось подготовить фото для Telegram.')
+      if(when){
+        const due=Math.floor(Date.parse(when+':00+05:00')/1000)
+        if(!Number.isFinite(due)||due<=Date.now()/1000)throw Error('Выберите время в будущем.')
+        await publisherRequest('schedule?due_at='+due,{method:'POST',payload:{...post,photo}})
+        setNotice('Пост запланирован. Перед отправкой проверим цену, состав и наличие.')
+        await refreshJobs()
+        return
+      }
       const receipt = await publisherRequest<Receipt>('publish', { method: 'POST', payload: { ...post, photo } })
       setPublished({ key, preview, receipt })
     } catch (error) {
@@ -122,19 +144,31 @@ export function TelegramPostPublisher({ post, preview, renderPhoto }: {
       <button className="catalog-button" type="button" disabled={checking || sending} onClick={() => void checkAccess()}><AppIcon name="refresh-cw" /> Проверить права</button>
       {integration && <button className="catalog-button" type="button" disabled={checking || sending} onClick={() => { setConfirmation(undefined); setChangingToken(true) }}>Заменить токен</button>}
     </div>}
+    <label>Отправить позже · время Казахстана (UTC+5)
+      <input type="datetime-local" value={when} disabled={sending} onChange={e=>{setWhen(e.target.value);setConfirmation(undefined);setNotice('')}}/>
+    </label>
+    <small>Оставьте дату пустой для отправки сейчас.</small>
+    {notice&&<p role="status">{notice}</p>}
+    <details><summary>Расписание и история ({jobs.length})</summary>
+      <button className="catalog-button" onClick={()=>void refreshJobs()}>Обновить</button>
+      {jobs.map(j=><p key={j.id}>№{j.order_id} · {new Date(j.due_at*1000).toLocaleString('ru-RU',{timeZone:'Asia/Almaty'})} · {scheduleLabels[j.state]}{' '}
+        {j.state==='published'&&j.result?<a href={j.result} target="_blank" rel="noreferrer">Открыть пост</a>:j.result}
+        {j.state==='pending'&&<button className="catalog-button" onClick={()=>void cancelJob(j.id)}>Снять с публикации</button>}
+      </p>)}
+    </details>
     {tooLong && <p className="telegram-post-error" role="alert">Подпись длиннее 1024 знаков. Сократите вступление, состав или замеры.</p>}
     {publishError && <p className="telegram-post-error" role="alert">{publishError}</p>}
     {receipt ? <p role="status">Опубликовано. <a href={receipt.url} target="_blank" rel="noreferrer">Открыть пост в Telegram</a></p>
       : confirming ? <div className="telegram-post-section">
-        <p>Отправить пост в публичный канал {integration?.channel}?</p>
+        <p>Отправить пост в публичный канал {integration?.channel}{when?' · '+when.replace('T',' ')+' UTC+5':''}?</p>
         <div className="telegram-post-actions">
-          <button className="catalog-button telegram-post-primary" type="button" disabled={checking || integration?.status !== 'ready'} onClick={() => void publish()}>Да, опубликовать</button>
+          <button className="catalog-button telegram-post-primary" type="button" disabled={checking || integration?.status !== 'ready'} onClick={() => void publish()}>{when?'Да, запланировать':'Да, опубликовать'}</button>
           <button className="catalog-button" type="button" onClick={() => setConfirmation(undefined)}>Отмена</button>
         </div>
       </div> : <button className="catalog-button telegram-post-primary" type="button"
         disabled={!key || tooLong || checking || sending || showTokenForm || integration?.status !== 'ready'}
         onClick={() => { setPublishError(''); setConfirmation({ key, preview }) }}>
-        <AppIcon name="message-circle" /> {sending ? 'Отправляем…' : 'Опубликовать в ТГ'}
+        <AppIcon name="message-circle" /> {sending ? 'Отправляем…' : when?'Запланировать':'Опубликовать в ТГ'}
       </button>}
   </section>
 }

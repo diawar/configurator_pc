@@ -90,11 +90,12 @@ def test_bitrix_cancel_sync_is_read_only_and_keeps_history(api, monkeypatch):
     with factory() as db:
         assert db.get(BuildOrder, oid).status == 'in_progress'
         assert db.get(BitrixOrderExport, oid).remote_status['checkFailed']
-    remote.update(xmlId=f'over-ai-{oid}', canceled='N')
+    remote.update(xmlId=f'over-ai-{oid}', canceled='N', payed='Y')
     now += 900
     sync.check_bitrix_cancellation(factory)
     with factory() as db:
         assert db.get(BitrixOrderExport, oid).check_at == now + 900
+        assert db.get(BitrixOrderExport, oid).remote_status['paid'] is True
         assert db.get(BuildOrder, oid).status == 'in_progress'
     remote.update(canceled='Y', dateCanceled='2026-12-16T15:00:00+05:00', reasonCanceled='Отказ клиента')
     now += 899
@@ -721,8 +722,9 @@ def test_cancelling_an_unclaimed_order_does_not_assign_it_or_open_contacts(api):
     oid=client.post('/api/v1/internal/orders',**signed(payload())).json()['id']
     url=f'/api/v1/admin/orders/{oid}'
     headers={'X-Test-Role':'admin','X-CSRF-Token':'test'}
-    response=client.patch(url,headers=headers,json={'status':'cancelled'})
+    response=client.patch(url,headers=headers,json={'status':'cancelled','cancellation_reason':'Цена или бюджет'})
     assert response.status_code==200 and response.json()['assigned_user_id'] is None
+    assert client.get(url,headers=headers).json()['snapshot']['cancellationReason']=='Цена или бюджет'
     assert client.get(url,headers=headers).json()['customer'] is None
 
 

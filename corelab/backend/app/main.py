@@ -67,13 +67,15 @@ async def lifespan(app: FastAPI):
     p1 = asyncio.create_task(run_p1_worker(stop))
     product_links = asyncio.create_task(run_product_links_worker(stop))
     order_telegram = asyncio.create_task(run_worker(stop, run=deliver_pending_order, interval=2))
+    from .telegram_posts import send_scheduled
+    scheduled_posts = asyncio.create_task(run_worker(stop, run=send_scheduled, interval=15))
     bitrix_checks = asyncio.create_task(run_worker(stop, run=check_bitrix_cancellation, interval=1))
     bitrix_orders = asyncio.create_task(run_worker(stop, run=deliver_pending_bitrix, interval=5))
     try:
         yield
     finally:
         stop.set()
-        await asyncio.gather(worker, profiles, p1, product_links, order_telegram, bitrix_orders, bitrix_checks)
+        await asyncio.gather(worker, profiles, p1, product_links, order_telegram, bitrix_orders, bitrix_checks, scheduled_posts)
 
 
 app = FastAPI(title=APP_NAME, version="0.1.0", lifespan=lifespan)
@@ -320,5 +322,7 @@ from .order_views import order_router
 app.include_router(order_router(staff_user, verify_csrf))
 from .telegram_posts import telegram_posts_router
 app.include_router(telegram_posts_router(admin_user, verify_csrf))
+from .sales_analytics import analytics_router
+app.include_router(analytics_router(admin_user))
 from .manager_telegram import manager_telegram_router
 app.include_router(manager_telegram_router(staff_user, verify_csrf))

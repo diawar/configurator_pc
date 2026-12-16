@@ -30,6 +30,29 @@ test('a temporary provider limit returns the same calculation to the queue',asyn
   assert.equal(result.payload.error,'ai_temporarily_limited');
 });
 
+test('drain a backlog immediately and stop polling once it is empty',async t=>{
+  let claims=0,finished=0;
+  const bus=new EventEmitter();
+  const queue=createCustomerBuildQueue({interval:60000,
+    request:async action=>{
+      if(action==='claim'){
+        claims++;
+        if(claims===4){bus.emit('empty');return {status:200,payload:{}};}
+        return {status:200,payload:{job:{id:claims,request:{wire:'{}'},attempts:1}}};
+      }
+      finished++;
+      return {status:200,payload:{}};
+    },
+    execute:async()=>({status:200,payload:{}})
+  });
+  t.after(()=>queue.close());
+  const done=once(bus,'empty',{signal:AbortSignal.timeout(2000)});
+  queue.kick();
+  await done;
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual([claims,finished],[4,3]);
+});
+
 test('catalog fallback approval is tenant scoped and signed',()=>{
   const old=process.env.CORELAB_INTERNAL_SECRET;process.env.CORELAB_INTERNAL_SECRET='test-only-secret';
   try{

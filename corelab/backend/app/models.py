@@ -401,6 +401,18 @@ class BuildOrderTelegramDelivery(Base):
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
 
 
+class ScheduledPost(OrganizationOwned, Base):
+    __tablename__ = "scheduled_posts"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    order_id: Mapped[int] = mapped_column(ForeignKey("build_orders.id", ondelete="CASCADE"))
+    content_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    due_at: Mapped[int] = mapped_column(BigInteger, index=True)
+    state: Mapped[str] = mapped_column(String(20))
+    draft: Mapped[dict] = mapped_column(JSONB)
+    photo: Mapped[bytes | None] = mapped_column(LargeBinary)
+    result: Mapped[str | None] = mapped_column(String(500))
+
+
 class TelegramChannelPublication(OrganizationOwned, Base):
     __tablename__ = "telegram_channel_publications"
     organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id", ondelete="CASCADE"), primary_key=True)

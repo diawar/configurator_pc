@@ -178,6 +178,7 @@ export function AdminLayout() {
     {!isManager && menuItem('/admin/properties', 'Свойства и значения', <AppIcon name="sliders-horizontal" />)}
     {!isManager && menuItem('/admin/sources', 'Источники', <AppIcon name="arrow-left-right" />)}
     {menuItem('/admin/orders', 'Заявки', <AppIcon name="file-spreadsheet" />)}
+    {!isManager && menuItem('/admin/analytics', 'Аналитика продаж', <AppIcon name="file-spreadsheet" />)}
     {!isManager && menuItem('/admin/telegram-posts', 'Публикации в ТГ', <AppIcon name="message-circle" />)}
     {!isManager && menuItem('/admin/logs', 'Журнал', <AppIcon name="history" />)}
     {!isManager && menuItem('/admin/settings', 'Настройки', <AppIcon name="settings" />)}
