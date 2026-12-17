@@ -1,7 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, Outlet, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { measuredFps, TelegramPostsPage } from './telegram-posts'
+import { renderPostCover } from './telegram-post-cover'
+import { coverDetails, measuredFps, TelegramPostsPage } from './telegram-posts'
 
 vi.mock('./telegram-post-cover', async importOriginal => ({
   ...await importOriginal<typeof import('./telegram-post-cover')>(),
@@ -10,7 +11,7 @@ vi.mock('./telegram-post-cover', async importOriginal => ({
 
 const calculation = {
   id: 8, city: 'Павлодар', cities: ['Павлодар', 'Алматы'], checked_at: '2026-12-07T09:00:00Z',
-  available: true, club_price: '430900', purpose: 'gaming',
+  available: true, loan_price: '430900', purpose: 'gaming',
   parts: [
     { name: 'Процессор AMD Ryzen 5 5600', sku: '1', quantity: 1 },
     { name: 'Видеокарта GeForce RTX 5060 Ti', sku: '2', quantity: 1 },
@@ -39,14 +40,44 @@ it('matches the exact GPU model and memory and never estimates a missing game te
  expect(sample('RTX 5060 Ti 12GB')).toBeUndefined()
  expect(sample('RTX 3060 8GB')).toBeUndefined()
 })
+it('counts memory kits once and includes drive capacity, power and VRAM', () => {
+  const part = (name: string, quantity = 1) => ({ name, quantity, sku: '1' })
+  const result = coverDetails([part('Оперативная память DDR4 3200/16Gb', 2),
+    part('SSD M.2 NVMe 1TB'), part('Блок питания Formula V FV-750WD 750W'),
+    part('Видеокарта Gigabyte Radeon RX 9070 GRE 12GB')])
+  expect(result.vram).toBe('12')
+  expect(result.rows.map(r => r.value)).toEqual(['32 ГБ DDR4', '1 ТБ NVMe', '750 Вт'])
+  expect(coverDetails([part('Оперативная память DDR5 32GB (2x16GB)')]).rows[0].value).toBe('32 ГБ DDR5')
+  expect(coverDetails([part('Оперативная память DDR5 2x16GB')]).rows[0].value).toBe('32 ГБ DDR5')
+})
+
 describe('Telegram post editor', () => {
+  it('only shows the selected reference test on the cover while its data still matches', async () => {
+    const gpu = { name: 'Видеокарта GeForce RTX 5060 Ti 8GB', sku: '2', quantity: 1 }
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => ({
+      ok: true, json: async () => url.endsWith('/calculations') ? { items: [] }
+        : { ...calculation, parts: [calculation.parts[0], gpu] },
+    })))
+    openEditor()
+    fireEvent.change(screen.getByLabelText('Номер расчёта'), { target: { value: '8' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Загрузить' }))
+    const toggle = await screen.findByLabelText(/На обложку — тест видеокарты/)
+    expect(toggle).not.toBeChecked()
+    fireEvent.click(toggle)
+    expect(renderPostCover).toHaveBeenLastCalledWith(expect.objectContaining({
+      benchmark: expect.objectContaining({ fps: '374,3', resolution: '1080p', cpu: 'Ryzen 7 9800X3D' }),
+    }))
+    fireEvent.change(screen.getByLabelText('Средний FPS'), { target: { value: '120' } })
+    expect(renderPostCover).toHaveBeenLastCalledWith(expect.objectContaining({ benchmark: undefined }))
+  })
+
   it('generates a draft from a calculation and refreshes city price when reopening it', async () => {
     const request = vi.fn(async (url: string) => ({
       ok: true,
       json: async () => url.includes('/integration?') ? { status: 'not_configured', channel: '@over_shop_kz' }
         : url.endsWith('/calculations')
         ? { items: [{ id: 8, city: 'Павлодар', created_at: calculation.checked_at }] }
-        : url.includes('?city=') ? { ...calculation, city: 'Алматы', club_price: '420000' } : calculation,
+        : url.includes('?city=') ? { ...calculation, city: 'Алматы', loan_price: '420000' } : calculation,
     }))
     vi.stubGlobal('fetch', request)
     const editor = openEditor()
@@ -54,7 +85,7 @@ describe('Telegram post editor', () => {
     fireEvent.change(recent, { target: { value: '8' } })
     expect(await screen.findByLabelText('Заголовок')).toHaveValue('Игровой ПК')
     const preview = screen.getByRole('complementary', { name: 'Предпросмотр' })
-    await waitFor(() => expect(preview).toHaveTextContent(/430\s900\s₸/))
+    await waitFor(() => expect(preview).toHaveTextContent(/Цена в рассрочку.*430\s900\s₸/))
     expect(preview).toHaveTextContent('Вентилятор корпуса 120 мм × 2')
     expect(within(preview).getByRole('link', { name: 'Скачать обложку' })).toHaveAttribute('download', 'over-pc-8.png')
     expect(within(preview).getByRole('button', { name: 'Опубликовать в ТГ' })).toBeDisabled()
@@ -62,6 +93,10 @@ describe('Telegram post editor', () => {
     fireEvent.change(screen.getByLabelText('Заголовок'), { target: { value: 'ПК для Full HD' } })
     fireEvent.change(screen.getByLabelText('Город'), { target: { value: 'Алматы' } })
     await waitFor(() => expect(preview).toHaveTextContent(/в г\. Алматы.*420\s000/))
+    expect(renderPostCover).toHaveBeenLastCalledWith(expect.objectContaining({
+      city: 'Алматы', price: expect.stringMatching(/420\s000\s₸/), title: 'ПК для Full HD',
+      hardware: ['Ryzen 5 5600', 'GeForce RTX 5060 Ti'], benchmark: undefined,
+    }))
     fireEvent.click(screen.getByRole('button', { name: 'Сохранить черновик' }))
     expect(screen.getByText('Черновик сохранён в этом браузере.')).toBeInTheDocument()
     editor.unmount()
@@ -132,7 +167,7 @@ describe('Telegram post editor', () => {
     const sent = request.mock.calls.filter(([url]) => url.endsWith('/publish'))
     expect(sent).toHaveLength(1)
     expect(JSON.parse(String(sent[0][1].body))).toMatchObject({
-      order_id: 8, city: 'Павлодар', club_price: '430900', photo: 'AA==',
+      order_id: 8, city: 'Павлодар', loan_price: '430900', photo: 'AA==',
     })
   })
 })

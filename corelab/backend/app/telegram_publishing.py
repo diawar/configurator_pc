@@ -36,7 +36,7 @@ class PostInput(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     order_id: int = Field(ge=1, le=2147483647, strict=True)
     city: str = Field(min_length=1, max_length=120)
-    club_price: str = Field(pattern=r"^[0-9]{1,16}(?:\.[0-9]{1,2})?$")
+    loan_price: str = Field(pattern=r"^[0-9]{1,16}(?:\.[0-9]{1,2})?$")
     caption: str = Field(min_length=1, max_length=1024)
     photo: str = Field(min_length=4, max_length=MAX_ENCODED_PHOTO)
 

@@ -45,7 +45,7 @@ def test_photo_uses_over_channel_and_configurator_button(monkeypatch):
     monkeypatch.setattr(publishing, "telegram_response", sent)
     photo = BytesIO()
     Image.new("RGB", (1080, 1080)).save(photo, "JPEG")
-    data = publishing.PostInput(order_id=8, city="Алматы", club_price="42.00", caption="Готовый ПК",
+    data = publishing.PostInput(order_id=8, city="Алматы", loan_price="42.00", caption="Готовый ПК",
                                 photo=b64encode(photo.getvalue()).decode())
     assert publishing.send_photo("test", data.caption, publishing.photo_bytes(data)) == 92
     request = sent.call_args.args[0]

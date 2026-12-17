@@ -1,7 +1,7 @@
 const themes = {
-  warm: { base: '#201410', accent: '#fb7602', glow: '#793415' },
-  graphite: { base: '#161719', accent: '#fb7602', glow: '#424347' },
-  blue: { base: '#101827', accent: '#91cfff', glow: '#264366' },
+  warm: { base: '#0b0d12', accent: '#ff7916', glow: '#ad3a08' },
+  graphite: { base: '#101217', accent: '#fb7602', glow: '#575e6e' },
+  blue: { base: '#101827', accent: '#5cdcff', glow: '#264366' },
 }
 
 export type PostTheme = keyof typeof themes
@@ -14,6 +14,7 @@ export const postThemes: { value: PostTheme; title: string }[] = [
 function imageElement(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image()
+    if (/^https?:/i.test(url)) image.crossOrigin = 'anonymous'
     image.onload = () => resolve(image)
     image.onerror = () => reject(new Error('Не удалось прочитать изображение.'))
     image.src = url
@@ -33,66 +34,308 @@ export async function preparePostPhoto(file: File) {
     canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('Ваш браузер не поддерживает подготовку обложки.')
-    ctx.fillStyle = '#201410'
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height)
-    return canvas.toDataURL('image/jpeg', 0.86)
+    return canvas.toDataURL('image/webp', 0.94)
   } finally {
     URL.revokeObjectURL(url)
   }
 }
 
-function titleLines(ctx: CanvasRenderingContext2D, title: string, maxWidth: number) {
-  let lines: string[] = []
-  for (let size = 76; size >= 40; size -= 4) {
-    ctx.font = `700 ${size}px Inter, "Segoe UI", sans-serif`
-    lines = ['']
-    for (const word of title.trim().split(/\s+/)) {
-      const last = lines.at(-1)!
-      if (last && ctx.measureText(`${last} ${word}`).width > maxWidth) lines.push(word)
-      else lines[lines.length - 1] = last ? `${last} ${word}` : word
-    }
-    if (lines.length <= 3) return { lines, lineHeight: size * 1.14 }
-  }
-  return { lines: [lines[0], lines[1], lines.slice(2).join(' ')], lineHeight: 46 }
+type Ctx = CanvasRenderingContext2D
+type Paint = string | CanvasGradient
+type Cover = {
+  title: string; brand: string; hardware: string[]; photo: string; theme: PostTheme
+  format?: 'png' | 'jpeg'; price?: string; city?: string; logo?: string
+  details?: { rows: {label: string; value: string}[]; vram?: string }
+  cutout?: boolean; benchmark?: { fps: string; resolution: string; cpu: string; source: string; preset: string }
 }
 
-export async function renderPostCover({
-  title, brand, hardware, photo, theme, format = 'png',
-}: { title: string; brand: string; hardware: string[]; photo: string; theme: PostTheme; format?: 'png' | 'jpeg' }) {
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 1080
-  const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('Ваш браузер не поддерживает подготовку обложки.')
-  const color = themes[theme]
-  const background = ctx.createRadialGradient(900, 530, 0, 880, 560, 1050)
-  background.addColorStop(0, color.glow)
-  background.addColorStop(1, color.base)
-  ctx.fillStyle = background
-  ctx.fillRect(0, 0, 1080, 1080)
-  if (photo) {
-    const image = await imageElement(photo)
-    const scale = Math.min(510 / image.naturalWidth, 790 / image.naturalHeight)
-    const width = image.naturalWidth * scale
-    const height = image.naturalHeight * scale
-    ctx.drawImage(image, 773 - width / 2, 535 - height / 2, width, height)
-    const shade = ctx.createLinearGradient(440, 0, 570, 0)
-    shade.addColorStop(0, color.base)
-    shade.addColorStop(1, 'transparent')
-    ctx.fillStyle = shade
-    ctx.fillRect(440, 0, 130, 1080)
+const fonts = '"Segoe UI", Arial, sans-serif'
+function text(c:Ctx, value:string, x:number, y:number, size:number, max:number, paint:Paint, weight=700, italic=false){
+  c.font = (italic?'italic ':'')+weight+' '+size+'px '+fonts
+  c.fillStyle = paint
+  c.fillText(value,x,y,max)
+}
+function polygon(c:Ctx,fill:Paint,...points:number[]){
+  c.beginPath()
+  for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1])
+  c.closePath()
+  c.fillStyle=fill
+  c.fill()
+}
+function glow(c:Ctx,x:number,y:number,w:number,h:number,colour:string){
+  c.save()
+  c.translate(x,y)
+  c.scale(w,h)
+  const light=c.createRadialGradient(0,0,0,0,0,1)
+  light.addColorStop(0,colour)
+  light.addColorStop(1,colour.slice(0,7)+'00')
+  c.fillStyle=light
+  c.fillRect(-1,-1,2,2)
+  c.restore()
+}
+
+// Only remove a neutral light background connected to the outer edge.
+// Preserve enclosed highlights and the white centres of RGB fans.
+function studioPhoto(image:HTMLImageElement, cutout:boolean){
+  const canvas=document.createElement('canvas')
+  const w=canvas.width=image.naturalWidth, h=canvas.height=image.naturalHeight
+  const ctx=canvas.getContext('2d')!
+  ctx.drawImage(image,0,0)
+  const pixels=ctx.getImageData(0,0,w,h), rgba=pixels.data
+  const seen=new Uint8Array(w*h), queue=new Int32Array(w*h)
+  let count=0,white=0
+  function add(p:number){
+    if(seen[p])return
+    seen[p]=1
+    const i=p*4
+    const min=Math.min(rgba[i],rgba[i+1],rgba[i+2])
+    if(rgba[i+3]<20 || (cutout && min>=234 && Math.max(rgba[i],rgba[i+1],rgba[i+2])-min<16)){
+      if(rgba[i+3]>=20)white++
+      queue[count++]=p
+    }
   }
-  const maxWidth = photo ? 445 : 910
-  ctx.fillStyle = color.accent
-  ctx.font = '700 43px Inter, "Segoe UI", sans-serif'
-  ctx.fillText(brand, 68, 252, maxWidth)
-  ctx.fillStyle = '#fff9f3'
-  const { lines, lineHeight } = titleLines(ctx, title, maxWidth)
-  lines.forEach((line, index) => ctx.fillText(line, 68, 363 + lineHeight * index, maxWidth))
-  ctx.fillStyle = '#e9ddd5'
-  ctx.font = '400 31px Inter, "Segoe UI", sans-serif'
-  hardware.forEach((line, index) => ctx.fillText(line, 68, 406 + lineHeight * lines.length + 50 * index, maxWidth))
-  ctx.fillStyle = color.accent
-  ctx.fillRect(68, 965, 64, 5)
-  return canvas.toDataURL(`image/${format}`, 0.84)
+  for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}
+  for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+  if(count<1.35*(w+h))return {canvas,isolated:false}
+  for(let n=0;n<count;n++){
+    const p=queue[n]
+    rgba[p*4+3]=0
+    if(p%w)add(p-1)
+    if(p%w<w-1)add(p+1)
+    if(p>=w)add(p-w)
+    if(p<w*(h-1))add(p+w)
+  }
+  if(count>w*h*.92 || (white && count<w*h*.035))return {canvas,isolated:false}
+  ctx.putImageData(pixels,0,0)
+  let left=w,top=h,right=0,bottom=0
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(rgba[(y*w+x)*4+3]<20)continue
+    left=Math.min(x,left);right=Math.max(x,right)
+    top=Math.min(y,top);bottom=Math.max(y,bottom)
+  }
+  const cropped=document.createElement('canvas')
+  cropped.width=right-left+1;cropped.height=bottom-top+1
+  cropped.getContext('2d')!.drawImage(canvas,-left,-top)
+  return {canvas:cropped,isolated:true}
+}
+
+let previous: {src:string;cutout:boolean;value:Promise<ReturnType<typeof studioPhoto>>}|undefined
+function productPhoto(src:string,cutout:boolean){
+  if(!previous||previous.src!==src||previous.cutout!==cutout)
+    previous={src,cutout,value:imageElement(src).then(image=>studioPhoto(image,cutout))}
+  return previous.value
+}
+
+function stage(c:Ctx,theme:PostTheme){
+  const {accent,base,glow:halo}=themes[theme]
+  c.fillStyle=base
+  c.fillRect(0,0,1080,1080)
+  glow(c,816,310,710,820,halo)
+  const beam=c.createLinearGradient(550,0,963,182)
+  beam.addColorStop(0,accent+'33')
+  beam.addColorStop(.48,accent)
+  beam.addColorStop(1,accent+'22')
+  polygon(c,beam,736,0,1080,0,1080,665,437,665)
+  polygon(c,'#ffffffad',736,0,739,0,440,665,437,665)
+  for (const offset of [16,31,92]){
+    const x=736-offset
+    polygon(c,accent+'66',x,0,x+2,0,x-297,665,x-299,665)
+  }
+  const fade=c.createLinearGradient(0,405,0,704)
+  fade.addColorStop(0,base+'00')
+  fade.addColorStop(.8,base+'eb')
+  fade.addColorStop(1,base)
+  c.fillStyle=fade
+  c.fillRect(0,405,1080,299)
+  glow(c,809,627,411,80,accent+'8a')
+  glow(c,824,293,390,430,'#ffffff51')
+  const shade=c.createLinearGradient(305,0,623,0)
+  shade.addColorStop(0,base+'b0')
+  shade.addColorStop(1,base+'00')
+  c.fillStyle=shade
+  c.fillRect(0,0,623,700)
+  c.fillStyle=base
+  c.fillRect(0,700,1080,380)
+}
+
+// Generic illustration, deliberately distinct from a product photograph.
+function illustration(c:Ctx,accent:string){
+  c.save()
+  c.translate(785,447)
+  const metal=c.createLinearGradient(-220,-260,210,240)
+  metal.addColorStop(0,'#49505e');metal.addColorStop(.35,'#171c27');metal.addColorStop(.8,'#090c13');metal.addColorStop(1,'#303845')
+  polygon(c,metal,-219,-222,24,-291,224,-243,-16,-163)
+  polygon(c,'#090b14',-219,-222,-16,-163,-16,331,-219,239)
+  polygon(c,metal,-16,-163,224,-243,224,241,-16,331)
+  polygon(c,'#060911',-1,-152,209,-222,209,226,-1,306)
+  function fan(x:number,y:number,r:number,side=false){
+    c.save();c.translate(x,y);c.transform(1,side ? .33 : -.34,0,1,0,0);c.scale(1,.88)
+    glow(c,0,0,r*1.24,r*1.24,accent+'99')
+    for(let n=0;n<9;n++){
+      c.rotate(Math.PI*2/9)
+      c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(0,-r*.75,r*.32,-r*.85)
+      c.quadraticCurveTo(r,-r*.55,0,0);c.fillStyle=accent+'ad';c.fill()
+    }
+    for(const radius of [r,r*.86,r*.25]){
+      c.beginPath();c.arc(0,0,radius,0,Math.PI*2)
+      c.shadowColor=accent;c.shadowBlur=15;c.strokeStyle=radius===r?'#fffbec':accent
+      c.lineWidth=radius===r?4:2;c.stroke()
+    }
+    c.restore()
+  }
+  for(let k=0;k<3;k++)fan(103,-101+157*k,80)
+  fan(-158,-117,43,true)
+  for(let x=-95;x<-39;x+=15)polygon(c,accent,x,-113,x+5,-111,x+5,-1,x,-3)
+  polygon(c,metal,-201,14,-36,73,-36,135,-201,67)
+  polygon(c,accent,-201,20,-36,79,-36,83,-201,24)
+  polygon(c,metal,-215,147,-23,227,-23,318,-215,233)
+  polygon(c,'#afdaff1a',-212,-207,-23,-151,-23,-59,-212,113)
+  polygon(c,'#ffffff70',-219,-222,-16,-163,224,-243,-16,-159)
+  polygon(c,accent,-16,-159,-13,-160,-13,321,-16,323)
+  c.restore()
+}
+function heading(c:Ctx,title:string,accent:string){
+  const words=title.trim().split(/\s+/)
+  let lines:string[]=[]
+  for(let size=118;size>=42;size-=4){
+    c.font='900 '+size+'px '+fonts
+    lines=['']
+    for(const word of words){
+      const test=(lines.at(-1)+' '+word).trim()
+      if(lines.at(-1)&&c.measureText(test).width>503)lines.push(word)
+      else lines[lines.length-1]=test
+    }
+    if(lines.length<=3 && lines.length*size<=238 || size===42){
+      if(lines.length>3)lines=[lines[0],lines[1],lines.slice(2).join(' ')]
+      lines.forEach((line,i)=>{
+        const y=251+size*.34+(i-(lines.length-1)/2)*size*.97
+        text(c,line,49,y,size,475,i===0?'#ffffff':accent,900)
+      })
+      break
+    }
+  }
+}
+
+function glyph(c:Ctx,label:string,x:number,y:number,accent:string){
+  c.save()
+  c.translate(x,y)
+  c.lineWidth=3
+  c.lineCap='round'
+  c.lineJoin='round'
+  c.strokeStyle=accent
+  const box=(w:number,h:number)=>{
+    c.beginPath();c.roundRect(-w/2,-h/2,w,h,4);c.stroke()
+  }
+  const path=(d:string)=>c.stroke(new Path2D(d))
+  if(label==='ПРОЦЕССОР'){
+    box(38,38);box(20,20)
+    for(let i=0;i<4;i++){
+      path('M-10 -20v-6 M0 -20v-6 M10 -20v-6')
+      c.rotate(Math.PI/2)
+    }
+  }else if(label.startsWith('ВИДЕО')){
+    box(52,34)
+    for(const dx of [-11,11]){
+      c.beginPath();c.arc(dx,0,8,0,2*Math.PI);c.stroke()
+    }
+    path('M-26 -23v46 M-16 18v4h18v-4')
+  }else if(label==='ОЗУ'){
+    box(52,27)
+    path('M-17 -6v10 M-6 -6v10 M6 -6v10 M17 -6v10 M-21 14v5h17v-5 M3 14v5h18v-5')
+  }else if(label==='БЛОК ПИТАНИЯ'){
+    path('M5 -24L-16 3H-2L-6 24L17 -4H3Z')
+  }else{
+    box(40,46)
+    path('M-13 12h11 M10 12h1 M-13 -12h26')
+  }
+  c.restore()
+}
+
+function spec(c:Ctx,kind:string,model:string,y:number,accent:string){
+  glyph(c,kind,84,y+19,accent)
+  text(c,kind,138,y,26,383,'#cbd0db',600)
+  text(c,model,136,y+53,47,389,'#ffffff',700)
+}
+
+function footer(c:Ctx,opts:Cover,accent:string){
+  const {price,benchmark}=opts
+  text(c,price?'Цена в рассрочку':'Сборка',54,913,36,480,'#f4f5fa',600)
+  text(c,price?.replace(/\s/g,' ')||'На заказ',49,1020,108,490,accent,900)
+  if(benchmark){
+    text(c,'COUNTER-STRIKE 2  /  '+benchmark.resolution,601,898,28,424,'#f9f9fc')
+    text(c,benchmark.fps+' FPS',599,968,66,425,'#ffffff',900)
+    text(c,'Тест GPU · '+benchmark.cpu,601,1005,24,423,'#d0d3db',500)
+    text(c,benchmark.source+' · '+benchmark.preset,601,1036,23,423,'#b9bfca',500)
+  }else{
+    c.fillStyle=accent
+    c.beginPath();c.roundRect(607,900,418,109,55);c.fill()
+    text(c,'Подобрать ПК',648,968,40,275,'#0b0d12',700)
+    c.strokeStyle='#0b0d12';c.lineWidth=5
+    c.stroke(new Path2D('M945 971l34 -34 M947 937h32v32'))
+  }
+}
+
+export async function renderPostCover(opts:Cover){
+  const {title,brand,hardware,photo,theme,city,logo,format='png'}=opts
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=1080
+  const c=canvas.getContext('2d')
+  if(!c)throw new Error('Ваш браузер не поддерживает подготовку обложки.')
+  c.imageSmoothingQuality='high'
+  const {accent}=themes[theme]
+  const rows = opts.details?.rows ?? []
+  const compact = rows.length > 0
+  stage(c,theme)
+  if(photo){
+    const {canvas:src,isolated}=await productPhoto(photo,opts.cutout!==false)
+    const scale=Math.min(506/src.width,(compact ? 640 : 751)/src.height)
+    const w=src.width*scale,h=src.height*scale
+    const x=802-w/2,y=(compact ? 354 : 421)-h/2
+    c.save()
+    if(!isolated){
+      c.beginPath();c.roundRect(x,y,w,h,28);c.clip()
+    }else{
+      glow(c,794,y+h-5,w*.59,42,'#030406')
+      c.shadowBlur=28;c.shadowOffsetY=14;c.shadowColor='#000000ab'
+    }
+    c.drawImage(src,x,y,w,h)
+    c.restore()
+  }else{
+    c.save()
+    if(compact){c.translate(83,-59);c.scale(.92,.92)}
+    illustration(c,accent)
+    c.restore()
+  }
+  const icon=logo?await imageElement(logo).catch(()=>null):null
+  if(icon)c.drawImage(icon,51,40,59,59)
+  const start=icon?122:54
+  text(c,brand,start,88,50,232,accent,900,true)
+  if(city){
+    const divider=start+Math.min(232,c.measureText(brand).width)+26
+    c.fillStyle='#ffffff52';c.fillRect(divider,52,2,40)
+    text(c,city,divider+24,84,32,528-divider,'#f2f2f6',600)
+  }
+  heading(c,title,accent)
+  const labels=['ПРОЦЕССОР',opts.details?.vram ? 'ВИДЕОКАРТА  /  '+opts.details.vram+' ГБ' : 'ВИДЕОКАРТА']
+  hardware.slice(0,2).forEach((model,i)=>model && spec(c,labels[i],model,compact ? 449+i*127 : 504+i*146,accent))
+  if(compact){
+    c.fillStyle='#ffffff0d'
+    c.beginPath();c.roundRect(38,710,1004,133,25);c.fill()
+    const width=1004/rows.length
+    rows.forEach(({label,value},i)=>{
+      const x=38+i*width
+      if(i){c.fillStyle='#ffffff30';c.fillRect(x,740,2,74)}
+      glyph(c,label,x+55,775,accent)
+      text(c,label,x+104,762,25,width-122,'#cbd0db',600)
+      text(c,value,x+103,813,40,width-122,'#ffffff',700)
+    })
+  }
+  footer(c,opts,accent)
+  if(format==='png')return canvas.toDataURL('image/png')
+  for(const q of [.94,.88,.8,.72,.62]){
+    const url=canvas.toDataURL('image/jpeg',q)
+    if(url.length<920000)return url
+  }
+  throw new Error('Обложка получилась слишком большой.')
 }

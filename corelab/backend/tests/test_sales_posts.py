@@ -70,8 +70,8 @@ def test_scheduled(api, monkeypatch):
     client = client_for(factory)
     photo = BytesIO()
     Image.new('RGB', (1080,1080)).save(photo,'JPEG')
-    post = dict(order_id=oid,city='Алматы',club_price='42000',caption='ПК',photo=b64encode(photo.getvalue()).decode())
-    latest = dict(available=True,club_price='42000',parts=[{'sku':'1','quantity':1}])
+    post = dict(order_id=oid,city='Алматы',loan_price='42000',caption='ПК',photo=b64encode(photo.getvalue()).decode())
+    latest = dict(available=True,loan_price='42000',parts=[{'sku':'1','quantity':1}])
     monkeypatch.setattr(posts,'current_calculation',lambda *_:latest)
     monkeypatch.setattr(posts,'publishing_token',lambda _: 'example')
     send = Mock(return_value=102)
@@ -96,9 +96,9 @@ def test_scheduled(api, monkeypatch):
     send.assert_not_called()
     assert client.delete(url+'/'+str(ident)).status_code==200
     ident=schedule()
-    latest['club_price']='43000'
+    latest['loan_price']='43000'
     assert run(ident)=='blocked'
-    latest['club_price']='42000'
+    latest['loan_price']='42000'
     ident=schedule()
     latest['parts'][0]['quantity']=2
     assert run(ident)=='blocked'

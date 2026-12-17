@@ -36,11 +36,12 @@ def catalogue_price(quantities, offers, operations, city, *, p1):
     for route in operations.routes:
         incoming[route.to_branch].add(route.from_branch)
 
-    candidates = []
+    totals = {"club_price": [], "loan_price": []}
+    available = False
     for destination in destinations:
         codes = incoming[destination] | {destination}
         labels = {active[code].source_label or code for code in codes if code in active}
-        prices = defaultdict(list)
+        prices = {key: defaultdict(list) for key in totals}
         in_stock = set()
         for sku, offer in offers:
             dealers = offer.raw_data.get("dealersData")
@@ -55,17 +56,20 @@ def catalogue_price(quantities, offers, operations, city, *, p1):
                 continue
             in_stock.add(sku)
             regional = p1_city_prices(offer.raw_data).get(city, {}) if p1 else {}
-            price = regional.get("priceBonus", offer.price_bonus)
-            if price is not None and price > 0:
-                prices[sku].append(Decimal(str(price)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+            for key, price in (
+                ("club_price", regional.get("priceBonus", offer.price_bonus)),
+                ("loan_price", offer.price),  # P1 priceLoan, independent of the regional retail price.
+            ):
+                if price is not None and price > 0:
+                    prices[key][sku].append(Decimal(str(price)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
-        if in_stock == quantities.keys() and prices.keys() == quantities.keys():
-            candidates.append(sum(min(prices[sku]) * qty for sku, qty in quantities.items()))
-        elif in_stock == quantities.keys():
-            candidates.append(None)
+        if in_stock == quantities.keys():
+            available = True
+            for key, values in prices.items():
+                if values.keys() == quantities.keys():
+                    totals[key].append(sum(min(values[sku]) * qty for sku, qty in quantities.items()))
 
-    totals = [price for price in candidates if price is not None]
-    return {"available": bool(candidates), "club_price": str(min(totals)) if totals else None}
+    return {"available": available, **{key: str(min(rows)) if rows else None for key, rows in totals.items()}}
 
 
 def current_calculation(db, org_id, order_id, city):
@@ -180,10 +184,10 @@ def telegram_posts_router(admin_user, verify_csrf):
         if not token:
             raise HTTPException(409, "Подключите бота для публикаций.")
         latest = calculation(response, body.order_id, body.city, user, db)
-        if not latest["available"] or latest["club_price"] is None:
+        if not latest["available"] or latest["loan_price"] is None:
             raise HTTPException(409, "Цена или наличие изменились. Проверьте расчёт перед публикацией.")
-        if Decimal(body.club_price) != Decimal(latest["club_price"]):
-            raise HTTPException(409, "Клубная цена изменилась. Обновите расчёт и подтвердите новую сумму.")
+        if Decimal(body.loan_price) != Decimal(latest["loan_price"]):
+            raise HTTPException(409, "Цена в рассрочку изменилась. Обновите расчёт и подтвердите новую сумму.")
         return deliver_post(db, org.id, content_hash, token, body.caption, photo)
 
     @router.get("/schedule")
@@ -243,8 +247,10 @@ def telegram_posts_router(admin_user, verify_csrf):
 
 def verify_draft(db, org_id, draft):
     latest = current_calculation(db, org_id, draft["order_id"], draft["city"])
-    if (not latest["available"] or latest["club_price"] is None
-            or Decimal(latest["club_price"]) != Decimal(draft["club_price"])):
+    # Previously scheduled images still advertise the club price.
+    key = "loan_price" if "loan_price" in draft else "club_price"
+    if (not latest["available"] or latest[key] is None
+            or Decimal(latest[key]) != Decimal(draft[key])):
         raise HTTPException(409, "Изменились цена или наличие. Проверьте расчёт.")
     digest = hashlib.sha256(json.dumps(latest["parts"], sort_keys=True).encode()).hexdigest()
     if draft.get("composition", digest) != digest:

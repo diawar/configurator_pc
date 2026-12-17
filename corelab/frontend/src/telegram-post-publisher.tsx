@@ -7,7 +7,7 @@ type Integration = {
   channel: string
   bot: string
 }
-type Post = { order_id: number; city: string; club_price: string; caption: string }
+type Post = { order_id: number; city: string; loan_price: string; caption: string }
 type Schedule={id:number;order_id:number;due_at:number;state:'pending'|'published'|'sending'|'blocked';result?:string}
 const scheduleLabels={pending:'Запланировано',sending:'Отправка не подтверждена',blocked:'Требует проверки',published:'Опубликовано'}
 type Receipt = { message_id: number; url: string }

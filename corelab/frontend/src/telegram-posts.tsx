@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { adminFetch } from './admin-fetch'
 import { AppIcon } from './icons'
@@ -11,13 +11,13 @@ import cs2 from './post-cs2.json'
 type Part = { name: string; quantity: number; sku: string; category?: string | null }
 type Calculation = {
   id: number; city: string; cities: string[]; parts: Part[]
-  club_price: string | null; available: boolean; checked_at: string
+  loan_price: string | null; available: boolean; checked_at: string
   purpose: 'gaming' | 'office' | 'creative' | null
 }
 type Summary = { id: number; city: string | null; created_at: string }
 type Benchmark = { game: string; fps: string; settings: string; source: string; id: number }
-type Draft = { orderId: number | null; city: string; title: string; intro: string; theme: PostTheme; photo: string; benchmarks: Benchmark[]; shortParts?: boolean }
-type Workspace = { username?: string; organization?: { id: number; short_name?: string | null; name: string } }
+type Draft = { orderId: number | null; city: string; title: string; intro: string; theme: PostTheme; photo: string; cutout?: boolean; showTest?: boolean; benchmarks: Benchmark[]; shortParts?: boolean }
+type Workspace = { username?: string; organization?: { id: number; logo_url?: string | null; short_name?: string | null; name: string } }
 
 const emptyDraft: Draft = { orderId: null, city: '', title: '', intro: '', theme: 'warm', photo: '', benchmarks: [] }
 const formatMoney = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 })
@@ -47,6 +47,44 @@ function hardwareLabel(part: Part, kind: 'cpu' | 'gpu') {
   return model?.[0] ?? part.name.replace(/^(?:Процессор|Видеокарта)\s+/i, '').slice(0, 46)
 }
 
+export function coverDetails(parts: Part[]) {
+  const rows: {label: string; value: string}[] = []
+  const ram = parts.filter(p => /оперативная память|^ОЗУ$/i.test(p.category || '') || /^оперативная память/i.test(p.name))
+  const drives = parts.filter(p => /(?:^|[\s(])(?:SSD|HDD)(?=$|[\s)])/i.test((p.category || '') + ' ' + p.name))
+  const psu = parts.find(p => /^блок[и]? питания/i.test(p.category || '') || /^блок питания/i.test(p.name))
+  const capacity = (p: Part) => {
+    const match = p.name.match(/(\d+(?:[.,]\d+)?)\s*(GB|ГБ|TB|ТБ)(?![a-zа-я])/i)
+    if (!match) return
+    const kit = p.name.match(/(\d+)\s*[xх×*]\s*\d+\s*(?:GB|ГБ)/i)
+    const count = kit && match.index! > kit.index! ? Number(kit[1]) : 1
+    return {amount: Number(match[1].replace(',', '.')) * count * p.quantity, tb: /^[тt]/i.test(match[2])}
+  }
+  function total(items: Part[]) {
+    const sums = [0, 0]
+    for (const part of items) {
+      const size = capacity(part)
+      if (!size) return ''
+      sums[Number(size.tb)] += size.amount
+    }
+    return [sums[1] && formatMoney.format(sums[1]) + ' ТБ', sums[0] && formatMoney.format(sums[0]) + ' ГБ'].filter(Boolean).join(' + ')
+  }
+  const memory = total(ram)
+  if (memory) {
+    const ddr = ram[0].name.match(/DDR[345]/i)?.[0].toUpperCase()
+    rows.push({ label: 'ОЗУ', value: ddr ? memory + ' ' + ddr : memory })
+  }
+  const space = total(drives)
+  if (space) {
+    const kind = drives.every(p => /SSD/i.test(p.name)) ? 'SSD' : drives.every(p => /HDD/i.test(p.name)) ? 'HDD' : 'НАКОПИТЕЛИ'
+    rows.push({label: kind, value: space + (drives.every(p => /NVMe/i.test(p.name)) ? ' NVMe' : '')})
+  }
+  const watts = psu?.name.match(/(\d{3,4})\s*(?:W|Вт)(?![a-zа-я])/i)?.[1]
+  if (watts) rows.push({label: 'БЛОК ПИТАНИЯ', value: watts + ' Вт'})
+  const gpu = parts.find(p => p.category === 'Видеокарты' || p.name.startsWith('Видеокарта '))
+  const vram = gpu?.name.match(/(\d{1,2})\s*(?:GB|ГБ)(?![a-zа-я])/i)?.[1]
+  return { rows, vram }
+}
+
 export function measuredFps(calc:Calculation, resolution='1080p'):Benchmark|undefined {
   if(calc.purpose!=='gaming')return
   const cards=calc.parts.filter(p=>p.category==='Видеокарты'||p.name.startsWith('Видеокарта '))
@@ -67,7 +105,7 @@ function completeBenchmark({ game, fps, settings, source }: Benchmark) {
     && Number(fps.replace(',', '.')) > 0 && settings.trim() && source.trim())
 }
 
-function Editor({ storageKey, brand, over }: { storageKey: string; brand: string; over: boolean }) {
+function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: string; brand: string; over: boolean }) {
   const [draft, setDraft] = useState(() => loadDraft(storageKey))
   const [orderNumber, setOrderNumber] = useState(() => draft.orderId?.toString() ?? '')
   const [selected, setSelected] = useState(() => draft.orderId ? { id: draft.orderId, city: draft.city } : null)
@@ -114,18 +152,33 @@ function Editor({ storageKey, brand, over }: { storageKey: string; brand: string
   const gpu = calc?.parts.find(part => part.category === 'Видеокарты' || part.name.startsWith('Видеокарта '))
   const cpuLabel = cpu ? hardwareLabel(cpu, 'cpu') : ''
   const gpuLabel = gpu ? hardwareLabel(gpu, 'gpu') : ''
-  const hasCalculation = Boolean(calc)
+  const price = calc?.loan_price ? formatMoney.format(Number(calc.loan_price)) + ' ₸' : ''
   const { title, photo, theme } = draft
+  const test = useMemo(() => {
+    if (!calc) return
+    for (const resolution of cs2.resolutions) {
+      const ref = measuredFps(calc, resolution)
+      if (ref && draft.benchmarks.some(row => row.game === ref.game && row.settings === ref.settings
+        && row.fps === ref.fps && row.source === ref.source)) {
+        return { fps: ref.fps, resolution, cpu: cs2.testCpu, source: cs2.source, preset: cs2.preset }
+      }
+    }
+  }, [calc, draft.benchmarks])
+  const details = useMemo(() => coverDetails(calc?.parts ?? []), [calc])
+  const coverOptions = useMemo(() => ({
+    title, brand, logo, details, hardware: [cpuLabel, gpuLabel], photo, theme, price, city: calc?.city,
+    cutout: draft.cutout, benchmark: draft.showTest ? test : undefined,
+  }), [title, brand, logo, details, cpuLabel, gpuLabel, photo, theme, price, calc?.city, draft.cutout, draft.showTest, test])
   useEffect(() => {
-    if (!hasCalculation || !title.trim()) return
-    let active = true
     setCover('')
     setCoverError('')
-    renderPostCover({ title, brand, hardware: [cpuLabel, gpuLabel].filter(Boolean), photo, theme })
+    if (!calc || !coverOptions.title.trim()) return
+    let active = true
+    renderPostCover(coverOptions)
       .then(image => { if (active) setCover(image) })
       .catch(() => { if (active) setCoverError('Не удалось подготовить обложку.') })
     return () => { active = false }
-  }, [hasCalculation, title, brand, cpuLabel, gpuLabel, photo, theme])
+  }, [calc, coverOptions])
 
   function selectCalculation(id: number, city = '') {
     setSelected({ id, city })
@@ -168,7 +221,6 @@ function Editor({ storageKey, brand, over }: { storageKey: string; brand: string
   }
 
   const benchmarks = draft.benchmarks.filter(completeBenchmark)
-  const price = calc?.club_price ? formatMoney.format(Number(calc.club_price)) + ' ₸' : ''
   const appUrl = over ? overAppUrl : ''
   const chosenParts = draft.shortParts ? [cpu, gpu].filter((part): part is Part => Boolean(part)) : calc?.parts
   const captionParts = chosenParts?.length ? chosenParts : calc?.parts.slice(0, 3)
@@ -176,7 +228,7 @@ function Editor({ storageKey, brand, over }: { storageKey: string; brand: string
     title.trim(),
     draft.intro.trim(),
     captionParts?.map(p => `• ${p.name}${p.quantity > 1 ? ` × ${p.quantity}` : ''}`).join('\n'),
-    price ? `Клубная цена в г. ${calc.city} — ${price}` : '',
+    price ? `Цена в рассрочку в г. ${calc.city} — ${price}` : '',
     benchmarks.length ? ['FPS в играх', ...benchmarks.map(row =>
       `• ${row.game.trim()} — ${row.fps.trim()} FPS · ${row.settings.trim()} · ${row.source.trim()}`)].join('\n') : '',
   ].filter(Boolean).join('\n\n') : ''
@@ -225,8 +277,8 @@ function Editor({ storageKey, brand, over }: { storageKey: string; brand: string
               <button className="catalog-button" type="button" disabled={loading} onClick={() => selectCalculation(calc.id, calc.city)}>Проверить снова</button>
             </div>
             {!loading && !calculationError && <p className="telegram-post-stock">
-              {price ? <strong>{price} · клубная цена</strong>
-                : calc.available ? 'Комплектующие доступны, клубная цена есть не у всех позиций.'
+              {price ? <strong>{price} · цена в рассрочку</strong>
+                : calc.available ? 'Комплектующие доступны, цена в рассрочку есть не у всех позиций.'
                   : 'По текущему каталогу полный комплект для этого города недоступен.'}
               <br /><small>Проверено {new Date(calc.checked_at).toLocaleString('ru-RU')}</small>
             </p>}
@@ -243,10 +295,15 @@ function Editor({ storageKey, brand, over }: { storageKey: string; brand: string
             <label>Фото собранного ПК<input type="file" accept="image/jpeg,image/png,image/webp" disabled={loading || photoLoading}
               onChange={e => { void addPhoto(e.target.files?.[0]); e.target.value = '' }} /></label>
             {photoLoading && <p role="status" className="catalog-muted">Готовим фото…</p>}
+            {photo ? <label className="telegram-post-toggle"><input type="checkbox" checked={draft.cutout !== false}
+              onChange={e => update({ cutout: e.target.checked })} />Убрать белый фон</label>
+              : <p className="catalog-muted">Без фотографии на обложке будет иллюстрация ПК.</p>}
             {photo && <button type="button" className="catalog-button" disabled={photoLoading} onClick={() => update({ photo: '' })}>Убрать фото</button>}
           </section>
           {gpu && <section className="telegram-post-section">
             <h2>FPS в играх</h2>
+            {test && <label className="telegram-post-toggle"><input type="checkbox" checked={Boolean(draft.showTest)}
+              onChange={e => update({ showTest: e.target.checked })} />На обложку — тест видеокарты с {test.cpu}</label>}
             {calc&&measuredFps(calc)&&<>
               <p className="catalog-muted">Counter-Strike 2 · тест видеокарты с {cs2.testCpu}. FPS этой сборки отдельно не измерялся.</p>
               <div className="telegram-post-actions">{cs2.resolutions.map(res=><button type="button" key={res} className="catalog-button" onClick={()=>{
@@ -287,9 +344,9 @@ function Editor({ storageKey, brand, over }: { storageKey: string; brand: string
           </div>
         </> : <p className="catalog-muted">{loading ? 'Загружаем расчёт…' : 'Загрузите готовый расчёт и укажите заголовок.'}</p>}
         {over && <TelegramPostPublisher preview={cover}
-          post={currentCaption && calc?.available && calc.club_price
-            ? { order_id: calc.id, city: calc.city, club_price: calc.club_price, caption: postCaption } : null}
-          renderPhoto={() => renderPostCover({ title, brand, hardware: [cpuLabel, gpuLabel].filter(Boolean), photo, theme, format: 'jpeg' })} />}
+          post={currentCaption && calc?.available && calc.loan_price
+            ? { order_id: calc.id, city: calc.city, loan_price: calc.loan_price, caption: postCaption } : null}
+          renderPhoto={() => renderPostCover({ ...coverOptions, format: 'jpeg' })} />}
       </aside>
     </div>
   </section>
@@ -300,5 +357,5 @@ export function TelegramPostsPage() {
   const org = context?.organization
   const over = org?.id === 1
   const key = `telegram-posts:draft:v1:${org?.id ?? ''}:${context?.username ?? ''}`
-  return <Editor key={key} storageKey={key} brand={org?.short_name?.trim() || (over ? 'OVER' : org?.name ?? '')} over={over} />
+  return <Editor key={key} storageKey={key} logo={org?.logo_url?.startsWith('/api/') ? (import.meta.env.VITE_API_URL ?? '') + org.logo_url : undefined} brand={org?.short_name?.trim() || (over ? 'OVER' : org?.name ?? '')} over={over} />
 }
