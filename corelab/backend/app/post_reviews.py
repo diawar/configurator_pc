@@ -1,0 +1,343 @@
+"""Single-owner Telegram approval for daily OVER posts. No client messages or contacts."""
+import hashlib
+import json
+import secrets
+import time
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+
+from fastapi import Depends, HTTPException, Response
+from pydantic import BaseModel, Field
+from sqlalchemy import select, or_
+
+from .db import get_db, SessionLocal
+from .models import BuildOrder, Organization, PostReviewSettings as Settings, ScheduledPost, User
+from .mini_integration import telegram_call
+from .mini_views import no_cache
+from .order_views import TRACKING_STATUS
+from .post_art import cover, advantages, specs, money, TITLES
+from .telegram_publishing import publishing_token, send_photo, APP_BUTTON, PUBLISHER
+
+KZ = timezone(timedelta(hours=5))
+DAY = 86400
+DEFAULTS = [450000, 200000, 650000, 850000, 1000000, 2000000, 0]
+TYPES = ["gaming", "office", "gaming", "creative", "gaming", "gaming", "any"]
+
+
+class Plan(BaseModel):
+    enabled: bool = False
+    city: str = Field(default="Павлодар", pattern="^(Астана|Алматы|Павлодар)$")
+    at: str = Field(default="19:00", pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")
+    budgets: list[int] = Field(default_factory=lambda: DEFAULTS.copy(), min_length=7, max_length=7)
+    types: list[str] = Field(default_factory=lambda: TYPES.copy(), min_length=7, max_length=7)
+
+
+def digest(value):
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def locked(db):
+    return db.scalar(select(Settings).where(Settings.organization_id == 1).with_for_update())
+
+
+def owner_valid(db, cfg):
+    user = db.get(User, cfg.owner_id)
+    return bool(user and user.is_active and user.role in ("chief_admin", "platform_admin")
+                and (user.organization_id == 1 or user.role == "platform_admin"))
+
+
+def invalidate(db):
+    for row in db.scalars(select(ScheduledPost).where(
+            ScheduledPost.organization_id == 1, ScheduledPost.state.in_(["review", "pending"]),
+            ScheduledPost.draft["review"].astext.is_not(None)).with_for_update()):
+        row.state, row.result = "blocked", "Настройки согласования изменились."
+        row.photo = row.slide = None
+
+
+def routes(router, admin, csrf):
+    def check(user):
+        if user.organization_id != 1:
+            raise HTTPException(404)
+
+    @router.get("/automation")
+    def status(response: Response, user=Depends(admin), db=Depends(get_db)):
+        check(user)
+        no_cache(response)
+        cfg = db.get(Settings, 1)
+        mine = not cfg or cfg.owner_id == user.id
+        data = cfg.config if cfg else {}
+        return {"mine": mine, "linked": bool(cfg and cfg.chat_id and mine),
+                "plan": data.get("plan", Plan().model_dump()), "notice": data.get("notice", "")}
+
+    @router.post("/automation/link", dependencies=[Depends(csrf)])
+    def link(response: Response, user=Depends(admin), db=Depends(get_db)):
+        check(user)
+        no_cache(response)
+        if not publishing_token(db.get(Organization, 1)):
+            raise HTTPException(409, "Сначала подключите бота публикаций.")
+        cfg = locked(db)
+        now = int(time.time())
+        if cfg and (cfg.chat_id or (cfg.owner_id != user.id and cfg.config.get("expires", 0) > now)):
+            raise HTTPException(409, "Согласование уже закреплено за администратором.")
+        if not cfg:
+            cfg = Settings(organization_id=1, owner_id=user.id)
+            db.add(cfg)
+        code = secrets.token_urlsafe(24)
+        cfg.owner_id = user.id
+        cfg.config = {"code": digest(code), "expires": now + 600}
+        db.commit()
+        return {"url": f"https://t.me/{PUBLISHER}?start={code}"}
+
+    @router.put("/automation", dependencies=[Depends(csrf)])
+    def save(body: Plan, user=Depends(admin), db=Depends(get_db)):
+        check(user)
+        cfg = locked(db)
+        if not cfg or cfg.owner_id != user.id or not cfg.chat_id:
+            raise HTTPException(403, "Привяжите свой Telegram.")
+        if any(v not in (*TITLES, "any", "off") for v in body.types) or any(
+                not 0 <= v <= 100_000_000 for v in body.budgets):
+            raise HTTPException(422, "Проверьте дни и бюджеты.")
+        plan = body.model_dump()
+        if cfg.config.get("plan") != plan:
+            invalidate(db)
+            cfg.config = {**cfg.config, "plan": plan, "notice": "Настройки сохранены.", "request": False}
+        db.commit()
+        return {"ok": True}
+
+    @router.delete("/automation", dependencies=[Depends(csrf)])
+    def unlink(user=Depends(admin), db=Depends(get_db)):
+        check(user)
+        cfg = locked(db)
+        if not cfg or cfg.owner_id != user.id:
+            raise HTTPException(403)
+        invalidate(db)
+        db.delete(cfg)
+        db.commit()
+        return {"ok": True}
+
+    @router.post("/automation/prepare", dependencies=[Depends(csrf)])
+    def prepare(user=Depends(admin), db=Depends(get_db)):
+        check(user)
+        cfg = locked(db)
+        if not cfg or cfg.owner_id != user.id or not cfg.chat_id or not cfg.config.get("plan", {}).get("enabled"):
+            raise HTTPException(409, "Сначала включите расписание.")
+        cfg.config = {**cfg.config, "request": True, "notice": "Проверяем ближайший пост."}
+        db.commit()
+        return {"ok": True}
+
+
+def slot(plan, now):
+    current = datetime.fromtimestamp(now, KZ)
+    hour, minute = map(int, plan.at.split(":"))
+    target = current.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    for i in range(8):
+        day = target + timedelta(days=i)
+        if day.timestamp() > now and plan.types[day.weekday()] != "off":
+            return int(day.timestamp()), day.weekday()
+    return None
+
+
+def signature(calc):
+    data = specs(calc)
+    identity = [data["cpu"], data["gpu"]] if data["cpu"] or data["gpu"] else sorted(p["sku"] for p in calc["parts"])
+    return digest(json.dumps(identity, sort_keys=True))
+
+
+def choose(db, plan, weekday, now):
+    from .telegram_posts import current_calculation, READY_TRACKING
+    used = set(db.scalars(select(ScheduledPost.draft["rig"].astext).where(
+        ScheduledPost.organization_id == 1, ScheduledPost.due_at >= now - 14 * DAY,
+        ScheduledPost.state.in_(["pending", "published", "review", "sending", "rejected"]))))
+    purpose, budget = plan.types[weekday], plan.budgets[weekday]
+    query = select(BuildOrder.id).where(
+        BuildOrder.organization_id == 1, BuildOrder.status != "cancelled",
+        or_(TRACKING_STATUS.in_(READY_TRACKING), TRACKING_STATUS.is_(None)),
+        BuildOrder.snapshot["parts"][0].is_not(None))
+    if purpose != "any":
+        from .telegram_posts import PURPOSES
+        query = query.where(BuildOrder.snapshot["purpose"].astext.in_([k for k,v in PURPOSES.items() if v == purpose]))
+    options = []
+    for oid in db.scalars(query.order_by(BuildOrder.id.desc()).limit(40)):
+        try:
+            calc = current_calculation(db, 1, oid, plan.city)
+        except HTTPException as exc:
+            if exc.status_code in (404, 422):
+                continue
+            raise
+        if not calc["available"] or not calc["loan_price"] or signature(calc) in used:
+            continue
+        data = specs(calc)
+        if not data["cpu"] or (calc["purpose"] == "gaming" and not data["gpu"]):
+            continue
+        amount = Decimal(calc["loan_price"])
+        if amount > 0 and (not budget or amount <= budget):
+            options.append(calc)
+        if len(options) >= 8:
+            break
+    if options:
+        return (max if budget else min)(options, key=lambda c: Decimal(c["loan_price"]))
+
+
+def create_review(db, cfg, calc, due):
+    photo, slide = cover(calc), advantages(calc)
+    title = TITLES.get(calc["purpose"], "Готовый ПК")
+    description = "\n".join("• " + p["name"] + (f' × {p["quantity"]}' if p["quantity"] > 1 else "")
+                            for p in calc["parts"])
+    suffix = f'\n\nЦена в рассрочку · {calc["city"]} — {money(calc["loan_price"])}'
+    caption = title + "\n\n" + description + suffix
+    if len(caption.encode("utf-16-le")) > 2048:
+        data = specs(calc)
+        caption = title + "\n\n" + " · ".join(filter(None, [data["cpu"], data["gpu"]]))[:300] + suffix
+    review = secrets.token_hex(12)
+    draft = {"review": review, "owner": cfg.owner_id, "rig": signature(calc), "order_id": calc["id"],
+             "city": calc["city"], "caption": caption, "loan_price": calc["loan_price"],
+             "composition": digest(json.dumps(calc["parts"], sort_keys=True))}
+    row = ScheduledPost(organization_id=1, order_id=calc["id"], content_hash=hashlib.sha256(
+        review.encode() + caption.encode() + photo + (slide or b"")).hexdigest(), due_at=due, state="review",
+        draft=draft, photo=photo, slide=slide)
+    db.add(row)
+    return row
+
+
+def private_sender(message):
+    chat = message.get("chat", {})
+    uid = message.get("from", {}).get("id")
+    return uid if chat.get("type") == "private" and type(uid) is int and uid > 0 and chat.get("id") == uid else None
+
+
+def decision(db, cfg, query, now):
+    from .telegram_posts import verify_draft
+    msg = query.get("message", {})
+    if not cfg.chat_id or cfg.chat_id != private_sender({**msg, "from": query.get("from", {})}):
+        return "Нет доступа."
+    action, _, code = query.get("data", "").partition(":")
+    if action not in ("yes", "no") or len(code) != 24:
+        return "Недействительная кнопка."
+    row = db.scalar(select(ScheduledPost).where(
+        ScheduledPost.organization_id == 1, ScheduledPost.draft["review"].astext == code,
+        ScheduledPost.state == "review").with_for_update())
+    if (not row or row.draft["owner"] != cfg.owner_id or not cfg.config.get("plan", {}).get("enabled")
+            or not msg.get("message_id") or row.draft.get("message") != msg["message_id"]):
+        return "Запрос закрыт."
+    if action == "no":
+        row.state, result = "rejected", "Отклонено. В канал не отправлено."
+    elif now >= row.due_at:
+        row.state, result = "expired", "Время согласования истекло."
+    else:
+        try:
+            verify_draft(db, 1, row.draft)
+            row.state = "pending"
+            row.draft = {**row.draft, "approved": now}
+            result = "Одобрено на " + datetime.fromtimestamp(row.due_at, KZ).strftime("%d.%m в %H:%M") + " по Астане."
+        except HTTPException:
+            row.state, result = "blocked", "Сборка изменилась или недоступна. Подготовьте новую."
+    if row.state != "pending":
+        row.photo = row.slide = None
+    row.result = result
+    cfg.config = {**cfg.config, "notice": result}
+    return result
+
+
+def review_tick(session_factory=SessionLocal):
+    with session_factory() as db:
+        db.info["organization_id"] = 1
+        cfg = db.scalar(select(Settings).where(Settings.organization_id == 1).with_for_update(skip_locked=True))
+        now = int(time.time())
+        if not cfg or not owner_valid(db, cfg):
+            return
+        if not cfg.chat_id and cfg.config.get("expires", 0) <= now:
+            return
+        org = db.get(Organization, 1)
+        token = publishing_token(org)
+        if not org.is_active or not token:
+            return
+        updates = telegram_call(token, "getUpdates", {"timeout": 0, "limit": 20,
+            "allowed_updates": ["message", "callback_query"], "offset": cfg.config.get("offset", 0)})
+        for update in updates:
+            cfg.config = {**cfg.config, "offset": update["update_id"] + 1}
+            message = update.get("message", {})
+            sender = private_sender(message)
+            command, _, code = message.get("text", "").partition(" ")
+            if (not cfg.chat_id and sender and command == "/start" and cfg.config.get("expires", 0) > now
+                    and secrets.compare_digest(digest(code), cfg.config.get("code", ""))):
+                cfg.chat_id = sender
+                cfg.config = {"offset": cfg.config["offset"], "notice": "Telegram подключён."}
+                db.commit()
+                telegram_call(token, "sendMessage", {"chat_id": sender, "text": "Telegram подключён. Включите расписание в админке OVER."})
+                return
+            query = update.get("callback_query")
+            if query:
+                result = decision(db, cfg, query, now)
+                db.commit()
+                telegram_call(token, "answerCallbackQuery", {"callback_query_id": query["id"], "text": result, "show_alert": True})
+                if result not in ("Нет доступа.", "Запрос закрыт.", "Недействительная кнопка."):
+                    telegram_call(token, "editMessageText", {"chat_id": cfg.chat_id,
+                        "message_id": query["message"]["message_id"], "text": result})
+                return
+        plan = Plan.model_validate(cfg.config.get("plan", {}))
+        if not cfg.chat_id or not plan.enabled:
+            db.commit()
+            return
+        expired = db.scalar(select(ScheduledPost).where(ScheduledPost.organization_id == 1,
+            ScheduledPost.state == "review", ScheduledPost.due_at <= now).with_for_update(skip_locked=True))
+        if expired:
+            expired.state, expired.result = "expired", "Нет подтверждения к назначенному времени."
+            expired.slide = expired.photo = None
+            cfg.config = {**cfg.config, "notice": expired.result}
+        target = slot(plan, now)
+        requested = cfg.config.get("request")
+        if not target:
+            if requested:
+                cfg.config = {**cfg.config, "request": False, "notice": "Выберите хотя бы один день."}
+            db.commit()
+            return
+        if not requested and target[0] - now > 7200:
+            db.commit()
+            return
+        due, weekday = target
+        if not requested and cfg.config.get("last") == due:
+            db.commit()
+            return
+        if db.scalar(select(ScheduledPost.id).where(
+                ScheduledPost.organization_id == 1, ScheduledPost.due_at == due,
+                ScheduledPost.state.in_(["pending", "review", "published", "sending"])).limit(1)):
+            cfg.config = {**cfg.config, "request": False, "last": due, "notice": "На это время уже есть пост."}
+            db.commit()
+            return
+        chat = cfg.chat_id
+        calc = choose(db, plan, weekday, now)
+        if not calc:
+            notice = "Нет подходящей сборки в наличии. Пост не создан."
+            cfg.config = {**cfg.config, "request": False, "notice": notice, "last": due}
+            db.commit()
+            telegram_call(token, "sendMessage", {"chat_id": chat, "text": notice})
+            return
+        row = create_review(db, cfg, calc, due)
+        cfg.config = {**cfg.config, "request": False, "last": due, "notice": "Отправка на согласование."}
+        db.flush()
+        row_id, code = row.id, row.draft["review"]
+        caption, photo, slide = row.draft["caption"], row.photo, row.slide
+        db.commit()
+        try:
+            send_photo(token, caption, photo, chat=chat, slide=slide)
+            date = datetime.fromtimestamp(due, KZ).strftime("%d.%m в %H:%M")
+            reply = telegram_call(token, "sendMessage", {"chat_id": chat,
+                "text": f"Опубликовать в @over_shop_kz {date} по Астане? Без подтверждения пост не выйдет.",
+                "reply_markup": {"inline_keyboard": [[APP_BUTTON], [{"text": "Одобрить", "callback_data": "yes:" + code},
+                    {"text": "Отклонить", "callback_data": "no:" + code}]]}})
+            message_id = reply["message_id"]
+        except HTTPException:
+            message_id = None
+        db.expire_all()
+        cfg = locked(db)
+        row = db.get(ScheduledPost, row_id, with_for_update=True)
+        if cfg and row and row.state == "review":
+            if message_id:
+                row.draft = {**row.draft, "message": message_id}
+                notice = "Ждём решения в Telegram."
+            else:
+                notice = "Не удалось отправить предпросмотр. Подготовьте пост повторно."
+                row.state, row.result = "blocked", notice
+                row.slide = row.photo = None
+            cfg.config = {**cfg.config, "notice": notice}
+            db.commit()

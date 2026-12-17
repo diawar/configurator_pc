@@ -260,6 +260,14 @@ function spec(c:Ctx,kind:string,model:string,y:number,accent:string){
 
 function footer(c:Ctx,opts:Cover,accent:string){
   const {price,benchmark}=opts
+  if(!benchmark){
+    text(c,price?'Цена в рассрочку':'Сборка',54,974,42,410,'#f4f5fa',600)
+    c.save()
+    c.textAlign='right'
+    text(c,price?.replace(/\s/g,' ')||'На заказ',1026,993,104,535,accent,900)
+    c.restore()
+    return
+  }
   text(c,price?'Цена в рассрочку':'Сборка',54,913,36,480,'#f4f5fa',600)
   text(c,price?.replace(/\s/g,' ')||'На заказ',49,1020,108,490,accent,900)
   if(benchmark){
@@ -267,22 +275,99 @@ function footer(c:Ctx,opts:Cover,accent:string){
     text(c,benchmark.fps+' FPS',599,968,66,425,'#ffffff',900)
     text(c,'Тест GPU · '+benchmark.cpu,601,1005,24,423,'#d0d3db',500)
     text(c,benchmark.source+' · '+benchmark.preset,601,1036,23,423,'#b9bfca',500)
+  }
+}
+
+// A product-led layout for builds with a dedicated GPU and a supplied photo.
+async function productPoster(c:Ctx,opts:Cover){
+  const {accent,base}=themes[opts.theme]
+  const [cpu,gpu]=opts.hardware
+  const {canvas:src,isolated}=await productPhoto(opts.photo,opts.cutout!==false)
+  const ink='#13151a'
+  const white='#faf9f5'
+  const paper=opts.theme==='blue'?'#e7f2fa':opts.theme==='graphite'?'#d7d9dd':'#f1ede6'
+  c.fillStyle=paper
+  c.fillRect(0,0,1080,1080)
+  c.save()
+  c.fillStyle='#17191e24'
+  for(let x=12;x<530;x+=19)for(let y=144;y<1030;y+=19)c.fillRect(x,y,2,2)
+  const disc=c.createLinearGradient(0,200,410,866)
+  disc.addColorStop(0,accent)
+  disc.addColorStop(1,opts.theme==='blue'?'#197edb':'#f0450b')
+  c.fillStyle=disc
+  c.beginPath();c.arc(192,502,362,0,Math.PI*2);c.fill()
+  c.strokeStyle='#19191940';c.lineWidth=2
+  c.beginPath();c.arc(192,502,380,0,Math.PI*2);c.stroke()
+  c.restore()
+
+  const icon=opts.logo?await imageElement(opts.logo).catch(()=>null):null
+  if(icon)c.drawImage(icon,41,31,63,63)
+  text(c,opts.brand,icon?114:42,86,62,280,ink,900,true)
+  if(opts.city)text(c,opts.city,425,80,35,237,ink,600)
+  c.fillStyle=ink;c.fillRect(42,117,996,3)
+  c.fillStyle=base
+  c.beginPath();c.roundRect(503,151,548,895,38);c.fill()
+  const scale=Math.min((opts.benchmark?493:510)/src.width,(opts.benchmark?689:824)/src.height)
+  const w=src.width*scale,h=src.height*scale,x=272-w/2,y=(opts.benchmark?526:592)-h/2
+  c.save()
+  if(isolated){
+    glow(c,273,y+h-6,w*.62,54,'#000000a8')
+    c.shadowBlur=32;c.shadowOffsetY=18;c.shadowColor='#10101270'
   }else{
-    c.fillStyle=accent
-    c.beginPath();c.roundRect(607,900,418,109,55);c.fill()
-    text(c,'Подобрать ПК',648,968,40,275,'#0b0d12',700)
-    c.strokeStyle='#0b0d12';c.lineWidth=5
-    c.stroke(new Path2D('M945 971l34 -34 M947 937h32v32'))
+    c.beginPath();c.roundRect(x,y,w,h,24);c.clip()
+  }
+  c.drawImage(src,x,y,w,h)
+  c.restore()
+
+  c.textAlign='right'
+  text(c,opts.title.toUpperCase(),1036,82,41,347,ink,800)
+  c.textAlign='left'
+  const family=gpu.match(/^(?:GeForce|Radeon|Intel)\s+/i)?.[0]??''
+  text(c,(family.trim()||'Видеокарта').toUpperCase(),571,234,34,241,accent,800)
+  if(opts.details?.vram){
+    c.strokeStyle=accent;c.lineWidth=2
+    c.beginPath();c.roundRect(853,190,144,58,29);c.stroke()
+    c.textAlign='center'
+    text(c,opts.details.vram+' ГБ',925,231,32,121,accent)
+    c.textAlign='left'
+  }
+  text(c,gpu.slice(family.length),563,345,104,440,white,900)
+  const list=[...(cpu?[{label:'ПРОЦЕССОР',value:cpu}]:[]),...(opts.details?.rows??[])]
+  const spacing=405/Math.max(3,list.length)
+  list.forEach(({label,value},i)=>{
+    const y=380+i*spacing
+    c.fillStyle='#ffffff29';c.fillRect(569,y,426,2)
+    glyph(c,label,599,y+spacing/2,accent)
+    text(c,label,661,y+36,23,330,'#bdc3ce',600)
+    text(c,value,659,y+82,43,339,white,700)
+  })
+  c.fillStyle=accent
+  c.beginPath();c.roundRect(527,803,500,218,25);c.fill()
+  text(c,opts.price?'Цена в рассрочку':'Сборка',562,874,36,428,ink,600)
+  text(c,opts.price?.replace(/\s/g,' ')||'На заказ',556,980,94,435,ink,900)
+  const test=opts.benchmark
+  if(test){
+    c.fillStyle=paper;c.fillRect(0,917,488,163)
+    text(c,'CS2 · '+test.resolution+'  /  '+test.fps+' FPS',40,964,39,433,ink,900)
+    text(c,'Тест видеокарты с '+test.cpu,40,1004,25,427,ink,600)
+    text(c,test.source+' · '+test.preset,40,1040,24,427,ink,500)
   }
 }
 
 export async function renderPostCover(opts:Cover){
-  const {title,brand,hardware,photo,theme,city,logo,format='png'}=opts
+  const {format='png'}=opts
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=1080
   const c=canvas.getContext('2d')
   if(!c)throw new Error('Ваш браузер не поддерживает подготовку обложки.')
   c.imageSmoothingQuality='high'
+  if(opts.photo && opts.hardware[1])await productPoster(c,opts)
+  else await classicPoster(c,opts)
+  return encodePost(c.canvas,format)
+}
+
+async function classicPoster(c:Ctx,opts:Cover){
+  const {title,brand,hardware,photo,theme,city,logo}=opts
   const {accent}=themes[theme]
   const rows = opts.details?.rows ?? []
   const compact = rows.length > 0
@@ -332,6 +417,9 @@ export async function renderPostCover(opts:Cover){
     })
   }
   footer(c,opts,accent)
+}
+
+function encodePost(canvas:HTMLCanvasElement,format:'png'|'jpeg'){
   if(format==='png')return canvas.toDataURL('image/png')
   for(const q of [.94,.88,.8,.72,.62]){
     const url=canvas.toDataURL('image/jpeg',q)

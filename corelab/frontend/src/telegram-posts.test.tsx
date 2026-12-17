@@ -149,7 +149,7 @@ describe('Telegram post editor', () => {
         if (url.includes('/integration?')) return { status: 'ready', channel: '@over_shop_kz' }
         if (url.endsWith('/calculations')) return { items: [] }
         if (url.endsWith('/publish')) return { message_id: 17, url: 'https://t.me/over_shop_kz/17' }
-        return calculation
+        return { ...calculation, slide: 'AA==', slide_hash: 'a'.repeat(64) }
       },
     }))
     vi.stubGlobal('fetch', request)
@@ -158,6 +158,8 @@ describe('Telegram post editor', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Загрузить' }))
     const publish = screen.getByRole('button', { name: 'Опубликовать в ТГ' })
     await waitFor(() => expect(publish).toBeEnabled())
+    expect(screen.getByAltText('Преимущества сборки')).toBeVisible()
+    expect(screen.getByRole('link', {name: 'Подобрать ПК'})).toHaveAttribute('href', 'https://t.me/over_pc_configurator_bot?startapp')
     fireEvent.click(publish)
     expect(screen.getByText('Отправить пост в публичный канал @over_shop_kz?')).toBeInTheDocument()
     expect(request.mock.calls.some(([url]) => url.endsWith('/publish'))).toBe(false)
@@ -168,6 +170,7 @@ describe('Telegram post editor', () => {
     expect(sent).toHaveLength(1)
     expect(JSON.parse(String(sent[0][1].body))).toMatchObject({
       order_id: 8, city: 'Павлодар', loan_price: '430900', photo: 'AA==',
+      slide_hash: 'a'.repeat(64), caption: expect.not.stringContaining('https://t.me/over_pc_configurator_bot'),
     })
   })
 })

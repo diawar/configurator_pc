@@ -21,7 +21,8 @@ from .models import TelegramChannelPublication
 
 CHANNEL = "@over_shop_kz"
 PUBLISHER = "over_pc_posts_bot"
-MINI_APP_URL = "https://t.me/over_pc_configurator_bot"
+MINI_APP_URL = "https://t.me/over_pc_configurator_bot?startapp"
+APP_BUTTON = {"text": "Подобрать ПК", "url": MINI_APP_URL}
 TOKEN_PURPOSE = "telegram-channel-publishing-v1:over_shop_kz"
 MAX_PHOTO = 690_000
 MAX_ENCODED_PHOTO = (MAX_PHOTO + 2) // 3 * 4
@@ -37,6 +38,7 @@ class PostInput(BaseModel):
     order_id: int = Field(ge=1, le=2147483647, strict=True)
     city: str = Field(min_length=1, max_length=120)
     loan_price: str = Field(pattern=r"^[0-9]{1,16}(?:\.[0-9]{1,2})?$")
+    slide_hash: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
     caption: str = Field(min_length=1, max_length=1024)
     photo: str = Field(min_length=4, max_length=MAX_ENCODED_PHOTO)
 
@@ -100,29 +102,59 @@ def can_publish(token, bot_id):
             and member.get("can_post_messages") is True)
 
 
-def send_photo(token, caption, photo):
+def send_photo(token, caption, photo, *, chat=CHANNEL, slide=None, personal_test=False):
+    if personal_test and (type(chat) is not int or chat <= 0):
+        raise HTTPException(403, "Тест доступен только в личном чате.")
     boundary = uuid4().hex
-    keyboard = {"inline_keyboard": [[{"text": "Подобрать свой ПК", "url": MINI_APP_URL}]]}
-    fields = {"chat_id": CHANNEL, "caption": caption, "reply_markup": json.dumps(keyboard, ensure_ascii=False)}
+    keyboard = {"inline_keyboard": [[APP_BUTTON]]}
+    fields = {"chat_id": str(chat)}
+    files = {"photo": photo}
+    if slide:
+        fields["media"] = json.dumps([
+            {"type": "photo", "media": "attach://cover", "caption": caption},
+            {"type": "photo", "media": "attach://advantages"},
+        ], ensure_ascii=False)
+        files = {"cover": photo, "advantages": slide}
+    else:
+        fields["caption"] = caption
+        if chat == CHANNEL or personal_test:
+            fields["reply_markup"] = json.dumps(keyboard, ensure_ascii=False)
     body = b"".join(
         f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode()
         for key, value in fields.items()
     )
-    body += (
-        f'--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="over-pc.jpg"\r\n'
-        "Content-Type: image/jpeg\r\n\r\n"
-    ).encode() + photo + f"\r\n--{boundary}--\r\n".encode()
-    request = TelegramRequest(f"https://api.telegram.org/bot{token}/sendPhoto", data=body,
+    for key, image in files.items():
+        body += (f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"; filename="{key}.jpg"\r\n'
+                 "Content-Type: image/jpeg\r\n\r\n").encode() + image + b"\r\n"
+    body += f"--{boundary}--\r\n".encode()
+    method = "sendMediaGroup" if slide else "sendPhoto"
+    request = TelegramRequest(f"https://api.telegram.org/bot{token}/{method}", data=body,
                               headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
     result = telegram_response(request, timeout=18)
+    if slide:
+        result = result[0] if isinstance(result, list) and len(result) == 2 else None
     message_id = result.get("message_id") if isinstance(result, dict) else None
     if type(message_id) is not int or message_id <= 0:
         raise HTTPException(502, "Telegram не вернул номер публикации.")
+    if slide and (chat == CHANNEL or personal_test):
+        # sendMediaGroup has no reply_markup. Never retry an accepted album for a failed button.
+        try:
+            telegram_call(token, "sendMessage", {
+                "chat_id": chat, "text": "Соберите ПК под свои задачи и бюджет.",
+                "disable_notification": True, "reply_markup": keyboard,
+            })
+        except HTTPException:
+            if personal_test:
+                raise HTTPException(502, "Альбом доставлен, но кнопка не отправлена.") from None
+            import logging
+            logging.getLogger(__name__).warning("Telegram album %s published without Mini App button", message_id)
     return message_id
 
 
 def post_hash(post, photo):
     identity = json.dumps([post.order_id, post.city, post.caption], ensure_ascii=False).encode()
+    if post.slide_hash:
+        identity += post.slide_hash.encode()
     return hashlib.sha256(identity + b"\0" + photo).hexdigest()
 
 
@@ -132,7 +164,7 @@ def receipt_result(receipt):
     return {"message_id": receipt.message_id, "url": f"https://t.me/{CHANNEL[1:]}/{receipt.message_id}"}
 
 
-def deliver_post(db, organization_id, content_hash, token, caption, photo):
+def deliver_post(db, organization_id, content_hash, token, caption, photo, slide=None):
     key = (organization_id, content_hash)
     statement = insert(TelegramChannelPublication).values(organization_id=organization_id, content_hash=content_hash)
     claimed = db.scalar(statement.on_conflict_do_nothing().returning(TelegramChannelPublication.content_hash))
@@ -141,7 +173,7 @@ def deliver_post(db, organization_id, content_hash, token, caption, photo):
     if not claimed:
         return receipt_result(db.get(TelegramChannelPublication, key))
     try:
-        message_id = send_photo(token, caption, photo)
+        message_id = send_photo(token, caption, photo, slide=slide) if slide else send_photo(token, caption, photo)
     except HTTPException as error:
         if error.status_code in CONFIRMED_REJECTIONS:
             db.execute(delete(TelegramChannelPublication).where(

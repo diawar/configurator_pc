@@ -401,8 +401,17 @@ class BuildOrderTelegramDelivery(Base):
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
 
 
+class PostReviewSettings(Base):
+    __tablename__ = "post_review_settings"
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id", ondelete="CASCADE"), primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    chat_id: Mapped[int | None] = mapped_column(BigInteger)
+    config: Mapped[dict] = mapped_column(JSONB)
+
+
 class ScheduledPost(OrganizationOwned, Base):
     __tablename__ = "scheduled_posts"
+    slide: Mapped[bytes | None] = mapped_column(LargeBinary)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     order_id: Mapped[int] = mapped_column(ForeignKey("build_orders.id", ondelete="CASCADE"))
     content_hash: Mapped[str] = mapped_column(String(64), unique=True)

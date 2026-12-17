@@ -7,9 +7,9 @@ type Integration = {
   channel: string
   bot: string
 }
-type Post = { order_id: number; city: string; loan_price: string; caption: string }
-type Schedule={id:number;order_id:number;due_at:number;state:'pending'|'published'|'sending'|'blocked';result?:string}
-const scheduleLabels={pending:'Запланировано',sending:'Отправка не подтверждена',blocked:'Требует проверки',published:'Опубликовано'}
+type Post = { slide_hash?:string; order_id: number; city: string; loan_price: string; caption: string }
+type Schedule={id:number;order_id:number;due_at:number;state:'review'|'rejected'|'expired'|'pending'|'published'|'sending'|'blocked';result?:string}
+const scheduleLabels={review:"Ждёт подтверждения",rejected:"Отклонено",expired:"Время вышло",pending:'Запланировано',sending:'Отправка не подтверждена',blocked:'Требует проверки',published:'Опубликовано'}
 type Receipt = { message_id: number; url: string }
 
 const labels: Record<Integration['status'], string> = {
@@ -128,9 +128,29 @@ export function TelegramPostPublisher({ post, preview, renderPhoto }: {
     }
   }
 
+  async function sendTest() {
+    if (!post || !preview || inFlight.current) return
+    inFlight.current = true
+    setSending(true)
+    setConfirmation(undefined)
+    setPublishError('')
+    setNotice('')
+    try {
+      const photo = (await renderPhoto()).split(',')[1]
+      const result = await publisherRequest<{message_id:number}>('test', {method:'POST',payload:{...post,photo}})
+      setNotice('Тест отправлен в ваш личный Telegram · №' + result.message_id)
+    } catch (error) {
+      setPublishError((error as Error).message)
+    } finally {
+      inFlight.current = false
+      setSending(false)
+    }
+  }
   const tooLong = (post?.caption.length ?? 0) > 1024
   const showTokenForm = changingToken || integration?.status === 'not_configured'
   return <section className="telegram-post-section telegram-post-publisher">
+    <button className="catalog-button" type="button" disabled={!post || !preview || sending || tooLong}
+      onClick={()=>void sendTest()}>Тест в мой Telegram</button>
     <h2>Публикация в канале</h2>
     {checking ? <p role="status">Проверяем подключение…</p> : integration && <p>{labels[integration.status]}</p>}
     {integrationError && <p className="telegram-post-error" role="alert">{integrationError}</p>}
@@ -171,4 +191,68 @@ export function TelegramPostPublisher({ post, preview, renderPhoto }: {
         <AppIcon name="message-circle" /> {sending ? 'Отправляем…' : when?'Запланировать':'Опубликовать в ТГ'}
       </button>}
   </section>
+}
+
+type Plan = {enabled:boolean; at:string; city:string; types:string[]; budgets:number[]}
+type Automation = {mine:boolean; linked:boolean; plan:Plan; notice:string}
+const weekdays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
+const kinds={gaming:'Игровой',office:'Офисный',creative:'Творчество',any:'Любой',off:'Пропустить'}
+
+export function AutoPosts(){
+  const [status,setStatus]=useState<Automation>()
+  const [plan,setPlan]=useState<Plan>()
+  const [url,setUrl]=useState('')
+  const [busy,setBusy]=useState(false)
+  const [error,setError]=useState('')
+  async function run(action=''){
+    setBusy(true)
+    setError('')
+    try{
+      if(action==='link'){
+        const data=await publisherRequest<{url:string}>('automation/link',{method:'POST',payload:{}})
+        setUrl(data.url)
+      }else if(action){
+        await publisherRequest(action==='prepare'?'automation/prepare':'automation',{
+          method:action==='prepare'?'POST':action==='unlink'?'DELETE':'PUT',payload:action==='save'?plan:{},
+        })
+      }
+      const next=await publisherRequest<Automation>('automation')
+      setStatus(next)
+      setPlan(next.plan)
+      if(next.linked || action==='unlink')setUrl('')
+    }catch(e){setError((e as Error).message)}
+    finally{setBusy(false)}
+  }
+  return <details className="catalog-card telegram-automation" onToggle={e=>{if(e.currentTarget.open&&!status&&!busy)void run()}}>
+    <summary>Автопубликации с согласованием в Telegram</summary>
+    <p>За два часа до выхода бот предложит готовую сборку в пределах бюджета. Без вашего одобрения пост не выйдет.</p>
+    {error&&<p role="alert">{error}</p>}
+    {status&&!status.mine&&<p>Согласование закреплено за другим администратором.</p>}
+    {status?.mine&&!status.linked&&<>
+      <button type="button" disabled={busy} className="catalog-button" onClick={()=>void run('link')}>Привязать мой Telegram</button>
+      {url&&<p><a href={url} target="_blank" rel="noreferrer">Открыть @over_pc_posts_bot</a> и нажать «Старт». Ссылка личная, действует 10 минут. Затем обновите статус.</p>}
+    </>}
+    {status?.linked&&plan&&<fieldset disabled={busy} className="telegram-post-benchmark">
+      <legend>Мой Telegram подключён</legend>
+      <label className="telegram-post-toggle"><input type="checkbox" checked={plan.enabled}
+        onChange={e=>setPlan({...plan,enabled:e.target.checked})}/>Включить расписание</label>
+      <label>Город<select value={plan.city} onChange={e=>setPlan({...plan,city:e.target.value})}>
+        {['Алматы','Павлодар','Астана'].map(city=><option key={city}>{city}</option>)}</select></label>
+      <label>Время выхода по Астане<input type="time" value={plan.at} onChange={e=>setPlan({...plan,at:e.target.value})}/></label>
+      <p>Назначение и бюджет в ₸. Ноль — без лимита.</p>
+      {weekdays.map((day,i)=><div key={day} className="telegram-post-benchmark-pair">
+        <label>{day}<select value={plan.types[i]} onChange={e=>setPlan({...plan,types:plan.types.map((v,j)=>i===j?e.target.value:v)})}>
+          {Object.entries(kinds).map(([v,label])=><option value={v} key={v}>{label}</option>)}</select></label>
+        <label>До, ₸<input type="number" min="0" max="100000000" value={plan.budgets[i]}
+          onChange={e=>setPlan({...plan,budgets:plan.budgets.map((v,j)=>i===j?Number(e.target.value):v)})}/></label>
+      </div>)}
+      <small>Изменение расписания снимет подготовленные автопосты, включая одобренные.</small>
+      <button type="button" className="catalog-button telegram-post-primary" disabled={!plan.at} onClick={()=>void run('save')}>Сохранить расписание</button>
+      {status.plan.enabled&&<button type="button" className="catalog-button" disabled={JSON.stringify(plan)!==JSON.stringify(status.plan)}
+        onClick={()=>void run('prepare')}>Предложить ближайший пост сейчас</button>}
+      <button type="button" className="catalog-button" onClick={()=>{if(window.confirm('Отключить согласование и снять автопосты?'))void run('unlink')}}>Отвязать Telegram</button>
+    </fieldset>}
+    {status?.notice&&<p role="status">{status.notice}</p>}
+    <button type="button" disabled={busy} className="catalog-button" onClick={()=>void run()}>{busy?'Проверяем…':'Обновить статус'}</button>
+  </details>
 }

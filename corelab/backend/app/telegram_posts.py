@@ -1,4 +1,6 @@
 """Telegram drafts, current catalogue data, and confirmed channel publication."""
+from base64 import b64encode
+from . import post_reviews, post_art
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
@@ -114,6 +116,8 @@ def current_calculation(db, org_id, order_id, city):
 def telegram_posts_router(admin_user, verify_csrf):
     router = APIRouter(prefix="/api/v1/admin/telegram-posts")
 
+    post_reviews.routes(router, admin_user, verify_csrf)
+
     def publisher_org(db, user):
         if user.organization_id != 1:
             raise HTTPException(404, "Канал публикаций не настроен.")
@@ -166,7 +170,36 @@ def telegram_posts_router(admin_user, verify_csrf):
                     city: str | None = Query(None, max_length=120),
                     user=Depends(admin_user), db: Session = Depends(get_db)):
         no_cache(response)
-        return current_calculation(db, user.organization_id, order_id, city)
+        calc = current_calculation(db, user.organization_id, order_id, city)
+        slide = post_art.advantages(calc) if user.organization_id == 1 else None
+        if slide:
+            calc.update(slide=b64encode(slide).decode(), slide_hash=hashlib.sha256(slide).hexdigest())
+        return calc
+
+    @router.post("/test", dependencies=[Depends(verify_csrf)])
+    def personal_test(user=Depends(admin_user), body: PostInput = Depends(read_post), db: Session = Depends(get_db)):
+        from .manager_telegram import _available_bot, _subscriber_query, ManagerTelegramLink
+        from .order_telegram import organization_bot
+        from .telegram_publishing import send_photo
+
+        org = publisher_org(db, user)
+        alias = _available_bot(db, org.id)
+        link = db.scalar(_subscriber_query(org.id).where(
+            ManagerTelegramLink.user_id == user.id, ManagerTelegramLink.bot_username == alias))
+        if not alias or not link or not link.chat_id or link.chat_id <= 0:
+            raise HTTPException(409, "Подключите Telegram в заявках под этой учётной записью.")
+        bot = organization_bot(db, alias, org.id)
+        if not bot:
+            raise HTTPException(409, "Бот уведомлений недоступен.")
+        caption = "Тест · только для вас\n\n" + body.caption
+        if len(caption.encode("utf-16-le")) > 2048:
+            raise HTTPException(422, "Сократите подпись для тестовой отправки.")
+        latest = current_calculation(db, org.id, body.order_id, body.city)
+        slide = checked_slide(body, latest)
+        photo, chat = photo_bytes(body), link.chat_id
+        db.commit()
+        message_id = send_photo(bot["token"], caption, photo, chat=chat, slide=slide, personal_test=True)
+        return {"message_id": message_id}
 
     @router.post("/publish", dependencies=[Depends(verify_csrf)])
     def publish(response: Response, user=Depends(admin_user), body: PostInput = Depends(read_post),
@@ -183,12 +216,13 @@ def telegram_posts_router(admin_user, verify_csrf):
         token = publishing_token(org)
         if not token:
             raise HTTPException(409, "Подключите бота для публикаций.")
-        latest = calculation(response, body.order_id, body.city, user, db)
+        latest = current_calculation(db, org.id, body.order_id, body.city)
         if not latest["available"] or latest["loan_price"] is None:
             raise HTTPException(409, "Цена или наличие изменились. Проверьте расчёт перед публикацией.")
         if Decimal(body.loan_price) != Decimal(latest["loan_price"]):
             raise HTTPException(409, "Цена в рассрочку изменилась. Обновите расчёт и подтвердите новую сумму.")
-        return deliver_post(db, org.id, content_hash, token, body.caption, photo)
+        slide = checked_slide(body, latest)
+        return deliver_post(db, org.id, content_hash, token, body.caption, photo, slide)
 
     @router.get("/schedule")
     def scheduled(response: Response, user=Depends(admin_user), db: Session = Depends(get_db)):
@@ -226,7 +260,9 @@ def telegram_posts_router(admin_user, verify_csrf):
         if db.get(TelegramChannelPublication, (org.id, digest)):
             raise HTTPException(409, "Пост уже отправлялся. Проверьте канал.")
         data = body.model_dump(exclude={"photo"})
-        data["composition"] = verify_draft(db, org.id, data)
+        latest = current_calculation(db, org.id, body.order_id, body.city)
+        data["composition"] = verify_draft(db, org.id, data, latest)
+        slide = checked_slide(body, latest)
         row = db.scalar(select(ScheduledPost).where(ScheduledPost.content_hash == digest,
                         ScheduledPost.organization_id == org.id).with_for_update())
         if row and row.state != "blocked":
@@ -234,6 +270,7 @@ def telegram_posts_router(admin_user, verify_csrf):
         if not row:
             row = ScheduledPost(organization_id=org.id, order_id=body.order_id, content_hash=digest)
             db.add(row)
+        row.slide = slide
         row.due_at, row.photo, row.draft, row.state, row.result = due_at, photo, data, "pending", None
         try:
             db.commit()
@@ -245,8 +282,17 @@ def telegram_posts_router(admin_user, verify_csrf):
     return router
 
 
-def verify_draft(db, org_id, draft):
-    latest = current_calculation(db, org_id, draft["order_id"], draft["city"])
+def checked_slide(body, latest):
+    if not body.slide_hash:
+        return None
+    slide = post_art.advantages(latest)
+    if not slide or hashlib.sha256(slide).hexdigest() != body.slide_hash:
+        raise HTTPException(409, "Преимущества изменились. Обновите предпросмотр.")
+    return slide
+
+
+def verify_draft(db, org_id, draft, latest=None):
+    latest = latest or current_calculation(db, org_id, draft["order_id"], draft["city"])
     # Previously scheduled images still advertise the club price.
     key = "loan_price" if "loan_price" in draft else "club_price"
     if (not latest["available"] or latest[key] is None
@@ -270,15 +316,21 @@ def send_scheduled(session_factory=SessionLocal):
         try:
             if now - row.due_at > 900:
                 raise HTTPException(409, "Время публикации пропущено. Запланируйте заново.")
+            if row.draft.get("review"):
+                cfg = db.get(post_reviews.Settings, 1)
+                if (not cfg or not cfg.chat_id or not cfg.config.get("plan", {}).get("enabled")
+                        or cfg.owner_id != row.draft["owner"] or not post_reviews.owner_valid(db, cfg)
+                        or not row.draft.get("approved") or row.draft["approved"] >= row.due_at):
+                    raise HTTPException(409, "Нет действующего согласования.")
             verify_draft(db, 1, row.draft)
             token = publishing_token(db.get(Organization, 1))
             if not token:
                 raise HTTPException(409, "Подключите бота для публикаций.")
             # deliver_post commits the claim before sending. Never repeat an ambiguous send.
             row.state = "sending"
-            receipt = deliver_post(db, 1, row.content_hash, token, row.draft["caption"], row.photo)
+            receipt = deliver_post(db, 1, row.content_hash, token, row.draft["caption"], row.photo, row.slide)
             row.state, row.result = "published", receipt["url"]
         except HTTPException as exc:
             row.state, row.result = "blocked", str(exc.detail)[:500]
-        row.photo = None
+        row.photo = row.slide = None
         db.commit()

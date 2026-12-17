@@ -3,7 +3,7 @@ import { useOutletContext } from 'react-router-dom'
 import { adminFetch } from './admin-fetch'
 import { AppIcon } from './icons'
 import { postThemes, preparePostPhoto, renderPostCover, type PostTheme } from './telegram-post-cover'
-import { TelegramPostPublisher } from './telegram-post-publisher'
+import { AutoPosts, TelegramPostPublisher } from './telegram-post-publisher'
 import './catalog.css'
 import './telegram-posts.css'
 import cs2 from './post-cs2.json'
@@ -11,7 +11,7 @@ import cs2 from './post-cs2.json'
 type Part = { name: string; quantity: number; sku: string; category?: string | null }
 type Calculation = {
   id: number; city: string; cities: string[]; parts: Part[]
-  loan_price: string | null; available: boolean; checked_at: string
+  slide?: string; slide_hash?: string; loan_price: string | null; available: boolean; checked_at: string
   purpose: 'gaming' | 'office' | 'creative' | null
 }
 type Summary = { id: number; city: string | null; created_at: string }
@@ -21,7 +21,7 @@ type Workspace = { username?: string; organization?: { id: number; logo_url?: st
 
 const emptyDraft: Draft = { orderId: null, city: '', title: '', intro: '', theme: 'warm', photo: '', benchmarks: [] }
 const formatMoney = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 })
-const overAppUrl = 'https://t.me/over_pc_configurator_bot'
+const overAppUrl = 'https://t.me/over_pc_configurator_bot?startapp'
 const postTitle = { gaming: 'Игровой ПК', office: 'ПК для офиса', creative: 'ПК для работы и творчества' }
 
 function loadDraft(key: string): Draft {
@@ -245,6 +245,7 @@ function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: 
     <div className="catalog-heading"><div><h1>Публикации в ТГ</h1><p>Подготовьте пост из готового расчёта.</p></div>
       {over && <a className="catalog-button" href="https://t.me/over_shop_kz" target="_blank" rel="noreferrer"><AppIcon name="arrow-up-right" /> @over_shop_kz</a>}
     </div>
+    {over && <AutoPosts />}
     <div className="telegram-post-layout">
       <div className="catalog-card telegram-post-editor">
         <form className="telegram-post-section" onSubmit={loadCalculation}>
@@ -336,8 +337,10 @@ function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: 
         <h2>Предпросмотр</h2>
         {currentCaption ? <>
           {cover ? <img src={cover} width={1080} height={1080} alt="Обложка поста" /> : coverError ? <p role="alert">{coverError}</p> : <p role="status">Готовим обложку…</p>}
+          {calc?.slide && <img src={'data:image/jpeg;base64,' + calc.slide} width={1080} height={1080} alt="Преимущества сборки" />}
           <div className="telegram-post-caption">{postCaption}</div>
-          {appUrl && <a className="catalog-button" href={appUrl} target="_blank" rel="noreferrer">Подобрать свой ПК</a>}
+          {appUrl && calc?.slide && <small>Под альбомом отдельным сообщением — «Соберите ПК под свои задачи и бюджет.»</small>}
+          {appUrl && <a className="catalog-button" href={appUrl} target="_blank" rel="noreferrer">Подобрать ПК</a>}
           <div className="telegram-post-actions">
             {cover && <a className="catalog-button" href={cover} download={`over-pc-${calc?.id}.png`}>Скачать обложку</a>}
             <button className="catalog-button" onClick={() => void copyCaption()}>Скопировать текст</button>
@@ -345,7 +348,7 @@ function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: 
         </> : <p className="catalog-muted">{loading ? 'Загружаем расчёт…' : 'Загрузите готовый расчёт и укажите заголовок.'}</p>}
         {over && <TelegramPostPublisher preview={cover}
           post={currentCaption && calc?.available && calc.loan_price
-            ? { order_id: calc.id, city: calc.city, loan_price: calc.loan_price, caption: postCaption } : null}
+            ? { order_id: calc.id, city: calc.city, loan_price: calc.loan_price, slide_hash: calc.slide_hash, caption: postCaption } : null}
           renderPhoto={() => renderPostCover({ ...coverOptions, format: 'jpeg' })} />}
       </aside>
     </div>

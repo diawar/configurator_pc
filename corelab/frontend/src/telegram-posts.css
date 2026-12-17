@@ -1,3 +1,7 @@
+.telegram-automation { max-width: 1100px; margin-bottom: 16px; font-size: 13px; }
+.telegram-automation summary { cursor: pointer; color: var(--accent, #cc5800); font-weight: 700; }
+.telegram-automation[open] > * + * { margin-top: 12px !important; }
+.telegram-automation fieldset { max-width: 530px; }
 .telegram-post-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(280px, 1fr);

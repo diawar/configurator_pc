@@ -1,0 +1,125 @@
+from types import SimpleNamespace
+from unittest.mock import Mock
+import pytest
+from sqlalchemy import select
+from app import post_reviews as reviews, telegram_posts as posts, telegram_publishing as publishing
+from app.models import ScheduledPost, User
+from test_orders import api, engine
+from test_sales_posts import client_for, add
+
+
+@pytest.mark.parametrize("outcome", ["approved", "price", "reject", "timeout", "disable"])
+def test_private_review(api, monkeypatch, outcome):
+    _, factory = api
+    with factory() as db:
+        db.get(User, 1).role = "chief_admin"
+        oid = add(db, "new")
+        db.commit()
+    calc = dict(id=oid, city="Павлодар", purpose="gaming", available=True, loan_price="420000",
+                parts=[dict(name=name, quantity=1, sku=str(i)) for i, name in enumerate([
+                    "Процессор AMD Ryzen 5 5500", "Видеокарта RTX 5060 8GB", "SSD NVMe 1TB"])])
+    monkeypatch.setattr(posts, "current_calculation", lambda *_: calc)
+    monkeypatch.setattr(posts, "publishing_token", lambda _: "test")
+    monkeypatch.setattr(reviews, "publishing_token", lambda _: "test")
+    queue = []
+    def telegram(token, method, *args):
+        if method == "getUpdates":
+            updates = list(queue)
+            queue.clear()
+            return updates
+        return {"message_id": 77}
+    monkeypatch.setattr(reviews, "telegram_call", telegram)
+    preview, channel = Mock(return_value=42), Mock(return_value=200)
+    monkeypatch.setattr(reviews, "send_photo", preview)
+    monkeypatch.setattr(publishing, "send_photo", channel)
+    client = client_for(factory)
+    url = "/api/v1/admin/telegram-posts/automation"
+    assert client.post(url + "/link").status_code == 403
+    client.headers["X-CSRF-Token"] = "test"
+    code = client.post(url + "/link").json()["url"].split("=")[1]
+    def msg(uid):
+        return {"chat": {"id": uid, "type": "private"}, "from": {"id": uid}, "message_id": 77}
+    queue.append({"update_id": 1, "message": {**msg(88), "text": "/start " + code}})
+    reviews.review_tick(factory)
+    assert client.get(url).json()["linked"]
+    plan = dict(enabled=True, types=["any"]*7, budgets=[500000]*7)
+    assert client.put(url, json=plan).status_code == 200
+    assert client.post(url + "/prepare").status_code == 200
+    reviews.review_tick(factory)
+    preview.assert_called_once()
+    assert preview.call_args.kwargs["chat"] == 88 and preview.call_args.kwargs["slide"]
+    with factory() as db:
+        row = db.scalar(select(ScheduledPost))
+        assert row.state == "review"
+        code, due = row.draft["review"], row.due_at
+    def click(uid, action="yes"):
+        queue.append({"update_id": 2, "callback_query": {"id": "1", "from": {"id": uid},
+                      "message": msg(uid), "data": action + ":" + code}})
+        reviews.review_tick(factory)
+    click(89)
+    with factory() as db:
+        assert db.scalar(select(ScheduledPost)).state == "review"
+    if outcome != "timeout":
+        click(88, "no" if outcome == "reject" else "yes")
+    if outcome == "price":
+        calc["loan_price"] = "440000"
+    if outcome == "disable":
+        client.put(url, json={**plan, "enabled": False})
+    monkeypatch.setattr(posts, "time", SimpleNamespace(time=lambda: due+1))
+    posts.send_scheduled(factory)
+    posts.send_scheduled(factory)
+    if outcome == "approved":
+        channel.assert_called_once()
+        assert channel.call_args.kwargs["slide"] == preview.call_args.kwargs["slide"]
+        assert channel.call_args.args[1:] == preview.call_args.args[1:]
+    else:
+        channel.assert_not_called()
+
+
+def test_only_personal_chat(api, monkeypatch):
+    from app import manager_telegram, order_telegram
+    from app.models import ManagerTelegramLink
+    from io import BytesIO
+    from PIL import Image
+    from base64 import b64encode
+    _, factory = api
+    with factory() as db:
+        db.get(User, 1).role = "chief_admin"
+        db.add(ManagerTelegramLink(user_id=1, chat_id=71234, bot_username="staff", code_hash="test", expires_at=0))
+        db.commit()
+    monkeypatch.setattr(manager_telegram, "_available_bot", lambda *_: "staff")
+    monkeypatch.setattr(order_telegram, "organization_bot", lambda *_: {"token": "fake"})
+    monkeypatch.setattr(posts, "current_calculation", lambda *_: {})
+    send = Mock(return_value=72)
+    monkeypatch.setattr(publishing, "send_photo", send)
+    client = client_for(factory)
+    photo = BytesIO()
+    Image.new("RGB", (1080,1080)).save(photo, "JPEG")
+    body = dict(order_id=1, city="Алматы", loan_price="42000", caption="ПК", photo=b64encode(photo.getvalue()).decode())
+    url = "/api/v1/admin/telegram-posts/test"
+    assert client.post(url, json=body).status_code == 403
+    client.headers["X-CSRF-Token"] = "test"
+    assert client.post(url, json={**body,"chat_id":"@over_shop_kz"}).status_code == 422
+    assert client.post(url, json=body).json() == {"message_id":72}
+    send.assert_called_once()
+    assert send.call_args.kwargs == dict(chat=71234, slide=None, personal_test=True)
+
+
+def test_album(monkeypatch):
+    button = Mock()
+    monkeypatch.setattr(publishing, "telegram_call", button)
+    response = Mock(return_value=[{"message_id": 22}, {"message_id": 23}])
+    monkeypatch.setattr(publishing, "telegram_response", response)
+    assert publishing.send_photo("fake", "caption", b"image1", slide=b"image2") == 22
+    request = response.call_args.args[0]
+    assert request.full_url.endswith("/sendMediaGroup")
+    assert b"image1" in request.data and b"image2" in request.data and b"reply_markup" not in request.data
+    assert button.call_args.args[1] == "sendMessage"
+    payload = button.call_args.args[2]
+    assert payload["disable_notification"] and payload["chat_id"] == "@over_shop_kz"
+    assert payload["reply_markup"]["inline_keyboard"] == [
+        [{"text": "Подобрать ПК", "url": "https://t.me/over_pc_configurator_bot?startapp"}]]
+    publishing.send_photo("fake", "caption", b"image1", slide=b"image2", chat=88)
+    button.assert_called_once()
+    button.side_effect = publishing.HTTPException(403)
+    assert publishing.send_photo("fake", "caption", b"image1", slide=b"image2") == 22
