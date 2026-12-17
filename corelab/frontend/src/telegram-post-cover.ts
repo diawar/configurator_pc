@@ -543,6 +543,14 @@ export async function renderPostCover(opts:Cover){
     }
     c.restore()
   }
+  if(opts.photo){
+    const auto=(!opts.layout||opts.layout==='auto')&&opts.hardware[1]
+    const light=auto||(opts.layout==='studio'&&!opts.benchmark)
+      ||(opts.layout==='specs'&&!opts.benchmark)
+    c.textAlign='center'
+    text(c,'Фото корпуса для примера. Внешний вид собранного ПК может отличаться.',
+      540,1069,23,1010,light?'#383939':'#c2c9d2',500)
+  }
   return encodePost(c.canvas,format)
 }
 

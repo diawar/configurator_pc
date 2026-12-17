@@ -116,6 +116,8 @@ def cover(calc, case_image, *, festive=False):
     d.rounded_rectangle((527, 803, 1027, 1021), 24, ORANGE)
     write(d, (554, 846), "Цена в рассрочку", 33, 450, ink)
     write(d, (551, 909), money(calc["loan_price"]), 74, 452, ink)
+    note = "Фото корпуса для примера. Внешний вид собранного ПК может отличаться."
+    d.text((540, 1062), note, font=font(21), fill="#383939", anchor="mm")
     return jpeg(image)
 
 
