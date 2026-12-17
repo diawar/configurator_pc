@@ -17,6 +17,38 @@ function fixture(){
   evidence:[{selectedSku:'old',alternativeSku:'new',field:'specifications.speedMTs'}]}],limitations:['Сравнение ограничено изученными товарами.']};
  return {cards,catalog,baseline,selectedParts:parts('old'),review};
 }
+test('server prices replace hallucinated premiums without losing technical numbers',()=>{
+ const f=fixture();
+ f.review.comparisons[0].reason='Вариант на 5 687 ₸ дороже. DDR4-3200 не гарантирует прирост FPS на RTX 5060.';
+ const r=validateBuildDecision(f);
+ assert.equal(r.ok,true);
+ assert.equal(r.report.comparisons[0].priceDifference,10);
+ assert.equal(r.report.comparisons[0].reason,'Вариант дороже. DDR4-3200 не гарантирует прирост FPS на RTX 5060.');
+});
+test('auditor sees authoritative amounts and can still reject unsupported benefits',async()=>{
+ const {auditDisputes}=require('../tools/ai-choice-disputes.cjs');
+ const parts=[{skuOver:'new',quantity:1,price:789154}];
+ const result=await auditDisputes({request:{budget:790000},cards:[],
+  decision:{selectedPrices:[{skuOver:'old',quantity:1,price:783413}],selectedTotal:783413,
+    comparisons:[{parts,validation:{parts,total:789154,warnings:[]},reason:'Более быстрая память.'}]},
+  issues:[{id:'c0',index:0,delta:5741,flags:['budget_target_value']}],
+  provider:async({instructions,input})=>{
+   assert.match(instructions,/Never sum lines/);
+   const facts=JSON.parse(input[0].content);
+   assert.equal(facts.selected.total,783413);
+   assert.equal(facts.disputes[0].delta,5741);
+   return {c0:{verdict:'revise',reason:'Цена — 800 000 ₸. Прирост FPS не подтверждён.'}};
+  }});
+ assert.equal(result.accepted,false);
+ assert.equal(result.findings[0].detail,'c0: Прирост FPS не подтверждён.');
+});
+test('validator line totals already include the quantity',()=>{
+ const {checkLineTotals}=require('../tools/build-price-narrative.cjs');
+ const parts=[{quantity:2,price:229520},{quantity:1,price:123.45}];
+ checkLineTotals(parts,229643.45);
+ assert.throws(()=>checkLineTotals(parts,229643.46),/inconsistent_build_total/);
+ assert.throws(()=>checkLineTotals(parts,459163.45),/inconsistent_build_total/);
+});
 test('server facts describe AI-chosen builds without manual references or a redundant original comparison',()=>{
  const f=fixture();f.cards.push({skuOver:'other',category:'RAM',specifications:{capacityGB:32,speedMTs:3600}});
  f.selectedParts=[{skuOver:'new',quantity:1}];

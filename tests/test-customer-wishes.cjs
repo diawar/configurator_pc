@@ -13,6 +13,28 @@ test('style and game are distinct, sensitive fields and contacts stay out',()=>{
 });
 const verdict=(choice,statuses)=>({choice,reason:'По размерам',findings:[{wish:'Маленький ПК',priority:'required',interpretation:'Площадь',
  checks:Object.fromEntries(statuses.map((status,i)=>['v'+i,{status,evidence:'Обоснование '+i}]))}]});
+test('retry reuses only complete wish checks for an identical snapshot, dialogue and offer',async()=>{
+ const {createStepJournal}=require('../tools/build-step-journal.cjs');
+ let checkpoint=[],calls=0;
+ const run=async({snapshot='catalog',price=100,text='Тихий ПК',invalid=false}={})=>{
+  const journal=createStepJournal(snapshot,checkpoint,steps=>{checkpoint=structuredClone(steps);},{});
+  const args=input([build('box',price)]);
+  args.conversation[0].text=text;
+  return review({...args,provider:journal.wrap('wish_audit',async()=>{
+   calls++;
+   return verdict(0,invalid?[]:['met']);
+  })});
+ };
+ await assert.rejects(run({invalid:true}),/wish_audit_unavailable/);
+ assert.equal(checkpoint.length,0);
+ const first=await run();
+ assert.deepEqual(await run(),first);
+ assert.equal(calls,2);
+ await run({price:110});
+ await run({price:110,text:'Маленький ПК'});
+ await run({price:110,text:'Маленький ПК',snapshot:'updated'});
+ assert.equal(calls,5);
+});
 test('each build and each swap gets its own verdict, later performance date remains valid',async()=>{
  const offers=[{...build('basic'),offerRole:'earliest',caseOptions:[build('late',120,11),build('expensive',180),build('small',125)]},
   {...build('large',125,14),offerRole:'performance',caseOptions:[build('small',140,14),build('tiny',141,14)]}];

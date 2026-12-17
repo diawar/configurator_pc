@@ -52,7 +52,7 @@ async function reviewOfferCooling({catalog,offers,ceiling,select,audit,signal}){
   const proposed=await call(select,'For every ID explain the actual tradeoff and set recommend=true only if the premium or saving makes sense for this customer. These are optional recommendations for this exact build.',
     schema({recommend:{type:'boolean'},reason}),inputs);
   verify(proposed,'recommend');
-  const verdict=await call(audit,'Independently check the saved prices, changed parts, the cooling reserve, and every proposed reason/recommendation. Set justified=true only when the recommendation or rejection follows from the exact comparison. Do not approve unsupported ARGB, noise, or cooling claims. Explain the finding concisely.',
+  const verdict=await call(audit,'Use supplied totals and deltas. Independently check the changed parts, the cooling reserve, and every proposed reason/recommendation. Set justified=true only when the recommendation or rejection follows from the exact comparison. Do not approve unsupported ARGB, noise, or cooling claims. Explain the finding concisely.',
     schema({justified:{type:'boolean'},reason}),{...inputs,proposed});
   verify(verdict,'justified');
   const approved=boards.flatMap(({index,options})=>options.flatMap(option=>{

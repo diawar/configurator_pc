@@ -47,22 +47,34 @@ function enclosureSearch(cards,purpose,request={}){
   const priority=require('../candidate-priorities.cjs').casePriority(request);
   const known=cards.filter(c=>requiredCaseFans(c.specifications.preinstalledFans,purpose)!==null);
   const widthLimited=known.some(c=>c.specifications.maxMicroAtxBoardWidthMm>0);
-  const boardCache=new Map(),coolerCache=new Map(),fitCache=new Map();
+  // Cards are immutable for one search. Share results across equal geometries
+  // without rebuilding composite strings for every sampled configuration.
+  const boardCache=new Map(),boardKeys=new Map(),coolerKeys=new Map(),psuKeys=new Map();
   function cached(cache,key,build){
     if(!cache.has(key))cache.set(key,build());
     return cache.get(key);
   }
   return (board,cooler,gpu,psu)=>{
     const b=board.specifications,k=cooler.specifications,p=psu.specifications;
-    const boardKey=[b.formFactor,b.rearConnector,widthLimited?b.boardWidthMm:null].join('|');
-    const boards=cached(boardCache,boardKey,()=>known.filter(c=>motherboardCaseFit(b,c.specifications)==='yes'));
+    const boardKey=cached(boardKeys,b,()=>[b.formFactor,b.rearConnector,widthLimited?b.boardWidthMm:null].join('|'));
+    const boards=cached(boardCache,boardKey,()=>({
+      items:known.filter(c=>motherboardCaseFit(b,c.specifications)==='yes'),coolers:new Map()
+    }));
     const radiator=k.radiatorSizeMm,height=k.dimensionsMm?.heightMm;
-    const thermalKey=[boardKey,radiator||0,radiator?0:height].join('|');
-    const thermal=cached(coolerCache,thermalKey,()=>boards.filter(c=>radiator?
-      caseSupportsRadiator(c.specifications.radiatorSupport,radiator)==='yes':height>0&&c.specifications.maxCpuCoolerHeightMm>=height));
-    const length=gpu.specifications.dimensions?.lengthMm,format=String(p.formFactor||'').toUpperCase().match(/ATX|SFX-L|SFX/)?.[0];
-    const key=[thermalKey,length,format,p.lengthMm].join('|');
-    return cached(fitCache,key,()=>{
+    const thermalKey=cached(coolerKeys,k,()=>[radiator||0,radiator?0:height].join('|'));
+    const compatible=cached(boards.coolers,thermalKey,()=>({
+      items:boards.items.filter(c=>radiator?
+        caseSupportsRadiator(c.specifications.radiatorSupport,radiator)==='yes':height>0&&c.specifications.maxCpuCoolerHeightMm>=height),
+      lengths:new Map()
+    }));
+    const length=gpu.specifications.dimensions?.lengthMm;
+    const bySupply=cached(compatible.lengths,length,()=>new Map());
+    const {key,format}=cached(psuKeys,p,()=>{
+      const format=String(p.formFactor||'').toUpperCase().match(/ATX|SFX-L|SFX/)?.[0];
+      return {format,key:[format,p.lengthMm].join('|')};
+    });
+    return cached(bySupply,key,()=>{
+      const thermal=compatible.items;
       const all=thermal.filter(c=>{
         const s=c.specifications,formats=[s.psuFormFactors].flat();
         return length>0&&s.maxGpuLengthMm>=length&&p.lengthMm>0&&s.maxPsuLengthMm>=p.lengthMm&&

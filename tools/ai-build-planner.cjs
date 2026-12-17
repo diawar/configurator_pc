@@ -384,7 +384,9 @@ function createAiBuildPlanner({catalog,hybridStart=null,findBudgetOptions=null,p
         reportStep({type:'progress',phase:validatedBaseline?'comparison':'planning',step:calls});
         let listener;
         let action;
-        const input=structuredClone(history).map(({role,content,searchPage},index)=>{
+        // History holds serialized JSON. Only rewrite the turns that change.
+        const input=history.map(({role,content,searchPage},index)=>{
+          if(!searchPage&&!(role==='assistant'&&index<history.length-2))return {role,content};
           const data=JSON.parse(content);
           if(role==='assistant'&&index<history.length-2)delete data.explanation;
           if(searchPage&&data.result){if(data.result.items)delete data.result.items;for(const entry of data.result.results||[])if(entry.result)delete entry.result.items;data.note='Items are in previouslySeenCandidates.';}
@@ -612,14 +614,6 @@ function createAiBuildPlanner({catalog,hybridStart=null,findBudgetOptions=null,p
                   codes:[...(decision.validation?.violations||[]),...(decision.validation?.unknowns||[]),
                     ...(decision.comparisonValidations||[]).flatMap(c=>[...(c.violations||[]),...(c.unknowns||[])])].map(v=>v.code)}:{})});
               if(decision.ok){
-                const wrongPrices=decision.report.comparisons.flatMap((c,index)=>c.validation.ok&&require('./budget-alternatives.cjs').wrongWholeBuildDelta(c.reason,c.priceDifference)?
-                  [{index,alternativeTotal:c.validation.total,delta:c.priceDifference}]:[]);
-                if(wrongPrices.length){
-                  history.push({role:'user',content:JSON.stringify({error:'incorrect_whole_build_premium',selectedTotal:decision.report.selectedTotal,wrongPrices,
-                    hint:'Correct these reasons against the final selection. Omit the currency figure when explaining the tradeoff.'})});
-                  trace.push({call:calls,action:'incorrect_whole_build_premium',wrongPrices});
-                  continue;
-                }
                 const staged=JSON.parse(history[0].content).finalReview;
                 if(staged&&compositionKey(decision.report.selectedParts)!==compositionKey(staged.parts)){
                   history.push({role:'user',content:JSON.stringify({error:'explicit_revision_required',hint:'Change composition with revise first; a review must match finalReview.parts and its current comparison board.'})});

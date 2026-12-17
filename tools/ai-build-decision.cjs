@@ -1,5 +1,6 @@
 'use strict';
 const {createHash}=require('node:crypto');
+const {withoutMoney,checkLineTotals}=require('./build-price-narrative.cjs');
 const {cpuModel}=require('./model-identity.cjs');
 // Evidence for a decision, not a score or an automatic choice of components.
 const object=properties=>({type:'object',additionalProperties:false,properties,required:Object.keys(properties)});
@@ -82,6 +83,7 @@ function validateBuildDecision({catalog,baseline,selectedParts,review,cards,serv
     if(!review||Object.keys(review).some(k=>!['summary','comparisons','limitations'].includes(k))||
       !text(review.summary,900)||!Array.isArray(review.comparisons)||!review.comparisons.length||review.comparisons.length>Math.max(maxReviewComparisons,serverFacts?requiredReviewCount:0)||
       !Array.isArray(review.limitations)||review.limitations.length>5||review.limitations.some(s=>!text(s,700)))throw Error('invalid_quality_review');
+    checkLineTotals(selected.parts,selected.total);
     const selectedKey=key(selectedParts),seen=new Set(),reports=[],pending=[],ignoredComparisons=[];
     for(const [comparisonIndex,comparison] of review.comparisons.entries()){
       if(!comparison||Object.keys(comparison).some(k=>!['parts','changes','evidence','reason'].includes(k))||!text(comparison.reason,900)||!serverFacts&&(!Array.isArray(comparison.evidence)||!comparison.evidence.length||comparison.evidence.length>6))throw Error('invalid_quality_comparison');
@@ -204,8 +206,11 @@ function validateBuildDecision({catalog,baseline,selectedParts,review,cards,serv
           }
         }
       }
-      reports.push({parts:alternativeParts,validation:alternative,evidence,reason:comparison.reason,...(serverFacts?{changes}:{}),
-        priceDifference:Number.isFinite(alternative.total)?alternative.total-selected.total:null});
+      if(alternative.ok)checkLineTotals(alternative.parts,alternative.total);
+      const reason=withoutMoney(comparison.reason);
+      if(!reason)throw Error('invalid_quality_comparison');
+      reports.push({parts:alternativeParts,validation:alternative,evidence,reason,...(serverFacts?{changes}:{}),
+        priceDifference:Number.isFinite(alternative.total)?(Math.round(alternative.total*100)-Math.round(selected.total*100))/100:null});
     }
     if(invalidReferences.length){const first=invalidReferences[0];throw Object.assign(Error(first.error),{
       reference:first.reference,allowedEvidenceFields:first.allowedEvidenceFields,invalidReferences,evidenceOptions});}
@@ -235,7 +240,7 @@ function validateBuildDecision({catalog,baseline,selectedParts,review,cards,serv
       const {name,category,specifications,performance,transferBusinessDays}=bySku.get(skuOver);
       return {skuOver,hash:createHash('sha256').update(JSON.stringify({name,category,specifications,performance,transferBusinessDays})).digest('hex')};
     });
-    return {ok:true,validation:selected,report:{summary:review.summary,comparisons:reports,ignoredComparisons,limitations:review.limitations,cardSignatures,
+    return {ok:true,validation:selected,report:{summary:withoutMoney(review.summary),comparisons:reports,ignoredComparisons,limitations:review.limitations.map(withoutMoney).filter(Boolean),cardSignatures,
       selectedParts,selectedPrices:selected.parts.map(({skuOver,quantity,price})=>({skuOver,quantity,price})),
       selectedTotal:selected.total,selectedWarnings:selected.warnings||[],
       ...(selected.coolingAssessment?.reserve?{selectedCooling:selected.coolingAssessment.reserve}:{}),

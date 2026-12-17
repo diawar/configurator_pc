@@ -175,6 +175,65 @@ test('a same-date case upgrade is optional and only recommended for gaming and c
   }
 });
 
+test('automatic gaming and discrete creative defaults improve a single-fan case without compromising parts or pickup',async()=>{
+ const {request,proposalParts,context}=fixture();
+ const {withCaseMenus}=require('../tools/case-quote-options.cjs');
+ const data=context.initialData,branch=data.getBranches()[0];
+ const rows=data.getBuildCandidates().filter(r=>r.category!=='Корпуса'||r.skuOver==='8');
+ const simple=rows.find(r=>r.skuOver==='8');
+ Object.assign(simple.component.facts.caseSpecifications.value,{frontPanel:'Комбинированная',preinstalledFans:'Спереди: 1 × 120 мм Blue LED'});
+ function add(sku,price,spec={},late=false){
+  const r=structuredClone(simple);
+  r.skuOver=r.product.skuOver=sku;
+  r.product.name=sku;
+  Object.assign(r.component.facts.caseSpecifications.value,{frontPanel:'Стекло',
+    preinstalledFans:'сверху: 2 × 120 мм ARGB; сбоку: 2 × 120 мм ARGB; сзади: 1 × 120 мм ARGB',...spec});
+  Object.assign(r.offer,{price,...(late?{days:5,supplier:'Склад',local:false}:{})});
+  rows.push(r);
+ }
+ add('late',31000,{},true);
+ add('short',32000,{maxGpuLengthMm:120});
+ add('one-side',33000,{preinstalledFans:'Front: 3 x 120 mm'});
+ add('panorama',34000);
+ add('mesh',36000,{frontPanel:'Сетка',preinstalledFans:'Front: 2 x 120 mm; Rear: 1 x 120 mm'});
+ const localData={...data,getBuildCandidates:()=>rows};
+ const parts=proposalParts.filter(p=>p.skuOver!=='fan');
+ const result=await calculateAiBuildResponse({...request,proposalParts:parts},{...context,initialData:localData,loadData:async()=>localData,includeCaseOptions:true});
+ assert.equal(result.status,200);
+ const base=result.payload.build;
+ assert.equal(base.caseAppearance.sku,'8');
+ const menus=(overrides={},opts={},req={})=>withCaseMenus([{...base,...overrides}],
+   [{scope:{organizationId:1,city:request.city,pickupBranch:branch.code,request:{...request,...req}},data:localData,branch,preferCooling:true,...opts}])[0];
+ const main=menus();
+ assert.equal(main.caseAppearance.sku,'panorama');
+ assert.equal(main.total,base.total+4000);
+ assert.equal(main.readyDate,base.readyDate);
+ assert.equal(main.caseAppearance.preferredCooling,true);
+ const fixed=b=>b.parts.filter(p=>p.category!=='Корпуса').map(p=>[p.skuOver,p.quantity]).sort();
+ assert.deepEqual(fixed(main),fixed(base));
+ assert.deepEqual(main.caseOptions.map(o=>o.caseAppearance.sku),['mesh','8']);
+ assert.equal(menus({purpose:'Для работы и творчества'}).caseAppearance.sku,'panorama');
+ assert.equal(menus({purpose:'Для офиса'}).caseAppearance.sku,'8');
+ assert.equal(menus({effectiveBudget:base.total+3999}).caseAppearance.sku,'8');
+ assert.equal(menus({manualEdit:true}).caseAppearance.sku,'8');
+ assert.equal(menus({},{preserveCase:true}).caseAppearance.sku,'8');
+ assert.equal(menus({},{},{partPreferences:{skus:{'Корпуса':'8'}}}).caseAppearance.sku,'8');
+ assert.equal(menus({},{},{rankBy:['mesh']}).caseAppearance.sku,'mesh');
+ const {review}=require('../tools/customer-wishes.cjs');
+ const audit=async mismatch=>{
+  const offers=[structuredClone(main)];
+  await review({offers,rows,request,conversation:[{role:'user',text:'Для игр'}],
+   provider:async({input})=>{
+    const options=JSON.parse(input[0].content).options,choice=options.findIndex(o=>o.case.sku==='8');
+    return {choice,reason:'Выбор',findings:[{wish:'Стиль',priority:'required',interpretation:'Стиль',
+     checks:Object.fromEntries(options.map((o,i)=>['v'+i,{status:mismatch&&choice!==i?'unmet':'met',evidence:'Проверено'}]))}]};
+   }});
+  return offers[0].caseAppearance.sku;
+ };
+ assert.equal(await audit(false),'panorama');
+ assert.equal(await audit(true),'8');
+});
+
 test('deadline preview offers the next verified date when the branch cannot build today',async()=>{
   const {request,proposalParts,context}=fixture();
   const initial=await calculateAiBuildResponse({...request,proposalParts},context);

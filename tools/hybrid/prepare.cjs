@@ -135,9 +135,12 @@ function suppliesFor(gpu){
 }
 const fans=cards.filter(c=>c.category===fanCategory),fanCache=new Map();
 function seedFans(box,board,cooler){
- const key=box.skuOver+'|'+board.skuOver+'|'+cooler.skuOver;
- if(!fanCache.has(key))fanCache.set(key,caseFanOptions(request,fans,box.specifications,board.specifications,cooler.specifications)[0]);
- return fanCache.get(key);
+ let boards=fanCache.get(box);
+ if(!boards)fanCache.set(box,boards=new Map());
+ let coolers=boards.get(board);
+ if(!coolers)boards.set(board,coolers=new Map());
+ if(!coolers.has(cooler))coolers.set(cooler,caseFanOptions(request,fans,box.specifications,board.specifications,cooler.specifications)[0]);
+ return coolers.get(cooler);
 }
 const resolution=request.partPreferences?.gamingResolution;
 const floor=gaming&&tool('pc-builder').resolutionRequirements(resolution);
@@ -156,20 +159,27 @@ if(gaming){
   if(checkedPlatforms.size===2)break;
  }
 }
-for(let i=0;i<200000;i++){let c=pick(cp),g=pick(gp),[bs,cls]=byCpu.get(c),b=pick(i%3===0?bs.all:bs.features),cl=pick(cls),m=pick(rams[b?.specifications.memoryType]||[]),ssd=pick(ss),p=i%2===0?suppliesFor(g)[0]:pick(suppliesFor(g));if(![b,cl,m,ssd,p].every(Boolean))continue;
+// Preserve sample count, random draws, group keys and first-winner tie breaks.
+const gpuKeys=new Map(gp.map(g=>[g,[g.specifications.gpu,g.specifications.memoryGB].join('|')]));
+const driveKeys=new Map(ss.map(d=>[d,[d.specifications.capacityGB,/nvme/i.test(d.specifications.interface)].join('|')]));
+const quantities=[1,2];
+for(let i=0;i<200000;i++){
+ const c=pick(cp),g=pick(gp),[bs,cls]=byCpu.get(c),b=pick(i%3===0?bs.all:bs.features),cl=pick(cls);
+ const m=pick(rams[b?.specifications.memoryType]||[]),ssd=pick(ss),p=i%2===0?suppliesFor(g)[0]:pick(suppliesFor(g));
+ if(!b||!cl||!m||!ssd||!p)continue;
 if(unsuitableGpus.has(g)||!canPowerBoard(b,p)||!canMountDrive(b,ssd)||!canWireCooler(b,cl))continue;
 const fits=casesFor(b,cl,g,p),box=pick(i%3===1?fits.all:fits.features);if(!box)continue;
-let q=pick([1,2]),ram=m.specifications.capacityGB*q;if(ram<(work?32:16))continue;
-let items=[c,b,m,cl,g,ssd,p,box];
-const baseCost=items.reduce((t,x)=>t+x.price*(x===m?q:1),0);
+const q=pick(quantities),ram=m.specifications.capacityGB*q;if(ram<(work?32:16))continue;
+const baseCost=c.price+b.price+m.price*q+cl.price+g.price+ssd.price+p.price+box.price;
 if(baseCost>budget)continue;
 const airflow=seedFans(box,b,cl);
 if(!airflow)continue;
 const total=baseCost+airflow.cost;
 if(total>budget)continue;
-const key=[c.name,g.specifications.gpu,g.specifications.memoryGB,ram,ssd.specifications.capacityGB,/nvme/i.test(ssd.specifications.interface)].join('|');
+const key=(c.name??'')+'|'+gpuKeys.get(g)+'|'+ram+'|'+driveKeys.get(ssd);
 // The pool retains the first cheapest validated member of each group.
-if(pool.has(key)&&pool.get(key).total<=total)continue;
+if(pool.get(key)?.total<=total)continue;
+const items=[c,b,m,cl,g,ssd,p,box];
 let parts=items.map(x=>({skuOver:x.skuOver,quantity:x===m?q:1})).concat(airflow.parts);let val=validateCandidate({snapshotId:cat.snapshotId,parts});if(!val.ok)continue;
 let row={cpu:c.name,gpu:g.specifications.gpu,vram:g.specifications.memoryGB,cores:c.specifications.cores,cache:c.specifications.totalCacheMB??null,g:work?null:gpuRankingValue(g.performance.gaming),ram,ssd:ssd.specifications.capacityGB,nvme:/nvme/i.test(ssd.specifications.interface),total:val.total,w:val.warnings.length,parts};pool.set(key,row);}
 const origins=[...pool.values()].sort((a,b)=>a.total-b.total).slice(0,36);

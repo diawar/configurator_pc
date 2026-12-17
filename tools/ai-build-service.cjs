@@ -204,7 +204,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
   const deliveryPlan=urgencyPlan||earliestPlan;
   const deliveryPriority=earliestPlan?{branchCode:branch.code,readyBy:earliestPlan.readyBy}:null;
   const scope={organizationId,city:body.city,pickupBranch:branch.code,request};
-  let proposal,decisionReport=null,coolingReviewContext=null,catalogFallback=false,cpuUpgrade,caseConflict=false;
+  let proposal,decisionReport=null,coolingReviewContext=null,wishJournal=null,catalogFallback=false,cpuUpgrade,caseConflict=false;
   let catalogSeeds=[];
   const blockedCatalogSelections=new Set();
   if(localCpuReplacement){
@@ -402,6 +402,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
       reasons:['Не удалось получить проверенную сборку. Попробуйте уточнить условия подбора.']}};
     proposal=selection.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
     decisionReport=catalogFallback?null:result.decisionReport;
+    if(assessWishes&&!catalogFallback)wishJournal=journal;
     if(hybrid&&disputesOnly&&decisionReport?.audit?.accepted&&!scope.minimumEstimate)
       coolingReviewContext={journal,decisionAuditor,calls:result.calls,reviewSignal};
   }
@@ -480,7 +481,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
       const copy=offerComparison(verified,quote.payload.build,decisionReport,candidate,verdict,variants.length+2);
       if(!copy)continue;
       const value=verdict.workloadValue?.trim();
-      const explanation=value&&value.toLowerCase()!=='null'?value:verdict.reason.trim();
+      const explanation=require('./build-price-narrative.cjs').withoutMoney(value&&value.toLowerCase()!=='null'?value:verdict.reason.trim());
       const facts=verifiedGamingDetails(verified,quote.payload.build.parts,measurements,request);
       const benefit=[explanation,...facts].filter(Boolean).join(' ');
       comparisons.push(copy.main+' '+benefit);
@@ -510,7 +511,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
         const recommendations=entry.index===0?coolingNotes:(variants[entry.index-1].coolingRecommendations??=[]);
         const cost=entry.delta===0?'без изменения цены':(entry.delta>0?'доплата ':'экономия ')+Math.abs(entry.delta).toLocaleString('ru-RU')+' ₸';
         const changes=entry.added.map(p=>p.name).join(', ');
-        recommendations.push('Альтернатива охлаждения: '+changes+' — '+cost+'. '+entry.reason);
+        recommendations.push('Альтернатива охлаждения: '+changes+' — '+cost+'. '+require('./build-price-narrative.cjs').withoutMoney(entry.reason));
       }
     }catch(error){
       signal?.throwIfAborted();
@@ -580,18 +581,22 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
   }
   if(!includeCaseOptions)return {status:200,payload:{partPreferences:request.partPreferences,build}};
   const auditWishes=assessWishes&&!catalogFallback&&!scope.minimumEstimate&&!build.overBudget;
-  const offers=withCaseMenus([build,...variants],[caseContext,...variantCaseContexts],auditWishes?4:2);
+  const preferCooling=!body.proposalParts&&!body.changeRequest&&!manualEdit&&!fixedComposition;
+  const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling}));
+  const offers=withCaseMenus([build,...variants],contexts,auditWishes?4:2);
   let wishAudit;
   if(auditWishes){
+    const started=performance.now();
     try{
+      const provider=providerFactory({organizationId,runId,comparisonMode:true});
       wishAudit=await require('./customer-wishes.cjs').review({offers,request,conversation:body.conversation,rows,signal,
-        provider:providerFactory({organizationId,runId,comparisonMode:true})});
+        provider:wishJournal?wishJournal.wrap('wish_audit',provider):provider});
     }catch(error){
       if(signal?.aborted)throw error;
       return {status:503,payload:{error:'ai_audit_incomplete',
         reasons:['Не удалось проверить пожелания для предложенных сборок. Повторите расчёт.'],
         wishAudit:{state:'unavailable',reason:'Проверка пожеланий не завершена. Предложения не показаны.'}}};
-    }
+    }finally{stages.wishAuditMs=performance.now()-started;}
   }
   const [main,...alternatives]=offers;
   return {status:200,payload:{...(wishAudit?{wishAudit}:{}),partPreferences:request.partPreferences,

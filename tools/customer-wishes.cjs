@@ -85,16 +85,25 @@ async function reviewGroup({offer,request,conversation,index,provider,signal,wis
     conversation,role:offer.offerRole,options:cards,wishes};
   while(Buffer.byteLength(JSON.stringify(data))>29500&&data.conversation.length>2)
     data.conversation=[data.conversation[0],...data.conversation.slice(2)];
-  const result=await provider({instructions,schema:auditSchema(cards.length,wishes),
-    input:[{role:'user',content:JSON.stringify(data)}],photos,signal});
-  if(!Number.isInteger(result.choice)||!cards[result.choice])throw Error('invalid_wish_choice');
+  // The step journal must never commit a partial verdict for a later retry.
+  let checkedFindings;
+  const validateAnswer=result=>{
+    if(!Number.isInteger(result?.choice)||!cards[result.choice])throw Error('invalid_wish_choice');
+    checkedFindings=cards.map((_,i)=>assess(result.findings,i,wishes));
+  };
+  const result=await provider({instructions:instructions+' Формулируй каждое пожелание один раз. В evidence укажи один короткий факт без повтора названия товара и текста пожелания.',
+    schema:auditSchema(cards.length,wishes),wishAudit:true,
+    input:[{role:'user',content:JSON.stringify(data)}],photos,signal,validateAnswer});
+  if(!checkedFindings)validateAnswer(result);
   const checked=cards.map((_,i)=>{
-    const findings=assess(result.findings,i,wishes);
+    const findings=checkedFindings[i];
     return {i,build:options[i],findings,misses:findings.filter(missing).length,
       unmet:findings.filter(f=>f.status!=='met').length,
       late:transferPriority(offer.city,options[i].maxTransferBusinessDays)};
   });
-  checked.sort((a,b)=>a.misses-b.misses||a.unmet-b.unmet||a.late-b.late||Number(b.i===result.choice)-Number(a.i===result.choice)||a.i-b.i);
+  const cooling=c=>Number(c.build.caseAppearance?.preferredCooling===true);
+  checked.sort((a,b)=>a.misses-b.misses||a.unmet-b.unmet||a.late-b.late||cooling(b)-cooling(a)||
+    Number(b.i===result.choice)-Number(a.i===result.choice)||a.i-b.i);
   const best=checked[0],selected=reviewCard(best.build,best.findings);
   if(offer.offerRole)selected.offerRole=offer.offerRole;
   const changes=[];

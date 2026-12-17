@@ -79,7 +79,7 @@ function caseUpgradeBenefits(before,after,oldParts,newParts,{creative,board,inde
   return benefits.slice(0,2);
 }
 
-function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preserveCase=false}){
+function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preserveCase=false,preferCooling=false}){
   const {city,request}=scope;
   const requestedStyle=requestedArgbPanoramicCase(request.tasks);
   const main=casePart(build.parts);
@@ -162,7 +162,30 @@ function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preser
   const bySku=new Map(data.getBuildCandidates(city,branch.code).map(row=>[row.skuOver,row]));
   const specsFor=sku=>index.get(sku)?.component?.facts?.caseSpecifications?.value;
   const creative=build.purpose==='Для работы и творчества'&&build.parts.some(part=>part.category==='Видеокарты');
-  if(build.purpose==='Для игр'||creative)group.upgrade=(base,eligible)=>{
+  // Automatic offers only. Compare complete, already validated quotes, never
+  // trade away a GPU or change a customer's locked fan kit to fund the case.
+  const performancePc=build.purpose==='Для игр'||creative;
+  if(preferCooling&&performancePc&&!preserveCase&&!priority&&!requestedStyle&&
+    !build.manualEdit&&!request.manualEdit&&!request.partPreferences?.skus?.[fanCategory]&&
+    !build.parts.some(p=>p.category===fanCategory)&&build.readyDate){
+    const preferred=c=>['panoramic','mesh'].includes(c.kind)&&c.equipped&&installedFanCount(c.meta.installedFans)>=3;
+    const eligible=group.candidates.filter(c=>c.checked.schedule.readyDate<=build.readyDate&&c.checked.total<=ceiling);
+    const better=eligible.filter(preferred).sort((a,b)=>a.late-b.late||
+      a.checked.total-b.checked.total||a.sku.localeCompare(b.sku));
+    const count=installedFanCount(initial.installedFans);
+    const keep=['panoramic','mesh'].includes(initial.kind)&&count>=3;
+    const improve=count!==null&&count<3&&better.length>0;
+    if(keep)group.build.caseAppearance.preferredCooling=true;
+    if(keep||improve)for(const option of better)option.meta.preferredCooling=true;
+    if(improve){
+      const primary=better[0];
+      const rest=eligible.filter(c=>c!==primary);
+      const different=rest.find(c=>preferred(c)&&c.kind!==primary.kind);
+      group.ranked=[primary,...(different?[different]:[]),original,
+        ...rest.filter(c=>c!==different)];
+    }
+  }
+  if(performancePc)group.upgrade=(base,eligible)=>{
     const baseCase=casePart(base.parts);
     const before=specsFor(baseCase?.skuOver);
     if(!before||!base.readyDate)return null;
@@ -230,14 +253,27 @@ function assignCase(slot,owners,visited=new Set()){
 }
 
 function withCaseMenus(offers,contexts,limit=2){
-  if(offers.length>1&&(contexts.some(c=>c.scope.request.customerWishes)||offers.some(offer=>offer.offerRole==='performance'||offer.wishesChecked)))
-    return offers.map((offer,index)=>withCaseMenus([offer],[contexts[index]],limit)[0]);
+  if(offers.length>1&&(contexts.some(c=>c.scope.request.customerWishes)||offers.some(offer=>offer.offerRole==='performance'||offer.wishesChecked))){
+    const menus=offers.map((offer,index)=>withCaseMenus([offer],[contexts[index]],limit)[0]);
+    if(menus.some((menu,i)=>partKey(menu.parts)!==partKey(offers[i].parts))){
+      for(const menu of menus){
+        delete menu.choiceExplanation;delete menu.choiceSummary;delete menu.customerTradeoff;
+      }
+    }
+    return menus;
+  }
   const groups=offers.map((build,i)=>caseChoices(build,contexts[i]));
   const baseOwners=new Map();
   for(const group of groups){
     if(group.ranked){
       group.preferred=group.ranked;
       group.base={choice:group.ranked[0]};
+      continue;
+    }
+    // Two different hardware configurations may share the best case.
+    if(group.build.caseAppearance?.preferredCooling){
+      group.base={choice:group.original};
+      group.preferred=[];
       continue;
     }
     const choices=[group.original,...group.candidates];

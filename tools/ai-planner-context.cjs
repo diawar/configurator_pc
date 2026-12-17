@@ -6,7 +6,8 @@ const {profileFor}=require('./workload-profile.cjs');
 const {budgetMemory}=require('./ai-planner-budget.cjs');
 function compactPlannerInput(input,{maxBytes=25000}={}){
  const initial=JSON.parse(input[0].content),details=new Map();let candidates=[],lastResult=null,lastValidation=null,proposedParts=null,recentDetails=[],qualityReview=null,validatedAlternatives=[],progress,reviewInvestigation,reviewProgress,auditFeedback;const actions=[],searchEvidence=new Map();
- if(initial.directCatalog)maxBytes+=Buffer.byteLength(JSON.stringify(initial));
+ const initialContent=JSON.stringify(initial);
+ if(initial.directCatalog)maxBytes+=Buffer.byteLength(initialContent);
  for(const turn of input.slice(1)){const data=JSON.parse(turn.content);if(turn.role==='assistant'){actions.push(data);if(['propose','review'].includes(data.action))proposedParts=JSON.parse(data.arguments).parts;continue;}
  for(const evidence of data.searchEvidence||[]){const key=JSON.stringify(evidence.query);searchEvidence.delete(key);searchEvidence.set(key,evidence);while(searchEvidence.size>16)searchEvidence.delete(searchEvidence.keys().next().value);}
  if(data.progress)progress=data.progress;
@@ -86,7 +87,11 @@ function compactPlannerInput(input,{maxBytes=25000}={}){
  let searchStreak=0;for(const action of [...actions].reverse()){if(!['search','batch'].includes(action.action))break;searchStreak++;}
  state.searchProgress={consecutiveSearches:searchStreak,uninspectedCandidateCount:candidates.filter(row=>!details.has(row[0])).length};
  state.inspectionWarnings=[...details.values()].filter(card=>card.searchMetadata?.hasRecordedCpuFanHeader===false).slice(-16).map(card=>({skuOver:card.skuOver,code:'cpu_fan_header_evidence_missing',hint:'No recorded CPU fan header with documented pins, control mode and current. A pin count alone does not establish PWM/DC support. Inspect another board or submit exact composition for validation; do not invent missing data.'}));
- const render=()=>[{role:'user',content:JSON.stringify(initial)},{role:'user',content:JSON.stringify(state)}];
+ const render=()=>[{role:'user',content:initialContent},{role:'user',content:JSON.stringify(state)}];
+ // The JSON envelope and escaped initial catalogue are constant while the
+ // second turn shrinks. Subtract the two quotes of the empty content string.
+ const envelopeBytes=Buffer.byteLength(JSON.stringify([{role:'user',content:initialContent},{role:'user',content:''}]))-2;
+ const overLimit=()=>envelopeBytes+Buffer.byteLength(JSON.stringify(JSON.stringify(state)))>maxBytes;
  if(qualityReview)state.qualityReview={...qualityReview,...(validatedAlternatives.length?{validatedAlternatives,comparisonScope:'Bounded inspected single replacements and paired reallocations; each entire composition checked in the same snapshot. Not exhaustive, not a performance ranking. Paired rows list changes and complete parts.'}:{}),comparisons:qualityComparisons(qualityReview.baseline,[...details.values()])};
  if(qualityReview)state.note='Baseline is already validated. Inspect a genuinely different alternative, then review the complete chosen/alternative builds using exact recorded evidenceFields. Do not compare a build with itself or keep rereading cards. Correct the specific lastResult error; reserve time for the separate audit.';
  if(state.qualityReview?.validatedAlternatives)state.qualityReview.validatedAlternatives=validatedAlternatives.map(row=>
@@ -101,37 +106,37 @@ function compactPlannerInput(input,{maxBytes=25000}={}){
  }));
  const selected=new Set([...(proposedParts||[]).map(p=>p?.skuOver),...compared,...recentDetails]);
  // Old search diagnostics are reproducible; keep component facts before them.
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.searchEvidence.length>4)state.searchEvidence.shift();
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.observedSearchBounds.length>4)state.observedSearchBounds.shift();
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.previouslySeenCandidates.length>8)state.previouslySeenCandidates.shift();
+ while(overLimit()&&state.searchEvidence.length>4)state.searchEvidence.shift();
+ while(overLimit()&&state.observedSearchBounds.length>4)state.observedSearchBounds.shift();
+ while(overLimit()&&state.previouslySeenCandidates.length>8)state.previouslySeenCandidates.shift();
  // Derived comparisons are reproducible. Keep the actual inspected facts before
  // these repeated complete-composition reports, to avoid paid rereading cycles.
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.qualityReview?.comparisons.length){state.qualityReview.comparisons.shift();state.qualityReview.omittedComparisonCount=(state.qualityReview.omittedComparisonCount||0)+1;}
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.qualityReview?.requireEvidence&&state.qualityReview.validatedAlternatives?.length>1){state.qualityReview.validatedAlternatives.shift();state.qualityReview.omittedValidationCount=(state.qualityReview.omittedValidationCount||0)+1;}
+ while(overLimit()&&state.qualityReview?.comparisons.length){state.qualityReview.comparisons.shift();state.qualityReview.omittedComparisonCount=(state.qualityReview.omittedComparisonCount||0)+1;}
+ while(overLimit()&&state.qualityReview?.requireEvidence&&state.qualityReview.validatedAlternatives?.length>1){state.qualityReview.validatedAlternatives.shift();state.qualityReview.omittedValidationCount=(state.qualityReview.omittedValidationCount||0)+1;}
  const categoryAnchors=new Map();for(const item of state.inspectedDetails)if(item.category)categoryAnchors.set(item.category,item.skuOver);
  const proposed=new Set((proposedParts||[]).map(p=>p?.skuOver));
  // Keep newly inspected alternatives visible. The validated baseline and exact
  // proposed SKUs remain in metadata; its older detailed cards may be reloaded.
  const essential=new Set([...categoryAnchors.values(),...compared,...state.inspectedDetails.filter(i=>proposed.has(i.skuOver)&&!i.category).map(i=>i.skuOver)]);
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.inspectedDetails.length>8){let index=state.inspectedDetails.findIndex(i=>!selected.has(i.skuOver)&&!essential.has(i.skuOver));if(index<0)index=state.inspectedDetails.findIndex(i=>!essential.has(i.skuOver));if(index<0)break;state.omittedDetails.push(state.inspectedDetails.splice(index,1)[0].skuOver);}
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.previouslySeenCandidates.length>8)state.previouslySeenCandidates.shift();
+ while(overLimit()&&state.inspectedDetails.length>8){let index=state.inspectedDetails.findIndex(i=>!selected.has(i.skuOver)&&!essential.has(i.skuOver));if(index<0)index=state.inspectedDetails.findIndex(i=>!essential.has(i.skuOver));if(index<0)break;state.omittedDetails.push(state.inspectedDetails.splice(index,1)[0].skuOver);}
+ while(overLimit()&&state.previouslySeenCandidates.length>8)state.previouslySeenCandidates.shift();
  // Comparisons are derived from cards, so drop older derived rows before losing
  // the remaining component facts. They can be regenerated after inspecting a SKU.
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.qualityReview?.comparisons.length){state.qualityReview.comparisons.shift();state.qualityReview.omittedComparisonCount=(state.qualityReview.omittedComparisonCount||0)+1;}
+ while(overLimit()&&state.qualityReview?.comparisons.length){state.qualityReview.comparisons.shift();state.qualityReview.omittedComparisonCount=(state.qualityReview.omittedComparisonCount||0)+1;}
  // Audit repair must fit the HTTP budget even when eight full cards do not.
- if(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.reviewInvestigation)
+ if(overLimit()&&state.reviewInvestigation)
   state.reviewInvestigation={...state.reviewInvestigation,groups:state.reviewInvestigation.groups.map(g=>({...g,
    observedCandidateCount:g.candidates.length,candidates:g.candidates.slice(0,2),
    otherCandidates:g.candidates.slice(2).map(({parts:unused,name,...c})=>({...c,
     ...(c.fundedBy?{fundedBy:{category:c.fundedBy.category,baselineSku:c.fundedBy.baselineSku,skuOver:c.fundedBy.skuOver,saving:c.fundedBy.saving}}:{})}))}))};
- if(Buffer.byteLength(JSON.stringify(render()))>maxBytes)state.recentActions=state.recentActions.slice(-1);
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.searchEvidence.length)state.searchEvidence.shift();
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.observedSearchBounds.length)state.observedSearchBounds.shift();
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.previouslySeenCandidates.length)state.previouslySeenCandidates.shift();
- if(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.qualityReview?.baseline?.parts)
+ if(overLimit())state.recentActions=state.recentActions.slice(-1);
+ while(overLimit()&&state.searchEvidence.length)state.searchEvidence.shift();
+ while(overLimit()&&state.observedSearchBounds.length)state.observedSearchBounds.shift();
+ while(overLimit()&&state.previouslySeenCandidates.length)state.previouslySeenCandidates.shift();
+ if(overLimit()&&state.qualityReview?.baseline?.parts)
   state.qualityReview.baseline={...state.qualityReview.baseline,parts:state.qualityReview.baseline.parts.map(({skuOver,quantity,category,price})=>({skuOver,quantity,category,price}))};
- if(Buffer.byteLength(JSON.stringify(render()))>maxBytes)state.budgetEvidence.alternatives=state.budgetEvidence.alternatives.map(g=>({...g,items:g.items.slice(0,2)}));
- if(Buffer.byteLength(JSON.stringify(render()))>maxBytes){
+ if(overLimit())state.budgetEvidence.alternatives=state.budgetEvidence.alternatives.map(g=>({...g,items:g.items.slice(0,2)}));
+ if(overLimit()){
   // Preserve every observed candidate's resource facts and exact total, but
   // reconstruct full paired compositions from baseline + the two SKU changes.
   if(state.reviewInvestigation)state.reviewInvestigation={
@@ -159,11 +164,11 @@ function compactPlannerInput(input,{maxBytes=25000}={}){
   }).filter(c=>Object.keys(c.specifications).length||c.performance).slice(-24);
  };
  refreshOmittedFacts();
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.inspectedDetails.length){
+ while(overLimit()&&state.inspectedDetails.length){
   let index=state.inspectedDetails.findIndex(c=>!recentDetails.includes(c.skuOver));if(index<0)index=0;
   const card=state.inspectedDetails.splice(index,1)[0];state.omittedDetails.push(card.skuOver);refreshOmittedFacts();
  }
- while(Buffer.byteLength(JSON.stringify(render()))>maxBytes&&state.omittedCardFacts?.length)state.omittedCardFacts.shift();
+ while(overLimit()&&state.omittedCardFacts?.length)state.omittedCardFacts.shift();
  return render();
 }
 module.exports={compactPlannerInput};

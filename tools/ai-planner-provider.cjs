@@ -56,7 +56,7 @@ function createPlannerProvider({organizationId,runId,fetcher=fetch,minIntervalMs
   if(!Number.isFinite(minIntervalMs)||minIntervalMs<0||minIntervalMs>60000)throw Error('invalid_interval');
   if(!Number.isFinite(rateLimitBackoffMs)||rateLimitBackoffMs<0||rateLimitBackoffMs>60000)throw Error('invalid_interval');
   let nextStart=0;
-  const perform=async ({instructions,schema,input,signal,onReceipt,photos,selectionRecovery=false,auditRecovery=false,disputeAudit=false})=>{
+  const perform=async ({instructions,schema,input,signal,onReceipt,photos,selectionRecovery=false,auditRecovery=false,disputeAudit=false,wishAudit=false})=>{
     const originalToolInput=structuredCommands?input:null;
     let provider;
     if(fetcher===fetch&&cooldownStore){
@@ -166,6 +166,8 @@ function createPlannerProvider({organizationId,runId,fetcher=fetch,minIntervalMs
     const base=process.env.CORELAB_INTERNAL_API,secret=process.env.CORELAB_INTERNAL_SECRET||process.env.SESSION_SECRET;
     if(!base||!secret)throw Error('ai_not_configured');
     if(structuredCommands||decisionAuditMode)instructions+='\n'+require('./storage-power-quality.cjs').guidance;
+    if(!disputeAudit&&(structuredCommands||decisionAuditMode||comparisonMode))
+      instructions+='\n'+require('./build-price-narrative.cjs').pricingRule;
     if(selectionRecovery)instructions+="\nFinish the current step concisely. Keep every required comparison and address the outstanding findings. Avoid repeating shared facts.";
     // The backend counts Unicode code points, not JavaScript UTF-16 units.
     const instructionsChars=Array.from(instructions).length;
@@ -177,7 +179,10 @@ function createPlannerProvider({organizationId,runId,fetcher=fetch,minIntervalMs
     const packedDisputes=decisionAuditMode&&disputeAudit;
     let turns=splitTurns(packedDisputes?packAuditInput(input):input);
     const explanationId=explanationMode?crypto.createHash('sha256').update(JSON.stringify({instructions,input:turns,schema})).digest('hex'):null;
-    const serialize=()=>JSON.stringify({instructions,input:turns,schema,...(provider==='openai'&&photos?.length?{photos}:{}),...(runId?{build_run_id:runId,build_stage:decisionAuditMode?(auditRecovery?"audit_retry":"audit"):"selection"}:{}),...(provider?{expected_provider:provider}:{}),...(decisionAuditMode?{mode:auditRecovery?'audit_recovery':provider==='openai'?'audit_fast':'planner'}:explanationMode?{mode:'explanation',request_id:explanationId}:structuredCommands?{mode:selectionRecovery&&provider==='openai'?'selection_recovery':openaiEffort==='low'&&provider!=='kimi'&&!carefulSelection||provider==='openai'&&directWire&&!directWire.choosing?'planner_fast':reasoning?(comparison?'planner_review':'planner'):'dialogue'}:comparisonMode?{mode:provider==='openai'?'planner_fast':'planner'}:{})});
+    // An independent verdict for each wish x case can exceed 4096 tokens.
+    // Keep the selection stage for product photos, using the larger fast audit allowance.
+    const comparisonModelMode=provider==='openai'?(wishAudit?'audit_fast':'planner_fast'):'planner';
+    const serialize=()=>JSON.stringify({instructions,input:turns,schema,...(provider==='openai'&&photos?.length?{photos}:{}),...(runId?{build_run_id:runId,build_stage:decisionAuditMode?(auditRecovery?"audit_retry":"audit"):"selection"}:{}),...(provider?{expected_provider:provider}:{}),...(decisionAuditMode?{mode:auditRecovery?'audit_recovery':provider==='openai'?'audit_fast':'planner'}:explanationMode?{mode:'explanation',request_id:explanationId}:structuredCommands?{mode:selectionRecovery&&provider==='openai'?'selection_recovery':openaiEffort==='low'&&provider!=='kimi'&&!carefulSelection||provider==='openai'&&directWire&&!directWire.choosing?'planner_fast':reasoning?(comparison?'planner_review':'planner'):'dialogue'}:comparisonMode?{mode:comparisonModelMode}:{})});
     let body=serialize();
     const maxBodyBytes=decisionAuditMode||serverFacts&&JSON.parse(input[0].content).directCatalog?256000:40000;
     if(decisionAuditMode&&!packedDisputes&&(Buffer.byteLength(body)>maxBodyBytes||turns.length>61)){

@@ -1,5 +1,28 @@
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const {createPlannerProvider,fetchProviderAvailability}=require('../tools/ai-planner-provider.cjs');
+test('wish audit retains photo input and gets a larger response budget than cooling selection',async t=>{
+ const base=process.env.CORELAB_INTERNAL_API,secret=process.env.SESSION_SECRET;
+ process.env.CORELAB_INTERNAL_API='http://internal';process.env.SESSION_SECRET='test';
+ try{
+  const sent=[];
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+   if(url.includes('/ai/status'))return {ok:true,json:async()=>({ready:true,provider:'openai'})};
+   sent.push(JSON.parse(options.body));return {ok:true,json:async()=>({})};
+  });
+  const provider=createPlannerProvider({organizationId:1,runId:crypto.randomUUID(),comparisonMode:true,
+    cooldownStore:{remainingMs:()=>0}});
+  const args={input:[{role:'user',content:'{}'}],instructions:'Review',schema:{}};
+  const photos=['https://over-shop.kz/upload/case.png'];
+  await provider({...args,photos,wishAudit:true});
+  await provider(args);
+  assert.deepEqual(sent.map(b=>b.mode),['audit_fast','planner_fast']);
+  assert.equal(sent[0].build_stage,'selection');
+  assert.deepEqual(sent[0].photos,photos);
+ }finally{
+  if(base===undefined)delete process.env.CORELAB_INTERNAL_API;else process.env.CORELAB_INTERNAL_API=base;
+  if(secret===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=secret;
+ }
+});
 test('final hybrid comparison with SSD guidance fits the dialogue instruction limit',()=>{
  const options=['primary','endurance'].map((id,i)=>({id,total:1000+i,parts:[{skuOver:id,quantity:1}]}));
  const first={hybrid:true,request:{customerWishes:'любые пожелания',budgetPolicy:'budget_target',budget:1500,variantCount:3},
