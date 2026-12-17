@@ -1598,7 +1598,7 @@ function offerCheckout(current=()=>state.currentBuild){
     });
     return;
   }
-  choices('Готовы перейти к оформлению?', [{label:`Оформить за ${money(current().total)}`,value:'accept',checkout:true}, {label:'Изменить сборку',value:'edit',silent:true}], value=>{
+  choices('Готовы перейти к оформлению?', [{label:'Перейти к оформлению',value:'accept',checkout:true}, {label:'Изменить сборку',value:'edit',silent:true}], value=>{
     if(state.currentBuild!==current()||state.step!=='proposal')return;
     if(value==='accept')void confirmCurrentBuild();
     else openBuildEditor();
@@ -2071,11 +2071,6 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
       proposalMessage.querySelector('.proposal').outerHTML=html;
       proposalMessage.querySelector(sku?'[data-case-sku][aria-pressed="true"]':'[data-offer][aria-pressed="true"]')?.focus({preventScroll:true});
       if(proposalTranscript)proposalTranscript.html=html;
-      const action=proposalMessage.nextElementSibling?.querySelector('.choice span');
-      if(action&&!isIntercityDelivery(state)){
-        action.textContent='Оформить за '+money(build.total);
-        if(activeChoice?.options[0]?.value==='accept')activeChoice.options[0].label=action.textContent;
-      }
       saveChat();
     });
     const proposedAt=Date.now();

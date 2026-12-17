@@ -662,7 +662,7 @@ test('the checkout button starts pickup without adding a customer message',async
   assert.doesNotMatch(p.elements.get('#messages').children.map(message=>message.innerHTML).join(''),/Согласовать доставку|Доставка в другой город|WhatsApp/);
   const userMessages=()=>p.run('transcript.filter(row=>row.role==="user").length');
   const before=userMessages();
-  p.choose(p.run('"Оформить за "+money(490000)'));
+  p.choose('Перейти к оформлению');
   for(let i=0;i<10&&p.run('busy');i++)await new Promise(setImmediate);
   assert.equal(confirmations,1);
   assert.equal(p.run('state.step'),'pickup');
@@ -934,7 +934,8 @@ test('one suggested compatible part accepts a short yes, and declining keeps a n
   preview.children[1].events.click();
   assert.equal(oldCheckout.disabled,true);
   const current=p.elements.get('#messages').lastElementChild.lastElementChild.children[0];
-  assert.match(current.innerHTML,/Оформить за/);
+  assert.match(current.innerHTML,/Перейти к оформлению/);
+  assert.doesNotMatch(current.innerHTML,/₸/);
   assert.equal(current.disabled,false);
   assert.equal(p.run('state.currentBuild.total'),490000);
 });
@@ -1831,7 +1832,7 @@ test('an above-budget quote closes through explicit price acceptance, exact reva
  const html=p.elements.get('#messages').children.map(x=>x.innerHTML||'').join('');
  assert.ok(!html.includes('Указанного бюджета недостаточно'));assert.ok(!html.includes('Для минимального подходящего варианта не хватает'));
  assert.ok(html.includes('Итог выше лимита подбора'));assert.equal(p.run('state.budget'),130000);assert.equal(bodies.length,1);
- p.choose(p.run('`Оформить за ${money(state.currentBuild.total)}`'));await new Promise(setImmediate);
+ p.choose('Перейти к оформлению');await new Promise(setImmediate);
  assert.equal(bodies.length,2);assert.equal(bodies[1].budget,167784);assert.equal(bodies[1].partPreferences.maxTotal,167784);assert.ok(bodies[1].proposalParts);
  assert.equal(p.run('state.step'),'pickup');assert.equal(p.run('state.budget'),167784);
  p.choose('Адрес · готовность 18.11.2026 · '+p.run('money(167784)'));await new Promise(setImmediate);
