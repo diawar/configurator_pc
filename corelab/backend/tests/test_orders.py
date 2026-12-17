@@ -346,6 +346,21 @@ def test_saved_quote_is_promoted_once_and_confirmed_by_the_website(api, monkeypa
         assert db.scalar(select(func.count()).select_from(AuditLog).where(AuditLog.action=='order.website_order_placed')) == 1
 
 
+def test_promotion_pdf(api, monkeypatch):
+    monkeypatch.setattr(get_settings(), "corelab_data_secret", "test-promotion-encryption-only-123456")
+    from io import BytesIO
+    from pypdf import PdfReader
+    client, _ = api
+    order = payload()
+    order["snapshot"]["clubPricing"] = dict(total=167784, promotion=dict(
+        name="Зимняя акция", percent=7, end="2026-12-30", base=180413))
+    route = '/api/v1/internal/orders'
+    assert client.post(route, **signed(order)).status_code in (200, 201)
+    pdf = client.post(route+'/pdf', **signed({"idempotency_key": order["idempotency_key"]}))
+    text = " ".join(" ".join(p.extract_text().split()) for p in PdfReader(BytesIO(pdf.content)).pages)
+    assert "Зимняя акция" in text and "30.12.2026" in text and "180 413" in text and "167 784" in text
+
+
 def test_website_handoff_resumes_as_the_same_manager_request(api, monkeypatch):
     from io import BytesIO
     from pypdf import PdfReader

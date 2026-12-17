@@ -436,7 +436,7 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     }
     warnings.push(...(wiring.warnings||[]),...frontUsbWarnings(enclosure.frontUsbHeaders,board.internalUsbHeaders,wiring.usb2));
     const parts=[...selected.values(),...drives.slice(1)].map(({row,offer,quantity})=>({skuOver:row.skuOver,category:row.category,name:row.product.name,
-      quantity,price:Math.round(offer.price*quantity*100)/100,...bonusPriceForQuantity(offer.bonusPrice,quantity),...loanPriceForQuantity(offer,quantity),
+      quantity,price:Math.round(offer.price*quantity*100)/100,...bonusPriceForQuantity(offer.bonusPrice,quantity,offer.promotion),...loanPriceForQuantity(offer,quantity),
       supplier:offer.supplier,transferBusinessDays:offer.days}));
     const total=parts.reduce((sum,p)=>sum+Math.round(p.price*100),0)/100;
     const budget=Math.min(request.budget,preferences.maxTotal??Infinity);

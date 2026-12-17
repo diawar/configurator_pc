@@ -100,6 +100,9 @@ def subtotal(items):
 
 def basket(snapshot, links, *, missing=None):
     items = []
+    if "promotionTotal" in snapshot and (snapshot["total"] != snapshot["promotionTotal"] or
+            any(p.get("bonusPrice") != p["price"] for p in snapshot["parts"])):
+        raise ExportError("Цена заказа не совпадает с подтверждённой акционной ценой")
     for part in snapshot["parts"]:
         url = lookup(links, str(part["skuOver"]))
         match = re.fullmatch(r"https://over-shop\.kz/catalog/[^?#]+/([1-9][0-9]*)/", url or "")
@@ -131,6 +134,9 @@ def enqueue(db, order):
     if not org.bitrix_webhook_ciphertext or db.get(BitrixOrderExport, order.id):
         return
     payload = {k: order.snapshot[k] for k in ('parts','total','city','intercityDelivery','deliveryCity','pickupBranch','readyDate') if k in order.snapshot}
+    club = order.snapshot.get("clubPricing") or {}
+    if club.get("promotion") and order.payment_method in ("Полная оплата", "Удалённая оплата Kaspi", "Удалённая оплата картой"):
+        payload["promotionTotal"] = club["total"]
     job = BitrixOrderExport(order_id=order.id, payload=payload, due_at=int(time.time()))
     db.add(job)
     return job

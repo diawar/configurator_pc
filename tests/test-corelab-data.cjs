@@ -9,6 +9,29 @@ const operations={branches:[{code:'PAV',name:'PAV',city:'Павлодар',kind:
   routes:[{from_branch:'AZ',to_branch:'PAV',workdays:5},{from_branch:'AZ',to_branch:'ALP',workdays:1},{from_branch:'AZ',to_branch:'AS',workdays:5}]};
 const createCorelabData=(items,root,settings)=>createData(items,root,{operations,...settings});
 
+test('promotion discounts city bonus per unit, inclusive Kazakhstan dates, preserves loan',t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-16T18:59:59Z')});
+  const promotion={enabled:true,name:'Зимняя акция',percent:7,start:'2026-12-17',end:'2026-12-17'};
+  const data=createData([{skuOver:'801',name:'RAM',category:'Оперативная память',attributes:{memory_frequency:6000},
+    offers:[{price:118000,priceBonus:95000,cityPrices:{Павлодар:{priceBonus:114760}},dealersData:['OVER PAV (2)']}]}],
+    undefined,{operations:{...operations,promotion}});
+  const read=budgetPayment=>data.getBuildCandidates('Павлодар','PAV',{budgetPayment})[0].offer;
+  assert.equal(read().bonusPrice,114760);
+  t.mock.timers.tick(1000);
+  const offer=read('full');
+  assert.equal(offer.price,106727);
+  assert.equal(offer.loanPrice,118000);
+  assert.equal(read().price,118000);
+  const {bonusPriceForQuantity}=require('../tools/pc-builder.cjs');
+  const {clubQuotePricing}=require('../app/quote-part-order.js');
+  const club=clubQuotePricing({total:236000,parts:[{price:236000,...bonusPriceForQuantity(offer.bonusPrice,2,offer.promotion)}]});
+  assert.equal(club.total,213454);
+  assert.equal(club.promotion.base,229520);
+  assert.equal(require('../tools/pc-builder.cjs').quoteExpiry('2026-12-17T12:00:00Z',[offer]),'2026-12-17T19:00:00.000Z');
+  t.mock.timers.tick(86400000);
+  assert.equal(read().bonusPrice,114760);
+});
+
 test('P1 bonus price follows the selected warehouse offer and zero is omitted',()=>{
   const data=createCorelabData([
     {skuOver:'801',name:'RAM',category:'Оперативная память',attributes:{memory_frequency:6000},

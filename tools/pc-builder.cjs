@@ -357,10 +357,18 @@ function getOffers(product, warehouses, destinationCity, options = {}) {
   return offers;
 }
 
-function bonusPriceForQuantity(unitPrice,quantity){
+function quoteExpiry(createdAt,parts){
+  let until=Date.parse(createdAt)+86400000;
+  const end=parts.find(part=>part.promotion)?.promotion.end;
+  if(end)until=Math.min(until,Date.parse(end+'T00:00:00+05:00')+86400000);
+  return new Date(until).toISOString();
+}
+
+function bonusPriceForQuantity(unitPrice,quantity,promotion){
   const unitCents=Math.round(unitPrice*100);
   const totalCents=unitCents*quantity;
-  return Number.isSafeInteger(totalCents)&&totalCents>0?{bonusPrice:totalCents/100}:{};
+  return Number.isSafeInteger(totalCents)&&totalCents>0?{bonusPrice:totalCents/100,
+    ...(promotion?{promotion:{...promotion,base:Math.round(promotion.base*100)*quantity/100}}:{})}:{};
 }
 
 function loanPriceForQuantity(offer,quantity){
@@ -382,7 +390,7 @@ function pickupOptionsForBuild(build, localData, branches, urgent) {
       const offer=offerForQuantity(row,part.quantity);
       if (!offer) return null;
       return {...part, price: Math.round(offer.price*part.quantity*100)/100,
-        ...bonusPriceForQuantity(offer.bonusPrice,part.quantity),...loanPriceForQuantity(offer,part.quantity),supplier: offer.supplier,
+        ...bonusPriceForQuantity(offer.bonusPrice,part.quantity,offer.promotion),...loanPriceForQuantity(offer,part.quantity),supplier: offer.supplier,
         stock: offer.quantity, transferBusinessDays: offer.days};
     });
     if (parts.some(part => !part)) continue;
@@ -1265,7 +1273,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
                         ['Для выбранных задач нет подтверждённых тестов всех CPU/GPU этой сборки. Совместимость проверена; оптимальность по производительности не подтверждена.']:[])],
                     parts: parts.map(row => ({skuOver:row.product.skuOver,category:row.category,
                       name:row.product.name,productUrl:row.product.productUrl||null,quantity:row.quantity||1,price:Math.round(row.offer.price*(row.quantity||1)*100)/100,
-                      ...bonusPriceForQuantity(row.offer.bonusPrice,row.quantity||1),...loanPriceForQuantity(row.offer,row.quantity||1),supplier:row.offer.supplier,
+                      ...bonusPriceForQuantity(row.offer.bonusPrice,row.quantity||1,row.offer.promotion),...loanPriceForQuantity(row.offer,row.quantity||1),supplier:row.offer.supplier,
                       transferBusinessDays:row.offer.days,stock:row.offer.quantity}))
                   };
                   const ranked = {build:candidate,utility};
@@ -1313,7 +1321,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
   const urgent=require('./urgent-build.cjs').isUrgent({tasks},preferred);
   try { schedule=buildSchedule(createdAt, selected.maxTransferBusinessDays, localData.getOperations?.() || {}, {parts:selected.parts,destinationCity,destinationBranch,urgent,requireBranches:typeof localData.getOperations==='function'}); }
   catch { return {ok:false,code:'needs_review',city:destinationCity,reasons:['Проверьте календари складов отправления и филиала сборки.'],rulesVersion}; }
-  return {ok:true,utility:best.utility,build:{...selected,advantages:buildAdvantages(selected.parts,inventory,{...selected,partPreferences:preferred}),...schedule,...(fpsEstimate?{fpsEstimate}:{}),...(gameBenchmark?{gameBenchmark}:{}),createdAt,expiresAt:new Date(Date.parse(createdAt)+86400000).toISOString(),priceValidDays:1,
+  return {ok:true,utility:best.utility,build:{...selected,advantages:buildAdvantages(selected.parts,inventory,{...selected,partPreferences:preferred}),...schedule,...(fpsEstimate?{fpsEstimate}:{}),...(gameBenchmark?{gameBenchmark}:{}),createdAt,expiresAt:quoteExpiry(createdAt,selected.parts),priceValidDays:1,
     assemblyFree:true,alternatives:buildCount-1,
     remainingBudget:Math.max(0,budget-selected.total)}};
 }
@@ -1341,5 +1349,5 @@ function compareBuilds(a,b) {
     a.build.parts.map(p=>p.skuOver).join(':').localeCompare(b.build.parts.map(p=>p.skuOver).join(':'));
 }
 
-module.exports = {loanPriceForQuantity,buildPc, getOffer, getOffers, bonusPriceForQuantity, driveBayFit, cpuPowerConnectorFit, gpuPowerFit, caseFanHeaderFit, fanMountCount, m2MountFit, motherboardCaseFit, CATEGORY_FACT,
+module.exports = {quoteExpiry,loanPriceForQuantity,buildPc, getOffer, getOffers, bonusPriceForQuantity, driveBayFit, cpuPowerConnectorFit, gpuPowerFit, caseFanHeaderFit, fanMountCount, m2MountFit, motherboardCaseFit, CATEGORY_FACT,
   socketName,chipsetSocket,caseSupportsRadiator,frontUsbWarnings,isDesktopRamFormFactor,uncheckedRules,resolutionRequirements,gamingBudgetError};

@@ -106,10 +106,17 @@ function clubQuotePricing(build){
   const installment=paymentPricedBuild(build,'В рассрочку')?.total;
   const installmentCents=Math.round(installment*100);
   const clubCents=Math.round(total*100);
-  if(!Number.isSafeInteger(installmentCents)||installmentCents<=clubCents)return {total};
+  const result={total};
+  const promo=build.parts[0].promotion;
+  if(promo && build.parts.every(p=>p.promotion?.name===promo.name&&p.promotion.percent===promo.percent&&
+      p.promotion.start===promo.start&&p.promotion.end===promo.end&&Number.isFinite(p.promotion.base))){
+    const base=build.parts.reduce((sum,p)=>sum+Math.round(p.promotion.base*100),0)/100;
+    result.promotion={...promo,base};
+  }
+  if(!Number.isSafeInteger(installmentCents)||installmentCents<=clubCents)return result;
   const savings=installmentCents-clubCents;
   const ratio=savings/installmentCents;
-  return {total,discount:{percent:ratio<0.0001?'менее 0,01 %':quoteDiscountPercent.format(ratio),amount:savings/100}};
+  return {...result,discount:{percent:ratio<0.0001?'менее 0,01 %':quoteDiscountPercent.format(ratio),amount:savings/100}};
 }
 
 function paymentQuoteIdentity(build,method){

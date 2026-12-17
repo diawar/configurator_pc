@@ -75,32 +75,39 @@ def specs(calc):
                 watts=units(watts) if len(watts) <= 9 else "")
 
 
-def cover(calc):
+def cover(calc, case_image):
     data = specs(calc)
-    image = Image.open(ASSETS / "over-post.jpg").convert("RGB")
+    ink = "#202126"
+    image = Image.new("RGB", (1080, 1080), "#f4f0e9")
     d = ImageDraw.Draw(image)
-    write(d, (54, 53), "OVER", 47, 170, ORANGE)
-    write(d, (240, 64), calc["city"], 31, 290)
-    title = TITLES.get(calc["purpose"], "Готовый ПК").rsplit(" ", 1)
-    write(d, (48, 157), title[0], 102, 470)
-    write(d, (48, 271), title[1], 100, 475, ORANGE)
-    for i, (key, name) in enumerate([("cpu", "Процессор"), ("gpu", "Видеокарта")]):
-        if not data[key]:
-            continue
-        y = 419 + i * 130
-        write(d, (56, y), name + ("  " + data["vram"] if i else ""), 28, 470, GREY)
-        write(d, (54, y + 47), data[key], 49, 472)
-    details = [("ОЗУ", str(data["ram"]) + " ГБ" if data["ram"] else ""),
-               ("SSD NVMe" if data["nvme"] else "SSD", data["disk"]), ("Блок питания", data["watts"])]
-    items = [(k, v) for k, v in details if v]
-    if items:
-        d.rounded_rectangle((40, 706, 1040, 841), 25, "#1c1f27")
-        for i, (key, value) in enumerate(items):
-            x = 81 + 980 * i // len(items)
-            write(d, (x, 731), key, 29, 280, GREY)
-            write(d, (x, 776), value, 40, 280)
-    write(d, (52, 931), "Цена в рассрочку", 40, 424)
-    write(d, (510, 914), money(calc["loan_price"]), 84, 522, ORANGE)
+    write(d, (40, 34), "OVER", 51, 205, "#ed6300")
+    write(d, (325, 44), calc["city"], 32, 248, ink)
+    title = TITLES.get(calc["purpose"], "Готовый ПК")
+    write(d, (1040 - int(font(36).getlength(title)), 41), title, 36, 460, ink)
+    d.line((40, 117, 1040, 117), "#cbc6bc", 2)
+    d.ellipse((-170, 140, 554, 864), ORANGE)
+    d.rounded_rectangle((503, 151, 1051, 1046), 38, ink)
+    scale = min(506 / case_image.width, 824 / case_image.height)
+    case = case_image.resize(tuple(round(side * scale) for side in case_image.size), Image.Resampling.LANCZOS)
+    image.paste(case, (270 - case.width // 2, 592 - case.height // 2), case)
+    gpu = data["gpu"]
+    label = "Видеокарта" if gpu else "Процессор"
+    if data["vram"]:
+        label += " · " + data["vram"]
+    write(d, (551, 208), label, 30, 452, ORANGE)
+    write(d, (548, 266), gpu or data["cpu"], 78, 460)
+    rows = [("Процессор", data["cpu"] if gpu else ""),
+            ("ОЗУ", str(data["ram"]) + " ГБ" if data["ram"] else ""),
+            ("SSD NVMe" if data["nvme"] else "SSD", data["disk"]), ("Блок питания", data["watts"])]
+    rows = [(k, v) for k, v in rows if v]
+    for i, (name, value) in enumerate(rows):
+        y = 383 + 403 * i // len(rows)
+        d.line((551, y, 1003, y), "#424349", 2)
+        write(d, (551, y + 17), name, 23, 450, GREY)
+        write(d, (551, y + 49), value, 35, 450)
+    d.rounded_rectangle((527, 803, 1027, 1021), 24, ORANGE)
+    write(d, (554, 846), "Цена в рассрочку", 33, 450, ink)
+    write(d, (551, 909), money(calc["loan_price"]), 74, 452, ink)
     return jpeg(image)
 
 

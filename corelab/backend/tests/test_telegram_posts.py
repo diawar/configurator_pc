@@ -43,6 +43,14 @@ def test_selects_city_bonus_and_multiplies_saved_quantity():
     assert result == {"available": True, "club_price": "47000.50", "loan_price": "52000.00"}
 
 
+def test_club_promotion_is_per_unit_and_does_not_change_loan():
+    settings = operations([]).model_dump()
+    settings["promotion"] = dict(name="Зима", enabled=True, start="2020-01-01", end="2099-01-01", percent=7)
+    result = catalogue_price(Counter(ram=2), [("ram", offer(["PAV (3)"], price=118000, price_bonus=114760))],
+                             Operations.model_validate(settings), "Павлодар", p1=True)
+    assert result == {"available": True, "club_price": "213454", "loan_price": "236000.00"}
+
+
 def test_ignores_stock_that_has_no_route_or_not_enough_units():
     stock = [
         ("cpu", offer(["ALP (5)"], price_bonus=40000)),

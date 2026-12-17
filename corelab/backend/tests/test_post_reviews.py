@@ -1,5 +1,6 @@
 from types import SimpleNamespace
 from unittest.mock import Mock
+from PIL import Image
 import pytest
 from sqlalchemy import select
 from app import post_reviews as reviews, telegram_posts as posts, telegram_publishing as publishing
@@ -13,11 +14,14 @@ def test_private_review(api, monkeypatch, outcome):
     _, factory = api
     with factory() as db:
         db.get(User, 1).role = "chief_admin"
+        db.get(reviews.Organization, 1).product_links = {"items": {"3": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/123/"}}
         oid = add(db, "new")
         db.commit()
     calc = dict(id=oid, city="Павлодар", purpose="gaming", available=True, loan_price="420000",
                 parts=[dict(name=name, quantity=1, sku=str(i)) for i, name in enumerate([
-                    "Процессор AMD Ryzen 5 5500", "Видеокарта RTX 5060 8GB", "SSD NVMe 1TB"])])
+                    "Процессор AMD Ryzen 5 5500", "Видеокарта RTX 5060 8GB", "SSD NVMe 1TB", "Корпус Test"])])
+    monkeypatch.setattr("app.post_case.fetch", lambda *_: b'<meta property="og:image" content="/upload/iblock/abc/case.webp">')
+    monkeypatch.setattr("app.post_case.cutout", lambda _: Image.new("RGBA", (300, 400), "black"))
     monkeypatch.setattr(posts, "current_calculation", lambda *_: calc)
     monkeypatch.setattr(posts, "publishing_token", lambda _: "test")
     monkeypatch.setattr(reviews, "publishing_token", lambda _: "test")

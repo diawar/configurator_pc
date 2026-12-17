@@ -63,7 +63,22 @@ class IntercityDelivery(Input):
         return value
 
 
+class Promotion(Input):
+    enabled: bool = Field(strict=True)
+    name: str = Field(min_length=1, max_length=60, pattern=r"^[^\x00-\x1f<>]+$")
+    percent: StrictInt = Field(ge=1, le=99)
+    start: date
+    end: date
+
+    @model_validator(mode="after")
+    def interval(self):
+        if self.start > self.end:
+            raise ValueError("Дата окончания акции раньше начала")
+        return self
+
+
 class Operations(Input):
+    promotion: Promotion | None = None
     version: int = Field(default=0, ge=0)
     assembly_workdays: int = Field(default=2, ge=0, le=365, strict=True)
     intercity_branch_code: str | None = Field(default=None, min_length=1, max_length=40)

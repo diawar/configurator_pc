@@ -9,6 +9,22 @@ function setup(){
   parts:[{skuOver:'sku',quantity:1,price:167784,name:'CPU',category:'Процессоры'}],pickupBranch:{code:'ALP',name:'Филиал',readyDate:'2026-11-20'}};
  return {build,body:{sessionId:'a'.repeat(48),requestId:'b'.repeat(48),name:'Тест',contact:'test@example.invalid',paymentMethod:'Удалённая оплата Kaspi',consent:true,buildConsent:true,consentVersion:'order-contact-v2',quote:quoteIdentity(build)},chatService:{recordedCheckout:()=>({build,profile:{cpu:'AMD',budget:130000}})}};
 }
+for(const method of ['Удалённая оплата Kaspi','Рассрочка Kaspi'])test('promotion checkout '+method,async t=>{
+ const old=process.env.SESSION_SECRET; process.env.SESSION_SECRET='test-only';
+ t.after(()=>{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;});
+ const {build,body,chatService}=setup();
+ build.total=236000;
+ Object.assign(build.parts[0],{quantity:2,price:236000,bonusPrice:213454,
+   promotion:{name:'Акция',percent:7,start:'2020-01-01',end:'2099-12-31',base:229520}});
+ body.paymentMethod=method;body.quote=quoteIdentity(build,method);
+ let stored;
+ await submitOrder(body,{organizationId:1,chatService,revalidate:async()=>({status:200,payload:{build}}),
+   post:async(path,org,data)=>{if(path.endsWith('/receipt'))return {status:404};stored=data.snapshot;return {status:200};}});
+ assert.equal(stored.total,method==='Рассрочка Kaspi'?236000:213454);
+ assert.equal(stored.parts[0].price,stored.total);
+ assert.equal(stored.clubPricing.promotion.base,229520);
+});
+
 test('an intercity calculation cannot be submitted as a pickup order',async()=>{
  const {build,body,chatService}=setup();
  build.deliveryCity='Шымкент';

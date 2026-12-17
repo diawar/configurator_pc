@@ -43,6 +43,12 @@ function updateWelcomeStart(){
   welcomeStart.querySelector('small').hidden=catalogState!=='ready';
 }
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₸';
+function promotionText(promo){
+  return promo.name+' · −'+promo.percent+'% от клубной цены до '+promo.end.split('-').reverse().join('.')+' включительно';
+}
+function promotionMarkup(promo){
+  return promo?'<span class="budget-alert" style="display:block;margin-top:8px"><strong>'+escapeHTML(promotionText(promo))+'</strong><br>Без акции '+money(promo.base)+' · скидка уже учтена</span>':'';
+}
 function clubSavingsMarkup(pricing){
   const discount=pricing?.discount;
   return discount?` · скидка <strong>${discount.percent}</strong> · экономия <strong>${money(discount.amount)}</strong>`:'';
@@ -2002,7 +2008,8 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
     const hasBonusPrice=part=>Number.isFinite(part.bonusPrice)&&part.bonusPrice>0;
     const clubPricing=clubQuotePricing(build);
     const bonusTotal=clubPricing?.total??null;
-    const clubSavings=clubSavingsMarkup(clubPricing);
+    const clubSavings=(clubPricing?.promotion?' · экономия к рассрочке '+money(clubPricing.discount?.amount??0):clubSavingsMarkup(clubPricing))
+      +promotionMarkup(clubPricing?.promotion);
     const rows=orderedQuoteParts(build.parts).map(part=>{
       const name=productNameMarkup(part);
       const quantity=part.quantity>1?`${part.quantity} шт. × `:'';
@@ -2037,7 +2044,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
       Number.isFinite(fpsEstimate.averageFps)
       ? `<p class="note"><a href="${escapeHTML(fpsEstimate.url)}" target="_blank" rel="noopener noreferrer">Оценка pc-builds.com</a> для ${escapeHTML(fpsEstimate.game)} при ${fpsEstimate.resolution==='4K'?'4K':'QHD'} и средних настройках: около ${escapeHTML(fpsEstimate.averageFps)} FPS. Это расчёт сайта для модели CPU и GPU, не измерение предложенной сборки; он не влияет на подбор.${fpsEstimate.resolution==='4K'&&fpsEstimate.averageFps<60?' До 60 FPS на этих настройках оценка не дотягивает.':''}</p>`:'';
     const budgetDetails=(build.budgetComparisons||[]).map(c=>`<details><summary>${money(c.total)} · ${c.total>=build.total?'доплата':'экономия'} ${money(Math.abs(c.total-build.total))}</summary><p>${escapeHTML(c.reason)}</p><ul>${orderedQuoteParts(c.parts).map(p=>`<li>${escapeHTML(p.name)}${p.quantity>1?' × '+p.quantity:''}</li>`).join('')}</ul></details>`).join('');
-    return `<div class="proposal"><div class="pdf-share-heading"><h3>Подбор системного блока · ${money(build.total)}</h3>${shareIcon('Поделиться PDF расчёта')}</div><small class="pdf-share-status" role="status"></small>${offers.length>1?'<div class="offer-switch" role="group" aria-label="Варианты сборки">'+offers.map((o,i)=>`<button type="button" data-offer="${i}" aria-pressed="${i===active}">${offerSwitchLabel(o,i,offers[0])}</button>`).join('')+'</div>':''}<p class="note">Город сборки: ${escapeHTML(city)} · Ваш бюджет: ${money(build.budget)}</p>${shipping}${deliveryDateMarkup(build.readyDate,delivery?'Ориентир готовности к отправке':undefined)}${build.overBudget?`<p class="budget-alert">Итог выше лимита подбора на ${money(build.budgetDeficit??(build.total-(build.effectiveBudget??build.budget)))}.</p>`:''}${(build.preferenceNotes||[]).map(note=>`<p class="budget-alert">${escapeHTML(note)}</p>`).join("")}${advantages}${caseChoicesMarkup(originals[visible[active].index],build)}${rows}${usbWarnings}<div class="part"><span>Сборка компьютера</span><strong>Бесплатно</strong></div><div class="total"><span>Итого</span><span>${money(build.total)}</span></div>${build.budgetPayment==='full'?`<p class="note">Итог при полной оплате${clubSavings}</p>`:bonusTotal!==null?`<p class="note">Клубная цена (при оплате сразу): <strong>${money(bonusTotal)}</strong>${clubSavings}</p>`:''}<p class="note">${timing}</p>${deliveryTerms}${fpsEstimateNote}<p class="note">Цена действительна один день с момента этого предложения.</p>${noiseNote}${budgetDetails?'<h4>Что даёт доплата в пределах бюджета</h4>'+budgetDetails:''}</div>`;};
+    return `<div class="proposal"><div class="pdf-share-heading"><h3>Подбор системного блока · ${money(build.total)}</h3>${shareIcon('Поделиться PDF расчёта')}</div><small class="pdf-share-status" role="status"></small>${offers.length>1?'<div class="offer-switch" role="group" aria-label="Варианты сборки">'+offers.map((o,i)=>`<button type="button" data-offer="${i}" aria-pressed="${i===active}">${offerSwitchLabel(o,i,offers[0])}</button>`).join('')+'</div>':''}<p class="note">Город сборки: ${escapeHTML(city)} · Ваш бюджет: ${money(build.budget)}</p>${shipping}${deliveryDateMarkup(build.readyDate,delivery?'Ориентир готовности к отправке':undefined)}${build.overBudget?`<p class="budget-alert">Итог выше лимита подбора на ${money(build.budgetDeficit??(build.total-(build.effectiveBudget??build.budget)))}.</p>`:''}${(build.preferenceNotes||[]).map(note=>`<p class="budget-alert">${escapeHTML(note)}</p>`).join("")}${advantages}${caseChoicesMarkup(originals[visible[active].index],build)}${rows}${usbWarnings}<div class="part"><span>Сборка компьютера</span><strong>Бесплатно</strong></div><div class="total"><span>Итого</span><span>${money(build.total)}</span></div>${build.budgetPayment==='full'?`<p class="note">Итог при полной оплате${clubSavings}</p>`:bonusTotal!==null?`<p class="note">Клубная цена (при оплате сразу): <strong>${money(bonusTotal)}</strong>${clubSavings}</p>`:''}<p class="note">${timing}</p>${deliveryTerms}${fpsEstimateNote}<p class="note">${clubPricing?.promotion?'Цена действует до '+new Date(build.expiresAt).toLocaleString('ru-RU',{timeZone:'Asia/Almaty',dateStyle:'short',timeStyle:'short'})+' по времени Астаны.':'Цена действительна один день с момента этого предложения.'}</p>${noiseNote}${budgetDetails?'<h4>Что даёт доплата в пределах бюджета</h4>'+budgetDetails:''}</div>`;};
     let build=offers[active];state.currentBuild=build;
     state.variantIndex=visible[active].index;state.variantQuoteDate=result.build.createdAt;
     const proposalMessage=bot(renderOffer(build));
@@ -2381,7 +2388,7 @@ function askPayment(fromCalculation=false) {
   const full=paymentPricedBuild(state.currentBuild,'Полная оплата');
   const installment=paymentPricedBuild(state.currentBuild,'В рассрочку');
   if(!demoMode&&(state.currentBuild.paymentPricing==='p1'||state.currentBuild.parts?.some(part=>part.bonusPrice>0))){
-    bot(full?`<p>Полная оплата — <strong>${money(full.total)}</strong>. В рассрочку — <strong>${money(installment?.total)}</strong>.</p>`:
+    bot(full?promotionMarkup(clubQuotePricing(full)?.promotion)+`<p>Полная оплата — <strong>${money(full.total)}</strong>. В рассрочку — <strong>${money(installment?.total)}</strong>.</p>`:
       '<p>Для части деталей нет клубной цены. Для этой сборки доступна рассрочка.</p>');
   }
   const methods=[...(full?['Полная оплата']:[]),...(installment?['В рассрочку']:[])];
@@ -2566,10 +2573,13 @@ function finish(method,calculationOnly=false) {
   const terms=$('#order-terms');
   terms.replaceChildren();
   const branch=state.currentBuild.pickupBranch;
-  const club=method===null?clubQuotePricing(priced):null;
+  const pricing=clubQuotePricing(priced);
+  const club=method===null?pricing:null;
+  const promo=['В рассрочку','Рассрочка Kaspi'].includes(method)?null:pricing?.promotion;
   for(const [label,value] of [
     ['Итого',money(priced.total)],
     ...(club&&club.total!==priced.total?[['Клубная цена',money(club.total)]]:[]),
+    ...(promo?[['Акция',promotionText(promo)]]:[]),
     [intercity?'Филиал сборки':'Получение',pickupAddress(branch)||'Адрес уточняется'],
     ...(intercity?[['Город доставки',priced.deliveryCity||'Укажете в заявке']]:[]),
     [intercity?'Ориентировочная готовность к отправке':'Ориентировочная дата готовности',branch.readyDate.split('-').reverse().join('.')],

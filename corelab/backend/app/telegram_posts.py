@@ -2,7 +2,7 @@
 from base64 import b64encode
 from . import post_reviews, post_art
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 import re
 import time
@@ -38,6 +38,9 @@ def catalogue_price(quantities, offers, operations, city, *, p1):
     for route in operations.routes:
         incoming[route.to_branch].add(route.from_branch)
 
+    promo = getattr(operations, "promotion", None)
+    today = datetime.now(timezone(timedelta(hours=5))).date()
+    percent = promo.percent if promo and promo.enabled and promo.start <= today <= promo.end else 0
     totals = {"club_price": [], "loan_price": []}
     available = False
     for destination in destinations:
@@ -63,7 +66,10 @@ def catalogue_price(quantities, offers, operations, city, *, p1):
                 ("loan_price", offer.price),  # P1 priceLoan, independent of the regional retail price.
             ):
                 if price is not None and price > 0:
-                    prices[key][sku].append(Decimal(str(price)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+                    unit = Decimal(str(price)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                    if key == "club_price" and percent:
+                        unit = max(Decimal(1), (unit * (100 - percent) / 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+                    prices[key][sku].append(unit)
 
         if in_stock == quantities.keys():
             available = True

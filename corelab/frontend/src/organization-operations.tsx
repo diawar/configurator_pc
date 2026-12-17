@@ -9,7 +9,8 @@ type Branch = Calendar & { code: string; name: string; city: string; address: st
 type Route = { from_branch: string; to_branch: string; workdays: number }
 type Exception = { date: string; working: boolean; note: string }
 type IntercityDelivery = { terms: string; terms_url: string | null; contact_url: string | null }
-export type Operations = { version: number; assembly_workdays: number; intercity_branch_code?: string | null; intercity_delivery?: IntercityDelivery | null; branches: Branch[]; routes: Route[] }
+type Promotion = { enabled: boolean; name: string; percent: number; start: string; end: string }
+export type Operations = { promotion?: Promotion | null; version: number; assembly_workdays: number; intercity_branch_code?: string | null; intercity_delivery?: IntercityDelivery | null; branches: Branch[]; routes: Route[] }
 const canAssembleIntercity = (branch: Branch) => branch.active && (branch.kind ?? 'branch') === 'branch' && Boolean(branch.code.trim() && branch.city.trim())
 const weekdays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье']
 
@@ -146,7 +147,7 @@ export function OrganizationOperations({ editable, requiredFields = false, onSav
       if (!branchCities.size || (branchCities.size > 1 && !value.intercity_branch_code)) { setError('Выберите основной филиал для междугородней доставки.'); return }
     }
     setBusy(true)
-    try { const saved = await request('', value); setValue(saved); setSavedValue(saved); setDirty(false); writeOperationsDraft(draftKey, null); setDraftStored(false); setMessage('Филиалы, сроки и календари сохранены.'); onSaved?.() }
+    try { const saved = await request('', value); setValue(saved); setSavedValue(saved); setDirty(false); writeOperationsDraft(draftKey, null); setDraftStored(false); setMessage(JSON.stringify(savedValue?.promotion ?? null) !== JSON.stringify(saved.promotion ?? null) ? 'Настройки акции и филиалов сохранены.' : 'Филиалы, сроки и календари сохранены.'); onSaved?.() }
     catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
   async function calculate(event: FormEvent) {
@@ -163,6 +164,19 @@ export function OrganizationOperations({ editable, requiredFields = false, onSav
       {!editable && <p className="settings-help">Изменять настройки может администратор компании.</p>}
       <form onSubmit={save}>
         <fieldset disabled={!editable || busy}>
+          <section className="operations-section">
+            <h3>Акция на клубную цену</h3>
+            <p className="settings-help">При полной оплате во всех городах. Даты включительно по времени Казахстана. Цена в рассрочку сохраняется.</p>
+            {value.promotion ? <>
+              <label><input type="checkbox" checked={value.promotion.enabled} onChange={e => change({promotion:{...value.promotion!,enabled:e.target.checked}})} /> Включить акцию в указанный период</label>
+              <label>Название акции<input required maxLength={60} value={value.promotion.name} onChange={e => change({promotion:{...value.promotion!,name:e.target.value}})} /></label>
+              <label>Скидка от клубной цены, %<input required type="number" min={1} max={99} step={1} value={value.promotion.percent || ''} onChange={e => change({promotion:{...value.promotion!,percent:Number(e.target.value)}})} /></label>
+              <label>Начало<input required type="date" value={value.promotion.start} onChange={e => change({promotion:{...value.promotion!,start:e.target.value}})} /></label>
+              <label>Окончание<input required type="date" min={value.promotion.start} value={value.promotion.end} onChange={e => change({promotion:{...value.promotion!,end:e.target.value}})} /></label>
+              <button className="catalog-button" type="button" onClick={() => change({promotion:null})}>Убрать акцию</button>
+            </> : <button className="catalog-button" type="button" onClick={() => change({promotion:{enabled:false,name:'',percent:0,start:'',end:''}})}>Добавить акцию</button>}
+            {editable && (value.promotion || savedValue?.promotion) && <button type="submit" className="catalog-button button-cta" disabled={!dirty}>Сохранить акцию и настройки филиалов</button>}
+          </section>
           <section className="operations-section"><h3><AppIcon name="monitor" />Сборка</h3>
           <label>Время на сборку, рабочих дней{requiredFields && ' *'}<input type="number" min={0} max={365} step={1} required value={value.assembly_workdays} onChange={e => change({ assembly_workdays: Number(e.target.value) })} onBlur={e => {
             if (e.currentTarget.validity.valid) e.currentTarget.value = String(e.currentTarget.valueAsNumber)

@@ -59,6 +59,10 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
     if (branchCode && !branchWarehouses.has(branchCode)) branchWarehouses.set(branchCode, organizationWarehouses(settings?.operations, branchCode));
     const destinationWarehouses = branchCode ? branchWarehouses.get(branchCode) : warehouses;
     const result=[];
+    const promo=settings?.operations?.promotion;
+    const day=new Date(Date.now()+5*3600000).toISOString().slice(0,10);
+    const active=promo?.enabled===true && promo.start<=day && day<=promo.end &&
+      Number.isInteger(promo.percent) && promo.percent>0 && promo.percent<100;
     for(const {item,component} of products){
       let offers=item.offers.flatMap(source=>{
         const cityPrice=source?.cityPrices?.[priceCity];
@@ -68,6 +72,14 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
           dealersData:source?.dealersData
         },destinationWarehouses,city,{organizationPolicy:true});
       });
+      if(active)for(const offer of offers){
+        if(!(offer.bonusPrice>0))continue;
+        const base=offer.bonusPrice;
+        const discounted=Math.max(1,Math.round(Math.round(base*100)*(100-promo.percent)/10000));
+        if(discounted>base)continue;
+        offer.promotion={name:promo.name,percent:promo.percent,start:promo.start,end:promo.end,base};
+        offer.bonusPrice=discounted;
+      }
       if(budgetPayment==='full')offers=offers.flatMap(offer=>offer.bonusPrice>0
         ? [{...offer,loanPrice:offer.price,price:offer.bonusPrice}] : []);
       offers.sort((a,b)=>transferPriority(city,a.days)-transferPriority(city,b.days)||Number(b.local)-Number(a.local)||a.days-b.days||a.price-b.price);

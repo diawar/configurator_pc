@@ -538,7 +538,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
       candidate=>check(branch.code,candidate),verified.warnings,verified.schedule?.readyDate),
     comparisonVersion:1,...verified.schedule,maxTransferBusinessDays:Math.max(...parts.map(p=>p.transferBusinessDays)),
     ...(gameBenchmark?{gameBenchmark}:{}),
-    createdAt,expiresAt:new Date(Date.parse(createdAt)+86400000).toISOString(),priceValidDays:1,
+    createdAt,expiresAt:require('./pc-builder.cjs').quoteExpiry(createdAt,parts),priceValidDays:1,
     assemblyFree:true,pickupOptions,...(deliveryPriority?{deliveryPriority}:{}),...(urgent?{urgent:true}:{}),...(urgency?{urgency}:{}),...(deadline&&body.buildEngine==='local'?{deliveryDeadline:deadline}:referenceQuote?.deliveryDeadline?{deliveryDeadline:referenceQuote.deliveryDeadline}:{}),pickupBranch:body.pickupBranch?pickupOptions.find(b=>b.code===branch.code):null,
     ...(coolingNotes.length?{coolingRecommendations:coolingNotes}:{}),
     ...(enclosure?{caseAppearance:{...enclosure,branchCode:branch.code,

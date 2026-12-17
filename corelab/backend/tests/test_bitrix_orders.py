@@ -4,7 +4,20 @@ from unittest.mock import patch
 
 import pytest
 
-from app.bitrix_orders import export_summary, customer_comment, Client, ExportError, basket, export_step, flatten, order_city
+from app.bitrix_orders import export_summary, customer_comment, Client, ExportError, basket, export_step, flatten, order_city, order_fields
+
+
+def test_promo_basket():
+    snapshot = dict(total=213454, promotionTotal=213454, parts=[
+        dict(skuOver="123", name="RAM", price=213454, bonusPrice=213454, quantity=2)])
+    links = {"items": {"123": "https://over-shop.kz/catalog/ram/456/"}}
+    items = basket(snapshot, links)
+    job = SimpleNamespace(order_id=1, payload=snapshot)
+    row = order_fields(job, "over-ai-1", "Астана", items, payment_method="Удалённая оплата Kaspi")["order"]["basketItems"][0]
+    assert row["price"] == "106727" and row["quantity"] == 2
+    snapshot["parts"][0]["bonusPrice"] = 229520
+    with pytest.raises(ExportError):
+        basket(snapshot, links)
 
 
 @pytest.mark.parametrize("payload,expected", [

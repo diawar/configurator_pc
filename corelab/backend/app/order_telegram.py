@@ -81,6 +81,13 @@ def deliver_pending_order(session_factory=SessionLocal, *, now=time.time):
                     saved = SimpleNamespace(id=order.id, snapshot=payload["snapshot"], payment_method=payload["payment_method"])
                     pdf = render_order_pdf(saved, org, calculation_only=calculation_only, resume_link=payload["resume_link"])
                     caption = f"Расчёт №{order.id} сохранён." if calculation_only else f"Заявка №{order.id} сохранена."
+                    club = saved.snapshot.get("clubPricing") or {}
+                    promo = club.get("promotion")
+                    if promo:
+                        from .order_pdf import money
+                        end = ".".join(reversed(promo["end"].split("-")))
+                        caption += (f'\n{promo["name"]} · −{promo["percent"]}% от клубной цены до {end} включительно.'
+                                    f'\nПри полной оплате со скидкой — {money(club["total"])}.')
                     telegram_order_document(bot["token"], payload["chat_id"], order.id, caption, pdf)
             except HTTPException as error:
                 if (error.status_code == 429 or error.status_code >= 500) and delivery.attempts <= len(RETRY_DELAYS):

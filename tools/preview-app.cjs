@@ -165,9 +165,9 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
       selectedName:selected.name,selectedDba:noiseDba};
   }
   return {status:200,payload:{partPreferences:options.partPreferences,noiseComparison,
-    build:{...build,parts:build.parts.map(({skuOver,category,name,productUrl,quantity,price,bonusPrice,loanPrice,transferBusinessDays})=>
+    build:{...build,parts:build.parts.map(({skuOver,category,name,productUrl,quantity,price,promotion,bonusPrice,loanPrice,transferBusinessDays})=>
       ({skuOver,category,name,productUrl:typeof productUrl==='string'&&/^https:\/\//i.test(productUrl)?productUrl:null,
-        quantity,price,...(bonusPrice!==undefined?{bonusPrice}:{}),...(loanPrice!==undefined?{loanPrice}:{}),transferBusinessDays}))}}};
+        quantity,price,...(promotion?{promotion}:{}),...(bonusPrice!==undefined?{bonusPrice}:{}),...(loanPrice!==undefined?{loanPrice}:{}),transferBusinessDays}))}}};
 }
 function calculateLocalBuildResponse(body,localData,onProgress,organizationId,loadData=async()=>localData,referenceBuild=null,checkoutOnly=false,confirmedOnly=false){
   const local=body?.buildEngine==='local';

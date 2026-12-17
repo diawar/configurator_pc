@@ -102,6 +102,16 @@ test('refresh rejoins one running calculation without a Telegram subscription',a
  const events=(await second.text()).trim().split('\n').map(row=>JSON.parse(row));
  assert.ok(events.some(e=>e.phase==='comparison'));assert.equal(events.at(-1).payload.build.total,926395);
 });
+test('Telegram shows promotion separately from installments',async()=>{
+ const messages=[],notifications=createBuildNotifications({bots,send:async(_token,_id,text)=>messages.push(text)});
+ const job=notifications.start(1);
+ assert.ok(notifications.subscribe(1,{ticket:job.ticket,alias:'shop',initData:signed()}));
+ await notifications.finish(job,{status:200,payload:{build:{city:'Астана',total:236000,
+   parts:[{name:'RAM',quantity:2,price:236000,bonusPrice:213454,
+     promotion:{name:'Зима',percent:7,start:'2026-12-01',end:'2026-12-30',base:229520}}]}}});
+ assert.match(messages[0],/213\s454 ₸[\s\S]*Зима · −7%[\s\S]*30\.12\.2026[\s\S]*229\s520/);
+});
+
 test('Telegram receives each verified variant with its own parts and price once',async()=>{
  const messages=[],notifications=createBuildNotifications({bots,send:async(_token,_id,text)=>messages.push(text)});
  const job=notifications.start(1);

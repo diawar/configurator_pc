@@ -15,6 +15,7 @@ from .models import BuildOrder, Organization, PostReviewSettings as Settings, Sc
 from .mini_integration import telegram_call
 from .mini_views import no_cache
 from .order_views import TRACKING_STATUS
+from .post_case import case_url, first_photo
 from .post_art import cover, advantages, specs, money, TITLES
 from .telegram_publishing import publishing_token, send_photo, APP_BUTTON, PUBLISHER
 
@@ -100,7 +101,7 @@ def routes(router, admin, csrf):
         plan = body.model_dump()
         if cfg.config.get("plan") != plan:
             invalidate(db)
-            cfg.config = {**cfg.config, "plan": plan, "notice": "Настройки сохранены.", "request": False}
+            cfg.config = {**cfg.config, "plan": plan, "preparing": None, "busy_until": 0, "notice": "Настройки сохранены.", "request": False}
         db.commit()
         return {"ok": True}
 
@@ -143,7 +144,7 @@ def signature(calc):
     return digest(json.dumps(identity, sort_keys=True))
 
 
-def choose(db, plan, weekday, now):
+def choose(db, plan, weekday, now, links):
     from .telegram_posts import current_calculation, READY_TRACKING
     used = set(db.scalars(select(ScheduledPost.draft["rig"].astext).where(
         ScheduledPost.organization_id == 1, ScheduledPost.due_at >= now - 14 * DAY,
@@ -170,16 +171,15 @@ def choose(db, plan, weekday, now):
         if not data["cpu"] or (calc["purpose"] == "gaming" and not data["gpu"]):
             continue
         amount = Decimal(calc["loan_price"])
-        if amount > 0 and (not budget or amount <= budget):
+        if amount > 0 and (not budget or amount <= budget) and case_url(calc, links):
             options.append(calc)
         if len(options) >= 8:
             break
-    if options:
-        return (max if budget else min)(options, key=lambda c: Decimal(c["loan_price"]))
+    return sorted(options, key=lambda c: Decimal(c["loan_price"]), reverse=bool(budget))
 
 
-def create_review(db, cfg, calc, due):
-    photo, slide = cover(calc), advantages(calc)
+def create_review(db, cfg, calc, due, image):
+    photo, slide = cover(calc, image), advantages(calc)
     title = TITLES.get(calc["purpose"], "Готовый ПК")
     description = "\n".join("• " + p["name"] + (f' × {p["quantity"]}' if p["quantity"] > 1 else "")
                             for p in calc["parts"])
@@ -305,14 +305,34 @@ def review_tick(session_factory=SessionLocal):
             db.commit()
             return
         chat = cfg.chat_id
-        calc = choose(db, plan, weekday, now)
+        if cfg.config.get("busy_until", 0) > now:
+            db.commit()
+            return
+        links = org.product_links
+        options = choose(db, plan, weekday, now, links)
+        nonce = secrets.token_hex(12)
+        cfg.config = {**cfg.config, "busy_until": now + 120, "preparing": nonce,
+                      "notice": "Подбираем фото корпуса."}
+        db.commit()
+        calc, image = first_photo(options, links)
+        db.expire_all()
+        cfg = locked(db)
+        if not cfg or cfg.config.get("preparing") != nonce or cfg.chat_id != chat or not owner_valid(db, cfg):
+            return
+        cfg.config = {**cfg.config, "busy_until": 0, "preparing": None}
+        if due <= time.time() or db.scalar(select(ScheduledPost.id).where(
+                ScheduledPost.organization_id == 1, ScheduledPost.due_at == due,
+                ScheduledPost.state.in_(["pending", "review", "published", "sending"])).limit(1)):
+            cfg.config = {**cfg.config, "request": False, "notice": "Время публикации уже недоступно."}
+            db.commit()
+            return
         if not calc:
-            notice = "Нет подходящей сборки в наличии. Пост не создан."
+            notice = "Нет подходящей сборки в наличии с доступным фото корпуса. Пост не создан."
             cfg.config = {**cfg.config, "request": False, "notice": notice, "last": due}
             db.commit()
             telegram_call(token, "sendMessage", {"chat_id": chat, "text": notice})
             return
-        row = create_review(db, cfg, calc, due)
+        row = create_review(db, cfg, calc, due, image)
         cfg.config = {**cfg.config, "request": False, "last": due, "notice": "Отправка на согласование."}
         db.flush()
         row_id, code = row.id, row.draft["review"]
