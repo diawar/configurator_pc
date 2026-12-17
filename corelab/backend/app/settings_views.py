@@ -495,12 +495,16 @@ def public_branding_router():
 
     @router.get("/{organization_id}/branding")
     def public_organization_branding(organization_id: int, db: Session = Depends(get_db)):
+        from .organization_operations import Promotion, festive_theme
         row = db.execute(select(Organization.id, Organization.name, Organization.short_name, Organization.welcome_headline, Organization.primary_color,
+                                Organization.operations["promotion"].label("promo"),
                                 Organization.logo_content_type)
                          .where(Organization.id == organization_id)).one_or_none()
         if row is None:
             raise HTTPException(404, "Organization not found")
+        theme = festive_theme(Promotion.model_validate(row.promo)) if row.promo else None
         return {"organization_id": row.id, "name": row.name, "short_name": row.short_name, "welcome_headline": row.welcome_headline or DEFAULT_WELCOME_HEADLINE, "primary_color": row.primary_color,
+                **({"new_year": theme} if theme else {}),
                 "logo_url": f"/api/v1/organizations/{row.id}/branding/logo" if row.logo_content_type else None}
 
     @router.get("/{organization_id}/branding/logo")

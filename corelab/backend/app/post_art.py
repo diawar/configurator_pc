@@ -75,7 +75,7 @@ def specs(calc):
                 watts=units(watts) if len(watts) <= 9 else "")
 
 
-def cover(calc, case_image):
+def cover(calc, case_image, *, festive=False):
     data = specs(calc)
     ink = "#202126"
     image = Image.new("RGB", (1080, 1080), "#f4f0e9")
@@ -85,7 +85,15 @@ def cover(calc, case_image):
     title = TITLES.get(calc["purpose"], "Готовый ПК")
     write(d, (1040 - int(font(36).getlength(title)), 41), title, 36, 460, ink)
     d.line((40, 117, 1040, 117), "#cbc6bc", 2)
-    d.ellipse((-170, 140, 554, 864), ORANGE)
+    d.ellipse((-170, 140, 554, 864), "#145548" if festive else ORANGE)
+    if festive:
+        for x, y, r in [(53, 249, 12), (166, 186, 16), (299, 209, 8), (418, 259, 17), (456, 345, 10)]:
+            for a, b in [(r, 0), (r//2, r), (-r//2, r)]:
+                d.line((x-a, y-b, x+a, y+b), "#fff3cf", 3)
+        d.arc((0, 918, 500, 1030), 0, 180, "#38695e", 3)
+        for i, x in enumerate(range(50, 500, 50)):
+            y = 975 + round(56 * (1 - ((x-250)/250)**2)**0.5)
+            d.ellipse((x-7, y-7, x+7, y+7), [ORANGE, "#d54630", "#169276"][i%3])
     d.rounded_rectangle((503, 151, 1051, 1046), 38, ink)
     scale = min(506 / case_image.width, 824 / case_image.height)
     case = case_image.resize(tuple(round(side * scale) for side in case_image.size), Image.Resampling.LANCZOS)

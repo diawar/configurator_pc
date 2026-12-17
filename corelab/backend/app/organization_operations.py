@@ -1,5 +1,5 @@
 """Validated per-organization logistics and working-day calendar."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StrictInt, field_validator, model_validator
 from fastapi import APIRouter, Depends, HTTPException
@@ -63,7 +63,11 @@ class IntercityDelivery(Input):
         return value
 
 
+KAZAKHSTAN = timezone(timedelta(hours=5))
+
+
 class Promotion(Input):
+    theme: Literal["standard", "new_year"] = "standard"
     enabled: bool = Field(strict=True)
     name: str = Field(min_length=1, max_length=60, pattern=r"^[^\x00-\x1f<>]+$")
     percent: StrictInt = Field(ge=1, le=99)
@@ -75,6 +79,19 @@ class Promotion(Input):
         if self.start > self.end:
             raise ValueError("Дата окончания акции раньше начала")
         return self
+
+
+def active_promotion(promo, now=None):
+    today = (now or datetime.now(KAZAKHSTAN)).astimezone(KAZAKHSTAN).date()
+    return promo if promo and promo.enabled and promo.start <= today <= promo.end else None
+
+
+def festive_theme(promo, now=None):
+    promo = active_promotion(promo, now)
+    if promo and promo.theme == "new_year":
+        until = datetime.combine(promo.end, datetime.min.time(), KAZAKHSTAN)
+        return {"name": promo.name, "percent": promo.percent, "end": promo.end.isoformat(),
+                "until": int(until.timestamp()) + 86400}
 
 
 class Operations(Input):

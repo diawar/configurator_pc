@@ -39,6 +39,7 @@ class PostInput(BaseModel):
     city: str = Field(min_length=1, max_length=120)
     loan_price: str = Field(pattern=r"^[0-9]{1,16}(?:\.[0-9]{1,2})?$")
     slide_hash: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+    winter_until: int | None = Field(default=None, strict=True, gt=0)
     caption: str = Field(min_length=1, max_length=1024)
     photo: str = Field(min_length=4, max_length=MAX_ENCODED_PHOTO)
 

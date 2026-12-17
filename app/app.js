@@ -47,7 +47,7 @@ function promotionText(promo){
   return promo.name+' · −'+promo.percent+'% от клубной цены до '+promo.end.split('-').reverse().join('.')+' включительно';
 }
 function promotionMarkup(promo){
-  return promo?'<span class="budget-alert" style="display:block;margin-top:8px"><strong>'+escapeHTML(promotionText(promo))+'</strong><br>Без акции '+money(promo.base)+' · скидка уже учтена</span>':'';
+  return promo?'<span class="budget-alert club-offer"><strong>'+escapeHTML(promotionText(promo))+'</strong><br>Без акции <s>'+money(promo.base)+'</s> · скидка уже учтена</span>':'';
 }
 function clubSavingsMarkup(pricing){
   const discount=pricing?.discount;
@@ -61,7 +61,51 @@ const appName='Over AI Конфигуратор ПК';
 const savedTokenPattern=/^[a-f0-9]{32}\.[a-f0-9]{32}$/;
 let organizationName = 'Магазин';
 let welcomeHeadline = ['Ваши задачи.', 'Ваш характер.', 'Ваш компьютер.'];
-function welcomeHeading(){return welcomeHeadline.map((line,index)=>index===2?`<em>${escapeHTML(line)}</em>`:escapeHTML(line)).join('<br>');}
+let holiday=null, holidayTimer, holidayRequest=0;
+function welcomeHeading(){
+  const lines=holiday?['Новый год.', 'Новый компьютер.', organizationName]:welcomeHeadline;
+  return lines.map((line,index)=>index===2?`<em>${escapeHTML(line)}</em>`:escapeHTML(line)).join('<br>');
+}
+function holidayBanner(){
+  if(!holiday)return '';
+  const end=holiday.end.split('-').reverse().join('.');
+  return `<div class="winter-offer"><strong>${escapeHTML(holiday.name)}</strong>
+    <span>До ${end} включительно</span><b>−${holiday.percent}%</b>
+    <small>От клубной цены при полной оплате</small></div>`;
+}
+function applyHoliday(value){
+  clearTimeout(holidayTimer);
+  const now=Date.now();
+  holiday=value?.until*1000>now && typeof value.name==='string' && Number.isInteger(value.percent)
+    && /^\d{4}-\d\d-\d\d$/.test(value.end)?value:null;
+  document.documentElement.classList.toggle('new-year',!!holiday);
+  const heading=$('#welcome-heading');
+  if(heading)heading.innerHTML=welcomeHeading();
+  const banner=$('#welcome-season');
+  if(banner)banner.innerHTML=holidayBanner();
+  if(!document.addEventListener||demoMode)return;
+  const day=86400000, midnight=day-((now+5*3600000)%day);
+  const delay=holiday?Math.min(holiday.until*1000-now,midnight):midnight;
+  holidayTimer=setTimeout(refreshHoliday,delay+50);
+}
+async function refreshHoliday(){
+  const seq=++holidayRequest;
+  if(holiday && Date.now()>=holiday.until*1000)applyHoliday(null);
+  try{
+    const response=await fetch(apiUrl('api/branding'),{cache:'no-store',signal:AbortSignal.timeout(6000)});
+    if(!response.ok)throw new Error('branding_unavailable');
+    const data=await response.json();
+    if(seq===holidayRequest)applyHoliday(data.new_year);
+  }catch{
+    if(seq===holidayRequest){
+      clearTimeout(holidayTimer);
+      holidayTimer=setTimeout(refreshHoliday,holiday?Math.max(0,Math.min(60000,holiday.until*1000-Date.now())):60000);
+    }
+  }
+}
+document.addEventListener?.('visibilitychange',()=>{
+  if(!document.hidden && brandingReady && !demoMode)void refreshHoliday();
+});
 function showBrandName(name){
   document.documentElement.classList.toggle('app-name-branding',name===appName);
   document.querySelectorAll('.brand-name').forEach(node=>{node.textContent=name;});
@@ -75,6 +119,7 @@ async function loadBranding(){
     const name=branding.short_name?.trim()||branding.name?.trim()||'Магазин';
     organizationName=name==='pc_configurator'?appName:name;
     if(Array.isArray(branding.welcome_headline)&&branding.welcome_headline.length===3&&branding.welcome_headline.every(line=>typeof line==='string'&&line.trim())) welcomeHeadline=branding.welcome_headline;
+    applyHoliday(branding.new_year);
     document.title=appName;
     const color=/^#[0-9a-fA-F]{6}$/.test(branding.primary_color)?branding.primary_color:'#ff416c';
     if(globalThis.corelabTheme)globalThis.corelabTheme.apply(color);
@@ -3267,7 +3312,7 @@ function reset(clearSavedCalculation=false) {
   if(customerBuildQueue)noAiMode=false;
   state={step:'welcome',partPreferences:{coolerType:null,skus:{}}};messages.replaceChildren();noInput('Нажмите «Старт» — обсудим Ваши задачи');
   input.removeAttribute('aria-invalid');
-  const box=bot('<h1 id="welcome-heading">'+(brandingReady?welcomeHeading():'')+'</h1><p class="muted welcome-copy">Поможем выбрать то, что подходит именно Вам. Расскажите о своих задачах — найдём решение вместе.</p><div class="welcome-meta"><span>'+icon('arrow-up-right')+' Быстрый подбор</span><span>'+icon('check')+' Понятные рекомендации</span></div>');
+  const box=bot('<h1 id="welcome-heading">'+(brandingReady?welcomeHeading():'')+'</h1><div id="welcome-season">'+holidayBanner()+'</div><p class="muted welcome-copy">Поможем выбрать то, что подходит именно Вам. Расскажите о своих задачах — найдём решение вместе.</p><div class="welcome-meta"><span>'+icon('arrow-up-right')+' Быстрый подбор</span><span>'+icon('check')+' Понятные рекомендации</span></div>');
   const start=document.createElement('button');start.className='primary start';start.innerHTML='<span class="start-copy"><strong>Старт</strong><small>Начнём с Ваших задач</small></span><img class="catalog-loading-icon" src="corelab-logo.png?v=over-chip" alt="" width="42" height="42"><span class="start-arrow">'+icon('arrow-right')+'</span>';
   welcomeStart=start;updateWelcomeStart();
   start.addEventListener('click',()=>{

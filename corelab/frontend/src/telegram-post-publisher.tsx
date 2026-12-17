@@ -7,7 +7,7 @@ type Integration = {
   channel: string
   bot: string
 }
-type Post = { slide_hash?:string; order_id: number; city: string; loan_price: string; caption: string }
+type Post = { winter_until?:number; slide_hash?:string; order_id: number; city: string; loan_price: string; caption: string }
 type Schedule={id:number;order_id:number;due_at:number;state:'review'|'rejected'|'expired'|'pending'|'published'|'sending'|'blocked';result?:string}
 const scheduleLabels={review:"Ждёт подтверждения",rejected:"Отклонено",expired:"Время вышло",pending:'Запланировано',sending:'Отправка не подтверждена',blocked:'Требует проверки',published:'Опубликовано'}
 type Receipt = { message_id: number; url: string }

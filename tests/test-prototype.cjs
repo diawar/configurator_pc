@@ -1401,6 +1401,21 @@ test('preview serves interface and denies repository files',async()=>{
     for(const target of ['/data/p1-catalog.json','/.secrets/p1.credentials.json','/PROJECT.md'])assert.equal((await fetch(base+target)).status,404);
   }finally{await new Promise(resolve=>server.close(resolve));}
 });
+test('winter expires in an open Mini App even if branding is stale',async()=>{
+  const theme={until:Math.floor(Date.now()/1000)+3600,end:'2026-12-30',name:'Зима & OVER',percent:7};
+  const p=prototype({search:'',fetcher:async url=>({ok:true,json:async()=>url.startsWith('api/branding')
+    ?{short_name:'OVER',welcome_headline:['Раз','Два','Три'],new_year:theme}
+    :{catalogLoaded:true,cities:['Алматы'],ready:true,builderAvailable:true}})});
+  await p.run('initialBranding');
+  assert.match(p.run('welcomeHeading()'),/Новый год/);
+  assert.match(p.run('holidayBanner()'),/Зима &amp; OVER/);
+  assert.match(p.run('holidayBanner()'),/−7%/);
+  theme.until=1;
+  await p.run('refreshHoliday()');
+  assert.equal(p.run('holidayBanner()'),'');
+  assert.equal(p.run('welcomeHeading()'),'Раз<br>Два<br><em>Три</em>');
+});
+
 test('AI asks clarification, proceeds only when ready, escapes response and keeps payment closed',async()=>{
   let turn=0;
   const p=prototype({search:'',fetcher:async(url,opts)=>{

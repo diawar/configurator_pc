@@ -179,7 +179,9 @@ def choose(db, plan, weekday, now, links):
 
 
 def create_review(db, cfg, calc, due, image):
-    photo, slide = cover(calc, image), advantages(calc)
+    winter_until = (calc.get("new_year") or {}).get("until", 0)
+    festive = due < winter_until
+    photo, slide = cover(calc, image, festive=festive), advantages(calc)
     title = TITLES.get(calc["purpose"], "Готовый ПК")
     description = "\n".join("• " + p["name"] + (f' × {p["quantity"]}' if p["quantity"] > 1 else "")
                             for p in calc["parts"])
@@ -192,6 +194,8 @@ def create_review(db, cfg, calc, due, image):
     draft = {"review": review, "owner": cfg.owner_id, "rig": signature(calc), "order_id": calc["id"],
              "city": calc["city"], "caption": caption, "loan_price": calc["loan_price"],
              "composition": digest(json.dumps(calc["parts"], sort_keys=True))}
+    if festive:
+        draft["winter_until"] = winter_until
     row = ScheduledPost(organization_id=1, order_id=calc["id"], content_hash=hashlib.sha256(
         review.encode() + caption.encode() + photo + (slide or b"")).hexdigest(), due_at=due, state="review",
         draft=draft, photo=photo, slide=slide)

@@ -9,7 +9,7 @@ type Branch = Calendar & { code: string; name: string; city: string; address: st
 type Route = { from_branch: string; to_branch: string; workdays: number }
 type Exception = { date: string; working: boolean; note: string }
 type IntercityDelivery = { terms: string; terms_url: string | null; contact_url: string | null }
-type Promotion = { enabled: boolean; name: string; percent: number; start: string; end: string }
+type Promotion = { enabled: boolean; name: string; percent: number; start: string; end: string; theme?: 'standard' | 'new_year' }
 export type Operations = { promotion?: Promotion | null; version: number; assembly_workdays: number; intercity_branch_code?: string | null; intercity_delivery?: IntercityDelivery | null; branches: Branch[]; routes: Route[] }
 const canAssembleIntercity = (branch: Branch) => branch.active && (branch.kind ?? 'branch') === 'branch' && Boolean(branch.code.trim() && branch.city.trim())
 const weekdays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье']
@@ -170,6 +170,10 @@ export function OrganizationOperations({ editable, requiredFields = false, onSav
             {value.promotion ? <>
               <label><input type="checkbox" checked={value.promotion.enabled} onChange={e => change({promotion:{...value.promotion!,enabled:e.target.checked}})} /> Включить акцию в указанный период</label>
               <label>Название акции<input required maxLength={60} value={value.promotion.name} onChange={e => change({promotion:{...value.promotion!,name:e.target.value}})} /></label>
+              <label>Оформление акции<select value={value.promotion.theme ?? 'standard'} onChange={e => change({promotion:{...value.promotion!,theme:e.target.value === 'new_year' ? 'new_year' : 'standard'}})}>
+                <option value="standard">Обычное</option><option value="new_year">Новогоднее</option>
+              </select></label>
+              {value.promotion.theme === 'new_year' && <p className="settings-help">Праздничная тема Mini App, PDF и обложек Telegram действует по последний день акции включительно. Затем вернётся обычное оформление.</p>}
               <label>Скидка от клубной цены, %<input required type="number" min={1} max={99} step={1} value={value.promotion.percent || ''} onChange={e => change({promotion:{...value.promotion!,percent:Number(e.target.value)}})} /></label>
               <label>Начало<input required type="date" value={value.promotion.start} onChange={e => change({promotion:{...value.promotion!,start:e.target.value}})} /></label>
               <label>Окончание<input required type="date" min={value.promotion.start} value={value.promotion.end} onChange={e => change({promotion:{...value.promotion!,end:e.target.value}})} /></label>

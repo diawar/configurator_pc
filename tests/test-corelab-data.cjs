@@ -11,7 +11,7 @@ const createCorelabData=(items,root,settings)=>createData(items,root,{operations
 
 test('promotion discounts city bonus per unit, inclusive Kazakhstan dates, preserves loan',t=>{
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-16T18:59:59Z')});
-  const promotion={enabled:true,name:'Зимняя акция',percent:7,start:'2026-12-17',end:'2026-12-17'};
+  const promotion={enabled:true,theme:'new_year',name:'Зимняя акция',percent:7,start:'2026-12-17',end:'2026-12-17'};
   const data=createData([{skuOver:'801',name:'RAM',category:'Оперативная память',attributes:{memory_frequency:6000},
     offers:[{price:118000,priceBonus:95000,cityPrices:{Павлодар:{priceBonus:114760}},dealersData:['OVER PAV (2)']}]}],
     undefined,{operations:{...operations,promotion}});
@@ -27,6 +27,7 @@ test('promotion discounts city bonus per unit, inclusive Kazakhstan dates, prese
   const club=clubQuotePricing({total:236000,parts:[{price:236000,...bonusPriceForQuantity(offer.bonusPrice,2,offer.promotion)}]});
   assert.equal(club.total,213454);
   assert.equal(club.promotion.base,229520);
+  assert.equal(club.promotion.theme,'new_year');
   assert.equal(require('../tools/pc-builder.cjs').quoteExpiry('2026-12-17T12:00:00Z',[offer]),'2026-12-17T19:00:00.000Z');
   t.mock.timers.tick(86400000);
   assert.equal(read().bonusPrice,114760);

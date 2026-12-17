@@ -8,6 +8,41 @@ from test_catalog_views import catalog_client
 from test_property_views import csrf
 
 
+def test_winter_boundaries():
+    from datetime import datetime
+    from app.organization_operations import Promotion, festive_theme
+    from app.telegram_posts import check_theme
+    from fastapi import HTTPException
+
+    promo = Promotion(enabled=True, name="Зима", percent=7, start="2026-12-10", end="2026-12-30")
+    start = datetime.fromisoformat("2026-12-09T19:00:00Z")
+    assert festive_theme(promo, start) is None
+    promo.theme = "new_year"
+    assert festive_theme(promo, datetime.fromisoformat("2026-12-09T18:59:59Z")) is None
+    theme = festive_theme(promo, start)
+    assert theme == festive_theme(promo, datetime.fromisoformat("2026-12-30T18:59:59Z"))
+    stop = datetime.fromisoformat("2026-12-30T19:00:00Z")
+    assert theme["until"] == stop.timestamp()
+    assert festive_theme(promo, stop) is None
+    check_theme(theme["until"], {"new_year": theme}, stop.timestamp()-1)
+    with pytest.raises(HTTPException):
+        check_theme(theme["until"], {"new_year": theme}, stop.timestamp())
+    promo.enabled = False
+    assert festive_theme(promo, start) is None
+
+
+def test_public_winter(catalog_client):
+    client, db = catalog_client
+    for enabled in (True, False):
+        db.get(Organization, 1).operations = {"promotion": dict(enabled=enabled, theme="new_year",
+            name="Зима", percent=7, start="2020-01-01", end="2099-12-30")}
+        db.commit()
+        data = client.get("/api/v1/organizations/1/branding").json()
+        assert ("new_year" in data) == enabled
+        if enabled:
+            assert data["new_year"]["percent"] == 7
+
+
 def test_headline_persists_and_is_scoped_to_organization(catalog_client):
     client, db = catalog_client
     user = db.scalar(select(User))

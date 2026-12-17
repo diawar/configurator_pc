@@ -2,7 +2,7 @@
 from base64 import b64encode
 from . import post_reviews, post_art
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 import re
 import time
@@ -19,7 +19,7 @@ from .db import get_db, SessionLocal
 from .mini_views import builder_offers, no_cache, p1_city_prices
 from .models import ScheduledPost, AuditLog, BuildOrder, Organization, Product, SupplierOffer, TelegramChannelPublication
 from .order_views import TRACKING_STATUS, load_admin_order
-from .organization_operations import Operations
+from .organization_operations import Operations, active_promotion, festive_theme
 from .telegram_publishing import (
     CHANNEL, PUBLISHER, TOKEN_PURPOSE, PostInput, TokenInput, can_publish, deliver_post,
     photo_bytes, post_hash, publisher_identity, publishing_token, read_post, receipt_result,
@@ -38,9 +38,8 @@ def catalogue_price(quantities, offers, operations, city, *, p1):
     for route in operations.routes:
         incoming[route.to_branch].add(route.from_branch)
 
-    promo = getattr(operations, "promotion", None)
-    today = datetime.now(timezone(timedelta(hours=5))).date()
-    percent = promo.percent if promo and promo.enabled and promo.start <= today <= promo.end else 0
+    promo = active_promotion(operations.promotion)
+    percent = promo.percent if promo else 0
     totals = {"club_price": [], "loan_price": []}
     available = False
     for destination in destinations:
@@ -116,6 +115,7 @@ def current_calculation(db, org_id, order_id, city):
         "id": row.id, "city": city, "cities": cities, "parts": parts,
         "purpose": PURPOSES.get(str(snapshot.get("purpose"))),
         "checked_at": datetime.now(timezone.utc),
+        "new_year": festive_theme(operations.promotion),
         **catalogue_price(quantities, offers, operations, city, p1=p1),
     }
 
@@ -201,6 +201,7 @@ def telegram_posts_router(admin_user, verify_csrf):
         if len(caption.encode("utf-16-le")) > 2048:
             raise HTTPException(422, "Сократите подпись для тестовой отправки.")
         latest = current_calculation(db, org.id, body.order_id, body.city)
+        check_theme(body.winter_until, latest)
         slide = checked_slide(body, latest)
         photo, chat = photo_bytes(body), link.chat_id
         db.commit()
@@ -227,6 +228,7 @@ def telegram_posts_router(admin_user, verify_csrf):
             raise HTTPException(409, "Цена или наличие изменились. Проверьте расчёт перед публикацией.")
         if Decimal(body.loan_price) != Decimal(latest["loan_price"]):
             raise HTTPException(409, "Цена в рассрочку изменилась. Обновите расчёт и подтвердите новую сумму.")
+        check_theme(body.winter_until, latest)
         slide = checked_slide(body, latest)
         return deliver_post(db, org.id, content_hash, token, body.caption, photo, slide)
 
@@ -267,6 +269,7 @@ def telegram_posts_router(admin_user, verify_csrf):
             raise HTTPException(409, "Пост уже отправлялся. Проверьте канал.")
         data = body.model_dump(exclude={"photo"})
         latest = current_calculation(db, org.id, body.order_id, body.city)
+        check_theme(body.winter_until, latest, due_at)
         data["composition"] = verify_draft(db, org.id, data, latest)
         slide = checked_slide(body, latest)
         row = db.scalar(select(ScheduledPost).where(ScheduledPost.content_hash == digest,
@@ -297,8 +300,14 @@ def checked_slide(body, latest):
     return slide
 
 
+def check_theme(until, latest, due_at=None):
+    if until and (until != (latest.get("new_year") or {}).get("until") or (due_at or time.time()) >= until):
+        raise HTTPException(409, "Новогодняя тема не действует на дату публикации. Обновите обложку или измените дату.")
+
+
 def verify_draft(db, org_id, draft, latest=None):
     latest = latest or current_calculation(db, org_id, draft["order_id"], draft["city"])
+    check_theme(draft.get("winter_until"), latest)
     # Previously scheduled images still advertise the club price.
     key = "loan_price" if "loan_price" in draft else "club_price"
     if (not latest["available"] or latest[key] is None

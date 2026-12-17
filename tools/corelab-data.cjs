@@ -77,7 +77,8 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
         const base=offer.bonusPrice;
         const discounted=Math.max(1,Math.round(Math.round(base*100)*(100-promo.percent)/10000));
         if(discounted>base)continue;
-        offer.promotion={name:promo.name,percent:promo.percent,start:promo.start,end:promo.end,base};
+        offer.promotion={name:promo.name,percent:promo.percent,start:promo.start,end:promo.end,base,
+          ...(promo.theme==='new_year'?{theme:'new_year'}:{})};
         offer.bonusPrice=discounted;
       }
       if(budgetPayment==='full')offers=offers.flatMap(offer=>offer.bonusPrice>0

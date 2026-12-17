@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { adminFetch } from './admin-fetch'
 import { AppIcon } from './icons'
-import { postThemes, preparePostPhoto, renderPostCover, type PostTheme } from './telegram-post-cover'
+import { postLayouts, type PostLayout, postThemes, preparePostPhoto, renderPostCover, type PostTheme } from './telegram-post-cover'
 import { AutoPosts, TelegramPostPublisher } from './telegram-post-publisher'
 import './catalog.css'
 import './telegram-posts.css'
@@ -10,13 +10,14 @@ import cs2 from './post-cs2.json'
 
 type Part = { name: string; quantity: number; sku: string; category?: string | null }
 type Calculation = {
+  new_year?: {until:number} | null
   id: number; city: string; cities: string[]; parts: Part[]
   slide?: string; slide_hash?: string; loan_price: string | null; available: boolean; checked_at: string
   purpose: 'gaming' | 'office' | 'creative' | null
 }
 type Summary = { id: number; city: string | null; created_at: string }
 type Benchmark = { game: string; fps: string; settings: string; source: string; id: number }
-type Draft = { orderId: number | null; city: string; title: string; intro: string; theme: PostTheme; photo: string; cutout?: boolean; showTest?: boolean; benchmarks: Benchmark[]; shortParts?: boolean }
+type Draft = { orderId: number | null; city: string; title: string; intro: string; layout?: PostLayout; theme: PostTheme; photo: string; cutout?: boolean; showTest?: boolean; benchmarks: Benchmark[]; shortParts?: boolean }
 type Workspace = { username?: string; organization?: { id: number; logo_url?: string | null; short_name?: string | null; name: string } }
 
 const emptyDraft: Draft = { orderId: null, city: '', title: '', intro: '', theme: 'warm', photo: '', benchmarks: [] }
@@ -139,7 +140,7 @@ function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: 
         if (current.orderId === result.id) return { ...current, city: result.city }
         const generatedTitle = result.purpose ? postTitle[result.purpose] : 'Готовая сборка ПК'
         const measured=measuredFps(result)
-        return { ...emptyDraft, orderId: result.id, city: result.city, title: generatedTitle,
+        return { ...emptyDraft, layout:current.layout, theme:current.theme, orderId: result.id, city: result.city, title: generatedTitle,
           benchmarks:measured?[measured]:[], shortParts:Boolean(measured) }
       })
     }).catch(reason => {
@@ -154,6 +155,7 @@ function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: 
   const gpuLabel = gpu ? hardwareLabel(gpu, 'gpu') : ''
   const price = calc?.loan_price ? formatMoney.format(Number(calc.loan_price)) + ' ₸' : ''
   const { title, photo, theme } = draft
+  const layout = postLayouts.find(item => item.value === draft.layout)?.value ?? 'auto'
   const test = useMemo(() => {
     if (!calc) return
     for (const resolution of cs2.resolutions) {
@@ -165,10 +167,23 @@ function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: 
     }
   }, [calc, draft.benchmarks])
   const details = useMemo(() => coverDetails(calc?.parts ?? []), [calc])
+  const until = calc?.new_year?.until
+  useEffect(() => {
+    if (!until) return
+    let timer: number
+    function expire(end: number) {
+      const ms = end * 1000 - Date.now()
+      if (ms > 0) timer = window.setTimeout(() => expire(end), Math.min(ms, 86400000))
+      else setCalc(prev => prev?.new_year?.until === end ? {...prev, new_year:null} : prev)
+    }
+    expire(until)
+    return () => window.clearTimeout(timer)
+  }, [until])
   const coverOptions = useMemo(() => ({
+    layout, festive: !!until,
     title, brand, logo, details, hardware: [cpuLabel, gpuLabel], photo, theme, price, city: calc?.city,
     cutout: draft.cutout, benchmark: draft.showTest ? test : undefined,
-  }), [title, brand, logo, details, cpuLabel, gpuLabel, photo, theme, price, calc?.city, draft.cutout, draft.showTest, test])
+  }), [layout, until, title, brand, logo, details, cpuLabel, gpuLabel, photo, theme, price, calc?.city, draft.cutout, draft.showTest, test])
   useEffect(() => {
     setCover('')
     setCoverError('')
@@ -290,6 +305,9 @@ function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: 
             <label>Вступление<textarea rows={3} maxLength={500} value={draft.intro} onChange={e => update({ intro: e.target.value })} /></label>
             <label className="telegram-post-toggle"><input type="checkbox" checked={Boolean(draft.shortParts)}
               onChange={e => update({ shortParts: e.target.checked })} /> Краткий состав</label>
+            <label>Шаблон обложки<select value={layout} onChange={e => update({ layout: e.target.value as PostLayout })}>
+              {postLayouts.map(option => <option key={option.value} value={option.value}>{option.title}</option>)}
+            </select></label>
             <label>Фон<select value={theme} onChange={e => update({ theme: e.target.value as PostTheme })}>
               {postThemes.map(option => <option key={option.value} value={option.value}>{option.title}</option>)}
             </select></label>
@@ -348,7 +366,7 @@ function Editor({ storageKey, brand, logo, over }: { logo?: string; storageKey: 
         </> : <p className="catalog-muted">{loading ? 'Загружаем расчёт…' : 'Загрузите готовый расчёт и укажите заголовок.'}</p>}
         {over && <TelegramPostPublisher preview={cover}
           post={currentCaption && calc?.available && calc.loan_price
-            ? { order_id: calc.id, city: calc.city, loan_price: calc.loan_price, slide_hash: calc.slide_hash, caption: postCaption } : null}
+            ? { order_id: calc.id, city: calc.city, loan_price: calc.loan_price, slide_hash: calc.slide_hash, winter_until: until, caption: postCaption } : null}
           renderPhoto={() => renderPostCover({ ...coverOptions, format: 'jpeg' })} />}
       </aside>
     </div>

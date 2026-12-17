@@ -86,7 +86,8 @@ def deliver_pending_order(session_factory=SessionLocal, *, now=time.time):
                     if promo:
                         from .order_pdf import money
                         end = ".".join(reversed(promo["end"].split("-")))
-                        caption += (f'\n{promo["name"]} · −{promo["percent"]}% от клубной цены до {end} включительно.'
+                        badge = "🎄 " if promo.get("theme") == "new_year" else ""
+                        caption += (f'\n{badge}{promo["name"]} · −{promo["percent"]}% от клубной цены до {end} включительно.'
                                     f'\nПри полной оплате со скидкой — {money(club["total"])}.')
                     telegram_order_document(bot["token"], payload["chat_id"], order.id, caption, pdf)
             except HTTPException as error:

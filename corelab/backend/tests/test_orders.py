@@ -353,11 +353,12 @@ def test_promotion_pdf(api, monkeypatch):
     client, _ = api
     order = payload()
     order["snapshot"]["clubPricing"] = dict(total=167784, promotion=dict(
-        name="Зимняя акция", percent=7, end="2026-12-30", base=180413))
+        name="Зимняя акция", theme="new_year", percent=7, end="2026-12-30", base=180413))
     route = '/api/v1/internal/orders'
     assert client.post(route, **signed(order)).status_code in (200, 201)
     pdf = client.post(route+'/pdf', **signed({"idempotency_key": order["idempotency_key"]}))
     text = " ".join(" ".join(p.extract_text().split()) for p in PdfReader(BytesIO(pdf.content)).pages)
+    assert "С НОВЫМ ГОДОМ!" in text
     assert "Зимняя акция" in text and "30.12.2026" in text and "180 413" in text and "167 784" in text
 
 

@@ -85,6 +85,14 @@ def render_order_pdf(row,organization,*,customer=None,resume_link=None,calculati
         canvas.setFont('CoreLabBold',font_size);canvas.drawString(x,786,APP_NAME)
         canvas.setFont('CoreLab',8);canvas.setFillColor(muted);canvas.drawString(x,769,'ПЕРСОНАЛЬНЫЙ ПОДБОР КОМПЬЮТЕРА')
         canvas.setFont('CoreLabBold',8);canvas.drawRightString(555,786,('ОБРАЗЕЦ | ' if s.get('sample') else '')+'КОНФИГУРАЦИЯ ПК')
+        if ((row.snapshot.get('clubPricing') or {}).get('promotion') or {}).get('theme') == 'new_year':
+            canvas.setFillColor(colors.HexColor('#154d40'))
+            canvas.rect(0, 827, 595.28, 15, fill=1, stroke=0)
+            for i in range(25):
+                canvas.setFillColor(colors.HexColor(('#ffaf48', '#fff1cd', '#f56545')[i % 3]))
+                canvas.circle(46 + 21*i, 834 + 2*(i % 3 - 1), 2.2, fill=1, stroke=0)
+            canvas.setFillColor(colors.HexColor('#154d40'))
+            canvas.drawRightString(555, 769, 'С НОВЫМ ГОДОМ!')
         canvas.setStrokeColor(colors.HexColor('#e2e8f0'));canvas.line(40,749,555,749);canvas.line(40,42,555,42)
         canvas.setFont('CoreLab',7);canvas.drawString(40,28,f'{APP_NAME} | {reference}');canvas.drawRightString(555,28,f'{document.page}')
         canvas.restoreState()

@@ -90,6 +90,12 @@ describe('Telegram post editor', () => {
     expect(within(preview).getByRole('link', { name: 'Скачать обложку' })).toHaveAttribute('download', 'over-pc-8.png')
     expect(within(preview).getByRole('button', { name: 'Опубликовать в ТГ' })).toBeDisabled()
 
+    const picker = screen.getByLabelText('Шаблон обложки')
+    expect(picker).toHaveValue('auto')
+    for(const layout of ['studio','arena','specs']){
+      fireEvent.change(picker,{target:{value:layout}})
+      expect(renderPostCover).toHaveBeenLastCalledWith(expect.objectContaining({layout,theme:'warm'}))
+    }
     fireEvent.change(screen.getByLabelText('Заголовок'), { target: { value: 'ПК для Full HD' } })
     fireEvent.change(screen.getByLabelText('Город'), { target: { value: 'Алматы' } })
     await waitFor(() => expect(preview).toHaveTextContent(/в г\. Алматы.*420\s000/))
@@ -102,6 +108,7 @@ describe('Telegram post editor', () => {
     editor.unmount()
     openEditor()
     expect(await screen.findByLabelText('Заголовок')).toHaveValue('ПК для Full HD')
+    expect(screen.getByLabelText('Шаблон обложки')).toHaveValue('specs')
     expect(request.mock.calls.filter(([url]) => url.includes('calculations/8')).at(-1)?.[0]).toContain(encodeURIComponent('Алматы'))
   })
 

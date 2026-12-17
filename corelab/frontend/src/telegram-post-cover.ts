@@ -43,7 +43,17 @@ export async function preparePostPhoto(file: File) {
 
 type Ctx = CanvasRenderingContext2D
 type Paint = string | CanvasGradient
+export const postLayouts = [
+  {value:'auto', title:'Авто · текущий шаблон'},
+  {value:'studio', title:'Витрина · крупное фото'},
+  {value:'arena', title:'Арена · игровая сборка'},
+  {value:'specs', title:'Спецификация · таблица'},
+] as const
+export type PostLayout = typeof postLayouts[number]['value']
+
 type Cover = {
+  layout?: PostLayout
+  festive?: boolean
   title: string; brand: string; hardware: string[]; photo: string; theme: PostTheme
   format?: 'png' | 'jpeg'; price?: string; city?: string; logo?: string
   details?: { rows: {label: string; value: string}[]; vram?: string }
@@ -354,6 +364,156 @@ async function productPoster(c:Ctx,opts:Cover){
   }
 }
 
+async function tower(c:Ctx,opts:Cover,x:number,y:number,width:number,height:number){
+  c.save()
+  c.translate(x,y)
+  if(opts.photo){
+    const {canvas:src,isolated}=await productPhoto(opts.photo,opts.cutout!==false)
+    const scale=Math.min(width/src.width,height/src.height)
+    const w=src.width*scale,h=src.height*scale
+    if(isolated){
+      glow(c,0,h/2,w*.6,26,'#0304068c')
+      c.shadowBlur=24;c.shadowOffsetY=12;c.shadowColor='#00000044'
+    }else{
+      c.beginPath();c.roundRect(-w/2,-h/2,w,h,18);c.clip()
+    }
+    c.drawImage(src,-w/2,-h/2,w,h)
+  }else{
+    const scale=Math.min(width/450,height/630)
+    c.scale(scale,scale);c.translate(-785,-467)
+    illustration(c,themes[opts.theme].accent)
+  }
+  c.restore()
+}
+
+function componentRows(opts:Cover){
+  const [cpu,gpu]=opts.hardware
+  return [
+    {label:'ПРОЦЕССОР',value:cpu},
+    {label:'ВИДЕОКАРТА'+(opts.details?.vram?'  /  '+opts.details.vram+' ГБ':''),value:gpu},
+    ...opts.details?.rows??[],
+  ].filter(row=>row.value)
+}
+
+async function layoutPoster(c:Ctx,opts:Cover){
+  const {base,accent,glow:light}=themes[opts.theme]
+  const paper=opts.theme==='warm'?'#faf6ef':opts.theme==='blue'?'#eef7ff':'#f3f4f6'
+  const studio=opts.layout==='studio', arena=opts.layout==='arena'
+  const ink=studio?base:'#ffffff'
+  const rows=componentRows(opts)
+  const rect=(x:number,y:number,w:number,h:number,fill:Paint,r=0)=>{
+    c.fillStyle=fill
+    c.beginPath();c.roundRect(x,y,w,h,r);c.fill()
+  }
+  const rule=(x:number,y:number,endX:number,endY:number,color:string,width=2)=>{
+    c.beginPath();c.moveTo(x,y);c.lineTo(endX,endY);c.lineWidth=width;c.strokeStyle=color;c.stroke()
+  }
+  rect(0,0,1080,1080,studio?paper:base)
+  const icon=opts.logo?await imageElement(opts.logo).catch(()=>null):null
+  if(icon)c.drawImage(icon,52,47,54,54)
+  text(c,opts.brand,icon?119:52,91,46,480,studio?base:accent,900,true)
+  c.textAlign='right'
+  text(c,opts.city||'',1028,87,32,400,ink,600)
+  const cityWidth=Math.min(400,c.measureText(opts.city||'').width)
+  if(opts.city){
+    c.fillStyle=accent;c.beginPath();c.arc(1000-cityWidth,76,9,0,Math.PI*2);c.fill()
+  }
+  c.textAlign='left'
+  if(arena){
+    const [cpu,gpu]=opts.hardware
+    const hero=gpu||cpu
+    glow(c,540,485,730,480,light)
+    // Perspective floor and illuminated rails frame the actual case.
+    c.save()
+    c.beginPath();c.rect(0,299,1080,395);c.clip()
+    for(let i=-14;i<=14;i++)rule(540+24*i,584,540+96*i,704,accent+'33')
+    for(let i=0;i<7;i++)rule(0,584+3*i*i,1080,584+3*i*i,accent+'33')
+    for(const side of [-1,1]){
+      c.save();c.translate(540,0);c.scale(side,1)
+      for(let i=0;i<8;i++){
+        const x=204+i*61
+        rule(x,585,x+188,310,accent+'25',2)
+      }
+      c.shadowBlur=22;c.shadowColor=accent
+      rule(264,584,450,311,accent,9)
+      rule(299,584,485,311,accent+'99',3)
+      rule(264,584,589,584,accent,4)
+      c.restore()
+    }
+    c.restore()
+    c.textAlign='center'
+    text(c,opts.title.toUpperCase(),540,184,60,948,'#eff5ff',700,true)
+    if(hero)text(c,hero+(gpu&&opts.details?.vram?'  /  '+opts.details.vram+' ГБ':''),540,270,77,974,accent,900)
+    await tower(c,opts,540,489,427,382)
+    const specs=[...(gpu&&cpu?[{label:'ПРОЦЕССОР',value:cpu}]:[]),...opts.details?.rows??[]]
+    specs.forEach(({label,value},i)=>{
+      const w=1010/specs.length,x=35+i*w
+      if(i)rule(x,729,x,804,'#ffffff38')
+      text(c,label,x+w/2,747,24,w-22,accent,600)
+      text(c,value,x+w/2,798,38,w-22,'#fff',700)
+    })
+    c.textAlign='left'
+  }else{
+    const x=studio?579:54, width=studio?451:518
+    if(studio){
+      const backdrop=c.createLinearGradient(0,180,490,790)
+      backdrop.addColorStop(0,accent+'18');backdrop.addColorStop(1,accent+'be')
+      rect(48,152,484,653,backdrop,242)
+      for(let i=0;i<3;i++){
+        c.beginPath();c.arc(290,394,216-i*16,Math.PI,Math.PI*2)
+        c.strokeStyle='#ffffffaa';c.lineWidth=2;c.stroke()
+      }
+      glow(c,287,766,280,36,'#1b161844')
+      await tower(c,opts,290,485,422,554)
+      text(c,opts.title,x,218,73,width,base,900)
+    }else{
+      rule(54,126,1026,126,'#ffffff38')
+      rect(54,165,12,73,accent)
+      text(c,opts.title,94,237,93,922,ink,900)
+      rect(608,280,420,526,'#ffffff09',22)
+      for(let px=626;px<1020;px+=22)for(let py=298;py<800;py+=22)rect(px,py,3,3,'#ffffff28')
+      glow(c,818,538,239,266,light+'a0')
+      for(const dx of [1,-1])for(const dy of [1,-1]){
+        const a=818-dx*210,b=543-dy*263
+        rule(a,b,a+dx*40,b,accent,4);rule(a,b,a,b+dy*40,accent,4)
+      }
+      await tower(c,opts,818,539,361,458)
+    }
+    const step=Math.min(150,548/rows.length)
+    rows.forEach(({label,value},i)=>{
+      const y=267+i*step
+      if(studio||i)rule(x,y,x+width,y,studio?'#131c2a28':'#ffffff30')
+      if(!studio)glyph(c,label,x+30,y+55,accent)
+      const left=studio?0:84
+      text(c,label,x+left,y+38,25,width-left,studio?'#596271':'#bdc8d9',600)
+      text(c,value,x+left,y+86,43,width-left,ink,750)
+    })
+  }
+  const price=opts.price?.replace(/\s/g,' ')||'На заказ'
+  const label=opts.price?'Цена в рассрочку':'Сборка'
+  if(opts.benchmark){
+    rect(0,837,1080,243,base);rect(0,837,1080,4,accent)
+    footer(c,opts,accent)
+  }else if(studio){
+    rect(47,855,986,176,base,34)
+    rect(82,913,7,60,accent,3)
+    text(c,label,111,955,37,350,paper,600)
+    c.textAlign='right'
+    text(c,price,992,978,100,494,'#fff',900)
+  }else if(arena){
+    rule(53,852,1027,852,accent+'66')
+    c.textAlign='center'
+    text(c,label,540,911,35,850,'#d7e3ee',600)
+    text(c,price,540,1030,128,977,accent,900,true)
+  }else{
+    rect(0,855,1080,225,accent)
+    text(c,label,52,980,41,371,base,650)
+    c.textAlign='right'
+    text(c,price,1026,1007,116,563,base,900)
+  }
+  c.textAlign='left'
+}
+
 export async function renderPostCover(opts:Cover){
   const {format='png'}=opts
   const canvas=document.createElement('canvas')
@@ -361,8 +521,28 @@ export async function renderPostCover(opts:Cover){
   const c=canvas.getContext('2d')
   if(!c)throw new Error('Ваш браузер не поддерживает подготовку обложки.')
   c.imageSmoothingQuality='high'
-  if(opts.photo && opts.hardware[1])await productPoster(c,opts)
+  if(opts.layout && opts.layout!=='auto')await layoutPoster(c,opts)
+  else if(opts.photo && opts.hardware[1])await productPoster(c,opts)
   else await classicPoster(c,opts)
+  if (opts.festive) {
+    c.save()
+    c.lineWidth=3
+    c.strokeStyle='#17654e'
+    for(let i=0;i<4;i++){
+      c.beginPath()
+      c.moveTo(i*270,0)
+      c.quadraticCurveTo(i*270+135,40,i*270+270,0)
+      c.stroke()
+      for(let j=0;j<5;j++){
+        const t=(j+.5)/5
+        c.fillStyle=['#ffbe50','#47db9c','#ff7733'][(5*i+j)%3]
+        c.beginPath()
+        c.arc(i*270+t*270,80*t*(1-t)+4,6,0,2*Math.PI)
+        c.fill()
+      }
+    }
+    c.restore()
+  }
   return encodePost(c.canvas,format)
 }
 
