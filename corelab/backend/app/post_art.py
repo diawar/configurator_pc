@@ -76,54 +76,6 @@ def specs(calc):
 
 
 
-def cover(calc, case_image, *, festive=False):
-    data = specs(calc)
-    background, photo_panel, ink = "#101419", "#dce3e7", "#f7f8fa"
-    muted = "#b9c3cf"
-    accent = "#91d6bb" if festive else ORANGE
-    image = Image.new("RGB", (1080, 1080), background)
-    d = ImageDraw.Draw(image)
-    write(d, (50, 42), "OVER", 49, 180, ORANGE)
-    write(d, (240, 53), calc["city"], 29, 350, muted)
-    write(d, (50, 115), TITLES.get(calc["purpose"], "Готовый ПК"), 62, 980, ink)
-    d.line((50, 196, 1030, 196), accent, 3)
-
-    d.rounded_rectangle((50, 232, 502, 988), 30, photo_panel)
-    scale = min(410 / case_image.width, 675 / case_image.height)
-    case = case_image.resize(tuple(max(1, round(side * scale)) for side in case_image.size),
-                             Image.Resampling.LANCZOS)
-    image.paste(case, (276 - case.width // 2, 610 - case.height // 2), case)
-
-    rows = [("Процессор", data["cpu"]), ("Видеокарта", data["gpu"]),
-            ("Оперативная память", f'{data["ram"]} ГБ' if data["ram"] else ""),
-            ("SSD NVMe" if data["nvme"] else "SSD", data["disk"]),
-            ("Блок питания", data["watts"])]
-    rows = [(label, value) for label, value in rows if value]
-    for i, (label, value) in enumerate(rows):
-        y = 242 + 85 * i
-        write(d, (544, y), label, 22, 468, muted)
-        write(d, (544, y + 29), value, 36, 468, ink)
-        d.line((544, y + 73, 1026, y + 73), "#35414c", 2)
-
-    club_price = calc.get("club_price")
-    promotion = calc.get("new_year") if festive else None
-    if club_price is not None:
-        d.rounded_rectangle((532, 680, 1030, 866), 24, accent)
-        write(d, (558, 701), "Клубная цена при полной оплате", 28, 446, background)
-        write(d, (555, 742), money(club_price), 67, 446, background)
-        if promotion:
-            write(d, (558, 827), f'Новогодняя скидка −{promotion["percent"]}%', 25, 446, background)
-        write(d, (556, 896), "Цена в рассрочку", 26, 454, muted)
-        write(d, (552, 936), money(calc["loan_price"]), 49, 454, ink)
-    else:
-        d.rounded_rectangle((532, 760, 1030, 984), 24, accent)
-        write(d, (558, 807), "Цена в рассрочку", 33, 446, background)
-        write(d, (555, 875), money(calc["loan_price"]), 69, 446, background)
-    note = "Фото корпуса для примера. Внешний вид собранного ПК может отличаться."
-    d.text((540, 1049), note, font=font(20), fill=muted, anchor="mm")
-    return jpeg(image)
-
-
 def advantages(calc):
     if calc.get("purpose") != "gaming":
         return None

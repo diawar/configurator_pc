@@ -9,7 +9,7 @@ from test_orders import api, engine
 from test_sales_posts import client_for, add
 
 
-@pytest.mark.parametrize("outcome", ["approved", "price", "club_price", "reject", "timeout", "disable"])
+@pytest.mark.parametrize("outcome", ["approved", "price", "club_price", "replace", "reject", "timeout", "disable"])
 def test_private_review(api, monkeypatch, outcome):
     _, factory = api
     with factory() as db:
@@ -34,6 +34,8 @@ def test_private_review(api, monkeypatch, outcome):
             return updates
         return {"message_id": 77}
     monkeypatch.setattr(reviews, "telegram_call", telegram)
+    cover = Mock(return_value=b"\xff\xd8cover")
+    monkeypatch.setattr(reviews, "render_cover", cover)
     preview, channel = Mock(return_value=42), Mock(return_value=200)
     monkeypatch.setattr(reviews, "send_photo", preview)
     monkeypatch.setattr(publishing, "send_photo", channel)
@@ -47,11 +49,13 @@ def test_private_review(api, monkeypatch, outcome):
     queue.append({"update_id": 1, "message": {**msg(88), "text": "/start " + code}})
     reviews.review_tick(factory)
     assert client.get(url).json()["linked"]
-    plan = dict(enabled=True, types=["any"]*7, budgets=[500000]*7)
+    plan = dict(enabled=True, layout="arena", types=["any"]*7, budgets=[500000]*7)
     assert client.put(url, json=plan).status_code == 200
     assert client.post(url + "/prepare").status_code == 200
     reviews.review_tick(factory)
     preview.assert_called_once()
+    assert cover.call_args.kwargs["layout"] == "arena"
+    assert cover.call_args.args[0]["club_price"] == "360000"
     assert preview.call_args.kwargs["chat"] == 88 and preview.call_args.kwargs["slide"]
     assert "Клубная цена при полной оплате — 360 000 ₸" in preview.call_args.args[1]
     assert "новогодняя скидка −7%" in preview.call_args.args[1]
@@ -59,6 +63,19 @@ def test_private_review(api, monkeypatch, outcome):
         row = db.scalar(select(ScheduledPost))
         assert row.state == "review"
         code, due = row.draft["review"], row.due_at
+    if outcome == "replace":
+        assert client.post(url + "/prepare", json={"order_id": oid}).status_code == 200
+        reviews.review_tick(factory)
+        with factory() as db:
+            previous, replacement = db.scalars(select(ScheduledPost).order_by(ScheduledPost.id)).all()
+            assert previous.state == "blocked"
+            assert replacement.state == "review"
+            assert replacement.due_at == due and replacement.order_id == oid
+            assert replacement.draft["review"] != code
+        assert preview.call_count == 2
+        channel.assert_not_called()
+        return
+
     def click(uid, action="yes"):
         queue.append({"update_id": 2, "callback_query": {"id": "1", "from": {"id": uid},
                       "message": msg(uid), "data": action + ":" + code}})

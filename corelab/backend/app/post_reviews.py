@@ -1,10 +1,13 @@
 """Single-owner Telegram approval for daily OVER posts. No client messages or contacts."""
 import hashlib
 import json
+import logging
+import subprocess
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+from typing import Literal
 
 from fastapi import Depends, HTTPException, Response
 from pydantic import BaseModel, Field
@@ -16,8 +19,11 @@ from .mini_integration import telegram_call
 from .mini_views import no_cache
 from .order_views import TRACKING_STATUS
 from .post_case import case_url, first_photo
-from .post_art import cover, advantages, specs, money, TITLES
+from .post_art import advantages, specs, money, TITLES
+from .post_cover import render_cover
 from .telegram_publishing import publishing_token, send_photo, APP_BUTTON, PUBLISHER
+
+log = logging.getLogger(__name__)
 
 KZ = timezone(timedelta(hours=5))
 DAY = 86400
@@ -27,10 +33,15 @@ TYPES = ["gaming", "office", "gaming", "creative", "gaming", "gaming", "any"]
 
 class Plan(BaseModel):
     enabled: bool = False
+    layout: Literal["auto", "studio", "arena", "specs"] = "auto"
     city: str = Field(default="Павлодар", pattern="^(Астана|Алматы|Павлодар)$")
     at: str = Field(default="19:00", pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")
     budgets: list[int] = Field(default_factory=lambda: DEFAULTS.copy(), min_length=7, max_length=7)
     types: list[str] = Field(default_factory=lambda: TYPES.copy(), min_length=7, max_length=7)
+
+
+class PreparePost(BaseModel):
+    order_id: int | None = Field(default=None, ge=1)
 
 
 def digest(value):
@@ -117,12 +128,13 @@ def routes(router, admin, csrf):
         return {"ok": True}
 
     @router.post("/automation/prepare", dependencies=[Depends(csrf)])
-    def prepare(user=Depends(admin), db=Depends(get_db)):
+    def prepare(body: PreparePost | None = None, user=Depends(admin), db=Depends(get_db)):
         check(user)
         cfg = locked(db)
         if not cfg or cfg.owner_id != user.id or not cfg.chat_id or not cfg.config.get("plan", {}).get("enabled"):
             raise HTTPException(409, "Сначала включите расписание.")
-        cfg.config = {**cfg.config, "request": True, "notice": "Проверяем ближайший пост."}
+        cfg.config = {**cfg.config, "request": True, "requested_order_id": body.order_id if body is not None else None,
+                      "notice": "Проверяем ближайший пост."}
         db.commit()
         return {"ok": True}
 
@@ -144,7 +156,22 @@ def signature(calc):
     return digest(json.dumps(identity, sort_keys=True))
 
 
-def choose(db, plan, weekday, now, links):
+
+def slot_posts(db, due, *, lock=False):
+    query = select(ScheduledPost).where(
+        ScheduledPost.organization_id == 1, ScheduledPost.due_at == due,
+        ScheduledPost.state.in_(["pending", "review", "published", "sending"]),
+    )
+    return db.scalars(query.with_for_update() if lock else query).all()
+
+
+def replacing(post, order_id, owner_id):
+    return (order_id is not None and post.order_id == order_id
+            and post.state in ("pending", "review") and bool(post.draft.get("review"))
+            and post.draft.get("owner") == owner_id)
+
+
+def choose(db, plan, weekday, now, links, order_id=None):
     from .telegram_posts import current_calculation, READY_TRACKING
     used = set(db.scalars(select(ScheduledPost.draft["rig"].astext).where(
         ScheduledPost.organization_id == 1, ScheduledPost.due_at >= now - 14 * DAY,
@@ -154,6 +181,8 @@ def choose(db, plan, weekday, now, links):
         BuildOrder.organization_id == 1, BuildOrder.status != "cancelled",
         or_(TRACKING_STATUS.in_(READY_TRACKING), TRACKING_STATUS.is_(None)),
         BuildOrder.snapshot["parts"][0].is_not(None))
+    if order_id is not None:
+        query = query.where(BuildOrder.id == order_id)
     if purpose != "any":
         from .telegram_posts import PURPOSES
         query = query.where(BuildOrder.snapshot["purpose"].astext.in_([k for k,v in PURPOSES.items() if v == purpose]))
@@ -165,7 +194,7 @@ def choose(db, plan, weekday, now, links):
             if exc.status_code in (404, 422):
                 continue
             raise
-        if not calc["available"] or not calc["loan_price"] or signature(calc) in used:
+        if not calc["available"] or not calc["loan_price"] or (order_id is None and signature(calc) in used):
             continue
         data = specs(calc)
         if not data["cpu"] or (calc["purpose"] == "gaming" and not data["gpu"]):
@@ -178,14 +207,15 @@ def choose(db, plan, weekday, now, links):
     return sorted(options, key=lambda c: Decimal(c["loan_price"]), reverse=bool(budget))
 
 
-def create_review(db, cfg, calc, due, image):
+def create_review(db, cfg, calc, due, image, layout="auto"):
     winter_until = (calc.get("new_year") or {}).get("until", 0)
     festive = due < winter_until
     # The quoted club price includes today's promotion. Do not advertise it for
     # a publication slot after the promotion has expired.
     club_price = calc.get("club_price") if not winter_until or festive else None
     artwork = {**calc, "club_price": club_price}
-    photo, slide = cover(artwork, image, festive=festive), advantages(calc)
+    photo = render_cover(artwork, image, layout=layout, festive=festive)
+    slide = advantages(calc)
     title = TITLES.get(calc["purpose"], "Готовый ПК")
     description = "\n".join("• " + p["name"] + (f' × {p["quantity"]}' if p["quantity"] > 1 else "")
                             for p in calc["parts"])
@@ -201,7 +231,7 @@ def create_review(db, cfg, calc, due, image):
         caption = title + "\n\n" + " · ".join(filter(None, [data["cpu"], data["gpu"]]))[:300] + suffix
     review = secrets.token_hex(12)
     draft = {"review": review, "owner": cfg.owner_id, "rig": signature(calc), "order_id": calc["id"],
-             "city": calc["city"], "caption": caption, "loan_price": calc["loan_price"],
+             "city": calc["city"], "layout": layout, "caption": caption, "loan_price": calc["loan_price"],
              "composition": digest(json.dumps(calc["parts"], sort_keys=True))}
     if club_price is not None:
         draft["club_price"] = club_price
@@ -302,6 +332,7 @@ def review_tick(session_factory=SessionLocal):
             cfg.config = {**cfg.config, "notice": expired.result}
         target = slot(plan, now)
         requested = cfg.config.get("request")
+        order_id = cfg.config.get("requested_order_id") if requested else None
         if not target:
             if requested:
                 cfg.config = {**cfg.config, "request": False, "notice": "Выберите хотя бы один день."}
@@ -314,9 +345,7 @@ def review_tick(session_factory=SessionLocal):
         if not requested and cfg.config.get("last") == due:
             db.commit()
             return
-        if db.scalar(select(ScheduledPost.id).where(
-                ScheduledPost.organization_id == 1, ScheduledPost.due_at == due,
-                ScheduledPost.state.in_(["pending", "review", "published", "sending"])).limit(1)):
+        if any(not replacing(post, order_id, cfg.owner_id) for post in slot_posts(db, due)):
             cfg.config = {**cfg.config, "request": False, "last": due, "notice": "На это время уже есть пост."}
             db.commit()
             return
@@ -325,7 +354,7 @@ def review_tick(session_factory=SessionLocal):
             db.commit()
             return
         links = org.product_links
-        options = choose(db, plan, weekday, now, links)
+        options = choose(db, plan, weekday, now, links, order_id)
         nonce = secrets.token_hex(12)
         cfg.config = {**cfg.config, "busy_until": now + 120, "preparing": nonce,
                       "notice": "Подбираем фото корпуса."}
@@ -336,9 +365,8 @@ def review_tick(session_factory=SessionLocal):
         if not cfg or cfg.config.get("preparing") != nonce or cfg.chat_id != chat or not owner_valid(db, cfg):
             return
         cfg.config = {**cfg.config, "busy_until": 0, "preparing": None}
-        if due <= time.time() or db.scalar(select(ScheduledPost.id).where(
-                ScheduledPost.organization_id == 1, ScheduledPost.due_at == due,
-                ScheduledPost.state.in_(["pending", "review", "published", "sending"])).limit(1)):
+        existing = slot_posts(db, due, lock=True)
+        if due <= time.time() or any(not replacing(post, order_id, cfg.owner_id) for post in existing):
             cfg.config = {**cfg.config, "request": False, "notice": "Время публикации уже недоступно."}
             db.commit()
             return
@@ -348,7 +376,16 @@ def review_tick(session_factory=SessionLocal):
             db.commit()
             telegram_call(token, "sendMessage", {"chat_id": chat, "text": notice})
             return
-        row = create_review(db, cfg, calc, due, image)
+        try:
+            row = create_review(db, cfg, calc, due, image, plan.layout)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            log.exception("Could not render scheduled Telegram cover for calculation %s", calc["id"])
+            cfg.config = {**cfg.config, "request": False, "last": due, "notice": "Не удалось подготовить обложку."}
+            db.commit()
+            return
+        for previous in existing:
+            previous.state, previous.result = "blocked", "Отправлена новая версия на согласование."
+            previous.photo = previous.slide = None
         cfg.config = {**cfg.config, "request": False, "last": due, "notice": "Отправка на согласование."}
         db.flush()
         row_id, code = row.id, row.draft["review"]

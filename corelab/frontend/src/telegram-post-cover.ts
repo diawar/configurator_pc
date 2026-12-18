@@ -56,6 +56,7 @@ type Cover = {
   festive?: boolean
   title: string; brand: string; hardware: string[]; photo: string; theme: PostTheme
   format?: 'png' | 'jpeg'; price?: string; city?: string; logo?: string
+  clubPrice?: string; clubDiscount?: number
   details?: { rows: {label: string; value: string}[]; vram?: string }
   cutout?: boolean; benchmark?: { fps: string; resolution: string; cpu: string; source: string; preset: string }
 }
@@ -542,6 +543,22 @@ export async function renderPostCover(opts:Cover){
       }
     }
     c.restore()
+  }
+  if (opts.clubPrice) {
+    c.fillStyle = '#10141c'
+    c.beginPath()
+    c.roundRect(36, 850, 1008, 191, 26)
+    c.fill()
+    c.fillStyle = '#222b36'
+    c.beginPath()
+    c.roundRect(51, 866, 589, 159, 18)
+    c.fill()
+    c.textAlign = 'left'
+    text(c, 'Клубная цена при полной оплате', 76, 906, 28, 528, '#e9eff6', 650)
+    text(c, opts.clubPrice, 74, 972, 60, 528, opts.festive ? '#93e2bb' : themes[opts.theme].accent, 900)
+    if (opts.clubDiscount) text(c, `Новогодняя скидка −${opts.clubDiscount}% уже учтена`, 76, 1006, 23, 528, '#c3d2de', 600)
+    text(c, 'Цена в рассрочку', 676, 919, 26, 346, '#c3d2de', 650)
+    text(c, opts.price || 'На заказ', 674, 984, 49, 346, '#f4f5fa', 850)
   }
   if(opts.photo){
     const auto=(!opts.layout||opts.layout==='auto')&&opts.hardware[1]

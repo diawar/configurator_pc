@@ -1,7 +1,10 @@
 .env
 .env.*
 !/.env.example
-frontend/
+frontend/*
+!frontend/src/
+frontend/src/*
+!frontend/src/telegram-post-cover.ts
 backend/__pycache__/
 backend/.pytest_cache/
 backend/tests/__pycache__/

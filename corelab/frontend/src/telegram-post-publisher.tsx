@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { postLayouts, type PostLayout } from './telegram-post-cover'
 import { adminFetch } from './admin-fetch'
 import { AppIcon } from './icons'
 
@@ -193,7 +194,7 @@ export function TelegramPostPublisher({ post, preview, renderPhoto }: {
   </section>
 }
 
-type Plan = {enabled:boolean; at:string; city:string; types:string[]; budgets:number[]}
+type Plan = {enabled:boolean; at:string; city:string; types:string[]; budgets:number[]; layout?:PostLayout}
 type Automation = {mine:boolean; linked:boolean; plan:Plan; notice:string}
 const weekdays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
 const kinds={gaming:'Игровой',office:'Офисный',creative:'Творчество',any:'Любой',off:'Пропустить'}
@@ -202,6 +203,7 @@ export function AutoPosts(){
   const [status,setStatus]=useState<Automation>()
   const [plan,setPlan]=useState<Plan>()
   const [url,setUrl]=useState('')
+  const [reviewOrder,setReviewOrder]=useState('')
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState('')
   async function run(action=''){
@@ -213,7 +215,7 @@ export function AutoPosts(){
         setUrl(data.url)
       }else if(action){
         await publisherRequest(action==='prepare'?'automation/prepare':'automation',{
-          method:action==='prepare'?'POST':action==='unlink'?'DELETE':'PUT',payload:action==='save'?plan:{},
+          method:action==='prepare'?'POST':action==='unlink'?'DELETE':'PUT',payload:action==='save'?plan:action==='prepare'&&reviewOrder?{order_id:Number(reviewOrder)}:{},
         })
       }
       const next=await publisherRequest<Automation>('automation')
@@ -239,6 +241,9 @@ export function AutoPosts(){
       <label>Город<select value={plan.city} onChange={e=>setPlan({...plan,city:e.target.value})}>
         {['Алматы','Павлодар','Астана'].map(city=><option key={city}>{city}</option>)}</select></label>
       <label>Время выхода по Астане<input type="time" value={plan.at} onChange={e=>setPlan({...plan,at:e.target.value})}/></label>
+      <label>Шаблон обложки<select value={plan.layout ?? 'auto'} onChange={e=>setPlan({...plan,layout:e.target.value as PostLayout})}>
+        {postLayouts.map(layout=><option key={layout.value} value={layout.value}>{layout.title}</option>)}
+      </select></label>
       <p>Назначение и бюджет в ₸. Ноль — без лимита.</p>
       {weekdays.map((day,i)=><div key={day} className="telegram-post-benchmark-pair">
         <label>{day}<select value={plan.types[i]} onChange={e=>setPlan({...plan,types:plan.types.map((v,j)=>i===j?e.target.value:v)})}>
@@ -248,7 +253,11 @@ export function AutoPosts(){
       </div>)}
       <small>Изменение расписания снимет подготовленные автопосты, включая одобренные.</small>
       <button type="button" className="catalog-button telegram-post-primary" disabled={!plan.at} onClick={()=>void run('save')}>Сохранить расписание</button>
-      {status.plan.enabled&&<button type="button" className="catalog-button" disabled={JSON.stringify(plan)!==JSON.stringify(status.plan)}
+      {status.plan.enabled&&<label>Номер расчёта для согласования
+        <input type="number" min="1" step="1" value={reviewOrder} onChange={e=>setReviewOrder(e.target.value)}
+          placeholder="Пусто — подбор по расписанию" />
+      </label>}
+      {status.plan.enabled&&<button type="button" className="catalog-button" disabled={JSON.stringify(plan)!==JSON.stringify(status.plan)||Boolean(reviewOrder&&!/^[1-9]\d*$/.test(reviewOrder))}
         onClick={()=>void run('prepare')}>Предложить ближайший пост сейчас</button>}
       <button type="button" className="catalog-button" onClick={()=>{if(window.confirm('Отключить согласование и снять автопосты?'))void run('unlink')}}>Отвязать Telegram</button>
     </fieldset>}
