@@ -143,7 +143,7 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
       const offers=[build,...variants].map(offer=>({...offer,
         memoryTradeoff:memoryTradeoff(offer.parts,inventory,verify,offer.warnings,offer.readyDate)}));
       const context={scope:{organizationId,city:build.city,pickupBranch:branch.code,request},
-        data:localData,searchData,branch,urgencyPlan:urgentPlan,preferCooling:!body.changeRequest};
+        data:localData,searchData,branch,urgencyPlan:urgentPlan,optimizeOffice:!body.changeRequest,preferCooling:!body.changeRequest};
       if(performanceOffer)offers[0].offerRole='earliest';
       const contexts=offers.map(offer=>offer.offerRole==='performance'?{...context,searchData:localData}:context);
       const [main,...alternatives]=withCaseMenus(offers,contexts);

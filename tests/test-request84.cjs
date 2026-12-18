@@ -67,6 +67,24 @@ test('84: simulated planner receives only eligible CPUs and publishes the verifi
  assert.equal(response.payload.build.total,495312);
  assert.match(response.payload.build.parts.find(p=>p.category==='Процессоры').name,/i7-12700/);
  assert.equal(response.payload.wishAudit.state,'reviewed');
+ // Cheaper parts appear on the final stock refresh. The audit must see the new price.
+ const extra=officeStock().rows.filter(r=>Number(r.skuOver)>=201);
+ const fresh={...data,getBuildCandidates:()=>[...rows,...extra]};
+ let audited=false;
+ const retry=await calculateAiBuildResponse({...body,constraints:rules},{organizationId:1,initialData:data,
+   loadData:async()=>fresh,hybrid:true,providerFactory:mode=>async args=>{
+     const answer=await providerFactory(mode)(args);
+     if(args.wishAudit){
+       const options=JSON.parse(args.input[0].content).options;
+       assert.equal(options[0].total,456595);
+       audited=true;
+       answer.choice=options.length-1;
+     }
+     return answer;
+   }});
+ assert.equal(retry.status,200,JSON.stringify(retry.payload).slice(0,240));
+ assert.ok(audited);
+ assert.equal(retry.payload.build.total,456595);
 });
 test('84: no i7 means clarification before any paid request',async()=>{
  const {rows,data}=sample();rows.shift();
@@ -84,4 +102,59 @@ test('84: exact i7-12700 does not admit KF, newer preferences and alternatives d
 test('cooling uses complete server facts even with clipped model text',()=>{
  const text=require('../tools/cooling-offer-review.cjs').customerReason({reserve:{basis:'rated_capacity',ratingW:180,requiredW:171},reason:'об'});
  assert.match(text,/180 Вт.*171 Вт.*9 Вт\.$/);
+});
+
+function officeStock(){
+ const {rows,data}=sample();
+ rows.pop();
+ const add=(category,sku,price,name)=>{
+   const r=structuredClone(rows.find(r=>r.category===category));
+   r.skuOver=r.product.skuOver=sku;r.product.name=r.component.officialModel=name;
+   r.offer.price=price;rows.push(r);
+   return Object.values(r.component.facts)[0].value;
+ };
+ const board=add('Материнские платы','201',46982,'ASRock B760M-H2/M.2 DDR5');
+ board.memorySlots=2;
+ add('Материнские платы','202',35457,'H610M').chipset='H610';
+ add('Корпуса','203',16196,'Huntkey G35 Black');
+ add('Корпуса','204',9000,'Short').maxCpuCoolerHeightMm=120;
+ return {rows,data};
+}
+test('84: local office quote uses the inexpensive compatible pair',()=>{
+ const {data}=officeStock();
+ const result=require('../tools/preview-app.cjs').calculateBuildResponse({...body,buildEngine:'local'},data);
+ assert.equal(result.status,200,JSON.stringify(result.payload).slice(0,250));
+ assert.equal(result.payload.build.total,456595);
+});
+test('84: optimize office pair together before wish audit, protect pinned parts and dates',async()=>{
+ const {data,rows}=officeStock();
+ const request={...body,partPreferences:{skus:{}}};
+ const original=sample().rows.slice(0,-1).map(r=>({skuOver:r.skuOver,quantity:1}));
+ const result=await calculateAiBuildResponse({...request,proposalParts:original},{organizationId:1,loadData:async()=>data,includeCaseOptions:false});
+ assert.equal(result.status,200);
+ const build=result.payload.build;
+ assert.equal(build.total,495312);
+ const menu=(extra={})=>require('../tools/case-quote-options.cjs').withCaseMenus([build],[{
+   data,branch:data.getBranches()[0],scope:{city:body.city,organizationId:1,pickupBranch:'PAV',request:{...request,...extra}},optimizeOffice:true}])[0];
+ const cheap=menu();
+ assert.equal(cheap.total,456595);
+ assert.equal(cheap.readyDate,build.readyDate);
+ assert.equal(cheap.pickupOptions[0].total,cheap.total);
+ assert.equal(cheap.caseAppearance.sku,'203');
+ assert.equal(menu({tasks:'Нужен Wi-Fi'}).total,485029);
+ assert.equal(menu({partPreferences:{skus:{'Корпуса':'8'}}}).total,466878);
+ assert.equal(menu({manualEdit:true}).total,495312);
+ assert.equal(menu({rankBy:['panoramic']}).total,466878);
+ assert.equal(menu({tasks:'Нужна материнская плата с Wi-Fi и тихий корпус'}).total,495312);
+ const box=rows.find(r=>r.skuOver==='203');
+ Object.assign(box.offer,{local:false,days:5,supplier:'Warehouse'});
+ const branch=data.getBranches()[0];
+ data.getOperations=()=>({branches:[branch,{code:'WH',source_label:'Warehouse',kind:'warehouse',active:true,city:'Алматы'}],
+  routes:[{from_branch:'WH',to_branch:'PAV',workdays:5}]});
+ assert.equal(menu().total,466878);
+ Object.assign(rows[0].offer,{local:false,days:5,supplier:'Warehouse'});
+ const delayed=await calculateAiBuildResponse({...request,proposalParts:original},{organizationId:1,loadData:async()=>data,includeCaseOptions:false});
+ assert.equal(delayed.status,200);
+ Object.assign(build,delayed.payload.build);
+ assert.equal(menu().total,456595);
 });

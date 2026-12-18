@@ -592,7 +592,7 @@ async function calculateAttempt(body,{runId=crypto.randomUUID(),organizationId,l
   if(!includeCaseOptions)return {status:200,payload:{partPreferences:request.partPreferences,build}};
   const auditWishes=assessWishes&&!catalogFallback&&!scope.minimumEstimate&&!build.overBudget;
   const preferCooling=!body.proposalParts&&!body.changeRequest&&!manualEdit&&!fixedComposition;
-  const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling}));
+  const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling,optimizeOffice:preferCooling&&!restoreOffers?.length}));
   const offers=withCaseMenus([build,...variants],contexts,auditWishes?4:2);
   let wishAudit;
   if(auditWishes){

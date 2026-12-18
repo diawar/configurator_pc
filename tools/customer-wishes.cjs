@@ -102,7 +102,10 @@ async function reviewGroup({offer,request,conversation,index,provider,signal,wis
       late:transferPriority(offer.city,options[i].maxTransferBusinessDays)};
   });
   const cooling=c=>Number(c.build.caseAppearance?.preferredCooling===true);
-  checked.sort((a,b)=>a.misses-b.misses||a.unmet-b.unmet||a.late-b.late||cooling(b)-cooling(a)||
+  // Keep the verified least-cost office pair when the audit finds no better wish match.
+  const economical=require('./office-pair.cjs').officePolicy(request)?.changeCase;
+  checked.sort((a,b)=>a.misses-b.misses||a.unmet-b.unmet||
+    (economical?Number(a.i!==0)-Number(b.i!==0):0)||a.late-b.late||cooling(b)-cooling(a)||
     Number(b.i===result.choice)-Number(a.i===result.choice)||a.i-b.i);
   const best=checked[0],selected=reviewCard(best.build,best.findings);
   if(offer.offerRole)selected.offerRole=offer.offerRole;

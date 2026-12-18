@@ -80,7 +80,8 @@ function caseUpgradeBenefits(before,after,oldParts,newParts,{creative,board,inde
   return benefits.slice(0,2);
 }
 
-function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preserveCase=false,preferCooling=false}){
+function caseChoices(build,context){
+  const {scope,data,searchData=data,branch,urgencyPlan,preserveCase=false,preferCooling=false}=context;
   const {city,request}=scope;
   const requestedStyle=requestedArgbPanoramicCase(request.tasks);
   const main=casePart(build.parts);
@@ -89,7 +90,11 @@ function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preser
   const group={build,original,candidates:[],requestedStyle};
   if(original.matchesRequestedStyle)
     group.build={...build,caseAppearance:{...build.caseAppearance,matchesRequestedStyle:true}};
-  if(build.minimumEstimate||build.overBudget||scope.request.partPreferences?.skus?.[enclosure])return group;
+  if(build.minimumEstimate||build.overBudget)return group;
+  const pinned=request.partPreferences?.skus?.[enclosure];
+  const policy=context.optimizeOffice&&!preserveCase&&!build.manualEdit&&build.readyDate&&
+    require('./office-pair.cjs').officePolicy(request);
+  if(pinned&&!policy)return group;
   const source=searchData.getBuildCandidates(city,branch.code);
   const index=new Map(source.map(row=>[row.skuOver,row]));
   const initial=appearance(index.get(main?.skuOver));
@@ -117,7 +122,55 @@ function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preser
     const validator=validators.get(code);
     return validator.validate({snapshotId:validator.snapshotId,parts});
   }
+  const bySku=new Map(data.getBuildCandidates(city,branch.code).map(row=>[row.skuOver,row]));
+  group.quote=({meta,checked,candidate,kind,matchesRequestedStyle},upgrade=null)=>{
+    const pickupOptions=[];
+    for(const target of build.pickupOptions||[]){
+      const result=target.code===branch.code?checked:check(target.code,candidate);
+      if(!result.ok||!result.warnings.every(w=>build.warnings?.includes(w)))continue;
+      if(upgrade&&target.code!==branch.code){
+        const base=upgrade.from.pickupOptions.find(option=>option.code===target.code);
+        if(!base||result.schedule.readyDate!==base.readyDate||result.total<=base.total||result.total>ceiling)continue;
+      }
+      pickupOptions.push({...target,total:result.total,...result.schedule,
+        maxTransferBusinessDays:Math.max(...result.parts.map(p=>p.transferBusinessDays))});
+    }
+    const {city,purpose,tasks,budget,effectiveBudget,createdAt,expiresAt,rulesVersion,assemblyFree,
+      priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,offerRole,gameBenchmark,paymentPricing,budgetPayment,deliveryPriority}=build;
+    const expanded=checked.parts.map(part=>({...part,productUrl:bySku.get(part.skuOver)?.product.productUrl||null,
+      ...(urgencyPlan?{inCity:index.get(part.skuOver)?.offer.local===true}:{})}));
+    return {city,purpose,tasks,budget,effectiveBudget,createdAt,expiresAt,rulesVersion,assemblyFree,
+      priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,offerRole,total:checked.total,overBudget:false,
+      ...(paymentPricing?{paymentPricing}:{}),...(budgetPayment?{budgetPayment}:{}),
+      ...(gameBenchmark?{gameBenchmark}:{}),
+      ...(deliveryPriority?{deliveryPriority}:{}),
+      ...(upgrade?{caseUpgradeBenefits:upgrade.benefits}:{}),
+      parts:expanded,...(checked.bios?{bios:checked.bios}:{}),warnings:checked.warnings,advantages:buildAdvantages(expanded,source,request),
+      ...checked.schedule,maxTransferBusinessDays:Math.max(...expanded.map(p=>p.transferBusinessDays)),
+      pickupOptions,pickupBranch:build.pickupBranch?pickupOptions.find(p=>p.code===branch.code):null,
+      ...(urgencyPlan?{urgency:urgencyDetails(data,city,branch,expanded,urgencyPlan)}:{}),
+      caseAppearance:{...meta,kind,label:appearanceLabels[kind],branchCode:branch.code,verifiedSwap:true,
+        ...(matchesRequestedStyle?{matchesRequestedStyle:true}:{})}};
+  };
   const requiredColors=colorCategories(request.partPreferences,request.tasks);
+  if(policy){
+    const best=require('./office-pair.cjs').cheapestPair({build,request,policy,source,board,boardPart,main,cooler,fanRows,
+      check:parts=>check(branch.code,parts),appearance});
+    if(best){
+      const updated=group.quote(best);
+      updated.expiresAt=require('./pc-builder.cjs').quoteExpiry(build.createdAt,updated.parts);
+      updated.memoryTradeoff=memoryTradeoff(updated.parts,source,parts=>check(branch.code,parts),updated.warnings,updated.readyDate);
+      if(build.deliveryDeadline)updated.deliveryDeadline=build.deliveryDeadline;
+      if(build.remainingBudget!=null)updated.remainingBudget=Math.max(0,build.budget-updated.total);
+      delete updated.catalogTradeoff;
+      const next=caseChoices(updated,{...context,optimizeOffice:false});
+      next.optimized=true;
+      next.keepOfficeCase=true;
+      return next;
+    }
+    group.keepOfficeCase=true;
+  }
+  if(pinned)return group;
   for(const row of source){
     if(row.category!==enclosure||row.skuOver===main.skuOver||fixedPrice+row.offer.price>ceiling)continue;
     const meta=appearance(row);
@@ -160,7 +213,6 @@ function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preser
       group.ranked=pool.filter(c=>size?c.rank[0]<=best*1.10:c.rank[0]===best);
     }
   }
-  const bySku=new Map(data.getBuildCandidates(city,branch.code).map(row=>[row.skuOver,row]));
   const specsFor=sku=>index.get(sku)?.component?.facts?.caseSpecifications?.value;
   const creative=build.purpose==='Для работы и творчества'&&build.parts.some(part=>part.category==='Видеокарты');
   // Automatic offers only. Compare complete, already validated quotes, never
@@ -200,35 +252,6 @@ function caseChoices(build,{scope,data,searchData=data,branch,urgencyPlan,preser
     return candidates.sort((a,b)=>a.option.checked.total-b.option.checked.total||
       b.benefits.length-a.benefits.length||a.option.sku.localeCompare(b.option.sku))[0]||null;
   };
-  group.quote=({meta,checked,candidate,kind,matchesRequestedStyle},upgrade=null)=>{
-    const pickupOptions=[];
-    for(const target of build.pickupOptions||[]){
-      const result=target.code===branch.code?checked:check(target.code,candidate);
-      if(!result.ok||!result.warnings.every(w=>build.warnings?.includes(w)))continue;
-      if(upgrade&&target.code!==branch.code){
-        const base=upgrade.from.pickupOptions.find(option=>option.code===target.code);
-        if(!base||result.schedule.readyDate!==base.readyDate||result.total<=base.total||result.total>ceiling)continue;
-      }
-      pickupOptions.push({...target,total:result.total,...result.schedule,
-        maxTransferBusinessDays:Math.max(...result.parts.map(p=>p.transferBusinessDays))});
-    }
-    const {city,purpose,tasks,budget,effectiveBudget,createdAt,expiresAt,rulesVersion,assemblyFree,
-      priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,offerRole,gameBenchmark,paymentPricing,budgetPayment,deliveryPriority}=build;
-    const expanded=checked.parts.map(part=>({...part,productUrl:bySku.get(part.skuOver)?.product.productUrl||null,
-      ...(urgencyPlan?{inCity:index.get(part.skuOver)?.offer.local===true}:{})}));
-    return {city,purpose,tasks,budget,effectiveBudget,createdAt,expiresAt,rulesVersion,assemblyFree,
-      priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,offerRole,total:checked.total,overBudget:false,
-      ...(paymentPricing?{paymentPricing}:{}),...(budgetPayment?{budgetPayment}:{}),
-      ...(gameBenchmark?{gameBenchmark}:{}),
-      ...(deliveryPriority?{deliveryPriority}:{}),
-      ...(upgrade?{caseUpgradeBenefits:upgrade.benefits}:{}),
-      parts:expanded,...(checked.bios?{bios:checked.bios}:{}),warnings:checked.warnings,advantages:buildAdvantages(expanded,source,request),
-      ...checked.schedule,maxTransferBusinessDays:Math.max(...expanded.map(p=>p.transferBusinessDays)),
-      pickupOptions,pickupBranch:build.pickupBranch?pickupOptions.find(p=>p.code===branch.code):null,
-      ...(urgencyPlan?{urgency:urgencyDetails(data,city,branch,expanded,urgencyPlan)}:{}),
-      caseAppearance:{...meta,kind,label:appearanceLabels[kind],branchCode:branch.code,verifiedSwap:true,
-        ...(matchesRequestedStyle?{matchesRequestedStyle:true}:{})}};
-  };
   return group;
 }
 
@@ -254,7 +277,17 @@ function assignCase(slot,owners,visited=new Set()){
 }
 
 function withCaseMenus(offers,contexts,limit=2){
-  return addAdvice(assembleMenus(offers,contexts,limit),contexts);
+  const menus=assembleMenus(offers,contexts,limit);
+  if(!contexts[0]?.optimizeOffice||offers[0]?.purpose!=='Для офиса')return addAdvice(menus,contexts);
+  const seen=new Set(),kept=[];
+  const distinct=menus.filter((menu,i)=>{
+    const key=partKey(menu.parts);
+    if(seen.has(key))return false;
+    seen.add(key);
+    kept.push(contexts[i]);
+    return true;
+  });
+  return addAdvice(distinct,kept);
 }
 
 function addAdvice(menus,contexts){
@@ -301,7 +334,7 @@ function assembleMenus(offers,contexts,limit){
       continue;
     }
     // Two different hardware configurations may share the best case.
-    if(group.build.caseAppearance?.preferredCooling){
+    if(group.keepOfficeCase||group.build.caseAppearance?.preferredCooling){
       group.base={choice:group.original};
       group.preferred=[];
       continue;
@@ -337,7 +370,7 @@ function assembleMenus(offers,contexts,limit){
       usedKinds.add(alternative.kind);
     }
   }
-  const changed=active.some(group=>!group.base.choice.original);
+  const changed=active.some(group=>group.optimized||!group.base.choice.original);
   // Audited prose compares the original prices and compositions. The client
   // falls back to verified part and delivery facts if those defaults changed.
   return groups.map(group=>{
