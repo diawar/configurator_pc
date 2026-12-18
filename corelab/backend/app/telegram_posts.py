@@ -308,10 +308,11 @@ def check_theme(until, latest, due_at=None):
 def verify_draft(db, org_id, draft, latest=None):
     latest = latest or current_calculation(db, org_id, draft["order_id"], draft["city"])
     check_theme(draft.get("winter_until"), latest)
-    # Previously scheduled images still advertise the club price.
-    key = "loan_price" if "loan_price" in draft else "club_price"
-    if (not latest["available"] or latest[key] is None
-            or Decimal(latest[key]) != Decimal(draft[key])):
+    # Older drafts may contain just one payment option.
+    price_fields = [key for key in ("loan_price", "club_price") if key in draft]
+    if (not latest["available"] or not price_fields or any(
+            latest.get(key) is None or Decimal(latest[key]) != Decimal(draft[key]) for key in price_fields)
+            or ("new_year" in draft and latest.get("new_year") != draft["new_year"])):
         raise HTTPException(409, "Изменились цена или наличие. Проверьте расчёт.")
     digest = hashlib.sha256(json.dumps(latest["parts"], sort_keys=True).encode()).hexdigest()
     if draft.get("composition", digest) != digest:

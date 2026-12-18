@@ -181,11 +181,20 @@ def choose(db, plan, weekday, now, links):
 def create_review(db, cfg, calc, due, image):
     winter_until = (calc.get("new_year") or {}).get("until", 0)
     festive = due < winter_until
-    photo, slide = cover(calc, image, festive=festive), advantages(calc)
+    # The quoted club price includes today's promotion. Do not advertise it for
+    # a publication slot after the promotion has expired.
+    club_price = calc.get("club_price") if not winter_until or festive else None
+    artwork = {**calc, "club_price": club_price}
+    photo, slide = cover(artwork, image, festive=festive), advantages(calc)
     title = TITLES.get(calc["purpose"], "Готовый ПК")
     description = "\n".join("• " + p["name"] + (f' × {p["quantity"]}' if p["quantity"] > 1 else "")
                             for p in calc["parts"])
     suffix = f'\n\nЦена в рассрочку · {calc["city"]} — {money(calc["loan_price"])}'
+    if club_price is not None:
+        suffix += f'\nКлубная цена при полной оплате — {money(club_price)}'
+        if festive:
+            promo = calc["new_year"]
+            suffix += f' (новогодняя скидка −{promo["percent"]}% уже включена)'
     caption = title + "\n\n" + description + suffix
     if len(caption.encode("utf-16-le")) > 2048:
         data = specs(calc)
@@ -194,7 +203,10 @@ def create_review(db, cfg, calc, due, image):
     draft = {"review": review, "owner": cfg.owner_id, "rig": signature(calc), "order_id": calc["id"],
              "city": calc["city"], "caption": caption, "loan_price": calc["loan_price"],
              "composition": digest(json.dumps(calc["parts"], sort_keys=True))}
+    if club_price is not None:
+        draft["club_price"] = club_price
     if festive:
+        draft["new_year"] = calc["new_year"]
         draft["winter_until"] = winter_until
     row = ScheduledPost(organization_id=1, order_id=calc["id"], content_hash=hashlib.sha256(
         review.encode() + caption.encode() + photo + (slide or b"")).hexdigest(), due_at=due, state="review",

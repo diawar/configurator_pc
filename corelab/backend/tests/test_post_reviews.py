@@ -9,7 +9,7 @@ from test_orders import api, engine
 from test_sales_posts import client_for, add
 
 
-@pytest.mark.parametrize("outcome", ["approved", "price", "reject", "timeout", "disable"])
+@pytest.mark.parametrize("outcome", ["approved", "price", "club_price", "reject", "timeout", "disable"])
 def test_private_review(api, monkeypatch, outcome):
     _, factory = api
     with factory() as db:
@@ -17,7 +17,8 @@ def test_private_review(api, monkeypatch, outcome):
         db.get(reviews.Organization, 1).product_links = {"items": {"3": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/123/"}}
         oid = add(db, "new")
         db.commit()
-    calc = dict(id=oid, city="Павлодар", purpose="gaming", available=True, loan_price="420000",
+    calc = dict(id=oid, city="Павлодар", purpose="gaming", available=True, loan_price="420000", club_price="360000",
+                new_year={"name":"Новогодняя акция","percent":7,"until":int(reviews.time.time())+8*86400},
                 parts=[dict(name=name, quantity=1, sku=str(i)) for i, name in enumerate([
                     "Процессор AMD Ryzen 5 5500", "Видеокарта RTX 5060 8GB", "SSD NVMe 1TB", "Корпус Test"])])
     monkeypatch.setattr("app.post_case.fetch", lambda *_: b'<meta property="og:image" content="/upload/iblock/abc/case.webp">')
@@ -52,6 +53,8 @@ def test_private_review(api, monkeypatch, outcome):
     reviews.review_tick(factory)
     preview.assert_called_once()
     assert preview.call_args.kwargs["chat"] == 88 and preview.call_args.kwargs["slide"]
+    assert "Клубная цена при полной оплате — 360 000 ₸" in preview.call_args.args[1]
+    assert "новогодняя скидка −7%" in preview.call_args.args[1]
     with factory() as db:
         row = db.scalar(select(ScheduledPost))
         assert row.state == "review"
@@ -67,6 +70,8 @@ def test_private_review(api, monkeypatch, outcome):
         click(88, "no" if outcome == "reject" else "yes")
     if outcome == "price":
         calc["loan_price"] = "440000"
+    if outcome == "club_price":
+        calc["club_price"] = "365000"
     if outcome == "disable":
         client.put(url, json={**plan, "enabled": False})
     monkeypatch.setattr(posts, "time", SimpleNamespace(time=lambda: due+1))
