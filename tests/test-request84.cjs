@@ -274,3 +274,46 @@ test('87: split real catalogue dimensions without stripping SKU numbers or widen
  assert.equal(cpu('i7 до 10 ядер').model,'i7 до 10 ядер');
  assert.equal(cpu('i7-12700KF').model,'i7-12700KF');
 });
+
+test('88: Bronze uses the whole budget independently for each RAM tier, never delaying delivery',async()=>{
+ const {data,rows}=sample();
+ const [cpu,board,ram,ssd,psu,box,cooler]=rows;
+ ram.offer.price=56000;
+ psu.offer.price=6883;
+ const spec=r=>r.component.facts.powerSupplySpecifications.value;
+ Object.assign(spec(psu),{ratedPowerW:400,efficiencyCertification:'80 PLUS Standard'});
+ const seed={parts:[cpu,board,ram,ssd,psu,box,cooler].map(r=>({skuOver:r.skuOver,quantity:1}))};
+ function add(sku,price,watts,grade){
+   const r=structuredClone(psu);
+   r.offer.price=price;
+   r.skuOver=r.product.skuOver=sku;
+   Object.assign(spec(r),{ratedPowerW:watts,efficiencyCertification:'80 PLUS '+grade});
+   rows.push(r);return r;
+ }
+ const bronze=add('701',27644,400,'Bronze');
+ add('702',30000,850,'Platinum');
+ const office=require('../tools/office-review.cjs');
+ const run=(budget,skus={})=>{
+   const request={...body,budget,partPreferences:{skus,minMemoryGB:16}};
+   const cat=require('../tools/ai-catalog-session.cjs').createAiCatalogSession({city:body.city,pickupBranch:'PAV',organizationId:1,request,localData:data});
+   return office.officeCandidates(request,[seed],cat,rows);
+ };
+ const power=c=>c.parts.find(p=>p.category===psu.category).skuOver;
+ const full=run(500000);
+ assert.deepEqual(full.map(power),['701','701']);
+ const limit=full[1].total-1;
+ const tight=run(limit);
+ assert.deepEqual(tight.map(power),['701',psu.skuOver]);
+ assert.equal(tight[1].parts.find(p=>p.category===ram.category).quantity,2);
+ assert.equal((await office.choose({candidates:tight,rows,request:body,invoke:async()=>({order:[0]})})).length,2);
+ assert.equal(power(run(full[0].total)[0]),'701');
+ assert.equal(power(run(full[0].total-1)[0]),psu.skuOver);
+ assert.equal(power(run(500000,{[psu.category]:psu.skuOver})[0]),psu.skuOver);
+ const branch=data.getBranches()[0];
+ data.getOperations=()=>({branches:[branch,{code:'WH',source_label:'Warehouse',kind:'warehouse',active:true,city:'Алматы'}],
+   routes:[{from_branch:'WH',to_branch:'PAV',workdays:5}]});
+ Object.assign(bronze.offer,{local:false,days:5,supplier:'Warehouse'});
+ assert.equal(power(run(500000)[0]),psu.skuOver);
+ Object.assign(cpu.offer,{local:false,days:5,supplier:'Warehouse'});
+ assert.equal(power(run(500000)[0]),'701');
+});

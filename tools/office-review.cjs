@@ -4,7 +4,7 @@ const {profileFor}=require('./workload-profile.cjs');
 const strip=({skuOver,quantity})=>({skuOver,quantity});
 const air='Кулеры для процессоров';
 const fields=['cores','threads','integratedGraphics','memoryType','capacityGB','speedMTs','chipset',
-  'memorySlots','m2Slots','ratedPowerW','tdpW','type','interface','noiseDba','formFactor','color','frontPanel','preinstalledFans'];
+  'memorySlots','m2Slots','ratedPowerW','efficiencyCertification','tdpW','type','interface','noiseDba','formFactor','color','frontPanel','preinstalledFans'];
 const {powerSupplyEfficiencyScore}=require('./storage-power-quality.cjs');
 const psu='Блоки питания',ram='Оперативная память';
 const memory=r=>r?.component?.facts?.memorySpecifications?.value;
@@ -33,21 +33,21 @@ function officeCandidates(request,seeds,catalog,rows){
     const next=validate(c.parts.map(x=>x===p?{skuOver:r.skuOver,quantity}:strip(x)));
     if(next.ok&&!next.warnings.length&&next.total<=request.budget&&next.schedule?.readyDate<=c.schedule.readyDate)return next;
   }
-  function economicalPower(c){
+  // Reserve the full memory configuration before spending any surplus on efficiency.
+  const grade=r=>powerSupplyEfficiencyScore(supply(r));
+  const powerTier=r=>supply(r).ratedPowerW<=550?0:1;
+  const rankedSupplies=[...supplies].sort((a,b)=>powerTier(a)-powerTier(b)||grade(b)-grade(a)||byPrice(a,b));
+  function selectPower(c,choices){
     const p=part(c,psu);
     if(!autoPower||!p||!index.has(p.skuOver)||part(c,'Видеокарты'))return c;
-    // Prefer a certified supply only within a modest premium over the cheapest fitting one.
-    let best=c,limit=p.price;
-    const score=row=>[supply(row)?.ratedPowerW<=550?1:0,powerSupplyEfficiencyScore(supply(row)), -row.offer.price];
-    const better=(a,b)=>{const x=score(a),y=score(b);return (x[0]-y[0]||x[1]-y[1]||x[2]-y[2])>0;};
-    for(const r of supplies){
-      if(r.offer.price>limit)break;
+    const allowance=request.budget-(c.total-p.price);
+    for(const r of choices){
+      if(r.skuOver===p.skuOver)return c;
+      if(r.offer.price>allowance)continue;
       const next=replace(c,p,r,1);
-      if(!next||next.total>c.total)continue;
-      limit=Math.min(limit,r.offer.price*1.15);
-      if(part(best,psu).price>limit||better(r,index.get(part(best,psu).skuOver)))best=next;
+      if(next)return next;
     }
-    return best;
+    return c;
   }
   function dualChannel(c,target){
     const p=part(c,ram),old=memory(index.get(p?.skuOver));
@@ -78,7 +78,7 @@ function officeCandidates(request,seeds,catalog,rows){
       }
     }
     if(checked.warnings.length)continue;
-    checked=economicalPower(checked);
+    checked=selectPower(checked,supplies);
     const size=capacity(checked,index);
     const options=[checked];
     if(autoMemory&&size>=16&&size<=32){
@@ -88,7 +88,8 @@ function officeCandidates(request,seeds,catalog,rows){
         if(option)options.push(option);
       }
     }
-    for(const option of options){
+    for(const base of options){
+      const option=selectPower(base,rankedSupplies);
       const key=JSON.stringify(option.parts.map(p=>[p.skuOver,p.quantity]).sort());
       pool.set(key,option);
     }
@@ -117,7 +118,7 @@ async function choose({candidates,rows,request,invoke,signal}){
   const ranked=[...new Set(answer.order)].map(i=>candidates[i]);
   const main=ranked[0],size=capacity(main,index);
   // Preserve the platform and storage. A different case alone is not a second build.
-  const signature=c=>JSON.stringify(c.parts.filter(p=>p.category!==ram).map(p=>[p.skuOver,p.quantity]).sort());
+  const signature=c=>JSON.stringify(c.parts.filter(p=>p.category!==ram&&p.category!==psu).map(p=>[p.skuOver,p.quantity]).sort());
   const other=candidates.find(c=>c.schedule.readyDate<=main.schedule.readyDate&&
     signature(c)===signature(main)&&((capacity(c,index)>size&&size>0)||
       (capacity(c,index)>=16&&capacity(c,index)<size&&c.total<main.total)));

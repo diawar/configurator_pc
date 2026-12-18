@@ -41,7 +41,7 @@ function powerSupplyEfficiencyScore(spec) {
   const label = String(spec?.efficiencyCertification || '').trim();
   if (/platinum|titanium/i.test(label)) return 3;
   if (/gold/i.test(label)) return 2;
-  return /^bronze$/i.test(label) || efficiency(label)?.level === 1 ? 1 : 0;
+  return /^(bronze|silver)$/i.test(label) || efficiency(label)?.level >= 1 ? 1 : 0;
 }
 
 // Only describe differences that the recorded pair supports. A swap with either
