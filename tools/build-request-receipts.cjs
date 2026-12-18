@@ -42,7 +42,7 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
     const receipt=previous||(receipts[body.requestId]={fingerprint,canResume:true,...(predecessor?{repairStart:predecessor[1].repairStart}:{})});
     const persist=()=>{session.touched=now();sessionStore?.save(body.sessionId,session);};
     const temporary=new Set(['build_temporarily_unavailable','ai_response_lost','corelab_catalog_unavailable','build_timeout','build_failed','build_queue_full']);
-    const recovery=()=>({checkpoint:receipt.steps||[],initialRepair:receipt.repairStart,onRepair:start=>{receipt.repairStart=start;delete receipt.steps;persist();},onCheckpoint:steps=>{
+    const recovery=()=>({callsUsed:receipt.callsUsed||0,onCall:()=>{receipt.callsUsed=(receipt.callsUsed||0)+1;persist();},checkpoint:receipt.steps||[],initialRepair:receipt.repairStart,onRepair:start=>{receipt.repairStart=start;delete receipt.steps;persist();},onCheckpoint:steps=>{
       receipt.steps=steps;persist();onSavedStep?.();
     }});
     running.add(receipt);
@@ -73,7 +73,7 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
       receipt.canResume=true;persist();onPending?.(output.payload.error);
       return {status:202,payload:{status:'build_pending',phase:awaitingReview?'review_recovery':serviceUnavailable?'service_pending':'build_pending',...(serviceUnavailable?{retryAfterMs:300000}:{})}};
     }
-    if(reviewExhausted||['budget_too_low','ai_review_request_failed'].includes(output.payload?.error)){
+    if(reviewExhausted||['build_call_limit','budget_too_low','ai_review_request_failed'].includes(output.payload?.error)){
       receipts[body.requestId]={fingerprint,result:output};
       persist();
     }

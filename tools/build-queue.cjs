@@ -25,6 +25,7 @@ function createBuildQueue({concurrency=2,maxPending=8,timeoutMs=540000,
         job.worker.on('message',event=>{
           if(job.finished)return;
           if(event.type==='result')void job.finish(null,{status:event.status,payload:event.payload});
+          else if(event.type==='build_call'){try{job.onCall?.();}catch{void job.finish(error('build_failed'));}}
           else if(event.type==='prepared_start'){job.onPreparedStart?.(event.start);}
           else if(event.type==='repair_start'){
             try{job.onRepair?.(event.start);}catch{void job.finish(error('build_failed'));}
@@ -43,14 +44,14 @@ function createBuildQueue({concurrency=2,maxPending=8,timeoutMs=540000,
       }catch{void job.finish(error('build_failed'));}
     }
   }
-  function run(data,{signal,onProgress,onTiming,onCheckpoint,onRepair,onPreparedStart}={}){
+  function run(data,{signal,onProgress,onTiming,onCall,onCheckpoint,onRepair,onPreparedStart}={}){
     if(closed)return Promise.reject(error('build_unavailable'));
     if(signal?.aborted)return Promise.reject(error('build_cancelled'));
     const local=data.body?.buildEngine==='local';
     if(!canStart(local)&&(pending.length>=maxPending||
       (!local&&pending.filter(job=>!job.local).length>=pendingAiLimit)))return Promise.reject(error('build_queue_full'));
     return new Promise((resolve,reject)=>{
-      const job={data,local,onPreparedStart,onProgress,onTiming,onCheckpoint,onRepair,enqueuedAt:Date.now(),finished:false,worker:null};
+      const job={data,local,onCall,onPreparedStart,onProgress,onTiming,onCheckpoint,onRepair,enqueuedAt:Date.now(),finished:false,worker:null};
       const abort=()=>void job.finish(error('build_cancelled'));
       job.finish=async(err,result)=>{
         if(job.finished)return;

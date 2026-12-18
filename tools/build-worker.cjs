@@ -44,6 +44,7 @@ const logWorkerError=(error,event='build_worker_error')=>console.warn(JSON.strin
     if(body.buildEngine==='local')return calculateLocalBuildResponse(body,initialData,progress,workerData.organizationId,
       scope?async()=>scope(await loadData()):loadData,workerData.referenceBuild);
     return require('./ai-build-service.cjs').calculateAiBuildResponse(body,{
+      callsUsed:workerData.callsUsed,onCall:()=>parentPort.postMessage({type:'build_call'}),
       hybrid:process.env.MINI_APP_HYBRID!=='0',runId,organizationId:workerData.organizationId,
       loadData:scope?async()=>scope(await loadData()):loadData,stages,preparedStart:workerData.preparedStart,
       onPreparedStart:workerData.canSaveStart?start=>parentPort.postMessage({type:'prepared_start',start}):null,

@@ -100,3 +100,18 @@ test('the same approved case can appear on distinct builds without automatic swi
  assert.deepEqual(distinctCaseQuotes(offers).map(o=>o.quote.caseAppearance.sku),['same','same','same']);
  assert.equal(distinctCaseQuotes(offers,{1:'cpu2-alt'})[1].quote.caseAppearance.sku,'cpu2-alt');
 });
+
+test('joint audit remaps global verdicts to the right cases and drops a rejected group',async()=>{
+ const offers=[{...build('first'),caseOptions:[build('small')]},build('second'),build('third')];
+ let calls=0;
+ const report=await review({...input(offers),batch:true,provider:async({input})=>{
+   calls++;
+   assert.deepEqual(JSON.parse(input[0].content).options.map(o=>o.case.sku),['first','second','third','small']);
+   return verdict(3,['unmet','met','unknown','met']);
+ }});
+ assert.equal(calls,1);
+ assert.equal(report.omitted,1);
+ assert.deepEqual(offers.map(o=>o.caseAppearance.sku),['small','second']);
+ assert.equal(report.groups[0].findings[0].evidence,'Обоснование 3');
+ assert.equal(report.groups[1].findings[0].evidence,'Обоснование 1');
+});

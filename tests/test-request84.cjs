@@ -158,3 +158,39 @@ test('84: optimize office pair together before wish audit, protect pinned parts 
  Object.assign(build,delayed.payload.build);
  assert.equal(menu().total,456595);
 });
+
+test('85: live queue path ranks only verified options then independently audits all groups',async()=>{
+ const {data,rows}=officeStock();
+ const ssd=structuredClone(rows.find(r=>r.category.startsWith('Твердотельные')));
+ ssd.skuOver=ssd.product.skuOver='222';ssd.offer.price=49000;
+ ssd.component.facts.solidStateDriveSpecifications.value.capacityGB=1000;
+ rows.push(ssd);
+ const stages=[];
+ let used=0;
+ const providerFactory=()=>async args=>{
+   const ctx=JSON.parse(args.input[0].content);
+   if(ctx.products){
+     stages.push('rank');
+     assert.ok(ctx.options.length>=2);
+     assert.ok(ctx.options.every(o=>o.total<=500000));
+     return {order:[0,1]};
+   }
+   if(!args.wishAudit)throw Error('unexpected_call');
+   stages.push('audit');
+   assert.ok(ctx.options.every(o=>o.date&&o.total<=500000));
+   return {choice:0,reason:'Подходит',findings:[{wish:'Core i7',priority:'required',interpretation:tasks,
+    checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:'met',evidence:'i7-12700'}]))}]};
+ };
+ const run=(callsUsed=0)=>calculateAiBuildResponse({...body,queuePolicy:'ai_required',constraints:rules},
+  {organizationId:1,loadData:async()=>data,hybrid:true,providerFactory,onCall:()=>used++,callsUsed});
+ const response=await run();
+ assert.deepEqual(stages,['rank','audit']);
+ assert.equal(response.status,200,JSON.stringify(response.payload).slice(0,300));
+ assert.equal(response.payload.wishAudit.state,'reviewed');
+ assert.equal(response.payload.build.total,456595);
+ assert.equal(response.payload.build.variants.length,1);
+ assert.equal(used,2);
+ const exhausted=await run(5);
+ assert.equal(exhausted.payload.error,'build_call_limit');
+ assert.equal(used,2);
+});

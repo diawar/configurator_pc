@@ -114,3 +114,21 @@ test('a catalog calculation restores alternative comparisons after a restart',as
   return {status:200,payload:{build:restoreOffers[0]}};
  },{resumeOnly:true});
 });
+
+test('charged calls survive a resumed job even after replacing the repair checkpoint',async()=>{
+ let saved;
+ const run=session=>createBuildRequestReceipts({sessions:new Map([['s',session]]),
+   sessionStore:{save:(_,s)=>{saved=structuredClone(s);}}});
+ const result=await run({})(body,async(_,hooks)=>{
+   assert.equal(hooks.callsUsed,0);
+   hooks.onCall();hooks.onCheckpoint([{stage:'selection'}]);hooks.onCall();hooks.onRepair({options:[]});
+   return {status:503,payload:{error:'ai_quality_unresolved'}};
+ });
+ assert.equal(result.status,202);
+ const stop=await run(saved)(body,async(_,hooks)=>{
+   assert.equal(hooks.callsUsed,2);
+   return {status:422,payload:{error:'build_call_limit'}};
+ },{resumeOnly:true});
+ assert.equal(stop.status,422);
+ assert.deepEqual(await run(saved)(body,()=>assert.fail('must never restart')),stop);
+});

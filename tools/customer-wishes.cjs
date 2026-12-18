@@ -59,7 +59,7 @@ function reviewCard(build,findings){
   if(notes.length)quote.preferenceNotes=notes;
   return {...quote,wishesChecked:true};
 }
-async function reviewGroup({offer,request,conversation,index,provider,signal,wishes}){
+function prepareGroup({offer,request,conversation,index,wishes}){
   const ceiling=Math.min(request.budget,request.partPreferences?.maxTotal||Infinity);
   // Each hardware configuration has its own release date, including the performance offer.
   const options=[offer,...(offer.caseOptions||[])].filter(build=>
@@ -85,6 +85,9 @@ async function reviewGroup({offer,request,conversation,index,provider,signal,wis
     conversation,role:offer.offerRole,options:cards,wishes};
   while(Buffer.byteLength(JSON.stringify(data))>29500&&data.conversation.length>2)
     data.conversation=[data.conversation[0],...data.conversation.slice(2)];
+  return {offer,request,options,cards,photos,data};
+}
+async function reviewGroup({offer,request,options,cards,photos,data},provider,signal,wishes){
   // The step journal must never commit a partial verdict for a later retry.
   let checkedFindings;
   const validateAnswer=result=>{
@@ -132,16 +135,64 @@ async function reviewGroup({offer,request,conversation,index,provider,signal,wis
     reason:result.choice===best.i?result.reason:changes[0]?.reason||'Сохранён вариант с учётом пожеланий и срока доставки.',
     cases:details,readyDate:selected.readyDate,role:selected.offerRole}};
 }
-async function review({offers,request,conversation,rows,provider,signal,previous}){
+// Pack the primary configurations first. When space is tight, leave out
+// optional cases, never individual requirements or part data for a primary.
+async function reviewTogether(groups,provider,signal,wishes){
+  const options=[],photos=[],known=new Set();
+  const slots=groups.map(()=>[]);
+  const data={...groups[0].data,options};
+  delete data.role;
+  const add=(g,i,j)=>{
+    const card=g.cards[j],url=g.photos[card.photo-1];
+    if(url&&!photos.includes(url)&&photos.length>=4)return false;
+    const parts=card.parts.map(p=>known.has(p.sku)?{sku:p.sku,qty:p.qty,price:p.price}:p);
+    const packed={...card,group:i,parts,photo:url?(photos.includes(url)?photos.indexOf(url)+1:photos.length+1):undefined};
+    if(Buffer.byteLength(JSON.stringify({...data,options:[...options,packed]}))>26000)return false;
+    if(url&&!photos.includes(url))photos.push(url);
+    for(const p of parts)known.add(p.sku);
+    slots[i].push(options.length);options.push(packed);
+    return true;
+  };
+  for(const [i,g] of groups.entries())if(!add(g,i,0))return null;
+  for(let j=1;j<=4&&options.length<6;j++)for(const [i,g] of groups.entries()){
+    if(g.cards[j]&&slots[i].length===j&&options.length<6)add(g,i,j);
+  }
+  const validateAnswer=result=>{
+    if(!Number.isInteger(result?.choice)||!options[result.choice])throw Error('invalid_wish_choice');
+    options.forEach((_,i)=>assess(result.findings,i,wishes));
+  };
+  const answer=await provider({instructions:instructions+' Поле group связывает сборку и варианты корпуса. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
+    input:[{role:'user',content:JSON.stringify(data)}],schema:auditSchema(options.length,wishes),photos,signal,wishAudit:true,validateAnswer});
+  validateAnswer(answer);
+  return Promise.all(groups.map((g,i)=>{
+    const positions=slots[i],choice=positions.indexOf(answer.choice);
+    const local={...answer,choice:Math.max(0,choice),reason:choice<0?'Проверено по пожеланиям клиента.':answer.reason,
+      findings:answer.findings.map(f=>({...f,checks:Object.fromEntries(positions.map((n,j)=>['v'+j,f.checks['v'+n]]))}))};
+    return reviewGroup({...g,cards:g.cards.slice(0,positions.length)},async()=>local,signal,wishes);
+  }));
+}
+async function review({offers,request,conversation,rows,provider,signal,previous,batch=false}){
   const index=new Map(rows.map(r=>[r.skuOver,r]));
   const deadline=AbortSignal.timeout(55000);
   const timeout=signal?AbortSignal.any([signal,deadline]):deadline;
   const reviewed=[];
   let wishes=previous?.map(({wish,priority,interpretation})=>({wish,priority,interpretation}));
-  for(const offer of offers){
+  let combined=null;
+  if(batch&&offers.length>1){
+    try{
+      combined=await reviewTogether(offers.map(offer=>
+        prepareGroup({offer,request,conversation,index,wishes})),provider,timeout,wishes);
+    }catch(error){
+      // A truncated batch cannot verify anything. Retry just the primary group.
+      if(timeout.aborted||!['ai_output_limit','ai_context_limit','incomplete_wish_audit','invalid_wish_choice','invalid_wish_audit'].includes(error.message))throw error;
+      combined=[await reviewGroup(prepareGroup({offer:{...offers[0],caseOptions:[]},request,conversation,index,wishes}),provider,timeout,wishes)];
+    }
+  }
+  if(combined)reviewed.push(...combined);
+  else for(const offer of offers){
     try{
       timeout.throwIfAborted();
-      const group=await reviewGroup({offer,request,conversation,index,provider,signal:timeout,wishes});
+      const group=await reviewGroup(prepareGroup({offer,request,conversation,index,wishes}),provider,timeout,wishes);
       wishes??=group.report.findings.map(({wish,priority,interpretation})=>({wish,priority,interpretation}));
       reviewed.push(group);
     }catch(error){
