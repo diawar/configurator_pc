@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, select, text, update
 from sqlalchemy.dialects.postgresql import insert
 
 from .models import (CatalogSource, Category, ImportLog, Product, ProductSourceLink,
@@ -244,6 +244,30 @@ def import_snapshot(session, snapshot, snapshot_sha256, batch_size=500, *, api_r
             session.expire(product, ["categories"])
             fill(session, product)
             revalidate_product(session, product)
+
+    # The import lock serializes writes. Record the first observed values and each
+    # subsequent change, including disappearance of a price field.
+    session.execute(text("""
+        INSERT INTO p1_price_history (offer_id, import_id, prices)
+        SELECT offer.id, :import_id, current_prices.prices
+        FROM supplier_offers AS offer
+        CROSS JOIN LATERAL (
+            SELECT jsonb_build_object(
+                'priceLoan', offer.raw_data -> 'priceLoan',
+                'priceBonus', offer.raw_data -> 'priceBonus',
+                'priceSpecial', offer.raw_data -> 'priceSpecial',
+                'cityPrices', offer.raw_data -> 'cityPrices',
+                'overCityPrices', offer.raw_data -> 'overCityPrices'
+            ) AS prices
+        ) AS current_prices
+        LEFT JOIN LATERAL (
+            SELECT prices FROM p1_price_history
+            WHERE offer_id = offer.id
+            ORDER BY import_id DESC LIMIT 1
+        ) AS previous ON TRUE
+        WHERE offer.source_id = :source_id AND offer.is_current
+          AND previous.prices IS DISTINCT FROM current_prices.prices
+    """), {"import_id": run.id, "source_id": source_id})
 
     run.status = "completed"
     run.finished_at = datetime.now(timezone.utc)

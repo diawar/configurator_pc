@@ -13,6 +13,65 @@ const count = (n: number) => n.toLocaleString('ru-RU')
 const price = (n: Product['price']) => n == null || Number(n) === 0 ? 'Не указана' : `${Number(n).toLocaleString('ru-RU', { maximumFractionDigits: 2 })} ₸`
 const date = (value: string | null) => value ? new Date(value).toLocaleString('ru-RU', { dateStyle: 'medium', timeStyle: 'short' }) : 'Нет завершённых загрузок'
 
+type PricePoint = {
+  import_id: number
+  recorded_at: string | null
+  prices: {
+    priceLoan: Product['price']
+    priceBonus: Product['price']
+    priceSpecial: Product['price']
+    cityPrices?: unknown
+    overCityPrices?: unknown
+  }
+}
+
+function P1PriceHistory({ sourceId, sku }: { sourceId: number; sku: string }) {
+  const [items, setItems] = useState<PricePoint[] | null>(null)
+  const [before, setBefore] = useState<number | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function loadHistory() {
+    setBusy(true)
+    setError('')
+    try {
+      const query = before === null ? '' : `?before_import=${before}`
+      const response = await fetch(`${API}/api/v1/admin/sources/${sourceId}/price-history/${encodeURIComponent(sku)}${query}`, { credentials: 'include' })
+      if (!response.ok) throw new Error('Не удалось загрузить историю цен.')
+      const data = await response.json()
+      setItems(previous => [...(previous ?? []), ...data.items])
+      setBefore(data.next_before_import)
+    } catch {
+      setError('Не удалось загрузить историю цен.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return <section aria-label="История цен P1">
+    <h3>История цен P1</h3>
+    {error && <p role="alert">{error}</p>}
+    {items?.length === 0 && <p>История появится после первого обмена P1.</p>}
+    {items && items.length > 0 && <div className="products-table-scroll">
+      <table className="products-table">
+        <thead><tr><th>Снимок</th><th>Рассрочка P1</th><th>Клубная</th><th>Специальная</th></tr></thead>
+        <tbody>{items.map(({ import_id, recorded_at, prices }) => <tr key={import_id}>
+          <td>{date(recorded_at)} · №{import_id}
+            {(prices.cityPrices != null || prices.overCityPrices != null) && <details>
+              <summary>Данные по городам</summary>
+              <pre>{JSON.stringify({ cityPrices: prices.cityPrices, overCityPrices: prices.overCityPrices }, null, 2)}</pre>
+            </details>}
+          </td>
+          <td>{price(prices.priceLoan)}</td><td>{price(prices.priceBonus)}</td><td>{price(prices.priceSpecial)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>}
+    {(items === null || before !== null) && <button className="soft-button" disabled={busy} onClick={loadHistory}>
+      {busy ? 'Загрузка…' : items === null ? 'Показать историю' : 'Показать более ранние цены'}
+    </button>}
+  </section>
+}
+
 export function SourcesPage() {
   const [sources, setSources] = useState<Source[]>([])
   const [sourceId, setSourceId] = useState<number | null>(null)
@@ -93,6 +152,6 @@ export function SourcesPage() {
         <div className="products-pagination"><label>На странице<select aria-label="Товаров на странице" value={size} onChange={e => { setSize(Number(e.target.value)); setPage(1) }}><option>25</option><option>50</option><option>100</option></select></label><div><button className="soft-button" disabled={page === 1 || busy} onClick={() => setPage(p => p - 1)}><AppIcon name="arrow-left" /> Назад</button><span>{page} / {Math.max(1, Math.ceil(result.total / size))}</span><button className="soft-button" disabled={page * size >= result.total || busy} onClick={() => setPage(p => p + 1)}>Далее <AppIcon name="arrow-right" /></button></div></div>
       </>}</div>
     </div>}
-    <dialog ref={dialog} className="product-dialog" aria-labelledby="product-title" onCancel={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) setSelected(null) }}>{selected && <><div className="dialog-top"><span className="section-kicker">ТОВАР ИСТОЧНИКА</span><button className="soft-button" autoFocus aria-label="Закрыть карточку" onClick={() => setSelected(null)}><AppIcon name="x" /></button></div><h2 id="product-title">{selected.name}</h2><p className="product-meta">{source?.name} · SKU {selected.sku}</p><dl className="product-details"><dt>Производитель</dt><dd>{selected.manufacturer || 'Не указан'}</dd><dt>Артикул</dt><dd>{selected.article || 'Не указан'}</dd><dt>Категория</dt><dd>{selected.category || 'Без категории'}</dd><dt>Цена продажи</dt><dd>{price(selected.price)}</dd><dt>Клубная цена</dt><dd>{price(selected.price_bonus)}</dd><dt>Специальная цена</dt><dd>{price(selected.price_special)}</dd></dl><div className={`link-notice ${selected.is_current ? '' : 'stale-notice'}`}><strong>Связь с каталогом {APP_NAME}</strong><p>{selected.core_product_id ? `Связано: ${selected.core_product_name} · ID ${selected.core_product_id}` : 'Связь ещё не создана.'}</p>{!selected.is_current && <p>Предложение отсутствует в последнем полном снимке источника.</p>}</div><h3>Остатки по складам</h3><p className="warehouse-note">Строки прайс-листа в исходном виде. Количество — первое число в скобках.</p>{selected.warehouses.length ? <ul className="warehouse-list">{selected.warehouses.map((w, i) => <li key={i}>{w}</li>)}</ul> : <p>Источник не передал складские остатки.</p>}</>}</dialog>
+    <dialog ref={dialog} className="product-dialog" aria-labelledby="product-title" onCancel={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) setSelected(null) }}>{selected && <><div className="dialog-top"><span className="section-kicker">ТОВАР ИСТОЧНИКА</span><button className="soft-button" autoFocus aria-label="Закрыть карточку" onClick={() => setSelected(null)}><AppIcon name="x" /></button></div><h2 id="product-title">{selected.name}</h2><p className="product-meta">{source?.name} · SKU {selected.sku}</p><dl className="product-details"><dt>Производитель</dt><dd>{selected.manufacturer || 'Не указан'}</dd><dt>Артикул</dt><dd>{selected.article || 'Не указан'}</dd><dt>Категория</dt><dd>{selected.category || 'Без категории'}</dd><dt>Цена продажи</dt><dd>{price(selected.price)}</dd><dt>Клубная цена</dt><dd>{price(selected.price_bonus)}</dd><dt>Специальная цена</dt><dd>{price(selected.price_special)}</dd></dl><div className={`link-notice ${selected.is_current ? '' : 'stale-notice'}`}><strong>Связь с каталогом {APP_NAME}</strong><p>{selected.core_product_id ? `Связано: ${selected.core_product_name} · ID ${selected.core_product_id}` : 'Связь ещё не создана.'}</p>{!selected.is_current && <p>Предложение отсутствует в последнем полном снимке источника.</p>}</div>{source?.code === 'p1' && <P1PriceHistory key={selected.id} sourceId={source.id} sku={selected.sku} />}<h3>Остатки по складам</h3><p className="warehouse-note">Строки прайс-листа в исходном виде. Количество — первое число в скобках.</p>{selected.warehouses.length ? <ul className="warehouse-list">{selected.warehouses.map((w, i) => <li key={i}>{w}</li>)}</ul> : <p>Источник не передал складские остатки.</p>}</>}</dialog>
   </section>
 }

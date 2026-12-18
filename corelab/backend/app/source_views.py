@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi.responses import FileResponse
 from pathlib import Path
-from sqlalchemy import func, or_, select
+from sqlalchemy import Integer, bindparam, func, or_, select, text
 from sqlalchemy.orm import Session
 from .db import get_db
 from .models import AuditLog, CatalogSource, ImportLog, P1SyncSetting, Product, ProductSourceLink, SupplierOffer
@@ -104,6 +104,28 @@ def source_router(admin_dependency, csrf_dependency):
         response = refresh_status(row, latest_import(db, source_id))
         db.commit()
         return response
+
+    @router.get("/{source_id}/price-history/{sku}")
+    def price_history(source_id: int, sku: str, limit: int = Query(50, ge=1, le=100),
+                      before_import: int | None = Query(None, ge=1), db: Session = Depends(get_db)):
+        source = p1_source(db, source_id)
+        rows = db.execute(text("""
+            SELECT history.import_id, coalesce(run.source_downloaded_at, run.finished_at) AS recorded_at,
+                   history.prices
+            FROM supplier_offers AS offer
+            JOIN p1_price_history AS history ON history.offer_id = offer.id
+            JOIN import_logs AS run ON run.id = history.import_id
+            WHERE offer.source_id = :source_id AND offer.organization_id = :organization_id
+              AND offer.sku = :sku AND run.status = 'completed'
+              AND (:before_import IS NULL OR history.import_id < :before_import)
+            ORDER BY history.import_id DESC
+            LIMIT :limit
+        """).bindparams(bindparam("before_import", type_=Integer)), {
+            "source_id": source_id, "organization_id": source.organization_id,
+            "sku": sku, "before_import": before_import, "limit": limit + 1,
+        }).mappings().all()
+        return {"items": [dict(row) for row in rows[:limit]],
+                "next_before_import": rows[limit - 1]["import_id"] if len(rows) > limit else None}
 
     @router.get("/{source_id}/products")
     def products(source_id: int, q: str = Query("", max_length=200), category: str = "",

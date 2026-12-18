@@ -6,6 +6,11 @@ const {getOffers} = require('./pc-builder.cjs');
 const {organizationWarehouses,transferPriority} = require('./organization-logistics.cjs');
 const {boardEvidence}=require('./board-bios-evidence.cjs');
 
+function roundedLoanPrice(value) {
+  const price = Number(value);
+  return Number.isFinite(price) && price > 0 ? Math.ceil(price / 5) * 5 : null;
+}
+
 function createCorelabData(items, root=path.join(__dirname,'..'), settings=null) {
   if(!Array.isArray(items)||items.length>100000)throw new Error('corelab_catalog_invalid');
   const warehouses=organizationWarehouses(settings?.operations);
@@ -67,7 +72,9 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
       let offers=item.offers.flatMap(source=>{
         const cityPrice=source?.cityPrices?.[priceCity];
         return getOffers({
-          priceLoan:Number(cityPrice?.price??source?.price),
+          priceLoan: settings?.paymentPricing === 'p1'
+            ? roundedLoanPrice(source?.price)
+            : Number(cityPrice?.price ?? source?.price),
           priceBonus:cityPrice?.priceBonus??source?.priceBonus,
           dealersData:source?.dealersData
         },destinationWarehouses,city,{organizationPolicy:true});

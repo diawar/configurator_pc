@@ -283,6 +283,13 @@ class ImportLog(OrganizationOwned, Base):
     error_summary: Mapped[str | None] = mapped_column(String(1000))
 
 
+class P1PriceHistory(Base):
+    __tablename__ = "p1_price_history"
+    offer_id: Mapped[int] = mapped_column(ForeignKey("supplier_offers.id", ondelete="CASCADE"), primary_key=True)
+    import_id: Mapped[int] = mapped_column(ForeignKey("import_logs.id", ondelete="CASCADE"), primary_key=True)
+    prices: Mapped[dict] = mapped_column(JSONB, nullable=False)
+
+
 class ValidationReason(OrganizationOwned, Base):
     __tablename__ = "validation_reasons"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

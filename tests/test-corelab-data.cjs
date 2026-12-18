@@ -268,3 +268,16 @@ test('3.5-inch HDD and SSD connection facts retain their mounting types',()=>{
   assert.equal(rows[0].component.facts.hardDriveSpecifications.value.connection,'SATA');
   assert.equal(rows[1].component.facts.solidStateDriveSpecifications.value.connection,'SATA');
 });
+
+test('OVER takes general P1 installment price rounded up per unit and leaves city bonus and delivery intact',()=>{
+  const data=createCorelabData([{
+    skuOver:'88948229',name:'Apacer 2 TB',category:'Твердотельные диски (SSD)',attributes:{capacity:2000},
+    offers:[{price:'149776.00',priceBonus:'142290.00',dealersData:['Azerti (4)'],
+      cityPrices:{'Алматы':{price:128517,priceBonus:121000}}}]
+  }],undefined,{paymentPricing:'p1'});
+  const {offer}=data.getBuildCandidates('Алматы','ALP')[0];
+  assert.deepEqual([offer.price,offer.bonusPrice,offer.days,offer.quantity],[149780,121000,1,4]);
+  const full=data.getBuildCandidates('Алматы','ALP',{budgetPayment:'full'})[0].offer;
+  assert.deepEqual([full.price,full.loanPrice],[121000,149780]);
+  assert.equal(require('../tools/pc-builder.cjs').loanPriceForQuantity(full,2).loanPrice,299560);
+});

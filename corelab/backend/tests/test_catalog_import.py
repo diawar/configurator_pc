@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.db import Base
 from app.models import (CatalogSource, Category, ImportLog, Organization, Product, ProductAttribute,
-                        ProductSourceLink, SupplierOffer, Attribute, User,
+                        ProductSourceLink, SupplierOffer, Attribute, User, P1PriceHistory,
                         product_categories)
 from app.catalog_import import SOURCE_ENDPOINT, import_snapshot
 
@@ -172,3 +172,23 @@ def test_api_refresh_only_updates_over_and_preserves_existing_catalogue(session)
     session.info["organization_id"] = 1
     with pytest.raises(ValueError, match="newer"):
         import_snapshot(session, first, "c" * 64, api_refresh=True)
+
+
+def test_p1_history_keeps_three_prices_and_city_changes(session):
+    snapshot = sample_snapshot()
+    item = snapshot["items"][0]
+    item["cityPrices"] = {"750000000": 128517}
+    import_snapshot(session, snapshot, "a" * 64)
+    import_snapshot(session, snapshot, "b" * 64)
+    item.update(priceLoan=149776, priceBonus=142290, priceSpecial=116438.96)
+    import_snapshot(session, snapshot, "c" * 64)
+    item["cityPrices"] = {"750000000": 149700}
+    item.pop("priceSpecial")
+    import_snapshot(session, snapshot, "d" * 64)
+
+    points = session.scalars(select(P1PriceHistory).join(SupplierOffer)
+        .where(SupplierOffer.sku == "SKU-001").order_by(P1PriceHistory.import_id)).all()
+    assert [point.prices["priceLoan"] for point in points] == [12345.5, 149776, 149776]
+    assert [point.prices["priceBonus"] for point in points] == [12000, 142290, 142290]
+    assert [point.prices["priceSpecial"] for point in points] == [None, 116438.96, None]
+    assert points[-1].prices["cityPrices"] == {"750000000": 149700}
