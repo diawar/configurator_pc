@@ -387,7 +387,7 @@ const server=http.createServer(async (req,res)=>{
   if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host)){res.writeHead(403);res.end('Forbidden');return;}
   if(requestedRoute==='/mini-app') {res.writeHead(308,{Location:'/mini-app/'});res.end();return;}
   function json(status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));}
-  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:1});return;}
+  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:2});return;}
   const rawOrganizationId=new URL(req.url||'/',`http://${host}`).searchParams.get('organization_id')||'1';
   const organizationId=Number(rawOrganizationId);
   if(!Number.isSafeInteger(organizationId)||organizationId<1){json(400,{error:'invalid_organization'});return;}

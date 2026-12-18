@@ -194,3 +194,48 @@ test('85: live queue path ranks only verified options then independently audits 
  assert.equal(exhausted.payload.error,'build_call_limit');
  assert.equal(used,2);
 });
+test('86: replace oversized PSU and audit 16/32 GB together even when AI ranks only one',async()=>{
+ const {data,rows}=officeStock();
+ const psu=rows.find(r=>r.category==='Блоки питания');
+ const ram=rows.find(r=>r.category==='Оперативная память');
+ ram.offer.price=56000;
+ psu.offer.price=57907;
+ psu.component.facts.powerSupplySpecifications.value.ratedPowerW=850;
+ for(const [sku,watts,price] of [['351',350,2000],['352',550,18803]]){
+   const r=structuredClone(psu);
+   r.skuOver=r.product.skuOver=sku;
+   r.offer.price=price;
+   r.product.name=r.component.officialModel='Office '+watts+' W';
+   r.component.facts.powerSupplySpecifications.value.ratedPowerW=watts;
+   rows.push(r);
+ }
+ const pair=structuredClone(ram);
+ pair.skuOver=pair.product.skuOver='353';
+ pair.offer.price=52000;
+ pair.component.facts.memorySpecifications.value.moduleCount=2;
+ rows.push(pair);
+ let calls=0;
+ const providerFactory=()=>async args=>{
+   calls++;
+   const ctx=JSON.parse(args.input[0].content);
+   if(ctx.products){
+     assert.ok(ctx.options.every(o=>o.parts.some(([sku])=>sku==='352')));
+     return {order:[0]};
+   }
+   assert.ok(args.wishAudit);
+   return {choice:0,reason:'Подходит',findings:[{wish:'Core i7',priority:'required',interpretation:tasks,
+    checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:'met',evidence:'i7-12700'}]))}]};
+ };
+ const response=await calculateAiBuildResponse({...body,queuePolicy:'ai_required',constraints:rules},
+  {organizationId:1,loadData:async()=>data,hybrid:true,providerFactory});
+ assert.equal(response.status,200,JSON.stringify(response.payload).slice(0,300));
+ const b=response.payload.build;
+ assert.equal(calls,2);
+ assert.equal(b.variants?.length,1);
+ assert.deepEqual([b,...b.variants].map(c=>c.parts.find(p=>p.category===ram.category).quantity),[1,2]);
+ for(const c of [b,...b.variants]){
+   assert.ok(c.total<=500000);
+   assert.ok(b.readyDate);assert.equal(c.readyDate,b.readyDate);
+   assert.ok(c.parts.some(p=>p.skuOver==='352'));
+ }
+});
