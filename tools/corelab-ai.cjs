@@ -60,7 +60,7 @@ const profileSchema = {
   required:['city','purpose','tasks','budget','cpu','graphicsPreference']
 };
 const actionSchema={type:'object',additionalProperties:false,properties:{
-  constraints:{...require('./customer-constraints.cjs').schema,description:"constraints — все действующие обязательные параметры из слов покупателя. Сохраняй их при уточнениях, снимай при явной отмене. По одной записи на деталь. model — точное обозначение серии или модели как в каталоге (например i7, RTX 5060 Ti), без бренда, либо пустая строка. minimum — минимум ядер cpu, ГБ ram/ssd/gpu либо Вт psu, иначе 0. Не превращай альтернативы, предпочтения или свои рекомендации в ограничения. Остальные требования сохраняй в tasks."},
+  constraints:{...require('./customer-constraints.cjs').schema,description:"constraints — все действующие обязательные параметры из слов покупателя. Сохраняй их при уточнениях, снимай при явной отмене. По одной записи на деталь. model — точное обозначение серии или модели как в каталоге (например i7, RTX 5060 Ti), без бренда, либо пустая строка. minimum — минимум ядер cpu, ГБ ram/ssd/hdd/gpu, Вт psu или TDP cooler, слотов ОЗУ board, длины поддерживаемой видеокарты case в мм, радиатора aio или вентилятора fan в мм, иначе 0. Не включай условия и характеристики в model. «Core i7 не менее 10 ядер» → cpu, model=i7, minimum=10. Не превращай альтернативы, предпочтения или свои рекомендации в ограничения. Остальные требования сохраняй в tasks."},
   rankBy:require('./candidate-priorities.cjs').schema,
   colorScope:{type:['string','null'],enum:['case','visible','strict',null]},
   workloadProfile:workloadSchema,

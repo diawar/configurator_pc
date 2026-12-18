@@ -239,3 +239,38 @@ test('86: replace oversized PSU and audit 16/32 GB together even when AI ranks o
    assert.ok(c.parts.some(p=>p.skuOver==='352'));
  }
 });
+
+test('87: polluted model field survives the dialogue and exact inventory checks',()=>{
+ const bad={part:'cpu',model:'i7 не менее 10 ядер',minimum:10};
+ const clean=constraints.fromRequest({...body,constraints:[bad]});
+ assert.deepEqual(clean,[{part:'cpu',model:'i7',minimum:10}]);
+ const {data,rows}=sample();
+ const cpus=()=>constraints.restrict(data,clean).getBuildCandidates().filter(r=>r.category==='Процессоры');
+ assert.deepEqual(cpus().map(r=>r.product.name),['Intel Core i7-12700']);
+ rows[0].component.facts.processorSpecifications.value.cores=8;
+ assert.equal(cpus().length,0);
+});
+test('87: split real catalogue dimensions without stripping SKU numbers or widening requirements',()=>{
+ for(const [part,input,model,minimum] of [
+   ['cpu','Core i7-14700KF (минимум 12 ядер)','Core i7-14700KF',12],
+   ['cpu','Ryzen 7 7700, от 8 ядер','Ryzen 7 7700',8],
+   ['gpu','RTX 5060 Ti с 16 ГБ видеопамяти','RTX 5060 Ti',16],
+   ['ram','DDR5 не меньше 32GB','DDR5',32],
+   ['psu','БП FSP от 650 Вт','FSP',650],
+   ['ssd','SSD Kingston NV3 от 1 ТБ','Kingston NV3',1000],
+   ['hdd','HDD 2TB','',2000],
+   ['board','B760 не менее 4 слотов ОЗУ','B760',4],
+   ['case','Корпус C3 от 320 мм для видеокарты','C3',320],
+   ['cooler','Кулер для процессора AK620 TDP 180 Вт','AK620',180],
+   ['fan','Вентилятор 120 мм','',120],
+   ['aio','СЖО Arctic 360 мм','Arctic',360]
+ ]){
+   const got=constraints.normalize([{part,model:input,minimum:0}]);
+   assert.deepEqual(got,[{part,model,minimum}],input);
+   assert.deepEqual(constraints.normalize(got),got);
+ }
+ const cpu=model=>constraints.normalize([{part:'cpu',model,minimum:12}])[0];
+ assert.equal(cpu('i7 минимум 10 ядер').minimum,12);
+ assert.equal(cpu('i7 до 10 ядер').model,'i7 до 10 ядер');
+ assert.equal(cpu('i7-12700KF').model,'i7-12700KF');
+});

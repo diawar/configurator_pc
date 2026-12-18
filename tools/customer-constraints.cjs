@@ -1,18 +1,45 @@
 'use strict';
 // Derived by the existing dialogue call. Never accept predicates or regexps from the model.
 const categories={cpu:'Процессоры',gpu:'Видеокарты',board:'Материнские платы',ram:'Оперативная память',
-  ssd:'Твердотельные диски (SSD)',psu:'Блоки питания',case:'Корпуса',cooler:'Кулеры для процессоров'};
+  ssd:'Твердотельные диски (SSD)',psu:'Блоки питания',case:'Корпуса',cooler:'Кулеры для процессоров',
+  hdd:'Жесткие диски 3.5" (для ПК)',aio:'Системы водяного / жидкостного охлаждения (СЖО)',fan:'Охлаждение для корпусов ПК'};
 const fields={part:{type:'string',enum:Object.keys(categories)},model:{type:'string',maxLength:72},
   minimum:{type:'integer',minimum:0,maximum:65536}};
 const schema={type:'array',maxItems:10,items:{type:'object',additionalProperties:false,properties:fields,required:Object.keys(fields)}};
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-zа-яё0-9]+/gu,'');
+// One numeric dimension per category. Other wishes remain in the dialogue for audit.
+const units={
+  cpu:['ядер','яд(?:ер|ра|ро|р)?|cores?'],ram:['ГБ','гб|gb'],gpu:['ГБ видеопамяти','гб|gb'],
+  ssd:['ГБ','гб|gb|тб|tb'],hdd:['ГБ','гб|gb|тб|tb'],psu:['Вт','вт|w|ватт(?:а|ов)?'],
+  cooler:['Вт TDP','вт|w|ватт(?:а|ов)?'],aio:['мм радиатора','мм|mm'],fan:['мм','мм|mm'],
+  board:['слотов ОЗУ','(?:слот(?:а|ов)?|разъ[её]м(?:а|ов)?)\\s+(?:озу|dimm|памяти|ram)'],
+  case:['мм для видеокарты','(?:мм|mm)\\s+(?:для |под )?(?:видеокарт[уы]|gpu)']
+};
+const generic={cpu:'процессор|cpu',gpu:'видеокарта|gpu',ram:'озу|оперативная память|ram',ssd:'ssd|ссд',
+  hdd:'hdd|ж[её]сткий диск',psu:'бп|блок питания|psu',board:'материнская плата|матплата',
+  case:'корпус',cooler:'кулер для процессора|кулер',aio:'сжо',fan:'вентилятор'};
+function splitConstraint(part,model,minimum){
+  model=model.trim().replace(/[‑–−]/gu,'-');
+  const bound='(?:не\\s+(?:менее|меньше|ниже)|минимум|от|>=|≥|at least|min\\.?)';
+  const pattern=new RegExp('(^|[\\s,;:(])(?:(?:с|на|объ[её]мом|мощностью|tdp|vram)\\s+)?('+bound+')?\\s*(\\d{1,5})\\s*\\+?\\s*('+units[part][1]+')(?![\\p{L}\\d/])(?:\\s+(?:видеопамяти|и более|и выше))?','iu');
+  const m=model.match(pattern);
+  if(m&&(m[2]||!/(?:не более|не больше|до|ровно|максимум|не выше|[<>≤]|\d\s*[xх×]|\d[.,])\s*$/iu.test(model.slice(0,m.index).trim()))){
+    const value=Number(m[3])*(/^(тб|tb)$/iu.test(m[4])?1000:1);
+    if(value>0&&value<=65536){
+      minimum=Math.max(minimum,value);
+      model=(model.slice(0,m.index+m[1].length)+' '+model.slice(m.index+m[0].length)).replace(/\(\s*\)/g,' ')
+        .replace(/^[\s,;:]+|[\s,;:]+$/g,'').trim();
+    }
+  }
+  model=model.replace(new RegExp('^(?:'+generic[part]+')(?:\\s+|$)','iu'),'').trim();
+  return {part,model,minimum};
+}
 function normalize(items){
   if(!Array.isArray(items))return [];
   return items.slice(0,10).filter(Boolean).flatMap(({part,model,minimum}={})=>{
     if(!Object.hasOwn(categories,part)||typeof model!=='string'||model.length>72||
       !Number.isInteger(minimum)||minimum<0||minimum>65536)return [];
-    model=model.trim();
-    if(!['cpu','ram','ssd','gpu','psu'].includes(part))minimum=0;
+    ({model,minimum}=splitConstraint(part,model,minimum));
     return norm(model)||minimum?[{part,model,minimum}]:[];
   });
 }
@@ -47,8 +74,13 @@ function match(row,rule,quantity){
   switch(rule.part){
     case 'cpu':return spec.cores>=rule.minimum;
     case 'ram':return quantity==null||spec.capacityGB*quantity>=rule.minimum;
-    case 'ssd':return spec.capacityGB>=rule.minimum;
+    case 'hdd':case 'ssd':return spec.capacityGB>=rule.minimum;
     case 'gpu':return spec.memoryGB>=rule.minimum;
+    case 'board':return spec.memorySlots>=rule.minimum;
+    case 'case':return spec.maxGpuLengthMm>=rule.minimum;
+    case 'cooler':return spec.tdpW>=rule.minimum;
+    case 'aio':return spec.radiatorSizeMm>=rule.minimum;
+    case 'fan':return Number(String(spec.size||'').match(/\d{2,3}/)?.[0])>=rule.minimum;
     case 'psu':return spec.ratedPowerW>=rule.minimum;
     default:return true;
   }
@@ -66,7 +98,7 @@ function satisfies(build,index,rules){
   }));
 }
 function describe({part,model,minimum}){
-  const unit={cpu:'ядер',ram:'ГБ',gpu:'ГБ видеопамяти',ssd:'ГБ',psu:'Вт'}[part];
+  const unit=units[part][0];
   return [categories[part],model,minimum?'от '+minimum+' '+unit:''].filter(Boolean).join(' ');
 }
 module.exports={schema,normalize,fromRequest,restrict,satisfies,describe};
