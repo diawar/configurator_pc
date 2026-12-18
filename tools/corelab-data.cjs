@@ -73,7 +73,7 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
         const cityPrice=source?.cityPrices?.[priceCity];
         return getOffers({
           priceLoan: settings?.paymentPricing === 'p1'
-            ? roundedLoanPrice(source?.price)
+            ? roundedLoanPrice(cityPrice?.price) ?? roundedLoanPrice(source?.price)
             : Number(cityPrice?.price ?? source?.price),
           priceBonus:cityPrice?.priceBonus??source?.priceBonus,
           dealersData:source?.dealersData

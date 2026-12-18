@@ -269,15 +269,34 @@ test('3.5-inch HDD and SSD connection facts retain their mounting types',()=>{
   assert.equal(rows[1].component.facts.solidStateDriveSpecifications.value.connection,'SATA');
 });
 
-test('OVER takes general P1 installment price rounded up per unit and leaves city bonus and delivery intact',()=>{
+test('OVER uses city installment prices and leaves city bonus and delivery intact',()=>{
   const data=createCorelabData([{
     skuOver:'88948229',name:'Apacer 2 TB',category:'Твердотельные диски (SSD)',attributes:{capacity:2000},
     offers:[{price:'149776.00',priceBonus:'142290.00',dealersData:['Azerti (4)'],
       cityPrices:{'Алматы':{price:128517,priceBonus:121000}}}]
   }],undefined,{paymentPricing:'p1'});
   const {offer}=data.getBuildCandidates('Алматы','ALP')[0];
-  assert.deepEqual([offer.price,offer.bonusPrice,offer.days,offer.quantity],[149780,121000,1,4]);
+  assert.deepEqual([offer.price,offer.bonusPrice,offer.days,offer.quantity],[128520,121000,1,4]);
   const full=data.getBuildCandidates('Алматы','ALP',{budgetPayment:'full'})[0].offer;
-  assert.deepEqual([full.price,full.loanPrice],[121000,149780]);
-  assert.equal(require('../tools/pc-builder.cjs').loanPriceForQuantity(full,2).loanPrice,299560);
+  assert.deepEqual([full.price,full.loanPrice],[121000,128520]);
+  assert.equal(require('../tools/pc-builder.cjs').loanPriceForQuantity(full,2).loanPrice,257040);
+});
+
+test('P1 rounds each Pavlodar city price, with general price used only when city price is missing',()=>{
+  const samples=[
+    ['88936187','Корпус XG Cronus','Корпуса',7814,8557,8560],
+    ['58686','DeepCool AG300','Кулеры для процессоров',5880,6585,6585],
+    ['88951425','Hiksemi Hiker 8 GB','Оперативная память',29644,31882,31885],
+  ];
+  const products=samples.map(([skuOver,name,category,price,cityPrice])=>({
+    skuOver,name,category,attributes:{},offers:[{price,priceBonus:4000,dealersData:['OVER PAV (3)'],
+      cityPrices:{Павлодар:{price:cityPrice,priceBonus:3900}}}]
+  }));
+  const data=createCorelabData(products,undefined,{paymentPricing:'p1'});
+  const pav=data.getBuildCandidates('Павлодар','PAV');
+  assert.deepEqual(pav.map(({offer})=>offer.price),samples.map(row=>row[5]));
+  assert.ok(pav.every(({offer})=>offer.bonusPrice===3900&&offer.days===0));
+  for(const item of products) delete item.offers[0].cityPrices.Павлодар.price;
+  const fallback=createCorelabData(products,undefined,{paymentPricing:'p1'});
+  assert.deepEqual(fallback.getBuildCandidates('Павлодар','PAV').map(({offer})=>offer.price),[7815,5880,29645]);
 });
