@@ -47,7 +47,7 @@ function CustomerPreferences({data}:{data:Preferences}){
    return first?<details key={index} open={index===0}><summary>{label} · {first.name} · {money(first.total)}</summary>{body}</details>:<div key={index}>{body}</div>
   })}
   {!!audit?.omitted&&<p>Скрыто вариантов после проверки — {audit.omitted}.</p>}
-  {audit?.state==='unresolved'&&<p className="wish-warning">Остались невыполненные требования. Клиенту показаны ограничения.</p>}
+  {audit?.state==='unresolved'&&<p className="wish-warning">Сборка не прошла проверку обязательных требований.</p>}
   {!!turns.length&&<details><summary>Переписка при подборе · {turns.length}</summary>
    {turns.map((t,i)=><div key={i} className="wish-item"><strong>{t.role==='user'?'Клиент':'Помощник'}</strong><p>{t.text}</p></div>)}
   </details>}
@@ -70,6 +70,7 @@ const stepLabels:Record<string,string>={
 }
 const failureLabels:Record<string,string>={
  budget_too_low:'Бюджета не хватило',no_verified_build:'Подходящей сборки не найдено',
+ requirements_unmet:'Не удалось подтвердить все обязательные параметры сборки',
  catalog_fallback_no_build:'В каталоге нет подходящих деталей',delivery_deadline_no_build:'Нет сборки с нужным сроком готовности',
  corelab_catalog_unavailable:'Каталог временно недоступен',build_timeout:'Истекло время расчёта',
  build_queue_expired:'Истекло время ожидания в очереди',build_queue_full:'Очередь подбора заполнена',

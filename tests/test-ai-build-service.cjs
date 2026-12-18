@@ -127,6 +127,23 @@ test('original wishes reach selection and independent final review without leaki
  assert.equal(result.payload.wishAudit.state,'reviewed');
  assert.equal(JSON.stringify(result.payload.build).includes('Хочу тихий ПК'),false);
 });
+for(const recovered of [true,false])test('required miss triggers exactly one repair, recovered='+recovered,async()=>{
+ const f=fixture();
+ let checks=0;
+ const response=await calculateAiBuildResponse({...f.body,conversation:[{role:'user',text:'Только тихий ПК'}]},
+  {organizationId:1,loadData:async()=>f.data,providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):
+   o.comparisonMode?async({input})=>{
+    const ctx=JSON.parse(input[0].content);
+    checks++;
+    if(checks===2)assert.equal(ctx.wishes[0].priority,'required');
+    return {choice:0,reason:'проверка',findings:[{wish:'Тишина',priority:'required',interpretation:'Низкий шум',
+      checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:checks===2&&recovered?'met':'unmet',evidence:'Факт'}]))}]};
+   }:reviewedProvider(f)});
+ assert.equal(checks,2);
+ assert.equal(response.status,recovered?200:422);
+ assert.equal(Boolean(response.payload.build),recovered);
+ if(!recovered)assert.equal(response.payload.error,'requirements_unmet');
+});
 test('invalid confirmation profile is rejected before reading catalog or calling AI',async()=>{
  const f=fixture();
  const result=await calculateAiBuildResponse({...f.body,budget:-1,proposalParts:f.parts},{organizationId:1,

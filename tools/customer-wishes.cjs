@@ -129,12 +129,12 @@ async function reviewGroup({offer,request,conversation,index,provider,signal,wis
     reason:result.choice===best.i?result.reason:changes[0]?.reason||'Сохранён вариант с учётом пожеланий и срока доставки.',
     cases:details,readyDate:selected.readyDate,role:selected.offerRole}};
 }
-async function review({offers,request,conversation,rows,provider,signal}){
+async function review({offers,request,conversation,rows,provider,signal,previous}){
   const index=new Map(rows.map(r=>[r.skuOver,r]));
   const deadline=AbortSignal.timeout(55000);
   const timeout=signal?AbortSignal.any([signal,deadline]):deadline;
   const reviewed=[];
-  let wishes;
+  let wishes=previous?.map(({wish,priority,interpretation})=>({wish,priority,interpretation}));
   for(const offer of offers){
     try{
       timeout.throwIfAborted();

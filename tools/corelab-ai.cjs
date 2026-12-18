@@ -60,6 +60,7 @@ const profileSchema = {
   required:['city','purpose','tasks','budget','cpu','graphicsPreference']
 };
 const actionSchema={type:'object',additionalProperties:false,properties:{
+  constraints:{...require('./customer-constraints.cjs').schema,description:"constraints — все действующие обязательные параметры из слов покупателя. Сохраняй их при уточнениях, снимай при явной отмене. По одной записи на деталь. model — точное обозначение серии или модели как в каталоге (например i7, RTX 5060 Ti), без бренда, либо пустая строка. minimum — минимум ядер cpu, ГБ ram/ssd/gpu либо Вт psu, иначе 0. Не превращай альтернативы, предпочтения или свои рекомендации в ограничения. Остальные требования сохраняй в tasks."},
   rankBy:require('./candidate-priorities.cjs').schema,
   colorScope:{type:['string','null'],enum:['case','visible','strict',null]},
   workloadProfile:workloadSchema,
@@ -71,7 +72,7 @@ const actionSchema={type:'object',additionalProperties:false,properties:{
     minVramGB:{type:'integer',minimum:0,maximum:192},
     technology:{type:['string','null'],enum:['cuda',null]}
   },required:['mode','minVramGB','technology']}
-},required:['rankBy','kind','platformSocket','changeRequest','workloadGpu','workloadProfile','colorScope']};
+},required:['constraints','rankBy','kind','platformSocket','changeRequest','workloadGpu','workloadProfile','colorScope']};
 const schema={type:'object',additionalProperties:false,properties:{reply:{type:'string'},tasksClear:{type:'boolean'},profile:profileSchema,action:actionSchema},required:['reply','tasksClear','profile','action']};
 const asksResolution=reply=>/[?？]|выберите|укажите|нажмите/iu.test(reply)&&/разрешен|1080|1440|2160|\b4k\b|\bqhd\b|\bfull\s*hd\b/iu.test(reply);
 function requestedResolutionChange(message){
@@ -122,7 +123,7 @@ function validateAction(value){
   try{workloadGpu=validatePartPreferences({skus:{},workloadGpu:value.workloadGpu}).workloadGpu??null;}
   catch{throw new AIError('ai_invalid_response',502);}
   if(value.colorScope!=null&&!(['case','visible','strict'].includes(value.colorScope)))throw new AIError('ai_invalid_response',502);
-  return {...(Array.isArray(value.rankBy)?{rankBy:require('./candidate-priorities.cjs').normalize(value.rankBy)}:{}),...(value.colorScope?{colorScope:value.colorScope}:{}),kind:value.kind,platformSocket:value.platformSocket,changeRequest:value.changeRequest,...(workloadGpu?{workloadGpu}:{}),...(workloadProfile?{workloadProfile}:{})};
+  return {...(Array.isArray(value.constraints)?{constraints:require('./customer-constraints.cjs').normalize(value.constraints)}:{}),...(Array.isArray(value.rankBy)?{rankBy:require('./candidate-priorities.cjs').normalize(value.rankBy)}:{}),...(value.colorScope?{colorScope:value.colorScope}:{}),kind:value.kind,platformSocket:value.platformSocket,changeRequest:value.changeRequest,...(workloadGpu?{workloadGpu}:{}),...(workloadProfile?{workloadProfile}:{})};
 }
 function verifiedReply(message,build) {
   if(!build||!Array.isArray(build.parts))return 'Проверенное предложение доступно в карточке сборки. Что хотели бы уточнить или изменить?';
@@ -620,6 +621,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         const descriptions={case:'Белый цвет учту для корпуса.',visible:'Подберу белый корпус и белые видимые комплектующие.',strict:'Подберу белые комплектующие, включая блок питания.'};
         safeResult={...safeResult,reply:safeResult.reply+' '+descriptions[partPreferences.colorScope||'strict']};
       }
+      if(action.constraints&&['tasks','discussion','initial_build'].includes(body.stage))session.constraints=action.constraints;
       if(action.rankBy&&['tasks','discussion','initial_build'].includes(body.stage))session.rankBy=action.rankBy;
       session.profile=verified;
       session.workloadProfile=partPreferences.workloadProfile;
@@ -664,7 +666,10 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     if(recordBuild(request.sessionId,request,build))return true;
     sessions.delete(request.sessionId);return false;
   }
-  return {status,chat,prioritiesForBuild(request){
+  return {status,chat,constraintsForBuild(request){
+    const session=sessions.get(request?.sessionId);
+    return session&&matchesBuildProfile(session.profile,request)?session.constraints:undefined;
+  },prioritiesForBuild(request){
     const session=sessions.get(request?.sessionId);
     return session&&matchesBuildProfile(session.profile,request)?session.rankBy:undefined;
   },dialogueForBuild(request){

@@ -15,7 +15,7 @@ const {findDeadlineBuild,validDeliveryDate}=require('./delivery-deadline.cjs');
 const {catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails}=require('./catalog-build-options.cjs');
 const {isIntercityDelivery}=require('./organization-logistics.cjs');
 
-async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
+async function calculateAttempt(body,{runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
   restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false}={}){
   const buildStarted=performance.now();
   const fixedComposition=checkoutOnly||confirmedOnly;
@@ -127,9 +127,19 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
     ...(body.buildEngine==='local'?{buildEngine:'local',budgetPayment:body.budgetPayment,minimizeOfficeCaseCost:true}:{}),
     assemblyCapabilities:{biosUpdate:process.env.BUILDER_BIOS_UPDATE_AVAILABLE!=='false'}};
   if(!body.proposalParts&&!preview&&!localCpuReplacement){request.variantCount=3;request.coolingReserve=true;}
+  if(body.repairWishes)request.customerWishes+='\nОбязательные условия, нарушенные в первом подборе: '+body.repairWishes
+    .filter(f=>f.priority==='required'&&f.status!=='met').map(f=>f.wish+' ('+f.evidence+')').join('; ').slice(0,900);
   if(body.buildEngine!=='local'&&referenceQuote?.caseAppearance?.verifiedSwap)request.coolingReserve=true;
   if(!editedComposition&&preferences.colorPreference)request.requiredWhiteCategories=require('./build-color.cjs').colorCategories(preferences);
   if(body.purpose==='Для игр')request.requirements={minMemoryGB:16,minSsdGB:1000};
+  if(assessWishes&&body.constraints?.length){
+    const minimum=part=>Math.max(0,...body.constraints.filter(r=>r.part===part).map(r=>r.minimum));
+    const memory=minimum('ram');
+    if(memory)request.partPreferences={...preferences,minMemoryGB:Math.max(8,memory,preferences.minMemoryGB||0)};
+    if(minimum('ssd'))request.requirements={...request.requirements,minSsdGB:Math.max(minimum('ssd'),request.requirements?.minSsdGB||0)};
+    if(body.constraints.some(r=>r.part==='gpu'))request.partPreferences={...request.partPreferences,includeGpu:true};
+    preferences=request.partPreferences;
+  }
   const urgent=Boolean(deadline)||isUrgent(body,preferences);
   const prioritizeLocal=Boolean(deadline)||prioritizesLocalStock(body,preferences);
   if(prioritizeLocal)request.partPreferences={...preferences,urgent};
@@ -180,7 +190,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
   if(!prioritizeLocal&&referenceQuote?.deliveryPriority){
     earliestPlan={earliest:true,mode:'transfer',branch,readyBy:referenceQuote.pickupOptions?.find(option=>option.code===branch.code)?.readyDate||
       referenceQuote.deliveryPriority.readyBy};
-  }else if(!prioritizeLocal&&!body.proposalParts){
+  }else if(!prioritizeLocal&&!body.proposalParts&&!body.repairWishes){
     earliestPlan=planEarliestBuild({data,request,branches:body.pickupBranch?[branch]:branches,search(scoped,plan){
       signal?.throwIfAborted();
       const scope={organizationId,city:body.city,pickupBranch:plan.branch.code,request,localData:scoped};
@@ -511,7 +521,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
         const recommendations=entry.index===0?coolingNotes:(variants[entry.index-1].coolingRecommendations??=[]);
         const cost=entry.delta===0?'без изменения цены':(entry.delta>0?'доплата ':'экономия ')+Math.abs(entry.delta).toLocaleString('ru-RU')+' ₸';
         const changes=entry.added.map(p=>p.name).join(', ');
-        recommendations.push('Альтернатива охлаждения: '+changes+' — '+cost+'. '+require('./build-price-narrative.cjs').withoutMoney(entry.reason));
+        recommendations.push('Альтернатива охлаждения: '+changes+' — '+cost+'. '+require('./cooling-offer-review.cjs').customerReason(entry));
       }
     }catch(error){
       signal?.throwIfAborted();
@@ -589,7 +599,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
     const started=performance.now();
     try{
       const provider=providerFactory({organizationId,runId,comparisonMode:true});
-      wishAudit=await require('./customer-wishes.cjs').review({offers,request,conversation:body.conversation,rows,signal,
+      wishAudit=await require('./customer-wishes.cjs').review({offers,request,conversation:body.conversation,rows,signal,previous:body.repairWishes,
         provider:wishJournal?wishJournal.wrap('wish_audit',provider):provider});
     }catch(error){
       if(signal?.aborted)throw error;
@@ -601,5 +611,50 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
   const [main,...alternatives]=offers;
   return {status:200,payload:{...(wishAudit?{wishAudit}:{}),partPreferences:request.partPreferences,
     build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
+}
+async function calculateAiBuildResponse(body,options={}){
+  if(!body?.conversation?.length||body.proposalParts||body.changeRequest||body.deliveryDeadline||
+    body.buildEngine==='local'||body.catalogOnly||options.manualEdit||options.restoreOffers?.length||
+    options.checkoutOnly||options.confirmedOnly)return calculateAttempt(body,options);
+  const constraints=require('./customer-constraints.cjs');
+  const rules=constraints.fromRequest(body);
+  const scoped=data=>rules.length?constraints.restrict(data,rules):data;
+  const initialData=scoped(options.initialData??await options.loadData());
+  const stop=(reasons,wishAudit)=>({status:422,payload:{error:'requirements_unmet',reasons,
+    ...(wishAudit?{wishAudit}:{})}});
+  const rows=rules.length?initialData.getBuildCandidates(body.city,body.pickupBranch):[];
+  const index=new Map(rows.map(row=>[row.skuOver,row]));
+  const inventory={parts:rows.map(row=>({skuOver:row.skuOver,quantity:row.offer.quantity}))};
+  const absent=rules.filter(rule=>rule.part==='ram'&&rule.minimum>128||!constraints.satisfies(inventory,index,[rule]));
+  if(absent.length)return stop(absent.map(constraints.describe));
+  const args={...options,initialData,loadData:async()=>scoped(await options.loadData())};
+  const request={...body,constraints:rules};
+  let result=await calculateAttempt(request,args);
+  const first=result.payload.wishAudit;
+  if(first?.state==='unresolved'){
+    options.signal?.throwIfAborted();
+    // One fresh search without rejected seeds. Keep the original audit criteria.
+    const retry=await calculateAttempt({...request,repairWishes:first.findings},{
+      ...args,preparedStart:null,initialRepair:null,checkpoint:[],onPreparedStart:null,onRepair:null,onCheckpoint:null});
+    if(retry.status>=500||retry.status===429||retry.status===202)return retry;
+    if(retry.payload.wishAudit?.state!=='reviewed'){
+      const audit=retry.payload.wishAudit?.state==='unresolved'?retry.payload.wishAudit:first;
+      return stop(audit.findings.filter(f=>f.priority==='required'&&f.status!=='met').map(f=>f.wish),audit);
+    }
+    result=retry;
+  }
+  if(!rules.length)return result;
+  const reasons=rules.map(constraints.describe);
+  if(['no_verified_build','catalog_fallback_no_build'].includes(result.payload.error))
+    return stop(reasons);
+  const build=result.payload.build;
+  if(!build)return result;
+  const valid=offer=>constraints.satisfies(offer,index,rules);
+  if(!valid(build))return stop(reasons,result.payload.wishAudit);
+  if(build.variants)build.variants=build.variants.filter(valid);
+  for(const offer of [build,...(build.variants||[])]){
+    if(offer.caseOptions)offer.caseOptions=offer.caseOptions.filter(valid);
+  }
+  return result;
 }
 module.exports={calculateAiBuildResponse};

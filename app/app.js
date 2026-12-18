@@ -911,7 +911,13 @@ function offerBenefits(offers,index,readiness=readinessBenefits(offers,index),co
   const points=uniqueBenefitPoints([...mainPoints,...facts,...legacy]);
   const limit=build.consultantPoints?5:Math.max(4,mainPoints.length+2);
   const short=points.slice(0,limit);
-  const technical=uniqueBenefitPoints([...points,...(build.coolingRecommendations||[]).map(benefitText),
+  const cooling=(build.coolingRecommendations||[]).map(value=>{
+    const text=benefitText(value);
+    if(/[.!?]$/.test(text))return text;
+    // Older saved offers may end mid-sentence at the model's length limit.
+    return text.replace(/[^.!?]*$/u,'').trim()||text;
+  });
+  const technical=uniqueBenefitPoints([...points,...cooling,
     ...(build.suggestedUpgrade?.comparison?[build.suggestedUpgrade.comparison]:[])]).slice(short.length);
   const line=text=>`<li>${escapeHTML(text)}</li>`;
   const personal=text=>'<li class="consultant-point"><strong>'+escapeHTML(titles.get(text)||benefitHeading(text))+'</strong>'+escapeHTML(text)+'</li>';
@@ -1972,6 +1978,13 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
         return;
       }
       if(result.error==='session_expired'){state.sessionId=null;state.aiSelectionSent=false;}
+      if(result.error==='requirements_unmet'){
+        const missing=(result.reasons||[]).map(item=>'<li>'+escapeHTML(item)+'</li>').join('');
+        bot('<p>В пределах '+money(request.budget)+' не удалось подтвердить сборку со всеми обязательными параметрами.</p><ul>'+
+          missing+'</ul><p>Какие условия можно изменить? Укажите допустимую замену или новый бюджет.</p>');
+        textMode('Уточните условия…','Заменим комплектующие только с Вашего согласия.');
+        return;
+      }
       if(result.error==='budget_too_low'){
         showBudgetIssue(request.budget,result.priceFloor);
         return;

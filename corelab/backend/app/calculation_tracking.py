@@ -16,7 +16,7 @@ from .selection_history import remember
 
 AUTOMATIC_CALCULATION = 'quote-v1;automatic-calculation'
 BUILD_STATUSES = {'build_running', 'build_ready', 'build_unfinished', 'build_no_fit', 'build_error'}
-NO_FIT = {'budget_too_low', 'no_verified_build', 'catalog_fallback_no_build', 'delivery_deadline_no_build'}
+NO_FIT = {'budget_too_low', 'no_verified_build', 'catalog_fallback_no_build', 'delivery_deadline_no_build', 'requirements_unmet'}
 UNFINISHED = {'build_queue_expired', 'build_request_interrupted', 'build_receipt_not_found', 'session_expired'}
 CLIENT_STEPS = {'proposal', 'editing', 'pickup', 'payment', 'review', 'contact'}
 ALLOWED_BUILD = ('city', 'purpose', 'budget', 'total', 'readyDate', 'expiresAt', 'intercityDelivery',

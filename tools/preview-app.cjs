@@ -595,9 +595,13 @@ const server=http.createServer(async (req,res)=>{
       if(body&&typeof body==='object'){
         delete body.conversation;
         delete body.rankBy;
+        delete body.constraints;
+        delete body.repairWishes;
         if(!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&body.city){
           const turns=chatService.dialogueForBuild?.(body);
           if(turns?.length)body.conversation=turns;
+          const constraints=chatService.constraintsForBuild?.(body);
+          if(constraints)body.constraints=constraints;
           const rankBy=chatService.prioritiesForBuild?.(body);
           if(rankBy?.length)body.rankBy=rankBy;
         }
