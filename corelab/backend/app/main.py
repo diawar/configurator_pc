@@ -326,5 +326,7 @@ from .telegram_posts import telegram_posts_router
 app.include_router(telegram_posts_router(admin_user, verify_csrf))
 from .sales_analytics import analytics_router
 app.include_router(analytics_router(admin_user))
+from .selection_analytics import selection_router
+app.include_router(selection_router(admin_user))
 from .manager_telegram import manager_telegram_router
 app.include_router(manager_telegram_router(staff_user, verify_csrf))

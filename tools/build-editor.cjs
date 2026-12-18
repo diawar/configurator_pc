@@ -315,7 +315,10 @@ async function buildEditor(action,body,{organizationId,chatService,loadData,sign
     {build,partPreferences,replacement:{previousTotal:source.total,previousReadyDate:source.readyDate}});
   if(!staged)return response(409,{error:'editor_source_expired'});
   const pricedParts=new Map(build.parts.map(part=>[part.skuOver,part]));
-  return response(200,{replacementId:staged.replacement.id,total:build.total,readyDate:build.readyDate,
+  const checked=response(200,{replacementId:staged.replacement.id,total:build.total,readyDate:build.readyDate,
     parts:parts.map(part=>pricedParts.get(part.skuOver)),allowedQuantities,quantityLimits,warnings:build.warnings,expiresAt:build.expiresAt});
+  // Keep the server-verified starting variant separate from the public response.
+  checked.editorSource=source;
+  return checked;
 }
 module.exports={buildEditor};

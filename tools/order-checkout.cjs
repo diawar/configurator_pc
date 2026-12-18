@@ -196,11 +196,18 @@ async function reportCalculation(organizationId,body,event,output){
   const fields=['city','purpose','budget','total','readyDate','expiresAt','intercityDelivery','deliveryCity','urgent',
    'arrivalDate','assemblyBusinessDays','maxTransferBusinessDays','pickupBranch','minimumEstimate'];
   const quote=build?.parts?.length?{...Object.fromEntries(fields.map(key=>[key,build[key]])),
-   parts:build.parts.slice(0,40).map(({skuOver,name,quantity,price})=>({skuOver,name,quantity,price}))}:undefined;
+   parts:historyParts(build)}:undefined;
+  if((event==='draft'||event==='case')&&output.editorSource){
+   request.variant=body.variant;
+   request.source={total:output.editorSource.total,parts:historyParts(output.editorSource)};
+  }
   result={status:output.status,payload:{build:quote,error,wishAudit:output.payload?.wishAudit}};
  }
  try{return (await internalPost('/api/v1/internal/orders/calculation',organizationId,{event,request,output:result},2500)).status===200;}
  catch{return false;}
+}
+function historyParts(build){
+ return build.parts.slice(0,40).map(({skuOver,category,name,quantity,price})=>({skuOver,category,name,quantity,price}));
 }
 async function downloadOrderPdf(body,organizationId,chatService){
  const calculation=body?.preview===true&&body.scope==='calculation';

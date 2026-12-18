@@ -12,6 +12,7 @@ from sqlalchemy.dialects.postgresql import insert
 from .customer_wishes import dialogue_record
 from .config import get_settings
 from .models import BuildOrder
+from .selection_history import remember
 
 AUTOMATIC_CALCULATION = 'quote-v1;automatic-calculation'
 BUILD_STATUSES = {'build_running', 'build_ready', 'build_unfinished', 'build_no_fit', 'build_error'}
@@ -92,10 +93,12 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
     previous = old.get('attempt', 0)
     if attempt < previous:
         return
-    if event == 'revise':
+    if event in ('revise', 'draft', 'case'):
         build = verified_result(output)
         if attempt == previous and row.status == 'build_ready' and build:
-            row.snapshot = {**clean_snapshot(row.snapshot, build), 'tracking': old}
+            remember(row, attempt, event, build, request, now)
+            if event == 'revise':
+                row.snapshot = {**clean_snapshot(row.snapshot, build), 'tracking': old}
         return
     if event in ('heartbeat', 'step'):
         if attempt != previous:
@@ -107,6 +110,8 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
         step, sequence = request.get('step'), request.get('stepVersion')
         if (row.status == 'build_ready' and isinstance(step, str) and step in CLIENT_STEPS
             and type(sequence) == int and old.get('stepVersion', 0) < sequence <= 2**53-1):
+            if step == 'editing' and getattr(row, 'selection_history', None):
+                row.selection_history = {**row.selection_history, 'opened': True}
             row.snapshot = {**row.snapshot, 'tracking': {**old, 'step': step, 'stepVersion': sequence, 'updatedAt': now}}
         return
 
@@ -132,6 +137,7 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
         else:
             row.status = 'build_ready'
             tracking['step'] = 'ready'
+            remember(row, attempt, event, build, request, now)
     else:
         payload = (output or {}).get('payload') or {}
         error = payload.get('error')

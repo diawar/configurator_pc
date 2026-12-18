@@ -524,6 +524,17 @@ const server=http.createServer(async (req,res)=>{
       const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>20000){json(413,{error:'request_too_large'});return;}chunks.push(chunk);}
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json(400,{error:'invalid_order'});return;}
       const {submitOrder,resumeOrder,reportCalculation}=require('./order-checkout.cjs');
+      if(body?.action==='track_case_choice'){
+        const {quoteWithCase}=require('./case-quote-options.cjs');
+        const offers=typeof body.sessionId==='string'&&chatService.recordedCheckout?.(body.sessionId)?.quotedOffers;
+        const base=offers?.[0]?.createdAt===body.quoteDate&&Number.isSafeInteger(body.variant)&&offers?.[body.variant];
+        if(base&&Date.parse(base.expiresAt)>Date.now()&&body.caseSku&&body.previousSku){
+          const source=quoteWithCase(base,body.previousSku),build=quoteWithCase(base,body.caseSku);
+          if(source&&build&&source!==build)
+            await reportCalculation(organizationId,body,'case',{status:200,payload:{build},editorSource:source});
+        }
+        json(200,{ok:true});return;
+      }
       if(body?.action==='track_calculation_step'){
         await reportCalculation(organizationId,body,'step');
         json(200,{ok:true});return;
@@ -653,6 +664,11 @@ const server=http.createServer(async (req,res)=>{
             organizationId,chatService,signal:controller.signal,
             loadData:()=>editorCatalog(organizationId)
           });
+          if(output.editorSource && body.calculationId){
+            await require('./order-checkout.cjs').reportCalculation(organizationId,body,'draft',{
+              status:200,payload:{build:output.payload},editorSource:output.editorSource
+            });
+          }
           json(output.status,output.payload);
         }catch{json(503,{error:'corelab_catalog_unavailable'});}
         return;

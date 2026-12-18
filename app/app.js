@@ -1481,7 +1481,7 @@ async function checkEditorDraft({keepPreviousTotal=false}={}){
     // shown immediately, but its check must stage after the previous one.
     if(previousCheck?.request)await previousCheck.request.catch(()=>{});
     if(!current())return;
-    draftCheck.request=editorRequest(edit,'check',{keepReadyDate:edit.requireReadyDate});
+    draftCheck.request=editorRequest(edit,'check',{keepReadyDate:edit.requireReadyDate,...calculationReference()});
     const {status,result}=await draftCheck.request;
     if(!current())return;
     if(Array.isArray(result.allowedQuantities)){
@@ -2107,6 +2107,12 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
         const original=originals[index];
         const selected=original.caseAppearance?.sku===sku?original:original.caseOptions?.find(o=>o.caseAppearance.sku===sku);
         if(!selected||selected===build)return;
+        if(state.calculationId&&state.sessionId){
+          const body={action:'track_case_choice',...calculationReference(),sessionId:state.sessionId,
+            quoteDate:state.variantQuoteDate,variant:index,caseSku:sku,previousSku:build.caseAppearance?.sku};
+          void fetch(apiUrl('api/orders'),{method:'POST',headers:{'Content-Type':'application/json'},
+            keepalive:true,body:JSON.stringify(body)}).catch(()=>{});
+        }
         offers[active]=selected;
         selections[index]=sku;
       }else active=Number(button.dataset.offer);

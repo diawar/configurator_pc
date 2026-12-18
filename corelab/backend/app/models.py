@@ -367,6 +367,7 @@ class BuildOrder(OrganizationOwned, Base):
     website_order_number: Mapped[str | None] = mapped_column(String(64))
     contact_id: Mapped[int | None] = mapped_column(ForeignKey('build_order_contacts.id'))
     snapshot: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    selection_history: Mapped[dict | None] = mapped_column(JSONB, deferred=True)
     payment_method: Mapped[str] = mapped_column(String(80), nullable=False)
     status: Mapped[str] = mapped_column(String(20), nullable=False, default='new', server_default='new')
     assigned_user_id: Mapped[int | None] = mapped_column(ForeignKey('users.id'))

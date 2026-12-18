@@ -297,8 +297,8 @@ def order_router(admin_user,verify_csrf):
             event=data['event']
             profile=data['request']
             output=data.get('output')
-            if (event not in ('start','heartbeat','result','step','revise') or not isinstance(profile,dict)
-                or event in ('result','revise') and (not isinstance(output,dict) or not isinstance(output.get('payload'),dict))):
+            if (event not in ('start','heartbeat','result','step','revise','draft','case') or not isinstance(profile,dict)
+                or event in ('result','revise','draft','case') and (not isinstance(output,dict) or not isinstance(output.get('payload'),dict))):
                 raise ValueError()
         except (ValueError,TypeError,KeyError,AttributeError):
             raise HTTPException(422,'Invalid calculation event') from None
