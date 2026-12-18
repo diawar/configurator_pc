@@ -10,7 +10,7 @@ const {buildAdvantages,memoryTradeoff}=require('./build-advantages.cjs');
 const {buildGameBenchmark}=require('./performance-evidence.cjs');
 const {partKey,offerComparison}=require('./customer-offer-comparison.cjs');
 const {isUrgent, prioritizesLocalStock, scopeData, planUrgent, planEarliestBuild, withQuantityOffers, offerForQuantity, urgencyDetails}=require('./urgent-build.cjs');
-const {withCaseMenus,quoteWithCase,findQuotedComposition,caseAppearance}=require('./case-quote-options.cjs');
+const {withCaseMenus,addAdvice,quoteWithCase,findQuotedComposition,caseAppearance}=require('./case-quote-options.cjs');
 const {findDeadlineBuild,validDeliveryDate}=require('./delivery-deadline.cjs');
 const {catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails}=require('./catalog-build-options.cjs');
 const {isIntercityDelivery}=require('./organization-logistics.cjs');
@@ -73,7 +73,7 @@ async function calculateAiBuildResponse(body,{runId=crypto.randomUUID(),organiza
         ...(saved.catalogFallback?{catalogFallback:true,catalogTradeoff:saved.catalogTradeoff}:{}),
         ...(saved.offerRole?{offerRole:saved.offerRole}:{}),createdAt:saved.createdAt,expiresAt:saved.expiresAt});
     }
-    const [main,...variants]=restored.every(o=>o.wishesChecked)?restored:withCaseMenus(restored,caseContexts);
+    const [main,...variants]=restored.every(o=>o.wishesChecked)?addAdvice(restored,caseContexts):withCaseMenus(restored,caseContexts);
     return {status:200,payload:{partPreferences:preferences,build:{...main,variants,buildEngine:main.catalogFallback?'validated':'ai'}}};
   }
   const branches=data.getBranches(body.city);

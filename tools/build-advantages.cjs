@@ -3,7 +3,7 @@ const {memoryProfileSupport,timings}=require('./component-budget.cjs');
 const {assignM2Drives}=require('./m2-storage.cjs');
 const memoryCategory='Оперативная память';
 
-function memoryTradeoff(parts,inventory,validate,warnings=[],readyDate){
+function memoryTradeoff(parts,inventory,validate,warnings=[],readyDate,upgradeFor){
   const selected=parts.find(part=>part.category===memoryCategory);
   const spec=row=>row?.component?.facts?.memorySpecifications?.value;
   const selectedRow=inventory.find(row=>row.skuOver===selected?.skuOver);
@@ -26,7 +26,14 @@ function memoryTradeoff(parts,inventory,validate,warnings=[],readyDate){
     return [{skuOver:row.skuOver,product:row.product,quantity,price,next,delay:nextDelay,betterValue}];
   }).sort((a,b)=>Number(b.betterValue)-Number(a.betterValue)||a.price-b.price||a.delay-b.delay);
 
+  let remainingChecks=6;
   for(const alternative of candidates){
+    if(upgradeFor){
+      // Keep the capacity and module count, improve at least one metric without losing the other.
+      if(alternative.delay>delay||alternative.next.speedMTs<current.speedMTs||
+        alternative.price-selected.price>upgradeFor.budget-upgradeFor.total)continue;
+      if(!remainingChecks--)break;
+    }
     const checked=validate(parts.map(part=>part===selected
       ?{skuOver:alternative.skuOver,quantity:alternative.quantity}
       :{skuOver:part.skuOver,quantity:part.quantity}));
@@ -43,6 +50,18 @@ function memoryTradeoff(parts,inventory,validate,warnings=[],readyDate){
       const spec=`${memory.memoryType}‑${memory.speedMTs} CL${cl}, задержка чтения ${format(ns)} нс`;
       return model?`${model} (${spec})`:spec;
     };
+    if(upgradeFor){
+      const part=checked.parts?.find(p=>p.skuOver===alternative.skuOver);
+      if(!checked.ok||!part?.name||!Number.isFinite(checked.total)||checked.total>upgradeFor.budget||
+        !readyDate||!checked.schedule?.readyDate||Math.abs(checked.total-upgradeFor.total-difference)>0.005)continue;
+      const reason=alternative.delay<delay
+        ?`Память начнёт отдавать данные быстрее. Расчётная задержка CAS снизится с ${format(delay)} до ${format(alternative.delay)} нс при паспортных настройках.`
+        :`При той же задержке CAS скорость передачи вырастет с ${format(current.speedMTs)} до ${format(alternative.next.speedMTs)} MT/s по паспорту.`;
+      return {from:selected.skuOver,skuOver:alternative.skuOver,quantity:alternative.quantity,name:part.name,
+        price,category:memoryCategory,total:checked.total,reason,readyDate:checked.schedule.readyDate,
+        comparison:[`Память в сборке — ${describe(selectedRow.product,current,delay)}.`,`Вариант замены — ${describe(alternative.product,alternative.next,alternative.delay)}.`].join(' '),
+        equalSpeed:alternative.next.speedMTs===current.speedMTs};
+    }
     const currentNote=`Память в сборке — ${describe(selectedRow.product,current,delay)}.`;
     const replacementNote=`Вариант замены — ${describe(alternative.product,alternative.next,alternative.delay)}.`;
     const speedNote=alternative.next.speedMTs===current.speedMTs
@@ -114,6 +133,6 @@ function buildAdvantages(parts,inventory,request){
   return benefits;
 }
 // Reuse the already audited decision: no separate paid sales-copy request.
-const customerExplanationRules=`The UI supplies the heading "Преимущества этой сборки". Return only the points, without headings. Write 1-4 short natural Russian points, one concise sentence per line separated by a newline, without bullet markers or Markdown, at most 650 characters in total: the main allocation decision for the named tasks and only practical, meaningful advantages or material compromises established by actual comparisons. Do not force a comparison or a compromise when none matters. Explain the consequence for the customer, not just a component feature. Skip generic CPU/GPU roles. Compare compatible RAM kits by name (selected and replacement), CAS, MT/s and price delta vs selected RAM. Compare FPS only within the same measured test, citing the source. Use only supplied facts and actual comparisons. Do not invent needs, prices, savings, benchmarks, speed, silence, reliability, future-proofing or application suitability. If a proposed performance benefit cannot be substantiated, omit that benefit rather than appending a disclaimer about missing tests. Omit generic notices that case fans are included. Explain technical claims with a concrete consequence for the named tasks in plain language. Omit certification, routine compatibility or generic "good balance" when the real decision concerns CPU/GPU/RAM/storage. Do not mention option IDs, SKU codes, JSON fields, the audit, search steps or protocol. Do not mention unmeasured FPS, lack of FPS tests, or phrases like "this does not confirm an FPS gain" in customer summary. If the customer explicitly asks about FPS, answer honestly in the dialogue; never invent a number. Keep measurement gaps in the internal limitations. In customer-facing summary omit memory and storage capacities, free DIMM slot counts and USB4 port counts. Describe the practical decision using the remaining verified facts. Retain the complete recorded specifications and warnings elsewhere. Higher recorded memory transfer rate can be stated as a bandwidth advantage at the same capacity; do not turn it into a claim about game FPS or guarantee an XMP/EXPO frequency unsupported by the board. Keep genuinely material limitations visible, such as insufficient RAM/storage for explicitly stated needs, required extra purchases or unresolved connection issues. When budget is insufficient, explain the minimum variant's useful features and limits; the server shows the exact deficit separately. Leave detailed evidence in structured fields.
+const customerExplanationRules=`The UI supplies the heading "Преимущества этой сборки". Return only the points, without headings. Write 1-4 short natural Russian points, one concise sentence per line separated by a newline, without bullet markers or Markdown, at most 650 characters in total: the main allocation decision for the named tasks and only practical, meaningful advantages or material compromises established by actual comparisons. Do not force a comparison or a compromise when none matters. Explain the consequence for the customer, not just a component feature. Skip generic CPU/GPU roles. Lead with the requested game or application. Explain any verified saving. The UI compares RAM and calculates upgrades. Compare FPS only within the same measured test, citing the source. Use only supplied facts and actual comparisons. Do not invent needs, prices, savings, benchmarks, speed, silence, reliability, future-proofing or application suitability. If a proposed performance benefit cannot be substantiated, omit that benefit rather than appending a disclaimer about missing tests. Omit generic notices that case fans are included. Explain technical claims with a concrete consequence for the named tasks in plain language. Omit certification, routine compatibility or generic "good balance" when the real decision concerns CPU/GPU/RAM/storage. Do not mention option IDs, SKU codes, JSON fields, the audit, search steps or protocol. Do not mention unmeasured FPS, lack of FPS tests, or phrases like "this does not confirm an FPS gain" in customer summary. If the customer explicitly asks about FPS, answer honestly in the dialogue; never invent a number. Keep measurement gaps in the internal limitations. In customer-facing summary omit memory and storage capacities, free DIMM slot counts and USB4 port counts. Describe the practical decision using the remaining verified facts. Retain the complete recorded specifications and warnings elsewhere. Higher recorded memory transfer rate can be stated as a bandwidth advantage at the same capacity; do not turn it into a claim about game FPS or guarantee an XMP/EXPO frequency unsupported by the board. Keep genuinely material limitations visible, such as insufficient RAM/storage for explicitly stated needs, required extra purchases or unresolved connection issues. When budget is insufficient, explain the minimum variant's useful features and limits; the server shows the exact deficit separately. Leave detailed evidence in structured fields.
 `;
 module.exports={buildAdvantages,customerExplanationRules,memoryTradeoff};

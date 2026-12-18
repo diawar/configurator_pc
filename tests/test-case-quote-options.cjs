@@ -49,6 +49,34 @@ function fixture(){
   return {request,proposalParts,context};
 }
 
+test('every case gets its own compatible, timely upgrade checked on a complete build',async()=>{
+  const {request,proposalParts,context}=fixture();
+  const rows=context.initialData.getBuildCandidates();
+  const base=rows.find(row=>row.skuOver==='3');
+  Object.assign(base.component.facts.memorySpecifications.value,{speedMTs:5200,timings:'CL42'});
+  const add=(id,type,price)=>{
+    const row=structuredClone(base);
+    row.skuOver=row.product.skuOver=row.product.name=id;
+    Object.assign(row.component.facts.memorySpecifications.value,{memoryType:type,timings:'CL32'});
+    row.offer.price=price;
+    rows.push(row);
+  };
+  add('wrong-ddr','DDR4',40100);
+  add('fast-ram','DDR5',41000);
+  const output=await calculateAiBuildResponse({...request,proposalParts},{...context,includeCaseOptions:true});
+  assert.equal(output.status,200);
+  const main=output.payload.build;
+  assert.ok(main.consultantPoints.length);
+  assert.equal(main.suggestedUpgrade?.skuOver,'fast-ram');
+  for(const offer of [main,...(main.caseOptions||[])]){
+    if(offer.total+2000>request.budget)assert.equal(offer.suggestedUpgrade,undefined);
+    else{
+      assert.equal(offer.suggestedUpgrade.total,offer.total+2000);
+      assert.equal(offer.suggestedUpgrade.quantity,2);
+      assert.ok(offer.suggestedUpgrade.readyDate<=offer.readyDate);
+    }
+  }
+});
 test('ordinary quotes prefer whole-build readiness and use cheaper non-blocking shipments in both modes',async()=>{
   const {request,context}=fixture();
   const base=context.initialData;

@@ -4,7 +4,8 @@ const {createExactBuildValidator}=require('./exact-build-validator.cjs');
 const {caseFanOptions,fanCategory}=require('./case-fan-options.cjs');
 const {requiredCaseFans,fansPerUnit}=require('./case-airflow.cjs');
 const {isCooler}=require('./cooler-load-evidence.cjs');
-const {buildAdvantages}=require('./build-advantages.cjs');
+const {buildAdvantages,memoryTradeoff}=require('./build-advantages.cjs');
+const {consultantPoints,storageUpgrade}=require('./customer-advice.cjs');
 const {urgencyDetails}=require('./urgent-build.cjs');
 const {partKey}=require('./customer-offer-comparison.cjs');
 const {colorCategories,colorIssue}=require('./build-color.cjs');
@@ -253,8 +254,37 @@ function assignCase(slot,owners,visited=new Set()){
 }
 
 function withCaseMenus(offers,contexts,limit=2){
+  return addAdvice(assembleMenus(offers,contexts,limit),contexts);
+}
+
+function addAdvice(menus,contexts){
+  for(const [i,menu] of menus.entries()){
+    const {scope,branch,data,searchData=data}=contexts[i];
+    const inventory=searchData.getBuildCandidates(scope.city,branch.code);
+    const request=scope.request;
+    let validator;
+    const check=parts=>{
+      validator??=createExactBuildValidator({...scope,pickupBranch:branch.code,localData:searchData});
+      return validator.validate({snapshotId:validator.snapshotId,parts});
+    };
+    for(const offer of [menu,...(menu.caseOptions||[])]){
+      delete offer.suggestedUpgrade;
+      if(offer.minimumEstimate||offer.overBudget)continue;
+      if(offer.readyDate&&offer.budget>=offer.total&&!offer.manualEdit&&!request.manualEdit){
+        const pinned=request.partPreferences?.skus||{};
+        const ram=!pinned['Оперативная память']&&memoryTradeoff(offer.parts,inventory,check,offer.warnings,offer.readyDate,offer);
+        const suggestion=ram||(!pinned['Твердотельные диски (SSD)']&&storageUpgrade(offer,inventory,check));
+        if(suggestion)offer.suggestedUpgrade=suggestion;
+      }
+      offer.consultantPoints=consultantPoints(offer,request,installedFanCount,inventory);
+    }
+  }
+  return menus;
+}
+
+function assembleMenus(offers,contexts,limit){
   if(offers.length>1&&(contexts.some(c=>c.scope.request.customerWishes)||offers.some(offer=>offer.offerRole==='performance'||offer.wishesChecked))){
-    const menus=offers.map((offer,index)=>withCaseMenus([offer],[contexts[index]],limit)[0]);
+    const menus=offers.map((offer,index)=>assembleMenus([offer],[contexts[index]],limit)[0]);
     if(menus.some((menu,i)=>partKey(menu.parts)!==partKey(offers[i].parts))){
       for(const menu of menus){
         delete menu.choiceExplanation;delete menu.choiceSummary;delete menu.customerTradeoff;
@@ -350,4 +380,4 @@ function findQuotedComposition(offers,parts){
   }
   return null;
 }
-module.exports={CASE_MENU_VERSION,withCaseMenus,quoteWithCase,findQuotedComposition,caseAppearance:appearance,requestedArgbPanoramicCase};
+module.exports={CASE_MENU_VERSION,withCaseMenus,addAdvice,quoteWithCase,findQuotedComposition,caseAppearance:appearance,requestedArgbPanoramicCase};

@@ -851,6 +851,41 @@ function offerSwitchLabel(offer,index,primary){
   return '<span>'+escapeHTML(label)+'</span><strong>'+money(offer.total)+'</strong>'+
     (date?'<span>'+escapeHTML(date)+'</span>':'')+difference;
 }
+function benefitHeading(text){
+  if(/SSD|NVMe|накопител|чтении крупных/i.test(text))return 'Работа с файлами';
+  if(/XMP|EXPO|BIOS/i.test(text))return 'Настройка памяти';
+  if(/Wi-Fi/i.test(text))return 'Подключение без кабеля';
+  if(/локальной сети/i.test(text))return 'Передача файлов по сети';
+  if(/80 PLUS|энергоэффектив/i.test(text))return 'Эффективность питания';
+  if(/задержк|тайминг/i.test(text))return 'Сравнение памяти';
+  return 'Почему выбрали эти детали';
+}
+function upgradeFor(build,original){
+  if(!build||build.overBudget||build.minimumEstimate||!(build.total<=build.budget)||
+    !build.readyDate||!(Date.parse(build.expiresAt)>Date.now()))return null;
+  const eligible=u=>u?.total>0&&u.total<=build.budget&&u.readyDate&&u.readyDate<=build.readyDate;
+  const next=build.suggestedUpgrade;
+  if(eligible(next)&&build.parts.some(p=>p.skuOver===next.from))return next;
+  if(build===original){
+    const box=original.caseOptions?.find(o=>o.caseUpgradeBenefits?.length&&o.caseAppearance?.sku&&
+      eligible(o)&&o.total>build.total&&o.warnings?.every(w=>build.warnings?.includes(w)));
+    if(box)return {name:box.caseAppearance.name,caseSku:box.caseAppearance.sku,reason:box.caseUpgradeBenefits.join('. '),total:box.total};
+  }
+  return null;
+}
+function upgradeMarkup(build,original){
+  const option=upgradeFor(build,original);
+  if(!option)return '';
+  const delta=Math.round((option.total-build.total)*100)/100;
+  const change=delta>0?'Доплата '+money(delta):delta<0?'Экономия '+money(-delta):'Без доплаты';
+  const action=option.caseSku?'data-case-sku="'+escapeHTML(option.caseSku)+'"':'data-upgrade="part"';
+  const current=build.parts.find(p=>option.caseSku?p.category==='Корпуса':p.skuOver===option.from);
+  const previous=current?'<small>Сейчас · '+escapeHTML(current.name)+(current.quantity>1?' × '+current.quantity:'')+'</small>':'';
+  return '<section class="proposal-upgrade"><h4>Что можно улучшить в рамках Вашего бюджета</h4>'+
+    previous+'<strong>Замена · '+escapeHTML(option.name)+(option.quantity>1?' × '+option.quantity:'')+'</strong>'+
+    '<p>'+escapeHTML(option.reason)+'</p><div>'+change+' · Срок не увеличится</div>'+
+    '<div class="upgrade-action"><strong>Итого '+money(option.total)+'</strong><button type="button" '+action+'>Заменить</button></div></section>';
+}
 function offerBenefits(offers,index,readiness=readinessBenefits(offers,index),compare=true){
   const build=offers[index],main=offers[0];
   const comparisons=[];
@@ -869,13 +904,18 @@ function offerBenefits(offers,index,readiness=readinessBenefits(offers,index),co
   }
   const facts=uniqueBenefitPoints((build.advantages||[]).map(benefitText));
   const legacy=!facts.length&&!comparisons.length&&compare?(build.choiceExplanation||'').split(/\n+/).map(benefitText):[];
-  const mainPoints=uniqueBenefitPoints([...(build.choiceSummary||'').split(/\n+/),build.memoryTradeoff].map(benefitText));
+  const advice=build.consultantPoints||[];
+  const titles=new Map(advice.map(p=>[p.text,p.title]));
+  const mainPoints=uniqueBenefitPoints([...titles.keys(),...(build.choiceSummary||'').split(/\n+/).map(benefitText),
+    build.suggestedUpgrade?.comparison?null:benefitText(build.memoryTradeoff)].filter(Boolean));
   const points=uniqueBenefitPoints([...mainPoints,...facts,...legacy]);
-  const limit=Math.max(4,mainPoints.length+2);
+  const limit=build.consultantPoints?5:Math.max(4,mainPoints.length+2);
   const short=points.slice(0,limit);
-  const technical=uniqueBenefitPoints([...points,...(build.coolingRecommendations||[]).map(benefitText)]).slice(short.length);
+  const technical=uniqueBenefitPoints([...points,...(build.coolingRecommendations||[]).map(benefitText),
+    ...(build.suggestedUpgrade?.comparison?[build.suggestedUpgrade.comparison]:[])]).slice(short.length);
   const line=text=>`<li>${escapeHTML(text)}</li>`;
-  const items=[...short.map(line),...comparisons,...uniqueBenefitPoints(readiness).map(line)];
+  const personal=text=>'<li class="consultant-point"><strong>'+escapeHTML(titles.get(text)||benefitHeading(text))+'</strong>'+escapeHTML(text)+'</li>';
+  const items=[...short.map(build.consultantPoints?personal:line),...comparisons,...uniqueBenefitPoints(readiness).map(line)];
   const game=build.gameBenchmark||build.performanceEvidence?.gameBenchmark;
   if(game?.source==='Tom’s Hardware'&&Number.isFinite(game.averageFps)&&/^https:\/\/www\.tomshardware\.com\//.test(game.url)){
     const fps=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(game.averageFps);
@@ -883,7 +923,8 @@ function offerBenefits(offers,index,readiness=readinessBenefits(offers,index),co
   }
   if(technical.length)items.push('<li class="benefit-detail"><details><summary>Технические детали</summary>'+
     technical.map(text=>`<p>${escapeHTML(text)}</p>`).join('')+'</details></li>');
-  return items.length?'<div class="build-advantages"><h4>Преимущества этой сборки</h4><ul>'+items.join('')+'</ul></div>':'';
+  const title=build.consultantPoints?'Что Вы получаете за свои деньги':'Преимущества этой сборки';
+  return items.length?'<div class="build-advantages"><h4>'+title+'</h4><ul>'+items.join('')+'</ul></div>':'';
 }
 function caseChoicesMarkup(original,selected){
   const meta=selected.caseAppearance;
@@ -1063,7 +1104,7 @@ function canEditDraft(edit){
   return Boolean(edit?.eligible&&(!edit.checking||edit.draftCheck?.background));
 }
 
-function openBuildEditor(){
+function openBuildEditor(upgrade=null){
   const source=state.currentBuild;
   if(!source?.parts?.length||busy)return;
   trackCalculationStep('editing');
@@ -1089,7 +1130,22 @@ function openBuildEditor(){
   };
   $('#build-editor').hidden=false;
   $('#editor-draft-scroll').scrollTop=0;
-  if(draft&&eligible)void checkEditorDraft({keepPreviousTotal:true});
+  if(upgrade&&eligible){
+    const edit=assemblyEditor;
+    const slot=edit.parts.findIndex(p=>p.skuOver===upgrade.from);
+    if(slot>=0){
+      edit.history.push({slot,part:edit.parts[slot],requireReadyDate:edit.requireReadyDate});
+      edit.parts[slot]={skuOver:upgrade.skuOver,category:upgrade.category,name:upgrade.name,
+        price:upgrade.price,quantity:upgrade.quantity};
+      edit.keepReadyDate=edit.requireReadyDate=true;
+      void checkEditorDraft({upgrade});
+    }else{
+      edit.status='В черновике эта деталь уже изменена. Проверьте выбранную модель.';
+      if(draft)void checkEditorDraft({keepPreviousTotal:true});
+      else renderEditorDraft();
+    }
+  }
+  else if(draft&&eligible)void checkEditorDraft({keepPreviousTotal:true});
   else{
     renderEditorDraft();
     void loadEditorQuantities(assemblyEditor);
@@ -1462,7 +1518,7 @@ async function undoEditorReplacement(){
   await checkEditorDraft();
 }
 
-async function checkEditorDraft({keepPreviousTotal=false}={}){
+async function checkEditorDraft({keepPreviousTotal=false,upgrade=null}={}){
   const edit=assemblyEditor;
   if(!canEditDraft(edit))return;
   const previousCheck=edit.draftCheck;
@@ -1495,6 +1551,13 @@ async function checkEditorDraft({keepPreviousTotal=false}={}){
       edit.approved=result;
       edit.hints=Array.isArray(result.warnings)?result.warnings:[];
       edit.status=editorApprovedStatus(edit.hints);
+      if(upgrade){
+        if(result.total>edit.source.budget||!Number.isFinite(result.total)){
+          edit.approved=null;
+          edit.status='Цена изменилась. Замена не укладывается в бюджет. Отмените её или выберите другую деталь.';
+        }else edit.status=result.total===upgrade.total?'Деталь заменена. Проверьте состав перед оформлением.':
+          'С учётом текущих цен и изменений итог составляет '+money(result.total)+'.';
+      }
     }else if(status===422){
       edit.status='Сборку пока нельзя оформить.';
       edit.hints=result.hints?.length?result.hints:['Выберите другие комплектующие и повторите проверку.'];
@@ -2089,7 +2152,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
       Number.isFinite(fpsEstimate.averageFps)
       ? `<p class="note"><a href="${escapeHTML(fpsEstimate.url)}" target="_blank" rel="noopener noreferrer">Оценка pc-builds.com</a> для ${escapeHTML(fpsEstimate.game)} при ${fpsEstimate.resolution==='4K'?'4K':'QHD'} и средних настройках: около ${escapeHTML(fpsEstimate.averageFps)} FPS. Это расчёт сайта для модели CPU и GPU, не измерение предложенной сборки; он не влияет на подбор.${fpsEstimate.resolution==='4K'&&fpsEstimate.averageFps<60?' До 60 FPS на этих настройках оценка не дотягивает.':''}</p>`:'';
     const budgetDetails=(build.budgetComparisons||[]).map(c=>`<details><summary>${money(c.total)} · ${c.total>=build.total?'доплата':'экономия'} ${money(Math.abs(c.total-build.total))}</summary><p>${escapeHTML(c.reason)}</p><ul>${orderedQuoteParts(c.parts).map(p=>`<li>${escapeHTML(p.name)}${p.quantity>1?' × '+p.quantity:''}</li>`).join('')}</ul></details>`).join('');
-    return `<div class="proposal"><div class="pdf-share-heading"><h3>Подбор системного блока · ${money(build.total)}</h3>${shareIcon('Поделиться PDF расчёта')}</div><small class="pdf-share-status" role="status"></small>${offers.length>1?'<div class="offer-switch" role="group" aria-label="Варианты сборки">'+offers.map((o,i)=>`<button type="button" data-offer="${i}" aria-pressed="${i===active}">${offerSwitchLabel(o,i,offers[0])}</button>`).join('')+'</div>':''}<p class="note">Город сборки: ${escapeHTML(city)} · Ваш бюджет: ${money(build.budget)}</p>${shipping}${deliveryDateMarkup(build.readyDate,delivery?'Ориентир готовности к отправке':undefined)}${build.overBudget?`<p class="budget-alert">Итог выше лимита подбора на ${money(build.budgetDeficit??(build.total-(build.effectiveBudget??build.budget)))}.</p>`:''}${(build.preferenceNotes||[]).map(note=>`<p class="budget-alert">${escapeHTML(note)}</p>`).join("")}${advantages}${caseChoicesMarkup(originals[visible[active].index],build)}${rows}${usbWarnings}<div class="part"><span>Сборка компьютера</span><strong>Бесплатно</strong></div><div class="total"><span>Итого</span><span>${money(build.total)}</span></div>${build.budgetPayment==='full'?`<p class="note">Итог при полной оплате${clubSavings}</p>`:bonusTotal!==null?`<p class="note">Клубная цена (при оплате сразу): <strong>${money(bonusTotal)}</strong>${clubSavings}</p>`:''}<p class="note">${timing}</p>${deliveryTerms}${fpsEstimateNote}<p class="note">${clubPricing?.promotion?'Цена действует до '+new Date(build.expiresAt).toLocaleString('ru-RU',{timeZone:'Asia/Almaty',dateStyle:'short',timeStyle:'short'})+' по времени Астаны.':'Цена действительна один день с момента этого предложения.'}</p>${noiseNote}${budgetDetails?'<h4>Что даёт доплата в пределах бюджета</h4>'+budgetDetails:''}</div>`;};
+    return `<div class="proposal"><div class="pdf-share-heading"><h3>Подбор системного блока · ${money(build.total)}</h3>${shareIcon('Поделиться PDF расчёта')}</div><small class="pdf-share-status" role="status"></small>${offers.length>1?'<div class="offer-switch" role="group" aria-label="Варианты сборки">'+offers.map((o,i)=>`<button type="button" data-offer="${i}" aria-pressed="${i===active}">${offerSwitchLabel(o,i,offers[0])}</button>`).join('')+'</div>':''}<p class="note">Город сборки: ${escapeHTML(city)} · Ваш бюджет: ${money(build.budget)}</p>${shipping}${deliveryDateMarkup(build.readyDate,delivery?'Ориентир готовности к отправке':undefined)}${build.overBudget?`<p class="budget-alert">Итог выше лимита подбора на ${money(build.budgetDeficit??(build.total-(build.effectiveBudget??build.budget)))}.</p>`:''}${(build.preferenceNotes||[]).map(note=>`<p class="budget-alert">${escapeHTML(note)}</p>`).join("")}${advantages}${upgradeMarkup(build,originals[visible[active].index])}${caseChoicesMarkup(originals[visible[active].index],build)}${rows}${usbWarnings}<div class="part"><span>Сборка компьютера</span><strong>Бесплатно</strong></div><div class="total"><span>Итого</span><span>${money(build.total)}</span></div>${build.budgetPayment==='full'?`<p class="note">Итог при полной оплате${clubSavings}</p>`:bonusTotal!==null?`<p class="note">Клубная цена (при оплате сразу): <strong>${money(bonusTotal)}</strong>${clubSavings}</p>`:''}<p class="note">${timing}</p>${deliveryTerms}${fpsEstimateNote}<p class="note">${clubPricing?.promotion?'Цена действует до '+new Date(build.expiresAt).toLocaleString('ru-RU',{timeZone:'Asia/Almaty',dateStyle:'short',timeStyle:'short'})+' по времени Астаны.':'Цена действительна один день с момента этого предложения.'}</p>${noiseNote}${budgetDetails?'<h4>Что даёт доплата в пределах бюджета</h4>'+budgetDetails:''}</div>`;};
     let build=offers[active];state.currentBuild=build;
     state.variantIndex=visible[active].index;state.variantQuoteDate=result.build.createdAt;
     const proposalMessage=bot(renderOffer(build));
@@ -2098,6 +2161,13 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
       const share=event.target.closest?.('.pdf-share');
       if(share&&quoteActions===proposalMessage&&state.step==='proposal'&&state.currentBuild===build&&!busy){
         void shareCalculation(share,proposalMessage.querySelector('.pdf-share-status'));return;
+      }
+      const upgradeButton=event.target.closest?.('button[data-upgrade]');
+      if(upgradeButton&&quoteActions===proposalMessage&&state.step==='proposal'&&state.currentBuild===build&&!busy){
+        const suggestion=upgradeFor(build,originals[visible[active].index]);
+        if(suggestion&&!suggestion.caseSku)openBuildEditor(suggestion);
+        else upgradeButton.textContent='Обновите расчёт';
+        return;
       }
       const button=event.target.closest?.('button[data-case-sku]')||event.target.closest?.('button[data-offer]');
       if(!button||button.disabled||busy||quoteActions!==proposalMessage||state.step!=='proposal'||state.currentBuild!==build)return;
