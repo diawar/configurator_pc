@@ -124,7 +124,8 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     ...(body.rankBy?.length?{rankBy:body.rankBy}:{}),
     ...(assessWishes?{customerWishes:body.conversation.filter(t=>t.role==='user').map(t=>t.text).join('\n').slice(-1600)}:{}),
     tasks:body.tasks||'',graphicsPreference:body.graphicsPreference||null,partPreferences:preferences,
-    ...(body.buildEngine==='local'?{buildEngine:'local',budgetPayment:body.budgetPayment,minimizeOfficeCaseCost:true}:{}),
+    ...(body.buildEngine==='local'?{buildEngine:'local',minimizeOfficeCaseCost:true}:{}),
+    ...(body.budgetPayment?{budgetPayment:body.budgetPayment}:{}),
     assemblyCapabilities:{biosUpdate:process.env.BUILDER_BIOS_UPDATE_AVAILABLE!=='false'}};
   if(!body.proposalParts&&!preview&&!localCpuReplacement){request.variantCount=3;request.coolingReserve=true;}
   if(body.repairWishes)request.customerWishes+='\nОбязательные условия, нарушенные в первом подборе: '+body.repairWishes
@@ -651,6 +652,16 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
 }
 async function calculateAiBuildResponse(body,options={}){
+  if(body?.budgetPayment!==undefined){
+    const initialData=options.initialData??await options.loadData();
+    if(!['full','installment'].includes(body.budgetPayment)||initialData.getPaymentPricing?.()!=='p1')
+      return {status:400,payload:{error:'invalid_build_request'}};
+    const scope=data=>({...data,getBuildCandidates(city,branch,offerOptions){
+      return data.getBuildCandidates(city,branch,{...offerOptions,budgetPayment:body.budgetPayment});
+    }});
+    options={...options,initialData:scope(initialData),
+      ...(options.loadData?{loadData:async(...args)=>scope(await options.loadData(...args))}:{})};
+  }
   if(!body||(!body.conversation?.length&&body.queuePolicy!=='ai_required')||body.proposalParts||body.changeRequest||body.deliveryDeadline||
     body.buildEngine==='local'||body.catalogOnly||options.manualEdit||options.restoreOffers?.length||
     options.checkoutOnly||options.confirmedOnly)return calculateAttempt(body,options);

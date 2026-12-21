@@ -1856,7 +1856,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
         ...(!previewReplacement&&!deliveryDeadline?calculationReference():{}),
         graphicsPreference:state.graphicsPreference||null,partPreferences:state.partPreferences||null,
         buildEngine:noAiMode?'local':'ai',
-        ...(noAiMode&&state.budgetPayment?{budgetPayment:state.budgetPayment}:{}),
+        ...(state.budgetPayment?{budgetPayment:state.budgetPayment}:{}),
         ...(noAiMode&&state.catalogFallbackToken?{catalogFallbackToken:state.catalogFallbackToken}:{}),
         ...(isIntercityDelivery(state)?{intercityDelivery:true}:{}),...(state.deliveryCity?{deliveryCity:state.deliveryCity}:{}),
         ...(state.catalogOnly?{catalogOnly:true}:{}),
@@ -2134,7 +2134,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
     const rows=orderedQuoteParts(build.parts).map(part=>{
       const name=productNameMarkup(part);
       const quantity=part.quantity>1?`${part.quantity} шт. × `:'';
-      const paymentPrice=build.budgetPayment==='full'?`В рассрочку: ${money(part.loanPrice)}<br>`:
+      const paymentPrice=build.budgetPayment==='full'? (part.loanPrice>0?`В рассрочку: ${money(part.loanPrice)}<br>`:''):
         hasBonusPrice(part)?`Клубная цена: ${money(part.bonusPrice)}<br>`:'';
       const stock=(part.inCity??part.transferBusinessDays===0)?`Есть в наличии в ${escapeHTML(city)}`:
         `Перемещение до ${escapeHTML(city)} — ${part.transferBusinessDays} раб. дн.`;
@@ -2387,7 +2387,7 @@ function collectIntake(text){
 function continueIntake(preface=''){
   if(isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
   const question=nextBuildQuestion(state);
-  if(noAiMode&&!demoMode&&organizationId===1&&state.budget&&!state.budgetPayment&&(question==='cpu'||question==='build')){
+  if((noAiMode||customerBuildQueue)&&!demoMode&&organizationId===1&&state.budget&&!state.budgetPayment&&(question==='cpu'||question==='build')){
     state.step='budget-payment';
     const prices={'Полная оплата':'full','В рассрочку':'installment'};
     choices('По каким ценам подобрать сборку в рамках бюджета?',Object.keys(prices),label=>{
@@ -2517,7 +2517,7 @@ function askPayment(fromCalculation=false) {
   const full=paymentPricedBuild(state.currentBuild,'Полная оплата');
   const installment=paymentPricedBuild(state.currentBuild,'В рассрочку');
   if(!demoMode&&(state.currentBuild.paymentPricing==='p1'||state.currentBuild.parts?.some(part=>part.bonusPrice>0))){
-    bot(full?promotionMarkup(clubQuotePricing(full)?.promotion)+`<p>Полная оплата — <strong>${money(full.total)}</strong>. В рассрочку — <strong>${money(installment?.total)}</strong>.</p>`:
+    if(full||installment)bot(full?promotionMarkup(clubQuotePricing(full)?.promotion)+`<p>Полная оплата — <strong>${money(full.total)}</strong>. ${installment?`В рассрочку — <strong>${money(installment.total)}</strong>.`:'Для этой сборки цена в рассрочку по выбранному городу недоступна.'}</p>`:
       '<p>Для части деталей нет клубной цены. Для этой сборки доступна рассрочка.</p>');
   }
   const methods=[...(full?['Полная оплата']:[]),...(installment?['В рассрочку']:[])];
@@ -2562,7 +2562,7 @@ async function selectPickup(code) {
     const response=await fetch(apiUrl('api/pc-build'),{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({sessionId:state.sessionId,city:state.city,purpose:state.purpose,budget:state.budget,cpu:state.cpu,
         tasks:state.tasks||'',graphicsPreference:state.graphicsPreference||null,pickupBranch:code,...calculationReference(),
-        buildEngine:noAiMode?'local':'ai',...(noAiMode&&original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
+        buildEngine:noAiMode?'local':'ai',...(original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
         proposalParts:original.parts.map(({skuOver,quantity})=>({skuOver,quantity})),
         partPreferences:{...state.partPreferences,skus:{...state.partPreferences?.skus,...skus}}})});
     const result=await response.json();
@@ -2625,7 +2625,7 @@ async function confirmCurrentBuild(){
       body:JSON.stringify({sessionId:state.sessionId,city:state.city,purpose:state.purpose,budget:acceptedBudget,cpu:state.cpu,
         tasks:state.tasks||'',graphicsPreference:state.graphicsPreference||null,...calculationReference(),
         ...(intercity?{intercityDelivery:true,pickupBranch:original.pickupBranch?.code}:{}),
-        buildEngine:noAiMode?'local':'ai',...(noAiMode&&original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
+        buildEngine:noAiMode?'local':'ai',...(original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
         proposalParts:original.parts.map(({skuOver,quantity})=>({skuOver,quantity})),
         partPreferences:acceptedPreferences})});
     const result=await response.json();

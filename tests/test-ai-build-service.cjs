@@ -231,6 +231,31 @@ test('confirmation revalidates exact quantities without another paid planning ca
  f.rows[0].offer.price=700000;
  assert.equal((await run(f.parts)).status,422);
 });
+
+test('exact AI checkout preserves full payment when one city installment price is missing',async()=>{
+ const f=fixture();
+ const unavailable=f.rows[0];
+ const data={...f.data,getPaymentPricing:()=> 'p1',
+   getBuildCandidates:(_city,_branch,{budgetPayment}={})=>f.rows.flatMap(row=>{
+     if(row===unavailable&&budgetPayment!=='full')return [];
+     const bonusPrice=row.offer.price-500;
+     return [{...row,offer:{...row.offer,bonusPrice,
+       price:budgetPayment==='full'?bonusPrice:row.offer.price,
+       ...(row!==unavailable?{loanPrice:row.offer.price}:{})}}];
+   })};
+ const verify=budgetPayment=>calculateAiBuildResponse({...f.body,proposalParts:f.parts,budgetPayment},
+   {organizationId:1,initialData:data,confirmedOnly:true,providerFactory:()=>{throw Error('must not call AI');}});
+ const full=await verify('full');
+ assert.equal(full.status,200,JSON.stringify(full.payload));
+ const {build}=full.payload;
+ assert.equal(build.budgetPayment,'full');
+ assert.equal(build.parts.find(part=>part.skuOver===unavailable.skuOver).loanPrice,undefined);
+ const {paymentPricedBuild}=require('../app/quote-part-order.js');
+ assert.equal(paymentPricedBuild(build,'Полная оплата').total,build.total);
+ assert.equal(paymentPricedBuild(build,'В рассрочку'),null);
+ assert.equal((await verify('installment')).status,422);
+});
+
 test('prices changing during planning cannot produce an outdated quote',async()=>{
  const f=fixture();let reads=0;
  const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>{

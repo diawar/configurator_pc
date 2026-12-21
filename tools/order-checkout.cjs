@@ -16,7 +16,7 @@ function checkoutRequest(original,saved,deliveryCity){
  const p=saved.profile;
  return {city:original.city,purpose:original.purpose,tasks:original.tasks,cpu:p.cpu||'На усмотрение специалиста',budget:Math.max(p.budget||0,Math.ceil(original.total)),
   ...(isIntercityDelivery(original)?{intercityDelivery:true,...(deliveryCity?{deliveryCity}:{})}:{}),
-  ...(saved.localCheckout&&original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
+  ...(original.budgetPayment?{budgetPayment:original.budgetPayment}:{}),
   graphicsPreference:p.graphicsPreference||null,pickupBranch:original.pickupBranch.code,
   proposalParts:original.parts.map(({skuOver,quantity})=>({skuOver,quantity})),
   partPreferences:{coolerType:null,skus:{},...saved.partPreferences,

@@ -10,6 +10,7 @@ from .db import get_db
 from .models import AuditLog, CatalogSource, ImportLog, P1SyncSetting, Product, ProductSourceLink, SupplierOffer
 from .catalog_import import SOURCE_CODE, SOURCE_ENDPOINT
 from .p1_sync import over_organization_id, utcnow
+from .p1_prices import p1_city_loan_prices
 
 
 class RefreshSchedule(BaseModel):
@@ -124,7 +125,11 @@ def source_router(admin_dependency, csrf_dependency):
             "source_id": source_id, "organization_id": source.organization_id,
             "sku": sku, "before_import": before_import, "limit": limit + 1,
         }).mappings().all()
-        return {"items": [dict(row) for row in rows[:limit]],
+        return {"items": [{"import_id": row["import_id"], "recorded_at": row["recorded_at"], "prices": {
+                    "city_loan_prices": p1_city_loan_prices(row["prices"]),
+                    "priceBonus": row["prices"].get("priceBonus"),
+                    "priceSpecial": row["prices"].get("priceSpecial"),
+                }} for row in rows[:limit]],
                 "next_before_import": rows[limit - 1]["import_id"] if len(rows) > limit else None}
 
     @router.get("/{source_id}/products")
@@ -153,6 +158,8 @@ def source_router(admin_dependency, csrf_dependency):
         if archived != "all":
             conditions.append(SupplierOffer.is_archived.is_(True) if archived == "archived" else SupplierOffer.is_archived.is_not(True))
         total = db.scalar(select(func.count()).select_from(SupplierOffer).where(*conditions))
+        if source.code == SOURCE_CODE:
+            sort = "name"
         effective_price = func.nullif(SupplierOffer.price, 0)
         order = {"name": name.asc(), "price_asc": effective_price.asc().nulls_last(),
                  "price_desc": effective_price.desc().nulls_last()}[sort]
@@ -166,7 +173,9 @@ def source_router(admin_dependency, csrf_dependency):
         return {"total": total, "categories": categories, "items": [
             {"id": offer.id, "sku": offer.sku, "name": offer.raw_data.get("name"),
              "article": offer.raw_data.get("article"), "manufacturer": offer.raw_data.get("manufacturer"),
-             "category": offer.raw_data.get("category"), "price": offer.raw_data.get("priceLoan"),
+             "category": offer.raw_data.get("category"),
+             **({"city_loan_prices": p1_city_loan_prices(offer.raw_data)} if source.code == SOURCE_CODE
+                else {"price": offer.price}),
              "price_bonus": offer.raw_data.get("priceBonus"), "price_special": offer.raw_data.get("priceSpecial"),
              "archived": offer.is_archived, "warehouses": offer.raw_data.get("dealersData") or [],
              "is_current": offer.is_current,

@@ -186,7 +186,7 @@ async function buildEditor(action,body,{organizationId,chatService,loadData,sign
   const profile=saved.profile;
   const baseBranch=source.pickupBranch?.code||source.urgency?.branchCode||source.deliveryPriority?.branchCode||
     source.caseAppearance?.branchCode||source.pickupOptions?.[0]?.code;
-  const budgetPayment=saved.localCheckout&&source.budgetPayment==='full'?'full':undefined;
+  const budgetPayment=source.budgetPayment==='full'?'full':undefined;
   const catalog=budgetPayment?{...baseData,getBuildCandidates(city,branch,options){
     return baseData.getBuildCandidates(city,branch,{...options,budgetPayment});
   }}:baseData;

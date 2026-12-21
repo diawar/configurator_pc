@@ -35,18 +35,18 @@ def operations(routes):
 def test_selects_city_bonus_and_multiplies_saved_quantity():
     stock = [
         ("cpu", offer(["ALP (1)"], price=46000, price_bonus=41000, city_prices=[{"city": "Павлодар", "bonusPrice": 42000, "price": 45000}])),
-        ("fans", offer(["PAV (3)"], price=3000, price_bonus=2500.25)),
+        ("fans", offer(["PAV (3)"], price=3000, price_bonus=2500.25, city_prices=[{"city": "Павлодар", "price": 3001.5}])),
     ]
     result = catalogue_price(Counter(cpu=1, fans=2), stock, operations([
         {"from_branch": "A", "to_branch": "P", "workdays": 3},
     ]), "Павлодар", p1=True)
-    assert result == {"available": True, "club_price": "47000.50", "loan_price": "52000.00"}
+    assert result == {"available": True, "club_price": "47000.50", "loan_price": "51010.00"}
 
 
 def test_club_promotion_is_per_unit_and_does_not_change_loan():
     settings = operations([]).model_dump()
     settings["promotion"] = dict(name="Зима", enabled=True, start="2020-01-01", end="2099-01-01", percent=7)
-    result = catalogue_price(Counter(ram=2), [("ram", offer(["PAV (3)"], price=118000, price_bonus=114760))],
+    result = catalogue_price(Counter(ram=2), [("ram", offer(["PAV (3)"], price=117000, price_bonus=114760, city_prices=[{"city": "Павлодар", "price": 117998}]))],
                              Operations.model_validate(settings), "Павлодар", p1=True)
     assert result == {"available": True, "club_price": "213454", "loan_price": "236000.00"}
 
@@ -58,6 +58,18 @@ def test_ignores_stock_that_has_no_route_or_not_enough_units():
     ]
     assert catalogue_price(Counter(cpu=1, fans=2), stock, operations([]), "Павлодар", p1=True) == {
         "available": False, "club_price": None, "loan_price": None,
+    }
+
+
+def test_missing_city_price_disables_installments_even_with_general_price():
+    stock = [
+        ("cpu", offer(["PAV (2)"], price=42300, price_bonus=40000,
+                      city_prices=[{"city": "Павлодар", "price": 45000}])),
+        ("gpu", offer(["PAV (2)"], price=399560, price_bonus=484985,
+                      city_prices=[{"city": "Алматы", "price": 510000}])),
+    ]
+    assert catalogue_price(Counter(cpu=1, gpu=1), stock, operations([]), "Павлодар", p1=True) == {
+        "available": True, "club_price": "524985.00", "loan_price": None,
     }
 
 
@@ -75,7 +87,7 @@ def test_publish_requires_csrf_and_current_loan_price(monkeypatch):
     org = SimpleNamespace(id=1, operations=operations([]).model_dump(mode="json"))
     db = SimpleNamespace(get=lambda model, _: org if model is Organization else None,
                          scalar=lambda _: "build_ready",
-                         execute=lambda _: [("p1:1", offer(["PAV (2)"], price=42000, price_bonus=39000))])
+                         execute=lambda _: [("p1:1", offer(["PAV (2)"], price=41300, price_bonus=39000, city_prices=[{"city": "Павлодар", "price": 41999}]))])
     row = SimpleNamespace(id=8, status="build_ready", snapshot={
         "city": "Павлодар", "parts": [{"name": "Процессор", "skuOver": "1", "quantity": 1}],
     })

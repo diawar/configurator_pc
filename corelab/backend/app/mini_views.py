@@ -23,6 +23,7 @@ from .models import (Attribute, AuditLog, CatalogSource, Category, CategoryAttri
 from .property_service import GLOBAL_FIELD_CODES
 from .connector_inventory import CONNECTOR_CODES, normalize_connector_inventory
 from .builder_snapshot import builder_snapshot
+from .p1_prices import p1_city_prices, p1_city_loan_prices
 
 
 class Input(BaseModel):
@@ -101,6 +102,7 @@ class OfferView(BaseModel):
     price: str | None
     currency: str
     warehouses: list[str]
+    city_loan_prices: dict[str, int] = Field(default_factory=dict)
     snapshot_at: datetime
 
 
@@ -157,39 +159,6 @@ def eligible(organization_id):
 
 
 # P1 uses city names in regular city prices and KATO codes in fixed city prices.
-P1_CITY_CODES = {"710000000": "Астана", "750000000": "Алматы", "551010000": "Павлодар"}
-
-
-def p1_city_prices(raw):
-    prices = {}
-    regional = raw.get("overCityPrices")
-    if isinstance(regional, list):
-        for row in regional:
-            if not isinstance(row, dict) or not isinstance(row.get("city"), str):
-                continue
-            city = row["city"].strip()
-            if not city:
-                continue
-            price = row.get("price")
-            bonus = row.get("bonusPrice", row.get("priceBonus"))
-            amounts = {}
-            if type(price) in (int, float) and 0 < price <= 2**53 - 1 and price == int(price):
-                amounts["price"] = int(price)
-            if type(bonus) in (int, float) and 0 < bonus <= (2**53 - 1) / 100:
-                amounts["priceBonus"] = bonus
-            if amounts:
-                prices[city] = amounts
-
-    # The aggregate contains currently applicable fixed prices by city.
-    fixed = raw.get("cityPrices")
-    if isinstance(fixed, dict):
-        for code, price in fixed.items():
-            city = P1_CITY_CODES.get(code)
-            if city and type(price) in (int, float) and 0 < price <= 2**53 - 1 and price == int(price):
-                prices.setdefault(city, {})["price"] = int(price)
-    return prices
-
-
 def builder_offers(statement, organization_id):
     return statement.select_from(Product).join(
         ProductSourceLink, ProductSourceLink.product_id == Product.id).join(
@@ -199,7 +168,8 @@ def builder_offers(statement, organization_id):
         *([Product.sku.startswith("p1:"), CatalogSource.code == "p1"] if organization_id == 1 else []),
         SupplierOffer.organization_id == organization_id,
         SupplierOffer.is_current.is_(True), SupplierOffer.is_archived.is_not(True),
-        SupplierOffer.price > 0, SupplierOffer.currency == "KZT",
+        *([SupplierOffer.price > 0] if organization_id != 1 else []),
+        SupplierOffer.currency == "KZT",
         CatalogSource.organization_id == organization_id)
 
 
@@ -213,7 +183,9 @@ def builder_stock_summary(db, organization_id):
     for sku, name, price, dealers in db.execute(statement):
         if organization_id == 1 and not sku.removeprefix("p1:").isdigit():
             continue
-        if name is None or not isinstance(dealers, list) or not (0 < price <= 9007199254740991) or price != int(price):
+        if name is None or not isinstance(dealers, list):
+            continue
+        if organization_id != 1 and (not (price is not None and 0 < price <= 9007199254740991) or price != int(price)):
             continue
         stock.setdefault(name, set()).update(line for line in dealers if isinstance(line, str))
     return {name: sorted(dealers) for name, dealers in stock.items()}
@@ -239,18 +211,19 @@ def product_views(db, products, org_id):
     offers = {pid: [] for pid in ids}
     prices = {pid: [] for pid in ids}
     currencies = {p.id: p.currency for p in products}
-    for pid, offer in db.execute(select(ProductSourceLink.product_id, SupplierOffer).join(
+    for pid, offer, source_code in db.execute(select(ProductSourceLink.product_id, SupplierOffer, CatalogSource.code).join(
             SupplierOffer, SupplierOffer.id == ProductSourceLink.offer_id).join(CatalogSource, CatalogSource.id == SupplierOffer.source_id).where(
             ProductSourceLink.product_id.in_(ids), ProductSourceLink.organization_id == org_id,
             SupplierOffer.organization_id == org_id, CatalogSource.organization_id == org_id,
             SupplierOffer.is_current.is_(True)).order_by(SupplierOffer.id)):
-        price = offer.price if offer.price is not None and offer.price > 0 else None
+        is_p1 = source_code == "p1"
+        price = offer.price if not is_p1 and offer.price is not None and offer.price > 0 else None
         if price is not None and offer.currency == currencies[pid]:
             prices[pid].append(price)
         raw_warehouses = offer.raw_data.get("dealersData")
         offers[pid].append(OfferView(id=offer.id, source_id=offer.source_id, price=str(price) if price else None,
             currency=offer.currency, warehouses=[s for s in raw_warehouses if isinstance(s, str)] if isinstance(raw_warehouses, list) else [],
-            snapshot_at=offer.imported_at))
+            snapshot_at=offer.imported_at, city_loan_prices=p1_city_loan_prices(offer.raw_data) if is_p1 else {}))
     result = []
     for p in products:
         category = next(c for c in p.categories if c.organization_id == org_id and c.selection_category)
@@ -313,7 +286,7 @@ def builder_product_feed(db, organization_id, organization, sku_over):
         product_ids[product.id] = sku
         city_prices = p1_city_prices(offer.raw_data) if organization_id == 1 else {}
         item["offers"].append({
-            "price": str(offer.price),
+            **({"price": str(offer.price)} if organization_id != 1 else {}),
             "dealersData": offer.raw_data.get("dealersData"),
             **({"priceBonus": str(offer.price_bonus)} if offer.price_bonus and offer.price_bonus > 0 else {}),
             **({"cityPrices": city_prices} if city_prices else {}),

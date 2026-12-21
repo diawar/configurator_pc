@@ -9,6 +9,7 @@ import uuid
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
+from .p1_prices import p1_city_loan_prices
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 from typing import Any, Literal
@@ -473,8 +474,9 @@ def catalog_router(admin_dependency, csrf_dependency, *, read_dependency=None):
             ProductSourceLink.product_id.label("product_id"),
             func.count(SupplierOffer.id).filter(SupplierOffer.is_current.is_(True)).label("offer_count"),
             func.min(func.nullif(SupplierOffer.price, 0))
-                .filter(SupplierOffer.is_current.is_(True)).label("current_price"),
+                .filter(SupplierOffer.is_current.is_(True), CatalogSource.code != "p1").label("current_price"),
         ).join(SupplierOffer, SupplierOffer.id == ProductSourceLink.offer_id)
+         .join(CatalogSource, CatalogSource.id == SupplierOffer.source_id)
          .group_by(ProductSourceLink.product_id).subquery())
         completeness_sort = sort in ("required_asc", "required_desc", "pc_required_asc", "pc_required_desc")
         order = {
@@ -643,7 +645,7 @@ def catalog_router(admin_dependency, csrf_dependency, *, read_dependency=None):
         product = db.get(Product, product_id)
         if product is None or product.source_id != _source_id(db):
             raise HTTPException(404, "Product not found")
-        offers = db.execute(select(SupplierOffer, CatalogSource.name)
+        offers = db.execute(select(SupplierOffer, CatalogSource.name, CatalogSource.code)
                             .join(ProductSourceLink, ProductSourceLink.offer_id == SupplierOffer.id)
                             .join(CatalogSource, CatalogSource.id == SupplierOffer.source_id)
                             .where(ProductSourceLink.product_id == product_id)
@@ -659,10 +661,11 @@ def catalog_router(admin_dependency, csrf_dependency, *, read_dependency=None):
                 "available_attributes": _available_attributes(db, product),
                 "validation_reasons": reasons,
                 "offers": [{"source": APP_NAME if source_name == "pc_configurator" else source_name, "sku": offer.sku,
-                            "price": str(offer.price) if offer.price is not None else None,
+                            "price": str(offer.price) if source_code != "p1" and offer.price is not None else None,
+                            **({"city_loan_prices": p1_city_loan_prices(offer.raw_data)} if source_code == "p1" else {}),
                             **({"price_bonus": str(offer.price_bonus)} if offer.price_bonus and offer.price_bonus > 0 else {}),
                             "currency": offer.currency, "is_current": offer.is_current}
-                           for offer, source_name in offers]}
+                           for offer, source_name, source_code in offers]}
 
     @editor.patch("/{product_id}/attributes/{code}", dependencies=[Depends(csrf_dependency)])
     def save_product_attribute(product_id: int, code: str, body: ProductAttributeInput, background_tasks: BackgroundTasks,

@@ -171,18 +171,18 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
 }
 function calculateLocalBuildResponse(body,localData,onProgress,organizationId,loadData=async()=>localData,referenceBuild=null,checkoutOnly=false,confirmedOnly=false){
   const local=body?.buildEngine==='local';
-  if(local&&body.proposalParts&&referenceBuild?.budgetPayment==='full'&&body.budgetPayment!=='full')
+  if(body?.proposalParts&&referenceBuild?.budgetPayment==='full'&&body.budgetPayment!=='full')
     return {status:409,payload:{error:'quote_changed'}};
   const localCpuReplacement=local&&typeof body.changeRequest==='string'&&
     require('../app/build-intake.js').catalogBuildChange(body.changeRequest)?.fasterCpu===true;
-  if(local&&body.budgetPayment!==undefined&&(!['full','installment'].includes(body.budgetPayment)||
+  if(body?.budgetPayment!==undefined&&(!['full','installment'].includes(body.budgetPayment)||
       localData.getPaymentPricing?.()!=='p1'))return {status:400,payload:{error:'invalid_build_request'}};
-  const budgetPayment=local?body.budgetPayment:undefined;
+  const budgetPayment=body?.budgetPayment;
   const prepareData=data=>{
-    if(!local)return data;
+    if(!local&&!budgetPayment)return data;
     const cached=new Map();
     return {...data,getBuildCandidates(city,branch,options){
-      const key=JSON.stringify([city,branch,options?.allOffers===true,options?.quantityOffers===true]);
+      const key=JSON.stringify([city,branch,options?.priceCity,options?.allOffers===true,options?.quantityOffers===true]);
       if(!cached.has(key))cached.set(key,data.getBuildCandidates(city,branch,{...options,budgetPayment}));
       return cached.get(key);
     }};
@@ -204,7 +204,8 @@ function statusFromCatalog(data, organizationId){
   const delivery=intercityDeliveryPolicy(data);
   const builderAvailable=data.status().buildEngineReady&&
     (branches.length?branches:[{city:'Алматы'}]).some(target=>{
-      const categories=new Set(data.getBuildCandidates(target.city,target.code).map(row=>row.category));
+      const pricing=data.getPaymentPricing?.()==='p1'?{budgetPayment:'full'}:undefined;
+      const categories=new Set(data.getBuildCandidates(target.city,target.code,pricing).map(row=>row.category));
       return [
         'Процессоры','Материнские платы','Оперативная память','Блоки питания','Корпуса','Твердотельные диски (SSD)'
       ].every(category=>categories.has(category))&&
@@ -321,7 +322,8 @@ function serviceFor(organizationId){
       const data=await buildDataProvider(organizationId);
       signal?.throwIfAborted();
       const branch=build?.pickupBranch?.code||build?.caseAppearance?.branchCode||data.getBranches(profile.city)[0]?.code;
-      return require('./part-preferences.cjs').searchReplacementCatalog(query,data.getBuildCandidates(profile.city,branch));
+      const options={budgetPayment:build?.budgetPayment,...(organizationId===1&&isIntercityDelivery(build)?{priceCity:'Алматы'}:{})};
+      return require('./part-preferences.cjs').searchReplacementCatalog(query,data.getBuildCandidates(profile.city,branch,options));
     },
     buildProvider:async (profile,options)=>{
       const result=await queuedBuild(profile,organizationId,options);
@@ -730,7 +732,8 @@ const server=http.createServer(async (req,res)=>{
         if(matches&&saved.quotedOffers?.length&&
           (refreshCaseStyle||refreshMemoryTradeoff||refreshCaseMenus||saved.quotedOffers.length>1&&!saved.build.variants?.length||!saved.quotedOffers[0].caseAppearance)){
           const offers=saved.quotedOffers;
-          const output=await queuedBuild({...body,...(saved.build.deliveryCity?{deliveryCity:saved.build.deliveryCity}:{}),buildEngine:'ai',proposalParts:offers[0].parts},organizationId,{
+          const output=await queuedBuild({...body,...(saved.build.budgetPayment?{budgetPayment:saved.build.budgetPayment}:{}),
+            ...(saved.build.deliveryCity?{deliveryCity:saved.build.deliveryCity}:{}),buildEngine:'ai',proposalParts:offers[0].parts},organizationId,{
             signal:controller.signal,traceId,restoreOffers:offers});
           if(output.status===200)chatService.refreshQuotedOffers?.(body.sessionId,offers[0].createdAt,output.payload.build);
           json(output.status,output.payload);

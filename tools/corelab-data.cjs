@@ -51,6 +51,7 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
     products.push({item,component});
   }
   const branchWarehouses = new Map();
+  const p1 = settings?.paymentPricing === 'p1';
   function getBuildCandidates(city, branchCode, {allOffers=false,budgetPayment,priceCity=city,quantityOffers=false}={}){
     const targets = getBranches(city);
     if (!branchCode && targets.length > 1) {
@@ -71,13 +72,12 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
     for(const {item,component} of products){
       let offers=item.offers.flatMap(source=>{
         const cityPrice=source?.cityPrices?.[priceCity];
-        return getOffers({
-          priceLoan: settings?.paymentPricing === 'p1'
-            ? roundedLoanPrice(cityPrice?.price) ?? roundedLoanPrice(source?.price)
-            : Number(cityPrice?.price ?? source?.price),
-          priceBonus:cityPrice?.priceBonus??source?.priceBonus,
-          dealersData:source?.dealersData
-        },destinationWarehouses,city,{organizationPolicy:true});
+        const priceBonus=cityPrice?.priceBonus??source?.priceBonus;
+        const loanPrice=p1?roundedLoanPrice(cityPrice?.price):Number(cityPrice?.price??source?.price);
+        const stockPrice=p1&&budgetPayment==='full'?Math.ceil(Number(priceBonus)):loanPrice;
+        return getOffers({priceLoan:stockPrice,priceBonus,dealersData:source?.dealersData},
+          destinationWarehouses,city,{organizationPolicy:true}).map(offer=>(
+            p1&&loanPrice!==null?{...offer,loanPrice}:offer));
       });
       if(active)for(const offer of offers){
         if(!(offer.bonusPrice>0))continue;
@@ -89,7 +89,7 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
         offer.bonusPrice=discounted;
       }
       if(budgetPayment==='full')offers=offers.flatMap(offer=>offer.bonusPrice>0
-        ? [{...offer,loanPrice:offer.price,price:offer.bonusPrice}] : []);
+        ? [{...offer,...(!p1?{loanPrice:offer.price}:{}),price:offer.bonusPrice}] : []);
       offers.sort((a,b)=>transferPriority(city,a.days)-transferPriority(city,b.days)||Number(b.local)-Number(a.local)||a.days-b.days||a.price-b.price);
       const largerOffers=[];
       if(quantityOffers&&!allOffers&&offers.length){
