@@ -46,6 +46,7 @@ const editHints={
 };
 function describeIssues(findings=[]){
   return [...new Set(findings.map(({code,detail})=>{
+    if(code==='psu_insufficient'&&detail?.startsWith('Нужен блок питания'))return detail;
     if(code==='cooling_wiring'&&detail?.includes('USB 2.0'))return detail;
     return editHints[code]||(!detail||detail==='Несовместимо'||detail==='Недостаточно подтверждённых характеристик'
       ?'Не удалось подтвердить совместимость выбранной пары. Попробуйте заменить одну из деталей.'

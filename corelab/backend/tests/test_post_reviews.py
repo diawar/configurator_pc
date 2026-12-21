@@ -23,6 +23,7 @@ def test_private_review(api, monkeypatch, outcome):
                     "Процессор AMD Ryzen 5 5500", "Видеокарта RTX 5060 8GB", "SSD NVMe 1TB", "Корпус Test"])])
     monkeypatch.setattr("app.post_case.fetch", lambda *_: b'<meta property="og:image" content="/upload/iblock/abc/case.webp">')
     monkeypatch.setattr("app.post_case.cutout", lambda _: Image.new("RGBA", (300, 400), "black"))
+    monkeypatch.setattr(reviews, "power_checked", lambda db, options: options)
     monkeypatch.setattr(posts, "current_calculation", lambda *_: calc)
     monkeypatch.setattr(posts, "publishing_token", lambda _: "test")
     monkeypatch.setattr(reviews, "publishing_token", lambda _: "test")

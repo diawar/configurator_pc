@@ -10,6 +10,7 @@ const {CATEGORY_FACT,socketName,chipsetSocket,driveBayFit,cpuPowerConnectorFit,g
   motherboardCaseFit,caseSupportsRadiator,frontUsbWarnings,isDesktopRamFormFactor,uncheckedRules,
   caseFanHeaderFit,m2MountFit,resolutionRequirements,bonusPriceForQuantity}=require('./pc-builder.cjs');
 const {cpuCoolingPower}=require('./cpu-cooling-power.cjs');
+const psuPolicy=require('./psu-policy.cjs');
 const {coolerThermalFit,coolingReserve}=require('./cooler-thermal-fit.cjs');
 const {loadTest}=require('./cooler-load-evidence.cjs');
 const {coolingConnectionFit}=require('./cooling-connectors.cjs');
@@ -163,7 +164,7 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
       memoryCapacityFit(cpu,board,ram.spec,ram.quantity)!=='yes'||
       ramVendorFit(ram.row,cpuRow.product?.manufacturer)!=='yes')return reject;
     const gpu=selected[C.gpu]?.spec,psu=selected[C.psu]?.spec,box=selected[C.case]?.spec;
-    if(gpu&&psu&&(gpuCableFit(gpu.powerConnectors,psu)!=='yes'||psu.ratedPowerW<gpu.recommendedPsuW))return reject;
+    if(gpu&&psu&&(gpuCableFit(gpu.powerConnectors,psu)!=='yes'||!psuPolicy.eligible(gpu,psu)))return reject;
     if(gpu&&box&&gpu.dimensions?.lengthMm>box.maxGpuLengthMm)return reject;
     if(gpu&&resolutionFloor){
       refreshBenchmarks();
@@ -346,9 +347,12 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
       if(!positive(gpu.dimensions?.lengthMm)||!positive(enclosure.maxGpuLengthMm))unknown('gpu_length_unknown','Длина GPU');
       else if(gpu.dimensions.lengthMm>enclosure.maxGpuLengthMm)issue('gpu_too_long','Длина GPU');
     }
-    const requiredPower=gpu?gpu.recommendedPsuW:positive(power)?Math.max(400,Math.ceil(power/0.75/50)*50):null;
-    if(!positive(requiredPower)||!positive(psu.ratedPowerW))unknown('psu_power_unknown','Мощность БП');
-    else if(psu.ratedPowerW<requiredPower)issue('psu_insufficient','Мощность БП');
+    const rule=positive(power)?psuPolicy.requirements(gpu,power,driveCount,item('hdd')?.quantity||0):null;
+    if(!rule||!positive(psu.ratedPowerW))unknown('psu_power_unknown','Мощность БП');
+    else if(!psuPolicy.meets(psu,rule)){
+      const rating=rule.grade?' с сертификатом 80 PLUS '+['','Standard','Bronze','Gold'][rule.grade]+' или выше':'';
+      issue('psu_insufficient','Нужен блок питания от '+rule.watts+' Вт'+rating+'.');
+    }
     if(!positive(psu.lengthMm)||!positive(enclosure.maxPsuLengthMm))unknown('psu_length_unknown','Длина БП');
     else if(psu.lengthMm>enclosure.maxPsuLengthMm)issue('psu_too_long','Длина БП');
     const formats=Array.isArray(enclosure.psuFormFactors)?enclosure.psuFormFactors:[enclosure.psuFormFactors];

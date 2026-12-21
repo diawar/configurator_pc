@@ -176,9 +176,41 @@ def replacing(post, order_id, owner_id):
 
 
 def recent_rigs(db, now):
-    return set(db.scalars(select(ScheduledPost.draft["rig"].astext).where(
+    rows = db.execute(select(ScheduledPost.state, ScheduledPost.draft).where(
         ScheduledPost.organization_id == 1, ScheduledPost.due_at >= now - 14 * DAY,
-        ScheduledPost.state.in_(["pending", "published", "review", "sending", "rejected"]))))
+        ScheduledPost.state.in_(["pending", "published", "review", "sending", "rejected"])))
+    return {draft.get("composition") if state == "rejected" else draft.get("rig")
+            for state, draft in rows}
+
+
+def repeated(calc, used):
+    return signature(calc) in used or digest(json.dumps(calc["parts"], sort_keys=True)) in used
+
+
+def build_script():
+    script = Path("/performance/post-build.cjs")
+    if not script.exists() and len(Path(__file__).resolve().parents) > 3:
+        script = Path(__file__).resolve().parents[3] / "tools/post-build.cjs"
+    return str(script)
+
+
+def power_checked(db, options):
+    from .mini_views import builder_product_feed
+    if not options:
+        return []
+    skus = {str(p["sku"]) for calc in options for p in calc["parts"]}
+    try:
+        feed = builder_product_feed(db, 1, db.get(Organization, 1), skus)
+        request = {"feed": feed, "checkParts": [calc["parts"] for calc in options]}
+        run = subprocess.run(["node", "--max-old-space-size=512", build_script()],
+                             input=json.dumps(request, ensure_ascii=False).encode(),
+                             capture_output=True, timeout=12, check=True)
+        approved = json.loads(run.stdout)
+        if isinstance(approved, list) and len(approved) == len(options):
+            return [calc for calc, ok in zip(options, approved) if ok is True]
+    except (ValueError, OSError, subprocess.SubprocessError, HTTPException):
+        return []
+    return []
 
 
 def choose(db, plan, weekday, now, links, order_id=None):
@@ -202,7 +234,7 @@ def choose(db, plan, weekday, now, links, order_id=None):
             if exc.status_code in (404, 422):
                 continue
             raise
-        if not calc["available"] or not calc["loan_price"] or (order_id is None and signature(calc) in used):
+        if not calc["available"] or not calc["loan_price"] or (order_id is None and repeated(calc, used)):
             continue
         data = specs(calc)
         if not data["cpu"] or (calc["purpose"] == "gaming" and not data["gpu"]):
@@ -212,7 +244,7 @@ def choose(db, plan, weekday, now, links, order_id=None):
             options.append(calc)
         if len(options) >= 8:
             break
-    return sorted(options, key=lambda c: Decimal(c["loan_price"]), reverse=bool(budget))
+    return sorted(power_checked(db, options), key=lambda c: Decimal(c["loan_price"]), reverse=bool(budget))
 
 
 def generate_post(db, plan, weekday, links):
@@ -225,9 +257,7 @@ def generate_post(db, plan, weekday, links):
     feed["items"] = [item for item in feed["items"] if item["category"] != "Корпуса"
                      or case_url({"parts": [{"sku": item["skuOver"], "name": item["name"],
                                             "category": item["category"]}]}, links)]
-    script = Path("/performance/post-build.cjs")
-    if not script.exists() and len(Path(__file__).resolve().parents) > 3:
-        script = Path(__file__).resolve().parents[3] / "tools/post-build.cjs"
+    script = build_script()
     deadline = time.monotonic() + 80
     reason = "Не удалось подобрать совместимую сборку из доступных товаров."
     for purpose, key in PURPOSES.items():
@@ -256,7 +286,7 @@ def generate_post(db, plan, weekday, links):
             data = specs(calc)
             if not data["cpu"] or (key == "gaming" and not data["gpu"]):
                 break
-            if signature(calc) in used:
+            if repeated(calc, used):
                 reason = "Такая связка уже предлагалась за последние 14 дней."
                 exclude = "Видеокарты" if data["gpu"] else "Процессоры"
             else:

@@ -18,6 +18,7 @@ const {pcBuildsEstimate}=require('./pc-builds-estimates.cjs');
 const {analyzeGames}=require('./game-context.cjs');
 const {coolingConnectionFit}=require('./cooling-connectors.cjs');
 const {cpuCoolingPower}=require('./cpu-cooling-power.cjs');
+const psuPolicy=require('./psu-policy.cjs');
 const {coolerThermalFit,coolingReserve}=require('./cooler-thermal-fit.cjs');
 const {loadTest}=require('./cooler-load-evidence.cjs');
 const {validatePartPreferences,AIR,AIO}=require('./part-preferences.cjs');
@@ -423,6 +424,11 @@ function buildPc(options) {
   // when no complete build with that capacity fits the customer's budget.
   const office = options.purpose === 'Для офиса';
   const recommended = buildPcWithStorage(options, office ? 480 : 1000);
+  if (options.editorialStorageFallback && options.purpose==='Для игр' &&
+      (!recommended.ok || recommended.build.total>options.budget)) {
+    const smaller=buildPcWithStorage(options,480);
+    if(smaller.ok && smaller.build.total<=options.budget)return smaller;
+  }
   if (!office || (recommended.ok && !recommended.build.overBudget)) return recommended;
   return buildPcWithStorage(options, 1);
 }
@@ -538,7 +544,9 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
     const spec=fact(row.component,CATEGORY_FACT[row.category]);
     if(!Number.isFinite(spec?.lengthMm)||!Number.isFinite(spec.ratedPowerW)||!nonEmpty(spec.formFactor))return true;
     const gpuConnectors=gpuRequired?['six','eight','sixteen'].map(kind=>psuConnectorCount(spec,kind)):null;
-    const key=JSON.stringify([spec.formFactor,spec.cpuConnectors,gpuConnectors]);
+    if(gpuRequired&&!psuPolicy.grade(spec))return false;
+    const key=JSON.stringify([spec.formFactor,spec.cpuConnectors,gpuConnectors,
+      gpuRequired?spec.pcieConnectors:null,psuPolicy.grade(spec)]);
     const ratings=psuOptions.get(key)||[];
     const efficiency=powerSupplyEfficiencyScore(spec);
     if(ratings.some(other=>other.row.offer.price<row.offer.price&&other.row.offer.days<=row.offer.days&&
@@ -871,7 +879,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
         const a=other.row,b=row,x=other.spec,y=spec;
         return graphicsScore(a)>=graphicsScore(b)&&a.offer.price<=b.offer.price&&a.offer.days<=b.offer.days&&
           x.memoryGB>=y.memoryGB&&x.dimensions.lengthMm<=y.dimensions.lengthMm&&
-          x.recommendedPsuW<=y.recommendedPsuW&&
+          x.recommendedPsuW<=y.recommendedPsuW&&(x.boardPowerW||x.recommendedPsuW/2)<=(y.boardPowerW||y.recommendedPsuW/2)&&
           JSON.stringify(connectorDemand(x.powerConnectors))===JSON.stringify(connectorDemand(y.powerConnectors))&&
           (a.offer.price<b.offer.price||a.offer.days<b.offer.days||
             a.skuOver.localeCompare(b.skuOver)<0);
@@ -889,7 +897,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
         const enclosure=fact(caseRow.component,CATEGORY_FACT['Корпуса']);
         const fit=graphicsMatches.filter(row=>{
           const spec=fact(row.component,CATEGORY_FACT['Видеокарты']);
-          return spec.recommendedPsuW<=psu?.ratedPowerW&&
+          return psuPolicy.eligible(spec,psu)&&
             spec.dimensions.lengthMm<=enclosure?.maxGpuLengthMm&&gpuPowerFit(spec.powerConnectors,psu)==='yes';
         });
         const selected=fit.filter(row=>!fit.some(other=>other!==row&&
@@ -1169,7 +1177,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
               const cannotBeatUtility=upper=>best&&!best.build.overBudget&&
                 unratedCount>=(best.build.unratedCount||0)&&upper+1e-9<best.utility;
               if(cannotBeatUtility(baseUtility+10))continue;
-              const requiredPsuW = gpu ? gpu.recommendedPsuW : Math.max(400, Math.ceil(cpuPowerW / 0.75 / 50) * 50);
+              const powerRule=psuPolicy.requirements(gpu,cpuPowerW,drive.rows.reduce((n,r)=>n+(r.quantity||1),0),hddRow?1:0);
               const gpuPrice=storagePrice+(gpuRow?.offer.price||0);
               if(!canImproveOnPrice(gpuPrice+minAfterGpu))continue;
               for (const psuRow of psuRows) {
@@ -1182,7 +1190,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
                    !nonEmpty(psu.formFactor)){
                   needs(`Блок питания ${psuRow.skuOver}: не подтверждены мощность, длина или форм-фактор`);continue;
                 }
-                if (!Number.isFinite(psu.ratedPowerW) || !Number.isFinite(psu.lengthMm) || psu.ratedPowerW < requiredPsuW ||
+                if (!psuPolicy.meets(psu,powerRule) || !Number.isFinite(psu.lengthMm) ||
                     !/^(ATX|ATX12V|ATX\s)/i.test(psu.formFactor || '')) continue;
                 if(!cpuPowerFits.has(psuRow))cpuPowerFits.set(psuRow,
                   cpuPowerConnectorFit(board.cpuPowerConnectors,psu.cpuConnectors));

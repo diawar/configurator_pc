@@ -57,7 +57,7 @@ function platformAlternative(catalog,baseline){
  let pools=0;
  for(const gpu of upgrades){
   const g=gpu.specifications;
-  const power=supplies.filter(c=>c.specifications.ratedPowerW>=g.recommendedPsuW&&gpuPowerFit(g.powerConnectors,c.specifications)==='yes').slice(0,3);
+  const power=supplies.filter(c=>require('./psu-policy.cjs').eligible(g,c.specifications)&&gpuPowerFit(g.powerConnectors,c.specifications)==='yes').slice(0,3);
   if(!power.length)continue;
   for(const platform of platforms){
     if(platform.minimum+power[0].price+gpu.price>ceiling)continue;

@@ -207,7 +207,7 @@ function strongerGamingBuild(primary,{data,branch,organizationId,request,signal}
     if(best&&!best.late&&rating<best.rating)break;
     const readyFloor=Math.max(baseDays,row.offer.days);
     const choices=supplies.filter(power=>power.offer.price+row.offer.price<=remaining&&
-      spec(power).ratedPowerW>=spec(row).recommendedPsuW)
+      require('./psu-policy.cjs').eligible(spec(row),spec(power)))
       .sort((a,b)=>Math.max(readyFloor,a.offer.days)-Math.max(readyFloor,b.offer.days)||
         Number(b.skuOver===currentPsu.skuOver)-Number(a.skuOver===currentPsu.skuOver)||a.offer.price-b.offer.price);
     for(const power of choices){

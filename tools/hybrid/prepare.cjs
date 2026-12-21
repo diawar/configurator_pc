@@ -129,7 +129,7 @@ const canWireCooler=(board,cooler)=>coolerConnection(board,cooler).fit==='yes';
 const validateCandidate=proposal=>cat.rejectCandidate?.(proposal)||cat.validate(proposal);
 const eligiblePsus=new Map();
 function suppliesFor(gpu){
- if(!eligiblePsus.has(gpu))eligiblePsus.set(gpu,ps.filter(p=>p.specifications.ratedPowerW>=gpu.specifications.recommendedPsuW &&
+ if(!eligiblePsus.has(gpu))eligiblePsus.set(gpu,ps.filter(p=>require('../psu-policy.cjs').eligible(gpu.specifications,p.specifications) &&
    gpuPowerFit(gpu.specifications.powerConnectors,p.specifications)==='yes'));
  return eligiblePsus.get(gpu);
 }

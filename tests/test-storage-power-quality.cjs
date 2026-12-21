@@ -50,7 +50,7 @@ test('workload-specific endurance and comparable PSU evidence only',()=>{
  assert.deepEqual(qualityFields(psuCategory,psu,{ratedPowerW:1200,efficiencyCertification:'Cybenetics Platinum',cybeneticsNoise230VDba:10},{}),[]);
 });
 
-test('AI review includes a budget-feasible compatible Bronze PSU when the selected rating is unrecorded',()=>{
+test('AI validation rejects unrated discrete builds and accepts a fitting Bronze replacement',()=>{
  const rows=createBuildFixture().getBuildCandidates().filter(r=>r.product.name!=='GeForce RTX 5070');
  const psu=rows.find(row=>row.category===psuCategory);
  delete psu.component.facts.powerSupplySpecifications.value.efficiencyCertification;
@@ -66,11 +66,10 @@ test('AI review includes a budget-feasible compatible Bronze PSU when the select
  const request={budget,cpu:'AMD',purpose:'Для игр'};
  const cat=createAiCatalogSession({localData:{getBuildCandidates:()=>rows},organizationId:1,city:'Алматы',request});
  const base=cat.validate({snapshotId:cat.snapshotId,parts});
- assert.equal(base.ok,true,JSON.stringify(base));
- const report=reviewInvestigation(cat,base,{joint:true});
- const group=report.groups.find(g=>g.kind==='single_part'&&g.category===psuCategory);
- assert.deepEqual(group?.candidates.map(c=>[c.skuOver,c.total-base.total]),[['bronze',2000]]);
- assert.deepEqual(group.candidates[0].parts.filter(p=>p.skuOver!=='bronze'),parts.filter(p=>p.skuOver!==psu.skuOver));
+ assert.equal(base.ok,false);
+ const replace=sku=>cat.validate({snapshotId:cat.snapshotId,parts:parts.map(p=>p.skuOver===psu.skuOver?{...p,skuOver:sku}:p)});
+ assert.equal(replace('bronze').ok,true);
+ assert.equal(replace('bronze-too-long').ok,false);
 });
 
 test('full-build scan reaches a qualified PSU on page two and routes actual same-capacity endurance to audit',()=>{

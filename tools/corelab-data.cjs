@@ -242,4 +242,4 @@ function coolerType(value){
   return 'other';
 }
 
-module.exports={createCorelabData};
+module.exports={createCorelabData,componentFromAttributes};

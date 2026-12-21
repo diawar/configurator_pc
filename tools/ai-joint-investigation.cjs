@@ -3,6 +3,9 @@
 const {normalizeModel}=require('./model-identity.cjs');
 const {gpuEvidence}=require('./performance-evidence.cjs');
 const {gpuPowerFit}=require('./pc-builder.cjs');
+// Partial investigation cards may omit power facts. Defer those to exact validation.
+const powerCandidate=(gpu,psu)=>!Number.isFinite(gpu.recommendedPsuW)||
+  !Number.isFinite(psu.ratedPowerW)||require('./psu-policy.cjs').eligible(gpu,psu);
 const {ssdCapacityFloor}=require('./storage-power-quality.cjs');
 const category={cpu:'Процессоры',gpu:'Видеокарты',ram:'Оперативная память',ssd:'Твердотельные диски (SSD)'};
 function resources(parts,cards){
@@ -182,7 +185,7 @@ function jointInvestigation(catalog,baseline,{maxChecks=1200,standaloneFits=new 
    if(Number.isInteger(ram.moduleCount)&&Number.isInteger(board.memorySlots)&&ram.moduleCount*(combination.find(p=>read(p.skuOver)?.category===category.ram)?.quantity||1)>board.memorySlots)return false;
    const graphics=spec(category.gpu),power=spec('Блоки питания');
    if(graphics.powerConnectors&&Object.keys(power).length&&gpuPowerFit(graphics.powerConnectors,power)!=='yes')return false;
-   if(Number.isFinite(graphics.recommendedPsuW)&&Number.isFinite(power.ratedPowerW)&&power.ratedPowerW<graphics.recommendedPsuW)return false;
+   if(Number.isFinite(graphics.recommendedPsuW)&&Number.isFinite(power.ratedPowerW)&&!powerCandidate(graphics,power))return false;
    if(exhausted())return false;
    const checked=validate(combination);
    if(!checked?.ok||checked.total>ceiling)return false;
@@ -204,7 +207,7 @@ function jointInvestigation(catalog,baseline,{maxChecks=1200,standaloneFits=new 
     for(const q of kind==='ram'?[1,2]:[part.quantity||1]){
      const proposal=replace(parts,part.skuOver,item.skuOver,q);
      if(!covers(prototype,proposal,cache))continue;
-     const s=card.specifications,signature=JSON.stringify({resources:resources(proposal,cache)[kind],timings:s.timings,profiles:s.profiles,interface:s.interface,formFactor:s.formFactor,socket:s.socket,dimensions:s.dimensions,lengthMm:s.lengthMm,powerConnectors:s.powerConnectors,recommendedPsuW:s.recommendedPsuW});
+     const s=card.specifications,signature=JSON.stringify({resources:resources(proposal,cache)[kind],timings:s.timings,profiles:s.profiles,interface:s.interface,formFactor:s.formFactor,socket:s.socket,dimensions:s.dimensions,lengthMm:s.lengthMm,powerConnectors:s.powerConnectors,recommendedPsuW:s.recommendedPsuW,boardPowerW:s.boardPowerW,efficiencyCertification:s.efficiencyCertification});
      if(signatures.has(signature))continue;signatures.add(signature);
      const total=baseline.total-part.price+card.price*q,needed=total-ceiling;
      const direct=needed<=0&&evaluate(proposal,card,q,old,{funding:[],saving:0});
@@ -243,7 +246,7 @@ function jointInvestigation(catalog,baseline,{maxChecks=1200,standaloneFits=new 
     const lists=supports.map(({p,options})=>options.filter(c=>{
      const spec=c.specifications;
      return p.category==='Корпуса'?!(graphics.lengthMm>spec.maxGpuLengthMm):
-      !(graphics.recommendedPsuW>spec.ratedPowerW)&&(!graphics.powerConnectors||gpuPowerFit(graphics.powerConnectors,spec)==='yes');
+      powerCandidate(graphics,spec)&&(!graphics.powerConnectors||gpuPowerFit(graphics.powerConnectors,spec)==='yes');
     }).slice(0,16).map(c=>c.skuOver===p.skuOver?null:{category:p.category,baselineSku:p.skuOver,skuOver:c.skuOver,quantity:1,saving:p.price-c.price}));
     const paths=[];
     for(const a of lists[0])for(const b of lists[1])for(const extra of simpleFunding){
@@ -268,7 +271,7 @@ function jointInvestigation(catalog,baseline,{maxChecks=1200,standaloneFits=new 
     sets=sets.filter(set=>{
      if(set.saving<task.needed)return false;
      const power=fits(set,powerPart),enclosure=fits(set,casePart),graphics=task.card.specifications;
-     return !(graphics.recommendedPsuW>power.ratedPowerW||graphics.lengthMm>enclosure.maxGpuLengthMm)
+     return powerCandidate(graphics,power)&&!(graphics.lengthMm>enclosure.maxGpuLengthMm)
        &&(!graphics.powerConnectors||!Object.keys(power).length||gpuPowerFit(graphics.powerConnectors,power)==='yes');
     }).sort((a,b)=>a.funding.length-b.funding.length||a.saving-b.saving);
    }

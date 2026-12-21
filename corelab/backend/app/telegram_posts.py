@@ -327,6 +327,10 @@ def verify_draft(db, org_id, draft, latest=None):
     digest = hashlib.sha256(json.dumps(latest["parts"], sort_keys=True).encode()).hexdigest()
     if draft.get("composition", digest) != digest:
         raise HTTPException(409, "Изменился состав сборки. Подготовьте пост заново.")
+    if draft.get("review"):
+        from .post_reviews import power_checked
+        if not power_checked(db, [latest]):
+            raise HTTPException(409, "Не подтверждены требования к блоку питания. Подготовьте пост заново.")
     return digest
 
 

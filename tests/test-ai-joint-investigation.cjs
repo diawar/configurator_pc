@@ -346,7 +346,7 @@ test('gaming audit sees a complete faster GPU option requiring both a costlier e
  card('case').specifications.maxGpuLengthMm=280;
  Object.assign(card('case-saving'),{price:31,specifications:{maxGpuLengthMm:320}});
  card('psu').specifications.ratedPowerW=550;
- const extra={skuOver:'more-power',category:'Блоки питания',name:'PSU',price:21,stock:1,specifications:{ratedPowerW:750}};
+ const extra={skuOver:'more-power',category:'Блоки питания',name:'PSU',price:21,stock:1,specifications:{ratedPowerW:750,efficiencyCertification:'80 PLUS Gold'}};
  const details=f.catalog.details,search=f.catalog.search,validate=f.catalog.validate;
  f.catalog.details=q=>({items:[...details(q).items,...(q.skus.includes(extra.skuOver)?[extra]:[])]});
  f.catalog.search=q=>{const r=search(q);if(q.category===extra.category&&q.maxPrice>=extra.price){r.items.push(extra);r.total++;}return r;};

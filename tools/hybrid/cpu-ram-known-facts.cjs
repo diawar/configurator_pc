@@ -20,7 +20,7 @@ module.exports=function search({anchors,cards,index,budget,brand,work,add,tool})
  const candidates=cpus.filter(c=>c.specifications.socket===board.socket&&(!['AMD','Intel'].includes(brand)||c.manufacturer===brand)&&c.specifications.cores>=6&&
  (['cores','threads','totalCacheMB'].some(k=>Number.isFinite(c.specifications[k])&&Number.isFinite(orig[k])&&c.specifications[k]>orig[k])||c.skuOver===b[ci].skuOver));
  const pi=id('Блоки питания'),supplies=cat('Блоки питания'),fit=tool('pc-builder').gpuPowerFit;
- const powerChoices=new Map(graphics.map(g=>{const accepts=p=>p.specifications.ratedPowerW>=g.specifications.recommendedPsuW&&fit(g.specifications.powerConnectors,p.specifications)==='yes';
+ const powerChoices=new Map(graphics.map(g=>{const accepts=p=>require('../psu-policy.cjs').eligible(g.specifications,p.specifications)&&fit(g.specifications.powerConnectors,p.specifications)==='yes';
  return [g,accepts(b[pi])?[b[pi]]:supplies.filter(accepts).slice(0,3)];}));
  const fixed=b.reduce((s,c,i)=>s+([ci,gi,mi,ki].includes(i)?0:c.price*row.parts[i].quantity),0);
  for(const c of candidates){

@@ -14,6 +14,7 @@ def test_generated_post_is_private_and_repriced(monkeypatch):
     db = Mock()
     db.get.return_value = org
     db.scalars.return_value = []
+    monkeypatch.setattr(reviews, "recent_rigs", lambda *_: set())
     parts = [{"skuOver": str(i), "name": name, "category": category, "quantity": qty}
              for i, (name, category, qty) in enumerate([
                  ("Intel Core i5-14400", "Процессоры", 1), ("RTX 5060", "Видеокарты", 1),
@@ -24,6 +25,8 @@ def test_generated_post_is_private_and_repriced(monkeypatch):
     monkeypatch.setattr(mini_views, "builder_product_feed", lambda *_: {"items": parts})
     def run(args, **kwargs):
         request = json.loads(kwargs["input"])
+        if "checkParts" in request:
+            return SimpleNamespace(stdout="[true]")
         assert request["city"] == "Алматы" and request["purpose"] == "Для игр"
         return SimpleNamespace(stdout=json.dumps({"parts": parts, "purpose": request["purpose"]}))
     monkeypatch.setattr(reviews.subprocess, "run", run)

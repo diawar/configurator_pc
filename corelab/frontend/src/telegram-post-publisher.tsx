@@ -227,6 +227,7 @@ export function AutoPosts(){
   }
   return <details className="catalog-card telegram-automation" onToggle={e=>{if(e.currentTarget.open&&!status&&!busy)void run()}}>
     <summary>Автопубликации с согласованием в Telegram</summary>
+    <p>Для ПК с видеокартой проверяем мощность и сертификат БП. Минимум для бюджетных моделей — 500 Вт и 80 PLUS Standard.</p>
     <p>За два часа до выхода бот проверит готовые расчёты. Если подходящего нет, подберёт новую сборку для выбранного города в пределах бюджета. Без вашего одобрения пост не выйдет.</p>
     {error&&<p role="alert">{error}</p>}
     {status&&!status.mine&&<p>Согласование закреплено за другим администратором.</p>}

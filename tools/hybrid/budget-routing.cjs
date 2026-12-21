@@ -37,7 +37,7 @@ function search({tool,v,db,request,organizationId},target,{maxPrice=Infinity,int
    if(unconfirmedEarlyPlatform(cpu,board))return {ok:false,unknowns:[{code:'early_apu_support_unconfirmed'}]};
   }else{
    const gpu=items.find(r=>r.category==='Видеокарты'),psu=items.find(r=>r.category==='Блоки питания');
-   if(gpu&&psu&&facts(psu).ratedPowerW>0&&facts(psu).ratedPowerW<facts(gpu).recommendedPsuW)
+   if(gpu&&psu&&!require('../psu-policy.cjs').eligible(facts(gpu),facts(psu)))
     return {ok:false,violations:[{code:'psu_insufficient'}]};
   }
   return (withinBudget&&cat.rejectCandidate(p))||cat.validate(p);
