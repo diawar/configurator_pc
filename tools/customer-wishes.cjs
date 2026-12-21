@@ -63,7 +63,7 @@ function prepareGroup({offer,request,conversation,index,wishes}){
   const ceiling=Math.min(request.budget,request.partPreferences?.maxTotal||Infinity);
   // Each hardware configuration has its own release date, including the performance offer.
   const options=[offer,...(offer.caseOptions||[])].filter(build=>
-    build.total<=ceiling&&!build.overBudget&&caseWithinSchedule(offer,build)&&
+    (build===offer&&build.minimumEstimate||build.total<=ceiling&&!build.overBudget)&&caseWithinSchedule(offer,build)&&
     (!offer.caseAppearance?.matchesRequestedStyle||build.caseAppearance?.matchesRequestedStyle));
   if(options[0]!==offer)throw Error('invalid_wish_candidate');
   const cards=[],photos=[],known=new Set();
@@ -82,6 +82,8 @@ function prepareGroup({offer,request,conversation,index,wishes}){
     cards.push(card);
   }
   const data={purpose:request.purpose,budget:ceiling,cpu:request.cpu,tasks:request.tasks,
+    ...(offer.minimumEstimate?{minimumEstimate:true,aboveBudget:Math.max(0,offer.total-ceiling)}:{}),
+    ...(request.partPreferences?.minimumCost?{objective:'minimum compatible total',memoryLayout:request.partPreferences.memoryLayout}:{}),
     conversation,role:offer.offerRole,options:cards,wishes};
   while(Buffer.byteLength(JSON.stringify(data))>29500&&data.conversation.length>2)
     data.conversation=[data.conversation[0],...data.conversation.slice(2)];

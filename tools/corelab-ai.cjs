@@ -61,6 +61,13 @@ const profileSchema = {
 };
 const actionSchema={type:'object',additionalProperties:false,properties:{
   constraints:{...require('./customer-constraints.cjs').schema,description:"constraints — все действующие обязательные параметры из слов покупателя. Сохраняй их при уточнениях, снимай при явной отмене. По одной записи на деталь. model — точное обозначение серии или модели как в каталоге (например i7, RTX 5060 Ti), без бренда, либо пустая строка. minimum — минимум ядер cpu, ГБ ram/ssd/hdd/gpu, Вт psu или TDP cooler, слотов ОЗУ board, длины поддерживаемой видеокарты case в мм, радиатора aio или вентилятора fan в мм, иначе 0. Не включай условия и характеристики в model. «Core i7 не менее 10 ядер» → cpu, model=i7, minimum=10. Не превращай альтернативы, предпочтения или свои рекомендации в ограничения. Остальные требования сохраняй в tasks."},
+  intake:{description:"В action.intake сохраняй актуальные ответы из всей переписки. minimumCost=true для просьбы собрать максимально дёшево, payment только при явном выборе полной оплаты или рассрочки, memory только для точной конфигурации модулей (1×16 DDR5 → modules=1, eachGB=16, type=DDR5, constraints.ram.model=DDR5). Не придумывай бюджет. Учитывай названные модели даже без бренда. Если комплектующие уже определены и остальное на усмотрение магазина, не навязывай уточнений об играх. Пропускай известные вопросы. Без явного разрешения экрана считай Full HD.",type:'object',additionalProperties:false,properties:{
+    minimumCost:{type:'boolean'},payment:{type:['string','null'],enum:['full','installment',null]},
+    memory:{type:['object','null'],additionalProperties:false,properties:{
+      modules:{type:'integer',minimum:1,maximum:8},eachGB:{type:'integer',minimum:1,maximum:256},
+      type:{type:['string','null'],enum:['DDR3','DDR4','DDR5',null]}
+    },required:['modules','eachGB','type']}
+  },required:['minimumCost','payment','memory']},
   rankBy:require('./candidate-priorities.cjs').schema,
   colorScope:{type:['string','null'],enum:['case','visible','strict',null]},
   workloadProfile:workloadSchema,
@@ -72,7 +79,7 @@ const actionSchema={type:'object',additionalProperties:false,properties:{
     minVramGB:{type:'integer',minimum:0,maximum:192},
     technology:{type:['string','null'],enum:['cuda',null]}
   },required:['mode','minVramGB','technology']}
-},required:['constraints','rankBy','kind','platformSocket','changeRequest','workloadGpu','workloadProfile','colorScope']};
+},required:['intake','constraints','rankBy','kind','platformSocket','changeRequest','workloadGpu','workloadProfile','colorScope']};
 const schema={type:'object',additionalProperties:false,properties:{reply:{type:'string'},tasksClear:{type:'boolean'},profile:profileSchema,action:actionSchema},required:['reply','tasksClear','profile','action']};
 const asksResolution=reply=>/[?？]|выберите|укажите|нажмите/iu.test(reply)&&/разрешен|1080|1440|2160|\b4k\b|\bqhd\b|\bfull\s*hd\b/iu.test(reply);
 function requestedResolutionChange(message){
@@ -123,7 +130,13 @@ function validateAction(value){
   try{workloadGpu=validatePartPreferences({skus:{},workloadGpu:value.workloadGpu}).workloadGpu??null;}
   catch{throw new AIError('ai_invalid_response',502);}
   if(value.colorScope!=null&&!(['case','visible','strict'].includes(value.colorScope)))throw new AIError('ai_invalid_response',502);
-  return {...(Array.isArray(value.constraints)?{constraints:require('./customer-constraints.cjs').normalize(value.constraints)}:{}),...(Array.isArray(value.rankBy)?{rankBy:require('./candidate-priorities.cjs').normalize(value.rankBy)}:{}),...(value.colorScope?{colorScope:value.colorScope}:{}),kind:value.kind,platformSocket:value.platformSocket,changeRequest:value.changeRequest,...(workloadGpu?{workloadGpu}:{}),...(workloadProfile?{workloadProfile}:{})};
+  let intake;
+  if(value.intake){
+    const {payment,memory,minimumCost}=value.intake;
+    if(typeof minimumCost!=='boolean'||![null,'full','installment'].includes(payment))throw new AIError('ai_invalid_response',502);
+    intake={minimumCost,payment,memory:memory?validatePartPreferences({skus:{},memoryLayout:memory}).memoryLayout:null};
+  }
+  return {...(intake?{intake}:{}),...(Array.isArray(value.constraints)?{constraints:require('./customer-constraints.cjs').normalize(value.constraints)}:{}),...(Array.isArray(value.rankBy)?{rankBy:require('./candidate-priorities.cjs').normalize(value.rankBy)}:{}),...(value.colorScope?{colorScope:value.colorScope}:{}),kind:value.kind,platformSocket:value.platformSocket,changeRequest:value.changeRequest,...(workloadGpu?{workloadGpu}:{}),...(workloadProfile?{workloadProfile}:{})};
 }
 function verifiedReply(message,build) {
   if(!build||!Array.isArray(build.parts))return 'Проверенное предложение доступно в карточке сборки. Что хотели бы уточнить или изменить?';
@@ -379,7 +392,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       if(acceptsSelection)profile=validateProfile({...profile,budget:body.selection.budget,cpu:body.selection.cpu});
       else if(session.initialSelection?.budget!==body.selection.budget||
         session.initialSelection?.cpu!==body.selection.cpu)throw new AIError('invalid_request');
-      if(!profile.budget||!profile.cpu)throw new AIError('invalid_profile');
+      if((!profile.budget&&!partPreferences.minimumCost)||!profile.cpu)throw new AIError('invalid_profile');
     }
     session.busy=true;session.lastCall=now();sessions.set(id,session);
     if(requestId){
@@ -402,7 +415,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       // selection still belongs to the separate AI planner and independent audit.
       const knownCatalogOnly=body.stage==='initial_build'&&firstSelection&&body.catalogOnly===true;
       const structuredStart=body.buildEngine==='ai'&&body.stage==='initial_build'&&firstSelection&&
-        (knownCatalogOnly||skipsTaskQuestions(body.message)||
+        (knownCatalogOnly||session.tasksComplete||skipsTaskQuestions(body.message)||
           (body.message===body.selection.cpu&&profile.tasks.trim()&&session.workloadProfile?.tasks?.length));
       const catalogueStart={reply:'Учёл Ваши ответы.',tasksClear:true,profile,
         action:{kind:'rebuild',platformSocket:null,changeRequest:null,workloadProfile:session.workloadProfile,
@@ -483,6 +496,32 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       if(body.stage==='tasks'){
         if(action.platformSocket&&!userMessages.some(t=>t.toUpperCase().includes(action.platformSocket)))action.platformSocket=null;
         if(!userMessages.some(t=>/\b(?:AMD|Intel|Ryzen|Celeron|Pentium|Core\s+i[3579])\b/iu.test(t)))verified.cpu=profile.cpu;
+      }
+      if(body.stage==='tasks'){
+        verified.city=profile.city;
+        verified.purpose=profile.purpose;
+        verified.budget=statedBudget||profile.budget||verified.budget;
+        const answers=require('../app/build-intake.js').intakeChoices(body.message);
+        const rules=action.constraints||[];
+        const cpuRule=rules.find(r=>r.part==='cpu'&&r.model);
+        if(cpuRule)verified.cpu=/ryzen|amd|threadripper/i.test(cpuRule.model)?'AMD':
+          /intel|core|^i[3579]/i.test(cpuRule.model)?'Intel':verified.cpu||'На усмотрение специалиста';
+        else verified.cpu=verified.cpu||profile.cpu;
+        if(answers.minimumCost||action.intake?.minimumCost)partPreferences.minimumCost=true;
+        if(partPreferences.minimumCost&&!statedBudget&&!profile.budget)verified.budget=null;
+        const layout=answers.memory||action.intake?.memory;
+        if(layout)partPreferences.memoryLayout=layout;
+        if(partPreferences.memoryLayout){
+          const {type,modules,eachGB}=partPreferences.memoryLayout;
+          const ram=rules.find(r=>r.part==='ram');
+          if(ram){
+            if(/(?:\d\s*[xх×*]|планк|модул)/iu.test(ram.model))ram.model=type||'';
+            ram.minimum=modules*eachGB;
+          }else rules.push({part:'ram',model:type||'',minimum:modules*eachGB});
+          action.constraints=rules;
+        }
+        if(answers.budgetPayment||action.intake?.payment)session.budgetPayment=answers.budgetPayment||action.intake.payment;
+        if(profile.purpose==='Для игр')partPreferences.gamingResolution=parseBuildIntake(body.message).gamingResolution||partPreferences.gamingResolution||'1080p';
       }
       // Summarizing the workload must preserve an explicit comparison request.
       // A comparison reference is never a pinned CPU or a socket requirement.
@@ -596,6 +635,12 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       if(fineTuning){
         safeResult={...safeResult,tasksClear:true};action.kind='answer';
       }
+      if(body.stage==='tasks'&&verified.tasks?.trim()&&action.constraints?.some(r=>r.part==='cpu'&&r.model)&&
+         action.constraints.some(r=>r.part==='gpu'&&r.model)&&partPreferences.minimumCost&&
+         /игр|игра|разрешени|процессор|производител|бюджет/iu.test(safeResult.reply)&&
+         !/противореч|несовместим|уточните модель/iu.test(safeResult.reply)){
+        safeResult={...safeResult,tasksClear:true,reply:'Учёл Ваши требования.'};action.kind='answer';
+      }
       if(body.stage==='tasks'&&safeResult.tasksClear)
         safeResult={...safeResult,reply:taskAcknowledgement(verified.tasks,action.workloadGpu,profile.purpose,safeResult.reply)};
       else if(body.stage==='tasks')
@@ -623,14 +668,16 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       }
       if(action.constraints&&['tasks','discussion','initial_build'].includes(body.stage))session.constraints=action.constraints;
       if(action.rankBy&&['tasks','discussion','initial_build'].includes(body.stage))session.rankBy=action.rankBy;
+      if(body.stage==='tasks')session.tasksComplete=safeResult.tasksClear&&!!verified.tasks.trim();
       session.profile=verified;
       session.workloadProfile=partPreferences.workloadProfile;
       if(acceptsSelection)session.initialSelection={budget:profile.budget,cpu:profile.cpu};
       if(revisingBudget)session.builderError=null;
-      session.history.push(historyTurn,{role:'assistant',content:JSON.stringify({...safeResult,action,profile:verified})});
+      if(!structuredStart||!session.tasksComplete)session.history.push(historyTurn,{role:'assistant',content:JSON.stringify({...safeResult,action,profile:verified})});
       session.touched=now();
       session.discussionStarted=['initial_build','discussion','build_review','build_feedback'].includes(body.stage)||session.discussionStarted;
       const response={...safeResult,action,profile:verified,partPreferences,sessionId:id,buildsReady:false,
+        ...(session.budgetPayment&&body.stage==='tasks'?{budgetPayment:session.budgetPayment}:{}),
         ...(catalogFallback?{catalogFallback:true}:{}),
         ...(skippedTaskQuestions?{skippedTaskQuestions:true}:{})};
       if(requestId)session.receipts[requestId]={fingerprint,response};
@@ -650,7 +697,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     const id=request.sessionId;
     const session=sessions.get(id);
     if(!session||session.busy||!matchesBuildProfile(session.profile,request)||
-       !session.profile.budget||!session.profile.cpu)return false;
+       (!session.profile.budget&&!request.partPreferences?.minimumCost)||!session.profile.cpu)return false;
     try{validatePartPreferences(request.partPreferences);}catch{return false;}
     session.touched=now();
     sessionStore?.save(id,session);

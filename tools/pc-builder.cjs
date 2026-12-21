@@ -488,7 +488,7 @@ function buildPcWithStorage(options, minimumSsdGB) {
   return best;
 }
 
-function buildForBranch({localData, city, destinationBranch, budget, cpu, purpose, minimumSsdGB, tasks = '', graphicsPreference = null, partPreferences = null, minimizeOfficeCaseCost=false, coolingReserve:requireCoolingReserve=false, buildEngine=null, onProgress = null}) {
+function buildForBranch({localData, city, destinationBranch, budget, cpu, purpose, minimumSsdGB, requestedModels=[], tasks = '', graphicsPreference = null, partPreferences = null, minimizeOfficeCaseCost=false, coolingReserve:requireCoolingReserve=false, buildEngine=null, onProgress = null}) {
   let preferred;
   try{preferred=validatePartPreferences(partPreferences);}catch{return {ok:false,code:'invalid_build_request'};}
   const color=require('./build-color.cjs');
@@ -583,7 +583,8 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
   // Compare complete configurations. No CPU/GPU pair is frozen in advance.
   let best = null;
   let buildCount = 0;
-  const canImproveOnPrice=floor=>!best||floor<=(best.build.overBudget?best.build.total:budget);
+  const minimize=preferred.minimumCost===true;
+  const canImproveOnPrice=floor=>!best||floor<=((minimize||best.build.overBudget)?best.build.total:budget);
   const reviewReasons = new Set();
   const needs=(message)=>reviewReasons.add(message);
   if(whiteBuild){
@@ -601,7 +602,8 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
     needs('Не найдён подтверждённый 3.5-дюймовый HDD для обязательной категории');
   const memoryMinimumGB = Math.max(purpose === 'Для офиса' ? 8 : 16,preferred.minMemoryGB||0,requirements.minMemoryGB);
   const memoryTargetGB = Math.max(purpose === 'Для офиса' ? 16 : gaming ? 64 : 32,memoryMinimumGB);
-  const gamingMemoryAllowed=(capacity,modules)=>!gaming||modules>=2||(modules===1&&capacity===16);
+  const gamingMemoryAllowed=(capacity,modules)=>!gaming||modules>=2||(modules===1&&(capacity===16||!!preferred.memoryLayout));
+  const {memoryFits}=require('./customer-constraints.cjs');
   const storageTierFor = capacity => purpose === 'Для офиса'
     ? Math.min(1, capacity / 480) : Math.min(4, Math.floor(capacity / 1000));
   const storageUtilityFor = capacity => {
@@ -864,7 +866,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
           spec.memoryGB>=resolutionMinimum.memoryGB&&
           (gpuResolutionReferenceFps(evidence,resolution)??0)>=resolutionMinimum.referenceFps)) &&
         (!graphicsPreference || (graphicsReference!==null&&(gpuRankingValue(evidence)??-1)>=graphicsReference)) &&
-        (!gaming||!!evidence||preferred.skus['Видеокарты']===row.skuOver) &&
+        (!gaming||!!evidence||requestedModels.includes('gpu')||preferred.skus['Видеокарты']===row.skuOver) &&
         Number.isFinite(spec.dimensions?.lengthMm) &&
         Number.isFinite(spec.recommendedPsuW) && !!connectorDemand(spec.powerConnectors);
     }) : [null];
@@ -942,7 +944,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
   });
   for (const cpuRow of searchCpus) {
     onProgress?.({completed:checkedCpus++,total:searchCpus.length});
-    if(gaming&&!preferred.skus['Процессоры']&&!cpuEvidenceBySku.get(cpuRow.skuOver)){
+    if(gaming&&!requestedModels.includes('cpu')&&!preferred.skus['Процессоры']&&!cpuEvidenceBySku.get(cpuRow.skuOver)){
       needs('Для части доступных процессоров нет подтверждённых игровых тестов.');
       continue;
     }
@@ -1123,7 +1125,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
         for(const quantity of [1,2,4]){
           const capacity=spec.capacityGB*quantity;
           const modules=spec.moduleCount*quantity;
-          if(spec.memoryType!==board.memoryType||modules>board.memorySlots||
+          if(!memoryFits(spec,quantity,preferred.memoryLayout)||spec.memoryType!==board.memoryType||modules>board.memorySlots||
              capacity>board.maxMemoryGB||capacity>cpuSpec.maxMemoryGB||
              capacity<memoryMinimumGB||capacity>memoryTargetGB||
              !gamingMemoryAllowed(capacity,modules))continue;
@@ -1151,7 +1153,8 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
             (Number.isFinite(cpuSpec.maxMemoryGB) && totalRamGB > cpuSpec.maxMemoryGB) ||
             totalRamGB<memoryMinimumGB || totalRamGB>memoryTargetGB ||
             !gamingMemoryAllowed(totalRamGB,totalRamModules)) continue;
-        const singleMemoryFallback=gaming&&totalRamModules===1;
+        if(!memoryFits(ram,ramQuantity,preferred.memoryLayout))continue;
+        const singleMemoryFallback=gaming&&totalRamModules===1&&!preferred.memoryLayout&&!minimize;
         const memoryChoice=bestMemoryByProfile.get(memoryKey(memoryRow,ramQuantity));
         if(memoryChoice?.row!==memoryRow||memoryChoice.quantity!==ramQuantity)continue;
         const ramProfile=profileFor(memoryRow,ramQuantity);
@@ -1174,7 +1177,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
                 boardScore+drive.utility+ramUtility;
               // Only discard a branch when even its best possible tail cannot win.
               // Keep ties (and a rounding margin) for price and delivery tie-breaks.
-              const cannotBeatUtility=upper=>best&&!best.build.overBudget&&
+              const cannotBeatUtility=upper=>!minimize&&best&&!best.build.overBudget&&
                 unratedCount>=(best.build.unratedCount||0)&&upper+1e-9<best.utility;
               if(cannotBeatUtility(baseUtility+10))continue;
               const powerRule=psuPolicy.requirements(gpu,cpuPowerW,drive.rows.reduce((n,r)=>n+(r.quantity||1),0),hddRow?1:0);
@@ -1229,13 +1232,13 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
                   const gpuUtility = graphicsScore(gpuRow);
                   const caseColor=namedColor(caseRow),memoryColor=namedColor(memoryRow);
                   const colorMismatchPenalty=penalty+(!minimizeCaseCost&&caseColor&&memoryColor&&caseColor!==memoryColor?0.5:0);
-                  const utility=baseUtility+efficiencyUtility+score+balance-colorMismatchPenalty;
+                  const utility=minimize?-(fixedPrice+price):baseUtility+efficiencyUtility+score+balance-colorMismatchPenalty;
                   buildCount++;
                   const overBudget=total>budget;
                   if(singleMemoryFallback&&overBudget)continue;
                   if(best){
                     const previous=best.build;
-                    const bothInBudget=!overBudget&&!previous.overBudget;
+                    const bothInBudget=!overBudget&&!previous.overBudget&&(!minimize||total===previous.total);
                     const sameMemoryPriority=singleMemoryFallback===Boolean(previous.singleMemoryFallback);
                     if((overBudget&&!previous.overBudget)||
                        (overBudget&&previous.overBudget&&total>previous.total)||

@@ -458,7 +458,16 @@ function noInput(hint = 'Выберите подходящий вариант в
 }
 function askBudget(preface='',question='На какой бюджет Вы рассчитываете?') {
   state.step='budget';
-  bot(preface+`<p>${question}</p><p class="muted">Укажите сумму в тенге только на системный блок.</p>`);
+  const box=bot(preface+`<p>${question}</p><p class="muted">Укажите сумму в тенге только на системный блок.</p>`);
+  if(!demoMode&&!preface.includes('от '+money(minimumBuildBudget))){
+    const btn=document.createElement('button');btn.type='button';btn.className='task-skip';btn.textContent='Подобрать по минимальной цене';
+    btn.addEventListener('click',()=>{
+      if(state.step!=='budget'||busy||btn.disabled)return;
+      state.partPreferences={skus:{},...state.partPreferences,minimumCost:true};state.budget=null;
+      user(btn.textContent);continueIntake();refreshBrief();
+    });
+    box.append(btn);messageActions.add(btn);
+  }
   textMode('Введите сумму в ₸','Например, 500 000 ₸',true);
 }
 const minimumBuildBudget=100000;
@@ -633,7 +642,8 @@ async function aiTurn(message, selection, stageOverride=null) {
     }
     const profile=result.profile;
     if(request.stage==='tasks')
-      for(const key of ['city','purpose','cpu'])profile[key]=request.profile[key];
+      for(const key of ['city','purpose'])profile[key]=request.profile[key];
+    if(request.stage==='tasks'&&result.budgetPayment)state.budgetPayment=result.budgetPayment;
     Object.assign(state,profile);
     if(result.skippedTaskQuestions)state.skippedTaskQuestions=message;
     if(result.partPreferences)state.partPreferences=result.partPreferences;
@@ -1823,7 +1833,7 @@ async function waitForQueuedBuild(request,signal,pending,waiting,notice){
 
 async function loadProposal(requestGeneration=generation,changeRequest=null,originalMessage=null,selectionStartedAt=Date.now(),resumeRequest=null,savedQuote=null,deliveryDeadline=null,{showCheckoutPrompt=true}={}) {
   if(!resumeRequest&&!savedQuote&&isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
-  if(!state.budget||!state.cpu||!state.city||!state.purpose)return;
+  if((!state.budget&&!state.partPreferences?.minimumCost)||!state.cpu||!state.city||!state.purpose)return;
   const ownsBusy=!busy;
   if(ownsBusy){busy=true;input.readOnly=true;form.querySelector('button').disabled=true;}
   const criteria=buildCriteriaKey();
@@ -1980,7 +1990,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
       if(result.error==='session_expired'){state.sessionId=null;state.aiSelectionSent=false;}
       if(result.error==='requirements_unmet'){
         const missing=(result.reasons||[]).map(item=>'<li>'+escapeHTML(item)+'</li>').join('');
-        bot('<p>В пределах '+money(request.budget)+' не удалось подтвердить сборку со всеми обязательными параметрами.</p><ul>'+
+        bot('<p>'+(request.budget?'В пределах '+money(request.budget)+' не удалось':'Не удалось')+' подтвердить сборку со всеми обязательными параметрами.</p><ul>'+
           missing+'</ul><p>Какие условия можно изменить? Укажите допустимую замену или новый бюджет.</p>');
         textMode('Уточните условия…','Заменим комплектующие только с Вашего согласия.');
         return;
@@ -2165,7 +2175,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
       Number.isFinite(fpsEstimate.averageFps)
       ? `<p class="note"><a href="${escapeHTML(fpsEstimate.url)}" target="_blank" rel="noopener noreferrer">Оценка pc-builds.com</a> для ${escapeHTML(fpsEstimate.game)} при ${fpsEstimate.resolution==='4K'?'4K':'QHD'} и средних настройках: около ${escapeHTML(fpsEstimate.averageFps)} FPS. Это расчёт сайта для модели CPU и GPU, не измерение предложенной сборки; он не влияет на подбор.${fpsEstimate.resolution==='4K'&&fpsEstimate.averageFps<60?' До 60 FPS на этих настройках оценка не дотягивает.':''}</p>`:'';
     const budgetDetails=(build.budgetComparisons||[]).map(c=>`<details><summary>${money(c.total)} · ${c.total>=build.total?'доплата':'экономия'} ${money(Math.abs(c.total-build.total))}</summary><p>${escapeHTML(c.reason)}</p><ul>${orderedQuoteParts(c.parts).map(p=>`<li>${escapeHTML(p.name)}${p.quantity>1?' × '+p.quantity:''}</li>`).join('')}</ul></details>`).join('');
-    return `<div class="proposal"><div class="pdf-share-heading"><h3>Подбор системного блока · ${money(build.total)}</h3>${shareIcon('Поделиться PDF расчёта')}</div><small class="pdf-share-status" role="status"></small>${offers.length>1?'<div class="offer-switch" role="group" aria-label="Варианты сборки">'+offers.map((o,i)=>`<button type="button" data-offer="${i}" aria-pressed="${i===active}">${offerSwitchLabel(o,i,offers[0])}</button>`).join('')+'</div>':''}<p class="note">Город сборки: ${escapeHTML(city)} · Ваш бюджет: ${money(build.budget)}</p>${shipping}${deliveryDateMarkup(build.readyDate,delivery?'Ориентир готовности к отправке':undefined)}${build.overBudget?`<p class="budget-alert">Итог выше лимита подбора на ${money(build.budgetDeficit??(build.total-(build.effectiveBudget??build.budget)))}.</p>`:''}${(build.preferenceNotes||[]).map(note=>`<p class="budget-alert">${escapeHTML(note)}</p>`).join("")}${advantages}${upgradeMarkup(build,originals[visible[active].index])}${caseChoicesMarkup(originals[visible[active].index],build)}${rows}${usbWarnings}<div class="part"><span>Сборка компьютера</span><strong>Бесплатно</strong></div><div class="total"><span>Итого</span><span>${money(build.total)}</span></div>${build.budgetPayment==='full'?`<p class="note">Итог при полной оплате${clubSavings}</p>`:bonusTotal!==null?`<p class="note">Клубная цена (при оплате сразу): <strong>${money(bonusTotal)}</strong>${clubSavings}</p>`:''}<p class="note">${timing}</p>${deliveryTerms}${fpsEstimateNote}<p class="note">${clubPricing?.promotion?'Цена действует до '+new Date(build.expiresAt).toLocaleString('ru-RU',{timeZone:'Asia/Almaty',dateStyle:'short',timeStyle:'short'})+' по времени Астаны.':'Цена действительна один день с момента этого предложения.'}</p>${noiseNote}${budgetDetails?'<h4>Что даёт доплата в пределах бюджета</h4>'+budgetDetails:''}</div>`;};
+    return `<div class="proposal"><div class="pdf-share-heading"><h3>Подбор системного блока · ${money(build.total)}</h3>${shareIcon('Поделиться PDF расчёта')}</div><small class="pdf-share-status" role="status"></small>${offers.length>1?'<div class="offer-switch" role="group" aria-label="Варианты сборки">'+offers.map((o,i)=>`<button type="button" data-offer="${i}" aria-pressed="${i===active}">${offerSwitchLabel(o,i,offers[0])}</button>`).join('')+'</div>':''}<p class="note">Город сборки: ${escapeHTML(city)} · ${!state.budget&&state.partPreferences?.minimumCost?'Минимальная стоимость':'Ваш бюджет: '+money(build.budget)}</p>${shipping}${deliveryDateMarkup(build.readyDate,delivery?'Ориентир готовности к отправке':undefined)}${build.overBudget?`<p class="budget-alert">Итог выше лимита подбора на ${money(build.budgetDeficit??(build.total-(build.effectiveBudget??build.budget)))}.</p>`:''}${(build.preferenceNotes||[]).map(note=>`<p class="budget-alert">${escapeHTML(note)}</p>`).join("")}${advantages}${upgradeMarkup(build,originals[visible[active].index])}${caseChoicesMarkup(originals[visible[active].index],build)}${rows}${usbWarnings}<div class="part"><span>Сборка компьютера</span><strong>Бесплатно</strong></div><div class="total"><span>Итого</span><span>${money(build.total)}</span></div>${build.budgetPayment==='full'?`<p class="note">Итог при полной оплате${clubSavings}</p>`:bonusTotal!==null?`<p class="note">Клубная цена (при оплате сразу): <strong>${money(bonusTotal)}</strong>${clubSavings}</p>`:''}<p class="note">${timing}</p>${deliveryTerms}${fpsEstimateNote}<p class="note">${clubPricing?.promotion?'Цена действует до '+new Date(build.expiresAt).toLocaleString('ru-RU',{timeZone:'Asia/Almaty',dateStyle:'short',timeStyle:'short'})+' по времени Астаны.':'Цена действительна один день с момента этого предложения.'}</p>${noiseNote}${budgetDetails?'<h4>Что даёт доплата в пределах бюджета</h4>'+budgetDetails:''}</div>`;};
     let build=offers[active];state.currentBuild=build;
     state.variantIndex=visible[active].index;state.variantQuoteDate=result.build.createdAt;
     const proposalMessage=bot(renderOffer(build));
@@ -2290,6 +2300,7 @@ function askCity(opening=false) {
   }
   const options=intercityAssembly?[...cities,'Другой город']:cities;
   choices(question,options,chooseCity,true);
+  if(opening&&!demoMode)textMode('Или опишите задачу сразу…','Можно указать город, задачи, комплектующие и бюджет.',false,false,false);
 }
 
 function publicDeliveryUrl(value){
@@ -2378,19 +2389,29 @@ const taskPrompts={
 function collectIntake(text){
   const cities=demoMode?['Павлодар','Алматы','Астана']:organizationCities||[];
   const {gamingResolution,urgent,localStock,...profile}=parseBuildIntake(text,cities);
+  const answers=intakeChoices(text);
+  if(answers.budgetPayment)state.budgetPayment=answers.budgetPayment;
+  if(answers.minimumCost||answers.memory)state.partPreferences={skus:{},...state.partPreferences,
+    ...(answers.minimumCost?{minimumCost:true}:{}),...(answers.memory?{memoryLayout:answers.memory}:{})};
   for(const [key,value] of Object.entries(profile))if(!state[key])state[key]=value;
   if(gamingResolution&&profile.purpose!=='Для работы и творчества'&&!state.partPreferences?.gamingResolution)
-    state.partPreferences={...state.partPreferences,gamingResolution};
-  if(urgent!==undefined||localStock)state.partPreferences={...state.partPreferences,...(urgent!==undefined?{urgent}:{}),...(localStock?{localStock}: {})};
+    state.partPreferences={skus:{},...state.partPreferences,gamingResolution};
+  if(urgent!==undefined||localStock)state.partPreferences={skus:{},...state.partPreferences,...(urgent!==undefined?{urgent}:{}),...(localStock?{localStock}: {})};
   state.intakeText=[state.intakeText,text].filter(Boolean).join('\n').slice(0,1900);
 }
 function continueIntake(preface=''){
   if(isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
+  if(state.pendingIntake&&state.city&&state.purpose&&!demoMode&&!noAiMode&&(aiAvailable||customerBuildQueue&&!aiFallbackReason)){
+    const message=state.pendingIntake;delete state.pendingIntake;
+    state.step='tasks';void aiTurn(message);return;
+  }
+  if(state.partPreferences?.minimumCost&&!state.budget)state.budget=null;
+  if(state.partPreferences?.minimumCost&&!state.cpu)state.cpu='На усмотрение специалиста';
   const question=nextBuildQuestion(state);
-  if((noAiMode||customerBuildQueue)&&!demoMode&&organizationId===1&&state.budget&&!state.budgetPayment&&(question==='cpu'||question==='build')){
+  if((noAiMode||customerBuildQueue)&&!demoMode&&organizationId===1&&(state.budget||state.partPreferences?.minimumCost)&&!state.budgetPayment&&(question==='cpu'||question==='build')){
     state.step='budget-payment';
     const prices={'Полная оплата':'full','В рассрочку':'installment'};
-    choices('По каким ценам подобрать сборку в рамках бюджета?',Object.keys(prices),label=>{
+    choices(state.budget?'По каким ценам подобрать сборку в рамках бюджета?':'Как планируете оплатить ПК?',Object.keys(prices),label=>{
       state.budgetPayment=prices[label];
       continueIntake();
     },false,preface);
@@ -2401,6 +2422,7 @@ function continueIntake(preface=''){
     case 'purpose':
       state.step='purpose';
       choices(purposeQuestion,purposeOptions,choosePurpose);
+      if(!demoMode)textMode('Или напишите пожелания…','Можно сразу перечислить все требования.',false,false,false);
       break;
     case 'tasks': {
       state.step='tasks';
@@ -2417,7 +2439,9 @@ function continueIntake(preface=''){
       textMode(prompt?'Опишите задачи…':'Игры или рабочие программы…',prompt?.hint||'Опишите задачи своими словами');
       break;
     }
-    case 'resolution':askResolution(preface);break;
+    case 'resolution':
+      state.partPreferences={skus:{},...state.partPreferences,gamingResolution:'1080p'};
+      continueIntake(preface);break;
     case 'budget':askBudget(preface);break;
     case 'cpu':
       state.step='cpu';
@@ -2449,7 +2473,7 @@ function chooseCity(value){
 function showBuildReady(){
   state.step='build-ready';
   const details=[isIntercityDelivery(state)?'Доставка в другой город':state.city,state.purpose,
-    state.tasks,state.budget?money(state.budget):null,state.cpu].filter(Boolean);
+    state.tasks,state.budget?money(state.budget):'Минимальная стоимость',state.cpu].filter(Boolean);
   noInput();
   const buttonLabel='Рассчитать';
   choices('Условия для расчёта собраны.', [buttonLabel],()=>{
@@ -3244,8 +3268,12 @@ function submit(text) {
       void saveDeliveryCity(text);
       break;
     case 'intake':
+    case 'purpose':
       input.maxLength=500;
       collectIntake(text);
+      if(text.trim().length>12&&text.trim()!==state.city){
+        state.pendingIntake=[state.pendingIntake,text].filter(Boolean).join('\n').slice(0,1900);
+      }
       continueIntake();
       break;
     case 'tasks':

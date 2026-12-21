@@ -165,17 +165,30 @@ function resolveDeliveryDate(requested,today,tomorrow){
   return base.toISOString().slice(0,10);
 }
 
+// Explicit answers are also understood without a model. Leave ambiguous choices open.
+function intakeChoices(text){
+  const s=String(text||'').toLowerCase();
+  const minimumCost=/(?:максимально|предельно|самый|самую|как можно)\s+(?:бюджетн|дешев|дешёв|недорог)|минимальн\p{L}*\s+(?:цен|стоимост)|по минимуму/iu.test(s)&&!/не\s+(?:максимально|самый|самую|по минимуму)/iu.test(s);
+  const full=/полная оплата|при полной оплате|оплат[аиу] сразу|наличными/iu.test(s);
+  const loan=/в (?:рассрочк|кредит)/iu.test(s);
+  const layout=s.match(/(?:^|[^\d])([1248])\s*[хx×*]\s*(\d{1,3})\s*(?:гб|gb)/iu);
+  const ddr=s.match(/\bddr\s*([345])\b/i);
+  const memory=layout&&/ddr|озу|оператив|памят|ram\b/iu.test(s)&&!/(?:или|либо|например|вместо|не хочу)/iu.test(s)
+    ?{modules:+layout[1],eachGB:+layout[2],type:ddr?'DDR'+ddr[1]:null}:null;
+  return {minimumCost,budgetPayment:full===loan?null:full?'full':'installment',memory};
+}
+
 function nextBuildQuestion(profile) {
   if(!profile.city)return 'city';
   if(!profile.purpose)return 'purpose';
-  if(profile.skippedTaskQuestions)return profile.budget?'build':'budget';
+  if(profile.skippedTaskQuestions)return profile.budget||profile.partPreferences?.minimumCost?'build':'budget';
   if(!profile.tasks)return 'tasks';
   if((profile.purpose==='Для игр'||profile.partPreferences?.workloadProfile?.tasks?.some(task=>task.application==='gaming'))&&
     !profile.partPreferences?.gamingResolution)return 'resolution';
-  if(!profile.budget)return 'budget';
+  if(!profile.budget&&!profile.partPreferences?.minimumCost)return 'budget';
   if(!profile.cpu)return 'cpu';
   return 'build';
 }
 
-if(typeof module==='object'&&module.exports)module.exports={parseBuildIntake,nextBuildQuestion,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
+if(typeof module==='object'&&module.exports)module.exports={intakeChoices,parseBuildIntake,nextBuildQuestion,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
   componentPriceLimit,componentTypes,splitPartChanges,deliveryQuestion,deliveryChangeRequest,resolveDeliveryDate};

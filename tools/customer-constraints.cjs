@@ -59,11 +59,17 @@ function fromRequest(body){
   if(!extracted.some(rule=>rule.part==='cpu'&&rule.model))extracted.push(implied[0]);
   return extracted;
 }
+function memoryFits(spec,quantity,layout){
+  if(!layout)return true;
+  return (!layout.type||spec.memoryType===layout.type)&&spec.moduleCount*quantity===layout.modules&&
+    spec.capacityGB*quantity===layout.modules*layout.eachGB;
+}
 function match(row,rule,quantity){
   const facts=row.component?.facts||{};
   const spec=facts[require('./pc-builder.cjs').CATEGORY_FACT[row.category]]?.value||{};
   const model=norm(rule.model);
-  const names=[row.product.name,row.component?.officialModel,row.product.article,spec.gpu];
+  const names=[row.product.name,row.component?.officialModel,row.product.article,spec.gpu,rule.part==='ram'?spec.memoryType:null];
+  if(rule.part==='gpu'&&/^(?:geforce)?rtx\d{4}$/.test(model)&&/\d{4}\s*(?:ti|super)/i.test(spec.gpu||row.product.name))return false;
   if(model&&!names.some(name=>norm(name).includes(model)))return false;
   // A requested exact Intel SKU must not silently become the F/K/KF variant.
   if(rule.part==='cpu'&&/^(?:intel)?(?:core)?i[3579]\d{4,5}[a-z]{0,3}$/.test(model)){
@@ -101,4 +107,4 @@ function describe({part,model,minimum}){
   const unit=units[part][0];
   return [categories[part],model,minimum?'от '+minimum+' '+unit:''].filter(Boolean).join(' ');
 }
-module.exports={schema,normalize,fromRequest,restrict,satisfies,describe};
+module.exports={memoryFits,schema,normalize,fromRequest,restrict,satisfies,describe};

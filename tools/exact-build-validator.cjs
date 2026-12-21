@@ -245,6 +245,8 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     if(gpuIssue==='vram_insufficient')issue(gpuIssue,String(Math.max(workload.minVramGB,preferences.workloadGpu?.minVramGB||0)));
     if(gpuIssue==='premiere_gpu_architecture_unsupported')issue(gpuIssue,'Для Adobe Premiere на Windows требуется GeForce поколения Maxwell или новее');
     if(preferences.workloadGpu?.technology==='cuda'&&gpu&&!/\b(?:GeForce|Quadro|NVIDIA)\b/i.test(gpu.gpu||''))issue('cuda_required','Требуется CUDA');
+    if(!request.manualEdit&&!require('./customer-constraints.cjs').memoryFits(ram,item('ram').quantity,preferences.memoryLayout))
+      issue('requested_memory_layout','Не соблюдены тип, количество или объём модулей ОЗУ');
     if(ram.capacityGB*item('ram').quantity<Math.max(workload.minMemoryGB,preferences.minMemoryGB||0))issue('requested_memory_insufficient','Объём RAM');
     if(!manualEdit){
       for(const [category,{row,spec}] of selected){

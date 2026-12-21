@@ -189,6 +189,11 @@ function calculateLocalBuildResponse(body,localData,onProgress,organizationId,lo
   };
   localData=prepareData(localData);
   const deadline=local&&body.deliveryDeadline!==undefined;
+  if(local&&body.budget===null&&body.partPreferences?.minimumCost&&!body.proposalParts&&!body.changeRequest&&!deadline){
+    const out=calculateBuildResponse({...body,budget:Number.MAX_SAFE_INTEGER},localData,onProgress,organizationId);
+    if(out.payload?.build)out.payload.build.budget=Math.ceil(out.payload.build.total);
+    return out;
+  }
   if(!localCpuReplacement&&!deadline&&!(local&&body.proposalParts))
     return calculateBuildResponse(body,localData,onProgress,organizationId);
   return require('./ai-build-service.cjs').calculateAiBuildResponse(body,{

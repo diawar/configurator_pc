@@ -110,6 +110,13 @@ function validatePartPreferences(value) {
     skus[category]=sku;
   }
   const result={coolerType:value.coolerType??null,skus};
+  if(value.minimumCost===true)result.minimumCost=true;
+  if(value.memoryLayout!=null){
+    const {modules,eachGB,type}=value.memoryLayout;
+    if(!Number.isInteger(modules)||modules<1||modules>8||!Number.isInteger(eachGB)||eachGB<1||eachGB>256||
+       ![null,'DDR3','DDR4','DDR5'].includes(type))throw Error('invalid_part_preferences');
+    result.memoryLayout={modules,eachGB,type};
+  }
   if(value.allowSataSsd!==undefined){
     if(typeof value.allowSataSsd!=='boolean')throw Error('invalid_part_preferences');
     result.allowSataSsd=value.allowSataSsd;

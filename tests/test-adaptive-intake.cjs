@@ -1,0 +1,57 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {createChatService}=require('../tools/corelab-ai.cjs');
+const {nextBuildQuestion,intakeChoices}=require('../app/build-intake.js');
+const {calculateAiBuildResponse}=require('../tools/ai-build-service.cjs');
+const {createBuildFixture}=require('./fixtures/pc-build-fixture.cjs');
+const message='Здравствуйте! Хочу системник собрать братишке у вас, но нужно максимально бюджетно))\nЧтобы были эти комплектующие:\n5060 8гб\n7500f\nDDR 5 (1x16 gb)\nОстально на ваше усмотрение (бюджетно только)';
+const profile={city:'Алматы',purpose:'Для игр',tasks:'',budget:null,cpu:null,graphicsPreference:null};
+const constraints=[{part:'cpu',model:'Ryzen 5 7500F',minimum:0},{part:'gpu',model:'RTX 5060',minimum:8},{part:'ram',model:'DDR5',minimum:16}];
+const memoryLayout={modules:1,eachGB:16,type:'DDR5'};
+test('94: explicit models and cheapest mode leave only the payment basis before calculation',async()=>{
+ let calls=0;
+ const chat=createChatService({config:()=>({}),minInterval:0,provider:async()=>{
+  calls++;
+  return {profile:{...profile,tasks:'Игровой ПК Ryzen 5 7500F RTX 5060 8 ГБ DDR5 1×16 ГБ'},tasksClear:false,reply:'В какие игры будете играть?',
+    action:{kind:'clarify',platformSocket:null,changeRequest:null,constraints}};
+ }});
+ const response=await chat.chat({stage:'tasks',message,profile,buildEngine:'ai'});
+ assert.equal(response.tasksClear,true);assert.equal(response.profile.cpu,'AMD');
+ assert.deepEqual(response.partPreferences.memoryLayout,memoryLayout);
+ assert.equal(response.partPreferences.gamingResolution,'1080p');
+ assert.equal(nextBuildQuestion({...response.profile,partPreferences:response.partPreferences}),'build');
+ const {sessionId,partPreferences}=response;
+ const ready=await chat.chat({stage:'initial_build',message,profile:response.profile,selection:{cpu:'AMD',budget:null},sessionId,partPreferences,buildEngine:'ai'});
+ const req={...ready.profile,sessionId,partPreferences:ready.partPreferences};
+ assert.equal(chat.prepareQueuedBuild(req),true);assert.equal(calls,1);
+ assert.deepEqual(chat.constraintsForBuild(req),constraints);
+ assert.equal(chat.dialogueForBuild(req).length,2);
+});
+test('explicit memory layout is enforced for a minimum with and without a numeric limit',async()=>{
+ const rows=createBuildFixture().getBuildCandidates();
+ rows[0].product.name=rows[0].component.officialModel='AMD Ryzen 5 7500F';
+ const low=structuredClone(rows[2]);low.skuOver=low.product.skuOver='77';low.offer.price=1;
+ low.component.facts.memorySpecifications.value.capacityGB=8;rows.push(low);
+ const branch={code:'PAV',source_label:'OVER PAV',city:'Алматы',name:'Shop',kind:'branch',active:true};
+ const data={getBuildCandidates:()=>rows,getBranches:()=>[branch],getRules:()=>[],getRulesVersion:()=> 'v1',
+   getOperations:()=>({branches:[branch],routes:[],version:1})};
+ for(const budget of [null,200000]){
+  let audited=0;
+  const r=await calculateAiBuildResponse({...profile,cpu:'AMD',tasks:message,budget,buildEngine:'ai',queuePolicy:'ai_required',
+    partPreferences:{skus:{},minimumCost:true,memoryLayout,gamingResolution:'1080p'},constraints,conversation:[{role:'user',text:message}]},
+    {organizationId:1,initialData:data,loadData:async()=>data,providerFactory:()=>async input=>{
+      assert.ok(input.wishAudit);audited++;
+      return {choice:0,reason:'Подходит',findings:[{wish:'Одна планка',priority:'required',interpretation:'1×16',checks:{v0:{status:'met',evidence:'DDR5 16 ГБ × 1'}}}]};
+    }});
+  assert.equal(r.status,200,JSON.stringify(r.payload).slice(0,290));assert.equal(audited,1);
+  const build=r.payload.build;
+  assert.equal(build.parts.find(p=>p.skuOver==='3')?.quantity,1);
+  assert.equal(build.overBudget,!!budget);assert.equal(build.budget,budget||build.total);
+ }
+});
+test('optional or ambiguous inputs do not force a layout or payment',()=>{
+ assert.equal(intakeChoices('DDR5 1x16 или 2x8 GB').memory,null);
+ assert.equal(intakeChoices('наличными или в рассрочку').budgetPayment,null);
+ assert.equal(intakeChoices('в рассрочку').budgetPayment,'installment');
+ assert.equal(intakeChoices('не самый дешевый').minimumCost,false);
+});

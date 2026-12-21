@@ -18,6 +18,10 @@ const {isIntercityDelivery}=require('./organization-logistics.cjs');
 async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
   restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false}={}){
   const buildStarted=performance.now();
+  const openPrice=body?.budget===null&&body.partPreferences?.minimumCost===true;
+  const minimize=body?.partPreferences?.minimumCost===true&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
+  // Use an unbounded search internally. Only the verified price can become a quote.
+  if(openPrice)body={...body,budget:restoreOffers?.[0]?.budget||referenceBuild?.budget||Number.MAX_SAFE_INTEGER};
   const fixedComposition=checkoutOnly||confirmedOnly;
   if(!body||typeof body.city!=='string'||!body.city.trim()||
     !Number.isSafeInteger(body.budget)||body.budget<1||
@@ -94,7 +98,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     referenceQuote?.urgency?.branchCode||referenceQuote?.deliveryPriority?.branchCode||referenceQuote?.caseAppearance?.branchCode;
   let branch=branchCode?branches.find(b=>b.code===branchCode):branches[0];
   if(!branch)return {status:422,payload:{error:'invalid_build_request'}};
-  const budgetError=require('./pc-builder.cjs').gamingBudgetError(body,data);
+  const budgetError=!minimize&&require('./pc-builder.cjs').gamingBudgetError(body,data);
   if(budgetError)return {status:422,payload:budgetError};
   if(localCpuReplacement){
     const source=body.replacementSourceParts;
@@ -144,7 +148,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const urgent=Boolean(deadline)||isUrgent(body,preferences);
   const prioritizeLocal=Boolean(deadline)||prioritizesLocalStock(body,preferences);
   if(prioritizeLocal)request.partPreferences={...preferences,urgent};
-  const budgetLimit=Math.min(request.budget,preferences.maxTotal||Infinity);
+  let budgetLimit=Math.min(request.budget,preferences.maxTotal||Infinity);
   const priorUrgent=original||referenceQuote;
   let urgencyPlan=prioritizeLocal&&priorUrgent?.urgency?{mode:priorUrgent.urgency.withinBudgetSearch===false?'unresolved':priorUrgent.urgency.mode,
     readyBy:priorUrgent.readyDate,expedited:urgent,sameDay:priorUrgent.sameDayAssembly===true,branch}:null;
@@ -191,7 +195,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   if(!prioritizeLocal&&referenceQuote?.deliveryPriority){
     earliestPlan={earliest:true,mode:'transfer',branch,readyBy:referenceQuote.pickupOptions?.find(option=>option.code===branch.code)?.readyDate||
       referenceQuote.deliveryPriority.readyBy};
-  }else if(!prioritizeLocal&&!body.proposalParts&&!body.repairWishes){
+  }else if(!minimize&&!prioritizeLocal&&!body.proposalParts&&!body.repairWishes){
     earliestPlan=planEarliestBuild({data,request,branches:body.pickupBranch?[branch]:branches,search(scoped,plan){
       signal?.throwIfAborted();
       const scope={organizationId,city:body.city,pickupBranch:plan.branch.code,request,localData:scoped};
@@ -218,7 +222,23 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   let proposal,decisionReport=null,coolingReviewContext=null,wishJournal=null,catalogFallback=false,cpuUpgrade,caseConflict=false;
   let catalogSeeds=[],officeOffers=null;
   const blockedCatalogSelections=new Set();
-  if(localCpuReplacement){
+  if(minimize){
+    onProgress({type:'progress',phase:'compare'});
+    request.variantCount=1;
+    const requestedModels=(body.constraints||[]).filter(r=>['cpu','gpu'].includes(r.part)&&/\d{4}/.test(r.model)).map(r=>r.part);
+    const preferred=require('./pc-builder.cjs').buildPc({...request,localData:searchData,requestedModels,
+      pickupBranch:body.pickupBranch||urgencyPlan?.branch?.code,signal});
+    if(!preferred.ok)return {status:422,payload:{error:'requirements_unmet',
+      reasons:preferred.reasons?.slice(0,4)||['Нет совместимой сборки с заданными требованиями.']}};
+    const best=preferred.build;
+    const target=best.pickupOptions?.find(p=>p.total===best.total);
+    branch=branches.find(b=>b.code===target?.code)||branch;
+    scope.pickupBranch=branch.code;
+    if(openPrice)budgetLimit=request.budget=Math.ceil(best.total);
+    if(best.total>budgetLimit)scope.minimumEstimate=true;
+    proposal=best.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
+  }
+  else if(localCpuReplacement){
     const replacement=earliestPlan?.seed||selectReplacement(scope,searchData);
     if(replacement.error)return {status:422,payload:replacement};
     proposal=replacement.parts;
@@ -629,10 +649,10 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
         removed:changed(original.parts,build.parts),added:changed(build.parts,original.parts)}}};
   }
   if(!includeCaseOptions)return {status:200,payload:{partPreferences:request.partPreferences,build}};
-  const auditWishes=assessWishes&&!catalogFallback&&!scope.minimumEstimate&&!build.overBudget;
+  const auditWishes=assessWishes&&!catalogFallback;
   const preferCooling=!body.proposalParts&&!body.changeRequest&&!manualEdit&&!fixedComposition;
   const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling,optimizeOffice:preferCooling&&!restoreOffers?.length}));
-  const offers=withCaseMenus([build,...variants],contexts,auditWishes?4:2);
+  const offers=minimize?[build]:withCaseMenus([build,...variants],contexts,auditWishes?4:2);
   let wishAudit;
   if(auditWishes){
     const started=performance.now();
@@ -713,7 +733,7 @@ async function calculateAiBuildResponse(body,options={}){
     }
     result=retry;
   }
-  if(!rules.length)return result;
+  if(rules.length===0)return result;
   const reasons=rules.map(constraints.describe);
   if(['no_verified_build','catalog_fallback_no_build'].includes(result.payload.error))
     return stop(reasons);
