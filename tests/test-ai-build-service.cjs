@@ -256,6 +256,25 @@ test('exact AI checkout preserves full payment when one city installment price i
  assert.equal((await verify('installment')).status,422);
 });
 
+test('P1 installment selection reloads the catalogue before publishing',async()=>{
+ const f=fixture();
+ const paymentModes=[];
+ const data={...f.data,getPaymentPricing:()=> 'p1',getBuildCandidates(city,branch,options){
+   paymentModes.push(options?.budgetPayment);
+   return f.data.getBuildCandidates(city,branch,options);
+ }};
+ let refreshes=0;
+ const quote=await calculateAiBuildResponse({...f.body,budgetPayment:'installment'},{
+   organizationId:1,initialData:data,loadData:async()=>{refreshes++;return data;},
+   providerFactory:options=>options.decisionAuditMode
+     ?async()=>({accepted:true,findings:[]})
+     :reviewedProvider(f)
+ });
+ assert.equal(quote.status,200,JSON.stringify(quote.payload));
+ assert.ok(refreshes>0);
+ assert.ok(paymentModes.length>0&&paymentModes.every(mode=>mode==='installment'));
+});
+
 test('prices changing during planning cannot produce an outdated quote',async()=>{
  const f=fixture();let reads=0;
  const r=await calculateAiBuildResponse(f.body,{organizationId:1,loadData:async()=>{

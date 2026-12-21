@@ -653,14 +653,15 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
 }
 async function calculateAiBuildResponse(body,options={}){
   if(body?.budgetPayment!==undefined){
-    const initialData=options.initialData??await options.loadData();
+    const {loadData}=options;
+    const initialData=options.initialData??await loadData();
     if(!['full','installment'].includes(body.budgetPayment)||initialData.getPaymentPricing?.()!=='p1')
       return {status:400,payload:{error:'invalid_build_request'}};
     const scope=data=>({...data,getBuildCandidates(city,branch,offerOptions){
       return data.getBuildCandidates(city,branch,{...offerOptions,budgetPayment:body.budgetPayment});
     }});
     options={...options,initialData:scope(initialData),
-      ...(options.loadData?{loadData:async(...args)=>scope(await options.loadData(...args))}:{})};
+      ...(loadData?{loadData:async(...args)=>scope(await loadData(...args))}:{})};
   }
   if(!body||(!body.conversation?.length&&body.queuePolicy!=='ai_required')||body.proposalParts||body.changeRequest||body.deliveryDeadline||
     body.buildEngine==='local'||body.catalogOnly||options.manualEdit||options.restoreOffers?.length||
