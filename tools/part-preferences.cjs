@@ -2,7 +2,6 @@
 const {requestedColorScope}=require('./build-color.cjs');
 const {validSku}=require('./catalog-sku.cjs');
 const {validateWorkload}=require('./workload-profile.cjs');
-const {requestsLargerSsd,catalogBuildChange,componentPriceLimit,componentTypes,splitPartChanges}=require('../app/build-intake.js');
 const {ssdCapacityFloor}=require('./storage-power-quality.cjs');
 
 const CATEGORIES = [
@@ -197,6 +196,8 @@ function validatePartPreferences(value) {
 }
 
 function resolvePartChange(message,inventory,current,currentBuild=null) {
+  // Only the interactive Mini App has the dialogue parser mounted.
+  const {requestsLargerSsd,catalogBuildChange,componentPriceLimit,componentTypes,splitPartChanges}=require('../app/build-intake.js');
   const preferences=validatePartPreferences(current);
   const text=normalized(message);
   if(!text||text.length>500)throw Error('invalid_part_request');

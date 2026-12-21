@@ -435,6 +435,11 @@ def review_tick(session_factory=SessionLocal):
             db.commit()
             try:
                 calc, image, notice = generate_post(db, plan, weekday, links)
+            except subprocess.CalledProcessError as exc:
+                log.error("Editorial builder exited %s: %s", exc.returncode, exc.stderr[-1200:])
+                notice = "Не удалось запустить подбор комплектующих. Пост не создан."
+            except subprocess.TimeoutExpired:
+                notice = "Превышено время подбора комплектующих. Пост не создан."
             except (OSError, ValueError, subprocess.SubprocessError, HTTPException):
                 db.rollback()
                 log.exception("Could not generate an editorial build")
