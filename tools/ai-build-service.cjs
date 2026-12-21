@@ -231,6 +231,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     if(!preferred.ok)return {status:422,payload:{error:'requirements_unmet',
       reasons:preferred.reasons?.slice(0,4)||['Нет совместимой сборки с заданными требованиями.']}};
     const best=preferred.build;
+    request.priceSearch={evaluated:best.alternatives+1,lowestTotal:best.total,customerLimit:openPrice?null:budgetLimit};
     const target=best.pickupOptions?.find(p=>p.total===best.total);
     branch=branches.find(b=>b.code===target?.code)||branch;
     scope.pickupBranch=branch.code;

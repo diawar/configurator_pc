@@ -1287,7 +1287,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
                       ...bonusPriceForQuantity(row.offer.bonusPrice,row.quantity||1,row.offer.promotion),...loanPriceForQuantity(row.offer,row.quantity||1),supplier:row.offer.supplier,
                       transferBusinessDays:row.offer.days,stock:row.offer.quantity}))
                   };
-                  const ranked = {build:candidate,utility};
+                  const ranked = {build:candidate,utility,minimize};
                   if (!best || compareBuilds(ranked,best)<0) best=ranked;
                 }
               }
@@ -1332,7 +1332,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
   const urgent=require('./urgent-build.cjs').isUrgent({tasks},preferred);
   try { schedule=buildSchedule(createdAt, selected.maxTransferBusinessDays, localData.getOperations?.() || {}, {parts:selected.parts,destinationCity,destinationBranch,urgent,requireBranches:typeof localData.getOperations==='function'}); }
   catch { return {ok:false,code:'needs_review',city:destinationCity,reasons:['Проверьте календари складов отправления и филиала сборки.'],rulesVersion}; }
-  return {ok:true,utility:best.utility,build:{...selected,advantages:buildAdvantages(selected.parts,inventory,{...selected,partPreferences:preferred}),...schedule,...(fpsEstimate?{fpsEstimate}:{}),...(gameBenchmark?{gameBenchmark}:{}),createdAt,expiresAt:quoteExpiry(createdAt,selected.parts),priceValidDays:1,
+  return {ok:true,...(minimize?{minimize}:{}),utility:best.utility,build:{...selected,advantages:buildAdvantages(selected.parts,inventory,{...selected,partPreferences:preferred}),...schedule,...(fpsEstimate?{fpsEstimate}:{}),...(gameBenchmark?{gameBenchmark}:{}),createdAt,expiresAt:quoteExpiry(createdAt,selected.parts),priceValidDays:1,
     assemblyFree:true,alternatives:buildCount-1,
     remainingBudget:Math.max(0,budget-selected.total)}};
 }
@@ -1352,6 +1352,7 @@ function caseSupportsRadiator(support, sizeMm) {
   return uncertain?'review':'no';
 }
 function compareBuilds(a,b) {
+  if(a.minimize&&b.minimize&&a.build.total!==b.build.total)return a.build.total-b.build.total;
   return Number(a.build.overBudget)-Number(b.build.overBudget) ||
     Number(Boolean(a.build.singleMemoryFallback))-Number(Boolean(b.build.singleMemoryFallback)) ||
     (!a.build.overBudget ? (a.build.unratedCount||0)-(b.build.unratedCount||0) : 0) ||

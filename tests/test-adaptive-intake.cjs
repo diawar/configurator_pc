@@ -41,6 +41,10 @@ test('explicit memory layout is enforced for a minimum with and without a numeri
     partPreferences:{skus:{},minimumCost:true,memoryLayout,gamingResolution:'1080p'},constraints,conversation:[{role:'user',text:message}]},
     {organizationId:1,initialData:data,loadData:async()=>data,providerFactory:()=>async input=>{
       assert.ok(input.wishAudit);audited++;
+      const proof=JSON.parse(input.input[0].content);
+      assert.equal(proof.budget,budget);
+      assert.ok(proof.priceSearch.evaluated>=1);
+      assert.equal(proof.priceSearch.lowestTotal,proof.options[0].total);
       return {choice:0,reason:'Подходит',findings:[{wish:'Одна планка',priority:'required',interpretation:'1×16',checks:{v0:{status:'met',evidence:'DDR5 16 ГБ × 1'}}}]};
     }});
   assert.equal(r.status,200,JSON.stringify(r.payload).slice(0,290));assert.equal(audited,1);
