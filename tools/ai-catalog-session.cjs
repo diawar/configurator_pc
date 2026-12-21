@@ -193,7 +193,7 @@ function createAiCatalogSession({localData,organizationId,city,pickupBranch,requ
     // in this bound because it can be supplied by an included CPU cooler.
     const minima=new Map(required.map(c=>[c,Math.min(...eligible.filter(r=>r.category===c).map(r=>r.offer.price))]));
     const minimum=[...minima.values()].reduce((a,b)=>a+b,0);
-    const fields=['socket','cores','threads','memoryTypes','memoryType','capacityGB','moduleCount','speedMTs','timings','profiles','memoryProfiles','gpu','memoryGB','tdpW','pptW','maxTurboPowerW','officialCpuSupport','formFactor','mountingSockets','heightMm','lengthMm','ratedPowerW','tbw','efficiencyCertification','cybeneticsNoise230VDba','recommendedPsuW','motherboardFormFactors','maxCpuCoolerHeightMm','maxGpuLengthMm','preinstalledFans','fanMounts','interface','recordedPcie8CableCount','recordedPcie16CableCount','recordedM2NvmeSizes','recordedM2SataSizes','hasRecordedCpuFanHeader'];
+    const fields=['socket','cores','threads','memoryTypes','memoryType','capacityGB','moduleCount','speedMTs','timings','profiles','memoryProfiles','gpu','memoryGB','tdpW','pptW','maxTurboPowerW','officialCpuSupport','formFactor','mountingSockets','heightMm','lengthMm','ratedPowerW','tbw','efficiencyCertification','cybeneticsNoise230VDba','recommendedPsuW','boardPowerW','motherboardFormFactors','maxCpuCoolerHeightMm','maxGpuLengthMm','preinstalledFans','fanMounts','interface','recordedPcie8CableCount','recordedPcie16CableCount','recordedM2NvmeSizes','recordedM2SataSizes','hasRecordedCpuFanHeader'];
     const ranking=require('./candidate-priorities.cjs');
     const priorities=ranking.priorities(request);
     const groups=[...new Set(eligible.map(r=>r.category))].sort().map(category=>{
