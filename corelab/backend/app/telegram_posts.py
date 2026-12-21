@@ -109,8 +109,9 @@ def current_calculation(db, org_id, order_id, city):
     saved_city = snapshot.get("city")
     if city is not None and city not in cities:
         raise HTTPException(422, "Выберите город из списка действующих филиалов.")
-    city = city or (saved_city if saved_city in cities else destination)
-    city = city or ("Алматы" if "Алматы" in cities else next(iter(cities), ""))
+    if city is None:
+        city = next((name for name in (post_reviews.DEFAULT_POST_CITY, saved_city, destination)
+                     if name in cities), next(iter(cities), ""))
     p1 = org_id == 1
     keys = {f"p1:{sku}" if p1 else sku: sku for sku in quantities}
     query = builder_offers(select(Product.sku, SupplierOffer), org_id).where(Product.sku.in_(keys))

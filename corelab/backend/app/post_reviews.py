@@ -31,10 +31,13 @@ DEFAULTS = [450000, 200000, 650000, 850000, 1000000, 2000000, 0]
 TYPES = ["gaming", "office", "gaming", "creative", "gaming", "gaming", "any"]
 
 
+DEFAULT_POST_CITY = "Алматы"
+
+
 class Plan(BaseModel):
     enabled: bool = False
     layout: Literal["auto", "studio", "arena", "specs"] = "auto"
-    city: str = Field(default="Павлодар", pattern="^(Астана|Алматы|Павлодар)$")
+    city: str = Field(default=DEFAULT_POST_CITY, pattern="^(Астана|Алматы|Павлодар)$")
     at: str = Field(default="19:00", pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")
     budgets: list[int] = Field(default_factory=lambda: DEFAULTS.copy(), min_length=7, max_length=7)
     types: list[str] = Field(default_factory=lambda: TYPES.copy(), min_length=7, max_length=7)

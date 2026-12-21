@@ -87,7 +87,9 @@ def test_publish_requires_csrf_and_current_loan_price(monkeypatch):
     org = SimpleNamespace(id=1, operations=operations([]).model_dump(mode="json"))
     db = SimpleNamespace(get=lambda model, _: org if model is Organization else None,
                          scalar=lambda _: "build_ready",
-                         execute=lambda _: [("p1:1", offer(["PAV (2)"], price=41300, price_bonus=39000, city_prices=[{"city": "Павлодар", "price": 41999}]))])
+                         execute=lambda _: [("p1:1", offer(["PAV (2)", "ALP (1)"], price=41300, price_bonus=39000,
+                                                          city_prices=[{"city": "Павлодар", "price": 41999},
+                                                                       {"city": "Алматы", "price": 40999, "bonusPrice": 38000}]))])
     row = SimpleNamespace(id=8, status="build_ready", snapshot={
         "city": "Павлодар", "parts": [{"name": "Процессор", "skuOver": "1", "quantity": 1}],
     })
@@ -107,6 +109,11 @@ def test_publish_requires_csrf_and_current_loan_price(monkeypatch):
     app.include_router(telegram_posts.telegram_posts_router(admin, csrf))
     app.dependency_overrides[get_db] = lambda: db
     client = TestClient(app)
+    assert telegram_posts.post_reviews.Plan().city == "Алматы"
+    assert telegram_posts.post_reviews.Plan(city="Павлодар").city == "Павлодар"
+    default = telegram_posts.current_calculation(db, 1, 8, None)
+    assert (default["city"], default["loan_price"], default["club_price"]) == ("Алматы", "41000.00", "38000.00")
+    assert telegram_posts.current_calculation(db, 1, 8, "Павлодар")["loan_price"] == "42000.00"
     photo = BytesIO()
     Image.new("RGB", (1080, 1080)).save(photo, "JPEG")
     body = {"order_id": 8, "city": "Павлодар", "loan_price": "41000",
