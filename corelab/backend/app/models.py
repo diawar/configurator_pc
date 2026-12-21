@@ -421,7 +421,7 @@ class ScheduledPost(OrganizationOwned, Base):
     __tablename__ = "scheduled_posts"
     slide: Mapped[bytes | None] = mapped_column(LargeBinary)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    order_id: Mapped[int] = mapped_column(ForeignKey("build_orders.id", ondelete="CASCADE"))
+    order_id: Mapped[int | None] = mapped_column(ForeignKey("build_orders.id", ondelete="CASCADE"))
     content_hash: Mapped[str] = mapped_column(String(64), unique=True)
     due_at: Mapped[int] = mapped_column(BigInteger, index=True)
     state: Mapped[str] = mapped_column(String(20))

@@ -88,7 +88,10 @@ def current_calculation(db, org_id, order_id, city):
     tracking = db.scalar(select(TRACKING_STATUS).where(BuildOrder.id == row.id))
     if row.status == "cancelled" or tracking is not None and tracking not in READY_TRACKING:
         raise HTTPException(422, "Выберите готовый расчёт.")
-    snapshot = row.snapshot
+    return price_snapshot(db, org_id, row.id, row.snapshot, city)
+
+
+def price_snapshot(db, org_id, order_id, snapshot, city):
     parts = []
     quantities = Counter()
     for part in snapshot.get("parts") or []:
@@ -117,7 +120,7 @@ def current_calculation(db, org_id, order_id, city):
     query = builder_offers(select(Product.sku, SupplierOffer), org_id).where(Product.sku.in_(keys))
     offers = [(keys[sku], offer) for sku, offer in db.execute(query)]
     return {
-        "id": row.id, "city": city, "cities": cities, "parts": parts,
+        "id": order_id, "city": city, "cities": cities, "parts": parts,
         "purpose": PURPOSES.get(str(snapshot.get("purpose"))),
         "checked_at": datetime.now(timezone.utc),
         "new_year": festive_theme(operations.promotion),
@@ -311,6 +314,8 @@ def check_theme(until, latest, due_at=None):
 
 
 def verify_draft(db, org_id, draft, latest=None):
+    if draft.get("review") and draft.get("order_id") is None:
+        latest = price_snapshot(db, org_id, None, draft["generated"], draft["city"])
     latest = latest or current_calculation(db, org_id, draft["order_id"], draft["city"])
     check_theme(draft.get("winter_until"), latest)
     # Older drafts may contain just one payment option.

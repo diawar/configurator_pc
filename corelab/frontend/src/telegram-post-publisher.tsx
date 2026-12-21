@@ -9,7 +9,7 @@ type Integration = {
   bot: string
 }
 type Post = { winter_until?:number; slide_hash?:string; order_id: number; city: string; loan_price: string; caption: string }
-type Schedule={id:number;order_id:number;due_at:number;state:'review'|'rejected'|'expired'|'pending'|'published'|'sending'|'blocked';result?:string}
+type Schedule={id:number;order_id:number|null;due_at:number;state:'review'|'rejected'|'expired'|'pending'|'published'|'sending'|'blocked';result?:string}
 const scheduleLabels={review:"Ждёт подтверждения",rejected:"Отклонено",expired:"Время вышло",pending:'Запланировано',sending:'Отправка не подтверждена',blocked:'Требует проверки',published:'Опубликовано'}
 type Receipt = { message_id: number; url: string }
 
@@ -172,7 +172,7 @@ export function TelegramPostPublisher({ post, preview, renderPhoto }: {
     {notice&&<p role="status">{notice}</p>}
     <details><summary>Расписание и история ({jobs.length})</summary>
       <button className="catalog-button" onClick={()=>void refreshJobs()}>Обновить</button>
-      {jobs.map(j=><p key={j.id}>№{j.order_id} · {new Date(j.due_at*1000).toLocaleString('ru-RU',{timeZone:'Asia/Almaty'})} · {scheduleLabels[j.state]}{' '}
+      {jobs.map(j=><p key={j.id}>{j.order_id === null ? 'Автосборка' : '№'+j.order_id} · {new Date(j.due_at*1000).toLocaleString('ru-RU',{timeZone:'Asia/Almaty'})} · {scheduleLabels[j.state]}{' '}
         {j.state==='published'&&j.result?<a href={j.result} target="_blank" rel="noreferrer">Открыть пост</a>:j.result}
         {j.state==='pending'&&<button className="catalog-button" onClick={()=>void cancelJob(j.id)}>Снять с публикации</button>}
       </p>)}
@@ -227,7 +227,7 @@ export function AutoPosts(){
   }
   return <details className="catalog-card telegram-automation" onToggle={e=>{if(e.currentTarget.open&&!status&&!busy)void run()}}>
     <summary>Автопубликации с согласованием в Telegram</summary>
-    <p>За два часа до выхода бот предложит готовую сборку в пределах бюджета. Без вашего одобрения пост не выйдет.</p>
+    <p>За два часа до выхода бот проверит готовые расчёты. Если подходящего нет, подберёт новую сборку для выбранного города в пределах бюджета. Без вашего одобрения пост не выйдет.</p>
     {error&&<p role="alert">{error}</p>}
     {status&&!status.mine&&<p>Согласование закреплено за другим администратором.</p>}
     {status?.mine&&!status.linked&&<>

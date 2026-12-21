@@ -5,6 +5,7 @@ import logging
 import subprocess
 import secrets
 import time
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Literal
@@ -174,11 +175,15 @@ def replacing(post, order_id, owner_id):
             and post.draft.get("owner") == owner_id)
 
 
-def choose(db, plan, weekday, now, links, order_id=None):
-    from .telegram_posts import current_calculation, READY_TRACKING
-    used = set(db.scalars(select(ScheduledPost.draft["rig"].astext).where(
+def recent_rigs(db, now):
+    return set(db.scalars(select(ScheduledPost.draft["rig"].astext).where(
         ScheduledPost.organization_id == 1, ScheduledPost.due_at >= now - 14 * DAY,
         ScheduledPost.state.in_(["pending", "published", "review", "sending", "rejected"]))))
+
+
+def choose(db, plan, weekday, now, links, order_id=None):
+    from .telegram_posts import current_calculation, READY_TRACKING
+    used = recent_rigs(db, now)
     purpose, budget = plan.types[weekday], plan.budgets[weekday]
     query = select(BuildOrder.id).where(
         BuildOrder.organization_id == 1, BuildOrder.status != "cancelled",
@@ -210,6 +215,62 @@ def choose(db, plan, weekday, now, links, order_id=None):
     return sorted(options, key=lambda c: Decimal(c["loan_price"]), reverse=bool(budget))
 
 
+def generate_post(db, plan, weekday, links):
+    from .mini_views import builder_product_feed
+    from .telegram_posts import PURPOSES, price_snapshot
+    budget, kind = plan.budgets[weekday], plan.types[weekday]
+    used = recent_rigs(db, time.time())
+    feed = builder_product_feed(db, 1, db.get(Organization, 1), None)
+    db.commit()  # Release the connection during selection and photo retrieval.
+    feed["items"] = [item for item in feed["items"] if item["category"] != "Корпуса"
+                     or case_url({"parts": [{"sku": item["skuOver"], "name": item["name"],
+                                            "category": item["category"]}]}, links)]
+    script = Path("/performance/post-build.cjs")
+    if not script.exists() and len(Path(__file__).resolve().parents) > 3:
+        script = Path(__file__).resolve().parents[3] / "tools/post-build.cjs"
+    deadline = time.monotonic() + 80
+    reason = "Не удалось подобрать совместимую сборку из доступных товаров."
+    for purpose, key in PURPOSES.items():
+        if kind not in (key, "any"):
+            continue
+        for _ in range(3):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return None, None, reason
+            payload = {"feed": feed, "city": plan.city, "budget": budget, "purpose": purpose}
+            result = subprocess.run(["node", "--max-old-space-size=512", str(script)],
+                                    input=json.dumps(payload, ensure_ascii=False).encode(),
+                                    capture_output=True, timeout=remaining, check=True)
+            snapshot = json.loads(result.stdout)
+            if not snapshot.get("parts"):
+                if snapshot.get("code") == "over_budget":
+                    reason = f"Подобранная сборка превышает бюджет {budget:,} ₸.".replace(",", " ")
+                break
+            calc = price_snapshot(db, 1, None, snapshot, plan.city)
+            db.commit()
+            if not calc["available"] or not calc["loan_price"] or not calc["club_price"]:
+                return None, None, "Не удалось подтвердить наличие и обе цены новой сборки."
+            if budget and Decimal(calc["loan_price"]) > budget:
+                reason = "После проверки цен сборка превышает бюджет."
+                break
+            data = specs(calc)
+            if not data["cpu"] or (key == "gaming" and not data["gpu"]):
+                break
+            if signature(calc) in used:
+                reason = "Такая связка уже предлагалась за последние 14 дней."
+                exclude = "Видеокарты" if data["gpu"] else "Процессоры"
+            else:
+                found, image = first_photo([calc], links)
+                if found:
+                    calc["generated"] = snapshot
+                    return calc, image, ""
+                reason = "Для новой сборки не удалось загрузить фото корпуса."
+                exclude = "Корпуса"
+            blocked = {part["sku"] for part in calc["parts"] if part["category"] == exclude}
+            feed["items"] = [item for item in feed["items"] if item["skuOver"] not in blocked]
+    return None, None, reason
+
+
 def create_review(db, cfg, calc, due, image, layout="auto"):
     winter_until = (calc.get("new_year") or {}).get("until", 0)
     festive = due < winter_until
@@ -238,6 +299,8 @@ def create_review(db, cfg, calc, due, image, layout="auto"):
              "composition": digest(json.dumps(calc["parts"], sort_keys=True))}
     if club_price is not None:
         draft["club_price"] = club_price
+    if calc.get("generated"):
+        draft["generated"] = calc["generated"]
     if festive:
         draft["new_year"] = calc["new_year"]
         draft["winter_until"] = winter_until
@@ -359,10 +422,23 @@ def review_tick(session_factory=SessionLocal):
         links = org.product_links
         options = choose(db, plan, weekday, now, links, order_id)
         nonce = secrets.token_hex(12)
-        cfg.config = {**cfg.config, "busy_until": now + 120, "preparing": nonce,
+        cfg.config = {**cfg.config, "busy_until": now + 240, "preparing": nonce,
                       "notice": "Подбираем фото корпуса."}
         db.commit()
         calc, image = first_photo(options, links)
+        notice = "Нет подходящей сборки в наличии с доступным фото корпуса. Пост не создан."
+        if not calc and order_id is None:
+            cfg = locked(db)
+            if not cfg or cfg.config.get("preparing") != nonce:
+                return
+            cfg.config = {**cfg.config, "notice": "Подбираем новую сборку для публикации."}
+            db.commit()
+            try:
+                calc, image, notice = generate_post(db, plan, weekday, links)
+            except (OSError, ValueError, subprocess.SubprocessError, HTTPException):
+                db.rollback()
+                log.exception("Could not generate an editorial build")
+                notice = "Ошибка при подборе новой сборки. Пост не создан."
         db.expire_all()
         cfg = locked(db)
         if not cfg or cfg.config.get("preparing") != nonce or cfg.chat_id != chat or not owner_valid(db, cfg):
@@ -374,7 +450,6 @@ def review_tick(session_factory=SessionLocal):
             db.commit()
             return
         if not calc:
-            notice = "Нет подходящей сборки в наличии с доступным фото корпуса. Пост не создан."
             cfg.config = {**cfg.config, "request": False, "notice": notice, "last": due}
             db.commit()
             telegram_call(token, "sendMessage", {"chat_id": chat, "text": notice})
