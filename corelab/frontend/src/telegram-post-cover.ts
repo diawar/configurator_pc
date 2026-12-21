@@ -61,11 +61,14 @@ type Cover = {
   cutout?: boolean; benchmark?: { fps: string; resolution: string; cpu: string; source: string; preset: string }
 }
 
-const fonts = '"Segoe UI", Arial, sans-serif'
+const fonts = '"Manrope", "DejaVu Sans", "Segoe UI", Arial, sans-serif'
 function text(c:Ctx, value:string, x:number, y:number, size:number, max:number, paint:Paint, weight=700, italic=false){
-  c.font = (italic?'italic ':'')+weight+' '+size+'px '+fonts
+  const style = (italic ? 'italic ' : '') + (weight >= 650 ? 800 : 500) + ' '
+  c.font = style + size + 'px ' + fonts
+  const measured = c.measureText(value).width
+  if (measured > max) c.font = style + Math.floor(size * max / measured) + 'px ' + fonts
   c.fillStyle = paint
-  c.fillText(value,x,y,max)
+  c.fillText(value,x,y)
 }
 function polygon(c:Ctx,fill:Paint,...points:number[]){
   c.beginPath()
@@ -210,7 +213,7 @@ function heading(c:Ctx,title:string,accent:string){
   const words=title.trim().split(/\s+/)
   let lines:string[]=[]
   for(let size=118;size>=42;size-=4){
-    c.font='900 '+size+'px '+fonts
+    c.font='800 '+size+'px '+fonts
     lines=['']
     for(const word of words){
       const test=(lines.at(-1)+' '+word).trim()
@@ -229,6 +232,7 @@ function heading(c:Ctx,title:string,accent:string){
 }
 
 function glyph(c:Ctx,label:string,x:number,y:number,accent:string){
+  label=label.toUpperCase()
   c.save()
   c.translate(x,y)
   c.lineWidth=3
@@ -312,8 +316,8 @@ async function productPoster(c:Ctx,opts:Cover){
   c.restore()
 
   const icon=opts.logo?await imageElement(opts.logo).catch(()=>null):null
-  if(icon)c.drawImage(icon,41,31,63,63)
-  text(c,opts.brand,icon?114:42,86,62,280,ink,900,true)
+  if(icon)c.drawImage(icon,41,39,63,63)
+  text(c,opts.brand,icon?114:42,95,56,280,ink,900,true)
   if(opts.city)text(c,opts.city,425,80,35,237,ink,600)
   c.fillStyle=ink;c.fillRect(42,117,996,3)
   c.fillStyle=base
@@ -331,10 +335,10 @@ async function productPoster(c:Ctx,opts:Cover){
   c.restore()
 
   c.textAlign='right'
-  text(c,opts.title.toUpperCase(),1036,82,41,347,ink,800)
+  text(c,opts.title,1036,82,44,347,ink,750)
   c.textAlign='left'
   const family=gpu.match(/^(?:GeForce|Radeon|Intel)\s+/i)?.[0]??''
-  text(c,(family.trim()||'Видеокарта').toUpperCase(),571,234,34,241,accent,800)
+  text(c,family.trim()||'Видеокарта',571,228,34,252,accent,650)
   if(opts.details?.vram){
     c.strokeStyle=accent;c.lineWidth=2
     c.beginPath();c.roundRect(853,190,144,58,29);c.stroke()
@@ -342,20 +346,22 @@ async function productPoster(c:Ctx,opts:Cover){
     text(c,opts.details.vram+' ГБ',925,231,32,121,accent)
     c.textAlign='left'
   }
-  text(c,gpu.slice(family.length),563,345,104,440,white,900)
-  const list=[...(cpu?[{label:'ПРОЦЕССОР',value:cpu}]:[]),...(opts.details?.rows??[])]
-  const spacing=405/Math.max(3,list.length)
+  text(c,gpu.slice(family.length),566,325,82,438,white,800)
+  const list=[...(cpu?[{label:'Процессор',value:cpu}]:[]),...(opts.details?.rows??[])]
+  const spacing=442/Math.max(4,list.length)
   list.forEach(({label,value},i)=>{
-    const y=380+i*spacing
+    const y=359+i*spacing
     c.fillStyle='#ffffff29';c.fillRect(569,y,426,2)
     glyph(c,label,599,y+spacing/2,accent)
-    text(c,label,661,y+36,23,330,'#bdc3ce',600)
-    text(c,value,659,y+82,43,339,white,700)
+    text(c,label,661,y+39,29,330,'#bdc3ce',500)
+    text(c,value,659,y+87,43,339,white,700)
   })
-  c.fillStyle=accent
-  c.beginPath();c.roundRect(527,803,500,218,25);c.fill()
-  text(c,opts.price?'Цена в рассрочку':'Сборка',562,874,36,428,ink,600)
-  text(c,opts.price?.replace(/\s/g,' ')||'На заказ',556,980,94,435,ink,900)
+  if(!opts.clubPrice){
+    c.fillStyle=accent
+    c.beginPath();c.roundRect(527,815,500,206,25);c.fill()
+    text(c,opts.price?'Цена в рассрочку':'Сборка',562,881,36,428,ink,600)
+    text(c,opts.price?.replace(/\s/g,' ')||'На заказ',556,980,87,435,ink,800)
+  }
   const test=opts.benchmark
   if(test){
     c.fillStyle=paper;c.fillRect(0,917,488,163)
@@ -490,6 +496,7 @@ async function layoutPoster(c:Ctx,opts:Cover){
       text(c,value,x+left,y+86,43,width-left,ink,750)
     })
   }
+  if(opts.clubPrice&&!opts.benchmark)return
   const price=opts.price?.replace(/\s/g,' ')||'На заказ'
   const label=opts.price?'Цена в рассрочку':'Сборка'
   if(opts.benchmark){
@@ -515,7 +522,43 @@ async function layoutPoster(c:Ctx,opts:Cover){
   c.textAlign='left'
 }
 
+function garland(c:Ctx){
+  c.save()
+  const colors=['#ffb532','#ff5843','#39d4a4','#ffd46b']
+  const height=(t:number)=>-5+68*t*(1-t)
+  c.lineWidth=3
+  c.strokeStyle='#22463e'
+  for(let i=0;i<3;i++){
+    const start=i*360
+    c.beginPath()
+    c.moveTo(start,-5)
+    c.quadraticCurveTo(start+180,29,start+360,-5)
+    c.stroke()
+    for(let j=0;j<7;j++){
+      const t=(j+.5)/7
+      const color=colors[(i*7+j)%colors.length]
+      c.save()
+      c.translate(start+360*t,height(t))
+      c.rotate(.36*Math.sin((i*7+j)*2.4))
+      glow(c,0,13,25,26,color+'85')
+      c.fillStyle='#22463e'
+      c.fillRect(-4,-1,8,8)
+      const bulb=c.createRadialGradient(-2,11,1,0,14,11)
+      bulb.addColorStop(0,'#fffde9')
+      bulb.addColorStop(.55,color)
+      bulb.addColorStop(1,color)
+      c.fillStyle=bulb
+      c.beginPath()
+      c.ellipse(0,14,7,9,0,0,Math.PI*2)
+      c.fill()
+      c.restore()
+    }
+  }
+  c.restore()
+}
+
 export async function renderPostCover(opts:Cover){
+  if (document.fonts) await document.fonts.load('800 40px Manrope')
   const {format='png'}=opts
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=1080
@@ -525,25 +568,7 @@ export async function renderPostCover(opts:Cover){
   if(opts.layout && opts.layout!=='auto')await layoutPoster(c,opts)
   else if(opts.photo && opts.hardware[1])await productPoster(c,opts)
   else await classicPoster(c,opts)
-  if (opts.festive) {
-    c.save()
-    c.lineWidth=3
-    c.strokeStyle='#17654e'
-    for(let i=0;i<4;i++){
-      c.beginPath()
-      c.moveTo(i*270,0)
-      c.quadraticCurveTo(i*270+135,40,i*270+270,0)
-      c.stroke()
-      for(let j=0;j<5;j++){
-        const t=(j+.5)/5
-        c.fillStyle=['#ffbe50','#47db9c','#ff7733'][(5*i+j)%3]
-        c.beginPath()
-        c.arc(i*270+t*270,80*t*(1-t)+4,6,0,2*Math.PI)
-        c.fill()
-      }
-    }
-    c.restore()
-  }
+  if (opts.festive) garland(c)
   if (opts.clubPrice) {
     c.fillStyle = '#10141c'
     c.beginPath()
@@ -554,16 +579,16 @@ export async function renderPostCover(opts:Cover){
     c.roundRect(51, 866, 589, 159, 18)
     c.fill()
     c.textAlign = 'left'
-    text(c, 'Клубная цена при полной оплате', 76, 906, 28, 528, '#e9eff6', 650)
-    text(c, opts.clubPrice, 74, 972, 60, 528, opts.festive ? '#93e2bb' : themes[opts.theme].accent, 900)
-    if (opts.clubDiscount) text(c, `Новогодняя скидка −${opts.clubDiscount}% уже учтена`, 76, 1006, 23, 528, '#c3d2de', 600)
-    text(c, 'Цена в рассрочку', 676, 919, 26, 346, '#c3d2de', 650)
-    text(c, opts.price || 'На заказ', 674, 984, 49, 346, '#f4f5fa', 850)
+    text(c, 'Клубная цена при полной оплате', 76, 906, 30, 528, '#e9eff6', 600)
+    text(c, opts.clubPrice, 74, 975, 62, 528, opts.festive ? '#93e2bb' : themes[opts.theme].accent, 750)
+    if (opts.clubDiscount) text(c, `Новогодняя скидка −${opts.clubDiscount}% уже учтена`, 76, 1008, 25, 528, '#c3d2de', 500)
+    text(c, 'Цена в рассрочку', 676, 906, 30, 346, '#c3d2de', 600)
+    text(c, opts.price || 'На заказ', 674, 975, 57, 346, '#f4f5fa', 750)
   }
   if(opts.photo){
     const auto=(!opts.layout||opts.layout==='auto')&&opts.hardware[1]
     const light=auto||(opts.layout==='studio'&&!opts.benchmark)
-      ||(opts.layout==='specs'&&!opts.benchmark)
+      ||(opts.layout==='specs'&&!opts.benchmark&&!opts.clubPrice)
     c.textAlign='center'
     text(c,'Фото корпуса для примера. Внешний вид собранного ПК может отличаться.',
       540,1069,23,1010,light?'#383939':'#c2c9d2',500)
@@ -621,7 +646,7 @@ async function classicPoster(c:Ctx,opts:Cover){
       text(c,value,x+103,813,40,width-122,'#ffffff',700)
     })
   }
-  footer(c,opts,accent)
+  if(!opts.clubPrice||opts.benchmark)footer(c,opts,accent)
 }
 
 function encodePost(canvas:HTMLCanvasElement,format:'png'|'jpeg'){

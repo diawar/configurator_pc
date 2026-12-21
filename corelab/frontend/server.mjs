@@ -14,7 +14,7 @@ const proxySecret = process.env.MINI_APP_PROXY_SECRET
 const localHost = /^(?:localhost|127\.0\.0\.1)(?::\d+)?$/
 const contentTypes = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
-  svg: 'image/svg+xml', png: 'image/png', ico: 'image/x-icon', woff2: 'font/woff2',
+  svg: 'image/svg+xml', png: 'image/png', ico: 'image/x-icon', woff2: 'font/woff2', ttf: 'font/ttf',
 }
 const protections = {
   'X-Content-Type-Options': 'nosniff',

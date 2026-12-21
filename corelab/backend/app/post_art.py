@@ -14,16 +14,17 @@ TITLES = {"gaming": "Игровой ПК", "office": "Офисный ПК", "cre
 
 
 @lru_cache(maxsize=48)
-def font(size):
-    return ImageFont.truetype(str(ASSETS / "DejaVuSans-Bold.ttf"), size)
+def font(size, bold=False):
+    filename = "Manrope-800.ttf" if bold else "Manrope-500.ttf"
+    return ImageFont.truetype(str(ASSETS / filename), size)
 
 
-def write(d, xy, value, size, width, color="white"):
-    while size > 20 and font(size).getlength(value) > width:
+def write(d, xy, value, size, width, color="white", *, bold=False):
+    while size > 20 and font(size, bold).getlength(value) > width:
         size -= 1
-    while value and font(size).getlength(value) > width:
+    while value and font(size, bold).getlength(value) > width:
         value = value[:-2] + "…"
-    d.text(xy, value, font=font(size), fill=color, anchor="lt")
+    d.text(xy, value, font=font(size, bold), fill=color, anchor="lt")
 
 
 def jpeg(image):
@@ -81,31 +82,35 @@ def advantages(calc):
         return None
     s = specs(calc)
     facts = []
-    if s["gpu"]:
-        facts.append((s["gpu"] + " · " + s["vram"] if s["vram"] else s["gpu"],
-                      "Детальные текстуры занимают больше видеопамяти. Пока они помещаются в ней, игре реже приходится загружать их из ОЗУ."
-                      if s["vram"] else "У видеокарты своя память для текстур и моделей. Для графики не нужно выделять часть оперативной памяти ПК."))
+    if s["gpu"].upper().startswith("RX 9070") and s["vram"]:
+        facts.append((f'{s["gpu"]} · {s["vram"]}',
+                      "Для монитора 1440p. В тяжёлых играх с поддержкой FSR можно повысить FPS при том же разрешении экрана."))
+    elif s["gpu"] and s["vram"] and int(s["vram"].split()[0]) >= 12:
+        facts.append((f'{s["gpu"]} · {s["vram"]}',
+                      "Запас видеопамяти пригодится для текстур высокого качества и пакетов текстур в играх."))
     if s["ram"] >= 32:
         facts.append((f'{s["ram"]} ГБ оперативной памяти', "Больше места для игры, голосового чата и вкладок браузера. Реже придётся закрывать программы перед запуском игры."))
     if s["nvme"]:
-        facts.append(("SSD NVMe", "По сравнению с жёстким диском быстрее загружаются уровни и игровые ресурсы. Меньше ожидания при переходах между локациями."))
+        facts.append(("SSD NVMe", "Быстро читает игровые файлы при запуске, загрузке сохранений и переходах между локациями."))
     if not facts:
         return None
     image = Image.new("RGB", (1080, 1080), "#0d1017")
     d = ImageDraw.Draw(image)
-    write(d, (58, 55), "OVER", 45, 230, ORANGE)
+    write(d, (58, 55), "OVER", 45, 230, ORANGE, bold=True)
     write(d, (850, 62), "02 / 02", 32, 175, GREY)
-    write(d, (55, 147), "Что даёт эта сборка", 79, 968)
-    for i, (title, body) in enumerate(facts):
-        y = 270 + (780 // len(facts)) * i
-        d.rounded_rectangle((47, y, 1033, y + 239), 29, "#1c202b")
-        write(d, (82, y + 31), f"0{i + 1}", 40, 70, ORANGE)
-        write(d, (175, y + 31), title, 41, 815)
+    write(d, (55, 145), "Что даёт эта сборка", 64, 968, bold=True)
+    y = 256
+    for title, body in facts:
         lines = [""]
         for word in body.split():
-            if font(30).getlength(lines[-1] + " " + word) > 904:
+            if lines[-1] and font(35).getlength(lines[-1] + " " + word) > 890:
                 lines.append("")
             lines[-1] = (lines[-1] + " " + word).strip()
+        height = 110 + 43 * len(lines)
+        d.rounded_rectangle((47, y, 1033, y + height), 28, "#1c202b")
+        d.rounded_rectangle((81, y + 39, 87, y + 70), 3, ORANGE)
+        write(d, (107, y + 28), title, 43, 882, bold=True)
         for j, line in enumerate(lines):
-            write(d, (82, y + 92 + 34 * j), line, 30, 910, GREY)
+            write(d, (82, y + 92 + 43 * j), line, 35, 902, GREY)
+        y += height + 22
     return jpeg(image)

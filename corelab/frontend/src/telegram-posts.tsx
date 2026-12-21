@@ -1,3 +1,4 @@
+import './telegram-post-font.css'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { adminFetch } from './admin-fetch'

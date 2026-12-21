@@ -1,7 +1,11 @@
 import { createCanvas, Image, GlobalFonts, Path2D } from '@napi-rs/canvas'
 import { renderPostCover } from './telegram-post-cover.ts'
 
-GlobalFonts.registerFromPath('/app/app/assets/DejaVuSans-Bold.ttf', 'Arial')
+const fontDirectory = process.env.POST_COVER_FONT_DIR || '/app/app/assets'
+GlobalFonts.registerFromPath(fontDirectory + '/DejaVuSans.ttf')
+GlobalFonts.registerFromPath(fontDirectory + '/DejaVuSans-Bold.ttf')
+GlobalFonts.registerFromPath(fontDirectory + '/Manrope-500.ttf')
+GlobalFonts.registerFromPath(fontDirectory + '/Manrope-800.ttf')
 Object.defineProperty(globalThis, 'Path2D', { value: Path2D })
 Object.defineProperty(globalThis, 'document', {
   value: { createElement: () => {

@@ -13,8 +13,6 @@ def render_cover(calc, case_image, *, layout, festive):
     rows = [
         {"label": label, "value": value}
         for label, value in (
-            ("Процессор", hardware["cpu"]),
-            ("Видеокарта", hardware["gpu"]),
             ("ОЗУ", f'{hardware["ram"]} ГБ' if hardware["ram"] else ""),
             ("SSD NVMe" if hardware["nvme"] else "SSD", hardware["disk"]),
             ("Блок питания", hardware["watts"]),
@@ -36,7 +34,7 @@ def render_cover(calc, case_image, *, layout, festive):
         "clubDiscount": calc["new_year"]["percent"] if festive else None,
         "festive": festive,
         "hardware": [hardware["cpu"], hardware["gpu"]],
-        "details": {"rows": rows, "vram": hardware["vram"]},
+        "details": {"rows": rows, "vram": hardware["vram"].removesuffix(" ГБ")},
         "photo": photo,
         "cutout": False,
         "format": "jpeg",
