@@ -142,6 +142,62 @@ for(const [category,quantity] of [['Жесткие диски 3.5" (для ПК)
  });
 }
 
+test('P1 fallback installment price reaches order and PDF with exact quantities',async t=>{
+ const oldSecret=process.env.SESSION_SECRET,oldApi=process.env.CORELAB_INTERNAL_API;
+ process.env.SESSION_SECRET='test-only';
+ process.env.CORELAB_INTERNAL_API='http://pdf.test';
+ t.after(()=>{
+   if(oldSecret===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=oldSecret;
+   if(oldApi===undefined)delete process.env.CORELAB_INTERNAL_API;else process.env.CORELAB_INTERNAL_API=oldApi;
+ });
+ const {createCorelabData}=require('../tools/corelab-data.cjs');
+ const {loanPriceForQuantity}=require('../tools/pc-builder.cjs');
+ const city='Павлодар';
+ const data=createCorelabData([
+   {skuOver:'88945599',name:'Gigabyte Radeon RX 9070 GRE',category:'Видеокарты',attributes:{},
+    offers:[{price:'510510.00',priceBonus:'484985.00',dealersData:['OVER PAV (1)']}]},
+   {skuOver:'88951425',name:'Hiksemi Hiker',category:'Оперативная память',attributes:{},
+    offers:[{price:'30001.00',priceBonus:'30195.00',dealersData:['OVER PAV (5)'],
+             cityPrices:{Павлодар:{price:31784}}}]},
+ ],undefined,{paymentPricing:'p1',operations:{branches:[{code:'PAV',city,active:true,source_label:'OVER PAV'}]}});
+ const {build,body,chatService}=setup();
+ const parts=data.getBuildCandidates(city,'PAV',{budgetPayment:'full'}).map(({offer,product,category,skuOver})=>{
+   const quantity=skuOver==='88945599'?1:2;
+   return {skuOver,name:product.name,category,quantity,price:offer.price*quantity,
+     bonusPrice:offer.bonusPrice*quantity,...loanPriceForQuantity(offer,quantity)};
+ });
+ Object.assign(build,{city,pickupBranch:{...build.pickupBranch,code:'PAV'},paymentPricing:'p1',budgetPayment:'full',
+   parts,total:parts.reduce((sum,part)=>sum+part.price,0)});
+ body.paymentMethod='В рассрочку';
+ body.quote=quoteIdentity(build,body.paymentMethod);
+
+ let snapshot;
+ const order=await submitOrder(body,{organizationId:1,chatService,
+   revalidate:async request=>{
+     assert.equal(request.budgetPayment,'full');
+     return {status:200,payload:{build}};
+   },
+   post:async(path,_org,data)=>{
+     if(path.endsWith('/receipt'))return {status:404};
+     snapshot=data.snapshot;
+     return {status:200,payload:{id:1}};
+   }});
+ assert.equal(order.status,200);
+ assert.equal(snapshot.total,574080);
+ assert.deepEqual(snapshot.parts.map(part=>[part.skuOver,part.quantity,part.price]),[
+   ['88951425',2,63570],['88945599',1,510510]
+ ]);
+
+ const post=t.mock.method(global,'fetch',async()=>new Response('%PDF-1.4'));
+ const pdf=await downloadOrderPdf({...body,preview:true,scope:'selected'},1,chatService);
+ assert.equal(pdf.status,200);
+ const payload=JSON.parse(post.mock.calls[0].arguments[1].body);
+ assert.equal(payload.payment_method,'В рассрочку');
+ assert.equal(payload.snapshots[0].total,snapshot.total);
+ assert.deepEqual(payload.snapshots[0].parts.map(({skuOver,quantity,price})=>[skuOver,quantity,price]),
+   snapshot.parts.map(({skuOver,quantity,price})=>[skuOver,quantity,price]));
+});
+
 test('confirmed urgent checkout persists its flag and invalidates a changed date',async()=>{
  const old=process.env.SESSION_SECRET;process.env.SESSION_SECRET='test-only';
  try{

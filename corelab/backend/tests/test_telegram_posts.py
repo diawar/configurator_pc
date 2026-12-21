@@ -61,15 +61,15 @@ def test_ignores_stock_that_has_no_route_or_not_enough_units():
     }
 
 
-def test_missing_city_price_disables_installments_even_with_general_price():
+def test_missing_city_price_falls_back_to_general_price():
     stock = [
         ("cpu", offer(["PAV (2)"], price=42300, price_bonus=40000,
                       city_prices=[{"city": "Павлодар", "price": 45000}])),
-        ("gpu", offer(["PAV (2)"], price=399560, price_bonus=484985,
+        ("gpu", offer(["PAV (2)"], price=399561, price_bonus=484985,
                       city_prices=[{"city": "Алматы", "price": 510000}])),
     ]
     assert catalogue_price(Counter(cpu=1, gpu=1), stock, operations([]), "Павлодар", p1=True) == {
-        "available": True, "club_price": "524985.00", "loan_price": None,
+        "available": True, "club_price": "524985.00", "loan_price": "444565.00",
     }
 
 

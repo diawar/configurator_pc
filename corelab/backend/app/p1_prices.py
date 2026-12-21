@@ -34,10 +34,10 @@ def p1_city_prices(raw):
     return prices
 
 
-def rounded_city_loan_price(price):
+def rounded_installment_price(price):
     return int((Decimal(str(price)) / 5).to_integral_value(rounding=ROUND_CEILING) * 5)
 
 
 def p1_city_loan_prices(raw):
-    return {city: rounded_city_loan_price(amounts["price"])
+    return {city: rounded_installment_price(amounts["price"])
             for city, amounts in p1_city_prices(raw).items() if "price" in amounts}

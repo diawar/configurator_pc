@@ -2517,7 +2517,7 @@ function askPayment(fromCalculation=false) {
   const full=paymentPricedBuild(state.currentBuild,'Полная оплата');
   const installment=paymentPricedBuild(state.currentBuild,'В рассрочку');
   if(!demoMode&&(state.currentBuild.paymentPricing==='p1'||state.currentBuild.parts?.some(part=>part.bonusPrice>0))){
-    if(full||installment)bot(full?promotionMarkup(clubQuotePricing(full)?.promotion)+`<p>Полная оплата — <strong>${money(full.total)}</strong>. ${installment?`В рассрочку — <strong>${money(installment.total)}</strong>.`:'Для этой сборки цена в рассрочку по выбранному городу недоступна.'}</p>`:
+    if(full||installment)bot(full?promotionMarkup(clubQuotePricing(full)?.promotion)+`<p>Полная оплата — <strong>${money(full.total)}</strong>. ${installment?`В рассрочку — <strong>${money(installment.total)}</strong>.`:'Для этой сборки цена в рассрочку недоступна.'}</p>`:
       '<p>Для части деталей нет клубной цены. Для этой сборки доступна рассрочка.</p>');
   }
   const methods=[...(full?['Полная оплата']:[]),...(installment?['В рассрочку']:[])];

@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from .data_encryption import encrypt
 from .db import get_db, SessionLocal
 from .mini_views import builder_offers, no_cache
-from .p1_prices import p1_city_prices, rounded_city_loan_price
+from .p1_prices import p1_city_prices, rounded_installment_price
 from .models import ScheduledPost, AuditLog, BuildOrder, Organization, Product, SupplierOffer, TelegramChannelPublication
 from .order_views import TRACKING_STATUS, load_admin_order
 from .organization_operations import Operations, active_promotion, festive_theme
@@ -63,12 +63,12 @@ def catalogue_price(quantities, offers, operations, city, *, p1):
             regional = p1_city_prices(offer.raw_data).get(city, {}) if p1 else {}
             for key, price in (
                 ("club_price", regional.get("priceBonus", offer.price_bonus)),
-                ("loan_price", regional.get("price") if p1 else offer.price),
+                ("loan_price", regional.get("price", offer.price)),
             ):
                 if price is not None and price > 0:
                     unit = Decimal(str(price))
                     if p1 and key == "loan_price":
-                        unit = Decimal(rounded_city_loan_price(price))
+                        unit = Decimal(rounded_installment_price(price))
                     unit = unit.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
                     if key == "club_price" and percent:
                         unit = max(Decimal(1), (unit * (100 - percent) / 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))

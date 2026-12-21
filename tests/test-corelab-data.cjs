@@ -282,7 +282,7 @@ test('OVER uses city installment prices and leaves city bonus and delivery intac
   assert.equal(require('../tools/pc-builder.cjs').loanPriceForQuantity(full,2).loanPrice,257040);
 });
 
-test('P1 rounds Pavlodar prices and never substitutes the general price for installments',()=>{
+test('P1 rounds Pavlodar installment prices and falls back only when the city has no price',()=>{
   const samples=[
     ['88936187','Корпус XG Cronus','Корпуса',7814,8557,8560],
     ['58686','DeepCool AG300','Кулеры для процессоров',5880,6585,6585],
@@ -296,12 +296,17 @@ test('P1 rounds Pavlodar prices and never substitutes the general price for inst
   const pav=data.getBuildCandidates('Павлодар','PAV');
   assert.deepEqual(pav.map(({offer})=>offer.price),samples.map(row=>row[5]));
   assert.ok(pav.every(({offer})=>offer.bonusPrice===3900&&offer.days===0));
+  const otherCity=data.getBuildCandidates('Павлодар','PAV',{priceCity:'Алматы'});
+  assert.deepEqual(otherCity.map(({offer})=>offer.price),[7815,5880,29645]);
   for(const item of products) delete item.offers[0].cityPrices.Павлодар.price;
+  const fallback=createCorelabData(products,undefined,{paymentPricing:'p1'});
+  assert.deepEqual(fallback.getBuildCandidates('Павлодар','PAV').map(({offer})=>offer.price),[7815,5880,29645]);
+  assert.deepEqual(fallback.getBuildCandidates('Павлодар','PAV',{budgetPayment:'full'}).map(({offer})=>offer.loanPrice),
+    [7815,5880,29645]);
+  for(const item of products) delete item.offers[0].price;
   const withoutCity=createCorelabData(products,undefined,{paymentPricing:'p1'});
   assert.deepEqual(withoutCity.getBuildCandidates('Павлодар','PAV'),[]);
   const paidInFull=withoutCity.getBuildCandidates('Павлодар','PAV',{budgetPayment:'full'});
   assert.deepEqual(paidInFull.map(({offer})=>[offer.price,offer.loanPrice,offer.days]),
     samples.map(()=>[3900,undefined,0]));
-  const otherCity=data.getBuildCandidates('Павлодар','PAV',{priceCity:'Алматы'});
-  assert.deepEqual(otherCity,[]);
 });

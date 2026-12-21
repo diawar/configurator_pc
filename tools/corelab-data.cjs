@@ -73,7 +73,8 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
       let offers=item.offers.flatMap(source=>{
         const cityPrice=source?.cityPrices?.[priceCity];
         const priceBonus=cityPrice?.priceBonus??source?.priceBonus;
-        const loanPrice=p1?roundedLoanPrice(cityPrice?.price):Number(cityPrice?.price??source?.price);
+        const loanPrice=p1?(roundedLoanPrice(cityPrice?.price)??roundedLoanPrice(source?.price)):
+          Number(cityPrice?.price??source?.price);
         const stockPrice=p1&&budgetPayment==='full'?Math.ceil(Number(priceBonus)):loanPrice;
         return getOffers({priceLoan:stockPrice,priceBonus,dealersData:source?.dealersData},
           destinationWarehouses,city,{organizationPolicy:true}).map(offer=>(

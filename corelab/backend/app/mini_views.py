@@ -286,7 +286,7 @@ def builder_product_feed(db, organization_id, organization, sku_over):
         product_ids[product.id] = sku
         city_prices = p1_city_prices(offer.raw_data) if organization_id == 1 else {}
         item["offers"].append({
-            **({"price": str(offer.price)} if organization_id != 1 else {}),
+            **({"price": str(offer.price)} if offer.price is not None else {}),
             "dealersData": offer.raw_data.get("dealersData"),
             **({"priceBonus": str(offer.price_bonus)} if offer.price_bonus and offer.price_bonus > 0 else {}),
             **({"cityPrices": city_prices} if city_prices else {}),
