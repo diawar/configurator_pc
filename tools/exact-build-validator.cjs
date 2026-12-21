@@ -250,7 +250,7 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     if(ram.capacityGB*item('ram').quantity<Math.max(workload.minMemoryGB,preferences.minMemoryGB||0))issue('requested_memory_insufficient','Объём RAM');
     if(!manualEdit){
       for(const [category,{row,spec}] of selected){
-        const colorProblem=colorIssue(row,spec,requiredColors);
+        const colorProblem=colorIssue(row,spec,requiredColors,preferences,request.tasks);
         if(colorProblem==='color_unknown')unknown(colorProblem,category);
         else if(colorProblem)issue(colorProblem,category);
       }

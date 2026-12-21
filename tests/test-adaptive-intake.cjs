@@ -30,6 +30,8 @@ test('94: explicit models and cheapest mode leave only the payment basis before 
 test('explicit memory layout is enforced for a minimum with and without a numeric limit',async()=>{
  const rows=createBuildFixture().getBuildCandidates();
  rows[0].product.name=rows[0].component.officialModel='AMD Ryzen 5 7500F';
+ const ice=structuredClone(rows[3]);ice.skuOver=ice.product.skuOver='91';
+ ice.component.facts.graphicsCardSpecifications.value.color='Белый';ice.offer.price-=1500;rows.push(ice);
  const low=structuredClone(rows[2]);low.skuOver=low.product.skuOver='77';low.offer.price=1;
  low.component.facts.memorySpecifications.value.capacityGB=8;rows.push(low);
  const branch={code:'PAV',source_label:'OVER PAV',city:'Алматы',name:'Shop',kind:'branch',active:true};
@@ -49,9 +51,43 @@ test('explicit memory layout is enforced for a minimum with and without a numeri
     }});
   assert.equal(r.status,200,JSON.stringify(r.payload).slice(0,290));assert.equal(audited,1);
   const build=r.payload.build;
+  assert.equal(build.parts.find(p=>p.category==='Видеокарты').skuOver,'91');
+  const stats=r.payload.wishAudit.priceSearch;
+  assert.equal(stats.considered,stats.evaluated+stats.pruned);
+  assert.ok(stats.earlyCuts>=0&&stats.evaluated>=1);
   assert.equal(build.parts.find(p=>p.skuOver==='3')?.quantity,1);
   assert.equal(build.overBudget,!!budget);assert.equal(build.budget,budget||build.total);
  }
+});
+test('minimum cost compares a bare case plus both fans against factory cooling',()=>{
+ const {buildPc}=require('../tools/pc-builder.cjs');
+ const rows=createBuildFixture().getBuildCandidates();
+ rows[1].component.facts.motherboardSpecifications.value.fanHeaders=2;
+ const bare=structuredClone(rows[7]);bare.skuOver=bare.product.skuOver='18';
+ Object.assign(bare.component.facts.caseSpecifications.value,{preinstalledFans:'0',fanMounts:['front 120 mm','rear 120 mm']});
+ bare.offer.price=27000;rows.push(bare);
+ for(const [skuOver,price] of [['19',1697],['20',1460]])rows.push({skuOver,category:'Охлаждение для корпусов ПК',
+    product:{skuOver,name:'120 mm fan'},offer:{price,quantity:2,days:0,supplier:'OVER PAV',local:true},
+    component:{facts:{caseFanSpecifications:{value:{size:'120 x 120 mm',connector:[{kind:'fan_pwm_4pin',count:1,current_a:0.2}]}}}}});
+ const run=()=>buildPc({localData:{getBuildCandidates:()=>rows},city:'Алматы',cpu:'AMD',purpose:'Для игр',
+    budget:700000,partPreferences:{skus:{},minimumCost:true}}).build;
+ const first=run();
+ assert.equal(first.parts.find(p=>p.skuOver==='20')?.quantity,2);
+ assert.ok(first.parts.some(p=>p.skuOver==='18'));
+ bare.offer.price=28000;
+ const second=run();
+ assert.ok(second.parts.some(p=>p.skuOver==='8'));
+ assert.equal(second.total-first.total,80);
+ assert.ok(second.searchStats.checked>=2);
+});
+test('explicit colour requirements still apply to minimum builds',()=>{
+ const {colorIssue}=require('../tools/build-color.cjs');
+ const gpu={category:'Видеокарты',product:{name:'RTX 5060 Ice'}};
+ const pref={minimumCost:true};
+ assert.equal(colorIssue(gpu,{color:'Белый'},[],pref,'бюджетно'),null);
+ assert.equal(colorIssue(gpu,{color:'Белый'},[],pref,'без белого'),'white_not_requested');
+ assert.equal(colorIssue(gpu,{color:'Чёрный'},[gpu.category],pref),'color_mismatch');
+ assert.equal(colorIssue(gpu,{color:'Белый'},[],{}),'white_not_requested');
 });
 test('optional or ambiguous inputs do not force a layout or payment',()=>{
  assert.equal(intakeChoices('DDR5 1x16 или 2x8 GB').memory,null);

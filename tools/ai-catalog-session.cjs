@@ -40,7 +40,7 @@ function createAiCatalogSession({localData,organizationId,city,pickupBranch,requ
   const color=require('./build-color.cjs'),requiredColors=color.colorCategories(request.partPreferences,request.tasks);
   const editingFloor=editingSsdFloor(request);
   const eligible=rows.filter(r=>(!editingFloor||r.category!==ssdCategory||r.component?.facts?.solidStateDriveSpecifications?.value?.capacityGB>=editingFloor)&&
-    allowsDrive(r,request.partPreferences)&&!color.colorIssue(r,r.component?.facts?.[CATEGORY_FACT[r.category]]?.value,requiredColors)&&(r.category!=='Оперативная память'||!['AMD','Intel'].includes(request.cpu)||ramPlatformFit(r,request.cpu)==='yes')&&Object.hasOwn(CATEGORY_FACT,r.category)&&Number.isFinite(r.offer?.price)&&r.offer.price>0&&
+    allowsDrive(r,request.partPreferences)&&!color.colorIssue(r,r.component?.facts?.[CATEGORY_FACT[r.category]]?.value,requiredColors,request.partPreferences,request.tasks)&&(r.category!=='Оперативная память'||!['AMD','Intel'].includes(request.cpu)||ramPlatformFit(r,request.cpu)==='yes')&&Object.hasOwn(CATEGORY_FACT,r.category)&&Number.isFinite(r.offer?.price)&&r.offer.price>0&&
     Number.isSafeInteger(r.offer.quantity)&&r.offer.quantity>0&&
     (r.category!=='Видеокарты'||!workloadGpuIssue(r.component?.facts?.graphicsCardSpecifications?.value||{},workload,preferences.workloadGpu?.minVramGB)));
   const bySku=new Map(eligible.map(r=>[r.skuOver,r]));

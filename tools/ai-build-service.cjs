@@ -231,7 +231,8 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     if(!preferred.ok)return {status:422,payload:{error:'requirements_unmet',
       reasons:preferred.reasons?.slice(0,4)||['Нет совместимой сборки с заданными требованиями.']}};
     const best=preferred.build;
-    request.priceSearch={evaluated:best.alternatives+1,lowestTotal:best.total,customerLimit:openPrice?null:budgetLimit};
+    const {considered,checked,earlyCuts}=best.searchStats;
+    request.priceSearch={considered,pruned:considered-checked,earlyCuts,evaluated:checked,lowestTotal:best.total,customerLimit:openPrice?null:budgetLimit};
     const target=best.pickupOptions?.find(p=>p.total===best.total);
     branch=branches.find(b=>b.code===target?.code)||branch;
     scope.pickupBranch=branch.code;
@@ -661,6 +662,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const provider=providerFactory({organizationId,runId,comparisonMode:true});
       wishAudit=await require('./customer-wishes.cjs').review({offers,request,batch:Boolean(callBudget),conversation:body.conversation,rows,signal,previous:body.repairWishes,
         provider:wishJournal?wishJournal.wrap('wish_audit',provider):provider});
+      if(request.priceSearch)wishAudit.priceSearch=request.priceSearch;
     }catch(error){
       if(signal?.aborted)throw error;
       return {status:503,payload:{error:'ai_audit_incomplete',

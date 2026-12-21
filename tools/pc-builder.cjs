@@ -461,6 +461,9 @@ function gamingBudgetError({city,purpose,budget,pickupBranch,cpu,proposalParts,c
 }
 
 function buildPcWithStorage(options, minimumSsdGB) {
+  // Aggregate across pickup branches. An early cutoff may cover an entire subtree.
+  const searchStats={considered:0,checked:0,earlyCuts:0};
+  options={...options,searchStats};
   const {localData, city, pickupBranch} = options;
   if (typeof city !== 'string' || !city.trim() || city.length > 120) return {ok:false, code:'invalid_build_request'};
   // Historical test fixtures have no organization directory.
@@ -488,7 +491,7 @@ function buildPcWithStorage(options, minimumSsdGB) {
   return best;
 }
 
-function buildForBranch({localData, city, destinationBranch, budget, cpu, purpose, minimumSsdGB, requestedModels=[], tasks = '', graphicsPreference = null, partPreferences = null, minimizeOfficeCaseCost=false, coolingReserve:requireCoolingReserve=false, buildEngine=null, onProgress = null}) {
+function buildForBranch({searchStats,localData, city, destinationBranch, budget, cpu, purpose, minimumSsdGB, requestedModels=[], tasks = '', graphicsPreference = null, partPreferences = null, minimizeOfficeCaseCost=false, coolingReserve:requireCoolingReserve=false, buildEngine=null, onProgress = null}) {
   let preferred;
   try{preferred=validatePartPreferences(partPreferences);}catch{return {ok:false,code:'invalid_build_request'};}
   const color=require('./build-color.cjs');
@@ -497,7 +500,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
   const requiredColors=color.colorCategories(preferred,tasks);
   const whiteBuild=requiredColors.length>0;
   const isWhite=row=>color.isWhite(fact(row?.component,CATEGORY_FACT[row?.category])?.color);
-  const matchesColor=row=>!color.colorIssue(row,fact(row.component,CATEGORY_FACT[row.category]),requiredColors);
+  const matchesColor=row=>!color.colorIssue(row,fact(row.component,CATEGORY_FACT[row.category]),requiredColors,preferred,tasks);
   const destinationCity = typeof localData.getBranches === 'function' ? city : CITY_ALIAS[city] || city;
   const validCity = typeof localData.getBranches === 'function' ? localData.getBranches(destinationCity).length > 0 : ['Алматы', 'Астана', 'Павлодар'].includes(destinationCity);
   if (!validCity || !amount(budget) ||
@@ -527,7 +530,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
   const workloadProfile=profileFor(purpose,preferred,tasks);
   const requirements=workloadRequirements(workloadProfile);
   const gaming = purpose === 'Для игр'||workloadProfile.tasks.some(task=>task.application==='gaming');
-  const minimizeCaseCost=minimizeOfficeCaseCost&&purpose==='Для офиса'&&!gaming;
+  const minimizeCaseCost=preferred.minimumCost===true||minimizeOfficeCaseCost&&purpose==='Для офиса'&&!gaming;
   const workloadCpu=new Map(),workloadGpu=new Map();
   const workloadScore=assessment=>assessment?.score==null?0:assessment.score*0.24;
   const gpuRequired = gaming || requirements.requiresGpu || workloadProfile.tasks.some(task=>task.operation==='gpu_render') || preferred.workloadGpu?.mode==='required' || preferred.includeGpu===true || !!preferred.skus['Видеокарты'];
@@ -584,7 +587,11 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
   let best = null;
   let buildCount = 0;
   const minimize=preferred.minimumCost===true;
-  const canImproveOnPrice=floor=>!best||floor<=((minimize||best.build.overBudget)?best.build.total:budget);
+  const canImproveOnPrice=floor=>{
+    if(!best||floor<=((minimize||best.build.overBudget)?best.build.total:budget))return true;
+    if(minimize)searchStats.earlyCuts++;
+    return false;
+  };
   const reviewReasons = new Set();
   const needs=(message)=>reviewReasons.add(message);
   if(whiteBuild){
@@ -740,8 +747,9 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
             if(fit==='review')needs(`Вентилятор ${row.skuOver}: не распознана схема питания или контроллер`);
             return fit==='yes'?[{row:offer===row.offer?row:{...row,offer},spec,quantity}]:[];
           });
-          if(minimizeCaseCost)fans.sort((a,b)=>a.row.offer.price*a.quantity-b.row.offer.price*b.quantity||a.row.offer.days-b.row.offer.days);
-          availableFans.set(layoutKey,{fans,externalPower});
+          if(minimizeCaseCost)fans.sort((a,b)=>a.row.offer.price*a.quantity-b.row.offer.price*b.quantity||
+            a.row.offer.days-b.row.offer.days||a.row.skuOver.localeCompare(b.row.skuOver));
+          availableFans.set(layoutKey,{fans,externalPower}); // Ordered by the cost of the entire required fan set.
         }
         const {fans,externalPower}=availableFans.get(layoutKey);
         for(const {row,spec,quantity} of fans){
@@ -1216,6 +1224,8 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
                   const fixedPrice=psuPrice+caseRow.offer.price;
                   const priceLimit=Math.min(preferred.maxTotal??Infinity,best?(best.build.overBudget?best.build.total:budget):Infinity)-fixedPrice;
                   const choices=coolerChoices(caseRow,enclosure,gpuRow,gpu,priceLimit);
+                  // Each choice completes the parts tuple with a cooler and all required fans.
+                  if(minimize)searchStats.considered+=choices.length;
                   for(const {row:coolerRow,cooling,price,days,score,balance,penalty} of choices){
                   if(price>priceLimit||!canImproveOnPrice(fixedPrice+price))break;
                   if(cannotBeatUtility(baseUtility+efficiencyUtility+score+balance-penalty))continue;
@@ -1256,6 +1266,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
                   if(Object.entries(preferred.skus).some(([category,sku])=>
                     !parts.some(row=>row.category===category&&row.skuOver===sku)))continue;
                   if ([...requiredCategories].some(category => !parts.some(row => row.category === category))) continue;
+                  if(minimize)searchStats.checked++;
                   const candidate = {
                     city: destinationCity,purpose,tasks,budget,rulesVersion,total,overBudget,unratedCount,
                     ...(singleMemoryFallback?{singleMemoryFallback:true}:{}),
@@ -1333,7 +1344,7 @@ function buildForBranch({localData, city, destinationBranch, budget, cpu, purpos
   try { schedule=buildSchedule(createdAt, selected.maxTransferBusinessDays, localData.getOperations?.() || {}, {parts:selected.parts,destinationCity,destinationBranch,urgent,requireBranches:typeof localData.getOperations==='function'}); }
   catch { return {ok:false,code:'needs_review',city:destinationCity,reasons:['Проверьте календари складов отправления и филиала сборки.'],rulesVersion}; }
   return {ok:true,...(minimize?{minimize}:{}),utility:best.utility,build:{...selected,advantages:buildAdvantages(selected.parts,inventory,{...selected,partPreferences:preferred}),...schedule,...(fpsEstimate?{fpsEstimate}:{}),...(gameBenchmark?{gameBenchmark}:{}),createdAt,expiresAt:quoteExpiry(createdAt,selected.parts),priceValidDays:1,
-    assemblyFree:true,alternatives:buildCount-1,
+    assemblyFree:true,alternatives:buildCount-1,...(minimize?{searchStats}:{}),
     remainingBudget:Math.max(0,budget-selected.total)}};
 }
 

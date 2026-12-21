@@ -15,7 +15,7 @@ type Review={reason:string;findings?:Finding[]
  role?:string;readyDate?:string;cases?:{name:string;total:number;findings:Finding[]}[]}
 type Preferences={
  turns:{role:'assistant'|'user';text:string}[];changed:boolean
- audit?:Review & {state:string;groups?:Review[];omitted?:number}
+ audit?:Review & {state:string;priceSearch?:{considered:number;pruned:number;evaluated:number;earlyCuts:number};groups?:Review[];omitted?:number}
 }
 const wishLabels:Record<string,string>={met:'Выполнено',partial:'Частично',unmet:'Не выполнено',unknown:'Нет данных'}
 function Findings({items}:{items?:Finding[]}){
@@ -30,6 +30,7 @@ function CustomerPreferences({data}:{data:Preferences}){
  const groups=audit?.groups??(audit?[audit]:[])
  return <section className="orders-detail-section order-wishes"><h3>Анализ пожеланий клиента</h3>
   {changed&&<p className="wish-warning">Состав изменён после проверки. Ниже приведён анализ исходного предложения.</p>}
+  {audit?.priceSearch&&<p>Поиск минимальной цены · Комбинаций рассмотрено — {audit.priceSearch.considered}, отсеяно — {audit.priceSearch.pruned}, прошли проверку подбора — {audit.priceSearch.evaluated}.<br/>Ветвей поиска исключено заранее по цене — {audit.priceSearch.earlyCuts}. На аудит ИИ передана лучшая сборка.</p>}
   {!audit&&<p>Проверка пожеланий не проводилась.</p>}
   {groups.map((group,index)=>{
    const first=group.cases?.[0]

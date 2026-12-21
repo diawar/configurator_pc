@@ -21,7 +21,10 @@ function namedColor(row){
   if(/\bblack\b|(?<![а-яё])(?:чёрн|черн)(?:ый|ая|ое|ые)(?![а-яё])/iu.test(name))return 'black';
   return null;
 }
-function colorIssue(row,spec,requiredColors){
+function colorIssue(row,spec,requiredColors,preferences,tasks=''){
+  // Price-only requests may mix colours unless the customer specified a finish.
+  if(preferences?.minimumCost&&!preferences.colorPreference&&!requiredColors.length&&
+    !/(?:бел(?:ый|ая|ое|ые|ого|ую|ым|ом|ых|ыми|ой)|ч[её]рн|графитов|серебрист|розов|цвет[аеу]|\b(?:white|black|pink|silver|snow)\b)/iu.test(tasks))return null;
   const verifiedWhite=isWhite(spec?.color);
   if(requiredColors.includes(row.category))
     return !spec?.color?'color_unknown':verifiedWhite?null:'color_mismatch';

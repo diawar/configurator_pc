@@ -178,7 +178,7 @@ function caseChoices(build,context){
     const kind=meta.kind||(initial.dimensions&&volume(meta)<volume(initial)?'compact':
       meta.frontPanel==='Сплошная'?'solid':'other');
     const specs=row.component.facts.caseSpecifications.value;
-    if(colorIssue(row,specs,requiredColors))continue;
+    if(colorIssue(row,specs,requiredColors,request.partPreferences,request.tasks))continue;
     for(const fan of caseFanOptions(request,fanRows,specs,board,cooler)){
       if(fixedPrice+row.offer.price+fan.cost>ceiling)break;
       const candidate=[...parts,{skuOver:row.skuOver,quantity:1},...fan.parts];
