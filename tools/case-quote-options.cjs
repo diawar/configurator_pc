@@ -11,7 +11,7 @@ const {partKey}=require('./customer-offer-comparison.cjs');
 const {colorCategories,colorIssue}=require('./build-color.cjs');
 
 const enclosure='Корпуса';
-const CASE_MENU_VERSION=3;
+const CASE_MENU_VERSION=4;
 const appearanceLabels={mesh:'Сетчатый',panoramic:'Панорамный',compact:'Компактный',vented:'С вентиляционными секциями',
   combined:'С комбинированной передней панелью',solid:'Со сплошной панелью',other:'Другой корпус'};
 
@@ -80,6 +80,31 @@ function caseUpgradeBenefits(before,after,oldParts,newParts,{creative,board,inde
   return benefits.slice(0,2);
 }
 
+// Compare complete quotes, including any fans required for airflow.
+function gamingCases(group,initial,ceiling,minimum){
+  const {build,original}=group;
+  const price=c=>c.original?build.total:c.checked.total;
+  const meta=c=>c.original?initial:c.meta;
+  const glass=c=>meta(c).sidePanel==='Стекло';
+  const equipped=c=>c.original?!build.parts.some(p=>p.category===fanCategory):c.equipped;
+  const cooling=c=>equipped(c)&&installedFanCount(meta(c).installedFans)>=3;
+  const argb=c=>/\ba[ -]?rgb\b/i.test(meta(c).installedFans||'');
+  const choices=[original,...group.candidates.filter(c=>c.checked.schedule.readyDate<=build.readyDate&&price(c)<=ceiling)];
+  const cheap=(a,b)=>price(a)-price(b);
+  const lowest=choices.slice().sort(cheap)[0];
+  const cap=price(lowest)+Math.min(15000,price(lowest)*.03);
+  const score=c=>8*cooling(c)+4*equipped(c)+2*argb(c)+Number(c.kind==='panoramic');
+  const styled=choices.filter(glass).sort((a,b)=>score(b)-score(a)||cheap(a,b));
+  const preferred=styled.find(c=>price(c)<=cap);
+  const main=minimum?original:preferred||lowest;
+  const alternatives=styled.filter(c=>c!==main);
+  if(minimum||!preferred)alternatives.sort(cheap);
+  const selected=main.original?build.caseAppearance:main.meta;
+  selected.gamingPreferred=true;
+  if(cooling(main))selected.preferredCooling=true;
+  group.ranked=[main,...alternatives];
+}
+
 function caseChoices(build,context){
   const {scope,data,searchData=data,branch,urgencyPlan,preserveCase=false,preferCooling=false}=context;
   const {city,request}=scope;
@@ -115,10 +140,12 @@ function caseChoices(build,context){
   const fanRows=source.filter(r=>r.category===fanCategory).map(r=>({
     skuOver:r.skuOver,name:r.product.name,stock:r.offer.quantity,price:r.offer.price,largerOffers:r.largerOffers,
     specifications:r.component?.facts?.caseFanSpecifications?.value}));
-  const ceiling=build.effectiveBudget??build.budget;
+  const minimum=request.partPreferences?.minimumCost===true&&build.purpose==='Для игр';
+  const openMinimum=minimum&&(request.priceSearch?.customerLimit===null||request.budget===Number.MAX_SAFE_INTEGER);
+  const ceiling=Math.min(openMinimum?Number.MAX_SAFE_INTEGER:build.effectiveBudget??build.budget,request.partPreferences?.maxTotal||Infinity);
   const validators=new Map();
   function check(code,parts){
-    if(!validators.has(code))validators.set(code,createExactBuildValidator({...scope,pickupBranch:code,localData:searchData}));
+    if(!validators.has(code))validators.set(code,createExactBuildValidator({...scope,request:openMinimum?{...request,budget:ceiling}:request,pickupBranch:code,localData:searchData}));
     const validator=validators.get(code);
     return validator.validate({snapshotId:validator.snapshotId,parts});
   }
@@ -141,6 +168,7 @@ function caseChoices(build,context){
       ...(urgencyPlan?{inCity:index.get(part.skuOver)?.offer.local===true}:{})}));
     return {city,purpose,tasks,budget,effectiveBudget,createdAt,expiresAt,rulesVersion,assemblyFree,
       priceValidDays,comparisonVersion,buildEngine,urgent,fpsEstimate,memoryTradeoff,catalogFallback,catalogTradeoff,offerRole,total:checked.total,overBudget:false,
+      ...(openMinimum?{budget:Math.ceil(checked.total),effectiveBudget:Math.ceil(checked.total)}:{}),
       ...(paymentPricing?{paymentPricing}:{}),...(budgetPayment?{budgetPayment}:{}),
       ...(gameBenchmark?{gameBenchmark}:{}),
       ...(deliveryPriority?{deliveryPriority}:{}),
@@ -218,6 +246,13 @@ function caseChoices(build,context){
   // Automatic offers only. Compare complete, already validated quotes, never
   // trade away a GPU or change a customer's locked fan kit to fund the case.
   const performancePc=build.purpose==='Для игр'||creative;
+  if(preferCooling&&build.purpose==='Для игр'&&!preserveCase&&!priority&&!requestedStyle&&
+    !build.manualEdit&&!request.manualEdit&&!request.partPreferences?.skus?.[fanCategory]&&build.readyDate){
+    if(!/без (?:стекла|подсветки|argb|rgb)|закрыт[а-яё]* корпус|глух[а-яё]* (?:стенк|панел)/iu.test([request.tasks,request.customerWishes].join(' ')))
+      gamingCases(group,initial,ceiling,minimum);
+    else group.ranked=[original];
+    return group;
+  }
   if(preferCooling&&performancePc&&!preserveCase&&!priority&&!requestedStyle&&
     !build.manualEdit&&!request.manualEdit&&!request.partPreferences?.skus?.[fanCategory]&&
     !build.parts.some(p=>p.category===fanCategory)&&build.readyDate){

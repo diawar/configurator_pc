@@ -9,6 +9,26 @@ const {fanCategory}=require('../tools/case-fan-options.cjs');
 const {caseAppearance}=require('../tools/case-quote-options.cjs');
 const {distinctCaseQuotes}=require('../app/quote-part-order.js');
 
+test('minimum gaming quotes include separate fan cost in both engines',async()=>{
+  const {request,context}=fixture();
+  const rows=context.initialData.getBuildCandidates();
+  const box=rows.find(r=>r.skuOver==='8');
+  box.component.facts.caseSpecifications.value.sidePanel='Сталь';
+  const glass=rows.find(r=>r.skuOver==='glass');
+  glass.offer={...box.offer,price:box.offer.price+8000};
+  rows.splice(0,rows.length,...rows.filter(r=>r.category!=='Корпуса'||r===box||r===glass));
+  const body={...request,budget:null,partPreferences:{skus:{},minimumCost:true}};
+  const local=await require('../tools/preview-app.cjs').calculateLocalBuildResponse({...body,buildEngine:'local'},context.initialData,undefined,1);
+  const ai=await calculateAiBuildResponse(body,{...context,includeCaseOptions:true});
+  for(const result of [local,ai]){
+    assert.equal(result.status,200,result.payload.error);
+    const build=result.payload.build;
+    assert.equal(build.caseAppearance.sku,'8');
+    assert.equal(build.caseOptions?.[0].caseAppearance.sku,'glass');
+    assert.equal(build.caseOptions[0].total-build.total,4000);
+  }
+});
+
 function fixture(){
   const city='Павлодар';
   const branch={code:'PAV',name:'Павлодар',source_label:'OVER PAV',city,kind:'branch',active:true};
@@ -260,6 +280,18 @@ test('automatic gaming and discrete creative defaults improve a single-fan case 
  };
  assert.equal(await audit(false),'panorama');
  assert.equal(await audit(true),'8');
+ // A closed case is justified by a significant saving or a minimum-price request.
+ Object.assign(simple.component.facts.caseSpecifications.value,{sidePanel:'Сталь'});
+ assert.equal(menus().caseAppearance.sku,'panorama');
+ const minimum={partPreferences:{minimumCost:true,skus:{}},priceSearch:{customerLimit:null},budget:base.total};
+ const low=menus({budget:base.total,effectiveBudget:base.total},{},minimum);
+ assert.equal(low.caseAppearance.sku,'8');
+ assert.equal(low.caseOptions[0].total-base.total,3000);
+ assert.equal(low.caseOptions[0].budget,low.caseOptions[0].total);
+ const capped=menus({budget:base.total,effectiveBudget:base.total},{},{...minimum,priceSearch:{customerLimit:base.total}});
+ assert.equal(capped.caseOptions,undefined);
+ for(const row of rows)if(['panorama','mesh','one-side'].includes(row.skuOver))row.offer.price+=16000;
+ assert.equal(menus().caseAppearance.sku,'8');
 });
 
 test('deadline preview offers the next verified date when the branch cannot build today',async()=>{

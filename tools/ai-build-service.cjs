@@ -654,7 +654,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const auditWishes=assessWishes&&!catalogFallback;
   const preferCooling=!body.proposalParts&&!body.changeRequest&&!manualEdit&&!fixedComposition;
   const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling,optimizeOffice:preferCooling&&!restoreOffers?.length}));
-  const offers=minimize?[build]:withCaseMenus([build,...variants],contexts,auditWishes?4:2);
+  const offers=minimize&&build.purpose!=='Для игр'?[build]:withCaseMenus([build,...variants],contexts,auditWishes?4:2);
   let wishAudit;
   if(auditWishes){
     const started=performance.now();

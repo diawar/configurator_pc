@@ -86,7 +86,8 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
     }});
   }
   const ceiling=Math.min(body.budget,partPreferences.maxTotal??Infinity);
-  const earliestPlan=!urgentPlan&&branches.length?planEarliestBuild({data:localData,request:options,branches,search(scoped,plan){
+  const cheapestGaming=body.purpose==='Для игр'&&partPreferences.minimumCost===true;
+  const earliestPlan=!cheapestGaming&&!urgentPlan&&branches.length?planEarliestBuild({data:localData,request:options,branches,search(scoped,plan){
     const result=buildPc({...options,localData:scoped,pickupBranch:plan.branch.code});
     return result.ok&&!result.build.overBudget&&result.build.readyDate<=plan.readyBy?
       {result,total:result.build.total,singleMemoryFallback:result.build.singleMemoryFallback}:null;
@@ -128,7 +129,7 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
     const request={...body,tasks:body.tasks||'',partPreferences:options.partPreferences};
     const comparePerformance=body.purpose==='Для игр'&&Boolean(earliestPlan)&&!body.changeRequest;
     const performanceOffer=comparePerformance?strongerGamingBuild(build,{data:localData,branch,organizationId,request}):null;
-    const variants=performanceOffer?[performanceOffer]:catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
+    const variants=cheapestGaming?[]:performanceOffer?[performanceOffer]:catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
       officeCpuAlternatives:minimizeOfficeCaseCost,request,urgencyPlan:urgentPlan});
     if(branch){
       const scope={organizationId,city:build.city,pickupBranch:branch.code,request};
