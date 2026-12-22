@@ -107,6 +107,7 @@ document.addEventListener?.('visibilitychange',()=>{
   if(!document.hidden && brandingReady && !demoMode)void refreshHoliday();
 });
 function showBrandName(name){
+  document.documentElement.classList.toggle("over-header",organizationId===1 && name.toUpperCase()==="OVER");
   document.documentElement.classList.toggle('app-name-branding',name===appName);
   document.querySelectorAll('.brand-name').forEach(node=>{node.textContent=name;});
 }

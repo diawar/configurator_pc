@@ -569,3 +569,12 @@ main:has(:is(#order-panel, #build-editor):not([hidden])) :is(#conversation, #com
 @media (prefers-reduced-motion:reduce){
  .new-year header::after,.new-year .message:has(.start:not(:disabled))::before{animation:none}
 }
+
+.mobile-brand .over-lockup {display:none}
+.over-header .mobile-brand > :not(.over-lockup),
+.over-header.new-year .mobile-brand::before,
+.over-header.new-year .mobile-brand::after {display:none!important}
+.over-header .mobile-brand .over-lockup {display:inline-flex;align-items:center;gap:7px}
+.over-lockup img {width:32px;height:32px;border-radius:24%}
+.over-lockup svg {width:94px;height:16px}
+@media(max-width:340px){.over-lockup img{width:27px;height:27px}.over-lockup svg{width:78px}}
