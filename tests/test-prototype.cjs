@@ -1047,6 +1047,24 @@ test('a Telegram case link opens the requested saved case without starting check
   assert.equal(p.run('state.step'),'proposal');
   assert.equal(p.run('form.hidden'),true);
 });
+test('landing links skip only the purpose question for a fresh start',()=>{
+  for(const [key,purpose] of [['games','Для игр'],['work','Для работы и творчества'],['office','Для офиса']]){
+    const p=prototype({search:'?demo=1&tgWebAppStartParam=over_'+key});
+    p.start();p.choose('Алматы');
+    assert.equal(p.run('state.purpose'),purpose);
+    assert.equal(p.run('state.step'),'tasks');
+    p.run('reset(true)');p.start();p.choose('Алматы');assert.equal(p.run('state.step'),'purpose');
+  }
+  const p=prototype({search:'?demo=1&tgWebAppStartParam=unknown'});
+  p.start();p.choose('Алматы');assert.equal(p.run('state.step'),'purpose');
+});
+test('landing does not overwrite a saved purpose',()=>{
+  const storage=chatStorage(),p=prototype({storage});
+  p.start();p.choose('Алматы');p.choose('Для офиса');p.run('saveChat()');
+  const next=prototype({storage,telegram:{},location:{hash:'#tgWebAppData=start_param%3Dover_games'}});
+  assert.equal(next.run('state.purpose'),'Для офиса');
+  next.run('reset(true)');next.start();assert.equal(next.run('state.purpose'),'Для игр');
+});
 test('reload restores conversation, draft and working CPU selection without replaying submissions',()=>{
   const storage=chatStorage();const p=prototype({storage});
   p.start();p.choose('Алматы');p.choose('Для офиса');

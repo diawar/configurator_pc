@@ -3437,6 +3437,14 @@ async function openSavedCalculation(token,{explicit=false}={}){
     if(currentGeneration===generation){openingSavedCalculation=false;updateWelcomeStart();}
   }
 }
+function landingPurpose(){
+  const hash=new URLSearchParams((window.location.hash||'').slice(1));
+  const key=window.Telegram?.WebApp?.initDataUnsafe?.start_param
+    || new URLSearchParams(window.location.search).get('tgWebAppStartParam')
+    || hash.get('tgWebAppStartParam') || new URLSearchParams(hash.get('tgWebAppData')||'').get('start_param');
+  return new Map([['over_games','Для игр'],['over_work','Для работы и творчества'],['over_office','Для офиса']]).get(key);
+}
+let pendingPurpose=landingPurpose();
 function reset(clearSavedCalculation=false) {
   openingSavedCalculation=false;
   closeBuildEditor();
@@ -3457,11 +3465,23 @@ function reset(clearSavedCalculation=false) {
   input.removeAttribute('aria-invalid');
   const box=bot('<h1 id="welcome-heading">'+(brandingReady?welcomeHeading():'')+'</h1><div id="welcome-season">'+holidayBanner()+'</div><p class="muted welcome-copy">Поможем выбрать то, что подходит именно Вам. Расскажите о своих задачах — найдём решение вместе.</p><div class="welcome-meta"><span>'+icon('arrow-up-right')+' Быстрый подбор</span><span>'+icon('check')+' Понятные рекомендации</span></div>');
   const start=document.createElement('button');start.className='primary start';start.innerHTML='<span class="start-copy"><strong>Старт</strong><small>Начнём с Ваших задач</small></span><img class="catalog-loading-icon" src="corelab-logo.png?v=over-chip" alt="" width="42" height="42"><span class="start-arrow">'+icon('arrow-right')+'</span>';
+  if(pendingPurpose){
+    start.querySelector('small').textContent=pendingPurpose;
+    const clear=document.createElement('button');
+    clear.type='button';clear.className='task-skip';clear.textContent='Изменить назначение ПК';
+    clear.addEventListener('click',()=>{
+      pendingPurpose=undefined;clear.hidden=true;
+      start.querySelector('small').textContent='Начнём с Ваших задач';
+    });
+    box.append(clear);
+  }
   welcomeStart=start;updateWelcomeStart();
   start.addEventListener('click',()=>{
     if(state.step!=='welcome'||start!==welcomeStart||openingSavedCalculation||!brandingReady||catalogState==='loading')return;
     if(catalogState==='unavailable'){statusPromise=updateStatus();return;}
-    start.disabled=true;state.journeyStartedAt=Date.now();user('Старт');askCity(true);refreshBrief();});
+    start.disabled=true;state.journeyStartedAt=Date.now();
+    if(pendingPurpose){state.purpose=pendingPurpose;pendingPurpose=undefined;box.querySelector('.task-skip').hidden=true;}
+    user(state.purpose?'Старт · '+state.purpose:'Старт');askCity(true);refreshBrief();});
   box.append(start);scrollLatest();refreshBrief();
 }
 form.addEventListener('submit',event=>{
