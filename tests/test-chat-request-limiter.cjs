@@ -56,6 +56,21 @@ test('HTTP rejects repeated fresh sessions before calling chat service',async t=
   assert.equal(calls,2);
 });
 
+test('verified Telegram users behind one IP have independent counters, unverified launches share IP',async t=>{
+  const server=createServer({notifications:{aliasesFor:()=>['over'],recipient:async(_,alias,data)=>({one:11,two:22})[data]},
+    chatRequestLimiter:createChatRequestLimiter({perMinute:1}),
+    chatService:{chat:async body=>{assert.ok(!('telegramContext' in body));return {ok:true};}}});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const base='http://127.0.0.1:'+server.address().port;
+  for(const [initData,status] of [['one',200],['two',200],['one',429],['bad',200],['fake',429]]){
+    const res=await fetch(base+'/api/chat',{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},
+      body:JSON.stringify({telegramContext:{initData},message:'test'})});
+    assert.equal(res.status,status);
+    if(status===429)assert.equal((await res.json()).limitSource,'client');
+  }
+});
+
 test('organization Retry-After reaches the browser and cannot inject a header',async t=>{
   const server=createServer({chatService:{chat:async()=>{throw new AIError('ai_rate_limited',429,3600);}}});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));

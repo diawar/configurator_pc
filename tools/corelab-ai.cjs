@@ -340,6 +340,15 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     sessionStore?.save(sessionId,session);
     return true;
   }
+  // Only classify turns that are guaranteed to take the deterministic branch below.
+  function isButtonTurn(body){
+    if(typeof body?.message!=='string'||body.message.length>2000||body.buildEngine!=='ai')return false;
+    if(body.stage==='tasks')return skipsTaskQuestions(body.message);
+    if(body.stage!=='initial_build'||!body.selection)return false;
+    const current=sessions.get(body.sessionId);
+    return !current?.discussionStarted&&Boolean((body.queuePolicy==='ai_required'&&body.message===body.selection.cpu)||current?.tasksComplete||skipsTaskQuestions(body.message)||
+      (body.message===body.selection.cpu&&current?.profile?.tasks?.trim()&&current.workloadProfile?.tasks?.length));
+  }
   async function chat(body,{signal}={}) {
     if(!body||typeof body.message!=='string'||!body.message.trim()||body.message.length>2000||
        !['tasks','initial_build','discussion','build_review','build_feedback'].includes(body.stage))throw new AIError('invalid_request');
@@ -363,7 +372,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       session={profile:validateProfile(body.profile),history:[],touched:now(),busy:false,lastCall:-Infinity};
       id=firstId||crypto.randomBytes(24).toString('hex');
     }
-    if(session.busy||(!['build_review','build_feedback'].includes(body.stage)&&now()-session.lastCall<minInterval))throw new AIError('request_in_progress',429);
+    if(session.busy||(!isButtonTurn(body)&&!['build_review','build_feedback'].includes(body.stage)&&now()-session.lastCall<minInterval))throw new AIError('request_in_progress',429);
     if(session.verifiedBuild?.expiresAt&&Date.parse(session.verifiedBuild.expiresAt)<=now()){
       session.previousBuild=session.verifiedBuild;session.verifiedBuild=null;
     }
@@ -415,7 +424,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       // selection still belongs to the separate AI planner and independent audit.
       const knownCatalogOnly=body.stage==='initial_build'&&firstSelection&&body.catalogOnly===true;
       const structuredStart=body.buildEngine==='ai'&&body.stage==='initial_build'&&firstSelection&&
-        (knownCatalogOnly||session.tasksComplete||skipsTaskQuestions(body.message)||
+        (knownCatalogOnly||isButtonTurn(body)||session.tasksComplete||skipsTaskQuestions(body.message)||
           (body.message===body.selection.cpu&&profile.tasks.trim()&&session.workloadProfile?.tasks?.length));
       const catalogueStart={reply:'Учёл Ваши ответы.',tasksClear:true,profile,
         action:{kind:'rebuild',platformSocket:null,changeRequest:null,workloadProfile:session.workloadProfile,
@@ -713,7 +722,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     if(recordBuild(request.sessionId,request,build))return true;
     sessions.delete(request.sessionId);return false;
   }
-  return {status,chat,constraintsForBuild(request){
+  return {status,chat,isButtonTurn,constraintsForBuild(request){
     const session=sessions.get(request?.sessionId);
     return session&&matchesBuildProfile(session.profile,request)?session.constraints:undefined;
   },prioritiesForBuild(request){

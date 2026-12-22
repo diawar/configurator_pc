@@ -7,6 +7,21 @@ const configuration=()=>({provider:'openai',model:'test-model',apiKey:'unit-test
 const result=(changes={})=>({reply:'Уточните, в какие игры Вы играете?',tasksClear:false,profile:{...profile},
   action:{kind:'answer',platformSocket:null,changeRequest:null},...changes});
 
+test('queue intake buttons bypass provider and do not wait for the dialogue interval',async()=>{
+ const service=createChatService({config:configuration,provider:()=>assert.fail('unexpected AI call')});
+ const body={stage:'tasks',message:'Без уточнений',profile,buildEngine:'ai',queuePolicy:'ai_required'};
+ const start=await service.chat(body);
+ for(const sessionId of [start.sessionId,undefined]){
+  const next={...body,stage:'initial_build',sessionId,message:'AMD',selection:{cpu:'AMD',budget:500000}};
+  assert.equal(service.isButtonTurn(next),true);
+  const reply=await service.chat(next);
+  assert.equal(reply.action.kind,'rebuild');
+  assert.equal(reply.profile.budget,500000);
+  assert.equal(service.isButtonTurn({...next,sessionId:reply.sessionId}),false);
+ }
+ assert.equal(service.isButtonTurn({...body,message:'Подбери ПК для игр'}),false);
+});
+
 test('gaming intake confirms the personal brief without offering integrated graphics',async()=>{
  const tasks='Компактный ПК для GTA V, приоритет — максимальная производительность';
  const confirmation='Подберу компактный игровой ПК для GTA V с приоритетом максимальной производительности.';

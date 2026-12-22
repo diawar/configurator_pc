@@ -241,6 +241,35 @@ function createServer({chatService:providedChatService,buildDataProvider:provide
   })}={}) {
 const buildDataProvider=providedBuildDataProvider || buildDataFromCorelab;
 const editorCatalogs=new Map();
+const actionLimiter=createChatRequestLimiter({perMinute:30,perHour:240,newSessionsPerHour:15});
+const orderLimiter=createChatRequestLimiter();
+const verificationLimiter=createChatRequestLimiter({perMinute:180,perHour:3000});
+const verifiedLaunches=new Map();
+async function requestClient(req,org,body){
+  const ip=clientAddress(req);
+  const proof=body?.telegramContext;
+  if(proof!==undefined)delete body.telegramContext;
+  const data=proof?.initData;
+  if(typeof data!=='string'||!data||data.length>4096)return ip;
+  const alias=typeof proof.alias==='string'?proof.alias:'';
+  const key=crypto.createHash('sha256').update(JSON.stringify([org,alias,data])).digest('hex');
+  const known=verifiedLaunches.get(key);
+  if(known?.until>Date.now())return known.client;
+  if(!verificationLimiter.acquire(ip).allowed)return ip;
+  try{
+    const settings=await notifications.refresh?.(org);
+    const aliases=notifications.aliasesFor(org);
+    const bot=alias||settings?.bot_username||(aliases.length===1?aliases[0]:null);
+    if(!bot||!aliases.includes(bot))return ip;
+    const id=Number(await notifications.recipient(org,bot,data));
+    if(!Number.isSafeInteger(id)||id<=0)return ip;
+    const client='tg:'+org+':'+id;
+    const until=Math.min(Date.now()+300000,Number(new URLSearchParams(data).get('auth_date'))*1000+3600000);
+    if(verifiedLaunches.size>=4096)verifiedLaunches.delete(verifiedLaunches.keys().next().value);
+    verifiedLaunches.set(key,{client,until});
+    return client;
+  }catch{return ip;}
+}
 const editorBrowseLimiter=createChatRequestLimiter({perMinute:75,perHour:500});
 function editorCatalog(organizationId){
   const now=Date.now();
@@ -472,7 +501,7 @@ const server=http.createServer(async (req,res)=>{
   }
   if(route==='/api/orders/pdf'&&req.method==='POST'){
     if(req.headers.origin!==`http://${host}`||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')){json(403,{error:'forbidden'});return;}
-    const admission=chatRequestLimiter.acquire(clientAddress(req),{newSession:false});if(!admission.allowed){json(429,{error:'rate_limited'});return;}
+    const admission=orderLimiter.acquire(clientAddress(req),{newSession:false});if(!admission.allowed){json(429,{error:'rate_limited'});return;}
     try{const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>16000){json(413,{error:'request_too_large'});return;}chunks.push(chunk);}
       const body=JSON.parse(Buffer.concat(chunks).toString('utf8'));
       if(size>500&&!(body?.preview===true&&body.downloadLink===true&&typeof body.telegramShare?.initData==='string')){
@@ -510,7 +539,7 @@ const server=http.createServer(async (req,res)=>{
        !/^[a-f0-9]{64}$/.test(signature||'')||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')){
       json(403,{error:'forbidden'});return;
     }
-    const admission=chatRequestLimiter.acquire(clientAddress(req),{newSession:false});
+    const admission=orderLimiter.acquire(clientAddress(req),{newSession:false});
     if(!admission.allowed){json(429,{error:'rate_limited'});return;}
     try{
       const chunks=[];let size=0;
@@ -526,7 +555,7 @@ const server=http.createServer(async (req,res)=>{
   }
   if(route==='/api/orders'&&req.method==='POST'){
     if(req.headers.origin!==`http://${host}`||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')){json(403,{error:'forbidden'});return;}
-    const admission=chatRequestLimiter.acquire(clientAddress(req),{newSession:false});
+    const admission=orderLimiter.acquire(clientAddress(req),{newSession:false});
     if(!admission.allowed){json(429,{error:'rate_limited'});return;}
     try{
       const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>20000){json(413,{error:'request_too_large'});return;}chunks.push(chunk);}
@@ -598,9 +627,10 @@ const server=http.createServer(async (req,res)=>{
     if(req.headers.origin!==`http://${host}`||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')){json(403,{error:'forbidden'});return;}
     try{
       let size=0;const chunks=[];
-      for await(const chunk of req){size+=chunk.length;if(size>8192)throw new Error('request_too_large');chunks.push(chunk);}
+      for await(const chunk of req){size+=chunk.length;if(size>16384)throw new Error('request_too_large');chunks.push(chunk);}
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json(400,{error:'invalid_request'});return;}
       if(body&&typeof body==='object'){
+        if(size>8192&&(!body.telegramContext||Buffer.byteLength(JSON.stringify({...body,telegramContext:undefined}))>8192))throw new Error('request_too_large');
         delete body.conversation;
         delete body.rankBy;
         delete body.constraints;
@@ -614,7 +644,7 @@ const server=http.createServer(async (req,res)=>{
           if(rankBy?.length)body.rankBy=rankBy;
         }
       }
-      const buildClient=clientAddress(req);
+      const buildClient=await requestClient(req,organizationId,body);
       const acceptBuildRequest=(limiter=buildRequestLimiter,options)=>{
         const admission=limiter.acquire(buildClient,options);
         if(admission.allowed)return true;
@@ -668,8 +698,8 @@ const server=http.createServer(async (req,res)=>{
         return;
       }
       if(req.headers['x-build-editor']){
-        const limiter=req.headers['x-build-editor']==='check'?chatRequestLimiter:editorBrowseLimiter;
-        const admission=limiter.acquire(clientAddress(req),{newSession:false});
+        const limiter=req.headers['x-build-editor']==='check'?orderLimiter:editorBrowseLimiter;
+        const admission=limiter.acquire(buildClient,{newSession:false});
         if(!admission.allowed){res.setHeader('Retry-After',admission.retryAfter);json(429,{error:'rate_limited'});return;}
         try{
           const output=await require('./build-editor.cjs').buildEditor(req.headers['x-build-editor'],body,{
@@ -901,11 +931,19 @@ const server=http.createServer(async (req,res)=>{
       for await(const chunk of req){size+=chunk.length;if(size>16384)throw new AIError('request_too_large',413);chunks.push(chunk);}
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw new AIError('invalid_request');}
       if(['tasks','discussion','initial_build','build_review','build_feedback'].includes(body?.stage))stage=body.stage;
-      const admission=chatRequestLimiter.acquire(clientAddress(req),{newSession:!body?.sessionId});
-      if(!admission.allowed){res.setHeader('Retry-After',String(admission.retryAfter));json(429,{error:'ai_rate_limited'});return;}
-      if(customerQueue&&body){
+      if(customerQueue&&body&&typeof body==='object'){
         body.queuePolicy='ai_required';
         delete body.catalogOnly;
+      }
+      const client=await requestClient(req,organizationId,body);
+      const structured=chatService.isButtonTurn?.(body)===true;
+      const admission=(structured?actionLimiter:chatRequestLimiter).acquire(client,{newSession:!body?.sessionId});
+      if(!admission.allowed){
+        console.warn(JSON.stringify({event:'miniapp_dialogue_limited',traceId,organizationId,stage,source:structured?'buttons':'chat',
+          scope:client.startsWith('tg:')?'telegram':'ip',retryAfter:admission.retryAfter}));
+        res.setHeader('Retry-After',String(admission.retryAfter));
+        json(429,{error:'ai_rate_limited',limitSource:'client',...(customerQueue?{catalogFallbackToken:issueCatalogFallback(organizationId)}:{})});
+        return;
       }
       json(200,await chatService.chat(body,{signal:controller.signal}));
     }catch(error){
@@ -914,7 +952,8 @@ const server=http.createServer(async (req,res)=>{
       const code=error instanceof AIError?error.code:'internal_error';
       if(status>=500||code==='request_interrupted')
         console.warn(JSON.stringify({event:'miniapp_dialogue_failed',traceId,organizationId,stage,status,code,elapsedMs:Date.now()-started}));
-      const fallback=customerQueue&&['ai_not_configured','configuration_invalid','unsupported_provider','ai_auth_failed','ai_quota_exceeded'].includes(code);
+      if(status===429)console.warn(JSON.stringify({event:'miniapp_dialogue_limited',traceId,organizationId,stage,source:'service',code,retryAfter:error.retryAfter}));
+      const fallback=customerQueue&&['ai_rate_limited','ai_daily_limit','ai_unavailable','ai_timeout','ai_not_configured','configuration_invalid','unsupported_provider','ai_auth_failed','ai_quota_exceeded'].includes(code);
       json(status,{error:code,...(fallback?{catalogFallbackToken:issueCatalogFallback(organizationId)}:{})});
     }
     return;

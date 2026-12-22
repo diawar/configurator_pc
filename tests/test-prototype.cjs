@@ -62,6 +62,34 @@ test('status retries are bounded and permanent organization errors are not retri
   assert.equal(calls,expected);
  }
 });
+test('temporary chat limit retries once, preserves payment and offers catalogue on repeated failure',async()=>{
+  for(const recover of [false,true]){
+    const calls=[];
+    const profile={city:'Павлодар',purpose:'Для игр',tasks:'Без уточнений',budget:600000,cpu:'AMD',graphicsPreference:null};
+    const p=prototype({search:'',fetcher:async(url,options)=>{
+      if(url.startsWith('api/status'))return {ok:true,json:async()=>({ready:true,catalogLoaded:true,builderAvailable:true,cities:['Павлодар'],customerBuildQueue:true})};
+      if(url.startsWith('api/chat')){
+        calls.push(JSON.parse(options.body));
+        if(recover&&calls.length===2)return {ok:true,json:async()=>({profile,sessionId:'b'.repeat(48),reply:'Готово',action:{kind:'rebuild'}})};
+        return {status:429,ok:false,headers:{get:()=>1},json:async()=>({error:'ai_rate_limited',limitSource:'client',catalogFallbackToken:'approved'})};
+      }
+      return {ok:true,json:async()=>({})};
+    }});
+    await p.run('statusPromise');
+    p.run(`Object.assign(state,${JSON.stringify(profile)},{step:'proposal',budgetPayment:'installment'})`);
+    await p.run("aiTurn('Без уточнений',{budget:600000,cpu:'AMD'},'initial_build')");
+    assert.equal(calls.length,2);
+    assert.equal(calls[0].requestId,calls[1].requestId);
+    if(!recover){
+      p.choose('Подобрать по каталогу');
+      assert.equal(p.run('state.catalogMode'),true);
+      assert.equal(p.run('state.catalogFallbackToken'),'approved');
+    }
+    assert.equal(p.run('state.budgetPayment'),'installment');
+    assert.equal(p.run('state.step'),'build-ready');
+    assert.doesNotMatch(p.run("messages.children.map(m=>m.innerHTML).join('')"),/Предыдущее предложение/);
+  }
+});
 test('AI intake asks for confirmation before the customer enters the durable queue',async()=>{
   const builds=[];
   const profile={city:'Павлодар',purpose:'Для игр',tasks:'Fallout 4',budget:600000,cpu:'AMD',graphicsPreference:null};

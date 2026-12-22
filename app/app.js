@@ -564,6 +564,32 @@ function showBuildProgress(waiting,event){
   waiting.querySelector('.pc-loading')?.setAttribute('aria-label',label);
   const text=waiting.querySelector('.pc-loading-label');if(text)text.textContent=label+'…';
 }
+// Add signed launch data only at the network boundary, never to saved drafts.
+function clientPayload(request){
+  const initData=window.Telegram?.WebApp?.initData;
+  if(!initData)return JSON.stringify(request);
+  return JSON.stringify({...request,telegramContext:{initData,alias:new URLSearchParams(window.location.search).get('bot')}});
+}
+async function sendDialogue(request,signal,pending){
+  for(let attempt=0;;attempt++){
+    const response=await fetch(apiUrl('api/chat'),{
+      method:'POST',headers:{'Content-Type':'application/json'},signal,body:clientPayload(request)
+    });
+    const result=await response.json();
+    const seconds=Number(response.headers?.get?.('Retry-After'))||3;
+    if(attempt||response.status!==429||result.error!=='ai_rate_limited'||seconds>15||seconds<1)
+      return {response,result};
+    const label=pending.querySelector('.pc-loading-label');
+    if(label)label.textContent='Повторим запрос через '+Math.ceil(seconds)+' с…';
+    await new Promise(resolve=>setTimeout(resolve,Math.ceil(seconds)*1000));
+    if(signal.aborted||state.pendingAI!==request)throw new DOMException('Aborted','AbortError');
+    // The service records provider failures by ID. A rejected admission has no receipt.
+    if(result.limitSource!=='client'&&request.requestId){
+      request.requestId=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');
+      saveChat();
+    }
+  }
+}
 let dialogueRetryButton;
 function offerDialogueRetry(box,message,selection,stage,requestGeneration){
   dialogueRetryButton?.remove();
@@ -604,11 +630,7 @@ async function aiTurn(message, selection, stageOverride=null) {
       ...(isIntercityDelivery(state)?{intercityDelivery:true}:{}),...(state.deliveryCity?{deliveryCity:state.deliveryCity}:{}),
       ...(stageOverride==='initial_build'&&state.catalogOnly?{catalogOnly:true}:{})};
     state.pendingAI=request;stageOverride=request.stage;selection=request.selection;saveChat();
-    const response=await fetch(apiUrl('api/chat'),{
-      method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-      body:JSON.stringify(request)
-    });
-    const result=await response.json();
+    const {response,result}=await sendDialogue(request,controller.signal,pending);
     if(currentGeneration!==generation)return;
     if(!response.ok){
       const code=result.error||'ai_unavailable';
@@ -684,9 +706,10 @@ async function aiTurn(message, selection, stageOverride=null) {
     if(['ai_not_configured','configuration_invalid','unsupported_provider','ai_auth_failed'].includes(error.message))
       aiAvailable=false;
     if(error.message==='session_expired'){state.sessionId=null;state.aiSelectionSent=false;}
-    if(customerBuildQueue&&['ai_not_configured','configuration_invalid','unsupported_provider','ai_auth_failed','ai_quota_exceeded'].includes(error.message)){
-      if(state.step==='tasks'&&!state.tasks){state.tasks=parseBuildIntake(message).tasks||message;}
-      offerCatalogFallback(error.message==='ai_quota_exceeded'?'ai_funds_exhausted':'ai_provider_unavailable');
+    if(customerBuildQueue&&['ai_rate_limited','ai_daily_limit','ai_unavailable','ai_timeout','ai_not_configured','configuration_invalid','unsupported_provider','ai_auth_failed','ai_quota_exceeded'].includes(error.message)){
+      if(state.step==='tasks'){collectIntake(message);state.tasks||=message;}
+      offerCatalogFallback(error.message==='ai_quota_exceeded'?'ai_funds_exhausted':
+        ['ai_rate_limited','ai_daily_limit'].includes(error.message)?'ai_temporarily_limited':'ai_provider_unavailable');
       return;
     }
     const descriptions={ai_invalid_response:'AI вернул некорректный ответ. Ваше сообщение сохранено — попробуйте отправить его повторно.',ai_not_configured:'AI выключен или не настроен на сервере. Обратитесь к администратору.',configuration_invalid:'Настройки AI на сервере требуют исправления.',unsupported_provider:'Этот провайдер пока не подключён.',ai_auth_failed:'Не удалось авторизоваться у провайдера AI. Проверьте серверный ключ.',ai_quota_exceeded:'AI сейчас недоступен. Обратитесь к консультанту магазина.',ai_timeout:'AI не успел ответить. Ваше сообщение сохранено — попробуйте отправить его ещё раз.',ai_rate_limited:'Достигнут лимит запросов к AI. Попробуйте позже.',request_in_progress:'Предыдущий запрос ещё обрабатывается. Попробуйте через несколько секунд.',session_expired:'Сессия завершилась. Начните диалог заново.',conversation_limit:'Достигнут лимит этого диалога. Начните новый.',ai_refusal:'Не удалось обработать этот запрос. Попробуйте переформулировать его.'};
@@ -698,7 +721,7 @@ async function aiTurn(message, selection, stageOverride=null) {
     if(!input.value)input.value=message;
     resizeAnswer();
     if(state.step==='tasks'||stageOverride==='initial_build')return;
-    if(state.step==='proposal'&&stageOverride!=='initial_build')
+    if(state.step==='proposal'&&state.currentBuild&&stageOverride!=='initial_build')
       bot('<p class="muted">Пожелание не применено. Предыдущее предложение остаётся без изменений.</p>');
   }finally{
     clearTimeout(timer);
@@ -1791,17 +1814,20 @@ function presentReplacement(result,requestGeneration){
 }
 async function waitForQueuedBuild(request,signal,pending,waiting,notice){
   const identity={sessionId:request.sessionId,requestId:request.requestId};
-  let accepted=pending.admitted===true;
+  let accepted=pending.admitted===true,admissionRetried=false;
   let failures=0;
   while(!signal.aborted){
     let delay=4500;
     try{
       const response=await fetch(apiUrl('api/pc-build'),{method:'POST',
         headers:{'Content-Type':'application/json','X-Build-Job':accepted?'status':'enqueue'},
-        signal:AbortSignal.any([signal,AbortSignal.timeout(12000)]),body:JSON.stringify(accepted?identity:request)});
+        signal:AbortSignal.any([signal,AbortSignal.timeout(12000)]),body:clientPayload(accepted?identity:request)});
       const data=await response.json();
       if(!accepted&&[408,502,503,504].includes(response.status))throw Error('queue_transport');
-      if(accepted&&[408,429,502,503,504].includes(response.status)){
+      if(!accepted&&!admissionRetried&&response.status===429&&data.retryAfter>0&&data.retryAfter<=15){
+        admissionRetried=true;
+        delay=data.retryAfter*1000;
+      }else if(accepted&&[408,429,502,503,504].includes(response.status)){
         const retry=Number(response.headers?.get('Retry-After'));
         delay=Math.max(delay,retry>0?Math.min(60000,retry*1000):6000);
       }else if(!response.ok){
@@ -1901,7 +1927,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
     const readCalculation=async()=>{
       armResponseTimeout();
       const response=await fetch(apiUrl('api/pc-build'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/x-ndjson',...(resumeOnly?{'X-Build-Resume':'1'}:{}),...(telegramLaunch?{'X-Build-Notification':'telegram'}:{})},
-        signal:controller.signal,body:JSON.stringify(request)});
+        signal:controller.signal,body:clientPayload(request)});
       return readBuildResponse(response,event=>{
         showBuildProgress(waiting,event);
         if(notice&&event.phase==='queued'&&!notice.classList.contains('subscribed')&&(event.notificationTicket||!notice.dataset.checked)){
@@ -2486,7 +2512,7 @@ function showBuildReady(){
 }
 function offerCatalogFallback(reason,identity=null){
   state.step='build-ready';state.catalogFallbackReason=reason;state.catalogFallbackJob=identity;
-  const text=reason==='ai_funds_exhausted'
+  const text=reason==='ai_temporarily_limited'?'Достигнут лимит запросов. Можно продолжить без ИИ по тем же условиям.':reason==='ai_funds_exhausted'
     ?'Средства на API ИИ закончились. Можно продолжить подбор по каталогу с Вашими условиями.'
     :'ИИ недоступен. Можно продолжить подбор по каталогу с Вашими условиями.';
   noInput();
