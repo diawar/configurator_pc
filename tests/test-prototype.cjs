@@ -131,7 +131,7 @@ test('consecutive assistant replies merge, but calculations and user turns separ
 function toProposal(p, city='Алматы') {
   p.start();
   p.choose(city);p.choose('Для игр');
-  p.run('submit("Игры и работа")');p.choose('QHD · 1440p');p.run('submit("-1")');
+  p.run('submit("Игры и работа в QHD")');p.run('submit("-1")');
   assert.equal(p.run('state.step'),'budget');
   assert.equal(p.run('state.partPreferences.gamingResolution'),'1440p');
   p.run('submit("500 000")');p.choose('На усмотрение специалиста');
@@ -1493,8 +1493,8 @@ test('AI asks clarification, proceeds only when ready, escapes response and keep
   await p.run('statusPromise');p.start();await new Promise(setImmediate);p.choose('Астана');p.choose('Для игр');
   p.run('submit("Игры")');await new Promise(setImmediate);assert.equal(p.run('state.step'),'tasks');
   assert.ok(p.elements.get('#messages').lastElementChild.innerHTML.includes('&lt;img'));
-  p.run('submit("CS2")');await new Promise(setImmediate);assert.equal(p.run('state.step'),'resolution');
-  p.choose('Full HD · 1080p');assert.equal(p.run('state.step'),'budget');
+  p.run('submit("CS2")');await new Promise(setImmediate);assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
+  assert.equal(p.run('state.step'),'budget');
   p.run('submit("500000")');p.choose('Intel');await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'proposal');
   p.run('submit("Сборка устраивает")');await new Promise(setImmediate);
@@ -1521,11 +1521,13 @@ test('requesting AM5 after a proposal sends the socket preference to one new bui
         {coolerType:null,skus:{},platformPreference:'AM5'}:body.partPreferences})};
   }});
   await p.run('statusPromise');p.start();
-  await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Игры")');await new Promise(setImmediate);p.choose('Пока не знаю');
-  p.run('submit("1200000")');p.choose('AMD');
+  await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Игры, разрешение пока не знаю")');await new Promise(setImmediate);
+  assert.equal(p.run('state.partPreferences.gamingResolution'),'unknown');
+  assert.equal(p.run('state.cpu'),'AMD');
+  p.run('submit("1200000")');
   for(let i=0;i<10&&p.run('busy');i++)await new Promise(setImmediate);
   assert.equal(builds.length,1);
-  assert.equal(chatBodies.find(body=>body.stage==='initial_build').selection.budget,1200000);
+  assert.deepEqual(chatBodies.find(body=>body.stage==='initial_build').selection,{budget:1200000,cpu:'AMD'});
   assert.ok(!chatBodies.some(body=>body.stage==='build_review'));
   p.run('submit("Подбери на AM5")');await new Promise(setImmediate);
   const followup=chatBodies.find(body=>body.stage==='discussion');
@@ -1553,7 +1555,7 @@ test('AI action routes a part replacement through the verified builder',async()=
         changeRequest:body.stage==='discussion'?'Замените кулер на воздушный':null}})};
   }});
   await p.run('statusPromise');p.start();
-  await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Игры")');await new Promise(setImmediate);p.choose('Full HD · 1080p');
+  await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Игры")');await new Promise(setImmediate);assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
   p.run('submit("500000")');p.choose('AMD');await new Promise(setImmediate);
   p.run('submit("Замени кулер")');await new Promise(setImmediate);
   assert.equal(chats.findLast(body=>body.stage==='discussion').message,'Замени кулер');
@@ -1649,7 +1651,7 @@ test('changed rule version requires a new proposal and a second explicit consent
       profile:{...body.profile,tasks:'CS2',...(body.selection||{})}})};
   }});
   await p.run('statusPromise');p.start();
-  await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("CS2")');await new Promise(setImmediate);p.choose('Full HD · 1080p');
+  await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("CS2")');await new Promise(setImmediate);assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
   p.run('submit("500000")');p.choose('AMD');await new Promise(setImmediate);
   assert.equal(p.run('state.currentBuild.rulesVersion'),'v1');
   version='v2';p.run('submit("Сборка устраивает")');await new Promise(setImmediate);
@@ -1765,7 +1767,8 @@ test('a repeated low gaming budget can be corrected in the same dialogue',async(
   }});
   await p.run('statusPromise');p.start();
   await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Dota 2")');
-  p.choose('Full HD · 1080p');p.run('submit("110000")');p.choose('В рассрочку');p.choose('AMD');
+  assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
+  p.run('submit("110000")');p.choose('В рассрочку');p.choose('AMD');
   await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'budget');
   assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/300\s*000/);
@@ -1788,8 +1791,9 @@ test('unaffordable 4K keeps consent closed and explains the minimum cost',async(
     throw Error(`Unexpected request: ${url}`);
   }});
   await p.run('statusPromise');p.start();
-  await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Cyberpunk 2077")');
-  p.choose('4K · 2160p');p.run('submit("900000")');p.choose('В рассрочку');p.choose('AMD');
+  await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Cyberpunk 2077 в 4K")');
+  assert.equal(p.run('state.partPreferences.gamingResolution'),'4K');
+  p.run('submit("900000")');p.choose('В рассрочку');p.choose('AMD');
   await new Promise(setImmediate);
   assert.equal(p.run('state.currentBuild'),null);
   assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/1\s*206\s*905/);
@@ -2629,7 +2633,8 @@ test('a detailed message at the tasks step starts urgent calculation and shows i
       urgency:{mode:'transfer',branchName:'Филиал Павлодара',transfers:[{name:'SSD NVMe 2 ТБ',quantity:1}]} }})};
   }});
   await p.run('statusPromise');p.start();
-  assert.equal(p.run('form.hidden'),true);
+  assert.equal(p.run('state.step'),'intake');
+  assert.equal(p.run('form.hidden'),false);
   p.choose('Павлодар');p.choose('Для игр');
   assert.equal(p.run('form.hidden'),false);
   p.run('submit("Срочно нужен ПК для Cyberpunk 2077 в 2К, бюджет 1 100 000 ₸, CPU AMD")');
