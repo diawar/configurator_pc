@@ -24,6 +24,7 @@ from .manager_telegram import queue_manager_notices
 from .mini_integration import public_url
 from .models import BuildOrder, BuildOrderContact, BuildOrderTelegramDelivery, MiniAppIntegration, Organization, AuditLog, User
 from .order_telegram import TelegramDeliveryInput, queue_telegram_delivery
+from .request_body import read_bounded_body
 from .bitrix_orders import COMMENT_CONSENT, enqueue as enqueue_bitrix, export_summary
 from .models import BitrixOrderExport
 
@@ -289,9 +290,8 @@ def order_router(admin_user,verify_csrf):
 
     @router.post('/api/v1/internal/orders/calculation')
     async def calculation(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
-        raw=await request.body()
+        raw = await read_bounded_body(request, 100_000)
         _authenticated(request,organization_id,raw)
-        if len(raw)>100000: raise HTTPException(413,'Request too large')
         try:
             data=json.loads(raw)
             event=data['event']
@@ -311,9 +311,8 @@ def order_router(admin_user,verify_csrf):
 
     @router.post('/api/v1/internal/orders')
     async def create(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
-        raw=await request.body()
+        raw = await read_bounded_body(request, 80_000)
         _authenticated(request,organization_id,raw)
-        if len(raw)>80000: raise HTTPException(413,'Request too large')
         org=db.get(Organization,organization_id)
         if not org or not org.is_active or not org.mini_app_enabled or org.onboarding_required: raise HTTPException(404,'Organization not found')
         try: body=OrderInput.model_validate_json(raw)
@@ -388,8 +387,8 @@ def order_router(admin_user,verify_csrf):
 
     @router.post('/api/v1/internal/orders/receipt')
     async def receipt(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
-        raw=await request.body();_authenticated(request,organization_id,raw)
-        if len(raw)>1000: raise HTTPException(413,'Request too large')
+        raw = await read_bounded_body(request, 1_000)
+        _authenticated(request, organization_id, raw)
         try:
             body = ReceiptInput.model_validate_json(raw)
         except ValueError:
@@ -402,10 +401,8 @@ def order_router(admin_user,verify_csrf):
 
     @router.post('/api/v1/internal/orders/resume')
     async def resume(request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
-        raw = await request.body()
+        raw = await read_bounded_body(request, 80_000)
         _authenticated(request, organization_id, raw)
-        if len(raw) > 80000:
-            raise HTTPException(413, 'Request too large')
         try:
             body = json.loads(raw)
             if (not isinstance(body, dict) or 'token' not in body
@@ -471,9 +468,8 @@ def order_router(admin_user,verify_csrf):
 
     @router.post('/api/v1/internal/orders/legacy-resume')
     async def legacy_resume(request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
-        raw=await request.body()
+        raw = await read_bounded_body(request, 500)
         _authenticated(request,organization_id,raw)
-        if len(raw)>500: raise HTTPException(413,'Request too large')
         try:
             value=json.loads(raw)
             key=value['idempotency_key']
@@ -540,8 +536,8 @@ def order_router(admin_user,verify_csrf):
 
     @router.post('/api/v1/internal/orders/preview-pdf')
     async def preview_pdf(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
-        raw=await request.body();_authenticated(request,organization_id,raw)
-        if len(raw)>210000:raise HTTPException(413,'Request too large')
+        raw = await read_bounded_body(request, 210_000)
+        _authenticated(request, organization_id, raw)
         org=db.get(Organization,organization_id)
         if org is None or not org.is_active or not org.mini_app_enabled:raise HTTPException(404,'Organization not found')
         try:
@@ -557,8 +553,8 @@ def order_router(admin_user,verify_csrf):
 
     @router.post('/api/v1/internal/orders/pdf')
     async def client_pdf(request:Request,organization_id:int=Query(1,gt=0),db:Session=Depends(get_db)):
-        raw=await request.body();_authenticated(request,organization_id,raw)
-        if len(raw)>500: raise HTTPException(413,'Request too large')
+        raw = await read_bounded_body(request, 500)
+        _authenticated(request, organization_id, raw)
         try:
             data=json.loads(raw)
             if not isinstance(data, dict) or set(data) not in ({'idempotency_key'}, {'resume_token'}):

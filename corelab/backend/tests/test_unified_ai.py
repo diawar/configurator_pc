@@ -1,13 +1,17 @@
+import asyncio
 import hashlib
 import hmac
 import json
 import time
+from types import SimpleNamespace
 
 import pytest
-from fastapi import HTTPException
+from fastapi import FastAPI, HTTPException
+from fastapi.testclient import TestClient
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
 
-from app import dialogue_views, main, openrouter
+from app import customer_build_jobs, dialogue_views, main, openrouter
 from app.ai_research import encrypt_key
 from app.models import AIProviderSetting, Organization, User
 from test_catalog_views import catalog_client
@@ -41,9 +45,52 @@ def _auth(body, organization_id=1):
     stamp = str(int(time.time()))
     digest = hashlib.sha256(body).hexdigest()
     from app.config import get_settings
-    key = get_settings().session_secret.encode()
+    key = get_settings().internal_signing_secret.encode()
     signature = hmac.new(key, f"{stamp}:{organization_id}:{digest}".encode(), hashlib.sha256).hexdigest()
     return {"X-CoreLab-AI-Timestamp": stamp, "X-CoreLab-AI-Auth": signature}
+
+
+@pytest.mark.parametrize("endpoint", ["ai/dialogue", "ai/build-run", "builder/jobs/enqueue"])
+@pytest.mark.parametrize("declared_length", [True, False])
+def test_internal_ai_stops_reading_at_body_limit(monkeypatch, endpoint, declared_length):
+    monkeypatch.setattr(dialogue_views, "MAX_AI_BODY_BYTES", 4)
+    monkeypatch.setattr(customer_build_jobs, "MAX_JOB_BODY_BYTES", 4)
+    app = FastAPI()
+    app.include_router(dialogue_views.internal_dialogue_router())
+    app.include_router(customer_build_jobs.router)
+    app.dependency_overrides[dialogue_views.get_db] = object
+
+    async def chunks():
+        if declared_length:
+            pytest.fail("An oversized Content-Length should be rejected before reading")
+        yield b"ab"
+        yield b"cde"
+        pytest.fail("Reading should stop at the first chunk that exceeds the limit")
+
+    async def post():
+        headers = {"Content-Length": "5"} if declared_length else {}
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://testserver") as client:
+            return await client.post(f"/api/v1/internal/{endpoint}", content=chunks(), headers=headers)
+
+    assert asyncio.run(post()).status_code == 413
+
+
+def test_signed_build_event_at_body_limit_is_recorded(monkeypatch):
+    event = {"run_id": "00000000-0000-4000-8000-000000000001", "status": "completed", "budget": 200000}
+    body = json.dumps(event).encode()
+    monkeypatch.setattr(dialogue_views, "MAX_AI_BODY_BYTES", len(body))
+    recorded = []
+    db = SimpleNamespace(add=recorded.append, commit=lambda: None)
+    app = FastAPI()
+    app.include_router(dialogue_views.internal_dialogue_router())
+    app.dependency_overrides[dialogue_views.get_db] = lambda: db
+
+    response = TestClient(app).post("/api/v1/internal/ai/build-run", content=body, headers=_auth(body))
+
+    assert response.status_code == 200
+    assert len(recorded) == 1
+    assert recorded[0].object_id == event["run_id"]
+    assert recorded[0].details == {"status": "completed", "budget": 200000}
 
 
 def test_openrouter_settings_are_private_and_used_by_internal_dialogue(catalog_client, monkeypatch):

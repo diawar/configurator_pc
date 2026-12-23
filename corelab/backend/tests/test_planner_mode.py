@@ -15,14 +15,15 @@ def test_status_reports_active_provider_without_credentials(monkeypatch):
 def test_provider_switch_during_planning_is_rejected_before_paid_call(monkeypatch):
     import asyncio
     import json
-    from fastapi import HTTPException
+    from fastapi import HTTPException, Request
     monkeypatch.setattr(views, '_authenticated', lambda *args: None)
     monkeypatch.setattr(views, '_provider', lambda *args: SimpleNamespace(provider='kimi'))
-    async def body():
-        return json.dumps({'instructions':'test', 'input':[], 'schema':{}, 'expected_provider':'openai'}).encode()
+    async def receive():
+        body = json.dumps({'instructions':'test', 'input':[], 'schema':{}, 'expected_provider':'openai'}).encode()
+        return {"type": "http.request", "body": body}
     endpoint = next(r.endpoint for r in views.internal_dialogue_router().routes if r.path.endswith('/dialogue'))
     with pytest.raises(HTTPException) as error:
-        asyncio.run(endpoint(SimpleNamespace(body=body), 1, None))
+        asyncio.run(endpoint(Request({"type": "http", "headers": []}, receive), 1, None))
     assert error.value.status_code == 409
 
 @pytest.mark.parametrize('mode,thinking,limit,timeout', [('dialogue','disabled',2400,45),('planner','enabled',8192,180),('explanation','disabled',3200,45)])

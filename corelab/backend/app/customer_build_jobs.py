@@ -16,12 +16,14 @@ from .calculation_tracking import record_calculation
 from .db import get_db
 from .dialogue_views import _authenticated
 from .models import CustomerBuildJob as Job, Organization
+from .request_body import read_bounded_body
 
 router = APIRouter(prefix="/api/v1/internal/builder/jobs", include_in_schema=False)
 Token = Annotated[str, Field(pattern=r"^[a-f0-9]{48}$")]
 LEASE_SECONDS = 45
 WAIT_SECONDS = 45 * 60
 RETENTION_SECONDS = 24 * 60 * 60
+MAX_JOB_BODY_BYTES = 2_000_000
 
 
 class JobKey(BaseModel):
@@ -107,9 +109,7 @@ def public_view(db, row, now):
 @router.post("/{action}")
 async def customer_jobs(action: Literal["enqueue", "status", "claim", "progress", "finish", "notify"],
                         request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
-    raw = await request.body()
-    if len(raw) > 2000000:
-        raise HTTPException(413, "Job payload too large")
+    raw = await read_bounded_body(request, MAX_JOB_BODY_BYTES, "Job payload too large")
     _authenticated(request, organization_id, raw)
     now = int(time.time())
     if action == "claim":

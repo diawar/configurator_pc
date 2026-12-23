@@ -18,6 +18,7 @@ from .db import get_db
 from .kimi import active_provider, request as kimi_request
 from .models import AuditLog, Organization
 from .openrouter import completion_text, request as openrouter_request
+from .request_body import read_bounded_body
 from . import ai_explanation_jobs as explanation_jobs
 from .build_usage import record_call
 from . import ai_usage_limits
@@ -25,6 +26,7 @@ from . import ai_request_queue
 from . import db as database
 
 logger = logging.getLogger(__name__)
+MAX_AI_BODY_BYTES = 256_000
 
 
 def _remove_duplicate_aliases(value, schema):
@@ -187,7 +189,7 @@ def internal_dialogue_router():
 
     @router.post("/build-run")
     async def build_run(request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
-        body = await request.body()
+        body = await read_bounded_body(request, MAX_AI_BODY_BYTES, "Build event too large")
         _authenticated(request, organization_id, body)
         data = json.loads(body)
         if not re.fullmatch(r"[a-f0-9-]{36}", str(data.get("run_id"))) or data.get("status") not in ("started", "completed", "failed"):
@@ -217,10 +219,8 @@ def internal_dialogue_router():
 
     @router.post("/dialogue")
     async def dialogue(request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
-        body = await request.body()
+        body = await read_bounded_body(request, MAX_AI_BODY_BYTES, "Dialogue too large")
         _authenticated(request, organization_id, body)
-        if len(body) > 256000:
-            raise HTTPException(413, "Dialogue too large")
         try:
             data = json.loads(body)
             instructions, turns, schema = data["instructions"], data["input"], data["schema"]

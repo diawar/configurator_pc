@@ -4,7 +4,7 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-from fastapi import HTTPException
+from fastapi import HTTPException, Request
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -120,7 +120,7 @@ def test_receipt_signature_cannot_be_reused_for_another_org_or_id(monkeypatch):
     import hashlib
     import hmac
     import time
-    monkeypatch.setattr(views, "get_settings", lambda: SimpleNamespace(session_secret="test"))
+    monkeypatch.setattr(views, "get_settings", lambda: SimpleNamespace(internal_signing_secret="test"))
     body = ("explanation:" + KEY).encode()
     stamp = str(int(time.time()))
     digest = hashlib.sha256(body).hexdigest()
@@ -139,15 +139,17 @@ def test_route_submits_once_and_returns_existing_receipt(sessions, monkeypatch):
     monkeypatch.setattr(jobs, "start", lambda org, key, generate: starts.append((org, key)))
     endpoint = next(r.endpoint for r in views.internal_dialogue_router().routes if r.path.endswith("/dialogue"))
     body = {"instructions": "test", "input": [], "schema": {}, "mode": "explanation", "request_id": KEY}
-    async def read_body(): return json.dumps(body).encode()
+    async def receive():
+        return {"type": "http.request", "body": json.dumps(body).encode()}
+
     for _ in range(2):
         with sessions() as db:
-            response = asyncio.run(endpoint(SimpleNamespace(body=read_body), 1, db))
+            response = asyncio.run(endpoint(Request({"type": "http", "headers": []}, receive), 1, db))
             assert response.status_code == 202
     assert starts == [(1, KEY)]
     jobs.execute(1, KEY, lambda: {"answer": "saved"}, sessions)
     with sessions() as db:
-        response = asyncio.run(endpoint(SimpleNamespace(body=read_body), 1, db))
+        response = asyncio.run(endpoint(Request({"type": "http", "headers": []}, receive), 1, db))
         assert response.status_code == 200
         assert json.loads(response.body)["result"] == {"answer": "saved"}
     assert len(starts) == 1

@@ -24,6 +24,7 @@ from .property_service import GLOBAL_FIELD_CODES
 from .connector_inventory import CONNECTOR_CODES, normalize_connector_inventory
 from .builder_snapshot import builder_snapshot
 from .p1_prices import p1_city_prices, p1_city_loan_prices
+from .request_body import read_bounded_body
 
 
 class Input(BaseModel):
@@ -326,10 +327,8 @@ def mini_router():
     @router.post("/internal/mini-app/telegram", include_in_schema=False)
     async def telegram_settings(request: Request, organization_id: int = Query(1, gt=0), db: Session = Depends(get_db)):
         from .dialogue_views import _authenticated
-        raw = await request.body()
+        raw = await read_bounded_body(request, 25_000)
         _authenticated(request, organization_id, raw)
-        if len(raw) > 25000:
-            raise HTTPException(413, "Request too large")
         try:
             body = json.loads(raw)
             if not isinstance(body, dict) or set(body) - {"operation", "alias", "data"}:
@@ -499,9 +498,7 @@ def mini_admin_router(admin, chief, csrf):
 
     @router.put("/integration", dependencies=[Depends(csrf)])
     async def save_integration(request: Request, user=Depends(chief), db: Session = Depends(get_db)):
-        raw = await request.body()
-        if len(raw) > 4096:
-            raise HTTPException(413, "Слишком большой запрос.")
+        raw = await read_bounded_body(request, 4_096, "Слишком большой запрос.")
         try:
             body = json.loads(raw)
             if not isinstance(body, dict) or not body or set(body) - {"token", "public_url"}:

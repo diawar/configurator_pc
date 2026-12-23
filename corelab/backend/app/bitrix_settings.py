@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 from .data_encryption import decrypt, encrypt
 from .db import get_db
 from .models import AuditLog, Organization
+from .request_body import read_bounded_body
 
 HOST = "over-shop.kz"
 PURPOSE = "bitrix-sale-webhook-v1"
@@ -72,9 +73,7 @@ def bitrix_settings_router(admin, csrf):
 
     @router.put("", dependencies=[Depends(csrf)])
     async def save(request: Request, user=Depends(admin), db: Session = Depends(get_db)):
-        raw = await request.body()
-        if len(raw) > 1024:
-            raise HTTPException(413, "Слишком большой запрос.")
+        raw = await read_bounded_body(request, 1_024, "Слишком большой запрос.")
         try:
             data = json.loads(raw)
         except (ValueError, RecursionError):
