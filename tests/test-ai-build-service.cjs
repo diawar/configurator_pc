@@ -975,3 +975,29 @@ test('gaming quotes keep fast local stock and offer a measured GPU upgrade with 
  assert.equal(tight.status,200);
  assert.ok(!(tight.payload.build.variants||[]).some(variant=>variant.offerRole==='performance'));
 });
+
+test('gaming shortlist uses the reserved audit call and never publishes an unverified wish',async()=>{
+ const {data}=fixture();
+ data.getBuildCandidates=createBuildFixture().getBuildCandidates;
+ const body={city:'Алматы',budget:800000,cpu:'AMD',purpose:'Для игр',tasks:'Dota 2 и CS2',
+  queuePolicy:'ai_required',conversation:[{role:'user',text:'Для Dota 2 и CS2'}]};
+ for(const status of ['met','unmet']){
+  const stages={};
+  let calls=0;
+  const result=await productionCalculate(body,{organizationId:1,loadData:async()=>data,hybrid:true,callsUsed:11,stages,
+   providerFactory:()=>async input=>{
+    assert.equal(input.wishAudit,true);
+    calls++;
+    const {options}=JSON.parse(input.input[0].content);
+    assert.ok(options.length>0&&options.length<=3);
+    assert.ok(options.every(o=>o.total<=body.budget&&o.parts.length>6&&!o.warnings.length));
+    return {choice:0,reason:'Проверено',findings:[{wish:body.tasks,priority:'required',interpretation:body.tasks,
+     checks:Object.fromEntries(options.map((_,i)=>['v'+i,{status,evidence:'Проверка пригодности'}]))}]};
+   }});
+  assert.equal(calls,1,JSON.stringify(result.payload));
+  assert.ok(stages.shortlistRecoveryCount>0);
+  assert.equal(result.status,status==='met'?200:422);
+  if(status==='met')assert.equal(result.payload.build.wishesChecked,true);
+  else assert.equal(result.payload.error,'requirements_unmet');
+ }
+});

@@ -17,7 +17,7 @@ type Preferences={
  turns:{role:'assistant'|'user';text:string}[];changed:boolean
  audit?:Review & {state:string;priceSearch?:{considered:number;pruned:number;evaluated:number;earlyCuts:number};groups?:Review[];omitted?:number}
 }
-const wishLabels:Record<string,string>={met:'Выполнено',partial:'Частично',unmet:'Не выполнено',unknown:'Нет данных'}
+const wishLabels:Record<string,string>={met:'Выполнено',met_with_limitations:'Подходит с оговорками',partial:'Частично',unmet:'Не выполнено',unknown:'Нет данных'}
 function Findings({items}:{items?:Finding[]}){
  return <>{items?.map((item,i)=><div className="wish-item" key={i}>
    <strong>«{item.wish}»</strong>

@@ -14,6 +14,7 @@ const {withCaseMenus,addAdvice,quoteWithCase,findQuotedComposition,caseAppearanc
 const {findDeadlineBuild,validDeliveryDate}=require('./delivery-deadline.cjs');
 const {catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails}=require('./catalog-build-options.cjs');
 const {isIntercityDelivery}=require('./organization-logistics.cjs');
+const wishReview=require('./customer-wishes.cjs');
 
 async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
   restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false}={}){
@@ -133,7 +134,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     assemblyCapabilities:{biosUpdate:process.env.BUILDER_BIOS_UPDATE_AVAILABLE!=='false'}};
   if(!body.proposalParts&&!preview&&!localCpuReplacement){request.variantCount=3;request.coolingReserve=true;}
   if(body.repairWishes)request.customerWishes+='\nОбязательные условия, нарушенные в первом подборе: '+body.repairWishes
-    .filter(f=>f.priority==='required'&&f.status!=='met').map(f=>f.wish+' ('+f.evidence+')').join('; ').slice(0,900);
+    .filter(wishReview.missing).map(f=>f.wish+' ('+f.evidence+')').join('; ').slice(0,900);
   if(body.buildEngine!=='local'&&referenceQuote?.caseAppearance?.verifiedSwap)request.coolingReserve=true;
   if(!editedComposition&&preferences.colorPreference)request.requiredWhiteCategories=require('./build-color.cjs').colorCategories(preferences);
   if(body.purpose==='Для игр')request.requirements={minMemoryGB:16,minSsdGB:1000};
@@ -220,7 +221,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const deliveryPriority=earliestPlan?{branchCode:branch.code,readyBy:earliestPlan.readyBy}:null;
   const scope={organizationId,city:body.city,pickupBranch:branch.code,request};
   let proposal,decisionReport=null,coolingReviewContext=null,wishJournal=null,catalogFallback=false,cpuUpgrade,caseConflict=false;
-  let catalogSeeds=[],officeOffers=null;
+  let catalogSeeds=[],shortlistedOffers=null,shortlistRecovery=false;
   const blockedCatalogSelections=new Set();
   if(minimize){
     onProgress({type:'progress',phase:'compare'});
@@ -348,9 +349,9 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const pick=providerFactory({organizationId,runId,comparisonMode:true});
       onProgress({type:'progress',phase:'planning',step:1});
       try{
-        officeOffers=await office.choose({candidates,rows:stock,request,signal,
+        shortlistedOffers=await office.choose({candidates,rows:stock,request,signal,
           invoke:journal?journal.wrap('office_selection',pick):pick});
-        quickResult={code:'validated',ok:true,validation:officeOffers[0],calls:1,proposals:candidates.length,
+        quickResult={code:'validated',ok:true,validation:shortlistedOffers[0],calls:1,proposals:candidates.length,
           trace:[{action:'office_shortlist',count:candidates.length}],elapsedMs:performance.now()-start};
       }catch(error){
         signal?.throwIfAborted();
@@ -389,7 +390,34 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       qualityReviewDecision:result.qualityReviewDecision,decisionReport:result.decisionReport});
     // Catalog estimates use deterministic candidates during a quota pause or
     // when the delivery review runs out of time.
-    let selection=result.ok&&(officeOffers?.length||result.decisionReport?.audit?.accepted===true||result.decisionReport?.programCheck?.status==='clear')?result.validation:null;
+    let selection=result.ok&&(shortlistedOffers?.length||result.decisionReport?.audit?.accepted===true||result.decisionReport?.programCheck?.status==='clear')?result.validation:null;
+    // The queue reserves an AI call for the independent wish audit. When
+    // iterative selection runs out of calls, offer the audit a bounded list of
+    // already researched, warning-free configurations. Never publish a shortlist
+    // until fresh validation and the same required-wish checks have passed.
+    if(!selection&&assessWishes&&includeCaseOptions&&body.queuePolicy==='ai_required'&&
+      request.purpose!=='Для офиса'&&!scope.minimumEstimate&&!result.providerError&&
+      ['call_limit','no_progress'].includes(result.code)&&callBudget?.remaining()>0){
+      const blocked=new Set(result.blockedSelections);
+      const seen=new Set();
+      const seeds=[...(result.repairStart?.options||[]),...(catalogueSeed?.options||[])];
+      shortlistedOffers=[];
+      for(const {parts} of seeds){
+        const signature=compositionKey(parts);
+        if(blocked.has(signature)||seen.has(signature))continue;
+        seen.add(signature);
+        const checked=catalog.validate({snapshotId:catalog.snapshotId,parts});
+        if(!checked.ok||checked.warnings.length||checked.total>budgetLimit||
+          deliveryPlan?.readyBy&&checked.schedule?.readyDate>deliveryPlan.readyBy)continue;
+        shortlistedOffers.push(checked);
+        if(shortlistedOffers.length===3)break;
+      }
+      if(shortlistedOffers.length){
+        selection=shortlistedOffers[0];
+        shortlistRecovery=true;
+        stages.shortlistRecoveryCount=shortlistedOffers.length;
+      }else shortlistedOffers=null;
+    }
     if(!selection&&body.queuePolicy==='ai_required'){
       const error=result.providerError||result.trace?.at(-1)?.error;
       if(['ai_http_402','ai_quota_exceeded'].includes(error))return {status:402,payload:{error:'ai_funds_exhausted'}};
@@ -455,7 +483,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     if(!selection)return {status:422,payload:{error:'ai_build_unavailable',
       reasons:['Не удалось получить проверенную сборку. Попробуйте уточнить условия подбора.']}};
     proposal=selection.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
-    decisionReport=catalogFallback?null:result.decisionReport;
+    decisionReport=catalogFallback||shortlistRecovery?null:result.decisionReport;
     if(assessWishes&&!catalogFallback)wishJournal=journal;
     if(hybrid&&disputesOnly&&decisionReport?.audit?.accepted&&!scope.minimumEstimate)
       coolingReviewContext={journal,decisionAuditor,calls:result.calls,reviewSignal};
@@ -516,10 +544,10 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const showPerformanceAlternative=request.variantCount>1&&request.purpose==='Для игр'&&Boolean(earliestPlan)&&
     !prioritizeLocal&&!deadline&&!body.changeRequest;
   const variants=[],variantCaseContexts=[],comparisons=[];
-  if(officeOffers){
+  if(shortlistedOffers){
     // Reprice every shortlisted option before sending it to the independent wish audit.
     if(verified.warnings.length)return {status:422,payload:{error:'needs_review'}};
-    for(const prior of officeOffers.slice(1)){
+    for(const prior of shortlistedOffers.slice(1)){
       const candidate=prior.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
       const updated=check(branch.code,candidate);
       if(!updated.ok||updated.warnings.length||updated.total>budgetLimit||
@@ -619,7 +647,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     ...(editedComposition?{manualEdit:true}:{}),buildEngine:body.proposalParts||catalogFallback||localCpuReplacement?'validated':'ai'};
   const caseContext={scope:{...scope,request:{...request,coolingReserve:true}},data,searchData,branch,urgencyPlan};
   onCaseContext?.(caseContext);
-  if(showPerformanceAlternative&&!scope.minimumEstimate){
+  if(showPerformanceAlternative&&!scope.minimumEstimate&&!shortlistRecovery){
     const upgrade=strongerGamingBuild(build,{data,branch,organizationId,request,signal});
     if(upgrade){
       build.offerRole='earliest';
@@ -654,13 +682,13 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const auditWishes=assessWishes&&!catalogFallback;
   const preferCooling=!body.proposalParts&&!body.changeRequest&&!manualEdit&&!fixedComposition;
   const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling,optimizeOffice:preferCooling&&!restoreOffers?.length}));
-  const offers=minimize&&build.purpose!=='Для игр'?[build]:withCaseMenus([build,...variants],contexts,auditWishes?4:2);
+  const offers=minimize&&build.purpose!=='Для игр'?[build]:shortlistRecovery?[build,...variants]:withCaseMenus([build,...variants],contexts,auditWishes?4:2);
   let wishAudit;
   if(auditWishes){
     const started=performance.now();
     try{
       const provider=providerFactory({organizationId,runId,comparisonMode:true});
-      wishAudit=await require('./customer-wishes.cjs').review({offers,request,batch:Boolean(callBudget),conversation:body.conversation,rows,signal,previous:body.repairWishes,
+      wishAudit=await wishReview.review({offers,request,batch:Boolean(callBudget),conversation:body.conversation,rows,signal,previous:body.repairWishes,
         provider:wishJournal?wishJournal.wrap('wish_audit',provider):provider});
       if(request.priceSearch)wishAudit.priceSearch=request.priceSearch;
     }catch(error){
@@ -724,7 +752,7 @@ async function calculateAiBuildResponse(body,options={}){
   const first=result.payload.wishAudit;
   if(first?.state==='unresolved'){
     if(args.callBudget&&args.callBudget.remaining()<4)
-      return stop(first.findings.filter(f=>f.priority==='required'&&f.status!=='met').map(f=>f.wish),first);
+      return stop(first.findings.filter(wishReview.missing).map(f=>f.wish),first);
     options.signal?.throwIfAborted();
     // One fresh search without rejected seeds. Keep the original audit criteria.
     const retry=await calculateAttempt({...request,repairWishes:first.findings},{
@@ -732,7 +760,7 @@ async function calculateAiBuildResponse(body,options={}){
     if(retry.status>=500||retry.status===429||retry.status===202)return retry;
     if(retry.payload.wishAudit?.state!=='reviewed'){
       const audit=retry.payload.wishAudit?.state==='unresolved'?retry.payload.wishAudit:first;
-      return stop(audit.findings.filter(f=>f.priority==='required'&&f.status!=='met').map(f=>f.wish),audit);
+      return stop(audit.findings.filter(wishReview.missing).map(f=>f.wish),audit);
     }
     result=retry;
   }

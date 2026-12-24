@@ -934,6 +934,7 @@ function createAiBuildPlanner({catalog,hybridStart=null,findBudgetOptions=null,p
       }
       return finish('call_limit');
     }catch(error){
+      if(!controller.signal.aborted&&error.message==='build_call_limit')return finish('call_limit');
       const localSchemaFailure=error.buildFailureStage==='selection_schema';
       return finish(controller.signal.aborted?(signal?.aborted?'cancelled':'timeout'):localSchemaFailure?'selection_schema_failed':'provider_failed',{
       ...(localSchemaFailure?{}:{providerError:/^(ai_http_\d{3}|ai_response_lost|ai_output_limit|ai_not_configured|ai_context_limit|ai_invalid_response|ai_transport_interrupted|ai_cooldown|ai_daily_limit|invalid_decision_audit|invalid_audit_reference|inconsistent_decision_audit)$/.test(error.message)?error.message:'provider_error'}),

@@ -115,3 +115,17 @@ test('joint audit remaps global verdicts to the right cases and drops a rejected
  assert.equal(report.groups[0].findings[0].evidence,'Обоснование 3');
  assert.equal(report.groups[1].findings[0].evidence,'Обоснование 1');
 });
+
+test('evidenced suitability with limitations keeps the offer and discloses the limitation',async()=>{
+ const offers=[build('basic')];
+ const audit=await review({...input(offers),provider:async args=>{
+  assert.match(args.instructions,/Один модуль вместо двух/);
+  const result=verdict(0,['met_with_limitations']);
+  result.findings[0]={...result.findings[0],wish:'AutoCAD 3D',interpretation:'Базовые модели',
+    checks:{v0:{status:'met_with_limitations',evidence:'Для базовых моделей. Для тяжёлых проектов запас ограничен.'}}};
+  return result;
+ }});
+ assert.equal(audit.state,'reviewed');
+ assert.equal(offers[0].wishesChecked,true);
+ assert.deepEqual(offers[0].preferenceNotes,['Для базовых моделей. Для тяжёлых проектов запас ограничен.']);
+});
