@@ -31,8 +31,14 @@ class JobKey(BaseModel):
     requestId: Token
 
 
+class VerifiedChat(BaseModel):
+    alias: Annotated[str, Field(pattern=r"^[A-Za-z0-9_]{1,32}$")]
+    id: Annotated[int, Field(gt=0, le=9007199254740991)]
+
+
 class Enqueue(JobKey):
     request: dict
+    telegram_chat: VerifiedChat | None = None
 
 
 class Notify(JobKey):
@@ -190,7 +196,8 @@ async def customer_jobs(action: Literal["enqueue", "status", "claim", "progress"
             attempts=0, created_at=now, next_attempt=now, deadline=now + WAIT_SECONDS)
         db.add(row)
         db.flush()
-        record_calculation(db, organization_id, key.request, 'start', active_until=row.deadline + LEASE_SECONDS, now=now)
+        record_calculation(db, organization_id, key.request, 'start', active_until=row.deadline + LEASE_SECONDS,
+                           now=now, telegram_chat=key.telegram_chat.model_dump() if key.telegram_chat else None)
         result = public_view(db, row, now)
         db.commit()
         return result

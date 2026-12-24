@@ -12,6 +12,7 @@ from sqlalchemy.dialects.postgresql import insert
 from .customer_wishes import dialogue_record
 from .config import get_settings
 from .models import BuildOrder
+from .data_encryption import encrypt
 from .selection_history import remember
 
 AUTOMATIC_CALCULATION = 'quote-v1;automatic-calculation'
@@ -71,7 +72,7 @@ def verified_result(output):
     return None
 
 
-def record_calculation(db, org, request, event, *, output=None, active_until=None, now=None):
+def record_calculation(db, org, request, event, *, output=None, active_until=None, now=None, telegram_chat=None):
     attempt = request.get('calculationAttempt')
     key = calculation_key(org, request.get('calculationId'))
     if key is None or type(attempt) != int or not 1 <= attempt <= 1000000:
@@ -90,6 +91,7 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
     if row is None or row.consent_version != AUTOMATIC_CALCULATION:
         return
     old = row.snapshot.get('tracking', {})
+    chat = {key: row.snapshot[key] for key in ('_telegram_chat',) if key in row.snapshot}
     previous = old.get('attempt', 0)
     if attempt < previous:
         return
@@ -98,7 +100,7 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
         if attempt == previous and row.status == 'build_ready' and build:
             remember(row, attempt, event, build, request, now)
             if event == 'revise':
-                row.snapshot = {**clean_snapshot(row.snapshot, build), 'tracking': old}
+                row.snapshot = {**clean_snapshot(row.snapshot, build), **chat, 'tracking': old}
         return
     if event in ('heartbeat', 'step'):
         if attempt != previous:
@@ -124,7 +126,9 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
             return
         row.status = 'build_running'
         tracking.update(step='calculating', activeUntil=active_until)
-        row.snapshot = {**clean_snapshot(request, None), 'tracking': tracking}
+        if telegram_chat and not chat:
+            chat['_telegram_chat'] = encrypt(json.dumps(telegram_chat).encode(), f'quote-chat:{org}:{row.id}')
+        row.snapshot = {**clean_snapshot(request, None), **chat, 'tracking': tracking}
         return
     if attempt == previous and row.status != 'build_running':
         return
@@ -144,7 +148,7 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
         reason = error if isinstance(error, str) and re.fullmatch(r'[a-z_]{1,64}', error) else 'build_failed'
         row.status = 'build_no_fit' if reason in NO_FIT else 'build_unfinished' if reason in UNFINISHED else 'build_error'
         tracking.update(step='calculating', reason=reason, lastFailure={'reason': reason, 'at': now})
-    row.snapshot = {**clean_snapshot(request, build), 'tracking': tracking}
+    row.snapshot = {**clean_snapshot(request, build), **chat, 'tracking': tracking}
     if row.status in {'build_error', 'build_no_fit', 'build_unfinished'}:
         from .manager_telegram import queue_calculation_failure_notice
         queue_calculation_failure_notice(db, row, attempt, tracking['reason'], now)

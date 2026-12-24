@@ -1,5 +1,7 @@
 """Internal signed checkout ingestion and tenant-scoped manager queue. No AI calls."""
+from datetime import datetime, timezone
 from decimal import Decimal
+from cryptography.fernet import InvalidToken
 import hashlib
 import hmac
 import json
@@ -23,7 +25,7 @@ from .dialogue_views import _authenticated
 from .manager_telegram import queue_manager_notices
 from .mini_integration import public_url
 from .models import BuildOrder, BuildOrderContact, BuildOrderTelegramDelivery, MiniAppIntegration, Organization, AuditLog, User
-from .order_telegram import TelegramDeliveryInput, queue_telegram_delivery
+from .order_telegram import TelegramDeliveryInput, organization_bot, queue_telegram_delivery
 from .request_body import read_bounded_body
 from .bitrix_orders import COMMENT_CONSENT, enqueue as enqueue_bitrix, export_summary
 from .models import BitrixOrderExport
@@ -285,6 +287,10 @@ def previous_receipt(row, body, calculation_only):
     raise HTTPException(409, 'Request conflict')
 
 
+class StaffTelegramInput(BaseModel):
+    calculation_id: int | None = Field(default=None, gt=0)
+
+
 def order_router(admin_user,verify_csrf):
     router=APIRouter()
 
@@ -361,7 +367,8 @@ def order_router(admin_user,verify_csrf):
                     prior_journey.get('totalMs', 0), journey.get('totalMs', 0)
                 )}
             tracking = order_progress((row.snapshot or {}).get('tracking'), calculation_only=calculation_only)
-            row.snapshot = {**body.snapshot, **({'journey': journey} if journey else {}), **tracking}
+            row.snapshot = {**body.snapshot, **({'journey': journey} if journey else {}), **tracking,
+                            **{k: row.snapshot[k] for k in ('_telegram_chat',) if k in row.snapshot}}
             row.payment_method = body.payment_method
             row.consent_version = 'quote-v1;' + (SITE_CONSENT_VERSION if site_checkout else body.consent_version)
             try:
@@ -611,11 +618,57 @@ def order_router(admin_user,verify_csrf):
                  allow_dialogue=user.role in ('chief_admin','platform_admin') or can_view_customer(row,user)),'quote_ref':row.quote_ref,
                  'bitrix':export_summary(db.get(BitrixOrderExport, row.id), detail=True),
                  'customer':order_customer(db,row,user),'can_view_customer':can_view_customer(row,user),
-                 'consent_version':row.consent_version}
+                 'consent_version':row.consent_version,
+                 'telegram_connected':bool(row.snapshot.get('_telegram_chat')),
+                 'telegram_delivery':manual_delivery_state(db, row.id)}
         db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.viewed',object_type='build_order',object_id=str(row.id),details={}))
         db.commit()
         response.headers['Cache-Control']='no-store'
         return payload
+
+    def manual_delivery_state(db, order_id):
+        delivery = db.scalar(select(BuildOrderTelegramDelivery).where(
+            BuildOrderTelegramDelivery.order_id == order_id, BuildOrderTelegramDelivery.kind == 'staff_pdf'))
+        return (delivery.payload or {}).get('state', 'queued') if delivery else None
+
+    @router.post('/api/v1/admin/orders/{order_id}/telegram', dependencies=[Depends(verify_csrf)])
+    def send_calculation(order_id: int, body: StaffTelegramInput,
+                         user=Depends(admin_user), db: Session=Depends(get_db)):
+        row = db.scalar(select(BuildOrder).where(BuildOrder.id == order_id,
+                        BuildOrder.organization_id == user.organization_id).with_for_update())
+        if not row:
+            raise HTTPException(404, 'Заявка не найдена')
+        if row.status == 'cancelled' or not row.snapshot.get('_telegram_chat'):
+            raise HTTPException(409, 'У заявки нет доступного чата Telegram')
+        state = manual_delivery_state(db, row.id)
+        if state:
+            return {'state': state}
+        source = load_admin_order(db, user.organization_id, body.calculation_id or row.id)
+        snapshot = visible_snapshot(source.snapshot)
+        try:
+            expires = datetime.fromisoformat(snapshot.get('expiresAt', '').replace('Z', '+00:00'))
+            fresh = expires.tzinfo is not None and expires > datetime.now(timezone.utc)
+        except (AttributeError, ValueError):
+            fresh = False
+        if ((source.status != 'build_ready' and source.consent_version != SAVED_CALCULATION or source.status == 'cancelled') or not snapshot.get('parts')
+            or not fresh or snapshot.get('city') != row.snapshot.get('city')):
+            raise HTTPException(409, 'Укажите свежий готовый расчёт для того же города')
+        try:
+            chat = json.loads(decrypt(row.snapshot['_telegram_chat'], f'quote-chat:{row.organization_id}:{row.id}'))
+        except (InvalidToken, ValueError, TypeError):
+            raise HTTPException(409, 'Привязка Telegram недоступна') from None
+        if not organization_bot(db, chat['alias'], row.organization_id):
+            raise HTTPException(409, 'Бот Telegram недоступен')
+        caption = (f'Здравствуйте! Ваш расчёт №{source.id} готов. PDF с составом и стоимостью во вложении.'
+                   if source.id == row.id else
+                   f'Здравствуйте! Извините, что расчёт не был готов сразу. Мы повторили подбор. Расчёт №{source.id} во вложении.')
+        db.add(BuildOrderTelegramDelivery(order_id=row.id, kind='staff_pdf', due_at=int(time.time()),
+            payload={'alias':chat['alias'], 'chat_id':chat['id'], 'snapshot':snapshot,
+                     'payment_method':source.payment_method, 'source_id':source.id, 'caption':caption}))
+        db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.telegram_queued',
+                        object_type='build_order',object_id=str(row.id),details={'calculation_id':source.id}))
+        db.commit()
+        return {'state':'queued'}
 
     @router.post('/api/v1/admin/orders/{order_id}/bitrix-test', dependencies=[Depends(verify_csrf)])
     async def bitrix_test(order_id:int,request:Request,user=Depends(admin_user),db:Session=Depends(get_db)):
@@ -632,7 +685,7 @@ def order_router(admin_user,verify_csrf):
         row=existing_order(db,user.organization_id,receipt_key,lock=True)
         if row is None:
             row=BuildOrder(organization_id=user.organization_id,idempotency_key=receipt_key,
-                payload_hash=receipt_key,quote_ref=uuid4().hex,snapshot={**source.snapshot,'bitrixTestKey':key},
+                payload_hash=receipt_key,quote_ref=uuid4().hex,snapshot={**{k:v for k,v in source.snapshot.items() if k != '_telegram_chat'},'bitrixTestKey':key},
                 payment_method=source.payment_method,consent_version=MANAGER_ORDER,status='new')
             db.add(row);db.flush()
             job=enqueue_bitrix(db,row)

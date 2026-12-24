@@ -54,7 +54,7 @@ function CustomerPreferences({data}:{data:Preferences}){
   </details>}
  </section>
 }
-type Detail=Summary & {quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{cancellationReason?:string;journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
+type Detail=Summary & {telegram_connected?:boolean;telegram_delivery?:string|null;quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{cancellationReason?:string;journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
 const trackingLabels:Record<TrackingStatus,string>={
  build_running:'Расчёт выполняется',
  build_ready:'Расчёт готов',
@@ -199,6 +199,28 @@ export function OrdersPage(){
     </dl>{selected.tracking_status!=='calculation_only'&&<p className="orders-note">{selected.snapshot.checkoutUrl?'Способ оплаты выбирается на сайте OVER.':'Способ выбран клиентом. Поступление оплаты не подтверждено.'}</p>}</section>}
     {selected.bitrix&&<section className="orders-detail-section"><h3>Заказ в Битрикс</h3><p>{selected.bitrix.remoteStatus?.cancelled?'Заказ отменён в Битриксе':selected.bitrix.state==='sent'?(selected.bitrix.warning?'Передан частично':'Передан'):selected.bitrix.state==='error'?'Ошибка передачи':selected.bitrix.state==='cancelled'?'Передача отменена':'Ожидает передачи'}</p><BitrixSync sync={selected.bitrix.remoteStatus}/>{selected.bitrix.url&&<p><a href={selected.bitrix.url} target="_blank" rel="noopener noreferrer">Заказ №{selected.bitrix.number}</a></p>}{selected.bitrix.warning&&<p role="alert" style={{whiteSpace:'pre-line'}}>{selected.bitrix.warning}</p>}{selected.bitrix.error&&<p role="alert">{selected.bitrix.error}</p>}<button className="catalog-button" onClick={()=>{void open(selected.id);void load()}}>Обновить состояние</button></section>}
     {(role==='platform_admin'||role==='chief_admin')&&<details className="orders-detail-section"><summary>Проверка интеграции Битрикс</summary><p>Связать копию расчёта с ранее созданным пробным заказом. Исходная заявка клиента сохранится.</p><form onSubmit={async e=>{e.preventDefault();const key=(e.currentTarget.elements.namedItem('test_key') as HTMLInputElement).value;setBusy(true);try{const csrf=decodeURIComponent(document.cookie.split('; ').find(c=>c.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)??'');const r=await fetch(API+'/api/v1/admin/orders/'+selected.id+'/bitrix-test',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({existing_test_key:key})});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Не удалось запустить проверку');await load();await open(data.id)}catch(reason){setError(reason instanceof Error?reason.message:'Не удалось запустить проверку')}finally{setBusy(false)}}}><label>Ключ пробного заказа<input name="test_key" required pattern="over-ai-test-[0-9]{8}-[1-9][0-9]*" /></label><button className="catalog-button" disabled={busy}>Сверить пробный заказ</button></form></details>}
+    {selected.telegram_connected&&selected.status!=='cancelled'&&<section className="orders-detail-section">
+     <h3>Расчёт в Telegram</h3>
+     {selected.telegram_delivery?<><p role="status">{({queued:'Ожидает отправки',sent:'Отправлено в Telegram',error:'Не удалось подтвердить отправку'} as Record<string,string>)[selected.telegram_delivery]??selected.telegram_delivery}</p>
+       <button className="catalog-button" onClick={()=>void open(selected.id)}>Обновить статус</button></>:
+      <form onSubmit={async e=>{
+       e.preventDefault()
+       const input=e.currentTarget.elements.namedItem('calculation_id') as HTMLInputElement
+       const calculation_id=input.value?Number(input.value):undefined
+       if(!window.confirm('Отправить PDF расчёта №'+(calculation_id??selected.id)+' в исходный чат клиента по заявке №'+selected.id+'?'))return
+       setBusy(true)
+       try{
+        const csrf=decodeURIComponent(document.cookie.split('; ').find(c=>c.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)??'')
+        const response=await fetch(API+'/api/v1/admin/orders/'+selected.id+'/telegram',{method:'POST',credentials:'include',
+          headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({calculation_id})})
+        if(!response.ok){const data=await response.json();throw Error(typeof data.detail==='string'?data.detail:'Не удалось отправить расчёт')}
+        await open(selected.id)
+       }catch(error){setError(error instanceof Error?error.message:'Не удалось отправить расчёт')}finally{setBusy(false)}
+      }}>
+       {selected.status!=='build_ready'&&<label>Номер готового расчёта <input name="calculation_id" type="number" min="1" step="1" required/></label>}
+       <button className="catalog-button" disabled={busy}>Отправить расчёт в Telegram</button>
+      </form>}
+    </section>}
     {selected.snapshot.tracking?.preferences&&<CustomerPreferences data={selected.snapshot.tracking.preferences}/>}
     {selected.snapshot.parts.length>0&&<section className="orders-detail-section"><h3>Комплектация</h3><ul className="orders-parts">{selected.snapshot.parts.map(p=><li key={p.skuOver}><div><span>{p.name}</span><small>Артикул {p.skuOver} · {p.quantity} шт.</small></div><strong>{money(p.price)}</strong></li>)}</ul><div className="orders-total"><span>Итого</span><strong>{money(selected.total)}</strong></div></section>}
     {selected.snapshot.cancellationReason&&<p>Причина отмены · {selected.snapshot.cancellationReason}</p>}

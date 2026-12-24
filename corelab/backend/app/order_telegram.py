@@ -2,6 +2,7 @@
 import json
 import logging
 import time
+from datetime import datetime, timezone
 from types import SimpleNamespace
 
 from .customer_wishes import visible_snapshot
@@ -73,10 +74,21 @@ def deliver_pending_order(session_factory=SessionLocal, *, now=time.time):
         org = db.get(Organization, order.organization_id)
         payload = delivery.payload
         bot = organization_bot(db, payload["alias"], order.organization_id)
+        manual = delivery.kind == "staff_pdf"
+        sent = False
         delivery.attempts += 1
         if org and org.is_active and order.status != "cancelled" and bot:
             try:
-                if delivery.kind.startswith(CALCULATION_FAILURE_NOTICE + ":"):
+                if manual:
+                    expires = datetime.fromisoformat(payload["snapshot"]["expiresAt"].replace("Z", "+00:00"))
+                    if expires <= datetime.fromtimestamp(now(), timezone.utc):
+                        raise HTTPException(409, "Quote expired")
+                    saved = SimpleNamespace(id=payload["source_id"], snapshot=payload["snapshot"],
+                                            payment_method=payload["payment_method"])
+                    pdf = render_order_pdf(saved, org, calculation_only=True)
+                    telegram_order_document(bot["token"], payload["chat_id"], saved.id, payload["caption"], pdf)
+                    sent = True
+                elif delivery.kind.startswith(CALCULATION_FAILURE_NOTICE + ":"):
                     send_calculation_failure_notice(db, order, payload, bot["token"])
                 elif delivery.kind.startswith(MANAGER_NOTICE_PREFIX):
                     send_manager_notice(db, order, payload, bot["token"])
@@ -95,13 +107,13 @@ def deliver_pending_order(session_factory=SessionLocal, *, now=time.time):
                                     f'\nПри полной оплате со скидкой — {money(club["total"])}.')
                     telegram_order_document(bot["token"], payload["chat_id"], order.id, caption, pdf)
             except HTTPException as error:
-                if (error.status_code == 429 or error.status_code >= 500) and delivery.attempts <= len(RETRY_DELAYS):
+                if (error.status_code == 429 or not manual and error.status_code >= 500) and delivery.attempts <= len(RETRY_DELAYS):
                     delivery.due_at = int(now()) + RETRY_DELAYS[delivery.attempts - 1]
                     db.commit()
                     return
                 logger.warning("Telegram delivery failed for order %s (HTTP %s)", order.id, error.status_code)
             except Exception as error:
                 logger.warning("Telegram delivery failed for order %s (%s)", order.id, type(error).__name__)
-        delivery.payload = None
+        delivery.payload = {"state": "sent" if sent else "error"} if manual else None
         delivery.due_at = None
         db.commit()

@@ -245,7 +245,7 @@ const actionLimiter=createChatRequestLimiter({perMinute:30,perHour:240,newSessio
 const orderLimiter=createChatRequestLimiter();
 const verificationLimiter=createChatRequestLimiter({perMinute:180,perHour:3000});
 const verifiedLaunches=new Map();
-async function requestClient(req,org,body){
+async function requestClient(req,org,body,onVerified){
   const ip=clientAddress(req);
   const proof=body?.telegramContext;
   if(proof!==undefined)delete body.telegramContext;
@@ -254,7 +254,7 @@ async function requestClient(req,org,body){
   const alias=typeof proof.alias==='string'?proof.alias:'';
   const key=crypto.createHash('sha256').update(JSON.stringify([org,alias,data])).digest('hex');
   const known=verifiedLaunches.get(key);
-  if(known?.until>Date.now())return known.client;
+  if(known?.until>Date.now()){onVerified?.(known.chat);return known.client;}
   if(!verificationLimiter.acquire(ip).allowed)return ip;
   try{
     const settings=await notifications.refresh?.(org);
@@ -266,7 +266,9 @@ async function requestClient(req,org,body){
     const client='tg:'+org+':'+id;
     const until=Math.min(Date.now()+300000,Number(new URLSearchParams(data).get('auth_date'))*1000+3600000);
     if(verifiedLaunches.size>=4096)verifiedLaunches.delete(verifiedLaunches.keys().next().value);
-    verifiedLaunches.set(key,{client,until});
+    const chat={alias:bot,id};
+    verifiedLaunches.set(key,{client,until,chat});
+    onVerified?.(chat);
     return client;
   }catch{return ip;}
 }
@@ -644,7 +646,8 @@ const server=http.createServer(async (req,res)=>{
           if(rankBy?.length)body.rankBy=rankBy;
         }
       }
-      const buildClient=await requestClient(req,organizationId,body);
+      let telegramChat;
+      const buildClient=await requestClient(req,organizationId,body,chat=>{telegramChat=chat;});
       const acceptBuildRequest=(limiter=buildRequestLimiter,options)=>{
         const admission=limiter.acquire(buildClient,options);
         if(admission.allowed)return true;
@@ -670,7 +673,7 @@ const server=http.createServer(async (req,res)=>{
           body.queuePolicy='ai_required';
         }
         let payload=identity;
-        if(queueAction==='enqueue')payload={...identity,request:body};
+        if(queueAction==='enqueue')payload={...identity,request:body,...(telegramChat?{telegram_chat:telegramChat}:{})};
         if(queueAction==='notify'){
           const id=await notifications.recipient(organizationId,body.alias,body.initData);
           if(!id){json(403,{error:'telegram_identity_required'});return;}

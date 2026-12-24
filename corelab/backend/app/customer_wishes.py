@@ -12,6 +12,7 @@ def dialogue_record(request, output):
 
 
 def visible_snapshot(snapshot, *, allow_dialogue=False):
+    snapshot = {key: value for key, value in snapshot.items() if key != '_telegram_chat'}
     tracking = snapshot.get('tracking')
     if not tracking or 'preferences' not in tracking:
         return snapshot
