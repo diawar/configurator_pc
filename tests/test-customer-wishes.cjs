@@ -144,3 +144,27 @@ test('wish audit receives the requested and the actual quote price basis',async(
  assert.equal(offers.length,1);
  assert.equal(offers[0].budgetPayment,'full');
 });
+
+test('AutoCAD audit gets scoped baseline evidence from exact GPU article and installed RAM',async()=>{
+ const {autocadHardwareEvidence}=require('../tools/autocad-hardware-evidence.cjs');
+ const offer=build('cpu');
+ offer.parts.push({skuOver:'ram',quantity:2},{skuOver:'gpu',quantity:1});
+ const rows=[
+  {skuOver:'cpu',category:'Процессоры',product:{name:'Ryzen 5 4500 3.6 GHz OEM'},component:{facts:{processorSpecifications:{value:{threads:12}}}}},
+  {skuOver:'ram',category:'Оперативная память',component:{facts:{memorySpecifications:{value:{capacityGB:8}}}}},
+  {skuOver:'gpu',category:'Видеокарты',product:{article:'OCVARX580G8XE'},component:{facts:{graphicsCardSpecifications:{value:{memoryGB:8}}}}}
+ ];
+ const args=input([offer]);
+ args.rows=rows;
+ args.request.tasks='3D-моделирование в AutoCAD';
+ await review({...args,provider:async({input})=>{
+  const data=JSON.parse(input[0].content);
+  const evidence=data.options[0].autocadEvidence;
+  assert.equal(evidence.meetsBasicCpuRamGraphics,true);
+  assert.equal(evidence.ramGB,16);
+  assert.equal(evidence.recommendedRamGB,32);
+  return verdict(0,['met_with_limitations']);
+ }});
+ rows[2].product.article='different SKU';
+ assert.equal(autocadHardwareEvidence(offer,new Map(rows.map(row=>[row.skuOver,row]))),null);
+});
