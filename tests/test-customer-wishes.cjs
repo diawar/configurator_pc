@@ -129,3 +129,18 @@ test('evidenced suitability with limitations keeps the offer and discloses the l
  assert.equal(offers[0].wishesChecked,true);
  assert.deepEqual(offers[0].preferenceNotes,['Для базовых моделей. Для тяжёлых проектов запас ограничен.']);
 });
+
+test('wish audit receives the requested and the actual quote price basis',async()=>{
+ const offers=[{...build('basic'),paymentPricing:'p1',budgetPayment:'full'}, {...build('other'),paymentPricing:'p1'}];
+ const args=input(offers);
+ args.request.budgetPayment='full';
+ const audit=await review({...args,batch:true,provider:async({input})=>{
+  const data=JSON.parse(input[0].content);
+  assert.equal(data.requestedPriceBasis,'full');
+  assert.deepEqual(data.options.map(o=>o.priceBasis),['full','installment']);
+  return verdict(0,['met','unmet']);
+ }});
+ assert.equal(audit.state,'reviewed');
+ assert.equal(offers.length,1);
+ assert.equal(offers[0].budgetPayment,'full');
+});
