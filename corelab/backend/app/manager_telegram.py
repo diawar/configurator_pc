@@ -17,6 +17,7 @@ from .models import BuildOrderTelegramDelivery, ManagerTelegramLink, MiniAppInte
 
 
 MANAGER_NOTICE_PREFIX = "mgr:"
+CALCULATION_FAILURE_NOTICE = "cf"
 LINK_TTL = 10 * 60
 SUBSCRIBER_ROLES = ("manager", "chief_admin")
 
@@ -164,5 +165,50 @@ def send_manager_notice(db, order, payload, token):
     if link.admin_origin:
         request["reply_markup"] = {"inline_keyboard": [[{
             "text": "Открыть заявку", "url": f"{link.admin_origin}/admin/orders?order={order.id}",
+        }]]}
+    telegram_call(token, "sendMessage", request)
+
+
+def _failure_subscriber(db, organization_id, alias):
+    return db.scalar(_subscriber_query(organization_id).where(
+        User.username == "over_admin", ManagerTelegramLink.bot_username == alias,
+        ManagerTelegramLink.chat_id > 0,
+    ))
+
+
+def queue_calculation_failure_notice(db, order, attempt, reason, now):
+    if order.organization_id != 1:
+        return
+    alias = _available_bot(db, order.organization_id)
+    link = _failure_subscriber(db, order.organization_id, alias) if alias else None
+    if link is None:
+        return
+    kind = f"{CALCULATION_FAILURE_NOTICE}:{attempt}"
+    # The calculation row is already locked by the caller.
+    existing = db.scalar(select(BuildOrderTelegramDelivery.id).where(
+        BuildOrderTelegramDelivery.order_id == order.id, BuildOrderTelegramDelivery.kind == kind,
+    ))
+    if existing is None:
+        db.add(BuildOrderTelegramDelivery(order_id=order.id, kind=kind, due_at=now,
+            payload={"alias": alias, "chat_id": link.chat_id, "user_id": link.user_id,
+                     "city": order.snapshot.get("city"), "reason": reason}))
+
+
+def send_calculation_failure_notice(db, order, payload, token):
+    link = _failure_subscriber(db, order.organization_id, payload["alias"])
+    if link is None or link.user_id != payload["user_id"] or link.chat_id != payload["chat_id"]:
+        return
+    from .calculation_tracking import NO_FIT, UNFINISHED
+    reason = payload["reason"]
+    status = ("Не удалось подобрать" if reason in NO_FIT else
+              "Расчёт не завершён" if reason in UNFINISHED else "Ошибка расчёта")
+    text = [f"{status} · №{order.id}"]
+    if payload.get("city"):
+        text.append(f"Город — {payload['city']}")
+    text.append(f"Причина — {reason}")
+    request = {"chat_id": link.chat_id, "text": "\n".join(text)}
+    if link.admin_origin:
+        request["reply_markup"] = {"inline_keyboard": [[{
+            "text": "Открыть заявку", "url": f"{link.admin_origin}/admin/orders?order_id={order.id}",
         }]]}
     telegram_call(token, "sendMessage", request)

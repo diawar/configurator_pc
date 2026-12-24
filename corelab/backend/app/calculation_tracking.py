@@ -145,6 +145,9 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
         row.status = 'build_no_fit' if reason in NO_FIT else 'build_unfinished' if reason in UNFINISHED else 'build_error'
         tracking.update(step='calculating', reason=reason, lastFailure={'reason': reason, 'at': now})
     row.snapshot = {**clean_snapshot(request, build), 'tracking': tracking}
+    if row.status in {'build_error', 'build_no_fit', 'build_unfinished'}:
+        from .manager_telegram import queue_calculation_failure_notice
+        queue_calculation_failure_notice(db, row, attempt, tracking['reason'], now)
 
 
 def order_progress(previous, *, calculation_only):

@@ -11,7 +11,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
 from .db import SessionLocal
-from .manager_telegram import MANAGER_NOTICE_PREFIX, send_manager_notice
+from .manager_telegram import (
+    CALCULATION_FAILURE_NOTICE, MANAGER_NOTICE_PREFIX, send_calculation_failure_notice, send_manager_notice,
+)
 from .mini_auth import validate_init_data
 from .mini_integration import bot_entry, integration_metadata, telegram_order_document
 from .models import BuildOrder, BuildOrderTelegramDelivery, MiniAppIntegration, Organization
@@ -74,7 +76,9 @@ def deliver_pending_order(session_factory=SessionLocal, *, now=time.time):
         delivery.attempts += 1
         if org and org.is_active and order.status != "cancelled" and bot:
             try:
-                if delivery.kind.startswith(MANAGER_NOTICE_PREFIX):
+                if delivery.kind.startswith(CALCULATION_FAILURE_NOTICE + ":"):
+                    send_calculation_failure_notice(db, order, payload, bot["token"])
+                elif delivery.kind.startswith(MANAGER_NOTICE_PREFIX):
                     send_manager_notice(db, order, payload, bot["token"])
                 else:
                     calculation_only = delivery.kind == "calculation"
