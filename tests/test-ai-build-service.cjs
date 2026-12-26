@@ -1032,9 +1032,9 @@ test('the verified minimum survives combined budget, city, payment and resolutio
  f.rows.push(...createBuildFixture().getBuildCandidates().filter(row=>row.category==='Видеокарты'));
  const body={...f.body,budget:450000,purpose:'Для игр',tasks:'Fortnite и Minecraft в 2K',queuePolicy:'ai_required',
   partPreferences:{skus:{},gamingResolution:'1440p'},budgetPayment:'full'};
- const run=(texts,extra={})=>productionCalculate({...body,...extra,conversation:texts.map(text=>({role:'user',text}))},
-  {organizationId:1,hybrid:true,callsUsed:12,loadData:async()=>f.data,
-   providerFactory:()=>async()=>assert.fail('call cap must not be exceeded')});
+ const run=(texts,extra={},callsUsed=12)=>productionCalculate({...body,...extra,conversation:texts.map(text=>({role:'user',text}))},
+  {organizationId:1,hybrid:true,callsUsed,initialData:f.data,loadData:async()=>f.data,
+   providerFactory:()=>async()=>assert.fail('a provable budget shortfall must not require any AI calls')});
  const messages=[
   'нужен пк для игры фортнайт, майнкрафт в 2k бюджет 450к',
   'Подберите сборку для Fortnite и Minecraft в WQHD, бюджет до 450 тыс. тг',
@@ -1043,7 +1043,7 @@ test('the verified minimum survives combined budget, city, payment and resolutio
   'Fortnite и Minecraft в 2К, около 0,45 млн тенге',
  ];
  for(const text of messages){
-  const result=await run([text],{tasks:text});
+  const result=await run([text],{tasks:text},0);
   assert.equal(result.status,200,JSON.stringify({text,payload:result.payload}));
   assert.equal(result.payload.build.minimumEstimate,true,text);
   assert.equal(result.payload.build.total,490000,text);

@@ -800,11 +800,17 @@ async function calculateAiBuildResponse(body,options={}){
   const resolution=[...resolutions][0];
   args.allowCatalogMinimum=body.queuePolicy==='ai_required'&&body.purpose==='Для игр'&&
     resolutions.size===1&&resolution!=='unknown'&&requestTexts.every(isStandardGamingRequest);
+  const minimumRequest={...request,partPreferences:{...body.partPreferences,skus:body.partPreferences?.skus||{},
+    gamingResolution:resolution}};
+  if(args.allowCatalogMinimum){
+    // The catalogue can prove a budget shortfall without spending review calls.
+    const minimum=await calculateAttempt(minimumRequest,{...args,catalogMinimum:true});
+    if(minimum.status===200)return minimum;
+  }
   let result=await calculateAttempt(request,args);
   if(args.allowCatalogMinimum&&
     (result.payload.build?.minimumEstimate||result.payload.wishAudit?.state==='unresolved'||budgetFailures.has(result.payload.error))){
-    const minimum=await calculateAttempt({...request,partPreferences:{...body.partPreferences,skus:body.partPreferences?.skus||{},
-      gamingResolution:resolution}},{...args,initialData:options.loadData?undefined:initialData,catalogMinimum:true});
+    const minimum=await calculateAttempt(minimumRequest,{...args,initialData:options.loadData?undefined:initialData,catalogMinimum:true});
     if(minimum.status===200)return minimum;
   }
   if(args.callBudget?.remaining()<=1&&!result.payload.build&&
