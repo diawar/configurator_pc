@@ -227,11 +227,13 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     onProgress({type:'progress',phase:'compare'});
     request.variantCount=1;
     const requestedModels=(body.constraints||[]).filter(r=>['cpu','gpu'].includes(r.part)&&/\d{4}/.test(r.model)).map(r=>r.part);
-    const searchRequest={...request};
+    let searchRequest=request;
     if(catalogMinimum){
+      // The cheapest compatible parts may have different finishes. Carry the
+      // same price-only preference into exact validation and quote rechecks.
+      request.partPreferences={...request.partPreferences,minimumCost:true};
       const {maxTotal,...preferences}=request.partPreferences;
-      searchRequest.budget=Number.MAX_SAFE_INTEGER;
-      searchRequest.partPreferences={...preferences,minimumCost:true};
+      searchRequest={...request,budget:Number.MAX_SAFE_INTEGER,partPreferences:preferences};
     }
     const preferred=require('./pc-builder.cjs').buildPc({...searchRequest,localData:searchData,requestedModels,
       pickupBranch:body.pickupBranch||urgencyPlan?.branch?.code,signal});
