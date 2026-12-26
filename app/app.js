@@ -56,6 +56,8 @@ function clubSavingsMarkup(pricing){
 const stages = ['Знакомство', 'Ваши задачи', 'Пожелания', 'Обсуждение сборки', 'Получение и оплата'];
 const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const organizationId = (()=>{const value=Number(new URLSearchParams(window.location.search).get('organization_id')||1);return Number.isSafeInteger(value)&&value>0?value:1;})();
+const maintenanceTemplate = $('#start-maintenance');
+const startPaused = maintenanceTemplate?.dataset.organization === String(organizationId);
 const apiUrl = path => `${path}?organization_id=${organizationId}`;
 const appName='Over AI Конфигуратор ПК';
 const savedTokenPattern=/^[a-f0-9]{32}\.[a-f0-9]{32}$/;
@@ -3411,7 +3413,7 @@ async function openSavedCalculation(token,{explicit=false}={}){
     if(currentGeneration!==generation)return;
     if(response.status===404){
       try{localStorage.removeItem(savedCalculationKey());}catch{}
-      if(explicit)bot('<p>Сохранённый расчёт недоступен. Можно начать новый подбор.</p>');
+      if(explicit)bot(startPaused?'<p>Сохранённый расчёт недоступен.</p>':'<p>Сохранённый расчёт недоступен. Можно начать новый подбор.</p>');
       return;
     }
     if(!response.ok)throw Error('saved_calculation_unavailable');
@@ -3458,8 +3460,17 @@ function reset(clearSavedCalculation=false) {
   }catch{}
   generation++;aiController?.abort();busy=false;input.disabled=false;input.readOnly=false;form.querySelector('button').disabled=false;
   if(customerBuildQueue)noAiMode=false;
-  state={step:'welcome',partPreferences:{coolerType:null,skus:{}}};messages.replaceChildren();noInput('Нажмите «Старт» — обсудим Ваши задачи');
+  state={step:'welcome',partPreferences:{coolerType:null,skus:{}}};messages.replaceChildren();
   input.removeAttribute('aria-invalid');
+  if(startPaused){
+    // No live Start handler. Late catalogue and branding responses cannot enable it.
+    welcomeStart=null;
+    noInput('');
+    messages.append(maintenanceTemplate.content.cloneNode(true));
+    refreshBrief();
+    return;
+  }
+  noInput('Нажмите «Старт» — обсудим Ваши задачи');
   const box=bot('<h1 id="welcome-heading">'+(brandingReady?welcomeHeading():'')+'</h1><div id="welcome-season">'+holidayBanner()+'</div><p class="muted welcome-copy">Поможем выбрать то, что подходит именно Вам. Расскажите о своих задачах — найдём решение вместе.</p><div class="welcome-meta"><span>'+icon('arrow-up-right')+' Быстрый подбор</span><span>'+icon('check')+' Понятные рекомендации</span></div>');
   const start=document.createElement('button');start.className='primary start';start.innerHTML='<span class="start-copy"><strong>Старт</strong><small>Начнём с Ваших задач</small></span><img class="catalog-loading-icon" src="corelab-logo.png?v=over-chip" alt="" width="42" height="42"><span class="start-arrow">'+icon('arrow-right')+'</span>';
   welcomeStart=start;updateWelcomeStart();

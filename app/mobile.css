@@ -578,3 +578,34 @@ main:has(:is(#order-panel, #build-editor):not([hidden])) :is(#conversation, #com
 .over-lockup img {width:32px;height:32px;border-radius:24%}
 .over-lockup svg {width:94px;height:16px}
 @media(max-width:340px){.over-lockup img{width:27px;height:27px}.over-lockup svg{width:78px}}
+
+/* Only the paused welcome screen. Existing chats and quotes keep their own controls. */
+main:has(.maintenance-card) :is(#connection-status, #restart, #composer-area) { display:none }
+main:has(.maintenance-card) header { justify-content:center }
+#conversation:has(.maintenance-card) {
+  display:flex; flex-direction:column; padding:24px 18px;
+  background:radial-gradient(ellipse at 50% 32%,#fff3e3,transparent 68%),#f8f8f5;
+}
+#messages:has(.maintenance-card) { margin-block:auto; flex:none }
+.maintenance-card {
+  text-align:center; color:#20252a; background:#fff; overflow:hidden;
+  border:1px solid #e8e4dc; border-radius:24px; padding:0 20px 20px;
+  box-shadow:0 16px 40px #4628070a,0 3px 6px #46280704;
+}
+.maintenance-art {
+  display:block; width:calc(100% + 40px); height:auto; padding:18px 0 12px; margin:0 -20px 8px;
+  background:linear-gradient(transparent 45%,#fff),radial-gradient(#e9cba8 0.7px,transparent 1px) center/14px 14px,#fff8ed;
+}
+.maintenance-card h1 { margin:0; font:700 clamp(19px,5.9vw,24px)/1.2 Inter,"Segoe UI",Arial,sans-serif; letter-spacing:-.035em }
+.maintenance-card p { margin:10px auto 24px; color:#5d646a; font-size:14px; line-height:1.55 }
+.maintenance-card .primary.start:disabled {
+  display:flex; justify-content:center; align-items:center; gap:8px;
+  opacity:1; min-height:50px; padding:12px; margin:0; cursor:not-allowed;
+  font-size:16px; font-weight:600; color:#666d73; background:#f2f3f4;
+  border:1px solid #e4e6e8; box-shadow:none; border-radius:14px;
+}
+@media(max-height:520px) {
+  #conversation:has(.maintenance-card) { padding-block:12px }
+  .maintenance-art { height:86px; padding:5px 0 0 }
+  .maintenance-card p { margin:6px auto 14px }
+}
