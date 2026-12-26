@@ -73,12 +73,15 @@ function analyzeGames(tasks){
 // cannot infer a requested FPS, preset, mods or other clauses from free text.
 function isStandardGamingRequest(text){
   if(typeof text!=='string')return false;
-  const withoutTitles=TITLES.reduce((rest,[,pattern])=>rest.replace(pattern,' '),text);
-  const rest=withoutTitles
-    .replace(/(?<![\p{L}\p{N}])(?:[24]\s*[kк]|1080p|1440p|2160p|full\s*hd|fhd|w?qhd|uhd)(?![\p{L}\p{N}])/giu,' ')
-    .replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
+  const withoutTitles=TITLES.reduce((rest,[,pattern])=>rest.replace(new RegExp(pattern.source,pattern.flags+'g'),' '),text);
+  const {buildResolutionMentions}=require('../app/build-intake.js');
+  let remainder=withoutTitles;
+  for(const {start,end} of buildResolutionMentions(remainder).sort((a,b)=>b.start-a.start))
+    remainder=remainder.slice(0,start)+' '+remainder.slice(end);
+  const rest=remainder.replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
   const words=new Set(['на','для','игр','игры','играх','играть','играю','игровой','компьютер','пк',
-    'системный','блок','по','типу','и','другие','других','т','д','тд','в','разрешении','разрешение','хочу','нужен','подбор']);
+    'системный','блок','по','типу','и','другие','других','т','д','тд','в','разрешении','разрешение','хочу','нужен','подбор',
+    'собрать','сборка','сборку','подберите','пожалуйста','например','игровых','игровую']);
   return rest.split(/\s+/u).every(word=>!word||words.has(word));
 }
 

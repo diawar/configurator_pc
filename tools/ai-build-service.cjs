@@ -724,6 +724,19 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   return {status:200,payload:{...(wishAudit?{wishAudit}:{}),partPreferences:request.partPreferences,
     build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
 }
+// Remove only profile details that agree with the confirmed request. Keep other words
+// for the check that prevents the fallback from dropping unverified requirements.
+function stripConfirmedProfileDetails(text,{city,cpu,budgetPayment}){
+  const cityNames={Астана:'астан[аеуы]',Алматы:'алмат[ыае]',Павлодар:'павлодар(?:е|а|у)?'};
+  const cityName=Object.hasOwn(cityNames,city)?cityNames[city]:(typeof city==='string'&&city.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  if(cityName)text=text.replace(new RegExp(`(?<![\\p{L}\\p{N}])(?:город\\s+|в\\s+)?(?:${cityName})(?![\\p{L}\\p{N}])`,'giu'),' ');
+  if(cpu==='AMD'||cpu==='Intel')text=text.replace(new RegExp(`(?<![\\p{L}\\p{N}])(?:процессор\\s+|на\\s+)?${cpu}(?![\\p{L}\\p{N}])`,'giu'),' ');
+  if(cpu==='На усмотрение специалиста')text=text.replace(/(?<!\p{L})(?:процессор\s+)?(?:на усмотрение специалиста|на ваш выбор|процессор любой)(?!\p{L})/giu,' ');
+  if(budgetPayment==='full')text=text.replace(/(?<!\p{L})(?:полная оплата|при полной оплате|оплата сразу|наличными)(?!\p{L})/giu,' ');
+  if(budgetPayment==='installment')text=text.replace(/(?<!\p{L})(?:в рассрочку|в кредит)(?!\p{L})/giu,' ');
+  return text;
+}
+
 async function calculateAiBuildResponse(body,options={}){
   if(body?.budgetPayment!==undefined){
     const {loadData}=options;
@@ -770,21 +783,23 @@ async function calculateAiBuildResponse(body,options={}){
   const budgetFailures=new Set(['budget_too_low','resolution_budget_unmet','no_verified_build','ai_quality_unresolved',
     'ai_build_unavailable','ai_audit_incomplete','ai_review_request_failed','ai_provider_retry','ai_provider_unavailable',
     'build_temporarily_unavailable','ai_temporarily_limited','ai_funds_exhausted','build_call_limit','requirements_unmet']);
-  const {parseBuildIntake}=require('../app/build-intake.js');
+  const {parseBuildIntake,stripBuildBudgets,buildResolutionMentions}=require('../app/build-intake.js');
   const {isStandardGamingRequest}=require('./game-context.cjs');
   const userTurns=(body.conversation||[]).filter(turn=>turn.role==='user').map(turn=>turn.text);
-  const requestTexts=[body.tasks||'',...userTurns];
-  const resolutions=new Set([body.partPreferences?.gamingResolution,
-    ...requestTexts.map(value=>parseBuildIntake(value).gamingResolution)].filter(Boolean));
+  const requestTexts=[body.tasks||'',...userTurns].map(value=>{
+    if(typeof value!=='string')return value;
+    const text=Number.isSafeInteger(body.budget)?stripBuildBudgets(value,body.budget):value;
+    return stripConfirmedProfileDetails(text,body);
+  });
+  const resolutions=new Set([body.partPreferences?.gamingResolution].filter(Boolean));
+  for(const text of requestTexts){
+    if(typeof text!=='string')continue;
+    for(const mention of buildResolutionMentions(text))resolutions.add(mention.resolution);
+    if(parseBuildIntake(text).gamingResolution==='unknown')resolutions.add('unknown');
+  }
   const resolution=[...resolutions][0];
-  const isProfileAnswer=text=>{
-    if(typeof text!=='string')return false;
-    const answer=text.trim().toLowerCase();
-    if([body.city,body.cpu].some(value=>typeof value==='string'&&answer===value.toLowerCase()))return true;
-    return /^\d[\d\s]*(?:₸|тенге|тг)?$/u.test(answer)&&Number(answer.replace(/[^0-9]/g,''))===body.budget;
-  };
   args.allowCatalogMinimum=body.queuePolicy==='ai_required'&&body.purpose==='Для игр'&&
-    resolutions.size===1&&resolution!=='unknown'&&requestTexts.every(text=>isStandardGamingRequest(text)||isProfileAnswer(text));
+    resolutions.size===1&&resolution!=='unknown'&&requestTexts.every(isStandardGamingRequest);
   let result=await calculateAttempt(request,args);
   if(args.allowCatalogMinimum&&
     (result.payload.build?.minimumEstimate||result.payload.wishAudit?.state==='unresolved'||budgetFailures.has(result.payload.error))){

@@ -1024,3 +1024,40 @@ test('a 2K calculation returns the cheapest valid catalogue quote after the AI c
  const extra=await run({...body,conversation:[{role:'user',text:'Fortnite в 2K строго 240 FPS'}]});
  assert.equal(extra.payload.build,undefined);
 });
+
+
+test('the verified minimum survives combined budget, city, payment and resolution wording',async()=>{
+ const f=fixture();
+ f.data.getPaymentPricing=()=> 'p1';
+ f.rows.push(...createBuildFixture().getBuildCandidates().filter(row=>row.category==='Видеокарты'));
+ const body={...f.body,budget:450000,purpose:'Для игр',tasks:'Fortnite и Minecraft в 2K',queuePolicy:'ai_required',
+  partPreferences:{skus:{},gamingResolution:'1440p'},budgetPayment:'full'};
+ const run=(texts,extra={})=>productionCalculate({...body,...extra,conversation:texts.map(text=>({role:'user',text}))},
+  {organizationId:1,hybrid:true,callsUsed:12,loadData:async()=>f.data,
+   providerFactory:()=>async()=>assert.fail('call cap must not be exceeded')});
+ const messages=[
+  'нужен пк для игры фортнайт, майнкрафт в 2k бюджет 450к',
+  'Подберите сборку для Fortnite и Minecraft в WQHD, бюджет до 450 тыс. тг',
+  'ПК для Fortnite и Minecraft в 2560×1440, в Алматы, процессор AMD, оплата сразу, лимит 450 000 ₸',
+  'Fortnite и Minecraft в 2К, не более 450.000 KZT',
+  'Fortnite и Minecraft в 2К, около 0,45 млн тенге',
+ ];
+ for(const text of messages){
+  const result=await run([text],{tasks:text});
+  assert.equal(result.status,200,JSON.stringify({text,payload:result.payload}));
+  assert.equal(result.payload.build.minimumEstimate,true,text);
+  assert.equal(result.payload.build.total,490000,text);
+  assert.equal(result.payload.build.budgetDeficit,40000,text);
+  assert.equal(result.payload.build.budgetPayment,'full',text);
+ }
+ for(const amount of ['450к','450 тыс.','450 000 тг','0.45 млн','450.000']){
+  const result=await run(['Fortnite и Minecraft в 2К',amount]);
+  assert.equal(result.status,200,JSON.stringify({amount,payload:result.payload}));
+  assert.equal(result.payload.build.budgetDeficit,40000);
+ }
+ for(const requirement of ['строго 240 FPS','RTX 5070','32 ГБ ОЗУ','SSD до 450к','без шейдеров',
+  'в 4K','бюджет 400к','до 500к','в рассрочку','город Астана','процессор Intel']){
+  const result=await run([`Fortnite и Minecraft в 2К, бюджет 450к, ${requirement}`]);
+  assert.equal(result.payload.build,undefined,requirement);
+ }
+});

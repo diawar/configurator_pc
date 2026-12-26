@@ -36,6 +36,32 @@ const parse=text=>{
   return {...profile,partPreferences:{coolerType:null,skus:{},gamingResolution}};
 };
 
+test('budget recognition keeps the confirmed amount separate from gaming resolution',()=>{
+ for(const [text,budget] of [
+   ['Fortnite в 2k, бюджет 450к',450000],
+   ['Fortnite в 2К, лимит до 450 тыс. тг',450000],
+   ['Fortnite в 2К, не больше 450 000 ₸',450000],
+   ['Fortnite в WQHD, 450.000 KZT',450000],
+   ['Fortnite в 2560×1440, максимум 450,000 тенге',450000],
+   ['Fortnite в 2К, бюджет ПК 1,25 млн ₸',1250000],
+   ['Fortnite в 2К, бюджет компьютера 2 млн тенге',2000000],
+   ['Fortnite в 2К, бюджет 1.200.000 ₸',1200000],
+   ['Fortnite в 2К, 450 тыщ',450000],
+   ['Fortnite в 2К, до 450 000',450000],
+ ]){
+  const parsed=parseBuildIntake(text);
+  assert.equal(parsed.budget,budget,text);
+  assert.equal(parsed.gamingResolution,'1440p',text);
+ }
+ assert.equal(parseBuildIntake('Fortnite в 2k').budget,undefined);
+ assert.equal(parseBuildIntake('Fortnite в 2k').gamingResolution,'1440p');
+ assert.equal(parseBuildIntake('бюджет 2к').gamingResolution,undefined);
+ assert.equal(parseBuildIntake('Fortnite в 2k, до 240 FPS').budget,undefined);
+ assert.equal(parseBuildIntake('Fortnite в 2k, до 32 ГБ ОЗУ').budget,undefined);
+ assert.equal(parseBuildIntake('Соберите до 26 декабря').budget,undefined);
+ assert.equal(parseBuildIntake('SSD до 35 тысяч').budget,undefined);
+});
+
 test('a complete first description skips all fixed questions',()=>{
   const profile=parse('Срочно нужен ПК в Павлодаре для Cyberpunk 2077 в 2К. Бюджет до 1 100 000 ₸, процессор AMD.');
   assert.equal(profile.city,'Павлодар');

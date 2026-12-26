@@ -1,5 +1,56 @@
 'use strict';
 
+const budgetNumber=String.raw`(?:\d{1,3}(?:\.\d{3}){2,}|\d{1,3}(?:,\d{3}){2,}|(?:\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)(?:[.,]\d+)?)`;
+const budgetScale=String.raw`млн\.?|миллион(?:а|ов)?|тыс(?:яч(?:а|и|у)?)?\.?|тыщ(?:а|и)?|[kк]`;
+const budgetCurrency=String.raw`тенге|тг\.?|kzt|₸`;
+const budgetCeiling=String.raw`до|не (?:более|больше|выше)|максимум|около|примерно`;
+const budgetLabel=String.raw`бюджет(?:\s+(?:на\s+)?(?:пк|сборк[аиу]|компьютер[а]?))?|лимит`;
+const budgetPrefix=String.raw`(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*(?:${budgetCeiling})?|(?<ceiling>${budgetCeiling}))\s*`;
+const budgetUnits=String.raw`(?:(?<scale>${budgetScale})(?:\s*(?<scaledCurrency>${budgetCurrency}))?|(?<currency>${budgetCurrency}))`;
+const budgetPatterns=[
+  new RegExp(String.raw`(?<![\p{L}\p{N}])${budgetPrefix}(?<amount>${budgetNumber})\s*${budgetUnits}?(?![\p{L}\p{N}])`,'giu'),
+  new RegExp(String.raw`(?<![\p{L}\p{N}+\-])(?<amount>${budgetNumber})\s*${budgetUnits}(?![\p{L}\p{N}])`,'giu'),
+  new RegExp(String.raw`^\s*(?<amount>${budgetNumber})[.!?]?\s*$`,'giu'),
+];
+
+function buildBudgetMentions(text){
+  const mentions=[];
+  const partLimit=componentPriceLimit(text);
+  for(const [index,pattern] of budgetPatterns.entries())for(const match of text.matchAll(pattern)){
+    const {amount,scale,label,ceiling,currency,scaledCurrency}=match.groups;
+    const start=match.index,end=start+match[0].trimEnd().length;
+    if(mentions.some(mention=>start<mention.end&&end>mention.start))continue;
+    if(!label&&partLimit&&index!==2)continue;
+    if(!label&&!ceiling&&!currency&&!scaledCurrency&&/^[24]$/u.test(amount)&&/^[kк]$/iu.test(scale||''))continue;
+    let digits=amount.replace(/\s/g,'');
+    if(!scale&&/^\d{1,3}(?:[.,]\d{3})+$/u.test(digits))digits=digits.replace(/[.,]/gu,'');
+    const multiplier=!scale?1:/^млн|^миллион/iu.test(scale)?1000000:1000;
+    const value=Number(digits.replace(',','.'))*multiplier;
+    // An unlabeled number followed by words may be FPS, capacity or a date.
+    if(ceiling&&!label&&!scale&&!currency&&!scaledCurrency&&!/^\s*(?:[,;.!?]|$)/u.test(text.slice(end)))continue;
+    if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value});
+  }
+  return mentions;
+}
+
+function stripBuildBudgets(text,confirmedBudget){
+  const mentions=buildBudgetMentions(text).filter(({value})=>confirmedBudget===undefined||value===confirmedBudget);
+  for(const {start,end} of mentions.sort((a,b)=>b.start-a.start))text=text.slice(0,start)+' '+text.slice(end);
+  return text;
+}
+
+const buildResolutionPatterns=[
+  ['4K',String.raw`4\s*[kк]|2160p|uhd|3840\s*[хx×]\s*2160`],
+  ['1440p',String.raw`2\s*[kк]|1440p|w?qhd|2560\s*[хx×]\s*1440`],
+  ['1080p',String.raw`1080p|full\s*hd|fhd|1920\s*[хx×]\s*1080`],
+].map(([resolution,pattern])=>[resolution,new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${pattern})(?![\p{L}\p{N}])`,'giu')]);
+
+function buildResolutionMentions(text){
+  return buildResolutionPatterns.flatMap(([resolution,pattern])=>[...text.matchAll(pattern)].map(match=>({
+    start:match.index,end:match.index+match[0].length,resolution
+  })));
+}
+
 function parseBuildIntake(text, cities = []) {
   const message=String(text).toLocaleLowerCase('ru-RU').replace(/ё/g,'е');
   const result={};
@@ -13,23 +64,11 @@ function parseBuildIntake(text, cities = []) {
       (' '+message.replace(/[^\p{L}\p{N}-]+/gu,' ')+' ').includes(' '+name+' ');
   });
   if(locations.length===1)result.city=locations[0];
-  const amount='(\\d+(?:[ \\u00a0\\u202f]\\d{3})*(?:[.,]\\d+)?)';
-  const unit='(млн|миллион(?:а|ов)?|тыс(?:яч[аи]?)?|[kк]|тенге|тг|₸)';
-  const explicit=new RegExp('бюджет(?:\\s+(?:пк|сборки|компьютера))?\\s*[:–—-]?\\s*(?:до\\s+)?'+amount+'\\s*'+unit+'?(?![\\p{L}\\p{N}])','gu');
-  const currency=new RegExp('(?:^|[^\\p{L}\\p{N}])'+amount+'\\s*'+unit+'(?![\\p{L}\\p{N}])','gu');
-  const partLimit=componentPriceLimit(message);
-  for(const budget of [...message.matchAll(explicit),...(!partLimit?message.matchAll(currency):[])]){
-    const value=Number(budget[1].replace(/\s/g,'').replace(',','.'))*(/^млн|^миллион/u.test(budget[2])?1000000:/^(?:тыс|[kк]$)/u.test(budget[2])?1000:1);
-    const resolutionShorthand=/^[24]$/u.test(budget[1])&&/^[kк]$/u.test(budget[2])&&!budget[0].startsWith('бюджет');
-    if(Number.isSafeInteger(value)&&value>0&&!resolutionShorthand){result.budget=value;break;}
-  }
-  const resolutions=[
-    ['4K',/(?:^|[^\p{L}\p{N}])(?:4\s*[kк]|2160p|uhd)(?![\p{L}\p{N}])/u],
-    ['1440p',/(?:^|[^\p{L}\p{N}])(?:2\s*[kк]|1440p|qhd)(?![\p{L}\p{N}])/u],
-    ['1080p',/(?:^|[^\p{L}\p{N}])(?:1080p|full\s*hd|fhd|1920\s*[хx×]\s*1080)(?![\p{L}\p{N}])/u],
-  ].filter(([,pattern])=>pattern.test(message));
-  if(resolutions.length===1)result.gamingResolution=resolutions[0][0];
-  else if(!resolutions.length&&/разрешени\p{L}*\s*(?:пока\s*)?не\s*знаю/u.test(message))result.gamingResolution='unknown';
+  const budgets=buildBudgetMentions(message);
+  if(budgets.length)result.budget=budgets[0].value;
+  const resolutions=new Set(buildResolutionMentions(stripBuildBudgets(message)).map(({resolution})=>resolution));
+  if(resolutions.size===1)result.gamingResolution=[...resolutions][0];
+  else if(!resolutions.size&&/разрешени\p{L}*\s*(?:пока\s*)?не\s*знаю/u.test(message))result.gamingResolution='unknown';
 
   if(/на усмотрение специалиста|процессор\s+(?:любой|на ваш выбор)|(?:amd|intel)\s+без разницы|без разницы,?\s*(?:amd|intel)/u.test(message))
     result.cpu='На усмотрение специалиста';
@@ -191,4 +230,5 @@ function nextBuildQuestion(profile) {
 }
 
 if(typeof module==='object'&&module.exports)module.exports={intakeChoices,parseBuildIntake,nextBuildQuestion,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
-  componentPriceLimit,componentTypes,splitPartChanges,deliveryQuestion,deliveryChangeRequest,resolveDeliveryDate};
+  componentPriceLimit,componentTypes,splitPartChanges,deliveryQuestion,deliveryChangeRequest,resolveDeliveryDate,
+  stripBuildBudgets,buildResolutionMentions};
