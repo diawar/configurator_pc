@@ -17,10 +17,10 @@ const {isIntercityDelivery}=require('./organization-logistics.cjs');
 const wishReview=require('./customer-wishes.cjs');
 
 async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
-  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false}={}){
+  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,catalogMinimum=false,allowCatalogMinimum=false}={}){
   const buildStarted=performance.now();
   const openPrice=body?.budget===null&&body.partPreferences?.minimumCost===true;
-  const minimize=body?.partPreferences?.minimumCost===true&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
+  const minimize=(catalogMinimum||body?.partPreferences?.minimumCost===true)&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
   // Use an unbounded search internally. Only the verified price can become a quote.
   if(openPrice)body={...body,budget:restoreOffers?.[0]?.budget||referenceBuild?.budget||Number.MAX_SAFE_INTEGER};
   const fixedComposition=checkoutOnly||confirmedOnly;
@@ -227,11 +227,22 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     onProgress({type:'progress',phase:'compare'});
     request.variantCount=1;
     const requestedModels=(body.constraints||[]).filter(r=>['cpu','gpu'].includes(r.part)&&/\d{4}/.test(r.model)).map(r=>r.part);
-    const preferred=require('./pc-builder.cjs').buildPc({...request,localData:searchData,requestedModels,
+    const searchRequest={...request};
+    if(catalogMinimum){
+      const {maxTotal,...preferences}=request.partPreferences;
+      searchRequest.budget=Number.MAX_SAFE_INTEGER;
+      searchRequest.partPreferences={...preferences,minimumCost:true};
+    }
+    const preferred=require('./pc-builder.cjs').buildPc({...searchRequest,localData:searchData,requestedModels,
       pickupBranch:body.pickupBranch||urgencyPlan?.branch?.code,signal});
     if(!preferred.ok)return {status:422,payload:{error:'requirements_unmet',
       reasons:preferred.reasons?.slice(0,4)||['Нет совместимой сборки с заданными требованиями.']}};
     const best=preferred.build;
+    if(catalogMinimum&&best.total<=budgetLimit)return {status:422,payload:{error:'minimum_not_above_budget'}};
+    if(catalogMinimum){
+      catalogFallback=true;
+      onProgress({type:'progress',phase:'catalog_fallback',catalogFallback:true});
+    }
     const {considered,checked,earlyCuts}=best.searchStats;
     request.priceSearch={considered,pruned:considered-checked,earlyCuts,evaluated:checked,lowestTotal:best.total,customerLimit:openPrice?null:budgetLimit};
     const target=best.pickupOptions?.find(p=>p.total===best.total);
@@ -323,7 +334,13 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     // Bound AI review of a first delivery estimate when the catalogue already
     // has complete candidates. Fresh prices and fit are still checked below.
     const useReviewDeadline=body.queuePolicy!=='ai_required'&&!catalogOnly&&isIntercityDelivery(body)&&!referenceBuild&&!body.changeRequest&&catalogueSeed?.options?.length;
-    const reviewDeadline=useReviewDeadline?AbortSignal.timeout(Math.max(1,Math.ceil(intercityReviewBudgetMs-(performance.now()-buildStarted)))):null;
+    let reviewBudget=useReviewDeadline?intercityReviewBudgetMs:Infinity;
+    if(allowCatalogMinimum){
+      // Leave room for catalog work before the queue's worker deadline.
+      reviewBudget=Math.min(reviewBudget,catalogueSeed?.minimum?30000:450000);
+    }
+    const reviewDeadline=Number.isFinite(reviewBudget)
+      ?AbortSignal.timeout(Math.max(1,Math.ceil(reviewBudget-(performance.now()-buildStarted)))):null;
     const reviewSignal=reviewDeadline&&signal?AbortSignal.any([signal,reviewDeadline]):reviewDeadline||signal;
     if(hybrid&&body.continueBudgetReview===true&&referenceBuild&&!hybridStart?.minimum){
       const parts=referenceBuild.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
@@ -491,7 +508,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   signal?.throwIfAborted();
   // A successful AI proposal is not a quote until checked against a fresh feed.
   onProgress({type:'progress',phase:'verifying',...(catalogFallback?{catalogFallback:true}:{})});
-  if(!fixedComposition){
+  if(!fixedComposition&&!catalogMinimum){
     data=await loadData();
     if(editedComposition)data=withQuantityOffers(data);
   }
@@ -506,6 +523,11 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     }finally{stages.finalValidationMs=(stages.finalValidationMs||0)+performance.now()-start;}
   };
   const verified=check(branch.code);
+  if(catalogMinimum&&verified.ok&&body.constraints?.length){
+    const rows=searchData.getBuildCandidates(body.city,branch.code);
+    if(!require('./customer-constraints.cjs').satisfies(verified,new Map(rows.map(row=>[row.skuOver,row])),body.constraints))
+      return {status:422,payload:{error:'requirements_unmet'}};
+  }
   if(!verified.ok||((deadline||earliestPlan)&&verified.schedule.readyDate>deliveryPlan.readyBy))return {status:422,payload:{error:deadline?'delivery_deadline_changed':preview?'replacement_quote_changed':catalogFallback?'catalog_fallback_no_build':'needs_review',
     ...(catalogFallback?{catalogFallback:true}:{}),
     ...(manualEdit?{compatibilityIssues:[...verified.violations.map(issue=>({...issue,kind:'violation'})),...verified.unknowns]}:{}),
@@ -682,7 +704,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const auditWishes=assessWishes&&!catalogFallback;
   const preferCooling=!body.proposalParts&&!body.changeRequest&&!manualEdit&&!fixedComposition;
   const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling,optimizeOffice:preferCooling&&!restoreOffers?.length}));
-  const offers=minimize&&build.purpose!=='Для игр'?[build]:shortlistRecovery?[build,...variants]:withCaseMenus([build,...variants],contexts,auditWishes?4:2);
+  const offers=catalogMinimum||(minimize&&build.purpose!=='Для игр')?[build]:shortlistRecovery?[build,...variants]:withCaseMenus([build,...variants],contexts,auditWishes?4:2);
   let wishAudit;
   if(auditWishes){
     const started=performance.now();
@@ -745,7 +767,31 @@ async function calculateAiBuildResponse(body,options={}){
     };
   }
   const request={...body,constraints:rules};
+  const budgetFailures=new Set(['budget_too_low','resolution_budget_unmet','no_verified_build','ai_quality_unresolved',
+    'ai_build_unavailable','ai_audit_incomplete','ai_review_request_failed','ai_provider_retry','ai_provider_unavailable',
+    'build_temporarily_unavailable','ai_temporarily_limited','ai_funds_exhausted','build_call_limit','requirements_unmet']);
+  const {parseBuildIntake}=require('../app/build-intake.js');
+  const {isStandardGamingRequest}=require('./game-context.cjs');
+  const userTurns=(body.conversation||[]).filter(turn=>turn.role==='user').map(turn=>turn.text);
+  const requestTexts=[body.tasks||'',...userTurns];
+  const resolutions=new Set([body.partPreferences?.gamingResolution,
+    ...requestTexts.map(value=>parseBuildIntake(value).gamingResolution)].filter(Boolean));
+  const resolution=[...resolutions][0];
+  const isProfileAnswer=text=>{
+    if(typeof text!=='string')return false;
+    const answer=text.trim().toLowerCase();
+    if([body.city,body.cpu].some(value=>typeof value==='string'&&answer===value.toLowerCase()))return true;
+    return /^\d[\d\s]*(?:₸|тенге|тг)?$/u.test(answer)&&Number(answer.replace(/[^0-9]/g,''))===body.budget;
+  };
+  args.allowCatalogMinimum=body.queuePolicy==='ai_required'&&body.purpose==='Для игр'&&
+    resolutions.size===1&&resolution!=='unknown'&&requestTexts.every(text=>isStandardGamingRequest(text)||isProfileAnswer(text));
   let result=await calculateAttempt(request,args);
+  if(args.allowCatalogMinimum&&
+    (result.payload.build?.minimumEstimate||result.payload.wishAudit?.state==='unresolved'||budgetFailures.has(result.payload.error))){
+    const minimum=await calculateAttempt({...request,partPreferences:{...body.partPreferences,skus:body.partPreferences?.skus||{},
+      gamingResolution:resolution}},{...args,initialData:options.loadData?undefined:initialData,catalogMinimum:true});
+    if(minimum.status===200)return minimum;
+  }
   if(args.callBudget?.remaining()<=1&&!result.payload.build&&
      ['ai_quality_unresolved','ai_build_unavailable','ai_audit_incomplete'].includes(result.payload.error))
     return {status:422,payload:{error:'build_call_limit',reasons:['Не удалось подтвердить все условия подбора. Уточните пожелания.']}};

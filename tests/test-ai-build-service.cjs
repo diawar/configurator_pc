@@ -1001,3 +1001,26 @@ test('gaming shortlist uses the reserved audit call and never publishes an unver
   else assert.equal(result.payload.error,'requirements_unmet');
  }
 });
+
+
+test('a 2K calculation returns the cheapest valid catalogue quote after the AI call cap',async()=>{
+ const f=fixture();
+ f.rows.push(...createBuildFixture().getBuildCandidates().filter(row=>row.category==='Видеокарты'));
+ const body={...f.body,budget:400000,purpose:'Для игр',tasks:'Fortnite, Minecraft и другие игры в 2K',
+  queuePolicy:'ai_required',conversation:[{role:'user',text:'На игры по типу фортнайт, майнкрафт и тд в 2к'}]};
+ const run=input=>productionCalculate(input,{organizationId:1,hybrid:true,callsUsed:12,loadData:async()=>f.data,
+  providerFactory:()=>async()=>assert.fail('call cap must not be exceeded')});
+ const result=await run(body);
+ assert.equal(result.status,200,JSON.stringify(result.payload));
+ assert.equal(result.payload.build.parts.find(part=>part.category==='Видеокарты').name,'GeForce RTX 5070');
+ assert.equal(result.payload.build.total,490000);
+ assert.equal(result.payload.build.budget,400000);
+ assert.equal(result.payload.build.budgetDeficit,90000);
+ assert.equal(result.payload.build.minimumEstimate,true);
+ assert.equal(result.payload.build.catalogFallback,true);
+ assert.equal(result.payload.partPreferences.minimumCost,undefined);
+ const unmet=await run({...body,tasks:'Fortnite в 4K',conversation:[{role:'user',text:'Fortnite в 4K'}]});
+ assert.equal(unmet.payload.build,undefined);
+ const extra=await run({...body,conversation:[{role:'user',text:'Fortnite в 2K строго 240 FPS'}]});
+ assert.equal(extra.payload.build,undefined);
+});

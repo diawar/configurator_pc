@@ -69,4 +69,17 @@ function analyzeGames(tasks){
       matches.every(([, ,kind])=>kind==='competitive')};
 }
 
-module.exports={analyzeGames,setPopularGames,getPopularGames:()=>[...popularNames],refreshPopularGames};
+// A catalogue check can cover a resolution and ordinary gameplay, but it
+// cannot infer a requested FPS, preset, mods or other clauses from free text.
+function isStandardGamingRequest(text){
+  if(typeof text!=='string')return false;
+  const withoutTitles=TITLES.reduce((rest,[,pattern])=>rest.replace(pattern,' '),text);
+  const rest=withoutTitles
+    .replace(/(?<![\p{L}\p{N}])(?:[24]\s*[kк]|1080p|1440p|2160p|full\s*hd|fhd|w?qhd|uhd)(?![\p{L}\p{N}])/giu,' ')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
+  const words=new Set(['на','для','игр','игры','играх','играть','играю','игровой','компьютер','пк',
+    'системный','блок','по','типу','и','другие','других','т','д','тд','в','разрешении','разрешение','хочу','нужен','подбор']);
+  return rest.split(/\s+/u).every(word=>!word||words.has(word));
+}
+
+module.exports={analyzeGames,isStandardGamingRequest,setPopularGames,getPopularGames:()=>[...popularNames],refreshPopularGames};
