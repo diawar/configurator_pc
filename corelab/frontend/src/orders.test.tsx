@@ -174,3 +174,28 @@ it('keeps the last opened order when an earlier detail arrives late',async()=>{
  await act(async()=>resolveFirst({ok:true,json:async()=>detail(1)}))
  expect(screen.getByRole('heading',{name:'Заявка №2'})).toBeInTheDocument()
 })
+
+it('confirms a failed Telegram delivery before retrying and hides retry while queued',async()=>{
+ const detail={id:118,status:'build_no_fit',city:'Астана',customer:null,telegram_connected:true,
+  telegram_delivery:'error',telegram_retry_attempt:1,snapshot:{pickupBranch:{},parts:[]}}
+ const confirm=vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true)
+ const posts:unknown[]=[]
+ vi.stubGlobal('confirm',confirm)
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL,init?:RequestInit)=>{
+  if(String(input).endsWith('/telegram')){
+   posts.push(JSON.parse(String(init?.body)))
+   detail.telegram_delivery='queued'
+  }
+  return {ok:true,json:async()=>String(input).endsWith('/118')?{...detail}:{items:[]}}
+ }))
+ renderOrders('/admin/orders?order=118')
+ fireEvent.change(await screen.findByLabelText('Номер готового расчёта'),{target:{value:'121'}})
+ const button=screen.getByText('Повторить отправку в Telegram')
+ fireEvent.click(button)
+ expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/мог уже доставить.*121.*118/))
+ expect(posts).toEqual([])
+ fireEvent.click(button)
+ expect(await screen.findByText('Ожидает отправки')).toBeVisible()
+ expect(posts).toEqual([{calculation_id:121,retry_attempt:1}])
+ expect(screen.queryByText('Повторить отправку в Telegram')).toBeNull()
+})

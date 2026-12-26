@@ -54,7 +54,7 @@ function CustomerPreferences({data}:{data:Preferences}){
   </details>}
  </section>
 }
-type Detail=Summary & {telegram_connected?:boolean;telegram_delivery?:string|null;quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{cancellationReason?:string;journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
+type Detail=Summary & {telegram_connected?:boolean;telegram_delivery?:string|null;telegram_retry_attempt?:number;telegram_calculation_id?:number|null;quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{cancellationReason?:string;journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
 const trackingLabels:Record<TrackingStatus,string>={
  build_running:'Расчёт выполняется',
  build_ready:'Расчёт готов',
@@ -201,24 +201,27 @@ export function OrdersPage(){
     {(role==='platform_admin'||role==='chief_admin')&&<details className="orders-detail-section"><summary>Проверка интеграции Битрикс</summary><p>Связать копию расчёта с ранее созданным пробным заказом. Исходная заявка клиента сохранится.</p><form onSubmit={async e=>{e.preventDefault();const key=(e.currentTarget.elements.namedItem('test_key') as HTMLInputElement).value;setBusy(true);try{const csrf=decodeURIComponent(document.cookie.split('; ').find(c=>c.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)??'');const r=await fetch(API+'/api/v1/admin/orders/'+selected.id+'/bitrix-test',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({existing_test_key:key})});const data=await r.json();if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Не удалось запустить проверку');await load();await open(data.id)}catch(reason){setError(reason instanceof Error?reason.message:'Не удалось запустить проверку')}finally{setBusy(false)}}}><label>Ключ пробного заказа<input name="test_key" required pattern="over-ai-test-[0-9]{8}-[1-9][0-9]*" /></label><button className="catalog-button" disabled={busy}>Сверить пробный заказ</button></form></details>}
     {selected.telegram_connected&&selected.status!=='cancelled'&&<section className="orders-detail-section">
      <h3>Расчёт в Telegram</h3>
-     {selected.telegram_delivery?<><p role="status">{({queued:'Ожидает отправки',sent:'Отправлено в Telegram',error:'Не удалось подтвердить отправку'} as Record<string,string>)[selected.telegram_delivery]??selected.telegram_delivery}</p>
-       <button className="catalog-button" onClick={()=>void open(selected.id)}>Обновить статус</button></>:
-      <form onSubmit={async e=>{
+     {selected.telegram_delivery&&<><p role="status">{({queued:'Ожидает отправки',sent:'Отправлено в Telegram',error:'Не удалось подтвердить отправку'} as Record<string,string>)[selected.telegram_delivery]??selected.telegram_delivery}</p>
+       <button className="catalog-button" onClick={()=>void open(selected.id)}>Обновить статус</button></>}
+     {(!selected.telegram_delivery||selected.telegram_delivery==='error'&&selected.telegram_retry_attempt!=null)&&
+      <form key={selected.id+'-'+selected.telegram_retry_attempt} onSubmit={async e=>{
        e.preventDefault()
-       const input=e.currentTarget.elements.namedItem('calculation_id') as HTMLInputElement
-       const calculation_id=input.value?Number(input.value):undefined
-       if(!window.confirm('Отправить PDF расчёта №'+(calculation_id??selected.id)+' в исходный чат клиента по заявке №'+selected.id+'?'))return
+       const input=e.currentTarget.elements.namedItem('calculation_id') as HTMLInputElement|null
+       const calculation_id=input?.value?Number(input.value):undefined
+       const retry_attempt=selected.telegram_retry_attempt
+       const prompt=retry_attempt!=null?'Telegram мог уже доставить PDF. Повторно отправить PDF расчёта №':'Отправить PDF расчёта №'
+       if(!window.confirm(prompt+(calculation_id??selected.id)+' в исходный чат клиента по заявке №'+selected.id+'?'))return
        setBusy(true)
        try{
         const csrf=decodeURIComponent(document.cookie.split('; ').find(c=>c.startsWith('corelab_csrf='))?.slice('corelab_csrf='.length)??'')
         const response=await fetch(API+'/api/v1/admin/orders/'+selected.id+'/telegram',{method:'POST',credentials:'include',
-          headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({calculation_id})})
+          headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify({calculation_id,retry_attempt})})
         if(!response.ok){const data=await response.json();throw Error(typeof data.detail==='string'?data.detail:'Не удалось отправить расчёт')}
         await open(selected.id)
        }catch(error){setError(error instanceof Error?error.message:'Не удалось отправить расчёт')}finally{setBusy(false)}
       }}>
-       {selected.status!=='build_ready'&&<label>Номер готового расчёта <input name="calculation_id" type="number" min="1" step="1" required/></label>}
-       <button className="catalog-button" disabled={busy}>Отправить расчёт в Telegram</button>
+       {(selected.status!=='build_ready'||selected.telegram_delivery==='error')&&<label>Номер готового расчёта <input name="calculation_id" defaultValue={selected.telegram_calculation_id??(selected.status==='build_ready'?selected.id:undefined)} type="number" min="1" step="1" required/></label>}
+       <button className="catalog-button" disabled={busy}>{selected.telegram_delivery==='error'?'Повторить отправку в Telegram':'Отправить расчёт в Telegram'}</button>
       </form>}
     </section>}
     {selected.snapshot.tracking?.preferences&&<CustomerPreferences data={selected.snapshot.tracking.preferences}/>}

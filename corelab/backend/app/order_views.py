@@ -289,6 +289,7 @@ def previous_receipt(row, body, calculation_only):
 
 class StaffTelegramInput(BaseModel):
     calculation_id: int | None = Field(default=None, gt=0)
+    retry_attempt: int | None = Field(default=None, ge=0, strict=True)
 
 
 def order_router(admin_user,verify_csrf):
@@ -368,7 +369,7 @@ def order_router(admin_user,verify_csrf):
                 )}
             tracking = order_progress((row.snapshot or {}).get('tracking'), calculation_only=calculation_only)
             row.snapshot = {**body.snapshot, **({'journey': journey} if journey else {}), **tracking,
-                            **{k: row.snapshot[k] for k in ('_telegram_chat',) if k in row.snapshot}}
+                            **{k: row.snapshot[k] for k in ('_telegram_chat',) if k in (row.snapshot or {})}}
             row.payment_method = body.payment_method
             row.consent_version = 'quote-v1;' + (SITE_CONSENT_VERSION if site_checkout else body.consent_version)
             try:
@@ -614,21 +615,36 @@ def order_router(admin_user,verify_csrf):
         tracking = db.scalar(select(TRACKING_STATUS).where(
             BuildOrder.id == row.id, BuildOrder.organization_id == row.organization_id,
         ))
+        delivery = manual_delivery(db, row.id)
+        state = manual_delivery_state(delivery)
         payload={**summary(row,user,owner_name(db,row),tracking),'snapshot':visible_snapshot(row.snapshot,
                  allow_dialogue=user.role in ('chief_admin','platform_admin') or can_view_customer(row,user)),'quote_ref':row.quote_ref,
                  'bitrix':export_summary(db.get(BitrixOrderExport, row.id), detail=True),
                  'customer':order_customer(db,row,user),'can_view_customer':can_view_customer(row,user),
                  'consent_version':row.consent_version,
                  'telegram_connected':bool(row.snapshot.get('_telegram_chat')),
-                 'telegram_delivery':manual_delivery_state(db, row.id)}
+                 'telegram_delivery':state}
+        if state == 'error':
+            payload['telegram_retry_attempt'] = delivery.attempts
+            source_id = delivery.payload.get('source_id')
+            if not source_id:
+                # Earlier workers retained only the delivery state after an error.
+                audit = db.scalar(select(AuditLog.details).where(
+                    AuditLog.organization_id == user.organization_id, AuditLog.action == 'order.telegram_queued',
+                    AuditLog.object_type == 'build_order', AuditLog.object_id == str(row.id),
+                ).order_by(AuditLog.id.desc()).limit(1))
+                source_id = (audit or {}).get('calculation_id')
+            payload['telegram_calculation_id'] = source_id
         db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.viewed',object_type='build_order',object_id=str(row.id),details={}))
         db.commit()
         response.headers['Cache-Control']='no-store'
         return payload
 
-    def manual_delivery_state(db, order_id):
-        delivery = db.scalar(select(BuildOrderTelegramDelivery).where(
+    def manual_delivery(db, order_id):
+        return db.scalar(select(BuildOrderTelegramDelivery).where(
             BuildOrderTelegramDelivery.order_id == order_id, BuildOrderTelegramDelivery.kind == 'staff_pdf'))
+
+    def manual_delivery_state(delivery):
         return (delivery.payload or {}).get('state', 'queued') if delivery else None
 
     @router.post('/api/v1/admin/orders/{order_id}/telegram', dependencies=[Depends(verify_csrf)])
@@ -640,9 +656,14 @@ def order_router(admin_user,verify_csrf):
             raise HTTPException(404, 'Заявка не найдена')
         if row.status == 'cancelled' or not row.snapshot.get('_telegram_chat'):
             raise HTTPException(409, 'У заявки нет доступного чата Telegram')
-        state = manual_delivery_state(db, row.id)
-        if state:
+        delivery = manual_delivery(db, row.id)
+        state = manual_delivery_state(delivery)
+        # The locked order serializes submissions. A stale confirmation cannot
+        # restart a newer attempt, even if that attempt also failed.
+        if state and (state != 'error' or body.retry_attempt is None):
             return {'state': state}
+        if body.retry_attempt is not None and (not delivery or delivery.attempts != body.retry_attempt):
+            raise HTTPException(409, 'Обновите статус отправки перед повтором')
         source = load_admin_order(db, user.organization_id, body.calculation_id or row.id)
         snapshot = visible_snapshot(source.snapshot)
         try:
@@ -662,9 +683,13 @@ def order_router(admin_user,verify_csrf):
         caption = (f'Здравствуйте! Ваш расчёт №{source.id} готов. PDF с составом и стоимостью во вложении.'
                    if source.id == row.id else
                    f'Здравствуйте! Извините, что расчёт не был готов сразу. Мы повторили подбор. Расчёт №{source.id} во вложении.')
-        db.add(BuildOrderTelegramDelivery(order_id=row.id, kind='staff_pdf', due_at=int(time.time()),
-            payload={'alias':chat['alias'], 'chat_id':chat['id'], 'snapshot':snapshot,
-                     'payment_method':source.payment_method, 'source_id':source.id, 'caption':caption}))
+        if delivery is None:
+            delivery = BuildOrderTelegramDelivery(order_id=row.id, kind='staff_pdf', attempts=0)
+            db.add(delivery)
+        delivery.due_at = int(time.time())
+        delivery.payload = {'alias':chat['alias'], 'chat_id':chat['id'], 'snapshot':snapshot,
+                            'payment_method':source.payment_method, 'source_id':source.id, 'caption':caption,
+                            'initial_attempts':delivery.attempts}
         db.add(AuditLog(organization_id=user.organization_id,user_id=user.id,action='order.telegram_queued',
                         object_type='build_order',object_id=str(row.id),details={'calculation_id':source.id}))
         db.commit()

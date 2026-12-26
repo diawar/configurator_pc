@@ -247,7 +247,8 @@ it('saves the key through the settings page and clears the input', async () => {
 it('tests and deletes a previously configured provider key', async () => {
   configured = true
   render(<MemoryRouter><SettingsPage /></MemoryRouter>)
-  fireEvent.click(await screen.findByRole('button', { name: 'Проверить подключение' }))
+  const ai = within(await screen.findByRole('region', { name: 'AI для мини приложения' }))
+  fireEvent.click(await ai.findByRole('button', { name: 'Проверить подключение' }))
   expect(await screen.findByText('Подключение работает. Модель gpt-5.5 доступна.')).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Удалить ключ' }))
   expect(await screen.findByText('Ключ удалён.')).toBeInTheDocument()

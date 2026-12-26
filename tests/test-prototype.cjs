@@ -1047,6 +1047,23 @@ test('a Telegram case link opens the requested saved case without starting check
   assert.equal(p.run('state.step'),'proposal');
   assert.equal(p.run('form.hidden'),true);
 });
+test('reload restores the price choice before queue status arrives',async()=>{
+  const storage=chatStorage();
+  const options={storage,search:'',fetcher:async url=>({ok:true,json:async()=>url.startsWith('api/status')
+    ?{ready:true,catalogLoaded:true,builderAvailable:true,cities:['Астана'],customerBuildQueue:true}:{}})};
+  const p=prototype(options);
+  await p.run('statusPromise');
+  p.run("Object.assign(state,{city:'Астана',purpose:'Для игр',tasks:'Fortnite',budget:450000,cpu:null});continueIntake();refreshBrief()");
+  assert.equal(p.run('state.step'),'budget-payment');
+  const resumed=prototype(options);
+  await resumed.run('statusPromise');
+  assert.equal(resumed.run('state.step'),'budget-payment');
+  assert.equal(resumed.run('state.budget'),450000);
+  assert.equal(resumed.run('state.tasks'),'Fortnite');
+  resumed.choose('Полная оплата');
+  assert.equal(resumed.run('state.budgetPayment'),'full');
+  assert.equal(resumed.run('state.step'),'cpu');
+});
 test('reload restores conversation, draft and working CPU selection without replaying submissions',()=>{
   const storage=chatStorage();const p=prototype({storage});
   p.start();p.choose('Алматы');p.choose('Для офиса');

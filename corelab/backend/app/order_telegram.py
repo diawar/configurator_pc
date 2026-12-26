@@ -107,13 +107,14 @@ def deliver_pending_order(session_factory=SessionLocal, *, now=time.time):
                                     f'\nПри полной оплате со скидкой — {money(club["total"])}.')
                     telegram_order_document(bot["token"], payload["chat_id"], order.id, caption, pdf)
             except HTTPException as error:
-                if (error.status_code == 429 or not manual and error.status_code >= 500) and delivery.attempts <= len(RETRY_DELAYS):
-                    delivery.due_at = int(now()) + RETRY_DELAYS[delivery.attempts - 1]
+                attempt = delivery.attempts - payload.get("initial_attempts", 0)
+                if (error.status_code == 429 or not manual and error.status_code >= 500) and attempt <= len(RETRY_DELAYS):
+                    delivery.due_at = int(now()) + RETRY_DELAYS[attempt - 1]
                     db.commit()
                     return
                 logger.warning("Telegram delivery failed for order %s (HTTP %s)", order.id, error.status_code)
             except Exception as error:
                 logger.warning("Telegram delivery failed for order %s (%s)", order.id, type(error).__name__)
-        delivery.payload = {"state": "sent" if sent else "error"} if manual else None
+        delivery.payload = {"state": "sent" if sent else "error", "source_id": payload["source_id"]} if manual else None
         delivery.due_at = None
         db.commit()

@@ -237,8 +237,8 @@ function readChat(){
       if(request?.customerQueue===true&&request.buildEngine==='ai'&&
          /^[a-f0-9]{48}$/.test(request.sessionId||'')&&/^[a-f0-9]{48}$/.test(request.requestId||'')&&
          Number.isFinite(ticket.startedAt)&&Date.now()-ticket.startedAt<=86400000&&ticket.startedAt<=Date.now()){
-        const {sessionId,city,purpose,tasks,budget,cpu,graphicsPreference,partPreferences,intercityDelivery,deliveryCity,calculationId,calculationAttempt}=request;
-        return {version:1,savedAt:Date.now(),state:{step:'proposal',sessionId,city,purpose,tasks,budget,cpu,graphicsPreference,
+        const {sessionId,city,purpose,tasks,budget,budgetPayment,cpu,graphicsPreference,partPreferences,intercityDelivery,deliveryCity,calculationId,calculationAttempt}=request;
+        return {version:1,savedAt:Date.now(),state:{step:'proposal',sessionId,city,purpose,tasks,budget,budgetPayment,cpu,graphicsPreference,
           partPreferences,intercityDelivery,deliveryCity,calculationId,calculationAttempt,aiSelectionSent:true,pendingBuild:ticket,
           journeyStartedAt:ticket.journeyStartedAt,firstSelectionStartedAt:ticket.firstSelectionStartedAt},transcript:[]};
       }
@@ -254,7 +254,7 @@ function readChat(){
     }
     if(saved.version!==1||!Number.isFinite(saved.savedAt)||saved.savedAt>Date.now()||
        !Array.isArray(saved.transcript)||saved.transcript.length>160||
-       !['name','intake','city','intercity','purpose','tasks','resolution','budget','cpu','build-ready','proposal','deliverycity','delivery','pickup','payment','method','order','calculation','finished'].includes(saved.state?.step)||
+       !['name','intake','city','intercity','purpose','tasks','resolution','budget','budget-payment','cpu','build-ready','proposal','deliverycity','delivery','pickup','payment','method','order','calculation','finished'].includes(saved.state?.step)||
        (saved.state.deliveryCity!==undefined&&typeof saved.state.deliveryCity!=='string'))return null;
     return saved;
   }catch{return null;}
@@ -373,7 +373,7 @@ function restoreChat(saved){
   else if(step==='intercity')askCity();
   else if(step==='purpose')choices(purposeQuestion,purposeOptions,choosePurpose);
   else if(step==='cpu')choices('Какого производителя процессора Вы предпочитаете?', ['AMD','Intel','На усмотрение специалиста'],chooseCpu);
-  else if(step==='budget-payment')continueIntake();
+  else if(step==='budget-payment')askBudgetPayment();
   else if(step==='resolution')askResolution();
   else if(step==='budget-confirm')askBudget();
   else if(step==='budget')textMode('Введите сумму в ₸','Например, 500 000 ₸',true);
@@ -2427,6 +2427,14 @@ function collectIntake(text){
   if(urgent!==undefined||localStock)state.partPreferences={skus:{},...state.partPreferences,...(urgent!==undefined?{urgent}:{}),...(localStock?{localStock}: {})};
   state.intakeText=[state.intakeText,text].filter(Boolean).join('\n').slice(0,1900);
 }
+function askBudgetPayment(preface=''){
+  state.step='budget-payment';
+  const prices={'Полная оплата':'full','В рассрочку':'installment'};
+  choices(state.budget?'По каким ценам подобрать сборку в рамках бюджета?':'Как планируете оплатить ПК?',Object.keys(prices),label=>{
+    state.budgetPayment=prices[label];
+    continueIntake();
+  },false,preface);
+}
 function continueIntake(preface=''){
   if(isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
   if(state.pendingIntake&&state.city&&state.purpose&&!demoMode&&!noAiMode&&(aiAvailable||customerBuildQueue&&!aiFallbackReason)){
@@ -2437,12 +2445,7 @@ function continueIntake(preface=''){
   if(state.partPreferences?.minimumCost&&!state.cpu)state.cpu='На усмотрение специалиста';
   const question=nextBuildQuestion(state);
   if((noAiMode||customerBuildQueue)&&!demoMode&&organizationId===1&&(state.budget||state.partPreferences?.minimumCost)&&!state.budgetPayment&&(question==='cpu'||question==='build')){
-    state.step='budget-payment';
-    const prices={'Полная оплата':'full','В рассрочку':'installment'};
-    choices(state.budget?'По каким ценам подобрать сборку в рамках бюджета?':'Как планируете оплатить ПК?',Object.keys(prices),label=>{
-      state.budgetPayment=prices[label];
-      continueIntake();
-    },false,preface);
+    askBudgetPayment(preface);
     return;
   }
   switch(question){
@@ -3354,8 +3357,8 @@ function submit(text) {
           void loadProposal(generation,text);
           break;
         }
-        const amount=Number(text.replace(/[\s\u00a0\u202f]/g,''));
-        if(/^\d+$/.test(text.replace(/[\s\u00a0\u202f]/g,''))&&Number.isSafeInteger(amount)&&amount>0)state.budget=amount;
+        const amount=parseBuildIntake(text).budget;
+        if(amount)state.budget=amount;
         else if(/^(AMD|Intel)$/i.test(text))state.cpu=text.toUpperCase()==='AMD'?'AMD':'Intel';
         else state.tasks=text;
         bot('<p>Обновлю подбор по Вашим условиям без AI.</p>');

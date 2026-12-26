@@ -1026,6 +1026,17 @@ test('a 2K calculation returns the cheapest valid catalogue quote after the AI c
   {organizationId:1,initialData:f.data,loadData:async()=>f.data});
  assert.equal(accepted.status,200,JSON.stringify(accepted.payload));
  assert.equal(accepted.payload.build.total,result.payload.build.total);
+ for(const budget of [490000,1500000]){
+  const recovered=await run({...body,budget});
+  assert.equal(recovered.status,200,JSON.stringify(recovered.payload));
+  assert.equal(recovered.payload.build.catalogFallback,true);
+  assert.equal(recovered.payload.build.total,490000);
+  assert.equal(recovered.payload.build.budget,budget);
+  assert.ok(!recovered.payload.build.minimumEstimate&&!recovered.payload.build.overBudget);
+  assert.ok(!recovered.payload.build.budgetDeficit);
+  const strict=await run({...body,budget,conversation:[{role:'user',text:'Fortnite в 2K строго 240 FPS'}]});
+  assert.equal(strict.payload.build,undefined);
+ }
  const unmet=await run({...body,tasks:'Fortnite в 4K',conversation:[{role:'user',text:'Fortnite в 4K'}]});
  assert.equal(unmet.payload.build,undefined);
  const extra=await run({...body,conversation:[{role:'user',text:'Fortnite в 2K строго 240 FPS'}]});
@@ -1044,6 +1055,7 @@ test('the verified minimum survives combined budget, city, payment and resolutio
   {organizationId:1,hybrid:true,callsUsed,initialData:f.data,loadData:async()=>f.data,
    providerFactory:()=>async()=>{calls++;throw Error('unexpected AI call');}});
  const messages=[
+  'нужен пк для игры фортнайт, майнкрафт в 2k бюджет 400–450к',
   'нужен пк для игры фортнайт, майнкрафт в 2k бюджет 450к',
   'Подберите сборку для Fortnite и Minecraft в WQHD, бюджет до 450 тыс. тг',
   'ПК для Fortnite и Minecraft в 2560×1440, в Алматы, процессор AMD, оплата сразу, лимит 450 000 ₸',

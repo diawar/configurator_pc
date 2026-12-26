@@ -39,6 +39,11 @@ const parse=text=>{
 test('budget recognition keeps the confirmed amount separate from gaming resolution',()=>{
  for(const [text,budget] of [
    ['Fortnite в 2k, бюджет 450к',450000],
+   ['Fortnite в 2k бюджет 400–500к',500000],
+   ['Fortnite в 2к, 400k-500k',500000],
+   ['Fortnite в 2к бюджет от 400 000 до 500 000 ₸',500000],
+   ['Fortnite в 2к, 0,4 — 0,5 млн',500000],
+   ['Fortnite в 2к до 450к',450000],
    ['Fortnite в 2К, лимит до 450 тыс. тг',450000],
    ['Fortnite в 2К, не больше 450 000 ₸',450000],
    ['Fortnite в WQHD, 450.000 KZT',450000],
@@ -53,6 +58,9 @@ test('budget recognition keeps the confirmed amount separate from gaming resolut
   assert.equal(parsed.budget,budget,text);
   assert.equal(parsed.gamingResolution,'1440p',text);
  }
+ assert.equal(parseBuildIntake('400–500к').budget,500000);
+ for(const text of ['Fortnite в 2k–4k','SSD 30к–50к','120–240 FPS','бюджет 500–400к'])
+  assert.equal(parseBuildIntake(text).budget,undefined,text);
  assert.equal(parseBuildIntake('Fortnite в 2k').budget,undefined);
  assert.equal(parseBuildIntake('Fortnite в 2k').gamingResolution,'1440p');
  assert.equal(parseBuildIntake('бюджет 2к').gamingResolution,undefined);

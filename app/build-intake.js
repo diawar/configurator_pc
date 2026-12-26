@@ -7,30 +7,54 @@ const budgetCeiling=String.raw`до|не (?:более|больше|выше)|м
 const budgetLabel=String.raw`бюджет(?:\s+(?:на\s+)?(?:пк|сборк[аиу]|компьютер[а]?))?|лимит`;
 const budgetPrefix=String.raw`(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*(?:${budgetCeiling})?|(?<ceiling>${budgetCeiling}))\s*`;
 const budgetUnits=String.raw`(?:(?<scale>${budgetScale})(?:\s*(?<scaledCurrency>${budgetCurrency}))?|(?<currency>${budgetCurrency}))`;
+const budgetRange=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=]?\s*)?(?:от\s+)?(?<low>${budgetNumber})(?:\s*(?<lowScale>${budgetScale}))?(?:\s*(?:${budgetCurrency}))?\s*(?:[-–—]|до)\s*(?<high>${budgetNumber})(?:\s*(?<highScale>${budgetScale}))?(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}])`,'giu');
 const budgetPatterns=[
   new RegExp(String.raw`(?<![\p{L}\p{N}])${budgetPrefix}(?<amount>${budgetNumber})\s*${budgetUnits}?(?![\p{L}\p{N}])`,'giu'),
   new RegExp(String.raw`(?<![\p{L}\p{N}+\-])(?<amount>${budgetNumber})\s*${budgetUnits}(?![\p{L}\p{N}])`,'giu'),
   new RegExp(String.raw`^\s*(?<amount>${budgetNumber})[.!?]?\s*$`,'giu'),
 ];
 
+function budgetValue(amount,scale){
+  let digits=amount.replace(/\s/g,'');
+  if(!scale&&/^\d{1,3}(?:[.,]\d{3})+$/u.test(digits))digits=digits.replace(/[.,]/gu,'');
+  const multiplier=!scale?1:/^млн|^миллион/iu.test(scale)?1000000:1000;
+  return Number(digits.replace(',','.'))*multiplier;
+}
+
 function buildBudgetMentions(text){
   const mentions=[];
   const partLimit=componentPriceLimit(text);
+  // Match the whole range before single amounts so its lower bound cannot win.
+  const ranges=[];
+  for(const match of text.matchAll(budgetRange)){
+    const {label,low,lowScale,high,highScale,currency}=match.groups;
+    const start=match.index,end=start+match[0].trimEnd().length;
+    if(!label&&/^[24]$/u.test(low)&&/^[kк]$/iu.test(lowScale||''))continue;
+    const scale=highScale||lowScale;
+    // Do not treat a resolution, FPS or a component's own price as a PC budget.
+    if(!label&&!currency&&!scale)continue;
+    if(!label&&!currency&&/^[24]$/u.test(high)&&/^[kк]$/iu.test(scale||''))continue;
+    ranges.push({start,end});
+    const context=text.slice(0,start).split(/[,;.!?]|\s+и\s+/iu).at(-1);
+    if(!label&&componentTypes(context).length)continue;
+    const upper=budgetValue(high,highScale||(budgetValue(high)<1000?lowScale:null));
+    const lower=budgetValue(low,lowScale||(budgetValue(low)<1000?highScale:null));
+    if(Number.isSafeInteger(lower)&&Number.isSafeInteger(upper)&&lower>0&&lower<=upper)
+      mentions.push({start,end,value:upper});
+  }
   for(const [index,pattern] of budgetPatterns.entries())for(const match of text.matchAll(pattern)){
     const {amount,scale,label,ceiling,currency,scaledCurrency}=match.groups;
     const start=match.index,end=start+match[0].trimEnd().length;
+    if(ranges.some(range=>start<range.end&&end>range.start))continue;
     if(mentions.some(mention=>start<mention.end&&end>mention.start))continue;
     if(!label&&partLimit&&index!==2)continue;
     if(!label&&!ceiling&&!currency&&!scaledCurrency&&/^[24]$/u.test(amount)&&/^[kк]$/iu.test(scale||''))continue;
-    let digits=amount.replace(/\s/g,'');
-    if(!scale&&/^\d{1,3}(?:[.,]\d{3})+$/u.test(digits))digits=digits.replace(/[.,]/gu,'');
-    const multiplier=!scale?1:/^млн|^миллион/iu.test(scale)?1000000:1000;
-    const value=Number(digits.replace(',','.'))*multiplier;
+    const value=budgetValue(amount,scale);
     // An unlabeled number followed by words may be FPS, capacity or a date.
     if(ceiling&&!label&&!scale&&!currency&&!scaledCurrency&&!/^\s*(?:[,;.!?]|$)/u.test(text.slice(end)))continue;
     if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value});
   }
-  return mentions;
+  return mentions.sort((a,b)=>a.start-b.start);
 }
 
 function stripBuildBudgets(text,confirmedBudget){

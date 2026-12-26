@@ -240,7 +240,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     if(!preferred.ok)return {status:422,payload:{error:'requirements_unmet',
       reasons:preferred.reasons?.slice(0,4)||['Нет совместимой сборки с заданными требованиями.']}};
     const best=preferred.build;
-    if(catalogMinimum&&best.total<=budgetLimit)return {status:422,payload:{error:'minimum_not_above_budget'}};
+    if(catalogMinimum==='shortfall'&&best.total<=budgetLimit)return {status:422,payload:{error:'minimum_not_above_budget'}};
     if(catalogMinimum){
       catalogFallback=true;
       onProgress({type:'progress',phase:'catalog_fallback',catalogFallback:true});
@@ -497,6 +497,8 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
         return {status:422,payload:{error:'office_budget_example',exampleTotal:leastChecked,budgetLimit}};
       }
     }
+    if(!selection&&allowCatalogMinimum&&result.code==='call_limit')
+      return {status:422,payload:{error:'build_call_limit'}};
     if(!selection&&['call_limit','no_progress'].includes(result.code)&&result.lastAuditFindings?.length)return {status:422,payload:{error:'ai_quality_unresolved',
       reasons:['В этот раз не удалось подготовить предложение. Ваши условия сохранены.']}};
     if(!selection)return {status:422,payload:{error:'ai_build_unavailable',
@@ -806,17 +808,19 @@ async function calculateAiBuildResponse(body,options={}){
     gamingResolution:resolution}};
   if(args.allowCatalogMinimum){
     // The catalogue can prove a budget shortfall without spending review calls.
-    const minimum=await calculateAttempt(minimumRequest,{...args,catalogMinimum:true});
+    const minimum=await calculateAttempt(minimumRequest,{...args,catalogMinimum:'shortfall'});
     if(minimum.status===200)return minimum;
   }
   let result=await calculateAttempt(request,args);
+  const exhausted=!result.payload.build&&(result.payload.error==='build_call_limit'||
+    args.callBudget?.remaining()<=1&&['ai_quality_unresolved','ai_build_unavailable','ai_audit_incomplete'].includes(result.payload.error));
   if(args.allowCatalogMinimum&&
     (result.payload.build?.minimumEstimate||result.payload.wishAudit?.state==='unresolved'||budgetFailures.has(result.payload.error))){
-    const minimum=await calculateAttempt(minimumRequest,{...args,initialData:options.loadData?undefined:initialData,catalogMinimum:true});
+    const minimum=await calculateAttempt(minimumRequest,{...args,initialData:options.loadData?undefined:initialData,
+      catalogMinimum:exhausted?'recovery':'shortfall'});
     if(minimum.status===200)return minimum;
   }
-  if(args.callBudget?.remaining()<=1&&!result.payload.build&&
-     ['ai_quality_unresolved','ai_build_unavailable','ai_audit_incomplete'].includes(result.payload.error))
+  if(exhausted)
     return {status:422,payload:{error:'build_call_limit',reasons:['Не удалось подтвердить все условия подбора. Уточните пожелания.']}};
   const first=result.payload.wishAudit;
   if(first?.state==='unresolved'){

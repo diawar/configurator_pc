@@ -579,6 +579,10 @@ def test_automatic_calculation_tracks_failure_retry_step_and_promotes_one_row(ap
     recorded = item('build_ready')
     assert (recorded['id'],recorded['last_step'],recorded['total']) == (oid,'contact',160000)
     assert client.get('/api/v1/admin/orders?assignment=free',headers=headers).json()['items'] == []
+    with factory() as db:
+        row = db.get(BuildOrder, oid)
+        row.snapshot = {**row.snapshot, '_telegram_chat':'test-binding'}
+        db.commit()
     p['idempotency_key'] = calculation_key(1, profile['calculationId'])
     p['quote_hash'] = 'c'*64
     saved = {key:value for key,value in p.items() if key not in ('name','contact','consent')}
@@ -592,6 +596,7 @@ def test_automatic_calculation_tracks_failure_retry_step_and_promotes_one_row(ap
     assert client.get('/api/v1/admin/orders',headers=headers).json()['items'][0]['id'] == oid
     with factory() as db:
         assert db.scalar(select(func.count()).select_from(BuildOrder)) == 1
+        assert db.get(BuildOrder, oid).snapshot['_telegram_chat'] == 'test-binding'
 
 def test_urgent_flag_is_visible_in_saved_order(api):
     client, _ = api
@@ -751,3 +756,62 @@ def test_confirmed_quote_accepts_bonus_prices_with_two_decimals():
                 "total": 1799.97, "pickupBranch": {"code": "PAV"}}
     assert OrderInput.verified_snapshot(snapshot) == snapshot
     assert money(snapshot["total"]) == "1 799,97 ₸"
+
+
+def test_staff_pdf_requires_a_fresh_confirmation_after_each_failure(api, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from app import order_views, order_telegram
+    from app.calculation_tracking import AUTOMATIC_CALCULATION
+    from app.data_encryption import encrypt
+
+    client, factory = api
+    for module in (order_views, order_telegram):
+        monkeypatch.setattr(module, 'organization_bot', lambda *_: {'token': 'test'})
+    sent = []
+
+    def send(token, chat_id, order_id, caption, pdf):
+        sent.append((chat_id, order_id))
+        if len(sent) <= 2:
+            raise HTTPException(503)
+
+    monkeypatch.setattr(order_telegram, 'telegram_order_document', send)
+    with factory() as db:
+        for i in (118, 121):
+            snapshot = payload()['snapshot']
+            snapshot['expiresAt'] = (datetime.now(timezone.utc) + timedelta(hours=12)).isoformat()
+            if i == 118:
+                snapshot['_telegram_chat'] = encrypt(json.dumps({'alias':'test','id':218}).encode(), 'quote-chat:1:118')
+                snapshot['parts'] = []
+            db.add(BuildOrder(id=i, organization_id=1, idempotency_key=str(i).zfill(64), payload_hash='b'*64,
+                              consent_version=AUTOMATIC_CALCULATION if i == 118 else order_views.SAVED_CALCULATION,
+                              status='build_no_fit' if i == 118 else 'new', payment_method='Оплата на сайте OVER',
+                              snapshot=snapshot))
+        db.commit()
+    url = '/api/v1/admin/orders/118'
+    headers = {'X-Test-Role':'chief_admin','X-CSRF-Token':'test'}
+
+    def submit(**extra):
+        return client.post(url + '/telegram', headers=headers, json={'calculation_id':121, **extra})
+
+    assert submit().json() == {'state':'queued'}
+    order_telegram.deliver_pending_order(factory)
+    detail = client.get(url, headers=headers).json()
+    assert detail['telegram_retry_attempt'] == 1
+    assert detail['telegram_calculation_id'] == 121
+    with factory() as db:
+        # Simulate a failed delivery left behind by a previous worker version.
+        delivery = db.scalar(select(BuildOrderTelegramDelivery).where(BuildOrderTelegramDelivery.kind == 'staff_pdf'))
+        delivery.payload = {'state':'error'}
+        db.commit()
+    assert client.get(url, headers=headers).json()['telegram_calculation_id'] == 121
+    assert submit().json() == {'state':'error'}
+    assert submit(retry_attempt=1, calculation_id=118).status_code == 409
+    assert submit(retry_attempt=1).json() == {'state':'queued'}
+    assert submit(retry_attempt=1).json() == {'state':'queued'}
+    order_telegram.deliver_pending_order(factory)
+    assert submit(retry_attempt=1).status_code == 409
+    assert submit(retry_attempt=2).json() == {'state':'queued'}
+    order_telegram.deliver_pending_order(factory)
+    assert submit(retry_attempt=2).json() == {'state':'sent'}
+    order_telegram.deliver_pending_order(factory)
+    assert sent == [(218, 121)] * 3
