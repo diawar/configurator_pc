@@ -4,7 +4,7 @@
 const TITLES = [
   ['Counter-Strike 2',/\bcs\s*2\b|counter[ -]?strike\s*2\b|(?:^|[^\p{L}\p{N}])кс\s*2(?![\p{L}\p{N}])/iu,'competitive'],
   ['Valorant',/valorant|валорант/iu,'competitive'],
-  ['Dota 2',/dota\s*2|дота\s*2/iu,'competitive'],
+  ['Dota 2',/dota\s*2|(?<![\p{L}\p{N}])дота(?:\s*2)?(?![\p{L}\p{N}])/iu,'competitive'],
   ['League of Legends',/league of legends|\blol\b|лига легенд/iu,'competitive'],
   ['Rainbow Six Siege',/rainbow six(?: siege)?|\br6s\b/iu,'competitive'],
   ['Overwatch 2',/overwatch\s*2|оверватч\s*2/iu,'competitive'],

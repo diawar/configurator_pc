@@ -1037,6 +1037,12 @@ test('a 2K calculation returns the cheapest valid catalogue quote after the AI c
   const strict=await run({...body,budget,conversation:[{role:'user',text:'Fortnite в 2K строго 240 FPS'}]});
   assert.equal(strict.payload.build,undefined);
  }
+ const defaultFhd=await run({...body,budget:1500000,tasks:'Dota 2, CS2',conversation:[{role:'user',text:'Дота кс2'}]});
+ assert.equal(defaultFhd.status,200,JSON.stringify(defaultFhd.payload));
+ assert.equal(defaultFhd.payload.partPreferences.gamingResolution,'1080p');
+ assert.equal(defaultFhd.payload.build.catalogFallback,true);
+ const conflicting=await run({...body,budget:1500000,conversation:[{role:'user',text:'Fortnite в 4K'}]});
+ assert.equal(conflicting.payload.build,undefined);
  const unmet=await run({...body,tasks:'Fortnite в 4K',conversation:[{role:'user',text:'Fortnite в 4K'}]});
  assert.equal(unmet.payload.build,undefined);
  const extra=await run({...body,conversation:[{role:'user',text:'Fortnite в 2K строго 240 FPS'}]});

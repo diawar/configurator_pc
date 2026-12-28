@@ -801,9 +801,9 @@ async function calculateAiBuildResponse(body,options={}){
     for(const mention of buildResolutionMentions(text))resolutions.add(mention.resolution);
     if(parseBuildIntake(text).gamingResolution==='unknown')resolutions.add('unknown');
   }
-  const resolution=[...resolutions][0];
+  const resolution=[...resolutions][0]??'1080p';
   args.allowCatalogMinimum=body.queuePolicy==='ai_required'&&body.purpose==='Для игр'&&
-    resolutions.size===1&&resolution!=='unknown'&&requestTexts.every(isStandardGamingRequest);
+    resolutions.size<=1&&resolution!=='unknown'&&requestTexts.every(isStandardGamingRequest);
   const minimumRequest={...request,partPreferences:{...body.partPreferences,skus:body.partPreferences?.skus||{},
     gamingResolution:resolution}};
   if(args.allowCatalogMinimum){
