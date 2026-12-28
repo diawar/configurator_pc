@@ -95,3 +95,27 @@ test('optional or ambiguous inputs do not force a layout or payment',()=>{
  assert.equal(intakeChoices('в рассрочку').budgetPayment,'installment');
  assert.equal(intakeChoices('не самый дешевый').minimumCost,false);
 });
+test('108: a short AutoCAD 3D answer resolves the task without dropping other questions',async()=>{
+ const tasks='CS2, Dota 2, Rust; AutoCAD';
+ const repeat='В AutoCAD Вы моделируете в 3D или делаете тяжёлый рендеринг?';
+ for(const extra of ['', ' Какой монитор будете подключать?']){
+  const chat=createChatService({config:()=>({}),minInterval:0,provider:async()=>{
+   return {profile:{...profile,city:'Павлодар',tasks},
+    tasksClear:false,reply:repeat+extra,action:{kind:'clarify',platformSocket:null,changeRequest:null}};
+  }});
+  const first=await chat.chat({stage:'tasks',message:'Для кс2, дота,Раст Autocad',profile,buildEngine:'ai'});
+  assert.equal(first.tasksClear,false);
+  const answer=await chat.chat({stage:'tasks',message:'3д',profile:first.profile,sessionId:first.sessionId,
+   partPreferences:first.partPreferences,buildEngine:'ai'});
+  assert.equal(answer.tasksClear,!extra);
+  if(extra)assert.ok(answer.reply.endsWith(extra.trim())&&!answer.reply.includes(repeat));
+  assert.equal(answer.profile.tasks,tasks+'. 3D-моделирование в AutoCAD');
+  if(!extra){
+   const ready=await chat.chat({stage:'initial_build',message:'На усмотрение специалиста',
+    profile:answer.profile,sessionId:answer.sessionId,partPreferences:answer.partPreferences,
+    selection:{budget:300000,cpu:'На усмотрение специалиста'},buildEngine:'ai',queuePolicy:'ai_required'});
+   assert.equal(ready.action.kind,'rebuild');
+   assert.equal(ready.profile.tasks,answer.profile.tasks);
+  }
+ }
+});

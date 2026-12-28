@@ -411,8 +411,12 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     const statedBudget=['tasks','discussion'].includes(body.stage)&&!body.selection
       ?parseBuildIntake(body.message).budget:undefined;
     const skippedTaskQuestions=body.stage==='tasks'&&skipsTaskQuestions(body.message);
+    const userMessages=session.history.filter(t=>t.role==='user').map(t=>{try{return JSON.parse(t.content).message||'';}catch{return '';}}).concat(body.message);
+    const shortAutoCadAnswer=body.stage==='tasks'&&/^3\s*[dд][.!]*$/iu.test(body.message.trim())&&
+      /\bautocad\b|автокад/iu.test([userMessages.at(-2),profile.tasks].join(' '));
+    const dialogueMessage=shortAutoCadAnswer?'В AutoCAD работаю с 3D-моделями.':body.message;
     const context={stage:body.stage,currentProfile:statedBudget?{...profile,budget:statedBudget}:profile,
-      partPreferences,message:body.message,
+      partPreferences,message:dialogueMessage,
       verifiedBuild:['discussion','build_review','build_feedback'].includes(body.stage)?session.verifiedBuild??null:null,
       previousBuild:body.stage==='build_feedback'?session.previousBuild??null:null,
       builderError:body.stage==='build_feedback'?session.builderError:null};
@@ -490,7 +494,6 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
           }
         }
       }
-      const userMessages=session.history.filter(t=>t.role==='user').map(t=>{try{return JSON.parse(t.content).message||'';}catch{return '';}}).concat(body.message);
       if(!['build_review','build_feedback'].includes(body.stage))applyWorkloadPolicy(action,userMessages);
       const fineTuning=body.stage==='tasks'?smallFineTuningAssumption(userMessages):null;
       if(fineTuning){
@@ -640,6 +643,22 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       }
       if(body.stage==='tasks'&&redundantTaskQuestion(safeResult.reply,action.workloadProfile)){
         safeResult={...safeResult,tasksClear:true};action.kind='answer';
+      }
+      if(shortAutoCadAnswer){
+        const tasks=profile.tasks||verified.tasks;
+        const note='3D-моделирование в AutoCAD';
+        verified.tasks=/3\s*[dд][ -]*модел/iu.test(tasks)?tasks:[tasks.slice(0,4000-note.length-2),note].filter(Boolean).join('. ');
+        const questions=safeResult.reply.match(/[^.!?\n]*[?？]/gu)||[];
+        const otherQuestions=questions.filter(question=>!(
+          /autocad|автокад|3\s*[dд]/iu.test(question)&&
+          /черт[её]ж|модел|рендер|визуализац/iu.test(question)&&
+          !/бюджет|монитор|разрешени|перечисл|какие игры|плагин/iu.test(question)));
+        if(questions.length&&otherQuestions.length===0){
+          safeResult={...safeResult,tasksClear:true,reply:'Учёл 3D-моделирование в AutoCAD.'};
+          action.kind='answer';
+        }else if(otherQuestions.length<questions.length){
+          safeResult={...safeResult,reply:otherQuestions.join(' ')};
+        }
       }
       if(fineTuning){
         safeResult={...safeResult,tasksClear:true};action.kind='answer';
