@@ -196,7 +196,10 @@ async function review({offers,request,conversation,rows,provider,signal,previous
   let combined=null;
   if(batch&&offers.length>1){
     try{
-      combined=await reviewTogether(offers.map(offer=>
+      // Spend the reserved audit call on the two hardware offers before optional cases.
+      const comparePerformance=offers.some(offer=>offer.offerRole==='performance');
+      const compared=comparePerformance?offers.map(offer=>({...offer,caseOptions:[]})):offers;
+      combined=await reviewTogether(compared.map(offer=>
         prepareGroup({offer,request,conversation,index,wishes})),provider,timeout,wishes);
     }catch(error){
       // A truncated batch cannot verify anything. Retry just the primary group.

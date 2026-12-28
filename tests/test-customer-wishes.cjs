@@ -183,3 +183,14 @@ test('benchmark evidence identifies the exact GPU separately for both named game
  spec.memoryGB=12;
  assert.deepEqual(gameAuditEvidence(parts,index,'Cyberpunk 2077 и S.T.A.L.K.E.R. 2'),[]);
 });
+
+test('the reserved call audits both hardware builds before any optional cases',async()=>{
+ const offers=[{...build('fast'),offerRole:'earliest',caseOptions:[build('fast-case')]},
+   {...build('gpu',140),offerRole:'performance',caseOptions:[build('gpu-case',145)]}];
+ const result=await review({...input(offers),batch:true,provider:async({input})=>{
+  assert.deepEqual(JSON.parse(input[0].content).options.map(option=>option.case.sku),['fast','gpu']);
+  return verdict(0,['met','met']);
+ }});
+ assert.equal(result.omitted,0);
+ assert.deepEqual(offers.map(offer=>offer.offerRole),['earliest','performance']);
+});
