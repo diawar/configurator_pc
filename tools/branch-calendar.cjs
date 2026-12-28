@@ -29,10 +29,12 @@ function addWorkdays(start, count, calendar = {}) {
   return date();
 }
 
-function routeSchedule(createdAt, transferDays, assemblyDays, source, target) {
+function routeSchedule(createdAt, transferDays, assemblyDays, source, target, arrivalNotBefore) {
   const startDate = addWorkdays(calendarDate(createdAt), 0, source);
-  const arrivalDate = addWorkdays(addWorkdays(startDate, transferDays, source), 0, target);
-  return { startDate, arrivalDate, readyDate: addWorkdays(arrivalDate, assemblyDays, target) };
+  const transitArrival = addWorkdays(startDate, transferDays, source);
+  const arrivalDate = addWorkdays(arrivalNotBefore > transitArrival ? arrivalNotBefore : transitArrival, 0, target);
+  return { startDate, arrivalDate, readyDate: addWorkdays(arrivalDate, assemblyDays, target),
+    ...(arrivalNotBefore > transitArrival ? {arrivalDeferred:true} : {}) };
 }
 
 function buildSchedule(createdAt, transferDays, operations = {}, context = {}) {
@@ -50,8 +52,9 @@ function buildSchedule(createdAt, transferDays, operations = {}, context = {}) {
       const sources = branches.filter(b => b.active && (b.source_label || b.code) === supplier);
       if (sources.length !== 1) throw new Error('Source warehouse requires review');
       const source = sources[0];
-      const days = source.code === target.code ? 0 : (operations.routes ?? []).find(r => r.from_branch === source.code && r.to_branch === target.code)?.workdays;
-      return routeSchedule(createdAt, days, 0, source, target);
+      const sameBranch = source.code === target.code;
+      const route = sameBranch ? null : (operations.routes ?? []).find(r => r.from_branch === source.code && r.to_branch === target.code);
+      return routeSchedule(createdAt, sameBranch ? 0 : route?.workdays, 0, source, target, route?.arrival_not_before);
     });
     // A shorter route may arrive later because of the source warehouse's days off.
     const startDate = deliveries.map(d => d.startDate).sort()[0];
@@ -61,7 +64,8 @@ function buildSchedule(createdAt, transferDays, operations = {}, context = {}) {
       beforeSameDayCutoff(createdAt)&&
       arrivalDate===orderDate&&suppliers.every(supplier=>supplier===(target.source_label||target.code));
     if(sameDayAssembly)assemblyDays=0;
-    schedule = { startDate, arrivalDate, readyDate: addWorkdays(arrivalDate, assemblyDays, target) };
+    schedule = { startDate, arrivalDate, readyDate: addWorkdays(arrivalDate, assemblyDays, target),
+      ...(deliveries.some(delivery=>delivery.arrivalDeferred&&delivery.arrivalDate===arrivalDate) ? {arrivalDeferred:true} : {}) };
   } else {
     if (context.requireBranches) throw new Error('Organization warehouses are not configured');
     // Historical standalone fixtures without organization logistics use the default week.

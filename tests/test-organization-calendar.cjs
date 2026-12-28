@@ -93,3 +93,21 @@ test('urgency cannot promise same-day assembly on a closed day or with stock els
   const closed=buildSchedule('2026-11-21T09:00:00Z',0,operations,context);
   assert.equal(closed.readyDate,'2026-11-24');
 });
+
+test('a route arrival floor delays only its incoming stock and expires naturally',()=>{
+ const calendar={active:true,kind:'branch',weekly_days_off:[5,6]};
+ const operations={assembly_workdays:1,branches:[{...calendar,code:'ALP',city:'Алматы'},
+   {...calendar,code:'PAV',city:'Павлодар'}, {...calendar,code:'AS',city:'Астана'}],
+  routes:[{from_branch:'ALP',to_branch:'PAV',workdays:5,arrival_not_before:'2027-01-08'},
+    {from_branch:'ALP',to_branch:'AS',workdays:5,arrival_not_before:'2027-01-08'}]};
+ const quote=(start,destinationCity,supplier)=>buildSchedule(start+'T05:00:00Z',supplier==='ALP'?5:0,operations,
+  {destinationCity,parts:[{supplier}]});
+ for(const [city,code] of [['Павлодар','PAV'],['Астана','AS']]){
+  const transfer=quote('2026-12-28',city,'ALP');
+  assert.equal(transfer.arrivalDate,'2027-01-08');
+  assert.equal(transfer.readyDate,'2027-01-11');
+  assert.equal(transfer.arrivalDeferred,true);
+  assert.equal(quote('2026-12-28',city,code).arrivalDate,'2026-12-28');
+  assert.equal(quote('2027-01-08',city,'ALP').arrivalDate,'2027-01-15');
+ }
+});

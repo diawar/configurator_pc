@@ -129,3 +129,15 @@ def test_migration_preserves_routes_and_existing_branch_calendars():
     assert 'calendar_exceptions' not in result
     result['branches'][0]['calendar_exceptions'][0]['working'] = True
     assert result['branches'][1]['calendar_exceptions'][0]['working'] is False
+
+def test_route_arrival_floor_is_persisted_and_only_applies_to_transfers():
+    base = settings(assembly_workdays=1).model_dump(mode="json")
+    base["routes"][0]["arrival_not_before"] = "2027-01-08"
+    config = Operations.model_validate(base)
+    assert config.model_dump(mode="json")["routes"][0]["arrival_not_before"] == "2027-01-08"
+    transfer = estimate(config, Estimate(from_branch="A", to_branch="B", start_date="2026-12-28"))
+    assert transfer["arrival_date"] == date(2027, 1, 8)
+    assert transfer["ready_date"] == date(2027, 1, 11)
+    local = estimate(config, Estimate(from_branch="B", to_branch="B", start_date="2026-12-28"))
+    assert local["arrival_date"] == date(2026, 12, 28)
+    assert estimate(config, Estimate(from_branch="A", to_branch="B", start_date="2027-01-11"))["arrival_date"] == date(2027, 1, 12)

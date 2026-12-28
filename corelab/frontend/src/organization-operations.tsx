@@ -6,7 +6,7 @@ import { operationsDraftKey, readOperationsDraft, writeOperationsDraft } from '.
 const API = import.meta.env.VITE_API_URL ?? ''
 type Calendar = { weekly_days_off: number[]; calendar_exceptions: Exception[] }
 type Branch = Calendar & { code: string; name: string; city: string; address: string; active: boolean; kind?: 'branch' | 'warehouse' | 'supplier_warehouse'; source_label?: string; same_day_urgent?: boolean }
-type Route = { from_branch: string; to_branch: string; workdays: number }
+type Route = { from_branch: string; to_branch: string; workdays: number; arrival_not_before?: string | null }
 type Exception = { date: string; working: boolean; note: string }
 type IntercityDelivery = { terms: string; terms_url: string | null; contact_url: string | null }
 type Promotion = { enabled: boolean; name: string; percent: number; start: string; end: string; theme?: 'standard' | 'new_year' }
@@ -45,9 +45,9 @@ function BranchCalendar({ value, change, name, kind }: { value: Calendar; change
 }
 
 function RouteMatrix({ branches, routes, onChange }: { branches: Branch[]; routes: Route[]; onChange: (routes: Route[]) => void }) {
-  function setRoute(from: string, to: string, days?: number) {
+  function setRoute(from: string, to: string, values?: Pick<Route, 'workdays' | 'arrival_not_before'>) {
     const remaining = routes.filter(r => r.from_branch !== from || r.to_branch !== to)
-    onChange(days === undefined ? remaining : [...remaining, { from_branch: from, to_branch: to, workdays: days }])
+    onChange(values ? [...remaining, { from_branch: from, to_branch: to, ...values }] : remaining)
   }
   return <div className="route-matrix-scroll" role="region" aria-label="Таблица перемещений" tabIndex={0}>
     <table className="route-matrix">
@@ -62,8 +62,9 @@ function RouteMatrix({ branches, routes, onChange }: { branches: Branch[]; route
           const enabled = !unavailable && !!route
           const name = `${source.name || 'Новая точка'} → ${target.name || 'Новая точка'}`
           return <td key={column} className={enabled ? 'route-enabled' : 'route-unavailable'}>
-            <label className="route-toggle"><input type="checkbox" aria-label={`Разрешить ${name}`} checked={enabled} disabled={unavailable} onChange={e => setRoute(source.code, target.code, e.target.checked ? 1 : undefined)} />{enabled ? 'Доступно' : 'Недоступно'}</label>
-            <input type="number" aria-label={`Рабочих дней ${name}`} min={0} max={365} step={1} required={enabled} disabled={!enabled} value={enabled ? route.workdays : ''} placeholder="—" onChange={e => setRoute(source.code, target.code, Number(e.target.value))} />
+            <label className="route-toggle"><input type="checkbox" aria-label={`Разрешить ${name}`} checked={enabled} disabled={unavailable} onChange={e => setRoute(source.code, target.code, e.target.checked ? { workdays: 1 } : undefined)} />{enabled ? 'Доступно' : 'Недоступно'}</label>
+            <input type="number" aria-label={`Рабочих дней ${name}`} min={0} max={365} step={1} required={enabled} disabled={!enabled} value={enabled ? route.workdays : ''} placeholder="—" onChange={e => setRoute(source.code, target.code, { workdays: Number(e.target.value), arrival_not_before: route?.arrival_not_before })} />
+            {enabled && <label>Прибытие не раньше<input type="date" aria-label={`Прибытие не раньше ${name}`} value={route.arrival_not_before || ''} onChange={e => setRoute(source.code, target.code, { workdays: route.workdays, arrival_not_before: e.target.value || null })} /></label>}
           </td>
         })}
       </tr>)}</tbody>
@@ -236,7 +237,7 @@ export function OrganizationOperations({ editable, requiredFields = false, onSav
   </section>
   {value && <section className="settings-card operations-card operations-routes" aria-labelledby="routes-title">
       <h2 id="routes-title"><AppIcon name="arrow-left-right" />Перемещения между филиалами и складами</h2>
-      <p className="settings-help">Слева — откуда, сверху — куда. Срок считается по календарю отправителя; приём — в ближайший рабочий день получателя. Сборка — по календарю филиала сборки. Обратное направление настраивается отдельно.</p>
+      <p className="settings-help">Слева — откуда, сверху — куда. Срок считается по календарю отправителя; приём — в ближайший рабочий день получателя. Если указана дата «Прибытие не раньше», приём переносится на эту дату или ближайший рабочий день после неё. Сборка — по календарю филиала сборки. Обратное направление настраивается отдельно.</p>
       <p className="settings-help">Для неактивных точек перемещения недоступны. Их сохранённые сроки восстановятся при включении. Таблицу можно прокручивать вправо и вниз.</p>
       <form onSubmit={save}><fieldset disabled={!editable || busy}>
         {value.branches.length ? <RouteMatrix branches={value.branches} routes={value.routes} onChange={routes => change({ routes })} /> : <p className="settings-help">Добавьте филиалы и склады — они появятся в таблице автоматически.</p>}

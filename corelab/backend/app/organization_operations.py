@@ -48,6 +48,7 @@ class Transit(Input):
     from_branch: str
     to_branch: str
     workdays: int = Field(ge=0, le=365, strict=True)
+    arrival_not_before: date | None = None
 
 
 class IntercityDelivery(Input):
@@ -173,14 +174,17 @@ def estimate(settings, request):
     if request.from_branch not in active or request.to_branch not in active:
         raise ValueError("Выберите действующие филиалы")
     transit = 0
+    arrival_not_before = None
     if request.from_branch != request.to_branch:
         route = next((r for r in settings.routes if r.from_branch == request.from_branch and r.to_branch == request.to_branch), None)
         if route is None:
             raise ValueError("Перемещение между выбранными филиалами не разрешено: добавьте маршрут")
         transit = route.workdays
+        arrival_not_before = route.arrival_not_before
     source, target = active[request.from_branch], active[request.to_branch]
     start = add_workdays(request.start_date, 0, source)
-    arrival = add_workdays(add_workdays(start, transit, source), 0, target)
+    transit_arrival = add_workdays(start, transit, source)
+    arrival = add_workdays(max(transit_arrival, arrival_not_before or transit_arrival), 0, target)
     ready = add_workdays(arrival, settings.assembly_workdays, target)
     return {"start_date": start, "arrival_date": arrival, "ready_date": ready,
             "transit_workdays": transit, "assembly_workdays": settings.assembly_workdays,

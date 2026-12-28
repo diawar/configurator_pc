@@ -1010,6 +1010,7 @@ function assemblyTiming(build,intercity=false){
   return intercity?`Сборка — до ${workingDays(days)} после поступления деталей.`:`На сборку потребуется до ${workingDays(days)}.`;
 }
 function transferTiming(build,intercity=false){
+  if(build.arrivalDeferred&&build.arrivalDate)return `Ожидаем комплектующие ${formatDeliveryDate(build.arrivalDate)}.`;
   const days=build.maxTransferBusinessDays;
   if(days===0)return intercity?'Все комплектующие есть в филиале.':'Комплектующие в наличии.';
   if(!Number.isInteger(days))return '';
