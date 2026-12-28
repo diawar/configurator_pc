@@ -4,7 +4,8 @@ const {transferPriority}=require('./organization-logistics.cjs');
 const {CATEGORY_FACT,buildPc}=require('./pc-builder.cjs');
 const {createExactBuildValidator}=require('./exact-build-validator.cjs');
 const {buildAdvantages}=require('./build-advantages.cjs');
-const {buildGameBenchmark,cpuEvidence,gpuEvidence,gpuRankingValue}=require('./performance-evidence.cjs');
+const {buildGameBenchmark,cpuEvidence,cpuUpgradeEvidence,cpuUtilityFromEvidence,gpuEvidence,gpuRankingValue}=require('./performance-evidence.cjs');
+const {analyzeGames}=require('./game-context.cjs');
 const {timings}=require('./component-budget.cjs');
 const {caseAppearance}=require('./case-quote-options.cjs');
 const {urgencyDetails}=require('./urgent-build.cjs');
@@ -172,7 +173,74 @@ function* officeProcessorOptions(main,rows,index,budget,request,localData,branch
 const psu='Блоки питания';
 const minimumGpuGain=0.15;
 
-function strongerGamingBuild(primary,{data,branch,organizationId,request,signal}){
+function strongerGamingBuild(primary,context){
+  const graphics=strongerGraphicsBuild(primary,context);
+  if(!analyzeGames(context.request.tasks).titles.includes('Counter-Strike 2'))return graphics;
+  return strongerCs2Build(primary,graphics,context)||graphics;
+}
+
+function strongerCs2Build(primary,graphics,{data,branch,organizationId,request,signal}){
+  const pinned=request.partPreferences?.skus;
+  if(!branch||request.purpose!=='Для игр'||primary.overBudget||pinned?.[cpu])return null;
+  const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
+  const rows=data.getBuildCandidates(primary.city,branch.code);
+  const index=new Map(rows.map(row=>[row.skuOver,row]));
+  const original=index.get(primary.parts.find(part=>part.category===cpu)?.skuOver);
+  const originalGpu=primary.parts.find(part=>part.category===gpu);
+  if(!original||!originalGpu)return null;
+  const base=spec(original);
+  const evidence=row=>cpuEvidence(row.product,spec(row),row.component?.officialModel);
+  const baseline=evidence(original);
+  const candidates=rows.filter(row=>row.category===cpu&&row.skuOver!==original.skuOver&&row.offer.quantity>0&&
+      row.offer.price+originalGpu.price<budget&&
+      (!['AMD','Intel'].includes(request.cpu)||row.product.manufacturer===request.cpu))
+    .flatMap(row=>{
+      const next=spec(row), measured=evidence(row);
+      if(!measured||next.cores<base.cores||next.threads<base.threads)return [];
+      const upgrade=cpuUpgradeEvidence({gaming:baseline},{gaming:measured},{gaming:true});
+      // X3D is a hardware criterion for a CS2 candidate when the CPUs have no
+      // comparable test. It does not establish an FPS gain across test systems.
+      const comparable=baseline?.url===measured.url&&baseline?.metric===measured.metric&&
+        baseline.referenceFps>0&&measured.referenceFps>0;
+      const cacheUpgrade=!comparable&&/X3D$/i.test(measured.model)&&!/X3D$/i.test(baseline?.model||original.product.name)&&
+        (next.totalCacheMB>base.totalCacheMB||next.socket==='AM5'&&base.socket==='AM4');
+      if(!(upgrade?.gain>=0.15)&&!cacheUpgrade)return [];
+      return [{row,measured}];
+    })
+    .sort((a,b)=>(cpuUtilityFromEvidence(b.measured)??0)-(cpuUtilityFromEvidence(a.measured)??0)||
+      a.row.offer.days-b.row.offer.days||a.row.offer.price-b.row.offer.price);
+  const {deliveryPriority,...unrestricted}=request;
+  const verify=buildVerifier({organizationId,city:primary.city,request:unrestricted,localData:data});
+  const baseParts=describe(primary.parts,index);
+  const preferences={...unrestricted.partPreferences,
+    minMemoryGB:Math.max(unrestricted.partPreferences?.minMemoryGB||0,baseParts.get(ram)?.capacity||0)};
+  const minimumSsdGB=baseParts.get(ssd)?.capacity||undefined;
+  const gpuChoices=[...new Set([graphics?.parts.find(part=>part.category===gpu)?.skuOver,originalGpu.skuOver].filter(Boolean))];
+  const tested=new Set();
+  for(const {row,measured} of candidates){
+    if(tested.has(measured.model))continue;
+    if(tested.size>=3)break;
+    tested.add(measured.model);
+    for(const gpuSku of gpuChoices){
+      signal?.throwIfAborted();
+      const result=buildPc({...unrestricted,city:primary.city,budget,minimumSsdGB,localData:data,pickupBranch:branch.code,signal,
+        partPreferences:{...preferences,skus:{...pinned,[cpu]:row.skuOver,[gpu]:gpuSku}}});
+      if(!result.ok||result.build.overBudget)continue;
+      const option=verify(branch.code,result.build.parts);
+      if(!option.ok||option.total>budget||!option.warnings.every(w=>(primary.warnings||[]).includes(w)))continue;
+      const next=describe(option.parts,index);
+      const cpuText='Для CS2 сравнили платформы: '+next.get(cpu).label+' вместо '+baseParts.get(cpu).label+'.';
+      const gpuText=gpuSku===originalGpu.skuOver?'Видеокарта осталась прежней.':
+        'Видеокарта — '+next.get(gpu).publicLabel+' вместо '+baseParts.get(gpu).publicLabel+'.';
+      const tradeoff=[cpuText,gpuText,'FPS этой конфигурации в CS2 не измерялся.'].join(' ');
+      return {...catalogOffer({...primary,deliveryPriority:undefined},{data,branch,request:unrestricted,
+        option,rows,index,verify,budget,tradeoff}),offerRole:'performance'};
+    }
+  }
+  return null;
+}
+
+function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signal}){
   if(!branch||request.purpose!=='Для игр'||primary.overBudget||request.partPreferences?.skus?.[gpu])return null;
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
   const currentGpu=primary.parts.find(part=>part.category===gpu);

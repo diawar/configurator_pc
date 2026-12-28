@@ -1088,3 +1088,46 @@ test('the verified minimum survives combined budget, city, payment and resolutio
   assert.equal(result.payload.build,undefined,requirement);
  }
 });
+
+test('CS2 performance option considers a stronger CPU and GPU without exceeding the budget',async()=>{
+ const {calculateBuildResponse}=require('../tools/preview-app.cjs');
+ const f=fixture(),target=f.data.getBranches()[0];
+ target.city='Павлодар';
+ const cpu=structuredClone(f.rows.find(row=>row.category==='Процессоры'));
+ Object.assign(f.rows.find(row=>row.category==='Процессоры').component.facts.processorSpecifications.value,{totalCacheMB:38});
+ cpu.skuOver=cpu.product.skuOver='101';
+ cpu.product.name=cpu.component.officialModel='AMD Ryzen 7 7800X3D';
+ Object.assign(cpu.component.facts.processorSpecifications.value,{cores:8,threads:16,totalCacheMB:104});
+ cpu.offer={...cpu.offer,price:150000,supplier:'REMOTE',local:false,days:2};
+ const baselineGpu=structuredClone(createBuildFixture().getBuildCandidates().find(row=>row.product.name==='GeForce RTX 5070'));
+ baselineGpu.offer.price=250000;
+ const gpu=structuredClone(baselineGpu), psu=structuredClone(f.rows.find(row=>row.category==='Блоки питания'));
+ gpu.skuOver=gpu.product.skuOver='102';
+ gpu.product.name='GeForce RTX 5080';
+ Object.assign(gpu.component.facts.graphicsCardSpecifications.value,{gpu:'GeForce RTX 5080',memoryGB:16,recommendedPsuW:850});
+ gpu.offer={...gpu.offer,price:350000,supplier:'REMOTE',local:false,days:2};
+ psu.skuOver=psu.product.skuOver='103';
+ psu.component.facts.powerSupplySpecifications.value.ratedPowerW=850;
+ psu.offer={...psu.offer,price:85000,supplier:'REMOTE',local:false,days:2};
+ f.rows.push(baselineGpu,cpu,gpu,psu);
+ f.parts.push({skuOver:baselineGpu.skuOver,quantity:1});
+ f.data.getOperations=()=>({assembly_workdays:1,branches:[target,{code:'REMOTE',city:'Алматы',active:true}],
+   routes:[{from_branch:'REMOTE',to_branch:target.code,workdays:2}]});
+ const request={...f.body,city:'Павлодар',purpose:'Для игр',tasks:'CS2 в Full HD',budget:1000000,buildEngine:'local'};
+ const {buildEngine,...aiRequest}=request;
+ const local=calculateBuildResponse(request,f.data);
+ const ai=await calculateAiBuildResponse(aiRequest,{organizationId:1,loadData:async()=>f.data,
+   providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):reviewedProvider(f)});
+ for(const result of [local,ai]){
+   assert.equal(result.status,200,JSON.stringify(result.payload));
+   const main=result.payload.build;
+   const alternative=main.variants?.find(offer=>offer.offerRole==='performance');
+   assert.ok(alternative,JSON.stringify(main));
+   assert.ok(alternative.parts.some(part=>part.skuOver===cpu.skuOver),JSON.stringify(alternative.parts));
+   assert.ok(alternative.parts.some(part=>part.skuOver===gpu.skuOver),JSON.stringify(alternative.parts));
+   assert.ok(alternative.total<=request.budget);
+   assert.match(alternative.catalogTradeoff,/FPS этой конфигурации в CS2 не измерялся/);
+ }
+ const pinned=calculateBuildResponse({...request,partPreferences:{skus:{Процессоры:f.rows[0].skuOver}}},f.data);
+ assert.ok((pinned.payload.build.variants||[]).every(offer=>offer.parts.every(part=>part.skuOver!==cpu.skuOver)));
+});
