@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Cyberpunk 2077",
+    "source": "ComputerBase",
+    "url": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-amd-radeon-benchmark-test-2026.97097/seite-5",
+    "conditions": "2560×1440, DLSS/FSR Quality, растеризация",
+    "observations": [
+      [
+        "GeForce RTX 5070",
+        12,
+        108.5
+      ],
+      [
+        "GeForce RTX 5070 Ti",
+        16,
+        124.6
+      ],
+      [
+        "GeForce RTX 5080",
+        16,
+        143.1
+      ],
+      [
+        "Radeon RX 9070",
+        16,
+        109.4
+      ],
+      [
+        "Radeon RX 9070 XT",
+        16,
+        120.4
+      ]
+    ]
+  },
+  {
+    "title": "S.T.A.L.K.E.R. 2",
+    "source": "ComputerBase",
+    "url": "https://www.computerbase.de/artikel/grafikkarten/nvidia-geforce-rtx-5070-test.91530/seite-5",
+    "conditions": "2560×1440, нативный рендеринг",
+    "observations": [
+      [
+        "GeForce RTX 5070",
+        12,
+        72.6
+      ],
+      [
+        "GeForce RTX 5070 Ti",
+        16,
+        86.3
+      ],
+      [
+        "GeForce RTX 5080",
+        16,
+        96.0
+      ],
+      [
+        "GeForce RTX 4070 Super",
+        12,
+        70.2
+      ],
+      [
+        "Radeon RX 7900 XTX",
+        24,
+        78.2
+      ]
+    ]
+  }
+]

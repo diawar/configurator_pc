@@ -168,3 +168,18 @@ test('AutoCAD audit gets scoped baseline evidence from exact GPU article and ins
  rows[2].product.article='different SKU';
  assert.equal(autocadHardwareEvidence(offer,new Map(rows.map(row=>[row.skuOver,row]))),null);
 });
+
+test('benchmark evidence identifies the exact GPU separately for both named games',async()=>{
+ const {gameAuditEvidence}=require('../tools/performance-evidence.cjs');
+ const skuOver='test-5080';
+ const parts=[{skuOver,category:'Видеокарты',quantity:1}];
+ const spec={gpu:'GeForce RTX 5080',memoryGB:16};
+ const index=new Map([[skuOver,{component:{facts:{graphicsCardSpecifications:{value:spec}}}}]]);
+ const evidence=gameAuditEvidence(parts,index,'Cyberpunk 2077 и S.T.A.L.K.E.R. 2');
+ assert.deepEqual(evidence.map(({title,averageFps})=>[title,averageFps]),
+   [['Cyberpunk 2077',143.1],['S.T.A.L.K.E.R. 2',96]]);
+ assert.ok(evidence.every(entry=>entry.conditions.includes('2560×1440')&&entry.url.startsWith('https://www.computerbase.de/')));
+ assert.equal(gameAuditEvidence(parts,index,'Cyberpunk 2077').length,1);
+ spec.memoryGB=12;
+ assert.deepEqual(gameAuditEvidence(parts,index,'Cyberpunk 2077 и S.T.A.L.K.E.R. 2'),[]);
+});

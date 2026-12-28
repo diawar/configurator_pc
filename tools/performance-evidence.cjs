@@ -2,6 +2,7 @@
 const {normalizeModel,cpuModel,identifyGpu}=require('./model-identity.cjs');
 const {analyzeGames}=require('./game-context.cjs');
 const cs2=require('./toms-hardware-cs2.json');
+const gameAuditBenchmarks=require('./game-audit-benchmarks.json');
 const tomsHierarchy=require('./toms-hardware-gpu-hierarchy.json');
 const supplementalGpuBenchmarks=require('./supplemental-gpu-benchmarks.json');
 
@@ -71,6 +72,19 @@ function gpuGameBenchmark(spec,tasks,resolution){
     reviewedAt:publishedAt,cohortId:[title,selectedResolution,preset,testCpu].join(' / '),
     metric:[title,selectedResolution,preset].join(', '),averageFps:measured[0],onePercentLow:measured[1],
     scope:'Замер видеокарты на стенде источника. FPS конкретной сборки не измерен.'};
+}
+
+function gameAuditEvidence(parts,index,tasks){
+  const card=parts.find(part=>part.category==='Видеокарты');
+  const spec=index.get(card?.skuOver)?.component?.facts?.graphicsCardSpecifications?.value;
+  if(!spec?.gpu||!Number.isFinite(spec.memoryGB))return [];
+  const identity=gpuKey(spec);
+  const {titles}=analyzeGames(tasks);
+  return gameAuditBenchmarks.filter(game=>titles.includes(game.title)).flatMap(game=>{
+    const observation=game.observations.find(([gpu,memoryGB])=>gpuKey({gpu,memoryGB})===identity);
+    return observation?[{title:game.title,gpu:observation[0],memoryGB:observation[1],averageFps:observation[2],
+      source:game.source,url:game.url,conditions:game.conditions}]:[];
+  });
 }
 
 function buildGameBenchmark(parts,rows,request){
@@ -242,5 +256,5 @@ function cpuUpgradeEvidence(before,after,{gaming=false}={}){
   return single>0&&multi>0?{gain:gaming?single:Math.min(single,multi),source:'PassMark',single,multi}:null;
 }
 
-module.exports={CPU_GAMING,gpuAssessment,gpuEvidence,gpuReferenceEvidence,gpuRankingValue,gpuResolutionReferenceFps,gpuUtilityFromEvidence,buildGameBenchmark,cpuEvidence,cpuUtilityFromEvidence,cpuUpgradeEvidence,
+module.exports={CPU_GAMING,gpuAssessment,gpuEvidence,gpuReferenceEvidence,gpuRankingValue,gpuResolutionReferenceFps,gpuUtilityFromEvidence,buildGameBenchmark,gameAuditEvidence,cpuEvidence,cpuUtilityFromEvidence,cpuUpgradeEvidence,
   gameResolution,requests1440p,getBenchmarkData,setBenchmarkData};

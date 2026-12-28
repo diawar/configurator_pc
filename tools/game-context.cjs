@@ -16,6 +16,7 @@ const TITLES = [
   ['Escape from Tarkov',/escape from tarkov|тарков/iu,'general'],
   ['Deadlock',/deadlock|дедлок/iu,'general'],
   ['Marvel Rivals',/marvel rivals/iu,'general'],
+  ['S.T.A.L.K.E.R. 2',/(?<![\p{L}\p{N}])(?:s\.?t\.?a\.?l\.?k\.?e\.?r\.?|сталкер)\s*2(?![\p{L}\p{N}])/iu,'general'],
   ['Cyberpunk 2077',/cyberpunk(?:\s*2077)?|киберпанк/iu,'general'],
   ['Red Dead Redemption 2',/red dead redemption\s*2|\brdr\s*2\b/iu,'general'],
   ['Hogwarts Legacy',/hogwarts legacy|хогвартс легаси/iu,'general'],
