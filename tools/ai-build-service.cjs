@@ -567,7 +567,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     const shipment=offerForQuantity(verifiedRows?.get(part.skuOver),part.quantity);
     return {...part,...(prioritizeLocal&&shipment?{inCity:shipment.local===true}:{}),productUrl:row?.product.productUrl||null};
   });
-  const showPerformanceAlternative=request.variantCount>1&&request.purpose==='Для игр'&&Boolean(earliestPlan)&&
+  const showPerformanceAlternative=request.variantCount>1&&request.purpose==='Для игр'&&!minimize&&
     !prioritizeLocal&&!deadline&&!body.changeRequest;
   const variants=[],variantCaseContexts=[],comparisons=[];
   if(shortlistedOffers){
@@ -673,10 +673,12 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     ...(editedComposition?{manualEdit:true}:{}),buildEngine:body.proposalParts||catalogFallback||localCpuReplacement?'validated':'ai'};
   const caseContext={scope:{...scope,request:{...request,coolingReserve:true}},data,searchData,branch,urgencyPlan};
   onCaseContext?.(caseContext);
-  if(showPerformanceAlternative&&!scope.minimumEstimate&&!shortlistRecovery){
+  let performanceAlternative=false;
+  if(showPerformanceAlternative&&!scope.minimumEstimate){
     const upgrade=strongerGamingBuild(build,{data,branch,organizationId,request,signal});
     if(upgrade){
-      build.offerRole='earliest';
+      performanceAlternative=true;
+      if(build.readyDate<=upgrade.readyDate)build.offerRole='earliest';
       const {deliveryPriority,...unrestricted}=caseContext.scope.request;
       const upgradeContext={...caseContext,scope:{...caseContext.scope,request:unrestricted},searchData:data,urgencyPlan:null};
       variants.splice(0,variants.length,upgrade);
@@ -685,7 +687,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       build.variants=variants;
     }
   }
-  if(!build.offerRole&&catalogFallback&&request.variantCount>1&&!scope.minimumEstimate){
+  if(!performanceAlternative&&catalogFallback&&request.variantCount>1&&!scope.minimumEstimate){
     const checkCatalogOption=(code,parts)=>blockedCatalogSelections.has(compositionKey(parts))?{ok:false}:check(code,parts);
     const catalogVariants=catalogBuildOptions(build,{data,searchData,branch,organizationId,request,seeds:catalogSeeds,check:checkCatalogOption,urgencyPlan,signal});
     if(catalogVariants.length){
@@ -708,7 +710,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const auditWishes=assessWishes&&!catalogFallback;
   const preferCooling=!body.proposalParts&&!body.changeRequest&&!manualEdit&&!fixedComposition;
   const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling,optimizeOffice:preferCooling&&!restoreOffers?.length}));
-  const offers=catalogMinimum||(minimize&&build.purpose!=='Для игр')?[build]:shortlistRecovery?[build,...variants]:withCaseMenus([build,...variants],contexts,auditWishes?4:2);
+  const offers=catalogMinimum||(minimize&&build.purpose!=='Для игр')?[build]:shortlistRecovery?[build,...variants]:withCaseMenus([build,...variants],contexts,auditWishes?(performanceAlternative?1:4):2);
   let wishAudit;
   if(auditWishes){
     const started=performance.now();

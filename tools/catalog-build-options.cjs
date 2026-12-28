@@ -175,11 +175,11 @@ const minimumGpuGain=0.15;
 
 function strongerGamingBuild(primary,context){
   const graphics=strongerGraphicsBuild(primary,context);
-  if(!analyzeGames(context.request.tasks).titles.includes('Counter-Strike 2'))return graphics;
-  return strongerCs2Build(primary,graphics,context)||graphics;
+  const cs2=analyzeGames(context.request.tasks).singleTitle==='Counter-Strike 2';
+  return strongerProcessorBuild(primary,graphics,context,cs2)||graphics;
 }
 
-function strongerCs2Build(primary,graphics,{data,branch,organizationId,request,signal}){
+function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,request,signal},cs2){
   const pinned=request.partPreferences?.skus;
   if(!branch||request.purpose!=='Для игр'||primary.overBudget||pinned?.[cpu])return null;
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
@@ -215,7 +215,9 @@ function strongerCs2Build(primary,graphics,{data,branch,organizationId,request,s
   const preferences={...unrestricted.partPreferences,
     minMemoryGB:Math.max(unrestricted.partPreferences?.minMemoryGB||0,baseParts.get(ram)?.capacity||0)};
   const minimumSsdGB=baseParts.get(ssd)?.capacity||undefined;
-  const gpuChoices=[...new Set([graphics?.parts.find(part=>part.category===gpu)?.skuOver,originalGpu.skuOver].filter(Boolean))];
+  const fasterGpu=graphics?.parts.find(part=>part.category===gpu)?.skuOver;
+  const gpuChoices=fasterGpu&&fasterGpu!==originalGpu.skuOver?
+    (cs2?[fasterGpu,originalGpu.skuOver]:[fasterGpu]):[originalGpu.skuOver];
   const tested=new Set();
   for(const {row,measured} of candidates){
     if(tested.has(measured.model))continue;
@@ -229,10 +231,10 @@ function strongerCs2Build(primary,graphics,{data,branch,organizationId,request,s
       const option=verify(branch.code,result.build.parts);
       if(!option.ok||option.total>budget||!option.warnings.every(w=>(primary.warnings||[]).includes(w)))continue;
       const next=describe(option.parts,index);
-      const cpuText='Для CS2 сравнили платформы: '+next.get(cpu).label+' вместо '+baseParts.get(cpu).label+'.';
+      const cpuText=(cs2?'Для CS2 сравнили платформы: ':'Процессор — ')+next.get(cpu).label+' вместо '+baseParts.get(cpu).label+'.';
       const gpuText=gpuSku===originalGpu.skuOver?'Видеокарта осталась прежней.':
         'Видеокарта — '+next.get(gpu).publicLabel+' вместо '+baseParts.get(gpu).publicLabel+'.';
-      const tradeoff=[cpuText,gpuText,'FPS этой конфигурации в CS2 не измерялся.'].join(' ');
+      const tradeoff=[cpuText,gpuText,cs2?'FPS этой конфигурации в CS2 не измерялся.':'FPS этой конфигурации в выбранных играх не измерялся.'].join(' ');
       return {...catalogOffer({...primary,deliveryPriority:undefined},{data,branch,request:unrestricted,
         option,rows,index,verify,budget,tradeoff}),offerRole:'performance'};
     }
@@ -258,13 +260,13 @@ function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signa
   const remaining=budget-primary.total+currentGpu.price+currentPsu.price;
   const baseDays=Math.max(0,...fixed.map(part=>part.transferBusinessDays));
   const supplies=rows.filter(row=>row.category===psu&&row.offer.quantity>0&&row.offer.price<remaining);
-  const graphics=rows.filter(row=>row.category===gpu&&row.offer.quantity>0&&row.offer.price<remaining)
+  const graphics=rows.filter(row=>row.category===gpu&&row.offer.quantity>0&&row.offer.price<budget)
     .map(row=>({row,measurement:evidence(row)}))
     .filter(({measurement})=>measurement?.metric.startsWith(resolution+' ')&&
       gpuRankingValue(measurement)>=score*(1+minimumGpuGain))
     .sort((a,b)=>gpuRankingValue(b.measurement)-gpuRankingValue(a.measurement)||
       a.row.offer.days-b.row.offer.days||a.row.offer.price-b.row.offer.price);
-  if(!graphics.length||!supplies.length)return null;
+  if(!graphics.length)return null;
 
   const verify=buildVerifier({organizationId,city:primary.city,request:unrestricted,localData:data});
   const originalParts=fixed.map(({skuOver,quantity})=>({skuOver,quantity}));
@@ -289,6 +291,26 @@ function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signa
       if(!best||late<best.late||late===best.late&&rating===best.rating&&earlier){
         best={option,rating,measurement,late};
       }
+      break;
+    }
+  }
+  if(!best){
+    const base=describe(primary.parts,index);
+    const originalCpu=primary.parts.find(part=>part.category===cpu);
+    if(!originalCpu)return null;
+    const preferences={...unrestricted.partPreferences,
+      minMemoryGB:Math.max(unrestricted.partPreferences?.minMemoryGB||0,base.get(ram)?.capacity||0)};
+    // A longer or higher-power card may need a different enclosure or cooling.
+    // Keep the processor and capacity floor while searching the complete build.
+    for(const {row,measurement} of graphics.slice(0,4)){
+      signal?.throwIfAborted();
+      const result=buildPc({...unrestricted,city:primary.city,budget,minimumSsdGB:base.get(ssd)?.capacity,
+        localData:data,pickupBranch:branch.code,signal,partPreferences:{...preferences,
+          skus:{...preferences.skus,[cpu]:originalCpu.skuOver,[gpu]:row.skuOver}}});
+      if(!result.ok||result.build.overBudget)continue;
+      const option=verify(branch.code,result.build.parts);
+      if(!option.ok||option.total>budget||!option.warnings.every(w=>(primary.warnings||[]).includes(w)))continue;
+      best={option,measurement,rating:gpuRankingValue(measurement)};
       break;
     }
   }
