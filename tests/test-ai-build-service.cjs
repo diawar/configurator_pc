@@ -1169,3 +1169,43 @@ test('demanding games get a second build when the faster GPU needs a different c
   assert.ok(upgrade.total<=request.budget&&upgrade.readyDate>main.readyDate);
  }
 });
+
+test('the graphics-first upgrade finds a cheaper card of the same class and fits an affordable X3D',()=>{
+ const {calculateBuildResponse}=require('../tools/preview-app.cjs');
+ const f=fixture(),target=f.data.getBranches()[0];
+ target.city='Павлодар';
+ const remote=(row,price,days=2)=>({...row.offer,price,days,supplier:'REMOTE',local:false});
+ const baseline=f.rows.find(row=>row.category==='Процессоры');
+ baseline.component.facts.processorSpecifications.value.totalCacheMB=38;
+ f.rows.find(row=>row.category==='Оперативная память').offer.quantity=2;
+ const fast=createBuildFixture().getBuildCandidates().find(row=>row.product.name==='GeForce RTX 5070');
+ const cpu=structuredClone(baseline), premiumCpu=structuredClone(baseline);
+ for(const [row,id,model,cores,price] of [[cpu,'221','AMD Ryzen 5 7500X3D',6,110000],
+   [premiumCpu,'222','AMD Ryzen 7 9800X3D',8,500000]]){
+   row.skuOver=row.product.skuOver=id;
+   row.product.name=row.component.officialModel=model;
+   Object.assign(row.component.facts.processorSpecifications.value,{cores,threads:cores*2,totalCacheMB:104});
+   row.offer=remote(row,price);
+ }
+ const gpu=structuredClone(fast), premiumGpu=structuredClone(fast);
+ for(const [row,id,price,days] of [[gpu,'223',800000,3],[premiumGpu,'224',1050000,2]]){
+   row.skuOver=row.product.skuOver=id;
+   row.product.name='GeForce RTX 5080';
+   Object.assign(row.component.facts.graphicsCardSpecifications.value,{gpu:'GeForce RTX 5080',memoryGB:16,recommendedPsuW:850});
+   row.offer=remote(row,price,days);
+ }
+ const psu=structuredClone(f.rows.find(row=>row.category==='Блоки питания'));
+ psu.skuOver=psu.product.skuOver='225';
+ psu.component.facts.powerSupplySpecifications.value.ratedPowerW=850;
+ psu.offer=remote(psu,85000);
+ f.rows.push(fast,cpu,premiumCpu,gpu,premiumGpu,psu);
+ f.data.getOperations=()=>({assembly_workdays:1,branches:[target,{code:'REMOTE',city:'Алматы',active:true}],
+   routes:[{from_branch:'REMOTE',to_branch:target.code,workdays:2}]});
+ const request={...f.body,city:'Павлодар',purpose:'Для игр',tasks:'Cyberpunk 2077 и S.T.A.L.K.E.R. 2',budget:1250000,buildEngine:'local'};
+ const result=calculateBuildResponse(request,f.data);
+ assert.equal(result.status,200,JSON.stringify(result.payload));
+ const alternative=result.payload.build.variants?.find(offer=>offer.offerRole==='performance');
+ assert.ok(alternative,JSON.stringify(result.payload.build));
+ assert.ok([cpu,gpu].every(row=>alternative.parts.some(part=>part.skuOver===row.skuOver)),JSON.stringify(alternative.parts));
+ assert.ok(alternative.total<=request.budget);
+});

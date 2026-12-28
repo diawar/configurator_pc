@@ -212,25 +212,40 @@ function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,req
   const {deliveryPriority,...unrestricted}=request;
   const verify=buildVerifier({organizationId,city:primary.city,request:unrestricted,localData:data});
   const baseParts=describe(primary.parts,index);
+  const minimumSsdGB=baseParts.get(ssd)?.capacity||0;
   const preferences={...unrestricted.partPreferences,
     minMemoryGB:Math.max(unrestricted.partPreferences?.minMemoryGB||0,baseParts.get(ram)?.capacity||0)};
-  const minimumSsdGB=baseParts.get(ssd)?.capacity||undefined;
-  const fasterGpu=graphics?.parts.find(part=>part.category===gpu)?.skuOver;
-  const gpuChoices=fasterGpu&&fasterGpu!==originalGpu.skuOver?
-    (cs2?[fasterGpu,originalGpu.skuOver]:[fasterGpu]):[originalGpu.skuOver];
-  const tested=new Set();
-  for(const {row,measured} of candidates){
-    if(tested.has(measured.model))continue;
-    if(tested.size>=3)break;
-    tested.add(measured.model);
+  if(minimumSsdGB&&!preferences.ssdCapacityGB&&primary.parts.filter(part=>part.category===ssd).length===1)
+    preferences.ssdCapacityGB=minimumSsdGB;
+  const fasterGpu=index.get(graphics?.parts.find(part=>part.category===gpu)?.skuOver);
+  const fastSpec=spec(fasterGpu);
+  const budgetGpu=fasterGpu&&!pinned?.[gpu]?rows.filter(row=>row.category===gpu&&row.offer.quantity>0&&
+    normalizeModel(spec(row).gpu)===normalizeModel(fastSpec.gpu)&&spec(row).memoryGB===fastSpec.memoryGB)
+    .sort((a,b)=>a.offer.price-b.offer.price||a.offer.days-b.offer.days)[0]:null;
+  const gpuChoices=[...new Set([budgetGpu?.skuOver,fasterGpu?.skuOver,
+    ...(!fasterGpu||cs2?[originalGpu.skuOver]:[])].filter(Boolean))];
+  const uniqueModels=new Set();
+  const fasterModels=candidates.filter(({measured})=>{
+    if(uniqueModels.has(measured.model))return false;
+    uniqueModels.add(measured.model);
+    return true;
+  });
+  const affordable=fasterModels.slice().sort((a,b)=>a.row.offer.price-b.row.offer.price||a.row.offer.days-b.row.offer.days);
+  // Probe strong CPUs and a more affordable measured upgrade before giving up
+  // on the CPU once the graphics card is fixed.
+  const fastest=fasterModels.slice(0,2), leastExpensive=affordable.slice(0,2);
+  const shortlist=[...new Set(cs2?[...fastest,...leastExpensive]:[...leastExpensive,...fastest])];
+  for(const {row} of shortlist){
     for(const gpuSku of gpuChoices){
       signal?.throwIfAborted();
-      const result=buildPc({...unrestricted,city:primary.city,budget,minimumSsdGB,localData:data,pickupBranch:branch.code,signal,
-        partPreferences:{...preferences,skus:{...pinned,[cpu]:row.skuOver,[gpu]:gpuSku}}});
+      if(row.offer.price+index.get(gpuSku).offer.price>=budget)continue;
+      const result=buildPc({...unrestricted,city:primary.city,budget,localData:data,pickupBranch:branch.code,signal,
+        partPreferences:{...preferences,minimumCost:true,skus:{...pinned,[cpu]:row.skuOver,[gpu]:gpuSku}}});
       if(!result.ok||result.build.overBudget)continue;
       const option=verify(branch.code,result.build.parts);
       if(!option.ok||option.total>budget||!option.warnings.every(w=>(primary.warnings||[]).includes(w)))continue;
       const next=describe(option.parts,index);
+      if((next.get(ssd)?.capacity||0)<minimumSsdGB)continue;
       const cpuText=(cs2?'Для CS2 сравнили платформы: ':'Процессор — ')+next.get(cpu).label+' вместо '+baseParts.get(cpu).label+'.';
       const gpuText=gpuSku===originalGpu.skuOver?'Видеокарта осталась прежней.':
         'Видеокарта — '+next.get(gpu).publicLabel+' вместо '+baseParts.get(gpu).publicLabel+'.';
