@@ -256,7 +256,9 @@ function caseChoices(build,context){
     if(matched.length){
       const price=c=>c.original?build.total:c.checked.total;
       const fans=c=>installedFanCount((c.original?initial:c.meta).installedFans);
-      matched.sort((a,b)=>Number(fans(b)>=3)-Number(fans(a)>=3)||price(a)-price(b));
+      const extra=c=>(c.original?build.parts:c.candidate).some(p=>index.get(p.skuOver)?.category===fanCategory);
+      // At equal quality and total leave free mounts for the customer.
+      matched.sort((a,b)=>Number(fans(b)>=3)-Number(fans(a)>=3)||price(a)-price(b)||Number(extra(a))-Number(extra(b)));
       group.ranked=matched;
       return group;
     }

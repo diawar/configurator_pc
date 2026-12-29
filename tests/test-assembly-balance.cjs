@@ -118,3 +118,30 @@ test('glass and installed lighting are independent from photos, support, a coole
   assert.equal(preferences({tasks:'Корпус без подсветки'}).lighting,null);
   assert.equal(preferences({tasks:'Белый корпус. Подсветка клавиатуры.'}).lighting,null);
 });
+test('factory lighting satisfies the request without buying a duplicate fan or losing a pinned part',()=>{
+  const {caseFanOptions,fanCategory}=require('../tools/case-fan-options.cjs');
+  const box={preinstalledFans:'3 × 120 мм ARGB спереди, 1 × 120 мм ARGB сзади',color:'Белый'};
+  const look=enclosure(box,'White TG','Rear fan ARGB');
+  assert.equal(look.installedFanLighting,'argb');
+  assert.equal(look.source,'case');
+  assert.equal(look.color,'Белый');
+  assert.deepEqual(caseFanOptions({},[],box,{},null,'rgb').map(o=>o.cost),[0]);
+  assert.deepEqual(caseFanOptions({partPreferences:{skus:{[fanCategory]:'42'}}},[],box,{},null,'rgb'),[]);
+  assert.deepEqual(caseFanOptions({},[],{preinstalledFans:'4 x 120 mm RGB'},{},null,'argb'),[]);
+});
+test('audit sends the delivery date, separates transfer time and leaves room to finish customer notes',async()=>{
+  const {review}=require('../tools/customer-wishes.cjs');
+  const offers=[{readyDate:'2027-01-09',maxTransferBusinessDays:5,total:100,parts:[]}];
+  const wish='Могу подождать',note='Для монтажа хватает памяти и видеопамяти. Скорость при работе с большими проектами будет зависеть от эффектов, кодеков и исходного разрешения видео.';
+  const report=await review({offers,rows:[],conversation:[{role:'user',text:wish}],request:{budget:150},provider:async({instructions,input,schema})=>{
+    const option=JSON.parse(input[0].content).options[0];
+    assert.equal(option.date,offers[0].readyDate);
+    assert.equal(option.maxTransferBusinessDays,5);
+    assert.match(instructions,/options\[i\]\.date/);
+    assert.ok(schema.properties.findings.items.properties.checks.properties.v0.properties.evidence.maxLength>note.length);
+    return {choice:0,reason:'Сверены сроки и ресурсы.',findings:[{wish:'Монтаж',priority:'required',interpretation:'Монтаж видео',
+      checks:{v0:{status:'met_with_limitations',evidence:note}}}]};
+  }});
+  assert.equal(report.state,'reviewed');
+  assert.deepEqual(offers[0].preferenceNotes,[note]);
+});

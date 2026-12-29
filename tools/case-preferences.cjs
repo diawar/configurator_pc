@@ -28,9 +28,12 @@ function lights(text){
 function enclosure(spec,name,fanName){
   const panel=spec?.sidePanel;
   const glass=panel?/стекл|glass/iu.test(panel):/\bTG\b|tempered glass/iu.test(name||'')?true:null;
-  const bundled=lights(spec?.preinstalledFans)||lights(name);
+  const installed=lights(spec?.preinstalledFans);
+  const bundled=installed||lights(name);
   const extra=lights(fanName);
-  return {glass,lighting:extra==='argb'?extra:bundled||extra,source:extra&&(!bundled||extra==='argb')?'fans':bundled?'case':null};
+  const useExtra=extra&&(!bundled||extra==='argb'&&bundled!=='argb');
+  return {glass,lighting:useExtra?extra:bundled,source:useExtra?'fans':bundled?'case':null,
+    ...(installed?{installedFanLighting:installed}:{}),...(spec?.color?{color:spec.color}:{})};
 }
 function matches(facts,prefs){
   return (!prefs.glass||facts.glass===true)&&(!prefs.lighting||facts.lighting==='argb'||

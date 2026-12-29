@@ -10,6 +10,12 @@ function caseFanOptions(request, fans, enclosure, board, cooler, requestedLight=
   if (minimum === null) return [];
   const prefs = request.partPreferences || {};
   const pinned = prefs.skus?.[fanCategory];
+  // A confirmed factory kit already covers the lighting request. Keep
+  // independently required fans, pinned parts and noise limits intact.
+  if(requestedLight){
+    const style=require('./case-preferences.cjs');
+    if(style.matches(style.enclosure(enclosure),{lighting:requestedLight}))requestedLight=null;
+  }
   if (!requestedLight && !minimum && !pinned && !prefs.includeCaseFans && prefs.maxFanNoiseDba === undefined) {
     return [{parts: [], cost: 0, warnings: []}];
   }
