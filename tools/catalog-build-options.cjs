@@ -209,7 +209,7 @@ function gamingMemory(option,{rows,index,request,budget,verify,signal},target=0)
 }
 
 // Compare complete systems within the same delivery tier, not loose parts.
-function gamingShortlist(options,{rows,request,budget,verify,signal}){
+function gamingShortlist(options,{rows,request,budget,verify,signal,includeChoices=false}){
   const index=new Map(rows.map(row=>[row.skuOver,row]));
   const seen=new Set(),ranked=[];
   for(const raw of options){
@@ -234,6 +234,21 @@ function gamingShortlist(options,{rows,request,budget,verify,signal}){
   if(!ranked.length)return [];
   const [base,...others]=ranked;
   if(!(request.variantCount>1))return [base.option];
+  // Keep other viable allocations available to the model, without reintroducing
+  // slow single-module configurations or a later primary through a seed.
+  const pool=(...lead)=>{
+    if(!includeChoices)return lead;
+    const keys=new Set(lead.map(o=>composition(o.parts)));
+    for(const o of ranked){
+      if(lead.length>=5)break;
+      if(o.option.schedule.readyDate>base.option.schedule.readyDate||
+         base.cores>=6&&o.cores<6||!preservesGamingMemory(base.option,o.option,index))continue;
+      if(o.rating&&base.rating&&o.rating<base.rating&&o.option.total>=base.option.total)continue;
+      const signature=composition(o.option.parts);
+      if(!keys.has(signature)){keys.add(signature);lead.push(o.option);}
+    }
+    return lead;
+  };
   // If the strongest seed is already at the top of its platform, retain
   // a better-value same-day quote alongside it. Vary only the CPU, using
   // the same benchmarks and upgrade threshold as the performance offer.
@@ -253,19 +268,19 @@ function gamingShortlist(options,{rows,request,budget,verify,signal}){
       signal?.throwIfAborted();
       const lower=verify(base.option.parts.map(p=>({skuOver:p.category===cpu?row.skuOver:p.skuOver,quantity:p.quantity})));
       if(lower.ok&&lower.total<base.option.total&&lower.schedule.readyDate<=base.option.schedule.readyDate&&
-         !lower.warnings.length)return [lower,base.option];
+         !lower.warnings.length)return pool(lower,base.option);
     }
   }
   const compatible=others.filter(o=>preservesGamingMemory(base.option,o.option,index)&&
     (o.card.memoryGB||0)>=(base.card.memoryGB||0)&&o.cores>=base.cores&&
     (o.rating&&base.rating?o.rating>=base.rating:o.card.gpu===base.card.gpu));
   const extra=compatible.find(o=>o.capacity>base.capacity||o.card.memoryGB>base.card.memoryGB);
-  if(extra)return [base.option,extra.option];
+  if(extra)return pool(base.option,extra.option);
   if(base.capacity>=16&&base.capacity<32){
     const more=gamingMemory(base.option,{rows,index,request,budget,verify,signal},32);
-    if(more!==base.option)return [base.option,more];
+    if(more!==base.option)return pool(base.option,more);
   }
-  return [base.option];
+  return pool(base.option);
 }
 
 function strongerGamingBuild(primary,context){

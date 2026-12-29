@@ -91,14 +91,15 @@ for(const isOffice of [false,true])test('queue, local engine, audit and exact re
  assert.ok(local.ok,JSON.stringify(local.reasons));
  const out=await calculateAiBuildResponse(body,{organizationId:1,hybrid:true,loadData:async()=>data,stages,
   onDiagnostic:d=>logs.push(d.code),providerFactory:()=>async input=>{
-   calls.push(input.wishAudit);
+   calls.push(input.wishAudit?'audit':'selection');
    const ctx=JSON.parse(input.input[0].content);
    seen.push(ctx);
+   if(!input.wishAudit)return {order:[0],upgrades:[]};
    return {choice:0,reason:'Проверено',findings:[{wish:body.tasks,priority:'required',interpretation:'Проверить задачи',
     checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:'met',evidence:'Подходит'}]))}]};
   }});
  assert.equal(out.status,200,JSON.stringify([out.payload.error,logs]));
- assert.deepEqual(calls,[true],JSON.stringify({logs,stages}));
+ assert.deepEqual(calls,isOffice?['selection','audit']:['audit'],JSON.stringify({logs,stages}));
  assert.equal(seen[0].requirements.requiresGpu,!isOffice);
  assert.equal(seen[0].requirements.minSsdGB,480);
  assert.equal(seen[0].requestedPriceBasis,body.budgetPayment);
@@ -183,22 +184,22 @@ test('the same dialogue call produces the complete profile and the CPU button re
 });
 test('mixed queue preserves mandatory hardware, never reports a false audit and limits calls',async()=>{
  const {body,data}=buildFixture(true);
- for(const fail of ['provider','rejection','incompatible']){
+ for(const fail of ['provider','audit-provider','rejection','incompatible']){
   const calls=[];
   const response=await calculateAiBuildResponse({...body,...(fail==='incompatible'?{constraints:[{part:'gpu',model:'RTX 5090',minimum:0}]}:{})},
    {organizationId:1,hybrid:true,loadData:async()=>data,providerFactory:()=>async input=>{
     calls.push(input.wishAudit);
-    if(fail==='provider')throw Error('ai_http_403');
-    if(!input.wishAudit)throw Error('ai_invalid_response');
+    if(fail==='provider'||fail==='audit-provider'&&input.wishAudit)throw Error('ai_http_403');
+    if(!input.wishAudit)return {order:[0],upgrades:[]};
     const {options}=JSON.parse(input.input[0].content);
     return {choice:0,reason:'Не подходит',findings:[{wish:'Требования к приложению',priority:'required',
      interpretation:'Проверить возможности',checks:Object.fromEntries(options.map((_,i)=>['v'+i,{status:'unmet',evidence:'Не подходит'}]))}]};
    }});
   assert.ok(calls.length<=3);
-  if(fail==='provider'){
+  if(fail==='provider'||fail==='audit-provider'){
    assert.ok(response.payload.build?.catalogFallback,JSON.stringify(response.payload.error));
    assert.ok(!response.payload.build.wishesChecked);
-   assert.deepEqual(response.payload.calculationIssue,{reason:'ai_provider_unavailable',phase:'wish_audit'});
+   assert.deepEqual(response.payload.calculationIssue,{reason:'ai_provider_unavailable',phase:fail==='provider'?'selection':'wish_audit'});
   }else{
    assert.equal(response.status,422);
    assert.equal(response.payload.build,undefined);

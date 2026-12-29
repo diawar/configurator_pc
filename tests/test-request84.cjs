@@ -46,21 +46,18 @@ test('84: simulated planner receives only eligible CPUs and publishes the verifi
  alt.skuOver=alt.product.skuOver='100';alt.product.name=alt.component.officialModel='Alternate 500 GB';
  alt.component.facts.solidStateDriveSpecifications.value.capacityGB=500;alt.offer.price-=3000;
  rows.push(alt);
- const providerFactory=mode=>async({input,schema})=>{
+ const providerFactory=()=>async({input,wishAudit})=>{
   const ctx=JSON.parse(input[0].content);
-  if(ctx.boards)return Object.fromEntries(Object.keys(schema.properties).map(k=>[k,{[ctx.proposed?'justified':'recommend']:true,reason:'Проверено.'}]));
-  if(mode.comparisonMode)return {choice:0,reason:'Подходит',findings:[{wish:'Core i7',priority:'required',interpretation:tasks,
+  if(!wishAudit){
+    assert.ok(ctx.options.every(o=>o.parts.every(([sku])=>sku!=='99')));
+    // Both disks meet the brief. Verify that an explicit choice of the
+    // 512 GB disk survives sorting, stock refresh and the independent audit.
+    const chosen=ctx.options.find(o=>o.parts.some(([sku])=>sku==='6'));
+    assert.ok(ctx.options[0].total<chosen.total);
+    return {order:[chosen.id],upgrades:[]};
+  }
+  return {choice:0,reason:'Подходит',findings:[{wish:'Core i7',priority:'required',interpretation:tasks,
    checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:'met',evidence:'i7-12700'}]))}]};
-  if(mode.decisionAuditMode)return Object.fromEntries(Object.keys(schema.properties).map(k=>[k,k==='customerOffers'?[]:
-   {verdict:'justified',reason:'Проверено',independentOfSharedParts:false,mainPriority:null,alternativePriority:null,
-    customerDisposition:'exclude',exclusionBasis:'value',workloadValue:'Документы',customerExclusion:'Доплата не нужна'}]));
-  const options=ctx.selectionOptions.options;
-  assert.ok(options.every(o=>o.parts.every(p=>p.skuOver!=='99')));
-  if(!ctx.finalReview)return {action:'select',arguments:JSON.stringify({parts:options[0].parts}),explanation:''};
-  const reason='Учтены требования к процессору и объёму памяти.';
-  return require('../tools/ai-selection-wire.cjs').selectionWire(ctx).decode({action:'choose',optionId:options[0].id,
-   summary:reason,limitations:['Проверено на тестовом каталоге'],comparisons:options.slice(1).map(o=>({optionId:o.id,reason})),
-   requiredComparisons:Object.fromEntries(ctx.comparisonRequirements.map(r=>[r.key,{optionId:r.optionIds[0],reason}]))});
  };
  const response=await calculateAiBuildResponse({...body,constraints:rules},{organizationId:1,loadData:async()=>data,hybrid:true,providerFactory});
  assert.equal(response.status,200,JSON.stringify(response.payload).slice(0,220));
@@ -173,7 +170,7 @@ test('85: live queue path ranks only verified options then independently audits 
      stages.push('rank');
      assert.ok(ctx.options.length>=2);
      assert.ok(ctx.options.every(o=>o.total<=500000));
-     return {order:[0,1]};
+     return {order:[0,1],upgrades:[]};
    }
    if(!args.wishAudit)throw Error('unexpected_call');
    stages.push('audit');
@@ -223,7 +220,7 @@ test('86: replace oversized PSU and audit 16/32 GB together even when AI ranks o
    const ctx=JSON.parse(args.input[0].content);
    if(ctx.products){
      assert.ok(ctx.options.every(o=>o.parts.some(([sku])=>sku==='352')));
-     return {order:[0]};
+     return {order:[0],upgrades:[]};
    }
    assert.ok(args.wishAudit);
    return {choice:0,reason:'Подходит',findings:[{wish:'Core i7',priority:'required',interpretation:tasks,

@@ -88,4 +88,40 @@ function storageUpgrade(build,inventory,check){
   }
   return null;
 }
-module.exports={consultantPoints,storageUpgrade};
+// Offer more capacity only as a separately checked, optional change.
+// Never drop a channel, narrow the speed rating or change an explicit layout.
+function capacityUpgrade(build,inventory,check){
+  const category='Оперативная память';
+  const memory=build.parts.filter(p=>p.category===category);
+  if(memory.length!==1)return null;
+  const [selected]=memory;
+  const spec=r=>r?.component?.facts?.memorySpecifications?.value;
+  const current=spec(inventory.find(r=>r.skuOver===selected.skuOver));
+  const size=current?.capacityGB*selected.quantity;
+  if(!current?.memoryType||!current.moduleCount||!(size>0&&size<=32))return null;
+  const candidates=[];
+  const {offerForQuantity}=require('./urgent-build.cjs');
+  for(const row of inventory){
+    if(row.category!==category)continue;
+    const next=spec(row),quantity=size*2/next?.capacityGB;
+    if(next?.memoryType!==current.memoryType||![1,2].includes(quantity)||
+       next.moduleCount*quantity!==2||selected.quantity*current.moduleCount>2||
+       current.speedMTs&&!(next.speedMTs>=current.speedMTs))continue;
+    const cost=offerForQuantity(row,quantity)?.price*quantity;
+    if(cost>0&&cost-selected.price<=build.budget-build.total)candidates.push({skuOver:row.skuOver,quantity,cost});
+  }
+  candidates.sort((a,b)=>a.cost-b.cost);
+  for(const {skuOver,quantity} of candidates.slice(0,4)){
+    const result=check(build.parts.map(p=>p===selected?{skuOver,quantity}:{skuOver:p.skuOver,quantity:p.quantity}));
+    if(!result.ok||!(result.total>0&&result.total<=build.budget)||!result.schedule?.readyDate||
+       result.schedule.readyDate>build.readyDate||!result.warnings.every(w=>build.warnings?.includes(w)))continue;
+    const part=result.parts.find(p=>p.skuOver===skuOver);
+    if(!part?.name||part.quantity!==quantity||!(part.price>0)||
+       Math.abs(result.total-build.total-part.price+selected.price)>0.005)continue;
+    return {from:selected.skuOver,skuOver,quantity,name:part.name,price:part.price,category,
+      total:result.total,readyDate:result.schedule.readyDate,
+      reason:`Вместо ${size} ГБ будет ${size*2} ГБ оперативной памяти. Больше места для одновременной работы нескольких программ.`};
+  }
+  return null;
+}
+module.exports={consultantPoints,storageUpgrade,capacityUpgrade};

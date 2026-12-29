@@ -5,7 +5,7 @@ const {caseFanOptions,fanCategory}=require('./case-fan-options.cjs');
 const {requiredCaseFans,fansPerUnit}=require('./case-airflow.cjs');
 const {isCooler}=require('./cooler-load-evidence.cjs');
 const {buildAdvantages,memoryTradeoff}=require('./build-advantages.cjs');
-const {consultantPoints,storageUpgrade}=require('./customer-advice.cjs');
+const {consultantPoints,storageUpgrade,capacityUpgrade}=require('./customer-advice.cjs');
 const {urgencyDetails}=require('./urgent-build.cjs');
 const {partKey}=require('./customer-offer-comparison.cjs');
 const {colorCategories,colorIssue}=require('./build-color.cjs');
@@ -311,9 +311,9 @@ function assignCase(slot,owners,visited=new Set()){
   return false;
 }
 
-function withCaseMenus(offers,contexts,limit=2){
+function withCaseMenus(offers,contexts,limit=2,upgrades){
   const menus=assembleMenus(offers,contexts,limit);
-  if(!contexts[0]?.optimizeOffice||offers[0]?.purpose!=='Для офиса')return addAdvice(menus,contexts);
+  if(!contexts[0]?.optimizeOffice||offers[0]?.purpose!=='Для офиса')return addAdvice(menus,contexts,upgrades);
   const seen=new Set(),kept=[];
   const distinct=menus.filter((menu,i)=>{
     const key=partKey(menu.parts);
@@ -322,10 +322,10 @@ function withCaseMenus(offers,contexts,limit=2){
     kept.push(contexts[i]);
     return true;
   });
-  return addAdvice(distinct,kept);
+  return addAdvice(distinct,kept,upgrades);
 }
 
-function addAdvice(menus,contexts){
+function addAdvice(menus,contexts,upgrades){
   for(const [i,menu] of menus.entries()){
     const {scope,branch,data,searchData=data}=contexts[i];
     const inventory=searchData.getBuildCandidates(scope.city,branch.code);
@@ -340,9 +340,16 @@ function addAdvice(menus,contexts){
       if(offer.minimumEstimate||offer.overBudget)continue;
       if(offer.readyDate&&offer.budget>=offer.total&&!offer.manualEdit&&!request.manualEdit){
         const pinned=request.partPreferences?.skus||{};
-        const ram=!pinned['Оперативная память']&&memoryTradeoff(offer.parts,inventory,check,offer.warnings,offer.readyDate,offer);
-        const suggestion=ram||(!pinned['Твердотельные диски (SSD)']&&storageUpgrade(offer,inventory,check));
-        if(suggestion)offer.suggestedUpgrade=suggestion;
+        if(!upgrades||offer===menu){
+          const quote={...offer,budget:Math.min(offer.budget,offer.effectiveBudget??Infinity)};
+          const memoryAllowed=!pinned['Оперативная память'];
+          const ram=memoryAllowed&&memoryTradeoff(offer.parts,inventory,check,offer.warnings,offer.readyDate,quote);
+          const ssd=(!ram||upgrades)&&!pinned['Твердотельные диски (SSD)']&&storageUpgrade(quote,inventory,check);
+          if(upgrades){
+            const moreRam=memoryAllowed&&!request.partPreferences?.memoryLayout&&capacityUpgrade(quote,inventory,check);
+            upgrades.set(offer,[ram,moreRam,ssd].filter(Boolean));
+          }else if(ram||ssd)offer.suggestedUpgrade=ram||ssd;
+        }
       }
       offer.consultantPoints=consultantPoints(offer,request,installedFanCount,inventory);
     }

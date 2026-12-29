@@ -16,7 +16,7 @@ test('wish audit retains photo input and gets a larger response budget than cool
   await provider({...args,photos,wishAudit:true});
   await provider(args);
   assert.deepEqual(sent.map(b=>b.mode),['audit_fast','planner_fast']);
-  assert.equal(sent[0].build_stage,'selection');
+  assert.deepEqual(sent.map(b=>b.build_stage),['audit','selection']);
   assert.deepEqual(sent[0].photos,photos);
  }finally{
   if(base===undefined)delete process.env.CORELAB_INTERNAL_API;else process.env.CORELAB_INTERNAL_API=base;

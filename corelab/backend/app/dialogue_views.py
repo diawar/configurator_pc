@@ -253,7 +253,7 @@ def internal_dialogue_router():
                 not isinstance(url, str) or len(url) > 500 or ".." in url or
                 not re.fullmatch(r"https://over-shop\.kz/upload/[\w./-]+\.(?:jpe?g|webp|png)", url, re.I) for url in photos)):
             raise HTTPException(422, "Invalid product photos")
-        if photos and row.provider == "openai" and stage == "selection":
+        if photos and row.provider == "openai" and stage in ("selection", "audit"):
             turns = [*turns, {"role": "user", "content": [
                 {"type": "input_image", "image_url": url, "detail": "low"} for url in photos]}]
         provider_data = row.provider, row.model_id, row.encrypted_api_key

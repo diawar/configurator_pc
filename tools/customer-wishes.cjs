@@ -94,11 +94,11 @@ function reviewCard(build,findings){
   if(notes.length)quote.preferenceNotes=[...new Set(notes)];
   return {...quote,wishesChecked:true};
 }
-function prepareGroup({offer,request,conversation,index,wishes}){
+function prepareGroup({offer,request,conversation,index,wishes,includeCases=true}){
   const openMinimum=request.partPreferences?.minimumCost&&request.priceSearch?.customerLimit===null;
   const ceiling=Math.min(openMinimum?Infinity:request.budget,request.partPreferences?.maxTotal||Infinity);
   // Each hardware configuration has its own release date, including the performance offer.
-  const options=[offer,...(offer.caseOptions||[])].filter(build=>
+  const options=[offer,...(includeCases&&offer.caseOptions||[])].filter(build=>
     (build===offer&&build.minimumEstimate||build.total<=ceiling&&!build.overBudget)&&caseWithinSchedule(offer,build)&&
     (!offer.caseAppearance?.matchesRequestedStyle||build.caseAppearance?.matchesRequestedStyle));
   if(options[0]!==offer)throw Error('invalid_wish_candidate');
@@ -187,7 +187,7 @@ async function reviewGroup({offer,request,options,cards,photos,data},provider,si
 }
 // Pack the primary configurations first. When space is tight, leave out
 // optional cases, never individual requirements or part data for a primary.
-async function reviewTogether(groups,provider,signal,wishes){
+async function reviewTogether(groups,provider,signal,wishes,proposed,index){
   const options=[],photos=[],known=new Set();
   const slots=groups.map(()=>[]);
   const data={...groups[0].data,options};
@@ -204,6 +204,21 @@ async function reviewTogether(groups,provider,signal,wishes){
     return true;
   };
   for(const [i,g] of groups.entries())if(!add(g,i,0))return null;
+  // A proposed button changes exactly one checked part. Review the resulting
+  // system as well, but never substitute it for a displayed quote on our own.
+  const swaps=[];
+  for(const [i,g] of groups.entries()){
+    const u=proposed?.get(g.offer);
+    if(!u||options.length>=6)continue;
+    const parts=g.offer.parts.map(p=>p.skuOver===u.from?
+      {category:u.category,skuOver:u.skuOver,quantity:u.quantity,name:u.name,price:u.price}:p);
+    const after={...g.offer,parts,total:u.total,readyDate:u.readyDate};
+    const card={...describe(after,index),replacementFor:i,group:i};
+    card.parts=card.parts.map(p=>known.has(p.sku)?{sku:p.sku,qty:p.qty,price:p.price}:p);
+    if(Buffer.byteLength(JSON.stringify({...data,options:[...options,card]}))>26000)continue;
+    swaps.push({group:i,id:options.length,upgrade:u});
+    options.push(card);
+  }
   for(let j=1;j<=4&&options.length<6;j++)for(const [i,g] of groups.entries()){
     if(g.cards[j]&&slots[i].length===j&&options.length<6)add(g,i,j);
   }
@@ -211,7 +226,7 @@ async function reviewTogether(groups,provider,signal,wishes){
     if(!Number.isInteger(result?.choice)||!options[result.choice])throw Error('invalid_wish_choice');
     options.forEach((_,i)=>assess(result.findings,i,wishes));
   };
-  const answer=await provider({instructions:instructions+assessmentPolicy+' Поле group связывает сборку и варианты корпуса. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
+  const answer=await provider({instructions:instructions+assessmentPolicy+' Поле group связывает сборку и варианты корпуса. replacementFor — отдельная проверка предложенной замены, её нельзя выбирать основной. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
     input:[{role:'user',content:JSON.stringify(data)}],schema:auditSchema(options.length,wishes),photos,signal,wishAudit:true,validateAnswer});
   validateAnswer(answer);
   const reviewed=await Promise.all(groups.map((g,i)=>{
@@ -220,6 +235,12 @@ async function reviewTogether(groups,provider,signal,wishes){
       findings:answer.findings.map(f=>({...f,checks:Object.fromEntries(positions.map((n,j)=>['v'+j,f.checks['v'+n]]))}))};
     return reviewGroup({...g,cards:g.cards.slice(0,positions.length)},async()=>local,signal,wishes);
   }));
+  for(const {group,id,upgrade} of swaps){
+    const result=reviewed[group];
+    const findings=auditGameChecks(assess(answer.findings,id,wishes),data.requirements);
+    if(!result.misses&&!findings.some(missing)&&!result.report.changes.length&&
+       result.selected.total===groups[group].offer.total)result.selected.suggestedUpgrade=upgrade;
+  }
   // Prefer the audited choice within the same delivery tier, keeping the
   // advertised earliest/performance order of explicitly labelled pairs.
   const selected=options[answer.choice].group;
@@ -229,20 +250,24 @@ async function reviewTogether(groups,provider,signal,wishes){
     reviewed.unshift(...reviewed.splice(selected,1));
   return reviewed;
 }
-async function review({offers,request,conversation,rows,provider,signal,previous,batch=false}){
+async function review({offers,request,conversation,rows,provider,signal,previous,batch=false,proposed}){
   const index=new Map(rows.map(r=>[r.skuOver,r]));
   const deadline=AbortSignal.timeout(55000);
   const timeout=signal?AbortSignal.any([signal,deadline]):deadline;
   const reviewed=[];
   let wishes=previous?.map(({wish,priority,interpretation})=>({wish,priority,interpretation}));
   let combined=null;
-  if(batch&&offers.length>1){
+  if(batch&&(offers.length>1||proposed?.size)){
     try{
       // Spend the reserved audit call on the two hardware offers before optional cases.
       const comparePerformance=offers.some(offer=>offer.offerRole==='performance');
-      const compared=comparePerformance?offers.map(offer=>({...offer,caseOptions:[]})):offers;
-      combined=await reviewTogether(compared.map(offer=>
-        prepareGroup({offer,request,conversation,index,wishes})),provider,timeout,wishes);
+      combined=await reviewTogether(offers.map(offer=>
+        prepareGroup({offer,request,conversation,index,wishes,includeCases:!comparePerformance})),provider,timeout,wishes,proposed,index);
+      if(!combined){
+        // If the wire limit prevents a joint review, preserve the primary
+        // offer and its audit instead of starting a loop over partial groups.
+        combined=[await reviewGroup(prepareGroup({offer:{...offers[0],caseOptions:[]},request,conversation,index,wishes}),provider,timeout,wishes)];
+      }
     }catch(error){
       // A truncated batch cannot verify anything. Retry just the primary group.
       if(timeout.aborted||!['ai_output_limit','ai_context_limit','incomplete_wish_audit','invalid_wish_choice','invalid_wish_audit'].includes(error.message))throw error;

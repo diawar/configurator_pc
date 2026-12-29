@@ -97,6 +97,7 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
           ...(quote.minimumEstimate?{minimumEstimate:true}:{}),
           ...(quote.preferenceNotes?.length?{preferenceNotes:quote.preferenceNotes}:{}),
           ...(quote.wishesChecked?{wishesChecked:true,
+            ...(quote.suggestedUpgrade?{suggestedUpgrade:quote.suggestedUpgrade}:{}),
             caseOptions:(quote.caseOptions||[]).map(c=>({parts:c.parts.map(({skuOver,quantity,price,name})=>({skuOver,quantity,price,name})),
               total:c.total,warnings:c.warnings,readyDate:c.readyDate,caseAppearance:c.caseAppearance,
               preferenceNotes:c.preferenceNotes,caseUpgradeBenefits:c.caseUpgradeBenefits}))}:{}),

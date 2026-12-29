@@ -1063,7 +1063,7 @@ test('gaming shortlist uses the reserved audit call and never publishes an unver
  for(const status of ['met','unmet','unknown']){
   const stages={};
   let calls=0;
-  const result=await productionCalculate(body,{organizationId:1,loadData:async()=>data,hybrid:true,callsUsed:11,stages,
+  const result=await productionCalculate(body,{organizationId:1,loadData:async()=>data,hybrid:true,callsUsed:2,stages,
    providerFactory:()=>async input=>{
     assert.equal(input.wishAudit,true);
     calls++;
@@ -1214,15 +1214,21 @@ test('gaming CPU gain compares only relative benchmarks from the same source and
  assert.equal(cpuUpgradeEvidence({gaming:a},{gaming:b}),null);
 });
 
-test('gaming queue runs one batch wish audit on a verified pair including a same-platform CPU upgrade',async()=>{
+test('gaming queue chooses combinations and replacements before a separate audit with a same-platform CPU upgrade',async()=>{
  const {body,data,cpu,twin,fast,card}=midrangeGaming();
  const calls=[],stages={};
  const result=await productionCalculate(body,{organizationId:1,loadData:async()=>data,hybrid:true,stages,
    providerFactory:()=>async input=>{
-     calls.push(input.wishAudit);
+     calls.push(input.wishAudit?'audit':'selection');
      const ctx=JSON.parse(input.input[0].content);
-     assert.equal(input.wishAudit,true);
      assert.equal(ctx.requestedPriceBasis,'installment');
+     if(!input.wishAudit){
+       assert.ok(ctx.options.some(o=>o.role==='performance'));
+       assert.ok(ctx.options.every(o=>o.total<=body.budget));
+       assert.ok(ctx.options.every(o=>o.parts.some(([id,qty])=>id===twin.skuOver&&qty===2)));
+       return {order:ctx.options.filter(o=>o.role).map(o=>o.id),upgrades:[]};
+     }
+     assert.equal(input.wishAudit,true);
      return {choice:0,reason:'Условия проверены',findings:[{wish:'CS2 и Cyberpunk',priority:'required',interpretation:'Игры',
       checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:'fps_unmeasured',evidence:'Нет замеров в играх'}]))}]};
    }});
@@ -1239,7 +1245,71 @@ test('gaming queue runs one batch wish audit on a verified pair including a same
    assert.ok(b.total<=body.budget&&b.wishesChecked);
  }
  assert.equal(result.payload.wishAudit.state,'reviewed');
- assert.deepEqual(calls,[true]);
+ assert.deepEqual(calls,['selection','audit']);
+});
+
+test('creative and office queues retry only an invalid selection, reserve the audit and replay without calls',async()=>{
+ for(const [purpose,tasks] of [['Для работы и творчества','Обработка фотографий в Photoshop'],['Для офиса','Excel и документы']]){
+  const {data,body}=fixture(),calls=[],stages={};
+  const request={...body,purpose,tasks,budget:700000,queuePolicy:'ai_required',buildEngine:'ai'};
+  let checkpoint;
+  const options={organizationId:1,loadData:async()=>data,hybrid:true,stages,onCheckpoint:steps=>{checkpoint=structuredClone(steps);},
+   providerFactory:()=>async input=>{
+    calls.push(input.wishAudit?'audit':'selection');
+    const ctx=JSON.parse(input.input[0].content);
+    assert.equal(ctx.purpose,purpose);
+    if(!input.wishAudit)return {order:[calls.length===1?999:0],upgrades:[]};
+    return {choice:0,reason:'Подходит',findings:[{wish:tasks,priority:'required',interpretation:tasks,
+     checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:'met',evidence:'Проверено'}]))}]};
+   }};
+  const result=await productionCalculate(request,options);
+  assert.equal(result.status,200,JSON.stringify([purpose,result.payload.error,calls]));
+  assert.deepEqual(calls,['selection','selection','audit']);
+  assert.ok(result.payload.build.wishesChecked);
+  assert.equal(checkpoint.length,2);
+  const replay=await productionCalculate(request,{...options,callsUsed:3,checkpoint});
+  assert.equal(replay.payload.build?.total,result.payload.build.total);
+  assert.equal(calls.length,3);
+  assert.equal(stages.replayedSteps,2);
+ }
+});
+
+test('a proposed gaming swap is audited on the exact offer, suppressed on rejection and never revived on reconnect',async()=>{
+ for(const verdict of ['met','unmet']){
+  const {body,data,rows}=midrangeGaming();
+  const ssd=structuredClone(rows.find(r=>r.category.startsWith('Твердотельные')));
+  ssd.skuOver=ssd.product.skuOver='1022';ssd.product.name='NVMe 2 TB';
+  ssd.component.facts.solidStateDriveSpecifications.value.capacityGB=2000;
+  ssd.offer.price+=1500;rows.push(ssd);
+  let calls=0,checked=false;
+  const ctx={organizationId:1,loadData:async()=>data,hybrid:true,providerFactory:()=>async input=>{
+    calls++;
+    const wire=JSON.parse(input.input[0].content);
+    if(!input.wishAudit){
+      const pair=wire.options.filter(o=>o.role);
+      const swap=wire.swaps.find(s=>s.option===pair[0].id&&s.to[0]==='1022');
+      assert.ok(swap,JSON.stringify(wire.swaps));
+      return {order:pair.map(o=>o.id),upgrades:[swap.id]};
+    }
+    const next=wire.options.find(o=>o.replacementFor===0);
+    assert.ok(next.parts.some(p=>p.sku==='1022'));
+    assert.equal(next.total,wire.options[0].total+1500);
+    checked=true;
+    return {choice:0,reason:'Подходит',findings:[{wish:'Накопитель',priority:'required',interpretation:'SSD',
+      checks:Object.fromEntries(wire.options.map((o,i)=>['v'+i,{status:o===next?verdict:'met',evidence:'Сверен объём накопителя'}]))}]};
+  }};
+  const result=await productionCalculate(body,ctx);
+  assert.ok(checked,JSON.stringify([calls,result.payload.error,result.payload.calculationIssue]));
+  const main=result.payload.build,offers=[main,...main.variants];
+  assert.ok(main.wishesChecked&&main.parts.every(p=>p.skuOver!=='1022'));
+  assert.equal(main.suggestedUpgrade?.skuOver,verdict==='met'?'1022':undefined);
+  assert.equal(main.variants[0].suggestedUpgrade,undefined);
+  const restored=await productionCalculate(body,{...ctx,restoreOffers:offers});
+  assert.equal(restored.status,200);
+  assert.deepEqual(restored.payload.build.suggestedUpgrade,main.suggestedUpgrade);
+  assert.equal(restored.payload.build.variants[0].suggestedUpgrade,undefined);
+  assert.equal(calls,2);
+ }
 });
 
 test('gaming memory optimization respects pinned memory, stock, deadline and compatible kits',()=>{
@@ -1408,11 +1478,13 @@ test('mixed office and games use the same storage and GPU policy throughout cata
   disk.component.facts.solidStateDriveSpecifications.value.capacityGB=512;
   const body={...f.body,tasks,purpose,queuePolicy:'ai_required',budget:gpu?240000:300000,conversation:[{role:'user',text:tasks}]};
   const calls=[],logs=[];
-  const result=await productionCalculate(body,{organizationId:1,loadData:async()=>f.data,callsUsed:11,onDiagnostic:d=>logs.push(d),
+  const result=await productionCalculate(body,{organizationId:1,loadData:async()=>f.data,callsUsed:2,onDiagnostic:d=>logs.push(d),
    providerFactory:()=>async input=>{
     calls.push(input.wishAudit);
+    const {options}=JSON.parse(input.input[0].content);
+    assert.ok(options.length>=1&&options.length<=2);
     return {choice:0,reason:'Подходит',findings:[{wish:tasks,priority:'required',interpretation:tasks,
-     checks:{v0:{status:'met',evidence:'Состав проверен'}}}]};
+     checks:Object.fromEntries(options.map((_,i)=>['v'+i,{status:'met',evidence:'Состав проверен'}]))}]};
    }});
   assert.equal(result.status,200,JSON.stringify([result.payload.error,logs.map(l=>[l.code,l.reason,l.reasons])]));
   assert.equal(result.payload.build.parts.some(p=>p.category==='Видеокарты'),gpu);
