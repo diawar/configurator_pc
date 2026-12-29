@@ -30,6 +30,27 @@ test('a temporary provider limit returns the same calculation to the queue',asyn
   assert.equal(result.payload.error,'ai_temporarily_limited');
 });
 
+test('the queue releases the slot after the worker deadline without another identical run',async t=>{
+ const bus=new EventEmitter();
+ let count=0;
+ const queue=createCustomerBuildQueue({
+   async request(action,org,data){
+     if(action==='claim')return count++?{status:204}:{status:200,payload:{job:{
+       id:3,organizationId:1,attempts:1,lease:'a'.repeat(48),request:{wire:'{}'}
+     }}};
+     if(action==='finish')bus.emit('finish',data);
+     return {status:200,payload:{}};
+   },
+   async execute(){return {status:503,payload:{error:'build_timeout'}};}
+ });
+ t.after(()=>queue.close());
+ const done=once(bus,'finish',{signal:AbortSignal.timeout(2000)});
+ queue.kick();
+ const [output]=await done;
+ assert.equal(output.payload.error,'build_timeout');
+ assert.equal(output.retryAfterMs,undefined);
+});
+
 test('third provider limit ends the wait and allows a catalog alternative',async t=>{
  const bus=new EventEmitter();
  let claimed=false;

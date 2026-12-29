@@ -38,7 +38,7 @@ function requestedColorScope(message,interpreted){
   if(/(?:все|всё|вся|all)\s+(?:видим|visible)|бел\S*\s+видим|видим\S*\s+(?:детал|комплект)|на виду|visible parts/u.test(text))return 'visible';
   if(/(?:строго|полностью|целиком|абсолютно)\s+бел\S*\s+корпус/u.test(text))return 'case';
   if(/(?:строго|полностью|целиком|абсолютно|все детали|все комплектующие|включая (?:бп|блок питания)|including the psu|all.white)/u.test(text))return 'strict';
-  if(/бел\S*\s+корпус|корпус\S*\s+(?:в\s+)?бел|white case|case in white/u.test(text))return 'case';
+  if(/бел\S*\s+корпус|корпус\S*\s+(?:(?:хочу|нужен|желательно|предпочитаю)\s+)?(?:в\s+)?бел|white case|case in white/u.test(text))return 'case';
   if(['case','visible','strict'].includes(interpreted))return interpreted;
   return /сборк|компьютер|системн|(?<![а-я])пк(?![а-я])|\bpc\b/u.test(text)?'visible':null;
 }

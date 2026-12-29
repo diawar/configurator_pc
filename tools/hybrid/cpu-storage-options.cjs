@@ -7,7 +7,7 @@ const {ssdCategory}=require('../storage-power-quality.cjs');
 // Build complete comparisons around the same graphics card. Price only
 // selects a feasible witness for each CPU and SSD capacity band.
 function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,platforms,
-  supplies,casesFor,seedFans,canPowerBoard,canMountDrive,coolerConnection,gamingGpu}){
+  supplies,casesFor,seedFans,canPowerBoard,canMountDrive,coolerConnection,gamingGpu,platformProbe}){
   const prefs=request.partPreferences||{},pins=prefs.skus||{};
   const anchorParts=anchor?.parts||[];
   const base=new Map(anchorParts.map(part=>[index.get(part.skuOver).category,index.get(part.skuOver)]));
@@ -60,7 +60,12 @@ function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,pl
   }
   const warningCount=anchor?.w??Infinity;
   const output=[];
+  // This optional comparison shares a window across GPUs. Keep only complete,
+  // validated candidates when handing back to the regular sampling pass.
+  let checks=0;
+  const exhausted=()=>platformProbe&&(checks++&63)===0&&platformProbe.expired();
   for(const [candidate,pool] of platforms){
+    if(platformProbe?.expired())return output;
     if(!allowed(candidate)||!(candidate.specifications.maxMemoryGB>=targetRam))continue;
     const after=candidate.specifications;
     const socket=socketName(after.socket);
@@ -93,6 +98,7 @@ function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,pl
         const boardMinimum=kits[0].cost+storage[0].price;
         let failures=0;
         for(const cooler of coolers){
+          if(exhausted())break boards;
           const baseCost=initial+boardMinimum+cooler.price+boardPower[0].price;
           if(tooExpensive(baseCost))break;
           const wiring=coolerConnection(board,cooler);
@@ -106,6 +112,7 @@ function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,pl
             const subtotal=initial+cooler.price+supply.price;
             if(tooExpensive(subtotal+boardMinimum,coolerWarnings))break;
             boxes: for(const box of casesFor(board,cooler,gpu,supply).all){
+              if(exhausted())break boards;
               if(tooExpensive(subtotal+box.price+boardMinimum,coolerWarnings))break;
               const usb=caseUsbWarnings(board,box,wiring.usb2);
               if(tooManyWarnings(coolerWarnings+usb))continue;
@@ -117,6 +124,7 @@ function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,pl
               for(const ssd of storage){
                 if(tooExpensive(caseCost+ssd.price+kits[0].cost,minWarnings))break;
                 for(const kit of kits){
+                  if(exhausted())break boards;
                   if(tooExpensive(caseCost+ssd.price+kit.cost,minWarnings))break;
                   const parts=[part(candidate),part(board),part(kit.card,kit.quantity),part(cooler),part(gpu),
                     part(ssd),part(supply),part(box),...airflow.parts,...retained];
@@ -140,6 +148,7 @@ function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,pl
         }
       }
       if(best)output.push({build:best,cpu:candidate,largerSsd,memoryType});
+      if(platformProbe?.expired())return output;
     }
   }
   return output;

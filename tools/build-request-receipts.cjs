@@ -62,6 +62,13 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
         onImmediateRetry?.(output.payload.error);
       }
     }finally{running.delete(receipt);}
+    // A saved checkpoint already got its one immediate resume above. Replaying
+    // the same timed-out work from scratch can occupy the queue for 45 minutes.
+    if(output.payload?.error==='build_timeout'){
+      receipts[body.requestId]={fingerprint,result:output};
+      persist();
+      return output;
+    }
     const awaitingReview=['ai_quality_unresolved','ai_build_unavailable','ai_audit_incomplete','ai_catalog_context_unavailable','ai_audit_context_unavailable','needs_review'].includes(output.payload?.error);
     const serviceUnavailable=output.payload?.error==='build_waiting_for_service';
     if(awaitingReview)receipt.reviewFailures=(receipt.reviewFailures??0)+1;

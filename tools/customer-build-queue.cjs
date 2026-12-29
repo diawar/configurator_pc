@@ -63,7 +63,7 @@ function createCustomerBuildQueue({execute,notify,request=post,interval=3000}){
         let payload=output.payload||{};
         if(job.attempts>=3&&['ai_provider_retry','ai_temporarily_limited'].includes(payload.error))
           payload={error:'ai_provider_unavailable',calculationIssue:payload.calculationIssue||{reason:payload.error,phase:'retry'}};
-        const temporary=['build_queue_full','build_timeout','corelab_catalog_unavailable','build_temporarily_unavailable','ai_temporarily_limited','ai_provider_retry'];
+        const temporary=['build_queue_full','corelab_catalog_unavailable','build_temporarily_unavailable','ai_temporarily_limited','ai_provider_retry'];
         const retry=output.status===202||temporary.includes(payload.error);
         const delay=Math.min(300000,Math.max(5000,payload.retryAfterMs||5000*2**Math.min(job.attempts,5)));
         const finished=await request('finish',job.organizationId,{...ref,status:output.status,payload,

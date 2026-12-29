@@ -81,9 +81,21 @@ const buildResolutionPatterns=[
 ].map(([resolution,pattern])=>[resolution,new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${pattern})(?![\p{L}\p{N}])`,'giu')]);
 
 function buildResolutionMentions(text){
-  return buildResolutionPatterns.flatMap(([resolution,pattern])=>[...text.matchAll(pattern)].map(match=>({
+  const mentions=buildResolutionPatterns.flatMap(([resolution,pattern])=>[...text.matchAll(pattern)].map(match=>({
     start:match.index,end:match.index+match[0].length,resolution
   })));
+  if(mentions.length<2)return mentions;
+  // Keep editing resolution in the original workload text. When a separate
+  // sentence explicitly identifies the monitor, only use display targets
+  // for the gaming floor. Ambiguous gaming targets still require a check.
+  const sentence=({start,end})=>text.slice(0,start).split(/[.!?;\n]/u).at(-1)+' '+text.slice(end).split(/[.!?;\n]/u)[0];
+  const display=/монитор|экран|диспле[йя]|monitor/iu;
+  const video=/видеомонтаж|монтаж|монтир|premiere|davinci|видеоролик/iu;
+  if(!mentions.some(m=>display.test(sentence(m))&&!video.test(sentence(m))))return mentions;
+  return mentions.filter(m=>{
+    const context=sentence(m);
+    return !video.test(context)||display.test(context)||/игр|гейм|gaming|fps|фпс/iu.test(context);
+  });
 }
 
 const cpuIndifference=/(?<!\p{L})(?:(?:интел|амд|intel|amd|процессор)(?:\s+(?:или|либо)\s+(?:интел|амд|intel|amd))?\s*[,—–-]?\s*без разницы|без разницы[ ,]+(?:интел|амд|intel|amd|процессор))(?!\p{L})/giu;

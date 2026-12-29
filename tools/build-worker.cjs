@@ -50,6 +50,8 @@ const logWorkerError=(error,event='build_worker_error')=>console.warn(JSON.strin
       onPreparedStart:workerData.canSaveStart?start=>parentPort.postMessage({type:'prepared_start',start}):null,
       initialRepair:workerData.initialRepair,onRepair:workerData.canCheckpoint?start=>parentPort.postMessage({type:'repair_start',start}):null,checkpoint:workerData.checkpoint||[],onCheckpoint:workerData.canCheckpoint?steps=>parentPort.postMessage({type:'checkpoint',steps}):null,
       initialData,restoreOffers:workerData.restoreOffers,referenceBuild:workerData.referenceBuild,onProgress:progress,
+      // Emit before CPU-bound work. A hard worker timeout cannot flush final timings.
+      onSearchStage:phase=>console.info(JSON.stringify({event:'build_search_stage',traceId:runId,phase})),
       onDiagnostic:report=>console.info(JSON.stringify({event:'ai_build_result',traceId:runId,attempt:workerData.attempt,organizationId:workerData.organizationId,...report})),
       onCoolingDiagnostic:report=>console.info(JSON.stringify({event:'build_cooling_review',traceId:runId,attempt:workerData.attempt,...report}))});
   });

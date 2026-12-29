@@ -487,6 +487,7 @@ function buildPcWithStorage(options, minimumSsdGB) {
   for (const branch of targets) {
     const scopedData = {...localData, getBuildCandidates: targetCity => localData.getBuildCandidates(targetCity, branch.code)};
     const result = buildForBranch({...options, localData:scopedData, destinationBranch:branch.code, minimumSsdGB});
+    if (result.code==='catalog_probe_limit')return result;
     if (!result.ok) { failure ??= result; continue; }
     if (!best || compareBuilds(result, best) < 0) best = result;
   }
@@ -501,7 +502,7 @@ function buildPcWithStorage(options, minimumSsdGB) {
   return best;
 }
 
-function buildForBranch({policy,searchStats,localData, city, destinationBranch, budget, cpu, purpose, minimumSsdGB, requestedModels=[], tasks = '', graphicsPreference = null, partPreferences = null, minimizeOfficeCaseCost=false, coolingReserve:requireCoolingReserve=false, buildEngine=null, onProgress = null}) {
+function buildForBranch({policy,searchStats,localData, city, destinationBranch, budget, cpu, purpose, minimumSsdGB, requestedModels=[], tasks = '', graphicsPreference = null, partPreferences = null, minimizeOfficeCaseCost=false, coolingReserve:requireCoolingReserve=false, buildEngine=null, onProgress = null, seedProbe = null}) {
   let preferred;
   try{preferred=validatePartPreferences(partPreferences);}catch{return {ok:false,code:'invalid_build_request'};}
   const color=require('./build-color.cjs');
@@ -596,7 +597,12 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
   let best = null;
   let buildCount = 0;
   const minimize=preferred.minimumCost===true;
+  // Only provisional AI candidates have a search window. A partial search
+  // cannot prove a minimum price or justify a budget shortfall.
+  let probes=0,interrupted=false;
+  const stopProbe=()=>seedProbe&&((probes++&127)===0)&&seedProbe.expired();
   const canImproveOnPrice=floor=>{
+    if(seedProbe&&!minimize&&floor>seedProbe.ceiling)return false;
     if(!best||floor<=((minimize||best.build.overBudget)?best.build.total:budget))return true;
     if(minimize)searchStats.earlyCuts++;
     return false;
@@ -959,7 +965,8 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
         JSON.stringify(workloadCpu.get(other.skuOver).tasks.map(t=>t.status))===JSON.stringify(workloadCpu.get(row.skuOver).tasks.map(t=>t.status));
     });
   });
-  for (const cpuRow of searchCpus) {
+  search: for (const cpuRow of searchCpus) {
+    if(stopProbe()){interrupted=true;break;}
     onProgress?.({completed:checkedCpus++,total:searchCpus.length});
     if(gaming&&!requestedModels.includes('cpu')&&!preferred.skus['Процессоры']&&!cpuEvidenceBySku.get(cpuRow.skuOver)){
       needs('Для части доступных процессоров нет подтверждённых игровых тестов.');
@@ -1038,6 +1045,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
     });
 
     for (const boardRow of boardRows) {
+      if(stopProbe()){interrupted=true;break search;}
       const board = fact(boardRow.component, CATEGORY_FACT['Материнские платы']);
       const cpuName=cpuRow.product.name;
       const drives=storageChoices(board,boardRow.skuOver,cpuName);
@@ -1183,6 +1191,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
             const storagePrice=partialPrice+drive.price+(hddRow?.offer.price||0);
             if(!canImproveOnPrice(storagePrice+minAfterGpu+minGpuPrice))continue;
             for (const gpuRow of graphicsMatches) {
+              if(stopProbe()){interrupted=true;break search;}
               const gpu = gpuRow ? fact(gpuRow.component, CATEGORY_FACT['Видеокарты']) : null;
               const unratedCount=(gaming?Number(!cpuEvidenceBySku.get(cpuRow.skuOver))+
                 Number(!!gpuRow&&!measuredGpu(gpuRow)):0)+
@@ -1201,6 +1210,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
               const gpuPrice=storagePrice+(gpuRow?.offer.price||0);
               if(!canImproveOnPrice(gpuPrice+minAfterGpu))continue;
               for (const psuRow of psuRows) {
+                if(stopProbe()){interrupted=true;break search;}
                 const psuPrice=gpuPrice+psuRow.offer.price;
                 if(!canImproveOnPrice(psuPrice+minAfterPsu))break;
                 const psu = fact(psuRow.component, CATEGORY_FACT['Блоки питания']);
@@ -1228,6 +1238,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
                   if(gpuFit==='no')continue;
                 }
                 for (const {row:caseRow,enclosure} of compatibleCases(psu,gpu,drive.sataSsds,Boolean(hddRow))) {
+                  if(stopProbe()){interrupted=true;break search;}
                   if(!canImproveOnPrice(psuPrice+caseRow.offer.price+minCoolerPrice))break;
                   if(economicalGpuByFit.size&&!economicalGpuByFit.get(JSON.stringify([psuRow.skuOver,caseRow.skuOver]))?.has(gpuRow.skuOver))continue;
                   const fixedPrice=psuPrice+caseRow.offer.price;
@@ -1319,7 +1330,9 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
       }
     }
   }
-  onProgress?.({completed:searchCpus.length,total:searchCpus.length});
+  if(interrupted&&(minimize||!best||best.build.total>seedProbe.ceiling))
+    return {ok:false,code:'catalog_probe_limit',city:destinationCity};
+  if(!interrupted)onProgress?.({completed:searchCpus.length,total:searchCpus.length});
   if (!best){
     if(resolutionMinimum&&!resolutionGpuAvailable)
       return {ok:false,code:'resolution_requirement_unmet',city:destinationCity,

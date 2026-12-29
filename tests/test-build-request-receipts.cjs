@@ -26,6 +26,20 @@ test('interruption and concurrent duplicate cannot restart paid generation',asyn
  assert.equal((await run(body,execute)).payload.error,'build_request_interrupted');assert.equal(attempts,1);
  assert.equal((await run({...body,sessionId:'foreign'},execute)).payload.error,'session_expired');
 });
+test('a hard timeout without progress is terminal for this request, even after reconnect',async()=>{
+ const session={};
+ const run=createBuildRequestReceipts({sessions:new Map([['s',session]])});
+ let calls=0;
+ const execute=async()=>{calls++;throw Object.assign(Error(),{code:'build_timeout'});};
+ const result=await run(body,execute,{onPending:()=>assert.fail('must not enqueue identical work')});
+ assert.equal(result.status,503);
+ assert.equal(result.payload.error,'build_timeout');
+ assert.deepEqual(await run(body,execute,{resumeOnly:true}),result);
+ assert.equal(calls,1);
+ await run({...body,requestId:'b'.repeat(48)},execute);
+ assert.equal(calls,2);
+});
+
 test('worker timeout continues from saved steps and a temporary outage resumes the same receipt after restart',async()=>{
  let saved,attempts=0;
  const session={};

@@ -11,7 +11,7 @@ const {cpuModel}=require('../model-identity.cjs');
 const {cpuStorageOptions}=require('./cpu-storage-options.cjs');
 const {choose,measuredGamingPlatform}=require('./platform-choice.cjs');
 const tool=n=>require('../'+n+'.cjs');
-function prepare({cat,localData,scope}){
+function prepare({cat,localData,scope,platformProbe}){
 const {city,organizationId,pickupBranch,request}=scope,budget=Math.min(request.budget,request.partPreferences?.maxTotal||Infinity);
 const policy=resolveRequirements(request);
 const office=policy.useOfficePool,work=policy.creative,gaming=policy.gaming&&!policy.integrated;
@@ -147,13 +147,14 @@ const floor=gaming&&tool('pc-builder').resolutionRequirements(resolution);
 const unsuitableGpus=new Set(floor?gp.filter(g=>g.specifications.memoryGB<floor.memoryGB||
  (gpuResolutionReferenceFps(g.performance.gaming,resolution)??0)<floor.referenceFps):[]);
 const index=new Map(cards.map(c=>[c.skuOver,c]));
-const platformSearch={cat,request,budget,cards,index,catalogRows,platforms:byCpu,casesFor,seedFans,canPowerBoard,canMountDrive,coolerConnection};
+const platformSearch={cat,request,budget,cards,index,catalogRows,platforms:byCpu,platformProbe,casesFor,seedFans,canPowerBoard,canMountDrive,coolerConnection};
 // Check the strongest near-budget graphics candidates even if the sampled
 // whole builds did not produce any compatible platform for them.
 const checkedPlatforms=new Map();
 if(gaming){
  const ranked=gp.filter(g=>!unsuitableGpus.has(g)).sort((a,b)=>gpuRankingValue(b.performance.gaming)-gpuRankingValue(a.performance.gaming)||a.price-b.price);
  for(const gpu of ranked){
+  if(platformProbe?.expired())break;
   const options=cpuStorageOptions({...platformSearch,gamingGpu:gpu,supplies:suppliesFor(gpu)});
   if(options.length)checkedPlatforms.set(gpu,options);
   if(checkedPlatforms.size===2)break;
@@ -294,7 +295,7 @@ if(gamingPlatform&&gamingPlatform!==anchor){
  if(gamingPlatform.total<=anchor.total){chosen=gamingPlatform;platformChoices.unshift(anchor);}
  else platformChoices.unshift(gamingPlatform);
 }
-if(work&&frequentWrites(request)){
+if(work&&frequentWrites(request)&&!platformProbe?.expired()){
  const gpu=anchor.parts.map(p=>index.get(p.skuOver)).find(c=>c.category==='Видеокарты');
  const alternatives=cpuStorageOptions({...platformSearch,anchor,supplies:suppliesFor(gpu)});
  const cpu=anchor.parts.map(p=>index.get(p.skuOver)).find(c=>c.category==='Процессоры');

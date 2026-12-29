@@ -299,7 +299,7 @@ function preservesGamingMemory(primary,option,index){
   return b.size>=a.size&&b.modules>=Math.min(a.modules,2)&&(a.type!==b.type||b.speed>=a.speed);
 }
 
-function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,request,signal},cs2){
+function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,request,signal,seedProbe},cs2){
   const pinned=request.partPreferences?.skus;
   if(!branch||!require('./requirement-profile.cjs').resolveRequirements(request).gaming||primary.overBudget||pinned?.[cpu])return null;
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
@@ -366,7 +366,8 @@ function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,req
       let option=verify(branch.code,donor.parts.map(p=>({quantity:p.quantity,
         skuOver:p.category===cpu?row.skuOver:p.category===gpu?gpuSku:p.skuOver})));
       if(!valid(option)){
-        const result=buildPc({...unrestricted,city:primary.city,budget,localData:data,pickupBranch:branch.code,signal,
+        if(seedProbe?.expired())continue;
+        const result=buildPc({...unrestricted,city:primary.city,budget,localData:data,pickupBranch:branch.code,signal,seedProbe,
           partPreferences:{...preferences,minimumCost:true,skus:{...pinned,[cpu]:row.skuOver,[gpu]:gpuSku}}});
         if(!result.ok||result.build.overBudget)continue;
         option=verify(branch.code,result.build.parts);
@@ -387,7 +388,7 @@ function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,req
   return null;
 }
 
-function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signal}){
+function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signal,seedProbe}){
   if(!branch||!require('./requirement-profile.cjs').resolveRequirements(request).gaming||primary.overBudget||request.partPreferences?.skus?.[gpu])return null;
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
   const currentGpu=primary.parts.find(part=>part.category===gpu);
@@ -449,7 +450,8 @@ function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signa
     // Keep the processor and capacity floor while searching the complete build.
     for(const {row,measurement} of graphics.slice(0,4)){
       signal?.throwIfAborted();
-      const result=buildPc({...unrestricted,city:primary.city,budget,minimumSsdGB:base.get(ssd)?.capacity,
+      if(seedProbe?.expired())break;
+      const result=buildPc({...unrestricted,city:primary.city,budget,seedProbe,minimumSsdGB:base.get(ssd)?.capacity,
         localData:data,pickupBranch:branch.code,signal,partPreferences:{...preferences,
           skus:{...preferences.skus,[cpu]:originalCpu.skuOver,[gpu]:row.skuOver}}});
       if(!result.ok||result.build.overBudget)continue;

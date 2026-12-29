@@ -26,7 +26,7 @@ function providerIssue(code,fallback){
 }
 
 async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
-  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,profileSearch=false,auditCatalog=false,catalogMinimum=false,allowCatalogMinimum=false,restoreMinimum=false}={}){
+  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onSearchStage=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,profileSearch=false,auditCatalog=false,catalogMinimum=false,allowCatalogMinimum=false,restoreMinimum=false}={}){
   const buildStarted=performance.now();
   const openPrice=body?.budget===null&&body.partPreferences?.minimumCost===true;
   let minimize=(catalogMinimum||body?.partPreferences?.minimumCost===true)&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
@@ -179,6 +179,22 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const prioritizeLocal=Boolean(deadline)||prioritizesLocalStock(body,preferences);
   if(prioritizeLocal)request.partPreferences={...preferences,urgent};
   let budgetLimit=Math.min(request.budget,preferences.maxTotal||Infinity);
+  // Delivery tiers and the preliminary price check are hints for the AI
+  // shortlist. Never let one hint consume the entire worker lifetime.
+  const probeFor=(phase,ms)=>{
+    if(!callBudget||!assessWishes||!hybrid)return null;
+    const until=performance.now()+ms;
+    let limited=false;
+    return {ceiling:budgetLimit,expired(){
+      signal?.throwIfAborted();
+      if(!limited&&performance.now()>=until){
+        limited=true;
+        (stages.limitedProbes??=[]).push(phase);
+        onDiagnostic({code:'catalog_probe_limit',phase});
+      }
+      return limited;
+    }};
+  };
   const priorUrgent=original||referenceQuote;
   let urgencyPlan=prioritizeLocal&&priorUrgent?.urgency?{mode:priorUrgent.urgency.withinBudgetSearch===false?'unresolved':priorUrgent.urgency.mode,
     readyBy:priorUrgent.readyDate,expedited:urgent,sameDay:priorUrgent.sameDayAssembly===true,branch}:null;
@@ -226,20 +242,24 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     earliestPlan={earliest:true,mode:'transfer',branch,readyBy:referenceQuote.pickupOptions?.find(option=>option.code===branch.code)?.readyDate||
       referenceQuote.deliveryPriority.readyBy};
   }else if(!minimize&&!prioritizeLocal&&!body.proposalParts&&!body.repairWishes){
+    onSearchStage('earliest_delivery');
+    const started=performance.now(),seedProbe=probeFor('earliest_delivery',2500);
     earliestPlan=planEarliestBuild({data,request,branches:body.pickupBranch?[branch]:branches,search(scoped,plan){
       signal?.throwIfAborted();
+      if(seedProbe?.expired())return null;
       const scope={organizationId,city:body.city,pickupBranch:plan.branch.code,request,localData:scoped};
       if(preview||localCpuReplacement){
         const replacement=selectReplacement(scope,scoped);
         return replacement.parts&&replacement.readyDate<=plan.readyBy?replacement:null;
       }
-      const result=require('./pc-builder.cjs').buildPc({...request,localData:scoped,pickupBranch:plan.branch.code});
+      const result=require('./pc-builder.cjs').buildPc({...request,localData:scoped,pickupBranch:plan.branch.code,seedProbe});
       if(!result.ok||result.build.overBudget)return null;
       const validator=createExactBuildValidator(scope);
       const parts=result.build.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
       const verified=validator.validate({snapshotId:validator.snapshotId,parts});
       return verified.ok&&verified.schedule.readyDate<=plan.readyBy?{total:verified.total,parts,warnings:verified.warnings}:null;
     }});
+    stages.earliestMs=performance.now()-started;
   }
   if(earliestPlan){
     branch=earliestPlan.branch;
@@ -265,8 +285,11 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const {maxTotal,...preferences}=request.partPreferences;
       searchRequest={...request,budget:Number.MAX_SAFE_INTEGER,partPreferences:preferences};
     }
+    onSearchStage(catalogMinimum||'minimum');
     const preferred=require('./pc-builder.cjs').buildPc({...searchRequest,localData:searchData,requestedModels,
-      pickupBranch:body.pickupBranch||urgencyPlan?.branch?.code,signal});
+      pickupBranch:body.pickupBranch||urgencyPlan?.branch?.code,signal,
+      seedProbe:catalogMinimum==='shortfall'?probeFor('shortfall',2500):null});
+    if(preferred.code==='catalog_probe_limit')return {status:422,payload:{error:preferred.code}};
     if(!preferred.ok&&catalogMinimum)onDiagnostic({code:'catalog_rejected',phase:'search',reason:preferred.code||'no_compatible_build'});
     if(!preferred.ok)return {status:422,payload:{error:'requirements_unmet',
       reasons:preferred.reasons?.slice(0,4)||['Нет совместимой сборки с заданными требованиями.']}};
@@ -339,7 +362,9 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       try{
         if(stages.reusedStart)hybridStart=structuredClone(preparedStart.start);
         else{
-          hybridStart=require('./hybrid/prepare.cjs').prepare({cat:catalog,localData:searchData,scope});
+          onSearchStage('hybrid_candidates');
+          hybridStart=require('./hybrid/prepare.cjs').prepare({cat:catalog,localData:searchData,scope,
+            platformProbe:probeFor('platform_comparison',8000)});
         }
       }catch(error){
         // Bounded research is not proof of infeasibility. Keep the original open search.
@@ -411,7 +436,9 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const office=workload.officeOnly?require('./office-review.cjs').officeCandidates(request,seeds,catalog,rows):[];
       for(const option of office.length?office:seeds)consider(option);
       if(!verifiedOptions.length){
-        const local=require('./pc-builder.cjs').buildPc({...request,localData:searchData,pickupBranch:branch.code,signal});
+        onSearchStage('shortlist');
+        const local=require('./pc-builder.cjs').buildPc({...request,localData:searchData,pickupBranch:branch.code,signal,
+          seedProbe:probeFor('shortlist',5000)});
         if(local.ok)consider(local.build);
       }
       if(verifiedOptions.length){
@@ -727,7 +754,9 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   onCaseContext?.(caseContext);
   let performanceAlternative=false;
   if(showPerformanceAlternative&&!scope.minimumEstimate){
-    const upgrade=strongerGamingBuild(build,{data,branch,organizationId,request,signal});
+    onSearchStage('performance_alternative');
+    const upgrade=strongerGamingBuild(build,{data,branch,organizationId,request,signal,
+      seedProbe:probeFor('performance_alternative',5000)});
     if(upgrade){
       performanceAlternative=true;
       if(build.readyDate<=upgrade.readyDate)build.offerRole='earliest';
@@ -765,6 +794,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const contexts=[caseContext,...variantCaseContexts].map(context=>({...context,preferCooling,optimizeOffice:preferCooling&&!restoreOffers?.length}));
   const selection=Boolean(callBudget&&auditWishes&&!minimize&&!catalogFallback&&!shortlistRecovery&&!body.repairWishes&&
     (callBudget.remaining()>1||checkpoint.some(step=>step.stage==='selection')));
+  onSearchStage('case_options');
   const upgrades=callBudget&&auditWishes?new Map():null;
   let offers=catalogMinimum||(minimize&&build.purpose!=='Для игр')?[build]:shortlistRecovery?[build,...variants]:
     withCaseMenus([build,...variants],contexts,auditWishes?(performanceAlternative?1:4):2,upgrades);
@@ -772,6 +802,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   if(selection){
     const started=performance.now();
     try{
+      onSearchStage('selection');
       const select=providerFactory({organizationId,runId,comparisonMode:true});
       onProgress({type:'progress',phase:'compare',step:1});
       const byParts=new Map();
@@ -819,6 +850,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     try{
       const provider=providerFactory({organizationId,runId,comparisonMode:true});
       onProgress({type:'progress',phase:'verifying'});
+      onSearchStage('wish_audit');
       wishAudit=await wishReview.review({offers,request,batch:Boolean(callBudget),conversation:body.conversation,rows,signal,previous:body.repairWishes,proposed,
         provider:wishJournal?wishJournal.wrap('wish_audit',provider):provider});
       if(request.priceSearch)wishAudit.priceSearch=request.priceSearch;
@@ -942,7 +974,7 @@ async function calculateAiBuildResponse(body,options={}){
     // only that offer to the wish audit, without iterative AI selection.
     const minimum=await calculateAttempt(minimumRequest,{...args,catalogMinimum:'shortfall',auditCatalog:profileMinimum});
     if(minimum.status===200)result=minimum;
-    else if(minimum.payload.error!=='minimum_not_above_budget')
+    else if(!['minimum_not_above_budget','catalog_probe_limit'].includes(minimum.payload.error))
       options.onDiagnostic?.({code:'catalog_rejected',phase:'shortfall',reason:minimum.payload.error});
   }
   result??=await calculateAttempt(request,args);

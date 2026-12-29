@@ -781,6 +781,7 @@ async function readBuildResponse(response,onProgress=()=>{},onActivity=()=>{}){
 function showUnavailableProposal(changeRequest,error,reasons){
   const reason=error==='build_queue_full'?'Очередь заполнена. Ваши условия сохранены, можно повторить отправку чуть позже.':
     error==='build_queue_expired'?'Время ожидания истекло. Отправьте расчёт повторно с сохранёнными условиями.':
+    error==='build_timeout'?'Не успели завершить подбор. Попробуйте повторить расчёт.':
     error==='build_rate_limited'?'Слишком много расчётов за короткое время. Подождите немного и повторите.':
     error==='build_client_busy'?'С этого подключения уже идут два расчёта. Дождитесь завершения одного из них.':
     error==='catalog_fallback_no_build'?'По каталогу не удалось подтвердить сборку на этих условиях.':
@@ -1993,7 +1994,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
         choices('ИИ снова доступен. Можно отправить Ваши условия на подбор с ИИ.', ['Продолжить с ИИ'],()=>chooseCpu(state.cpu));
         return;
       }
-      if(['build_queue_full','build_queue_expired','invalid_build_profile'].includes(result.error)){
+      if(['build_queue_full','build_queue_expired','build_timeout','invalid_build_profile'].includes(result.error)){
         if(result.error==='invalid_build_profile'){
           state.aiSelectionSent=false;state.sessionId=null;
           choices('Нужно повторно сверить условия расчёта.', ['Сверить условия'],()=>chooseCpu(state.cpu));
