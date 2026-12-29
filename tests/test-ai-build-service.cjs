@@ -225,9 +225,11 @@ test('mixed workload uses verified catalogue parts after provider failure and ke
 
 test('a budget-only audit rejection still delivers the catalogue minimum, with the audit phase saved',async()=>{
  const f=fixture();
- const body={...f.body,budget:130000,queuePolicy:'ai_required',partPreferences:{skus:{},minimumCost:true},
+ f.data.getPaymentPricing=()=> 'p1';
+ const body={...f.body,budget:130000,budgetPayment:'installment',queuePolicy:'ai_required',partPreferences:{skus:{},minimumCost:true},
   conversation:[{role:'user',text:'Самый доступный офисный ПК. Бюджет 130 000 тенге.'}]};
- for(const wish of ['Бюджет 130 000 тенге.','Бюджет 130 000 тенге и бесшумное охлаждение']){
+ for(const wish of ['Бюджет 130 000 тенге.','Бюджет 130 000 тенге в рассрочку.',
+  'Бюджет 130 000 тенге и бесшумное охлаждение','Бюджет 130 000 тенге при полной оплате']){
   let calls=0;
   const result=await productionCalculate(body,{organizationId:1,loadData:async()=>f.data,
    providerFactory:()=>async()=>{

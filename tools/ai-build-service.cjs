@@ -845,8 +845,12 @@ async function calculateAiBuildResponse(body,options={}){
   const budgetEstimate=({payload:{build,wishAudit}})=>{
     if(body.queuePolicy!=='ai_required'||wishAudit?.state!=='unresolved'||!build?.minimumEstimate||!build.overBudget)return false;
     const missing=wishAudit.findings.filter(wishReview.missing);
-    return missing.length>0&&missing.every(({wish})=>parseBuildIntake(wish).budget===build.budget&&
-      !/[\p{L}\p{N}]/u.test(stripBuildBudgets(wish,build.budget)));
+    return missing.length>0&&missing.every(({wish})=>{
+      if(parseBuildIntake(wish).budget!==build.effectiveBudget)return false;
+      const priceOnly=stripBuildBudgets(wish,build.effectiveBudget);
+      const text=stripConfirmedProfileDetails(priceOnly,{budgetPayment:body.budgetPayment});
+      return !/[\p{L}\p{N}]/u.test(text);
+    });
   };
   const first=result.payload.wishAudit;
   if(first?.state==='unresolved'&&!budgetEstimate(result)){

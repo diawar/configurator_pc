@@ -199,3 +199,18 @@ it('confirms a failed Telegram delivery before retrying and hides retry while qu
  expect(posts).toEqual([{calculation_id:121,retry_attempt:1}])
  expect(screen.queryByText('Повторить отправку в Telegram')).toBeNull()
 })
+
+it('shows an above-budget estimate and the retained AI failure in the same card',async()=>{
+ const detail={id:153,status:'build_no_fit',tracking_status:'build_no_fit',last_step:'ready',
+  failure_reason:'budget_too_low',total:174390,city:'Павлодар',customer:null,
+  snapshot:{pickupBranch:{},parts:[],budget:150000,tracking:{attempt:1,
+   lastFailure:{reason:'build_call_limit',phase:'selection',at:1766573400}}}}
+ vi.stubGlobal('fetch',vi.fn(async(input:RequestInfo|URL)=>({
+  ok:true,json:async()=>String(input).endsWith('/153')?detail:{items:[]},
+ })))
+ renderOrders('/admin/orders?order=153')
+ expect(await screen.findByText('Сборка дороже бюджета')).toBeVisible()
+ expect(screen.getByText('Достигнут лимит обращений к ИИ')).toBeVisible()
+ expect(screen.getByText('Подбор комплектующих')).toBeVisible()
+ expect(screen.getByText('Сборка сформирована')).toBeVisible()
+})

@@ -99,7 +99,8 @@ function BitrixSync({sync}:{sync?:RemoteStatus}){
 }
 function OrderStatus({row}:{row:Summary}){
  const status=row.tracking_status??row.status
- const label=row.tracking_status?trackingLabels[row.tracking_status]:legacyLabels[row.status]
+ const aboveBudget=row.tracking_status==='build_no_fit'&&row.last_step==='ready'&&row.failure_reason==='budget_too_low'&&row.total!=null
+ const label=aboveBudget?'Сборка дороже бюджета':row.tracking_status?trackingLabels[row.tracking_status]:legacyLabels[row.status]
  return <span className={`orders-status orders-status-${status}`}>{label}</span>
 }
 const money=(n:number|null)=>n===null?'—':new Intl.NumberFormat('ru-RU').format(n)+' ₸'
