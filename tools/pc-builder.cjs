@@ -410,6 +410,8 @@ function buildPc(options) {
   let preferences;
   try { preferences=validatePartPreferences(options.partPreferences); }
   catch { return {ok:false,code:'invalid_build_request'}; }
+  const policy=require('./mixed-workload.cjs').mixedPolicy(options.purpose,preferences,options.tasks);
+  if(policy.mixed&&policy.gaming)return buildPcWithStorage(options,policy.storage);
   if(preferences.workloadGpu?.mode==='preferred'&&options.purpose!=='Для игр'&&
      !preferences.includeGpu&&!preferences.skus['Видеокарты']){
     const withGpu=buildPc({...options,partPreferences:{...preferences,
@@ -433,7 +435,9 @@ function buildPc(options) {
   return buildPcWithStorage(options, 1);
 }
 
-function gamingBudgetError({city,purpose,budget,pickupBranch,cpu,proposalParts,changeRequest,deliveryDeadline},localData) {
+function gamingBudgetError({city,purpose,budget,pickupBranch,cpu,proposalParts,changeRequest,deliveryDeadline,tasks,partPreferences},localData) {
+  const policy=require('./mixed-workload.cjs').mixedPolicy(purpose,partPreferences,tasks);
+  if(policy.integrated)return null;
   if(purpose!=='Для игр'||!amount(budget)||typeof city!=='string'||!city.trim()||
     !['AMD','Intel','На усмотрение специалиста'].includes(cpu)||proposalParts||changeRequest||deliveryDeadline)
     return null;
@@ -448,7 +452,7 @@ function gamingBudgetError({city,purpose,budget,pickupBranch,cpu,proposalParts,c
       const key=category===AIO?AIR:category;
       if(!required.includes(key)||!Number.isFinite(offer?.price)||offer.price<=0)continue;
       const capacity=fact(component,CATEGORY_FACT[category])?.capacityGB;
-      if(category===ssdCategory&&!(capacity>=1000))continue;
+      if(category===ssdCategory&&!(capacity>=policy.storage))continue;
       if(category==='Оперативная память'&&!(capacity>0))continue;
       const cost=category==='Оперативная память'?offer.price*Math.ceil(16/capacity):offer.price;
       if(cost<(cheapest.get(key)??Infinity))cheapest.set(key,cost);
@@ -529,11 +533,12 @@ function buildForBranch({searchStats,localData, city, destinationBranch, budget,
   const rulesVersion = localData.getRulesVersion?.() || null;
   const workloadProfile=profileFor(purpose,preferred,tasks);
   const requirements=workloadRequirements(workloadProfile);
-  const gaming = purpose === 'Для игр'||workloadProfile.tasks.some(task=>task.application==='gaming');
+  const policy=require('./mixed-workload.cjs').mixedPolicy(purpose,preferred,tasks);
+  const gaming=policy.gaming&&!policy.integrated;
   const minimizeCaseCost=preferred.minimumCost===true||minimizeOfficeCaseCost&&purpose==='Для офиса'&&!gaming;
   const workloadCpu=new Map(),workloadGpu=new Map();
   const workloadScore=assessment=>assessment?.score==null?0:assessment.score*0.24;
-  const gpuRequired = gaming || requirements.requiresGpu || workloadProfile.tasks.some(task=>task.operation==='gpu_render') || preferred.workloadGpu?.mode==='required' || preferred.includeGpu===true || !!preferred.skus['Видеокарты'];
+  const gpuRequired=require('./workload-profile.cjs').requiresDiscreteGpu(purpose,preferred,tasks);
   const cpuRows = inventory.filter(row => row.category === 'Процессоры' &&
     (cpu === 'На усмотрение специалиста' || row.product.manufacturer === cpu) &&
     (!preferred.platformPreference ||
@@ -607,7 +612,7 @@ function buildForBranch({searchStats,localData, city, destinationBranch, budget,
   }
   if(hddRequired&&!hddOptions.length)
     needs('Не найдён подтверждённый 3.5-дюймовый HDD для обязательной категории');
-  const memoryMinimumGB = Math.max(purpose === 'Для офиса' ? 8 : 16,preferred.minMemoryGB||0,requirements.minMemoryGB);
+  const memoryMinimumGB = Math.max(purpose === 'Для офиса'&&!policy.gaming ? 8 : 16,preferred.minMemoryGB||0,requirements.minMemoryGB);
   const memoryTargetGB = Math.max(purpose === 'Для офиса' ? 16 : gaming ? 64 : 32,memoryMinimumGB);
   const gamingMemoryAllowed=(capacity,modules)=>!gaming||modules>=2||(modules===1&&(capacity===16||!!preferred.memoryLayout));
   const {memoryFits}=require('./customer-constraints.cjs');

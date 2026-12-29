@@ -569,13 +569,22 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         partPreferences=validatePartPreferences({...partPreferences,platformPreference:action.platformSocket});
         verified.cpu=action.platformSocket.startsWith('AM')?'AMD':'Intel';
       }
-      if(profile.purpose==='Для игр'&&action.workloadGpu)
+      const workloadPolicy=require('./mixed-workload.cjs');
+      const currentTasks=verified.tasks||profile.tasks||body.message;
+      const mixed=workloadPolicy.mixedPolicy(profile.purpose,{...partPreferences,workloadProfile:action.workloadProfile||partPreferences.workloadProfile},currentTasks);
+      if(mixed.integrated&&!action.constraints?.some(c=>c.part==='gpu')&&!['build_review','build_feedback'].includes(body.stage))
+        action.workloadGpu={mode:'not_required',minVramGB:0,technology:null};
+      else if(profile.purpose==='Для игр'&&action.workloadGpu)
         action.workloadGpu={...action.workloadGpu,mode:'required'};
       if(action.workloadGpu&&!['build_review','build_feedback'].includes(body.stage)){
         partPreferences=validatePartPreferences({...partPreferences,workloadGpu:action.workloadGpu});
       }
       if(action.workloadProfile&&!['build_review','build_feedback'].includes(body.stage)){
         partPreferences=validatePartPreferences({...partPreferences,workloadProfile:action.workloadProfile});
+      }
+      if(mixed.mixed&&!['build_review','build_feedback'].includes(body.stage)){
+        partPreferences=validatePartPreferences(workloadPolicy.normalizeMixed(profile.purpose,partPreferences,currentTasks));
+        action.workloadProfile=partPreferences.workloadProfile;
       }
       const resolutionChange=body.stage==='discussion'&&profile.purpose==='Для игр'
         ?requestedResolutionChange(body.message):null;

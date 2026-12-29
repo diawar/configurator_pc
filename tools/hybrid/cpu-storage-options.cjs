@@ -14,7 +14,7 @@ function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,pl
   const gpu=gamingGpu||base.get('Видеокарты'),cpu=base.get('Процессоры');
   if(!gpu||!gamingGpu&&(!cpu||!base.has(ssdCategory)))return [];
   const targetRam=Math.max(gamingGpu?32:anchor.ram,prefs.minMemoryGB||0,request.requirements?.minMemoryGB||0);
-  const targetSsd=gamingGpu?Math.max(1000,request.requirements?.minSsdGB||0):anchor.ssd;
+  const targetSsd=gamingGpu?(request.requirements?.minSsdGB||1000):anchor.ssd;
   const largerCapacity=Math.max(2000,Math.ceil(targetSsd*1.025));
   const allowed=c=>!pins[c.category]||pins[c.category]===c.skuOver;
   const drives=cards.filter(c=>c.category===ssdCategory&&allowed(c)&&c.specifications.capacityGB>=targetSsd&&

@@ -131,7 +131,8 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     if(!cpuScores.has(row))cpuScores.set(row,cpuUtilityFromEvidence(cpuEvidence(row.product,spec,row.component.officialModel)));
     return cpuScores.get(row);
   }
-  const gaming=request.purpose==='Для игр'||preferences.workloadProfile?.tasks.some(t=>t.application==='gaming');
+  const policy=require('./mixed-workload.cjs').mixedPolicy(request.purpose,preferences,request.tasks);
+  const gaming=policy.gaming;
   const resolutionFloor=gaming&&resolutionRequirements(preferences.gamingResolution);
   function refreshBenchmarks(){
     if(benchmarkData!==getBenchmarkData()){
@@ -182,7 +183,7 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
   // All other findings (including missing compatibility data) remain blocking.
   const advice=manualEdit?new Map([
     ['sata_ssd_not_requested','Выбран SSD SATA. Для более высокой скорости рекомендуем NVMe.'],
-    ['gaming_storage_insufficient','Для игр рекомендуем SSD от 1 ТБ. На меньшем накопителе останется меньше места для игр и обновлений.'],
+    ['gaming_storage_insufficient','Для игр рекомендуем SSD от '+(policy.storage===1000?'1 ТБ':policy.storage+' ГБ')+'. На меньшем накопителе останется меньше места для игр и обновлений.'],
     ['gaming_memory_insufficient','Для игр рекомендуем не менее 16 ГБ оперативной памяти.'],
     ['requested_memory_insufficient','Объём оперативной памяти ниже запрошенного или рекомендованного для ваших задач.'],
     ['requested_ssd_capacity','Объём SSD отличается от первоначального запроса.'],
@@ -277,8 +278,7 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     for(const [key,cat] of [['includeGpu',C.gpu],['includeHdd',C.hdd],['includeCaseFans',C.fan]])
       if(preferences[key]===true&&!selected.has(cat))issue('required_optional_part',cat);
       else if(preferences[key]===false&&selected.has(cat))issue('excluded_optional_part',cat);
-    const gpuRequired=request.purpose==='Для игр'||workload.requiresGpu||preferences.workloadGpu?.mode==='required'||
-      preferences.workloadProfile?.tasks.some(t=>t.application==='gaming'||t.operation==='gpu_render');
+    const gpuRequired=require('./workload-profile.cjs').requiresDiscreteGpu(request.purpose,preferences,request.tasks);
     if(gpuRequired&&!gpu)issue('workload_gpu_required','Для задач клиента нужна GPU');
     const gpuIssue=gpu&&workloadGpuIssue(gpu,workload,preferences.workloadGpu?.minVramGB);
     if(gpuIssue==='vram_unknown')unknown(gpuIssue,'Объём VRAM');
@@ -313,7 +313,8 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     if(preferences.secondSsdCapacityGB&&ssdTier(second?.spec.capacityGB)!==ssdTier(preferences.secondSsdCapacityGB))issue('requested_ssd_capacity','Объём второго SSD');
     if(editingFloor && !(ssd.capacityGB >= editingFloor))
       issue('editing_storage_insufficient',`Для исходников и кэша нужен SSD с подтверждённой ёмкостью от ${editingFloor} ГБ`);
-    if(gaming&&ssd.capacityGB<1000&&(!manualEdit||drives.reduce((n,d)=>n+d.quantity*d.spec.capacityGB,0)<1000))issue('gaming_storage_insufficient','Для игровой сборки нужен SSD не менее 1000 ГБ');
+    if(gaming&&ssd.capacityGB<policy.storage&&(!manualEdit||drives.reduce((n,d)=>n+d.quantity*d.spec.capacityGB,0)<policy.storage))
+      issue('gaming_storage_insufficient','Для игровой сборки нужен SSD не менее '+policy.storage+' ГБ');
     if(gaming&&ram.capacityGB*item('ram').quantity<16)issue('gaming_memory_insufficient','Для игровой сборки нужно не менее 16 ГБ RAM');
     if(gaming&&gpu){
       const resolution=preferences.gamingResolution;

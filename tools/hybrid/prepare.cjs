@@ -41,7 +41,7 @@ const cp=uniq(group('Процессоры',(s,c)=>(!pins[c.category]||pins[c.cat
 const cases=group('Корпуса',(s,c)=>!pins[c.category]||pins[c.category]===c.skuOver);
 const casesFor=enclosureSearch(cases,request.purpose,request);
 const caseWidthLimits=[...new Set(cases.map(c=>c.specifications.maxMicroAtxBoardWidthMm).filter(width=>width>0))];
-const ss=uniq(group('Твердотельные',(s,c)=>s.capacityGB>=1000&&c.price<budget*.33),c=>Math.round(c.specifications.capacityGB/1000)+'-'+(/nvme/i.test(c.specifications.interface))).slice(0,9);
+const ss=uniq(group('Твердотельные',(s,c)=>s.capacityGB>=(request.requirements?.minSsdGB||1000)&&c.price<budget*.33),c=>Math.round(c.specifications.capacityGB/1000)+'-'+(/nvme/i.test(c.specifications.interface))).slice(0,9);
 const {allowedCpuChipsets}=tool('cpu-chipset-policy');
 const cooling=tool('cooler-load-evidence');
 const {coolerThermalFit,coolingReserve}=tool('cooler-thermal-fit');

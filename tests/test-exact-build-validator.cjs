@@ -446,7 +446,7 @@ test('manual edits allow smaller gaming SSD, reduced RAM and lower PSU grade, no
    if(facts.powerSupplySpecifications)facts.powerSupplySpecifications.value.efficiencyCertification=null;
   }
  };
- const request={...defaultRequest,purpose:'Для игр',tasks:'CS2, Dota 2, Word, Excel',budget:240000};
+ const request={...defaultRequest,purpose:'Для игр',tasks:'CS2, Dota 2, Rust, Word, Excel',budget:240000};
  const strict=setup(change,1,request);
  const errors=strict.validator.validate(strict.proposal).violations.map(x=>x.code);
  for(const code of ['gaming_storage_insufficient','gaming_memory_insufficient','psu_insufficient','budget_exceeded'])

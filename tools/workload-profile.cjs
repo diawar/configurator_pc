@@ -97,7 +97,9 @@ function workloadGpuIssue(gpu,requirements,requestedMinVram=0){
 function requiresDiscreteGpu(purpose,preferences={},tasks=''){
  preferences=preferences||{};
  const profile=profileFor(purpose,preferences,tasks);
- return purpose==='Для игр'||preferences.includeGpu===true||preferences.workloadGpu?.mode==='required'||
-  workloadRequirements(profile).requiresGpu||profile.tasks.some(t=>t.application==='gaming'||t.operation==='gpu_render');
+ const policy=require('./mixed-workload.cjs').mixedPolicy(purpose,preferences,tasks);
+ return preferences.includeGpu===true||!!preferences.skus?.['Видеокарты']||
+  workloadRequirements(profile).requiresGpu||profile.tasks.some(t=>t.operation==='gpu_render')||
+  (!policy.integrated&&(policy.gaming||preferences.workloadGpu?.mode==='required'));
 }
 module.exports={workloadSchema,validateWorkload,profileFor,assessWorkload,workloadRequirements,workloadGpuIssue,workloadGaps,requiresDiscreteGpu};

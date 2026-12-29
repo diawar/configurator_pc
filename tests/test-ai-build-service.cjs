@@ -1281,3 +1281,36 @@ test('the graphics-first upgrade finds a cheaper card of the same class and fits
  assert.ok([cpu,gpu].every(row=>alternative.parts.some(part=>part.skuOver===row.skuOver)),JSON.stringify(alternative.parts));
  assert.ok(alternative.total<=request.budget);
 });
+
+test('mixed office and games use the same storage and GPU policy throughout catalogue recovery and audit',async()=>{
+ for(const [tasks,purpose,gpu] of [['для 1с и игр, типа fm2016','Для офиса',false],['CS2, Dota 2, Word, Excel','Для игр',true]]){
+  const f=fixture();
+  if(gpu)f.rows.push(...createBuildFixture().getBuildCandidates().filter(r=>r.category==='Видеокарты'));
+  const disk=f.rows.find(r=>r.category.startsWith('Твердотельные'));
+  disk.component.facts.solidStateDriveSpecifications.value.capacityGB=512;
+  const body={...f.body,tasks,purpose,queuePolicy:'ai_required',budget:gpu?240000:300000,conversation:[{role:'user',text:tasks}]};
+  const calls=[],logs=[];
+  const result=await productionCalculate(body,{organizationId:1,loadData:async()=>f.data,callsUsed:11,onDiagnostic:d=>logs.push(d),
+   providerFactory:()=>async input=>{
+    calls.push(input.wishAudit);
+    return {choice:0,reason:'Подходит',findings:[{wish:tasks,priority:'required',interpretation:tasks,
+     checks:{v0:{status:'met',evidence:'Состав проверен'}}}]};
+   }});
+  assert.equal(result.status,200,JSON.stringify([result.payload.error,logs.map(l=>[l.code,l.reason,l.reasons])]));
+  assert.equal(result.payload.build.parts.some(p=>p.category==='Видеокарты'),gpu);
+  assert.equal(result.payload.build.parts.some(p=>p.skuOver===disk.skuOver),true);
+  assert.deepEqual(calls,[true]);
+  assert.equal(result.payload.wishAudit.state,'reviewed');
+  assert.equal(!!result.payload.build.minimumEstimate,gpu);
+ }
+});
+test('mixed workload conserves named GPU requirements and unknown game storage',()=>{
+ const {mixedPolicy}=require('../tools/mixed-workload.cjs');
+ const policy=(text,prefs)=>mixedPolicy('Для офиса',prefs,text);
+ assert.ok(policy('Для 1С и игр, например Football Manager 2016.').integrated);
+ assert.equal(policy('1С и FM2016',{workloadGpu:{mode:'required'}}).integrated,false);
+ assert.equal(policy('1С и FM2016, Rust').storage,1000);
+ assert.equal(policy('1С и FM2016, Rust').integrated,false);
+ assert.equal(policy('1С и CS2').integrated,false);
+ assert.equal(policy('1С без игр').gaming,false);
+});

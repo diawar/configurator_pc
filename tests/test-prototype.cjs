@@ -2688,7 +2688,7 @@ test('gaming editor lists 512 GB storage and preserves it through checkout valid
  const rows=inventory.filter((r,i)=>inventory.findIndex(x=>x.category===r.category)===i);
  const slot=rows.findIndex(r=>r.category==='Твердотельные диски (SSD)');
  const branch={code:'PAV',name:'OVER PAV',city:'Павлодар',active:true,kind:'branch',source_label:'OVER PAV'};
- const profile={city:branch.city,purpose:'Для игр',tasks:'CS2, Dota 2, Word, Excel',cpu:'AMD',budget:240000,graphicsPreference:null};
+ const profile={city:branch.city,purpose:'Для игр',tasks:'CS2, Dota 2, Rust, Word, Excel',cpu:'AMD',budget:240000,graphicsPreference:null};
  const source={...profile,createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+60000).toISOString(),
   total:320800,readyDate:'2099-12-31',pickupOptions:[branch],parts:rows.map(({skuOver,category})=>({skuOver,category,quantity:1}))};
  const disk=structuredClone(rows[slot]);
