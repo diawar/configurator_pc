@@ -260,6 +260,14 @@ function cpuUpgradeEvidence(before,after,{gaming=false}={}){
     const gain=b.referenceFps/a.referenceFps-1;
     return gain>0?{gain,source:a.source,url:a.url}:null;
   }
+  // Relative chart values are comparable only within their own test setup.
+  // They are not FPS and must never be supplied as measured frame rates.
+  if(gaming&&a?.url&&a.url===b?.url&&a.metric&&a.metric===b.metric&&
+     a.referenceModel&&a.referenceModel===b.referenceModel&&a.testGpu&&a.testGpu===b.testGpu&&
+     a.relativePerformancePct>0&&b.relativePerformancePct>0){
+    const gain=b.relativePerformancePct/a.relativePerformancePct-1;
+    return gain>0?{gain,source:a.source,url:a.url}:null;
+  }
   const baseline=passMarkCpu.get(normalizeModel(before?.model||''));
   const candidate=passMarkCpu.get(normalizeModel(after?.model||''));
   if(!baseline||!candidate)return null;

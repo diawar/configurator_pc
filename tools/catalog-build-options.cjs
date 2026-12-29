@@ -7,8 +7,8 @@ const {buildAdvantages}=require('./build-advantages.cjs');
 const {buildGameBenchmark,cpuEvidence,cpuUpgradeEvidence,cpuUtilityFromEvidence,gpuEvidence,gpuRankingValue}=require('./performance-evidence.cjs');
 const {analyzeGames}=require('./game-context.cjs');
 const {timings}=require('./component-budget.cjs');
+const {offerForQuantity,urgencyDetails}=require('./urgent-build.cjs');
 const {caseAppearance}=require('./case-quote-options.cjs');
-const {urgencyDetails}=require('./urgent-build.cjs');
 const {cpuModel,normalizeModel}=require('./model-identity.cjs');
 const {ssdCapacityFloor}=require('./storage-power-quality.cjs');
 
@@ -173,10 +173,115 @@ function* officeProcessorOptions(main,rows,index,budget,request,localData,branch
 const psu='Блоки питания';
 const minimumGpuGain=0.15;
 
+// Revalidate a whole platform, including the offer for the actual quantity.
+function gamingMemory(option,{rows,index,request,budget,verify,signal},target=0){
+  const prefs=request.partPreferences;
+  if(prefs?.memoryLayout||prefs?.skus?.[ram]||prefs?.minimumCost)return option;
+  const part=option.parts.find(p=>p.category===ram);
+  if(!part)return option;
+  const old=spec(index.get(part.skuOver));
+  const size=old.capacityGB*part.quantity,modules=old.moduleCount*part.quantity;
+  const speed=old.memoryType==='DDR4'?3200:old.memoryType==='DDR5'?5200:0;
+  if(!speed||!size||!modules||size>=target&&modules>=2&&old.speedMTs>=speed)return option;
+  const choices=[];
+  for(const row of rows){
+    if(row.category!==ram)continue;
+    const s=spec(row);
+    if(s.memoryType!==old.memoryType||s.speedMTs==null||s.speedMTs<(old.speedMTs||0))continue;
+    for(const quantity of [1,2]){
+      const count=s.moduleCount*quantity,capacity=s.capacityGB*quantity;
+      if(capacity<Math.max(size,target)||capacity>Math.max(size,32)||count>2||count<Math.min(2,modules))continue;
+      if(row.skuOver===part.skuOver&&quantity===part.quantity||count===modules&&capacity===size&&s.speedMTs<speed)continue;
+      if(count===1&&(capacity!==size||s.speedMTs<speed))continue;
+      const offer=offerForQuantity(row,quantity);
+      if(!offer||offer.price*quantity+option.total-part.price>budget)continue;
+      choices.push({skuOver:row.skuOver,quantity,count,price:offer.price*quantity,rated:Math.min(speed,s.speedMTs)});
+    }
+  }
+  choices.sort((a,b)=>b.count-a.count||b.rated-a.rated||a.price-b.price);
+  for(const {skuOver,quantity} of choices){
+    signal?.throwIfAborted();
+    const check=verify(option.parts.map(p=>p===part?{skuOver,quantity}:{skuOver:p.skuOver,quantity:p.quantity}));
+    if(check.ok&&check.total<=budget&&check.schedule.readyDate<=option.schedule.readyDate&&
+       check.warnings.every(w=>option.warnings.includes(w)))return check;
+  }
+  return option;
+}
+
+// Compare complete systems within the same delivery tier, not loose parts.
+function gamingShortlist(options,{rows,request,budget,verify,signal}){
+  const index=new Map(rows.map(row=>[row.skuOver,row]));
+  const seen=new Set(),ranked=[];
+  for(const raw of options){
+    const option=gamingMemory(raw,{rows,index,request,budget,verify,signal});
+    const part=category=>option.parts.find(p=>p.category===category);
+    const info=category=>spec(index.get(part(category)?.skuOver));
+    const card=info(gpu),memory=info(ram),processor=info(cpu);
+    const modules=memory.moduleCount*part(ram)?.quantity,capacity=memory.capacityGB*part(ram)?.quantity;
+    const key=JSON.stringify([part(cpu)?.skuOver,card.gpu||part(gpu)?.skuOver,card.memoryGB,capacity,modules,memory.speedMTs,
+      option.parts.filter(p=>p.category===ssd).map(p=>[p.skuOver,p.quantity])]);
+    if(seen.has(key))continue;
+    seen.add(key);
+    const rating=gpuRankingValue(gpuEvidence(card,request.tasks,request.partPreferences?.gamingResolution));
+    const proc=index.get(part(cpu)?.skuOver);
+    ranked.push({option,capacity,paired:modules>=2,rating,cores:processor.cores,card,proc});
+  }
+  // A verified preview with a faster GPU can still have the cheapest paired
+  // memory for that platform. Keep RAM, stock and date in the comparison.
+  ranked.sort((a,b)=>a.option.schedule.readyDate.localeCompare(b.option.schedule.readyDate)||
+    Number(b.cores>=6)-Number(a.cores>=6)||Number(b.paired)-Number(a.paired)||
+    (a.rating&&b.rating?b.rating-a.rating:0));
+  if(!ranked.length)return [];
+  const [base,...others]=ranked;
+  if(!(request.variantCount>1))return [base.option];
+  // If the strongest seed is already at the top of its platform, retain
+  // a better-value same-day quote alongside it. Vary only the CPU, using
+  // the same benchmarks and upgrade threshold as the performance offer.
+  const prefs=request.partPreferences;
+  if(base.proc&&base.cores>=6&&!prefs?.skus?.[cpu]&&!prefs?.minimumCost){
+    const evidence=r=>cpuEvidence(r.product,spec(r),r.component?.officialModel);
+    const measured=evidence(base.proc);
+    const canImprove=measured&&rows.some(row=>row.category===cpu&&spec(row).socket===spec(base.proc).socket&&
+      row.offer.price-base.proc.offer.price+base.option.total<=budget&&
+      cpuUpgradeEvidence({gaming:measured},{gaming:evidence(row)},{gaming:true})?.gain>=0.15);
+    const alternatives=measured&&!canImprove?rows.filter(row=>row.category===cpu&&row.offer.price<base.proc.offer.price&&
+      row.offer.quantity>0&&spec(row).socket===spec(base.proc).socket&&spec(row).cores===base.cores&&
+      spec(row).threads===spec(base.proc).threads&&row.product.manufacturer===base.proc.product.manufacturer)
+      .map(row=>({row,gain:cpuUpgradeEvidence({gaming:evidence(row)},{gaming:measured},{gaming:true})?.gain}))
+      .filter(c=>c.gain>=0.15&&c.gain<=0.25).sort((a,b)=>a.gain-b.gain||a.row.offer.price-b.row.offer.price):[];
+    for(const {row} of alternatives.slice(0,3)){
+      signal?.throwIfAborted();
+      const lower=verify(base.option.parts.map(p=>({skuOver:p.category===cpu?row.skuOver:p.skuOver,quantity:p.quantity})));
+      if(lower.ok&&lower.total<base.option.total&&lower.schedule.readyDate<=base.option.schedule.readyDate&&
+         !lower.warnings.length)return [lower,base.option];
+    }
+  }
+  const compatible=others.filter(o=>preservesGamingMemory(base.option,o.option,index)&&
+    (o.card.memoryGB||0)>=(base.card.memoryGB||0)&&o.cores>=base.cores&&
+    (o.rating&&base.rating?o.rating>=base.rating:o.card.gpu===base.card.gpu));
+  const extra=compatible.find(o=>o.capacity>base.capacity||o.card.memoryGB>base.card.memoryGB);
+  if(extra)return [base.option,extra.option];
+  if(base.capacity>=16&&base.capacity<32){
+    const more=gamingMemory(base.option,{rows,index,request,budget,verify,signal},32);
+    if(more!==base.option)return [base.option,more];
+  }
+  return [base.option];
+}
+
 function strongerGamingBuild(primary,context){
   const graphics=strongerGraphicsBuild(primary,context);
   const cs2=analyzeGames(context.request.tasks).singleTitle==='Counter-Strike 2';
   return strongerProcessorBuild(primary,graphics,context,cs2)||graphics;
+}
+
+function preservesGamingMemory(primary,option,index){
+  const memory=build=>{
+    const p=build.parts.find(part=>part.category===ram);
+    const s=spec(index.get(p?.skuOver));
+    return {modules:s.moduleCount*p?.quantity,size:s.capacityGB*p?.quantity,speed:s.speedMTs||0,type:s.memoryType};
+  };
+  const a=memory(primary),b=memory(option);
+  return b.size>=a.size&&b.modules>=Math.min(a.modules,2)&&(a.type!==b.type||b.speed>=a.speed);
 }
 
 function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,request,signal},cs2){
@@ -239,11 +344,21 @@ function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,req
     for(const gpuSku of gpuChoices){
       signal?.throwIfAborted();
       if(row.offer.price+index.get(gpuSku).offer.price>=budget)continue;
-      const result=buildPc({...unrestricted,city:primary.city,budget,localData:data,pickupBranch:branch.code,signal,
-        partPreferences:{...preferences,minimumCost:true,skus:{...pinned,[cpu]:row.skuOver,[gpu]:gpuSku}}});
-      if(!result.ok||result.build.overBudget)continue;
-      const option=verify(branch.code,result.build.parts);
-      if(!option.ok||option.total>budget||!option.warnings.every(w=>(primary.warnings||[]).includes(w)))continue;
+      // Try the validated platform first. A least-cost rebuild can otherwise
+      // drop a matched pair of modules or replace the customer's enclosure.
+      const donor=graphics&&gpuSku===fasterGpu?.skuOver?graphics:primary;
+      const valid=o=>o.ok&&o.total<=budget&&o.warnings.every(w=>(primary.warnings||[]).includes(w));
+      let option=verify(branch.code,donor.parts.map(p=>({quantity:p.quantity,
+        skuOver:p.category===cpu?row.skuOver:p.category===gpu?gpuSku:p.skuOver})));
+      if(!valid(option)){
+        const result=buildPc({...unrestricted,city:primary.city,budget,localData:data,pickupBranch:branch.code,signal,
+          partPreferences:{...preferences,minimumCost:true,skus:{...pinned,[cpu]:row.skuOver,[gpu]:gpuSku}}});
+        if(!result.ok||result.build.overBudget)continue;
+        option=verify(branch.code,result.build.parts);
+        if(!valid(option))continue;
+      }
+      option=gamingMemory(option,{rows,index,request,budget,verify:parts=>verify(branch.code,parts),signal});
+      if(!preservesGamingMemory(primary,option,index))continue;
       const next=describe(option.parts,index);
       if((next.get(ssd)?.capacity||0)<minimumSsdGB)continue;
       const cpuText=(cs2?'Для CS2 сравнили платформы: ':'Процессор — ')+next.get(cpu).label+' вместо '+baseParts.get(cpu).label+'.';
@@ -323,8 +438,10 @@ function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signa
         localData:data,pickupBranch:branch.code,signal,partPreferences:{...preferences,
           skus:{...preferences.skus,[cpu]:originalCpu.skuOver,[gpu]:row.skuOver}}});
       if(!result.ok||result.build.overBudget)continue;
-      const option=verify(branch.code,result.build.parts);
+      let option=verify(branch.code,result.build.parts);
       if(!option.ok||option.total>budget||!option.warnings.every(w=>(primary.warnings||[]).includes(w)))continue;
+      option=gamingMemory(option,{rows,index,request,budget,verify:parts=>verify(branch.code,parts),signal});
+      if(!preservesGamingMemory(primary,option,index))continue;
       best={option,measurement,rating:gpuRankingValue(measurement)};
       break;
     }
@@ -414,4 +531,4 @@ function catalogOffer(primary,{data,branch,request,option,rows,index,verify,budg
     catalogFallback:true,buildEngine:'validated'};
 }
 
-module.exports={catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails};
+module.exports={catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails,gamingShortlist};

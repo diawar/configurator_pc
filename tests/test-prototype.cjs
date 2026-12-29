@@ -52,6 +52,39 @@ test('status recovers cities and catalog after transient tunnel failures without
  const status=await p.run('fetchStatusWithRetry({delayMs:0})');
  assert.equal(calls,3);assert.equal(status.cities[0],'Павлодар');assert.equal(status.catalogLoaded,true);
 });
+test('restart clears the previous catalog badge and keeps a game description with an open CPU choice',async()=>{
+ const requests=[];
+ const p=prototype({search:'',fetcher:async(url,options)=>{
+   if(url.startsWith('api/status'))return {ok:true,json:async()=>({ready:true,catalogLoaded:true,builderAvailable:true,
+     cities:['Алматы'],customerBuildQueue:true})};
+   if(url.startsWith('api/chat')){
+     const body=JSON.parse(options.body);
+     requests.push(body);
+     return {ok:true,json:async()=>({profile:{...body.profile,budget:700000,cpu:'На усмотрение специалиста'},
+       sessionId:'b'.repeat(48),tasksClear:true,partPreferences:{skus:{},gamingResolution:'1080p'},
+       action:{kind:'rebuild'},reply:'Готово'})};
+   }
+   return {ok:true,json:async()=>({})};
+ }});
+ await p.run('statusPromise');
+ const badge={};
+ p.elements.get('#connection-status').querySelector=selector=>selector==='.selection-status'?badge:{};
+ p.run('noAiMode=true;state.catalogMode=true;aiAvailable=false;showCatalogBuildStatus()');
+ assert.match(badge.textContent,/без ИИ/);
+ p.run('reset(true)');
+ assert.match(badge.innerHTML,/Подбор активен/);
+ assert.equal(p.run('noAiMode'),false);
+ assert.equal(p.run('aiAvailable'),true);
+ p.run('showSelectionStatus(true,true)');
+ assert.match(badge.textContent,/проверено ИИ/);
+ p.run('state.step="intake";submit("Я из Алматы, кс2, тысяч до 700 в рассрочку. Интел или амд без разницы.")');
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(p.run('state.budget'),700000);
+ assert.equal(p.run('state.budgetPayment'),'installment');
+ assert.equal(requests[0]?.stage,'tasks');
+ assert.equal(requests[0].buildEngine,'ai');
+});
+
 test('status retries are bounded and permanent organization errors are not retried',async()=>{
  for(const [status,expected] of [[502,3],[404,1]]){
   let calls=0;const p=prototype({fetcher:async url=>{

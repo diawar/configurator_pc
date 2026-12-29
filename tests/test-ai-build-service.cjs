@@ -1173,6 +1173,112 @@ test('the verified minimum survives combined budget, city, payment and resolutio
  }
 });
 
+function midrangeGaming(){
+ const {data}=fixture();
+ const rows=createBuildFixture().getBuildCandidates().filter(r=>r.product.name!=='GeForce RTX 5070');
+ const cpu=rows.find(r=>r.category==='Процессоры'), memory=rows.find(r=>r.category==='Оперативная память');
+ const row=category=>rows.find(r=>r.category===category);
+ cpu.product.name=cpu.component.officialModel='AMD Ryzen 5 5500';
+ Object.assign(cpu.component.facts.processorSpecifications.value,{socket:'AM4',memoryTypes:['DDR4'],integratedGraphics:false});
+ Object.assign(row('Материнские платы').component.facts.motherboardSpecifications.value,{socket:'AM4',chipset:'B550',memoryType:'DDR4'});
+ row('Кулеры для процессоров').component.facts.cpuCoolerSpecifications.value.mountingSockets=['AM4'];
+ Object.assign(memory.component.facts.memorySpecifications.value,{memoryType:'DDR4',speedMTs:2666});
+ memory.product.name='DDR4 2666 16GB';
+ const add=(source,sku,price,name)=>{
+   const next=structuredClone(source);next.product.skuOver=next.skuOver=sku;
+   next.product.name=next.component.officialModel=name;next.offer.price=price;
+   rows.push(next);return next;
+ };
+ const fast=add(cpu,'600',68000,'AMD Ryzen 5 5600');
+ const twin=add(memory,'321',24000,'DDR4 3200 8GB');
+ Object.assign(twin.component.facts.memorySpecifications.value,{speedMTs:3200,capacityGB:8});
+ const card=add(row('Видеокарты'),'505',161100,'GeForce RTX 5060 Ti');
+ card.component.facts.graphicsCardSpecifications.value.gpu='GeForce RTX 5060 Ti';
+ data.getBuildCandidates=()=>rows;
+ data.getPaymentPricing=()=> 'p1';
+ const text='Салем, я из Алматы. Посоветуйте системник тысяч до 700 в рассрочку. Вечером в кс2 с друзьями гоняю, ещё хочу пройти Киберпанк 2077 и в Форзу Хорайзон 5 поиграть. Моник фулл хд уже есть, на ультрах не обязательно. Только ссд хотя бы на терабайт, а то вечно места нет. Интел или амд без разницы.';
+ const body={city:'Алматы',budget:440000,cpu:'На усмотрение специалиста',purpose:'Для игр',
+  tasks:text.replace('700','440'),queuePolicy:'ai_required',buildEngine:'ai',budgetPayment:'installment',
+  partPreferences:{skus:{},gamingResolution:'1080p'},conversation:[{role:'user',text:text.replace('700','440')}]};
+ return {data,rows,body,cpu,memory,twin,fast,card};
+}
+
+test('gaming CPU gain compares only relative benchmarks from the same source and system',()=>{
+ const {cpuEvidence,cpuUpgradeEvidence}=require('../tools/performance-evidence.cjs');
+ const from=name=>cpuEvidence({manufacturer:'AMD',name:'AMD Ryzen 5 '+name},{socket:'AM4',cores:6});
+ const a=from('5500'),b=from('5600');
+ const gain=c=>cpuUpgradeEvidence({gaming:a},{gaming:c},{gaming:true});
+ assert.ok(gain(b).gain>0.15);
+ for(const patch of [{testGpu:'different'},{metric:'different'},{url:'other'},{referenceModel:null},{relativePerformancePct:0}])
+   assert.equal(gain({...b,...patch}),null);
+ assert.equal(cpuUpgradeEvidence({gaming:a},{gaming:b}),null);
+});
+
+test('gaming queue runs one batch wish audit on a verified pair including a same-platform CPU upgrade',async()=>{
+ const {body,data,cpu,twin,fast,card}=midrangeGaming();
+ const calls=[],stages={};
+ const result=await productionCalculate(body,{organizationId:1,loadData:async()=>data,hybrid:true,stages,
+   providerFactory:()=>async input=>{
+     calls.push(input.wishAudit);
+     const ctx=JSON.parse(input.input[0].content);
+     assert.equal(input.wishAudit,true);
+     assert.equal(ctx.requestedPriceBasis,'installment');
+     return {choice:0,reason:'Условия проверены',findings:[{wish:'CS2 и Cyberpunk',priority:'required',interpretation:'Игры',
+      checks:Object.fromEntries(ctx.options.map((_,i)=>['v'+i,{status:'fps_unmeasured',evidence:'Нет замеров в играх'}]))}]};
+   }});
+ assert.equal(result.status,200,JSON.stringify([result.payload.error,calls,stages]));
+ const main=result.payload.build,upgrade=main.variants?.[0];
+ const summary=offers=>offers.filter(Boolean).map(b=>[b.total,b.offerRole,b.parts.map(p=>p.skuOver)]);
+ assert.ok(upgrade,JSON.stringify([stages,summary([main])]));
+ assert.equal(upgrade.offerRole,'performance',JSON.stringify(summary([main,upgrade])));
+ assert.ok(main.parts.some(p=>p.skuOver===cpu.skuOver));
+ assert.ok(upgrade.parts.some(p=>p.skuOver===fast.skuOver));
+ for(const b of [main,upgrade]){
+   assert.ok(b.parts.some(p=>p.skuOver===card.skuOver),JSON.stringify(summary([main,upgrade])));
+   assert.ok(b.parts.some(p=>p.skuOver===twin.skuOver&&p.quantity===2));
+   assert.ok(b.total<=body.budget&&b.wishesChecked);
+ }
+ assert.equal(result.payload.wishAudit.state,'reviewed');
+ assert.deepEqual(calls,[true]);
+});
+
+test('gaming memory optimization respects pinned memory, stock, deadline and compatible kits',()=>{
+ const {rows,body,memory,twin}=midrangeGaming();
+ const {gamingShortlist}=require('../tools/catalog-build-options.cjs');
+ const parts=rows.filter(row=>['1','3','4'].includes(row.skuOver)).map(r=>({skuOver:r.skuOver,category:r.category,price:r.offer.price,quantity:1}));
+ const base={parts,total:400000,warnings:[],schedule:{readyDate:'2026-12-30'}};
+ const select=(prefs={},other={},budget=440000)=>gamingShortlist([base],{rows,request:{...body,partPreferences:prefs},budget,
+   verify:proposal=>({...base,ok:true,parts:proposal.map(p=>({...p,category:rows.find(r=>r.skuOver===p.skuOver).category})),total:408000,...other})})[0];
+ assert.equal(select({memoryLayout:{modules:1,eachGB:16}}),base);
+ assert.equal(select({skus:{[memory.category]:memory.skuOver}}),base);
+ assert.equal(select({}, {schedule:{readyDate:'2027-01-05'}}),base);
+ assert.equal(select({}, {ok:false}),base);
+ assert.equal(select({}, {},407999),base);
+ twin.offer.quantity=1;
+ assert.ok(select().parts.some(p=>p.skuOver===memory.skuOver&&p.quantity===2));
+ memory.offer.quantity=1;assert.equal(select(),base);
+ Object.assign(twin.component.facts.memorySpecifications.value,{capacityGB:16,moduleCount:2});
+ const improved=select();
+ assert.ok(improved.parts.some(p=>p.skuOver===twin.skuOver&&p.quantity===1));
+});
+
+test('gaming shortlist can add a real 32 GB alternative without changing the CPU, GPU or dispatch date',()=>{
+ const {rows,body,cpu,memory,twin,card}=midrangeGaming();
+ const {gamingShortlist}=require('../tools/catalog-build-options.cjs');
+ memory.component.facts.memorySpecifications.value.speedMTs=3200;
+ const parts=[cpu,twin,card].map(row=>({skuOver:row.skuOver,category:row.category,
+   quantity:row===twin?2:1,price:row.offer.price*(row===twin?2:1)}));
+ const base={parts,total:409100,warnings:[],schedule:{readyDate:'2026-12-30'}};
+ const select=(budget,prefs={})=>gamingShortlist([base],{rows,request:{...body,variantCount:2,partPreferences:prefs},budget,
+   verify:proposal=>({...base,ok:true,parts:proposal,total:441100})});
+ const [a,b]=select(441100);
+ assert.equal(a,base);
+ assert.equal(b.total,441100);
+ assert.deepEqual(b.parts.map(p=>[p.skuOver,p.quantity]),[[cpu.skuOver,1],[memory.skuOver,2],[card.skuOver,1]]);
+ assert.deepEqual(select(441099),[base]);
+ assert.deepEqual(select(460000,{skus:{[memory.category]:twin.skuOver}}),[base]);
+});
+
 test('CS2 performance option considers a stronger CPU and GPU without exceeding the budget',async()=>{
  const {calculateBuildResponse}=require('../tools/preview-app.cjs');
  const f=fixture(),target=f.data.getBranches()[0];

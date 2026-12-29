@@ -25,7 +25,7 @@ let aiController;
 const demoMode=new URLSearchParams(window.location.search).get('demo')==='1';
 const catalogPreviewRequested=new URLSearchParams(window.location.search).get('no_ai')==='1';
 let noAiMode=catalogPreviewRequested;
-let aiAvailable=!noAiMode,customerBuildQueue=false,aiFallbackReason=null,aiFallbackToken=null;
+let dialogueReady=false,aiAvailable=!noAiMode,customerBuildQueue=false,aiFallbackReason=null,aiFallbackToken=null;
 let organizationCities=null;
 let intercityAssembly=null;
 let statusPromise;
@@ -1868,6 +1868,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
   if((!state.budget&&!state.partPreferences?.minimumCost)||!state.cpu||!state.city||!state.purpose)return;
   const ownsBusy=!busy;
   if(ownsBusy){busy=true;input.readOnly=true;form.querySelector('button').disabled=true;}
+  if(!savedQuote&&catalogState==='ready')showSelectionStatus(noAiMode||state.catalogOnly||resumeRequest?.buildEngine==='local');
   const criteria=buildCriteriaKey();
   // Count from the first attempt with these conditions, including automatic recovery.
   deliveryDeadline=resumeRequest?.deliveryDeadline||deliveryDeadline;
@@ -1977,7 +1978,8 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
     if(!received)return;
     const {status,data:result}=received;
     if(requestGeneration!==generation){removeMessage(waiting);return;}
-    if(result?.catalogFallback||result?.build?.catalogFallback)showCatalogBuildStatus();
+    if(result?.build)showSelectionStatus(noAiMode||result.catalogFallback||result.build.catalogFallback,result.build.wishesChecked);
+    else if(result?.catalogFallback)showCatalogBuildStatus();
     if(status>=400){
       removeMessage(waiting);
       if(customerBuildQueue&&['ai_provider_unavailable','ai_funds_exhausted'].includes(result.error)){
@@ -1987,6 +1989,7 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
       }
       if(result.error==='catalog_fallback_not_available'){
         noAiMode=false;delete state.catalogMode;delete state.catalogFallbackReason;aiFallbackReason=null;
+        showSelectionStatus(false);
         choices('ИИ снова доступен. Можно отправить Ваши условия на подбор с ИИ.', ['Продолжить с ИИ'],()=>chooseCpu(state.cpu));
         return;
       }
@@ -3465,6 +3468,11 @@ function reset(clearSavedCalculation=false) {
   }catch{}
   generation++;aiController?.abort();busy=false;input.disabled=false;input.readOnly=false;form.querySelector('button').disabled=false;
   if(customerBuildQueue)noAiMode=false;
+  if(!demoMode&&catalogState==='ready'){
+    aiAvailable=!noAiMode&&dialogueReady;
+    showDialogueConnection(aiAvailable);
+    showSelectionStatus(noAiMode);
+  }
   state={step:'welcome',partPreferences:{coolerType:null,skus:{}}};messages.replaceChildren();noInput('Нажмите «Старт» — обсудим Ваши задачи');
   input.removeAttribute('aria-invalid');
   const box=bot('<h1 id="welcome-heading">'+(brandingReady?welcomeHeading():'')+'</h1><div id="welcome-season">'+holidayBanner()+'</div><p class="muted welcome-copy">Поможем выбрать то, что подходит именно Вам. Расскажите о своих задачах — найдём решение вместе.</p><div class="welcome-meta"><span>'+icon('arrow-up-right')+' Быстрый подбор</span><span>'+icon('check')+' Понятные рекомендации</span></div>');
@@ -3521,13 +3529,14 @@ function showDialogueConnection(connected,label=connected?'Диалог подк
   const element=$('#connection-status').querySelector?.('.ai-connection');
   if(element){element.className='ai-connection'+(connected?'':' is-off');element.innerHTML='<b>AI</b> '+escapeHTML(label);}
 }
-function showCatalogBuildStatus(){
+function showSelectionStatus(catalogOnly,reviewed=false){
   const element=$('#connection-status').querySelector?.('.selection-status');
-  if(element){
-    element.className='selection-status is-active';
-    element.textContent='Подбор по каталогу · без ИИ';
-  }
+  if(!element||demoMode||catalogState!=='ready')return;
+  element.className='selection-status is-active';
+  if(catalogOnly)element.textContent=reviewed?'Каталог · проверено ИИ':'Подбор по каталогу · без ИИ';
+  else element.innerHTML='<i aria-hidden="true"></i>Подбор активен';
 }
+function showCatalogBuildStatus(){showSelectionStatus(true);}
 async function fetchStatusWithRetry({attempts=3,delayMs=1500,timeoutMs=12000}={}){
   for(let attempt=0;attempt<attempts;attempt++){
     const controller=new AbortController();
@@ -3559,12 +3568,13 @@ async function updateStatus(){
     aiFallbackReason=status.aiFallbackReason||null;
     aiFallbackToken=status.catalogFallbackToken||null;
     if(customerBuildQueue)noAiMode=state?.catalogMode===true;
-    aiAvailable=!noAiMode&&status.ready===true;
+    dialogueReady=status.ready===true;
+    aiAvailable=!noAiMode&&dialogueReady;
     const loaded=status.catalogLoaded===true;
     const active=loaded&&status.builderAvailable===true;
     catalogState=active&&organizationCities.length?'ready':'unavailable';
     $('#connection-status').innerHTML=`<span class="ai-connection ${aiAvailable?'':'is-off'}"><b>AI</b> ${aiAvailable?'Диалог подключён':'Диалог выключен'}</span><span class="selection-status ${active?'is-active':''}" title="${loaded?'Каталог загружен':'Не удалось загрузить каталог'}"><i aria-hidden="true"></i>${active?'Подбор активен':loaded?'Подбор недоступен':'Каталог недоступен'}</span>`;
-    if(active&&state?.currentBuild?.catalogFallback)showCatalogBuildStatus();
+    if(active)showSelectionStatus(noAiMode||state?.currentBuild?.catalogFallback,state?.currentBuild?.wishesChecked);
   }catch{catalogState='unavailable';aiAvailable=false;$('#connection-status').innerHTML='<span class="ai-connection is-off"><b>AI</b> Нет подключения</span><span class="selection-status"><i aria-hidden="true"></i>Каталог недоступен</span>';}
   updateWelcomeStart();
 }

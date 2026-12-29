@@ -8,6 +8,8 @@ const budgetLabel=String.raw`бюджет(?:\s+(?:на\s+)?(?:пк|сборк[а
 const budgetPrefix=String.raw`(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*(?:${budgetCeiling})?|(?<ceiling>${budgetCeiling}))\s*`;
 const budgetUnits=String.raw`(?:(?<scale>${budgetScale})(?:\s*(?<scaledCurrency>${budgetCurrency}))?|(?<currency>${budgetCurrency}))`;
 const budgetRange=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=]?\s*)?(?:от\s+)?(?<low>${budgetNumber})(?:\s*(?<lowScale>${budgetScale}))?(?:\s*(?:${budgetCurrency}))?\s*(?:[-–—]|до)\s*(?<high>${budgetNumber})(?:\s*(?<highScale>${budgetScale}))?(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}])`,'giu');
+// Разговорная форма «тысяч до 700» сохраняет исходные границы для stripBuildBudgets.
+const leadingScale=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*)?(?<scale>тыс(?:яч)?\.?|тыщ|млн\.?)\s+(?:(?<ceiling>${budgetCeiling})\s+)?(?<amount>\d{1,4}(?:[.,]\d{1,2})?)(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}]|[.,]\d|\s*(?:тыс|тыщ|млн|кадр|fps|фпс|гц|гб|мб|тб|вт|gb|tb|[0-9]))`,'giu');
 const budgetPatterns=[
   new RegExp(String.raw`(?<![\p{L}\p{N}])${budgetPrefix}(?<amount>${budgetNumber})\s*${budgetUnits}?(?![\p{L}\p{N}])`,'giu'),
   new RegExp(String.raw`(?<![\p{L}\p{N}+\-])(?<amount>${budgetNumber})\s*${budgetUnits}(?![\p{L}\p{N}])`,'giu'),
@@ -42,6 +44,15 @@ function buildBudgetMentions(text){
     if(Number.isSafeInteger(lower)&&Number.isSafeInteger(upper)&&lower>0&&lower<=upper)
       mentions.push({start,end,value:upper});
   }
+  for(const match of text.matchAll(leadingScale)){
+    const {label,scale,amount}=match.groups;
+    const start=match.index,end=start+match[0].length;
+    const context=text.slice(0,start).split(/[,;.!?]|\s+и\s+/iu).at(-1);
+    if(ranges.some(r=>start<r.end&&end>r.start)||/\d\s*$/u.test(context))continue;
+    if(!label&&componentTypes(context).length){ranges.push({start,end});continue;}
+    const value=budgetValue(amount,scale);
+    if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value});
+  }
   for(const [index,pattern] of budgetPatterns.entries())for(const match of text.matchAll(pattern)){
     const {amount,scale,label,ceiling,currency,scaledCurrency}=match.groups;
     const start=match.index,end=start+match[0].trimEnd().length;
@@ -66,7 +77,7 @@ function stripBuildBudgets(text,confirmedBudget){
 const buildResolutionPatterns=[
   ['4K',String.raw`4\s*[kк]|2160p|uhd|3840\s*[хx×]\s*2160`],
   ['1440p',String.raw`2\s*[kк]|1440p|w?qhd|2560\s*[хx×]\s*1440`],
-  ['1080p',String.raw`1080p|full\s*hd|fhd|1920\s*[хx×]\s*1080`],
+  ['1080p',String.raw`1080p|full\s*hd|фулл?\s*(?:хд|hd)|fhd|1920\s*[хx×]\s*1080`],
 ].map(([resolution,pattern])=>[resolution,new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${pattern})(?![\p{L}\p{N}])`,'giu')]);
 
 function buildResolutionMentions(text){
@@ -75,6 +86,7 @@ function buildResolutionMentions(text){
   })));
 }
 
+const cpuIndifference=/(?<!\p{L})(?:(?:интел|амд|intel|amd|процессор)(?:\s+(?:или|либо)\s+(?:интел|амд|intel|amd))?\s*[,—–-]?\s*без разницы|без разницы[ ,]+(?:интел|амд|intel|amd|процессор))(?!\p{L})/giu;
 function parseBuildIntake(text, cities = []) {
   const message=String(text).toLocaleLowerCase('ru-RU').replace(/ё/g,'е');
   const result={};
@@ -94,14 +106,14 @@ function parseBuildIntake(text, cities = []) {
   if(resolutions.size===1)result.gamingResolution=[...resolutions][0];
   else if(!resolutions.size&&/разрешени\p{L}*\s*(?:пока\s*)?не\s*знаю/u.test(message))result.gamingResolution='unknown';
 
-  if(/на усмотрение специалиста|процессор\s+(?:любой|на ваш выбор)|(?:amd|intel)\s+без разницы|без разницы,?\s*(?:amd|intel)/u.test(message))
+  if(message.search(cpuIndifference)>=0||/на усмотрение специалиста|процессор\s+(?:любой|на ваш выбор)/u.test(message))
     result.cpu='На усмотрение специалиста';
   else{
     const amd=/\bryzen\b|(?:процессор\p{L}*|cpu)\s*[:–-]?\s*(?:на\s+|от\s+)?amd\b|(?:^|[,;]\s*)(?:amd)(?=\s*[,;.]|$)|(?:^|[^\p{L}])(?:хочу|предпочитаю|на)\s+amd\b(?!\s+(?:radeon|rx\b|видеокарт))/u.test(message);
     const intel=/\bintel\b(?!\s+(?:arc|видеокарт))|\bcore\s+(?:ultra|i[3579])\b/u.test(message);
     if(amd!==intel)result.cpu=amd?'AMD':'Intel';
   }
-  const games=/(?:roblox|роблокс|overwatch|apex legends|elden ring|киберпанк|cyberpunk|valorant|валорант|pubg|fortnite|фортнайт|gta|гта|dota|дота|cs\s*2|кс\s*2|minecraft|майнкрафт|warzone|civilization|цивилизаци|football manager|s\.t\.a\.l\.k\.e\.r|сталкер|stalker)/u.test(message);
+  const games=/(?:roblox|роблокс|overwatch|apex legends|elden ring|киберпанк|cyberpunk|forza|форз[ауы]|valorant|валорант|pubg|fortnite|фортнайт|gta|гта|dota|дота|cs\s*2|кс\s*2|minecraft|майнкрафт|warzone|civilization|цивилизаци|football manager|s\.t\.a\.l\.k\.e\.r|сталкер|stalker)/u.test(message);
   const office=/(?:^|[^\p{L}\p{N}])(?:word|excel|1[сc]|документы|бухгалтерия)(?![\p{L}\p{N}])/u.test(message);
   const creative=/(?:premiere|премьер|davinci|photoshop|фотошоп|blender|блендер|after effects|autocad|revit|sketchup|solidworks|компас-?3d|рендер|монтаж|обработк\S*\s+фото|обучени\S*\s+(?:ии|модел))/u.test(message);
   if(games||/для игр|играю в|гейминг|игров(?:ой|ая|ую)|играть/u.test(message))result.purpose='Для игр';
@@ -117,6 +129,8 @@ function parseBuildIntake(text, cities = []) {
 }
 
 function skipsTaskQuestions(text) {
+  // No CPU brand preference is not a refusal to discuss workloads.
+  text=text.replace(cpuIndifference,' ');
   if(/(?:игр(?:ы|а)?|программ(?:ы|а)?|задачи)\s+(?:мне\s+)?(?:не\s*важн\p{L}*|не\s+име\p{L}*\s+значени\p{L}*)/iu.test(text))return true;
   if(/(?:^|[^\p{L}])бе[х]?з\s+разницы(?!\p{L})|(?:^|[^\p{L}])(?:давайте|можно)\s+(?:сразу\s+)?(?:к\s+расч[её]ту|считать|посчитаем)|(?:^|[^\p{L}])(?:просто|сразу|уже)\s+(?:считай(?:те)?|посчитай(?:те)?|рассчитай(?:те)?)(?!\p{L})/iu.test(text))return true;
   return /не\s+(?:хочу|буду)\s+(?:отвечать|уточнять|перечислять|проходить\s+опрос|опрос)|(?:^|[^\p{L}])без\s+(?:этого|опроса|уточнений|вопрос(?:а|ов)|подробностей)(?!\p{L})|не\s+(?:спрашивайте|уточняйте)|просто\s+(?:подбери(?:те)?|посчитай(?:те)?|рассчитай(?:те)?)\s+(?:компьютер|сборку|под\s+бюджет|по\s+бюджету)/iu.test(text);

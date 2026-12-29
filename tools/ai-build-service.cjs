@@ -12,7 +12,7 @@ const {partKey,offerComparison}=require('./customer-offer-comparison.cjs');
 const {isUrgent, prioritizesLocalStock, scopeData, planUrgent, planEarliestBuild, withQuantityOffers, offerForQuantity, urgencyDetails}=require('./urgent-build.cjs');
 const {withCaseMenus,addAdvice,quoteWithCase,findQuotedComposition,caseAppearance}=require('./case-quote-options.cjs');
 const {findDeadlineBuild,validDeliveryDate}=require('./delivery-deadline.cjs');
-const {catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails}=require('./catalog-build-options.cjs');
+const {catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails,gamingShortlist}=require('./catalog-build-options.cjs');
 const {isIntercityDelivery}=require('./organization-logistics.cjs');
 const wishReview=require('./customer-wishes.cjs');
 const {isStandardGamingRequest,requiresFrameRate}=require('./game-context.cjs');
@@ -395,7 +395,12 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     }
     // A complete, server-validated candidate pool goes directly to one
     // independent comparison of all wishes. Never trust model-supplied parts.
-    if(profileSearch&&!quickResult&&!body.repairWishes&&!hybridStart?.minimum&&callBudget.remaining()>0){
+    // A plain gaming request may have no estimated software sizes. A valid
+    // hardware shortlist is enough for the same final independent wish audit.
+    const quickGaming=hybrid&&assessWishes&&includeCaseOptions&&callBudget?.remaining()>1&&
+      workload.gaming&&workload.requiresGpu&&!workload.mixed&&!initialRepair&&
+      !requiresFrameRate(request.tasks)&&!requiresFrameRate(request.customerWishes);
+    if((profileSearch||quickGaming)&&!quickResult&&!body.repairWishes&&!hybridStart?.minimum&&callBudget.remaining()>0){
       const seen=new Set(),verifiedOptions=[];
       const consider=option=>{
         if(!option?.parts?.length)return;
@@ -416,7 +421,8 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       if(verifiedOptions.length){
         const rows=searchData.getBuildCandidates(request.city,branch.code);
         const ranked=require('./requirement-profile.cjs').rankCandidates(verifiedOptions,rows,workload);
-        shortlistedOffers=ranked.slice(0,3);
+        shortlistedOffers=quickGaming?gamingShortlist(ranked,{rows,request,budget:budgetLimit,signal,
+          verify:parts=>catalog.validate({snapshotId:catalog.snapshotId,parts})}):ranked.slice(0,3);
         stages.profileCandidates=ranked.length;
         quickResult={code:'validated',ok:true,validation:shortlistedOffers[0],calls:0,proposals:ranked.length,
           trace:[{action:'profile_shortlist',count:ranked.length}],elapsedMs:performance.now()-buildStarted};

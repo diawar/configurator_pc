@@ -70,6 +70,28 @@ test('budget recognition keeps the confirmed amount separate from gaming resolut
  assert.equal(parseBuildIntake('SSD до 35 тысяч').budget,undefined);
 });
 
+test('conversational budget order and CPU indifference retain the detailed gaming request',()=>{
+ const text='Салем, я из Алматы. Посоветуйте системник тысяч до 700 в рассрочку. Вечером в кс2 с друзьями гоняю, ещё хочу пройти Киберпанк 2077 и в Форзу Хорайзон 5 поиграть. Моник фулл хд уже есть, на ультрах не обязательно. Только ссд хотя бы на терабайт, а то вечно места нет. Интел или амд без разницы.';
+ const intake=parseBuildIntake(text,cities);
+ assert.equal(intake.city,'Алматы');
+ assert.equal(intake.purpose,'Для игр');
+ assert.equal(intake.budget,700000);
+ assert.equal(intake.gamingResolution,'1080p');
+ assert.equal(intake.cpu,'На усмотрение специалиста');
+ assert.equal(skipsTaskQuestions(text),false);
+ assert.equal(nextBuildQuestion({...intake,partPreferences:{gamingResolution:intake.gamingResolution}}),'build');
+ const {intakeChoices,stripBuildBudgets}=require('../app/build-intake.js');
+ assert.equal(intakeChoices(text).budgetPayment,'installment');
+ assert.ok(!stripBuildBudgets(text,700000).includes('тысяч до 700'));
+ assert.ok(stripBuildBudgets(text,700000).includes('2077'));
+ const {analyzeGames}=require('../tools/game-context.cjs');
+ assert.deepEqual(analyzeGames(text).titles.sort(),['Counter-Strike 2','Cyberpunk 2077','Forza Horizon 5']);
+ for(const [s,amount] of [['тысяч 600',600000],['системник тыщ до 480',480000],
+  ['от 400 тысяч до 600 тысяч',600000],['бюджет тыс. до 750',750000],['до 700',700],
+  ['SSD тысяч до 60',undefined],['хочу до 144 FPS',undefined],['тысяч до 200 FPS',undefined],
+  ['до 700 000 ₸',700000],['700',700]])assert.equal(parseBuildIntake(s).budget,amount,s);
+});
+
 test('a complete first description skips all fixed questions',()=>{
   const profile=parse('Срочно нужен ПК в Павлодаре для Cyberpunk 2077 в 2К. Бюджет до 1 100 000 ₸, процессор AMD.');
   assert.equal(profile.city,'Павлодар');
