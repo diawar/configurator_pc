@@ -67,6 +67,10 @@ def openai_request(api_key: str, payload: dict | None = None, *, method: str = "
         logger.warning("OpenAI HTTP error status=%d elapsed_seconds=%.3f",
                        response.status_code, monotonic() - started)
         # Provider responses can echo request data; never pass the raw body or key into logs/UI.
+        # The planner distinguishes provider access failures from invalid input.
+        # Keep model verification on its existing settings-validation path.
+        if response.status_code == 403 and method == "POST" and url == "https://api.openai.com/v1/responses":
+            raise HTTPException(403, "OpenAI API unavailable")
         if response.status_code in (401, 403):
             raise HTTPException(422, "OpenAI отклонил ключ или у ключа нет доступа к модели")
         if response.status_code == 429:
