@@ -184,6 +184,35 @@ test('benchmark evidence identifies the exact GPU separately for both named game
  assert.deepEqual(gameAuditEvidence(parts,index,'Cyberpunk 2077 и S.T.A.L.K.E.R. 2'),[]);
 });
 
+test('mixed CS2 and 3ds Max requests get scoped evidence even if work is the primary purpose',async()=>{
+ const offer=build('box');
+ offer.parts.push({skuOver:'cpu',quantity:1},{skuOver:'ram',quantity:2},{skuOver:'gpu',quantity:1});
+ const graphics={gpu:'GeForce RTX 5060',memoryGB:8};
+ const args={...input([offer]),conversation:[{role:'user',text:'CS2, 3д макс и рендеринг на видеокарте'}]};
+ args.request={budget:150,purpose:'Для работы',tasks:'CS2, 3д макс и рендеринг на видеокарте'};
+ args.rows=[
+  {skuOver:'cpu',category:'Процессоры',product:{name:'AMD Ryzen 7 5700 OEM'}},
+  {skuOver:'ram',category:'Оперативная память',component:{facts:{memorySpecifications:{value:{capacityGB:32}}}}},
+  {skuOver:'gpu',category:'Видеокарты',component:{facts:{graphicsCardSpecifications:{value:graphics}}}}
+ ];
+ const result=await review({...args,provider:async({input})=>{
+  const [option]=JSON.parse(input[0].content).options;
+  const [cs2]=option.gameEvidence;
+  assert.deepEqual([cs2.title,cs2.resolution,cs2.testCpu,cs2.averageFps,cs2.onePercentLow],
+   ['Counter-Strike 2','1080p','Ryzen 7 9800X3D',339.5,160]);
+  const max=option.maxGpuEvidence;
+  assert.deepEqual([max.baselineSupported,max.referenceRenderer,max.ramGB,max.vramGB],
+   [true,'Arnold GPU',64,8]);
+  return verdict(0,['met_with_limitations']);
+ }});
+ assert.equal(result.state,'reviewed');
+ const {maxGpuHardwareEvidence}=require('../tools/3ds-max-hardware-evidence.cjs');
+ const index=new Map(args.rows.map(row=>[row.skuOver,row]));
+ assert.equal(maxGpuHardwareEvidence(offer,index,{...args.request,tasks:'CS2 и CPU-рендеринг в 3ds Max'}),null);
+ graphics.gpu='Radeon RX 7600';
+ assert.equal(maxGpuHardwareEvidence(offer,index,args.request),null);
+});
+
 test('the reserved call audits both hardware builds before any optional cases',async()=>{
  const offers=[{...build('fast'),offerRole:'earliest',caseOptions:[build('fast-case')]},
    {...build('gpu',140),offerRole:'performance',caseOptions:[build('gpu-case',145)]}];

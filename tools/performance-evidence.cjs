@@ -63,7 +63,10 @@ function gpuGameBenchmark(spec,tasks,resolution){
   if(!GPU_DATA.gameBenchmarks||!spec?.gpu||!Number.isFinite(spec.memoryGB)||!tasks)return null;
   const {singleTitle:title}=analyzeGames(tasks);
   if(!title)return null;
-  const selectedResolution=gameResolution(tasks,resolution);
+  return gameBenchmarkForTitle(spec,title,gameResolution(tasks,resolution));
+}
+
+function gameBenchmarkForTitle(spec,title,selectedResolution){
   const cohort=gameCohort(title,selectedResolution);
   const measured=cohort?.rows.get(gpuKey(spec));
   if(!(measured?.[0]>0))return null;
@@ -74,17 +77,25 @@ function gpuGameBenchmark(spec,tasks,resolution){
     scope:'Замер видеокарты на стенде источника. FPS конкретной сборки не измерен.'};
 }
 
-function gameAuditEvidence(parts,index,tasks){
-  const card=parts.find(part=>part.category==='Видеокарты');
+function gameAuditEvidence(parts,index,tasks,resolution){
+  const card=parts.find(part=>part.category==='Видеокарты'||index.get(part.skuOver)?.category==='Видеокарты');
   const spec=index.get(card?.skuOver)?.component?.facts?.graphicsCardSpecifications?.value;
   if(!spec?.gpu||!Number.isFinite(spec.memoryGB))return [];
   const identity=gpuKey(spec);
   const {titles}=analyzeGames(tasks);
-  return gameAuditBenchmarks.filter(game=>titles.includes(game.title)).flatMap(game=>{
+  const evidence=gameAuditBenchmarks.filter(game=>titles.includes(game.title)).flatMap(game=>{
     const observation=game.observations.find(([gpu,memoryGB])=>gpuKey({gpu,memoryGB})===identity);
     return observation?[{title:game.title,gpu:observation[0],memoryGB:observation[1],averageFps:observation[2],
       source:game.source,url:game.url,conditions:game.conditions}]:[];
   });
+  if(titles.includes(cs2.title)){
+    const benchmark=gameBenchmarkForTitle(spec,cs2.title,gameResolution(tasks,resolution));
+    if(benchmark){
+      const {title,source,url,preset,testCpu,resolution,averageFps,onePercentLow,scope}=benchmark;
+      evidence.push({title,gpu:identifyGpu(spec).model,memoryGB:spec.memoryGB,source,url,preset,testCpu,resolution,averageFps,onePercentLow,scope});
+    }
+  }
+  return evidence;
 }
 
 function buildGameBenchmark(parts,rows,request){
