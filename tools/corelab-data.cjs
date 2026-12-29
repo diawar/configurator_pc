@@ -5,6 +5,20 @@ const {validSku}=require('./catalog-sku.cjs');
 const {getOffers} = require('./pc-builder.cjs');
 const {organizationWarehouses,transferPriority} = require('./organization-logistics.cjs');
 const {boardEvidence}=require('./board-bios-evidence.cjs');
+const caseSpecs=require('./case-reference-specs.json');
+
+// A dealer can change a model without changing the parent product. Supplement
+// only a verified identity and exact layout, never infer LEDs from fan count.
+function applyCaseReference(item,enclosure){
+  const ref=caseSpecs[item.skuOver];
+  if(!ref||!['manufacturer','article','name'].every(key=>item[key]===ref[key]))return;
+  if(ref.maxGpuLengthMm>0&&enclosure.maxGpuLengthMm>ref.maxGpuLengthMm)
+    enclosure.maxGpuLengthMm=ref.maxGpuLengthMm;
+  if(ref.confirmedLayout&&ref.preinstalledFans&&enclosure.preinstalledFans===ref.confirmedLayout)
+    enclosure.preinstalledFans=ref.preinstalledFans;
+  if(!enclosure.sidePanel&&ref.sidePanel)enclosure.sidePanel=ref.sidePanel;
+  if(!enclosure.frontPanel&&ref.frontPanel)enclosure.frontPanel=ref.frontPanel;
+}
 
 function roundedLoanPrice(value) {
   const price = Number(value);
@@ -46,6 +60,7 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
     // Use the smaller envelope until the stocked revision is measured.
     // https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/23651/
     const enclosure=component.facts.caseSpecifications?.value;
+    if(enclosure)applyCaseReference(item,enclosure);
     if(enclosure&&/^deepcool$/i.test(item.manufacturer)&&/^DP-MATX-DPWAVE2$/i.test(item.article)&&enclosure.maxGpuLengthMm>320)
       enclosure.maxGpuLengthMm=320;
     products.push({item,component});

@@ -145,3 +145,23 @@ test('audit sends the delivery date, separates transfer time and leaves room to 
   assert.equal(report.state,'reviewed');
   assert.deepEqual(offers[0].preferenceNotes,[note]);
 });
+test('verified enclosure data applies only to the exact catalog item and does not override changed layouts',()=>{
+  const {createCorelabData}=require('../tools/corelab-data.cjs');
+  const skuOver='88956167',ref=require('../tools/case-reference-specs.json')[skuOver];
+  const operations={branches:[{code:'PAV',name:'PAV',city:'Павлодар',kind:'branch',active:true,source_label:'OVER PAV'}],routes:[]};
+  const {manufacturer,article,name,confirmedLayout}=ref;
+  const base={category:'Корпуса',skuOver,manufacturer,article,name,
+    offers:[{price:20000,dealersData:['OVER PAV (1)']}]};
+  const inspect=(attributes={},item={})=>createCorelabData([{...base,...item,
+    attributes:{case_preinstalled_fans:confirmedLayout,case_gpu_max_length_mm:310,...attributes}}],undefined,{operations})
+    .getBuildCandidates('Павлодар')[0].component.facts.caseSpecifications.value;
+  const stock=inspect();
+  assert.equal(enclosure(stock,name).installedFanLighting,'argb');
+  assert.equal(stock.sidePanel,'Стекло');
+  assert.equal(stock.maxGpuLengthMm,290);
+  assert.equal(inspect({case_gpu_max_length_mm:270}).maxGpuLengthMm,270);
+  assert.equal(inspect({case_preinstalled_fans:'Нет'}).preinstalledFans,'Нет');
+  assert.equal(inspect({case_side_panel:'Металл'}).sidePanel,'Металл');
+  for(const changed of [{article:article+' V2'},{name:name+' V2'},{skuOver:'999123'}])
+    assert.equal(inspect({},changed).preinstalledFans,confirmedLayout);
+});

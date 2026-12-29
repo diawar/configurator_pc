@@ -1,0 +1,14 @@
+{
+  "88956167": {
+    "manufacturer": "Wintek",
+    "article": "L204-W-M TG",
+    "name": "Корпус Wintek Magic L204-W-M TG White",
+    "source": "https://over-shop.kz/catalog/komplektuyushchie_pk/korpusa/82853/",
+    "observed": "2026-12-29",
+    "maxGpuLengthMm": 290,
+    "sidePanel": "Стекло",
+    "frontPanel": "Комбинированная",
+    "confirmedLayout": "3 х 120 мм на передней панели; 1 х 120 мм на задней панели",
+    "preinstalledFans": "3 х 120 мм ARGB на передней панели; 1 х 120 мм ARGB на задней панели"
+  }
+}
