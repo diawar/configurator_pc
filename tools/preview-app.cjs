@@ -86,7 +86,8 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
     }});
   }
   const ceiling=Math.min(body.budget,partPreferences.maxTotal??Infinity);
-  const cheapestGaming=body.purpose==='Для игр'&&partPreferences.minimumCost===true;
+  const policy=require('./requirement-profile.cjs').resolveRequirements(options);
+  const cheapestGaming=policy.gaming&&partPreferences.minimumCost===true;
   const earliestPlan=!cheapestGaming&&!urgentPlan&&branches.length?planEarliestBuild({data:localData,request:options,branches,search(scoped,plan){
     const result=buildPc({...options,localData:scoped,pickupBranch:plan.branch.code});
     return result.ok&&!result.build.overBudget&&result.build.readyDate<=plan.readyBy?
@@ -127,7 +128,7 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
     const branch=branches.find(b=>b.code===selected?.code);
     const searchData=scopeData(localData,urgentPlan||earliestPlan);
     const request={...body,tasks:body.tasks||'',partPreferences:options.partPreferences};
-    const comparePerformance=body.purpose==='Для игр'&&Boolean(earliestPlan)&&!body.changeRequest;
+    const comparePerformance=policy.gaming&&policy.requiresGpu&&Boolean(earliestPlan)&&!body.changeRequest;
     const performanceOffer=comparePerformance?strongerGamingBuild(build,{data:localData,branch,organizationId,request}):null;
     const variants=cheapestGaming?[]:performanceOffer?[performanceOffer]:catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
       officeCpuAlternatives:minimizeOfficeCaseCost,request,urgencyPlan:urgentPlan});
@@ -429,7 +430,7 @@ const server=http.createServer(async (req,res)=>{
   if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host)){res.writeHead(403);res.end('Forbidden');return;}
   if(requestedRoute==='/mini-app') {res.writeHead(308,{Location:'/mini-app/'});res.end();return;}
   function json(status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));}
-  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:4,p1LoanPricingVersion:2,telegramApprovalCoverVersion:3,minimumBudgetEstimateVersion:4,mixedWorkloadVersion:1});return;}
+  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:4,p1LoanPricingVersion:2,telegramApprovalCoverVersion:3,minimumBudgetEstimateVersion:4,mixedWorkloadVersion:1,requirementProfileVersion:1});return;}
   const rawOrganizationId=new URL(req.url||'/',`http://${host}`).searchParams.get('organization_id')||'1';
   const organizationId=Number(rawOrganizationId);
   if(!Number.isSafeInteger(organizationId)||organizationId<1){json(400,{error:'invalid_organization'});return;}
@@ -640,6 +641,11 @@ const server=http.createServer(async (req,res)=>{
         delete body.rankBy;
         delete body.constraints;
         delete body.repairWishes;
+        delete body.requirements;
+        const workload=chatService.workloadForBuild?.(body);
+        if(workload&&Object.keys(workload).length&&(!body.partPreferences||
+          typeof body.partPreferences==='object'&&!Array.isArray(body.partPreferences)))
+          body.partPreferences={skus:{},...body.partPreferences,...workload};
         if(!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&body.city){
           const turns=chatService.dialogueForBuild?.(body);
           if(turns?.length)body.conversation=turns;

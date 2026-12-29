@@ -107,7 +107,7 @@ function changedRows(main,parts,index,category){
 }
 
 function verifiedGamingDetails(main,parts,index,request){
-  if(request.purpose!=='Для игр')return [];
+  if(!require('./requirement-profile.cjs').resolveRequirements(request).gaming)return [];
   const [previousCpu,nextCpu]=changedRows(main,parts,index,cpu).map(row=>cpuEvidence(row?.product,spec(row),row?.component?.officialModel));
   const [previousGpu,nextGpu]=changedRows(main,parts,index,gpu).map(row=>gpuEvidence(spec(row),request.tasks,request.partPreferences?.gamingResolution));
   return [benchmarkDifference(previousCpu,nextCpu,'процессора'),benchmarkDifference(previousGpu,nextGpu,'видеокарты')].filter(Boolean);
@@ -181,7 +181,7 @@ function strongerGamingBuild(primary,context){
 
 function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,request,signal},cs2){
   const pinned=request.partPreferences?.skus;
-  if(!branch||request.purpose!=='Для игр'||primary.overBudget||pinned?.[cpu])return null;
+  if(!branch||!require('./requirement-profile.cjs').resolveRequirements(request).gaming||primary.overBudget||pinned?.[cpu])return null;
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
   const rows=data.getBuildCandidates(primary.city,branch.code);
   const index=new Map(rows.map(row=>[row.skuOver,row]));
@@ -258,7 +258,7 @@ function strongerProcessorBuild(primary,graphics,{data,branch,organizationId,req
 }
 
 function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signal}){
-  if(!branch||request.purpose!=='Для игр'||primary.overBudget||request.partPreferences?.skus?.[gpu])return null;
+  if(!branch||!require('./requirement-profile.cjs').resolveRequirements(request).gaming||primary.overBudget||request.partPreferences?.skus?.[gpu])return null;
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
   const currentGpu=primary.parts.find(part=>part.category===gpu);
   const currentPsu=primary.parts.find(part=>part.category===psu);

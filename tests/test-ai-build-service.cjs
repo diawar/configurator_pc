@@ -1305,11 +1305,11 @@ test('mixed office and games use the same storage and GPU policy throughout cata
  }
 });
 test('mixed workload conserves named GPU requirements and unknown game storage',()=>{
- const {mixedPolicy}=require('../tools/mixed-workload.cjs');
- const policy=(text,prefs)=>mixedPolicy('Для офиса',prefs,text);
+ const {resolveRequirements}=require('../tools/requirement-profile.cjs');
+ const policy=(text,prefs)=>resolveRequirements({purpose:'Для офиса',partPreferences:prefs,tasks:text});
  assert.ok(policy('Для 1С и игр, например Football Manager 2016.').integrated);
  assert.equal(policy('1С и FM2016',{workloadGpu:{mode:'required'}}).integrated,false);
- assert.equal(policy('1С и FM2016, Rust').storage,1000);
+ assert.equal(policy('1С и FM2016, Rust').minSsdGB,1000);
  assert.equal(policy('1С и FM2016, Rust').integrated,false);
  assert.equal(policy('1С и CS2').integrated,false);
  assert.equal(policy('1С без игр').gaming,false);

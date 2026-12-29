@@ -6,7 +6,7 @@ const {motherboardCaseFit,isDesktopRamFormFactor}=require('./pc-builder.cjs');
 const {platformCpuFit}=require('./platform-cpu-fit.cjs');
 const {caseFanOptions,fanCategory}=require('./case-fan-options.cjs');
 const {optionProfile}=require('./ai-allocation-comparison.cjs');
-const {requiresDiscreteGpu}=require('./workload-profile.cjs');
+const {resolveRequirements}=require('./requirement-profile.cjs');
 function minimumInvestigation(catalog,{maxChecks=3000,maxNodes=100000,limit=3,maxPrice=Infinity,allowPlatform}={}){
  const request=catalog.customerRequest(),cards=[];
  for(const {category} of catalog.summary().categories){
@@ -26,7 +26,7 @@ function minimumInvestigation(catalog,{maxChecks=3000,maxNodes=100000,limit=3,ma
   heap.push(n);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p].cost<=n.cost)break;heap[i]=heap[p];i=p;}heap[i]=n;
  };
  const pop=()=>{const first=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let c=i*2+1;if(c+1<heap.length&&heap[c+1].cost<heap[c].cost)c++;if(heap[c].cost>=last.cost)break;heap[i]=heap[c];i=c;}heap[i]=last;}return first;};
- const requiredGpu=requiresDiscreteGpu(request.purpose,request.partPreferences,request.tasks);
+ const {requiresGpu:requiredGpu}=resolveRequirements(request);
  // All enumerated builds omit optional case fans. These pair checks use the
  // same specifications and wiring rules as the final validator.
  const boardChoices=new Map();

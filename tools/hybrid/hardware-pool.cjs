@@ -1,22 +1,23 @@
 'use strict';
 const {motherboardCaseFit,caseSupportsRadiator}=require('../pc-builder.cjs');
 const {requiredCaseFans}=require('../case-airflow.cjs');
-const {profileFor,workloadRequirements,workloadGpuIssue}=require('../workload-profile.cjs');
+const {resolveRequirements}=require('../requirement-profile.cjs');
+const {workloadGpuIssue}=require('../workload-profile.cjs');
 const {gpuRankingValue}=require('../performance-evidence.cjs');
 
 // Inputs are catalogue cards in ascending unit-price order.
 function graphicsPool(cards,request,budget,otherPartsMinimum=0){
-  const work=request.purpose==='Для работы и творчества',prefs=request.partPreferences||{};
-  const requirements=workloadRequirements(profileFor(request.purpose,prefs,request.tasks));
+  const policy=resolveRequirements(request),work=policy.creative,prefs=request.partPreferences||{};
+  const requirements=policy.hw;
   const floor=requirements.recommendedVramGB?requirements.minVramGB:8;
   const models=new Map();
   for(const c of cards){
     const s=c.specifications;
     if(prefs.skus?.[c.category]&&prefs.skus[c.category]!==c.skuOver)continue;
     if(!s.gpu||!(s.memoryGB>0)||s.memoryGB<floor||c.price+otherPartsMinimum>budget)continue;
-    if(work&&workloadGpuIssue(s,requirements,prefs.workloadGpu?.minVramGB))continue;
+    if(workloadGpuIssue(s,requirements,prefs.workloadGpu?.minVramGB))continue;
     if(!work&&!(gpuRankingValue(c.performance?.gaming)>0))continue;
-    if(work&&prefs.workloadGpu?.technology==='cuda'&&!/\b(?:GeForce|Quadro|NVIDIA)\b/i.test(s.gpu))continue;
+    if(prefs.workloadGpu?.technology==='cuda'&&!/\b(?:GeForce|Quadro|NVIDIA)\b/i.test(s.gpu))continue;
     const key=[s.gpu,s.memoryGB].join('|');
     if(!models.has(key))models.set(key,c);
   }

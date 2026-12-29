@@ -4,7 +4,7 @@ const {caseFanOptions,fanCategory}=require('../case-fan-options.cjs');
 const {graphicsPool,boardPool,enclosureSearch,workloadGraphicsOption}=require('./hardware-pool.cjs');
 const {timingPool,timingStarts}=require('../ram-timing-options.cjs');
 const {isDesktopRamFormFactor,socketName}=require('../pc-builder.cjs');
-const {profileFor,workloadRequirements}=require('../workload-profile.cjs');
+const {resolveRequirements}=require('../requirement-profile.cjs');
 const {frequentWrites}=require('../storage-power-quality.cjs');
 const {gpuRankingValue,gpuResolutionReferenceFps,cpuUpgradeEvidence}=require('../performance-evidence.cjs');
 const {cpuModel}=require('../model-identity.cjs');
@@ -12,10 +12,10 @@ const {cpuStorageOptions}=require('./cpu-storage-options.cjs');
 const {choose,measuredGamingPlatform}=require('./platform-choice.cjs');
 const tool=n=>require('../'+n+'.cjs');
 function prepare({cat,localData,scope}){
-const {city,organizationId,pickupBranch,request}=scope,office=request.purpose==='Для офиса',work=request.purpose==='Для работы и творчества',budget=Math.min(request.budget,request.partPreferences?.maxTotal||Infinity);
-const gaming=request.purpose==='Для игр';
-const workload=profileFor(request.purpose,request.partPreferences||{},request.tasks);
-const {recommendedVramGB}=workloadRequirements(workload);
+const {city,organizationId,pickupBranch,request}=scope,budget=Math.min(request.budget,request.partPreferences?.maxTotal||Infinity);
+const policy=resolveRequirements(request);
+const office=policy.useOfficePool,work=policy.creative,gaming=policy.gaming&&!policy.integrated;
+const {workload,hw:{recommendedVramGB}}=policy;
 const primaryTasks=workload.tasks.filter(task=>task.priority==='primary');
 const premiere=primaryTasks.length===1&&primaryTasks[0].application==='premiere'&&primaryTasks[0].operation==='interactive';
 const prioritizeMeasuredGpu=premiere&&(primaryTasks[0].complexity==='heavy'||
@@ -41,7 +41,7 @@ const cp=uniq(group('Процессоры',(s,c)=>(!pins[c.category]||pins[c.cat
 const cases=group('Корпуса',(s,c)=>!pins[c.category]||pins[c.category]===c.skuOver);
 const casesFor=enclosureSearch(cases,request.purpose,request);
 const caseWidthLimits=[...new Set(cases.map(c=>c.specifications.maxMicroAtxBoardWidthMm).filter(width=>width>0))];
-const ss=uniq(group('Твердотельные',(s,c)=>s.capacityGB>=(request.requirements?.minSsdGB||1000)&&c.price<budget*.33),c=>Math.round(c.specifications.capacityGB/1000)+'-'+(/nvme/i.test(c.specifications.interface))).slice(0,9);
+const ss=uniq(group('Твердотельные',(s,c)=>s.capacityGB>=(policy.minSsdGB||request.requirements?.minSsdGB||1000)&&c.price<budget*.33),c=>Math.round(c.specifications.capacityGB/1000)+'-'+(/nvme/i.test(c.specifications.interface))).slice(0,9);
 const {allowedCpuChipsets}=tool('cpu-chipset-policy');
 const cooling=tool('cooler-load-evidence');
 const {coolerThermalFit,coolingReserve}=tool('cooler-thermal-fit');
@@ -103,7 +103,7 @@ const timingPack=(list,min=null)=>{
 if(office){
  const {officeWithinBudget}=require('./budget-routing.cjs');
  const base=officeWithinBudget(ctx)||minimum();
- const more=base.total<budget?[{cores:4,mem:16,ssd:500},{cores:6,mem:32,ssd:1000}]
+ const more=base.total<budget?[{cores:policy.cpuHeavy?6:4,mem:policy.targetMemoryGB,ssd:policy.targetSsdGB},{cores:6,mem:32,ssd:1000}]
    .map(target=>officeWithinBudget(ctx,target)).filter(Boolean):[];
  const alternatives=base.total<=budget?require('./target-offer.cjs').expandOffice({seeds:[base,...more],cards,cat,budget}):[];
  const primary=require('./target-offer.cjs').primary(alternatives,budget,true)||base;

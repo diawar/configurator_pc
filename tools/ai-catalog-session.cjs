@@ -6,7 +6,8 @@ const {ramPlatformFit}=require('./ram-platform-fit.cjs');
 const {supportSummary}=require('./cooler-thermal-fit.cjs');
 const {createExactBuildValidator}=require('./exact-build-validator.cjs');
 const {CATEGORY_FACT}=require('./pc-builder.cjs');
-const {profileFor,assessWorkload,requiresDiscreteGpu,workloadRequirements,workloadGpuIssue}=require('./workload-profile.cjs');
+const {resolveRequirements}=require('./requirement-profile.cjs');
+const {assessWorkload,workloadGpuIssue}=require('./workload-profile.cjs');
 const {cpuModel}=require('./model-identity.cjs');
 const {cpuEvidence,gpuEvidence,gameResolution}=require('./performance-evidence.cjs');
 const cohorts=require('./performance-models.json').workloadObservations;
@@ -35,8 +36,8 @@ function createAiCatalogSession({localData,organizationId,city,pickupBranch,requ
   const validator=createExactBuildValidator({localData:snapshotData,organizationId,city,pickupBranch,request,minimumEstimate});
   const preferences=validatePartPreferences(request.partPreferences);
   const gamingResolution=gameResolution(request.tasks,preferences.gamingResolution);
-  const profile=profileFor(request.purpose,preferences,request.tasks);
-  const workload=workloadRequirements(profile);
+  const policy=resolveRequirements({...request,partPreferences:preferences});
+  const {workload:profile,hw:workload}=policy;
   const color=require('./build-color.cjs'),requiredColors=color.colorCategories(request.partPreferences,request.tasks);
   const editingFloor=editingSsdFloor(request);
   const eligible=rows.filter(r=>(!editingFloor||r.category!==ssdCategory||r.component?.facts?.solidStateDriveSpecifications?.value?.capacityGB>=editingFloor)&&
@@ -187,7 +188,7 @@ function createAiCatalogSession({localData,organizationId,city,pickupBranch,requ
   function overview(){
     const ceiling=minimumEstimate?Infinity:Math.min(request.budget,request.partPreferences?.maxTotal||Infinity);
     const required=['Процессоры','Материнские платы','Оперативная память','Твердотельные диски (SSD)','Блоки питания','Корпуса'];
-    if(requiresDiscreteGpu(request.purpose,preferences,request.tasks))required.push('Видеокарты');
+    if(policy.requiresGpu)required.push('Видеокарты');
     // Only an arithmetic lower bound excludes offers; no platform, quality rank
     // or budget allocation is selected by the server. Cooling is left at zero
     // in this bound because it can be supplied by an included CPU cooler.

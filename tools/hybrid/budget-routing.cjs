@@ -1,13 +1,15 @@
 'use strict';
-const officeReq=q=>q.purpose==='Для офиса';
+const {resolveRequirements}=require('../requirement-profile.cjs');
+const officeReq=q=>resolveRequirements(q).useOfficePool;
 function search({tool,v,db,request,organizationId},target,{maxPrice=Infinity,integratedOnly=false}={}){
- const office=officeReq(request),mem=target.mem||(office?8:16);
- const ssd=Math.max(target.ssd||request.requirements?.minSsdGB||(office?120:1000),request.requirements?.minSsdGB||0);
+ const policy=resolveRequirements(request),office=policy.useOfficePool;
+ const mem=Math.max(target.mem||0,policy.minMemoryGB,request.requirements?.minMemoryGB||0);
+ const ssd=Math.max(target.ssd||request.requirements?.minSsdGB||(office?120:1000),request.requirements?.minSsdGB||0,policy.minSsdGB);
  const withinBudget=Number.isFinite(maxPrice);
  const req={...request,requirements:{...request.requirements,minMemoryGB:Math.max(mem,request.partPreferences?.minMemoryGB||0),minSsdGB:ssd},partPreferences:{...request.partPreferences,skus:request.partPreferences?.skus||{},minMemoryGB:Math.max(mem,request.partPreferences?.minMemoryGB||0)}};
  const pc=tool('pc-builder'),facts=r=>r.component?.facts?.[pc.CATEGORY_FACT[r.category]]?.value||{};
  const resolution=req.partPreferences?.gamingResolution;
- const floor=request.purpose==='Для игр'&&pc.resolutionRequirements(resolution);
+ const floor=policy.gaming&&!policy.integrated&&pc.resolutionRequirements(resolution);
  const {cpuEvidence,cpuUtilityFromEvidence,gpuEvidence,gpuRankingValue,gpuResolutionReferenceFps}=tool('performance-evidence');
  const data=v.rows.filter(r=>{const s=facts(r);if(office&&target.family&&r.category==='Процессоры'&&(/Athlon/i.test(r.product.name)!==(target.family==='early')))return false;if(target.family==='early'&&r.category==='Материнские платы'&&/A520|B550/i.test(s.chipset))return false;switch(r.category){
  case 'Материнские платы':return !!pc.chipsetSocket(s.chipset);
@@ -64,8 +66,7 @@ function minimum(ctx,target={}){
 function officeWithinBudget(ctx,target={}){
  const {tool,request}=ctx,prefs=request.partPreferences||{};
  const maxPrice=Math.min(request.budget,prefs.maxTotal??Infinity);
- const {requiresDiscreteGpu}=tool('workload-profile');
- const tryIntegrated=!prefs.skus?.['Видеокарты']&&!requiresDiscreteGpu(request.purpose,prefs,request.tasks);
+ const tryIntegrated=!resolveRequirements(request).requiresGpu;
  const integrated=tryIntegrated?search(ctx,target,{maxPrice,integratedOnly:true}):null;
  return integrated||search(ctx,target,{maxPrice});
 }

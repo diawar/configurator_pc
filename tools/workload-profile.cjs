@@ -2,14 +2,42 @@
 const {normalizeModel}=require('./model-identity.cjs');
 const APPLICATIONS=['gaming','office','photoshop','lightroom','blender','twinmotion','premiere','other'];
 const OPERATIONS=['interactive','cpu_render','gpu_render'];
+const needsFields={
+  name:{type:'string',minLength:1,maxLength:64},
+  application:{type:'string',enum:APPLICATIONS},
+  cpu:{type:'string',enum:['basic','balanced','heavy','unknown']},
+  graphics:{type:'string',enum:['integrated','dedicated','unknown']},
+  memoryGB:{type:'integer',enum:[0,8,16,32,64,128]},
+  spaceGB:{type:'integer',minimum:0,maximum:4000}
+};
+const needsSchema={type:'array',maxItems:12,items:{type:'object',additionalProperties:false,
+  properties:needsFields,required:Object.keys(needsFields)}};
+function validateNeeds(values){
+  if(!Array.isArray(values)||values.length>12)throw Error('invalid_workload_profile');
+  const distinct=new Map();
+  for(const item of values){
+    if(typeof item?.name!=='string'||!item.name.trim()||item.name.length>64||/[\x00-\x1f]/.test(item.name)||
+      !Number.isInteger(item.spaceGB)||item.spaceGB<0||item.spaceGB>4000||
+      Object.entries(needsFields).some(([field,rule])=>rule.enum&&!rule.enum.includes(item[field])))
+      throw Error('invalid_workload_profile');
+    const name=item.name.trim();
+    const key=item.application+':'+name.toLowerCase();
+    const prev=distinct.get(key);
+    const maxLevel=(field,values)=>values[Math.max(values.indexOf(prev?.[field]),values.indexOf(item[field]))];
+    distinct.set(key,{name,application:item.application,cpu:maxLevel('cpu',['unknown','basic','balanced','heavy']),
+      graphics:maxLevel('graphics',['integrated','unknown','dedicated']),
+      memoryGB:Math.max(prev?.memoryGB||0,item.memoryGB),spaceGB:Math.max(prev?.spaceGB||0,item.spaceGB)});
+  }
+  return [...distinct.values()];
+}
 const workloadSchema={type:['object','null'],additionalProperties:false,properties:{
-  version:{type:'integer',enum:[1]},
+  version:{type:'integer',enum:[1]},needs:needsSchema,
   tasks:{type:'array',minItems:1,maxItems:8,items:{type:'object',additionalProperties:false,properties:{
     application:{type:'string',enum:APPLICATIONS},operation:{type:'string',enum:OPERATIONS},
     priority:{type:'string',enum:['primary','secondary']},
     complexity:{type:'string',enum:['unknown','basic','heavy']}
   },required:['application','operation','priority','complexity']}}
-},required:['version','tasks']};
+},required:['version','tasks','needs']};
 function validateWorkload(value){
   if(value==null)return null;
   if(value.version!==1||!Array.isArray(value.tasks)||!value.tasks.length||value.tasks.length>8)
@@ -29,7 +57,8 @@ function validateWorkload(value){
     return {application:task.application,operation:task.operation,priority:task.priority,complexity:task.complexity};
   }).filter(Boolean);
   if(!tasks.some(task=>task.priority==='primary'))throw Error('invalid_workload_profile');
-  return {version:1,tasks};
+  const needs=validateNeeds(value.needs??[]);
+  return {version:1,tasks,...(needs.length?{needs}:{})};
 }
 function profileFor(purpose,preferences,tasks=''){
   const stored=validateWorkload(preferences.workloadProfile);
@@ -95,11 +124,6 @@ function workloadGpuIssue(gpu,requirements,requestedMinVram=0){
   return null;
 }
 function requiresDiscreteGpu(purpose,preferences={},tasks=''){
- preferences=preferences||{};
- const profile=profileFor(purpose,preferences,tasks);
- const policy=require('./mixed-workload.cjs').mixedPolicy(purpose,preferences,tasks);
- return preferences.includeGpu===true||!!preferences.skus?.['Видеокарты']||
-  workloadRequirements(profile).requiresGpu||profile.tasks.some(t=>t.operation==='gpu_render')||
-  (!policy.integrated&&(policy.gaming||preferences.workloadGpu?.mode==='required'));
+ return require('./requirement-profile.cjs').resolveRequirements({purpose,partPreferences:preferences,tasks}).requiresGpu;
 }
 module.exports={workloadSchema,validateWorkload,profileFor,assessWorkload,workloadRequirements,workloadGpuIssue,workloadGaps,requiresDiscreteGpu};

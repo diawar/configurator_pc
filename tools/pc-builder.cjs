@@ -10,7 +10,8 @@ const {platformCpuFit}=require('./platform-cpu-fit.cjs');
 const {ramPlatformFit}=require('./ram-platform-fit.cjs');
 const {timings,referencePrices,balanceBonus,caseCapability,memoryProfileSupport}=require('./component-budget.cjs');
 const {buildAdvantages}=require('./build-advantages.cjs');
-const {profileFor,assessWorkload,workloadRequirements,workloadGpuIssue,workloadGaps}=require('./workload-profile.cjs');
+const {resolveRequirements}=require('./requirement-profile.cjs');
+const {assessWorkload,workloadGpuIssue,workloadGaps}=require('./workload-profile.cjs');
 const workloadCohorts=require('./performance-models.json').workloadObservations||[];
 const {gpuAssessment,gpuEvidence,gpuReferenceEvidence,gpuRankingValue,gpuResolutionReferenceFps,gpuUtilityFromEvidence,cpuEvidence,cpuUtilityFromEvidence,requests1440p,buildGameBenchmark}=require('./performance-evidence.cjs');
 const {cpuModel}=require('./model-identity.cjs');
@@ -410,9 +411,9 @@ function buildPc(options) {
   let preferences;
   try { preferences=validatePartPreferences(options.partPreferences); }
   catch { return {ok:false,code:'invalid_build_request'}; }
-  const policy=require('./mixed-workload.cjs').mixedPolicy(options.purpose,preferences,options.tasks);
-  if(policy.mixed&&policy.gaming)return buildPcWithStorage(options,policy.storage);
-  if(preferences.workloadGpu?.mode==='preferred'&&options.purpose!=='Для игр'&&
+  const policy=resolveRequirements({...options,partPreferences:preferences});
+  options={...options,policy};
+  if(preferences.workloadGpu?.mode==='preferred'&&!policy.requiresGpu&&
      !preferences.includeGpu&&!preferences.skus['Видеокарты']){
     const withGpu=buildPc({...options,partPreferences:{...preferences,
       workloadGpu:{...preferences.workloadGpu,mode:'required'}}});
@@ -422,26 +423,31 @@ function buildPc(options) {
     if(withoutGpu.ok)withoutGpu.build.warnings.push('Желательная дискретная видеокарта не вошла в бюджет; выбран вариант со встроенной графикой.');
     return withoutGpu;
   }
-  // Prefer an office SSD in the 480/500/512 GB class. Only relax capacity
-  // when no complete build with that capacity fits the customer's budget.
-  const office = options.purpose === 'Для офиса';
-  const recommended = buildPcWithStorage(options, office ? 480 : 1000);
+  // Search the recommended capacity first. Economical estimates use the
+  // admission floor, never an arbitrary higher recommendation.
+  const floor=policy.minSsdGB||(policy.officeOnly?1:480);
+  const target=preferences.minimumCost&&!policy.officeOnly?floor:Math.max(floor,policy.targetSsdGB);
+  const recommended=buildPcWithStorage(options,target);
   if (options.editorialStorageFallback && options.purpose==='Для игр' &&
       (!recommended.ok || recommended.build.total>options.budget)) {
     const smaller=buildPcWithStorage(options,480);
     if(smaller.ok && smaller.build.total<=options.budget)return smaller;
   }
-  if (!office || (recommended.ok && !recommended.build.overBudget)) return recommended;
-  return buildPcWithStorage(options, 1);
+  if(target===floor||recommended.ok&&!recommended.build.overBudget)return recommended;
+  const smaller=buildPcWithStorage(options,floor);
+  return smaller.ok?smaller:recommended;
 }
 
-function gamingBudgetError({city,purpose,budget,pickupBranch,cpu,proposalParts,changeRequest,deliveryDeadline,tasks,partPreferences},localData) {
-  const policy=require('./mixed-workload.cjs').mixedPolicy(purpose,partPreferences,tasks);
-  if(policy.integrated)return null;
-  if(purpose!=='Для игр'||!amount(budget)||typeof city!=='string'||!city.trim()||
+function gamingBudgetError(request,localData) {
+  const {city,budget,pickupBranch,cpu,proposalParts,changeRequest,deliveryDeadline}=request;
+  if(!amount(budget)||typeof city!=='string'||!city.trim()||
     !['AMD','Intel','На усмотрение специалиста'].includes(cpu)||proposalParts||changeRequest||deliveryDeadline)
     return null;
 
+  let policy;
+  try{policy=resolveRequirements({...request,partPreferences:validatePartPreferences(request.partPreferences)});}
+  catch{return null;}
+  if(!policy.gaming||!policy.requiresGpu)return null;
   // The cheapest individual parts are a price floor even if they cannot be combined.
   const required=['Процессоры','Материнские платы','Оперативная память','Видеокарты',
     'Твердотельные диски (SSD)','Блоки питания','Корпуса',AIR];
@@ -452,9 +458,9 @@ function gamingBudgetError({city,purpose,budget,pickupBranch,cpu,proposalParts,c
       const key=category===AIO?AIR:category;
       if(!required.includes(key)||!Number.isFinite(offer?.price)||offer.price<=0)continue;
       const capacity=fact(component,CATEGORY_FACT[category])?.capacityGB;
-      if(category===ssdCategory&&!(capacity>=policy.storage))continue;
+      if(category===ssdCategory&&!(capacity>=policy.minSsdGB))continue;
       if(category==='Оперативная память'&&!(capacity>0))continue;
-      const cost=category==='Оперативная память'?offer.price*Math.ceil(16/capacity):offer.price;
+      const cost=category==='Оперативная память'?offer.price*Math.ceil(policy.minMemoryGB/capacity):offer.price;
       if(cost<(cheapest.get(key)??Infinity))cheapest.set(key,cost);
     }
   }
@@ -495,7 +501,7 @@ function buildPcWithStorage(options, minimumSsdGB) {
   return best;
 }
 
-function buildForBranch({searchStats,localData, city, destinationBranch, budget, cpu, purpose, minimumSsdGB, requestedModels=[], tasks = '', graphicsPreference = null, partPreferences = null, minimizeOfficeCaseCost=false, coolingReserve:requireCoolingReserve=false, buildEngine=null, onProgress = null}) {
+function buildForBranch({policy,searchStats,localData, city, destinationBranch, budget, cpu, purpose, minimumSsdGB, requestedModels=[], tasks = '', graphicsPreference = null, partPreferences = null, minimizeOfficeCaseCost=false, coolingReserve:requireCoolingReserve=false, buildEngine=null, onProgress = null}) {
   let preferred;
   try{preferred=validatePartPreferences(partPreferences);}catch{return {ok:false,code:'invalid_build_request'};}
   const color=require('./build-color.cjs');
@@ -531,14 +537,12 @@ function buildForBranch({searchStats,localData, city, destinationBranch, budget,
   const currentRules = localData.getRules?.();
   const requiredCategories = new Set((currentRules || []).filter(row=>row.required).map(row=>row.category));
   const rulesVersion = localData.getRulesVersion?.() || null;
-  const workloadProfile=profileFor(purpose,preferred,tasks);
-  const requirements=workloadRequirements(workloadProfile);
-  const policy=require('./mixed-workload.cjs').mixedPolicy(purpose,preferred,tasks);
+  const {workload:workloadProfile,hw:requirements}=policy;
   const gaming=policy.gaming&&!policy.integrated;
   const minimizeCaseCost=preferred.minimumCost===true||minimizeOfficeCaseCost&&purpose==='Для офиса'&&!gaming;
   const workloadCpu=new Map(),workloadGpu=new Map();
   const workloadScore=assessment=>assessment?.score==null?0:assessment.score*0.24;
-  const gpuRequired=require('./workload-profile.cjs').requiresDiscreteGpu(purpose,preferred,tasks);
+  const gpuRequired=policy.requiresGpu;
   const cpuRows = inventory.filter(row => row.category === 'Процессоры' &&
     (cpu === 'На усмотрение специалиста' || row.product.manufacturer === cpu) &&
     (!preferred.platformPreference ||
@@ -612,15 +616,15 @@ function buildForBranch({searchStats,localData, city, destinationBranch, budget,
   }
   if(hddRequired&&!hddOptions.length)
     needs('Не найдён подтверждённый 3.5-дюймовый HDD для обязательной категории');
-  const memoryMinimumGB = Math.max(purpose === 'Для офиса'&&!policy.gaming ? 8 : 16,preferred.minMemoryGB||0,requirements.minMemoryGB);
-  const memoryTargetGB = Math.max(purpose === 'Для офиса' ? 16 : gaming ? 64 : 32,memoryMinimumGB);
+  const memoryMinimumGB=policy.minMemoryGB;
+  const memoryTargetGB=Math.max(policy.targetMemoryGB,policy.useOfficePool?16:gaming?64:32);
   const gamingMemoryAllowed=(capacity,modules)=>!gaming||modules>=2||(modules===1&&(capacity===16||!!preferred.memoryLayout));
   const {memoryFits}=require('./customer-constraints.cjs');
-  const storageTierFor = capacity => purpose === 'Для офиса'
+  const storageTierFor = capacity => policy.officeOnly||policy.integrated
     ? Math.min(1, capacity / 480) : Math.min(4, Math.floor(capacity / 1000));
   const storageUtilityFor = capacity => {
     const tier = storageTierFor(capacity);
-    return purpose === 'Для офиса' ? tier * 2 : tier >= 4 ? 9 : tier >= 2 ? 6 : tier >= 1 ? 2 : 1;
+    return policy.officeOnly||policy.integrated ? tier * 2 : tier >= 4 ? 9 : tier >= 2 ? 6 : tier >= 1 ? 2 : 1;
   };
   const gameContext=gaming?analyzeGames(tasks):null;
   const resolution=preferred.gamingResolution;

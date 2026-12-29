@@ -1,15 +1,14 @@
 'use strict';
 const {casePriority}=require('./candidate-priorities.cjs');
 const {caseFanOptions,fanCategory}=require('./case-fan-options.cjs');
-const {profileFor}=require('./workload-profile.cjs');
+const {resolveRequirements}=require('./requirement-profile.cjs');
 const {socketName,chipsetSocket}=require('./pc-builder.cjs');
 const {allowedCpuChipsets}=require('./cpu-chipset-policy.cjs');
 const BOARD='Материнские платы',CASE='Корпуса';
 
 function officePolicy(request){
   const prefs=request.partPreferences||{},pins=prefs.skus||{};
-  if(request.purpose!=='Для офиса'||request.manualEdit||
-    profileFor(request.purpose,prefs,request.tasks).tasks.some(t=>t.application==='gaming'))return null;
+  if(request.manualEdit||!resolveRequirements(request).officeOnly)return null;
   // Protect each requested category independently, including older free-text sessions.
   const text=[request.tasks,request.customerWishes].join(' ').toLowerCase();
   const changeBoard=!pins[BOARD]&&!/(?:материнск|матплат|материнк|мать(?!\p{L})|motherboard|чипсет|\b[abhxz][1-9]\d{2}|wi[ -]?fi|вай[ -]?фай|bluetooth|блютуз|usb|слот|разъ[её]м|(?:^|\s)порт(?!атив)|hdmi|displayport|type[ -]?c|raid|thunderbolt|ethernet|сетев[а-я]+ карт)/u.test(text);
