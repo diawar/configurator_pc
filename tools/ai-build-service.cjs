@@ -9,7 +9,7 @@ const {validatePartPreferences,resolvePartChange,partChangeErrorPayload}=require
 const {buildAdvantages,memoryTradeoff}=require('./build-advantages.cjs');
 const {buildGameBenchmark}=require('./performance-evidence.cjs');
 const {partKey,offerComparison}=require('./customer-offer-comparison.cjs');
-const {isUrgent, prioritizesLocalStock, scopeData, planUrgent, planEarliestBuild, withQuantityOffers, offerForQuantity, urgencyDetails}=require('./urgent-build.cjs');
+const {isUrgent, prioritizesLocalStock, canWaitForFit, scopeData, planUrgent, planEarliestBuild, withQuantityOffers, offerForQuantity, urgencyDetails}=require('./urgent-build.cjs');
 const {withCaseMenus,addAdvice,quoteWithCase,findQuotedComposition,caseAppearance}=require('./case-quote-options.cjs');
 const {findDeadlineBuild,validDeliveryDate}=require('./delivery-deadline.cjs');
 const {catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails,gamingShortlist}=require('./catalog-build-options.cjs');
@@ -355,7 +355,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const started=performance.now();
       // This transient cache belongs to one running job. Even on a hit the
       // worker loads current stock and the planner validates its chosen parts.
-      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v13',catalog.snapshotId,branches,
+      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v14',catalog.snapshotId,branches,
         require('./performance-evidence.cjs').getBenchmarkData(),require('./game-context.cjs').getPopularGames(),
         new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Almaty'})])).digest('hex');
       stages.reusedStart=preparedStart?.key===key;
@@ -652,11 +652,12 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   if(shortlistedOffers){
     // Reprice every shortlisted option before sending it to the independent wish audit.
     if(verified.warnings.length)return {status:422,payload:{error:'needs_review'}};
+    const latest=deliveryPlan?.readyBy||(canWaitForFit(request)?null:verified.schedule.readyDate);
     for(const prior of shortlistedOffers.slice(1)){
       const candidate=prior.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
       const updated=check(branch.code,candidate);
       if(!updated.ok||updated.warnings.length||updated.total>budgetLimit||
-        updated.schedule.readyDate>(deliveryPlan?.readyBy||verified.schedule.readyDate))continue;
+        latest&&updated.schedule.readyDate>latest)continue;
       let context;
       const quote=await calculateAiBuildResponse({...body,proposalParts:candidate,pickupBranch:branch.code,
         partPreferences:request.partPreferences},{organizationId,initialData:searchData,loadData:async()=>searchData,

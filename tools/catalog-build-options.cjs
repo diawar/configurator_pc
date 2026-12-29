@@ -232,7 +232,10 @@ function gamingShortlist(options,{rows,request,budget,verify,signal,includeChoic
   // Memory normalization can turn different candidates into the same CPU,
   // graphics and memory configuration. Price extra storage as an upgrade.
   const diskTarget=require('./requirement-profile.cjs').resolveRequirements(request).targetSsdGB;
-  ranked.sort((a,b)=>a.option.schedule.readyDate.localeCompare(b.option.schedule.readyDate)||
+  const flexible=require('./urgent-build.cjs').canWaitForFit(request);
+  const {desiredGpu,gpuBrand}=require('./assembly-balance.cjs'),brand=desiredGpu(request);
+  ranked.sort((a,b)=>(flexible?0:a.option.schedule.readyDate.localeCompare(b.option.schedule.readyDate))||
+    (brand?Number(gpuBrand(b.card.gpu)===brand)-Number(gpuBrand(a.card.gpu)===brand):0)||
     Number(b.cores>=6)-Number(a.cores>=6)||Number(b.paired)-Number(a.paired)||
     (a.rating&&b.rating?b.rating-a.rating:0)||
     (a.proc===b.proc&&a.capacity===b.capacity&&a.card.gpu===b.card.gpu&&a.disk>=diskTarget&&b.disk>=diskTarget&&
@@ -247,7 +250,7 @@ function gamingShortlist(options,{rows,request,budget,verify,signal,includeChoic
     const keys=new Set(lead.map(o=>composition(o.parts)));
     for(const o of ranked){
       if(lead.length>=5)break;
-      if(o.option.schedule.readyDate>base.option.schedule.readyDate||
+      if(!flexible&&o.option.schedule.readyDate>base.option.schedule.readyDate||
          base.cores>=6&&o.cores<6||!preservesGamingMemory(base.option,o.option,index))continue;
       if(o.rating&&base.rating&&o.rating<base.rating&&o.option.total>=base.option.total)continue;
       const signature=composition(o.option.parts);

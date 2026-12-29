@@ -28,7 +28,30 @@ const processor=row=>row?.component?.facts?.processorSpecifications?.value;
 const graphics=row=>row?.component?.facts?.graphicsCardSpecifications?.value;
 const cpuIdentity=row=>cpuModel(row?.component?.officialModel,row?.product?.manufacturer)||
   cpuModel(row?.product?.name,row?.product?.manufacturer);
-const isNvidia=spec=>/\b(?:geforce|nvidia|quadro|rtx|gtx)\b/i.test(spec?.gpu||'');
+// Only rank a single, affirmative GPU preference. A CPU manufacturer,
+// a comparison, or a negation must not lock the catalogue to one vendor.
+function gpuBrand(text){
+  const nvidia=/\b(?:geforce|nvidia|quadro|rtx|gtx)\b|нвидиа/iu.test(text);
+  const amd=/\b(?:radeon|rx\s*\d{3,4})\b|радеон|(?:видеокарт\p{L}*|\bgpu\b)(?:\s+(?:желательно|от|лучше)){0,2}\s+amd\b/iu.test(text);
+  const intel=/\b(?:intel\s+arc|arc\s+[ab]\d{3})\b/iu.test(text);
+  if(Number(nvidia)+Number(amd)+Number(intel)!==1)return null;
+  return nvidia?'nvidia':amd?'amd':'intel';
+}
+function desiredGpu(request){
+  const text=(request.customerWishes||request.tasks||'').split('\nОбязательные условия, нарушенные')[0];
+  const brands=new Set();
+  for(const clause of text.split(/[,;.!?\n]+/u)){
+    const vendor=gpuBrand(clause);
+    if(!vendor)continue;
+    if(/(?:^|\s)(?:не|без|кроме|любо\p{L}*|сравн\p{L}*|вместо|уровн\p{L}*|аналог\p{L}*|сейчас|старая|была)(?!\p{L})/iu.test(clause))continue;
+    brands.add(vendor);
+  }
+  return brands.size===1?[...brands][0]:null;
+}
+const hasBrand=(option,index,brand)=>Boolean(brand)&&option.parts.some(part=>{
+  const gpu=graphics(index.get(part.skuOver));
+  return gpu&&gpuBrand(gpu.gpu)===brand;
+});
 
 // Only resource headroom for ranking, never an FPS estimate or a minimum.
 // Saturate useful cores instead of buying more at the expense of everything
@@ -44,7 +67,7 @@ function cpuHeadroom(spec,evidence,profile){
 
 function balance(options,index,profile,request){
   if(options.length<2||request.manualEdit||request.partPreferences?.minimumCost)return options;
-  const pref=preferences(request);
+  const pref=preferences(request),brand=desiredGpu(request);
   if(profile.useOfficePool&&!pref.glass&&!pref.lighting&&!pref.quiet)return options;
   const cpus=new Map(),gpus=new Map();
   const choices=options.map(option=>{
@@ -57,7 +80,7 @@ function balance(options,index,profile,request){
     const capacity=Math.min(ramGB/profile.targetMemoryGB,1)+Math.min(ssdGB/profile.targetSsdGB,1);
     const fit=matches(fromParts(option.parts,index),pref);
     return {option,fit,capacity,cpu:cpus.get(cpu),gpu:gpus.get(gpu),processor:cpu?.skuOver,video:video?.gpu,
-      vram:video?.memoryGB,nvidia:isNvidia(video),paired:modules>=2,noise:coolerDba};
+      vram:video?.memoryGB,brand:gpuBrand(video?.gpu),paired:modules>=2,noise:coolerDba};
   });
   const peak=Math.max(...[...gpus.values()].filter(Number.isFinite),0);
   for(const c of choices){
@@ -71,7 +94,7 @@ function balance(options,index,profile,request){
   }
   const sorted=choices.sort((a,b)=>Number(b.fit)-Number(a.fit)||
     b.capacity-a.capacity||b.resources-a.resources||
-    (pref.nvidia?Number(b.nvidia)-Number(a.nvidia):0)||
+    (brand?Number(b.brand===brand)-Number(a.brand===brand):0)||
     (profile.gaming||profile.creative?Number(b.paired)-Number(a.paired):0)||
     (a.joint&&b.joint?b.joint-a.joint:profile.creative?b.cpu-a.cpu:0)||
     (pref.quiet&&a.noise>0&&b.noise>0?a.noise-b.noise:0)||
@@ -128,4 +151,4 @@ function evidence(parts,index,request){
   }
   return content;
 }
-module.exports={balance,allocations,evidence,cpuHeadroom,isNvidia};
+module.exports={balance,allocations,evidence,cpuHeadroom,desiredGpu,gpuBrand,hasBrand};

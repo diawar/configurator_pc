@@ -164,7 +164,8 @@ const checkedPlatforms=new Map();
 if(gaming||work&&styled){
  // Compare complete platforms with money set aside for the requested case
  // and its fans. Keep the unrestricted, validated search as a second path.
- const brand=c=>Number(pref.nvidia&&allocation.isNvidia(c.specifications));
+ const desired=allocation.desiredGpu(request);
+ const brand=c=>Number(Boolean(desired)&&allocation.gpuBrand(c.specifications.gpu)===desired);
  const ranked=gp.filter(g=>!unsuitableGpus.has(g)).sort((a,b)=>brand(b)-brand(a)||
    (gaming?gpuRankingValue(b.performance.gaming)-gpuRankingValue(a.performance.gaming):0)||a.price-b.price);
  for(const gpu of ranked){

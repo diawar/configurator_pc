@@ -114,6 +114,8 @@ function rankCandidates(options,rows,profile,request){
       (profile.cpuHeavy?Math.min(cores/8,1):0);
   }
   const ranked=request?require('./assembly-balance.cjs').balance(options,index,profile,request):options;
+  const flexible=request&&require('./urgent-build.cjs').canWaitForFit(request);
+  if(flexible&&!profile.officeOnly)return ranked;
   return ranked.map(o=>({o,score:score(o)})).sort((a,b)=>
     a.o.schedule.readyDate.localeCompare(b.o.schedule.readyDate)||b.score-a.score||
     (profile.useOfficePool?a.o.total-b.o.total:0)).map(x=>x.o);

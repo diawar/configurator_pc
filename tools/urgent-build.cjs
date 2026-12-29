@@ -18,6 +18,17 @@ function prioritizesLocalStock(body,preferences){
   return isUrgent(body,preferences)||preferences.localStock===true||localStockRequested(body.changeRequest)||localStockRequested(body.tasks);
 }
 
+// A willingness to wait broadens the comparison only for an initial
+// recommendation. Never remove a deadline, a local-stock rule or a pin.
+function canWaitForFit(request){
+  const prefs=request.partPreferences||{};
+  if(request.deliveryDeadline||request.deliveryPriority||request.changeRequest||request.manualEdit||
+     prefs.minimumCost||prioritizesLocalStock(request,prefs))return false;
+  const text=String(request.customerWishes||request.tasks||'').split('\nОбязательные условия, нарушенные')[0];
+  if(/(?:не\s+(?:могу|хочу|готов[аы]?|буду|стану)\s+(?:\S+ ){0,2}(?:подо)?ждать|(?:подо)?ждать (?:не|нельзя)|(?:только|нуж\p{L}*) (?:сегодня|завтра)|не позднее|ждать (?:до )?\d+|до \d{1,2}[./]\d{1,2})/iu.test(text))return false;
+  return /(?:^|[^\p{L}])(?:не (?:спешу|тороплюсь|срочно)|сроки? (?:не (?:важ\p{L}*|критич\p{L}*|горят)|терп\p{L}*)|(?:могу|можно|готов[аы]?|есть смысл|соглас\p{L}*)\s+(?:немного\s+)?(?:подо)?ждать|подожду)(?!\p{L})/iu.test(text);
+}
+
 function logistics(data,createdAt,expedited=false){
   const operations=data.getOperations?.()||{};
   const sources=new Map((operations.branches||[]).filter(b=>b.active).map(b=>[b.source_label||b.code,b.city]));
@@ -124,6 +135,7 @@ function offerForQuantity(row,quantity){
 }
 
 function planEarliestBuild({data,request,branches,search,now=new Date().toISOString()}){
+  if(canWaitForFit(request))return null;
   const inventory=new Map();
   const source={...data,getBuildCandidates(city,branch,options){
     if(!options?.allOffers)return data.getBuildCandidates(city,branch,options);
@@ -157,4 +169,4 @@ function urgencyDetails(data,city,branch,parts,plan){
     ...(plan.mode==='unresolved'?{withinBudgetSearch:false}:{})};
 }
 
-module.exports={requestedUrgency,localStockRequested,isUrgent,prioritizesLocalStock,scopeData,deliveryPlans,planUrgent,planEarliestBuild,withQuantityOffers,offerForQuantity,urgencyDetails};
+module.exports={canWaitForFit,requestedUrgency,localStockRequested,isUrgent,prioritizesLocalStock,scopeData,deliveryPlans,planUrgent,planEarliestBuild,withQuantityOffers,offerForQuantity,urgencyDetails};

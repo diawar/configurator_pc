@@ -165,3 +165,30 @@ test('verified enclosure data applies only to the exact catalog item and does no
   for(const changed of [{article:article+' V2'},{name:name+' V2'},{skuOver:'999123'}])
     assert.equal(inspect({},changed).preinstalledFans,confirmedLayout);
 });
+test('a flexible mixed-use buyer can see a preferred GPU from another warehouse without relaxing a deadline',async()=>{
+  const {canWaitForFit,planEarliestBuild}=require('../tools/urgent-build.cjs');
+  const {choose}=require('../tools/ai-quote-selection.cjs');
+  const {desiredGpu}=require('../tools/assembly-balance.cjs');
+  const {request,rows}=sample();
+  request.customerWishes='Видеокарту желательно от NVIDIA, по процессору без разницы. Если есть смысл немного подождать ради более мощной сборки, то я не тороплюсь.';
+  assert.ok(canWaitForFit(request));
+  assert.equal(planEarliestBuild({request,search:()=>assert.fail('unexpected early cutoff')}),null);
+  for(const customerWishes of ['Не могу подождать','Готов ждать до 3 дней','Не хочу ждать','Ждать нельзя','Поторопитесь']){
+    assert.equal(canWaitForFit({...request,customerWishes}),false);
+  }
+  assert.equal(canWaitForFit({...request,partPreferences:{localStock:true}}),false);
+  assert.equal(canWaitForFit({...request,deliveryDeadline:'2027-01-01'}),false);
+  assert.equal(desiredGpu({tasks:'Видеокарта Radeon, Intel процессор'}),'amd');
+  assert.equal(desiredGpu({tasks:'Хочу Intel Arc B580'}),'intel');
+  assert.equal(desiredGpu({tasks:'Не хочу NVIDIA'}),null);
+  assert.equal(desiredGpu({tasks:'AMD процессор, видеокарта не важна'}),null);
+  assert.equal(desiredGpu({tasks:'GeForce или AMD Radeon'}),null);
+  rows.find(r=>r.skuOver==='5').component.facts.graphicsCardSpecifications.value.gpu='Radeon RX 9070 GRE';
+  const offer=(skuOver,readyDate)=>({parts:[{skuOver,quantity:1,price:123,category:'Видеокарты'}],readyDate,total:123});
+  const early=offer('5','2027-01-01'),preferred=offer('4','2027-01-05');
+  const pick=async offers=>choose({offers,request,rows,upgrades:new Map(),invoke:async()=>({order:[0],upgrades:[]})});
+  assert.equal((await pick([early,preferred])).selected[0],preferred);
+  assert.equal((await pick([early])).selected[0],early);
+  request.partPreferences.localStock=true;
+  assert.equal((await pick([early,preferred])).selected[0],early);
+});

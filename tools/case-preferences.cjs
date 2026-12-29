@@ -12,9 +12,7 @@ function preferences(request){
     !/(?:без|не (?:нуж\p{L}*|хочу))\s+(?:\S+\s+)?(?:подсвет|a?rgb|аргб)|(?:подсвет\p{L}*|a?rgb|аргб)\s+не/iu.test(box);
   const lighting=light?(/a[ -]?rgb\b|аргб|адресн\p{L}*\s+подсвет/iu.test(box)?'argb':'rgb'):null;
   const quiet=/(?:^|\s)(?:потише|тих(?:ий|ая|ое|ую|о)|малошумн\p{L}*|тиши[нт]\p{L}*)(?!\p{L})/iu.test(text);
-  const nvidia=/\b(?:nvidia|geforce|rtx)\b|нвидиа/iu.test(text)&&
-    !/radeon|не\s+(?:nvidia|geforce|rtx)|без\s+(?:nvidia|geforce|rtx)/iu.test(text);
-  return {glass,lighting,quiet,nvidia};
+  return {glass,lighting,quiet};
 }
 
 // External fan *support*, a header on the board, a photo or an illuminated

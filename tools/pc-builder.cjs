@@ -510,7 +510,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
   const namedColor=row=>{if(!colors.has(row))colors.set(row,color.namedColor(row));return colors.get(row);};
   const requiredColors=color.colorCategories(preferred,tasks);
   const style=require('./case-preferences.cjs'),appearanceGoal=style.preferences({tasks});
-  const allocation=require('./assembly-balance.cjs');
+  const allocation=require('./assembly-balance.cjs'),brand=allocation.desiredGpu({tasks});
   const whiteBuild=requiredColors.length>0;
   const isWhite=row=>color.isWhite(fact(row?.component,CATEGORY_FACT[row?.category])?.color);
   const matchesColor=row=>!color.colorIssue(row,fact(row.component,CATEGORY_FACT[row.category]),requiredColors,preferred,tasks);
@@ -900,6 +900,8 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
         Number.isFinite(spec.dimensions?.lengthMm) &&
         Number.isFinite(spec.recommendedPsuW) && !!connectorDemand(spec.powerConnectors);
     }) : [null];
+    const preferredCards=brand?new Set(graphicsMatches.filter(r=>r&&allocation.gpuBrand(fact(r.component,CATEGORY_FACT['Видеокарты']).gpu)===brand)):null;
+    const brandCost=r=>brand&&r&&!preferredCards.has(r)?1:0;
     // Model-number ordering is not workload performance. Keep all compatible
     // candidates: an unrecognised model must not exclude RTX/RX alternatives.
     if(gpuRequired&&!gaming&&!preferred.skus['Видеокарты']){
@@ -909,7 +911,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
       graphicsMatches=candidates.filter(({row,spec})=>!candidates.some(other=>{
         if(other.row===row)return false;
         const a=other.row,b=row,x=other.spec,y=spec;
-        return graphicsScore(a)>=graphicsScore(b)&&a.offer.price<=b.offer.price&&a.offer.days<=b.offer.days&&
+        return brandCost(a)<=brandCost(b)&&graphicsScore(a)>=graphicsScore(b)&&a.offer.price<=b.offer.price&&a.offer.days<=b.offer.days&&
           x.memoryGB>=y.memoryGB&&x.dimensions.lengthMm<=y.dimensions.lengthMm&&
           x.recommendedPsuW<=y.recommendedPsuW&&(x.boardPowerW||x.recommendedPsuW/2)<=(y.boardPowerW||y.recommendedPsuW/2)&&
           JSON.stringify(connectorDemand(x.powerConnectors))===JSON.stringify(connectorDemand(y.powerConnectors))&&
@@ -933,7 +935,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
             spec.dimensions.lengthMm<=enclosure?.maxGpuLengthMm&&gpuPowerFit(spec.powerConnectors,psu)==='yes';
         });
         const selected=fit.filter(row=>!fit.some(other=>other!==row&&
-          graphicsScore(other)>=graphicsScore(row)&&other.offer.price<=row.offer.price&&other.offer.days<=row.offer.days&&
+          brandCost(other)<=brandCost(row)&&graphicsScore(other)>=graphicsScore(row)&&other.offer.price<=row.offer.price&&other.offer.days<=row.offer.days&&
           (other.offer.price<row.offer.price||other.offer.days<row.offer.days||other.skuOver.localeCompare(row.skuOver)<0)));
         economicalGpuByFit.set(JSON.stringify([psuRow.skuOver,caseRow.skuOver]),new Set(selected.map(row=>row.skuOver)));
       }
@@ -1208,7 +1210,8 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
               const resourceFit=headroom.get(cpuRow.skuOver);
               const graphicsWeight=policy.creative||policy.cpuHeavy?1:competitive?0.75:gpuFocused?1.25:1;
               const baseUtility=cpuPriority.get(cpuRow.skuOver)*(competitive?1.5:gpuFocused&&!policy.creative?0.75:1)+
-                graphicsScore(gpuRow)*graphicsWeight*resourceFit+
+                graphicsScore(gpuRow)*graphicsWeight*resourceFit-
+                brandCost(gpuRow)*100+
                 boardScore+drive.utility+ramUtility;
               // Only discard a branch when even its best possible tail cannot win.
               // Keep ties (and a rounding margin) for price and delivery tie-breaks.
