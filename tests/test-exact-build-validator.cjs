@@ -436,3 +436,37 @@ test('the chipset policy distinguishes suffixes and gives tier 9 priority',()=>{
  });
  assert.ok(validator.validate(proposal).violations.some(v=>v.code==='cpu_chipset_tier_mismatch'));
 });
+
+test('manual edits allow smaller gaming SSD, reduced RAM and lower PSU grade, not unsafe hardware',()=>{
+ const change=rows=>{
+  rows.push(createBuildFixture().getBuildCandidates().find(r=>r.category==='Видеокарты'));
+  for(const {component:{facts}} of rows){
+   if(facts.solidStateDriveSpecifications)facts.solidStateDriveSpecifications.value.capacityGB=512;
+   if(facts.memorySpecifications)facts.memorySpecifications.value.capacityGB=8;
+   if(facts.powerSupplySpecifications)facts.powerSupplySpecifications.value.efficiencyCertification=null;
+  }
+ };
+ const request={...defaultRequest,purpose:'Для игр',tasks:'CS2, Dota 2, Word, Excel',budget:240000};
+ const strict=setup(change,1,request);
+ const errors=strict.validator.validate(strict.proposal).violations.map(x=>x.code);
+ for(const code of ['gaming_storage_insufficient','gaming_memory_insufficient','psu_insufficient','budget_exceeded'])
+   assert.ok(errors.includes(code),code);
+ const manual={...request,manualEdit:true};
+ const edit=setup(change,1,manual);
+ const checked=edit.validator.validate(edit.proposal);
+ assert.ok(checked.ok,JSON.stringify(checked));
+ for(const text of ['1 ТБ','16 ГБ','80 PLUS','бюджет'])assert.ok(checked.warnings.some(w=>w.includes(text)),text);
+ for(const [fact,patch,code] of [
+   ['powerSupplySpecifications',{ratedPowerW:300},'psu_insufficient'],
+   ['caseSpecifications',{maxGpuLengthMm:80},'gpu_too_long'],
+   ['motherboardSpecifications',{socket:'AM4'},'platform_mismatch'],
+   ['solidStateDriveSpecifications',{formFactor:'M.2 22110'},'m2_mount']
+ ]){
+  const invalid=setup(rows=>{
+   change(rows);
+   Object.assign(rows.find(r=>r.component.facts[fact]).component.facts[fact].value,patch);
+  },1,manual);
+  const result=invalid.validator.validate(invalid.proposal);
+  assert.ok(!result.ok&&result.violations.some(v=>v.code===code),JSON.stringify(result.violations));
+ }
+});

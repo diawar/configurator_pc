@@ -141,7 +141,7 @@ function toProposal(p, city='Алматы') {
 function chatStorage(){
   const values=new Map();return {getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value),removeItem:key=>values.delete(key)};
 }
-test('one-click upgrade stages the quoted kit in the editor, enforces budget and allows undo',async()=>{
+test('one-click upgrade stages the quoted kit in the editor, warns about a price change over budget and allows undo',async()=>{
  const upgrade={from:'101',skuOver:'102',name:'Netac <CL16>',category:'Оперативная память',quantity:1,
    price:104184,total:494184,readyDate:'2030-01-01',reason:'Меньше задержка.'};
  const source={city:'Алматы',budget:500000,total:490000,maxTransferBusinessDays:0,assemblyBusinessDays:1,
@@ -154,7 +154,7 @@ test('one-click upgrade stages the quoted kit in the editor, enforces budget and
    const body=JSON.parse(options.body);
    calls.push(body);
    return {status:200,json:async()=>({replacementId:'r',total:calls.length===1?501000:490000,
-     expiresAt:source.expiresAt,readyDate:source.readyDate,warnings:[]})};
+     expiresAt:source.expiresAt,readyDate:calls.length===1?'2030-01-03':source.readyDate,warnings:[]})};
  }});
  await p.run('statusPromise');
  p.run("Object.assign(state,{step:'proposal',city:'Алматы',purpose:'Для игр',budget:500000,cpu:'AMD',sessionId:'a'.repeat(48)})");
@@ -170,7 +170,9 @@ test('one-click upgrade stages the quoted kit in the editor, enforces budget and
  assert.deepEqual(calls[0].skus,['102']);
  assert.deepEqual(calls[0].quantities,[1]);
  assert.equal(calls[0].keepReadyDate,true);
- assert.equal(p.elements.get('#editor-checkout').disabled,true);
+ assert.equal(p.elements.get('#editor-checkout').disabled,false);
+ assert.match(p.elements.get('#editor-issues').children[0].textContent,/дороже вашего бюджета/);
+ assert.match(p.elements.get('#editor-issues').children[1].textContent,/Срок увеличился/);
  await p.run('undoEditorReplacement()');
  assert.deepEqual(calls[1].skus,['101']);
  assert.deepEqual(calls[1].quantities,[2]);
@@ -2677,4 +2679,46 @@ test('answers entered at the tasks step survive the single remaining budget prom
   assert.equal(p.run('state.city'),'Алматы');
   assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
   assert.equal(p.run('state.cpu'),'На усмотрение специалиста');
+});
+
+test('gaming editor lists 512 GB storage and preserves it through checkout validation for both engines',async()=>{
+ const {createBuildFixture}=require('./fixtures/pc-build-fixture.cjs');
+ const {calculateAiBuildResponse}=require('../tools/ai-build-service.cjs');
+ const inventory=createBuildFixture().getBuildCandidates();
+ const rows=inventory.filter((r,i)=>inventory.findIndex(x=>x.category===r.category)===i);
+ const slot=rows.findIndex(r=>r.category==='Твердотельные диски (SSD)');
+ const branch={code:'PAV',name:'OVER PAV',city:'Павлодар',active:true,kind:'branch',source_label:'OVER PAV'};
+ const profile={city:branch.city,purpose:'Для игр',tasks:'CS2, Dota 2, Word, Excel',cpu:'AMD',budget:240000,graphicsPreference:null};
+ const source={...profile,createdAt:new Date().toISOString(),expiresAt:new Date(Date.now()+60000).toISOString(),
+  total:320800,readyDate:'2099-12-31',pickupOptions:[branch],parts:rows.map(({skuOver,category})=>({skuOver,category,quantity:1}))};
+ const disk=structuredClone(rows[slot]);
+ disk.skuOver=disk.product.skuOver='888';
+ disk.product.name='SSD NVMe 512 GB';
+ disk.component.facts.solidStateDriveSpecifications.value.capacityGB=512;
+ disk.offer.price=25000;
+ rows.push(disk);
+ const data={getBuildCandidates:()=>rows,getBranches:()=>[branch],getOperations:()=>({branches:[branch],routes:[]}),getRulesVersion:()=>null};
+ const base={sessionId:'a'.repeat(48),quoteDate:source.createdAt,variant:0,skus:source.parts.map(p=>p.skuOver),
+  quantities:source.parts.map(()=>1)};
+ for(const localCheckout of [true,false]){
+  let staged;
+  const deps={organizationId:1,loadData:async()=>data,chatService:{
+    recordedCheckout:()=>({build:source,quotedOffers:[source],profile,localCheckout,
+      partPreferences:{skus:{},ssdCapacityGB:1000}}),
+    stageReplacement:(_id,_request,result)=>{staged=result;return {replacement:{id:'b'.repeat(48)}};}
+  }};
+  const catalog=await buildEditor('catalog',{...base,slot,query:'512',offset:0,compatibleOnly:true},deps);
+  assert.ok(catalog.payload.items.some(i=>i.skuOver===disk.skuOver&&i.compatibility==='compatible'));
+  const skus=base.skus.slice();skus[slot]=disk.skuOver;
+  const edit=await buildEditor('check',{...base,skus},deps);
+  assert.equal(edit.status,200,JSON.stringify(edit.payload));
+  assert.ok(edit.payload.warnings.some(w=>w.includes('1 ТБ')));
+  assert.equal(staged.build.manualEdit,true);
+  const again=await calculateAiBuildResponse({...profile,budget:Math.ceil(staged.build.total),pickupBranch:branch.code,
+    partPreferences:staged.partPreferences,buildEngine:localCheckout?'local':'ai',
+    proposalParts:staged.build.parts.map(({skuOver,quantity})=>({skuOver,quantity}))},
+    {...deps,initialData:data,referenceBuild:staged.build,checkoutOnly:true});
+  assert.equal(again.status,200,JSON.stringify(again.payload).slice(0,300));
+  assert.equal(again.payload.build.total,edit.payload.total);
+ }
 });

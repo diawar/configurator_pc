@@ -1590,13 +1590,17 @@ async function checkEditorDraft({keepPreviousTotal=false,upgrade=null}={}){
     if(status===200&&result.replacementId){
       if(Array.isArray(result.parts))edit.parts=edit.parts.map((part,index)=>({...part,...result.parts[index],unitPrice:undefined}));
       edit.approved=result;
-      edit.hints=Array.isArray(result.warnings)?result.warnings:[];
+      edit.hints=Array.isArray(result.warnings)?[...result.warnings]:[];
+      if(result.total>edit.source.budget)
+        edit.hints.push('Сборка дороже вашего бюджета на '+money(result.total-edit.source.budget)+'.');
+      if(edit.originalReadyDate&&result.readyDate>edit.originalReadyDate)
+        edit.hints.push('Срок увеличился. Новая дата готовности — '+formatDeliveryDate(result.readyDate)+'.');
       edit.status=editorApprovedStatus(edit.hints);
-      if(upgrade){
-        if(result.total>edit.source.budget||!Number.isFinite(result.total)){
-          edit.approved=null;
-          edit.status='Цена изменилась. Замена не укладывается в бюджет. Отмените её или выберите другую деталь.';
-        }else edit.status=result.total===upgrade.total?'Деталь заменена. Проверьте состав перед оформлением.':
+      if(!Number.isFinite(result.total)||result.total<=0){
+        edit.approved=null;
+        edit.status='Не удалось проверить стоимость сборки. Повторите проверку.';
+      }else if(upgrade&&!edit.hints.length){
+        edit.status=result.total===upgrade.total?'Деталь заменена. Проверьте состав перед оформлением.':
           'С учётом текущих цен и изменений итог составляет '+money(result.total)+'.';
       }
     }else if(status===422){

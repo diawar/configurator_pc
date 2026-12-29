@@ -304,12 +304,6 @@ async function buildEditor(action,body,{organizationId,chatService,loadData,sign
   });
   if(action!=='check'||verified.status!==200)return verified;
   const {build,partPreferences,allowedQuantities,quantityLimits}=verified.payload;
-  if(deadline&&(!build.readyDate||build.readyDate>deadline)){
-    const date=deadline.split('-').reverse().join('.');
-    return response(422,{error:'editor_ready_date_changed',allowedQuantities,quantityLimits,
-      partCompatibility:parts.map(()=> 'compatible'),
-      hints:[`К исходной дате ${date} сборка с этой заменой не готова. Выберите другой вариант или снимите фильтр по дате.`]});
-  }
   if(!isIntercityDelivery(build))build.pickupBranch=null;
   signal?.throwIfAborted();
   const staged=chatService.stageReplacement?.(body.sessionId,{...profile,variantQuoteDate:body.quoteDate,partPreferences},

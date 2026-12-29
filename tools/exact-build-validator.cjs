@@ -142,6 +142,7 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
   // Speculative search needs only a proof of rejection. Never use this as
   // approval or for diagnostics. Return the exact price for budgeting a swap.
   function rejectCandidate(proposal){
+    if(manualEdit)return null; // The editor always needs full validation with recommendations.
     if(proposal?.snapshotId!==snapshotId||proposal.budget!==undefined||!Array.isArray(proposal.parts))return null;
     const selected=Object.create(null);
     let total=0;
@@ -177,11 +178,50 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     if(cooling&&coolingWiring(board,cooling.row)(fan?.spec||null,fan?.quantity||0).fit!=='yes')return reject;
     return null;
   }
+  // Only recommendations may be waived by a server-authorized manual edit.
+  // All other findings (including missing compatibility data) remain blocking.
+  const advice=manualEdit?new Map([
+    ['sata_ssd_not_requested','Выбран SSD SATA. Для более высокой скорости рекомендуем NVMe.'],
+    ['gaming_storage_insufficient','Для игр рекомендуем SSD от 1 ТБ. На меньшем накопителе останется меньше места для игр и обновлений.'],
+    ['gaming_memory_insufficient','Для игр рекомендуем не менее 16 ГБ оперативной памяти.'],
+    ['requested_memory_insufficient','Объём оперативной памяти ниже запрошенного или рекомендованного для ваших задач.'],
+    ['requested_ssd_capacity','Объём SSD отличается от первоначального запроса.'],
+    ['requested_hdd_capacity','Объём жёсткого диска отличается от первоначального запроса.'],
+    ['editing_storage_insufficient','Для исходников и кэша рекомендуем SSD от '+editingFloor+' ГБ.'],
+    ['workload_gpu_required','Без дискретной видеокарты производительности для ваших задач может не хватить.'],
+    ['vram_unknown','Объём видеопамяти не подтверждён.'],
+    ['vram_insufficient','Видеопамяти может не хватить для выбранных задач.'],
+    ['cuda_required','Выбранная видеокарта не поддерживает CUDA.'],
+    ['premiere_gpu_architecture_unsupported','Видеокарта не соответствует требованиям Adobe Premiere.'],
+    ['resolution_requirement_unmet','Видеокарта может не обеспечить нужную частоту кадров в выбранном разрешении.'],
+    ['resolution_cpu_insufficient','Процессор может ограничивать частоту кадров в играх.'],
+    ['graphics_preference_unmet','Производительность видеокарты ниже запрошенной.'],
+    ['cpu_chipset_tier_mismatch','Для этого процессора рекомендуем плату с более подходящим чипсетом.'],
+    ['cpu_brand_mismatch','Производитель процессора отличается от первоначального запроса.'],
+    ['pinned_part_mismatch','Выбрана другая модель комплектующего.'],
+    ['required_optional_part','В сборке нет одной из первоначально выбранных дополнительных деталей.'],
+    ['excluded_optional_part','Добавлено комплектующее, которое изначально не планировалось.'],
+    ['ssd_count','Количество SSD отличается от первоначального запроса.'],
+    ['platform_preference_mismatch','Платформа отличается от первоначального запроса.'],
+    ['cooler_preference_mismatch','Тип охлаждения отличается от первоначального запроса.'],
+    ['noise_limit','Уровень шума выше запрошенного.'],
+    ['noise_unknown','Уровень шума не подтверждён.'],
+    ['part_price_limit','Цена комплектующего выше указанного ограничения.'],
+    ['cheaper_part_required','Замена не снижает цену комплектующего.'],
+    ['case_fans_required','Рекомендуем добавить корпусные вентиляторы для отвода тепла.'],
+    ...['resolution_vram_unknown','resolution_evidence_unknown','resolution_cpu_unknown','graphics_preference_unknown']
+      .map(code=>[code,'Недостаточно данных для оценки производительности в играх.'])
+  ]):null;
   function validate(proposal){
     refreshBenchmarks();
     const violations=[],unknowns=[],warnings=[];
-    const issue=(code,detail)=>violations.push({code,detail});
-    const unknown=(code,detail)=>unknowns.push({code,detail});
+    function record(target,code,detail){
+      const note=advice?.get(code);
+      if(!note)target.push({code,detail});
+      else if(!warnings.includes(note))warnings.push(note);
+    }
+    const issue=(code,detail)=>record(violations,code,detail);
+    const unknown=(code,detail)=>record(unknowns,code,detail);
     const fit=(code,result)=>result==='review'?unknown(code,'Недостаточно подтверждённых характеристик'):result!=='yes'?issue(code,'Несовместимо'):null;
     const result=()=>({ok:!violations.length&&!unknowns.length,snapshotId,organizationId,city,pickupBranch,rulesVersion,violations,unknowns,warnings});
     if(!proposal||proposal.snapshotId!==snapshotId){issue('snapshot_mismatch','Нужен актуальный снимок выбранной организации и филиала');return result();}
@@ -273,7 +313,7 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     if(preferences.secondSsdCapacityGB&&ssdTier(second?.spec.capacityGB)!==ssdTier(preferences.secondSsdCapacityGB))issue('requested_ssd_capacity','Объём второго SSD');
     if(editingFloor && !(ssd.capacityGB >= editingFloor))
       issue('editing_storage_insufficient',`Для исходников и кэша нужен SSD с подтверждённой ёмкостью от ${editingFloor} ГБ`);
-    if(gaming&&ssd.capacityGB<1000)issue('gaming_storage_insufficient','Для игровой сборки нужен SSD не менее 1000 ГБ');
+    if(gaming&&ssd.capacityGB<1000&&(!manualEdit||drives.reduce((n,d)=>n+d.quantity*d.spec.capacityGB,0)<1000))issue('gaming_storage_insufficient','Для игровой сборки нужен SSD не менее 1000 ГБ');
     if(gaming&&ram.capacityGB*item('ram').quantity<16)issue('gaming_memory_insufficient','Для игровой сборки нужно не менее 16 ГБ RAM');
     if(gaming&&gpu){
       const resolution=preferences.gamingResolution;
@@ -325,8 +365,8 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     if(!positive(power)||thermal.fit==='review'||!Array.isArray(cooler.mountingSockets))unknown('cooling_unknown','Мощность, официальная оценка пары CPU–кулер или крепление охлаждения');
     else if(thermal.fit==='no'||!cooler.mountingSockets.some(s=>socketName(s)===socket))issue('cooling_mismatch','Крепление или недостаточная мощность охлаждения');
     else if(reserve&&!reserve.basis){
-      issue('cooling_reserve_insufficient','Не подтверждён запас охлаждения процессора');
-      violations.at(-1).context=reserve;
+      if(manualEdit)warnings.push('Базовое охлаждение подходит, но дополнительный запас не подтверждён.');
+      else violations.push({code:'cooling_reserve_insufficient',detail:'Не подтверждён запас охлаждения процессора',context:reserve});
     }
     const caseCompatibility=boardCase(board,enclosure);
     fit('board_case_fit',caseCompatibility);
@@ -353,7 +393,9 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
     if(!rule||!positive(psu.ratedPowerW))unknown('psu_power_unknown','Мощность БП');
     else if(!psuPolicy.meets(psu,rule)){
       const rating=rule.grade?' с сертификатом 80 PLUS '+['','Standard','Bronze','Gold'][rule.grade]+' или выше':'';
-      issue('psu_insufficient','Нужен блок питания от '+rule.watts+' Вт'+rating+'.');
+      if(manualEdit&&psu.ratedPowerW>=rule.watts)
+        warnings.push('Рекомендуем блок питания'+rating+'.');
+      else issue('psu_insufficient','Нужен блок питания от '+rule.watts+' Вт'+(manualEdit?'':rating)+'.');
     }
     if(!positive(psu.lengthMm)||!positive(enclosure.maxPsuLengthMm))unknown('psu_length_unknown','Длина БП');
     else if(psu.lengthMm>enclosure.maxPsuLengthMm)issue('psu_too_long','Длина БП');
@@ -446,7 +488,8 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
       supplier:offer.supplier,transferBusinessDays:offer.days}));
     const total=parts.reduce((sum,p)=>sum+Math.round(p.price*100),0)/100;
     const budget=Math.min(request.budget,preferences.maxTotal??Infinity);
-    if(total>budget&&!minimumEstimate)issue('budget_exceeded',`${total} > ${budget}`);
+    if(total>budget&&manualEdit)warnings.push('Стоимость сборки превышает указанный бюджет.');
+    else if(total>budget&&!minimumEstimate)issue('budget_exceeded',`${total} > ${budget}`);
     let schedule;
     try{schedule=scheduleFor(parts);}
     catch{unknown('calendar_unknown','Календарь склада/филиала');}
