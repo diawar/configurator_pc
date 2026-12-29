@@ -842,8 +842,14 @@ async function calculateAiBuildResponse(body,options={}){
       estimate.payload.build.preferenceNotes=['Сборка проверена по каталогу. Индивидуальные пожелания, для которых нужна отдельная проверка, пока не подтверждены.'];
     return completed(estimate);
   };
+  const budgetEstimate=({payload:{build,wishAudit}})=>{
+    if(body.queuePolicy!=='ai_required'||wishAudit?.state!=='unresolved'||!build?.minimumEstimate||!build.overBudget)return false;
+    const missing=wishAudit.findings.filter(wishReview.missing);
+    return missing.length>0&&missing.every(({wish})=>parseBuildIntake(wish).budget===build.budget&&
+      !/[\p{L}\p{N}]/u.test(stripBuildBudgets(wish,build.budget)));
+  };
   const first=result.payload.wishAudit;
-  if(first?.state==='unresolved'){
+  if(first?.state==='unresolved'&&!budgetEstimate(result)){
     rememberIssue('requirements_unmet','wish_audit');
     let audit=first;
     if(!(args.callBudget&&args.callBudget.remaining()<4)){
@@ -858,7 +864,7 @@ async function calculateAiBuildResponse(body,options={}){
         audit=retry.payload.wishAudit;
       }
     }
-    if(result.payload.wishAudit?.state!=='reviewed'){
+    if(result.payload.wishAudit?.state!=='reviewed'&&!budgetEstimate(result)){
       const missing=audit.findings.filter(wishReview.missing);
       const build=result.payload.build;
       if(body.queuePolicy!=='ai_required'||!build||missing.some(finding=>finding.status!=='unknown'))
@@ -874,6 +880,14 @@ async function calculateAiBuildResponse(body,options={}){
     const recovered=await catalogRecovery();
     if(recovered)return recovered;
     if(exhausted)result={status:422,payload:{error:reason,reasons:['Не удалось подтвердить все условия подбора. Уточните пожелания.']}};
+  }
+  if(budgetEstimate(result)){
+    const {build,wishAudit}=result.payload;
+    rememberIssue('budget_too_low','wish_audit');
+    if(wishAudit.priceSearch?.lowestTotal===build.total){
+      build.catalogFallback=true;
+      build.buildEngine='validated';
+    }
   }
   if(rules.length===0)return completed(result);
   const reasons=rules.map(constraints.describe);

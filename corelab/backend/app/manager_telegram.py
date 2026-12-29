@@ -200,12 +200,15 @@ def send_calculation_failure_notice(db, order, payload, token):
         return
     from .calculation_tracking import NO_FIT, UNFINISHED
     reason = payload["reason"]
-    status = ("Не удалось подобрать" if reason in NO_FIT else
+    ready_estimate = reason == "budget_too_low" and order.snapshot.get("tracking", {}).get("step") == "ready"
+    status = ("Минимальная сборка рассчитана" if ready_estimate else "Не удалось подобрать" if reason in NO_FIT else
               "Расчёт не завершён" if reason in UNFINISHED else "Ошибка расчёта")
     text = [f"{status} · №{order.id}"]
     if payload.get("city"):
         text.append(f"Город — {payload['city']}")
-    text.append(f"Причина — {reason}")
+    reason_label = {"budget_too_low": "Сборка дороже бюджета",
+                    "requirements_unmet": "Не удалось подтвердить обязательные условия"}.get(reason, reason)
+    text.append(f"Причина — {reason_label}")
     request = {"chat_id": link.chat_id, "text": "\n".join(text)}
     if link.admin_origin:
         request["reply_markup"] = {"inline_keyboard": [[{

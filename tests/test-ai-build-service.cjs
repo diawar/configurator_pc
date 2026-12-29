@@ -223,6 +223,32 @@ test('mixed workload uses verified catalogue parts after provider failure and ke
  assert.equal(absent.payload.build,undefined);
 });
 
+test('a budget-only audit rejection still delivers the catalogue minimum, with the audit phase saved',async()=>{
+ const f=fixture();
+ const body={...f.body,budget:130000,queuePolicy:'ai_required',partPreferences:{skus:{},minimumCost:true},
+  conversation:[{role:'user',text:'Самый доступный офисный ПК. Бюджет 130 000 тенге.'}]};
+ for(const wish of ['Бюджет 130 000 тенге.','Бюджет 130 000 тенге и бесшумное охлаждение']){
+  let calls=0;
+  const result=await productionCalculate(body,{organizationId:1,loadData:async()=>f.data,
+   providerFactory:()=>async()=>{
+    calls++;
+    return {choice:0,reason:'Бюджет превышен',findings:[{wish,priority:'required',interpretation:wish,
+      checks:{v0:{status:'unmet',evidence:'Минимальная цена выше лимита'}}}]};
+   }});
+  if(wish.endsWith('.')){
+   assert.equal(calls,1);
+   assert.equal(result.status,200,JSON.stringify(result.payload));
+   assert.equal(result.payload.build.minimumEstimate,true);
+   assert.equal(result.payload.build.budgetDeficit,110000);
+   assert.equal(result.payload.build.catalogFallback,true);
+   assert.deepEqual(result.payload.calculationIssue,{reason:'budget_too_low',phase:'wish_audit'});
+  }else{
+   assert.equal(result.status,422);
+   assert.equal(result.payload.build,undefined);
+  }
+ }
+});
+
 test('two empty office pools switch to full catalog research without another nomination',async()=>{
  const f=fixture();
  const {createAiCatalogSession}=require('../tools/ai-catalog-session.cjs');
