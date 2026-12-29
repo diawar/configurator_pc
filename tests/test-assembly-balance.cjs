@@ -216,3 +216,106 @@ test('joint audit promotes the verified choice with its report even without inta
   assert.equal((await run([a,late],'Монтаж видео, могу подождать')).total,110);
   assert.equal((await run([{...a,offerRole:'earliest'},{...late,offerRole:'performance'}],'Могу подождать')).total,150);
 });
+
+// Both graphics cards fit the case. The faster one cannot be paired with
+// the eight-core CPU inside the limit. No GPU model is requested.
+function tradeoffFixture(){
+  const f=sample(),get=sku=>f.index.get(sku);
+  get('1').product.name=get('1').component.officialModel='AMD Ryzen 5 5500';
+  get('201').product.name=get('201').component.officialModel='AMD Ryzen 7 5700';
+  Object.assign(get('201').component.facts.processorSpecifications.value,{cores:8,threads:16});
+  get('5').offer.price=460000;
+  f.request.tasks+=' Если есть смысл подождать ради более мощной сборки, я не тороплюсь.';
+  f.request.conversation[0].text=f.request.tasks;
+  return f;
+}
+
+function reviewBoth(calls,rejectGraphics=false){
+  return ()=>async input=>{
+    const ctx=JSON.parse(input.input[0].content);
+    calls.push(ctx.options.map(o=>[o.role,o.total,o.hardware?.cores,o.hardware?.premiere?.vramGB]));
+    // Even if the selector returns only the main PC, a verified graphics
+    // alternative should reach the audit. The audit can still reject it.
+    if(!input.wishAudit)return {order:[0],upgrades:[]};
+    return {choice:0,reason:'Проверены обе задачи',findings:[{wish:'Игры и монтаж',priority:'required',interpretation:'Вместе',
+      checks:Object.fromEntries(ctx.options.map(({hardware:h},i)=>['v'+i,{
+        status:rejectGraphics&&h.premiere?.vramGB===12?'unmet':'met_with_limitations',
+        evidence:'Проверено без гарантии FPS.'}]))}]};
+  };
+}
+
+test('mixed tasks keep the balanced system and audit a faster GPU with a different processor in two calls',async()=>{
+  const {data,request}=tradeoffFixture(),calls=[];
+  const result=await calculateAiBuildResponse(request,{organizationId:1,hybrid:true,loadData:async()=>data,
+    providerFactory:reviewBoth(calls)});
+  const main=result.payload.build,next=main?.variants?.[0];
+  assert.equal(result.status,200,JSON.stringify([result.payload.error,calls]));
+  assert.equal(calls.length,2);
+  assert.equal(next?.offerRole,'performance',JSON.stringify(calls));
+  assert.equal(main.total,852000);
+  assert.equal(next.total,884000);
+  assert.match(next.catalogTradeoff,/RTX 5070.*RTX 5060 Ti/);
+  assert.match(next.catalogTradeoff,/5500 вместо AMD Ryzen 7 5700/);
+  const has=(o,sku)=>o.parts.some(p=>p.skuOver===sku);
+  assert.ok(has(main,'201')&&has(main,'4')&&has(next,'1')&&has(next,'5'));
+  assert.equal(result.payload.wishAudit.groups.length,2);
+  for(const o of [main,next]){
+    assert.ok(o.wishesChecked&&o.total<=request.budget&&has(o,'202')&&has(o,'6'));
+    assert.equal(o.parts.find(p=>p.skuOver==='3').quantity,2);
+  }
+});
+
+test('the performance search respects explicit parts, actual stock, workload and final audit',async()=>{
+  const {strongerGamingBuild}=require('../tools/catalog-build-options.cjs');
+  const {request,data,index,parts}=tradeoffFixture(),branch=data.getBranches()[0];
+  const primary={...request,total:852000,parts:parts('201','4','202').map(p=>({...p,category:index.get(p.skuOver).category,
+    name:index.get(p.skuOver).product.name,price:index.get(p.skuOver).offer.price*p.quantity,transferBusinessDays:0}))};
+  const find=()=>strongerGamingBuild(primary,{request,data,organizationId:1,branch});
+  assert.ok(find()?.parts.some(p=>p.skuOver==='5'));
+  request.partPreferences.skus={'Процессоры':'201'};
+  assert.equal(find(),null);
+  request.partPreferences.skus={};
+  request.budget=883999;
+  assert.equal(find(),null);
+  request.budget=900000;
+  index.get('5').offer.quantity=0;
+  assert.equal(find(),null);
+  index.get('5').offer.quantity=1;
+  const calls=[];
+  const result=await calculateAiBuildResponse(request,{organizationId:1,hybrid:true,loadData:async()=>data,
+    providerFactory:reviewBoth(calls,true)});
+  assert.equal(result.payload.wishAudit.omitted,1,JSON.stringify(calls));
+  assert.equal(result.payload.build.variants,undefined);
+  assert.equal(result.payload.build.offerRole,undefined);
+});
+
+test('the graphics candidate survives a crowded shortlist without losing memory, storage or requested lighting',()=>{
+  const {request,index,parts}=tradeoffFixture();
+  const {reserveGraphicsChoice}=require('../tools/assembly-balance.cjs');
+  const profile=resolveRequirements(request);
+  const basic={parts:parts('201','4','202')};
+  const cheaper={parts:parts('1','5','202')};
+  const lessRam=structuredClone(cheaper);
+  lessRam.parts.find(p=>p.skuOver==='3').quantity=1;
+  const lessDisk={parts:cheaper.parts.filter(p=>p.skuOver!=='6')};
+  const dark={parts:parts('1','5','8')};
+  const many=[basic,basic,basic,basic,basic,lessRam,lessDisk,dark,cheaper];
+  reserveGraphicsChoice(many,index,profile,request);
+  assert.equal(many[0],basic);
+  assert.equal(many[1],cheaper);
+});
+
+test('no surcharge for a different board or PSU alone for gaming, office and creative customers',async()=>{
+  const {rows,index,request,parts}=sample();
+  const {choose}=require('../tools/ai-quote-selection.cjs');
+  const make=(total,psu)=>({readyDate:'2027-01-09',total,parts:parts('201','4','202').map(p=>({
+    ...p,category:index.get(p.skuOver).category,skuOver:p.skuOver==='7'?psu:p.skuOver}))});
+  for(const [purpose,tasks] of [['Для офиса','Word'],['Для работы и творчества','Premiere'],['Для игр','Игры']]){
+    const main=make(852000,'7'),other=make(868000,'999');
+    const pair=()=>choose({offers:[main,other],rows,request:{...request,purpose,tasks},upgrades:new Map(),
+      invoke:async()=>({order:[0,1],upgrades:[]})});
+    assert.deepEqual((await pair()).selected,[main]);
+    other.total=819000;
+    assert.deepEqual((await pair()).selected,[main,other]);
+  }
+});

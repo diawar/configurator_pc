@@ -6,7 +6,7 @@
 const {auditProfile,resolveRequirements}=require('./requirement-profile.cjs');
 const {partKey}=require('./customer-offer-comparison.cjs');
 const {gameAuditEvidence}=require('./performance-evidence.cjs');
-const {evidence,desiredGpu,hasBrand}=require('./assembly-balance.cjs');
+const {evidence,desiredGpu,hasBrand,usefulAlternative}=require('./assembly-balance.cjs');
 const {canWaitForFit}=require('./urgent-build.cjs');
 const fields=new Set(['socket','cores','threads','totalCacheMB','integratedGraphics','gpu','memoryGB',
   'memoryType','capacityGB','moduleCount','speedMTs','chipset','memorySlots','m2Slots','ratedPowerW',
@@ -22,7 +22,7 @@ const instructions=[
   'В играх сравни CPU и GPU вместе, отдай предпочтение двум модулям подходящей частоты, избегай ухудшения видеокарты ради дорогих второстепенных деталей.',
   'Сравни ресурсы всей сборки. В смешанных задачах сохраняй ограничения игр, но при заметно более слабом CPU рассмотри более доступную видеокарту с достаточной производительностью ради CPU, памяти и корпуса. Не трать остаток бюджета без пользы.',
   'В hardware показаны суммарные объёмы, оборудование корпуса и сведения о процессоре. cpuComparison сравнивает процессор с эталоном на другом стенде, это не FPS системы. Для тихого ПК учитывай охлаждение без обещания общей громкости.',
-  'Если есть пара earliest и performance, предпочти её при соответствии задачам. Более поздний performance допустим только вторым. Не выдумывай FPS.',
+  'Если есть пара earliest и performance, предпочти её при соответствии задачам. В игровой альтернативе возможен более доступный CPU ради заметного выигрыша GPU. Учитывай монтаж и другие задачи. Не выдумывай FPS.',
   'Для офиса выбирай выгодную конфигурацию без лишних расходов. В творческих и смешанных задачах учти все программы, GPU-ускорение, CPU, память и накопитель.',
   'В upgrades верни id из swaps для выбранных сборок, не больше одного на сборку. Предлагай только полезное именно покупателю. Если подходящих замен нет, верни пустой массив.',
   'При priceSearch соблюдай минимальную стоимость. Когда есть только один допустимый состав, оставь его единственным.'
@@ -107,9 +107,12 @@ async function choose({offers,request,rows,upgrades,invoke,signal}){
   const index=new Map(rows.map(r=>[r.skuOver,r]));
   const preferred=brand&&[...chosen,...offers].find(o=>eligible(o)&&hasBrand(o,index,brand));
   const main=preferred||chosen.find(eligible)||earliest||offers[0];
-  let second=chosen.find(o=>o!==main&&o!==faster&&partKey(o.parts)!==partKey(main.parts));
-  if(main===earliest&&faster&&(!second||chosen.includes(faster)))second=faster;
-  else if(!second&&resolveRequirements(request).officeOnly)
+  const profile=resolveRequirements(request);
+  let second=chosen.find(o=>o!==main&&o!==faster&&partKey(o.parts)!==partKey(main.parts)&&
+    usefulAlternative(main,o,index,request,profile));
+  // The performance pair is still subject to the independent wish audit.
+  if(main===earliest&&faster)second=faster;
+  else if(!second&&profile.officeOnly)
     second=officeAlternative(main,offers,new Map(rows.map(r=>[r.skuOver,r])));
   const selected=second?[main,second]:[main];
   if(earliest&&(!selected.includes(faster)||main!==earliest)){

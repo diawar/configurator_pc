@@ -128,7 +128,7 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
     const branch=branches.find(b=>b.code===selected?.code);
     const searchData=scopeData(localData,urgentPlan||earliestPlan);
     const request={...body,tasks:body.tasks||'',partPreferences:options.partPreferences};
-    const comparePerformance=policy.gaming&&policy.requiresGpu&&Boolean(earliestPlan)&&!body.changeRequest;
+    const comparePerformance=policy.gaming&&policy.requiresGpu&&!urgentPlan&&!cheapestGaming&&!body.changeRequest;
     const performanceOffer=comparePerformance?strongerGamingBuild(build,{data:localData,branch,organizationId,request}):null;
     const variants=cheapestGaming?[]:performanceOffer?[performanceOffer]:catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
       officeCpuAlternatives:minimizeOfficeCaseCost,request,urgencyPlan:urgentPlan});
@@ -442,7 +442,7 @@ const server=http.createServer(async (req,res)=>{
   if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host)){res.writeHead(403);res.end('Forbidden');return;}
   if(requestedRoute==='/mini-app') {res.writeHead(308,{Location:'/mini-app/'});res.end();return;}
   function json(status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));}
-  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:4,p1LoanPricingVersion:2,telegramApprovalCoverVersion:3,minimumBudgetEstimateVersion:5,mixedWorkloadVersion:1,requirementProfileVersion:1,gamingShortlistVersion:1,aiQuoteSelectionVersion:1,catalogSearchVersion:1,allocationVersion:5});return;}
+  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:4,p1LoanPricingVersion:2,telegramApprovalCoverVersion:3,minimumBudgetEstimateVersion:5,mixedWorkloadVersion:1,requirementProfileVersion:1,gamingShortlistVersion:1,aiQuoteSelectionVersion:1,catalogSearchVersion:1,allocationVersion:6});return;}
   const rawOrganizationId=new URL(req.url||'/',`http://${host}`).searchParams.get('organization_id')||'1';
   const organizationId=Number(rawOrganizationId);
   if(!Number.isSafeInteger(organizationId)||organizationId<1){json(400,{error:'invalid_organization'});return;}

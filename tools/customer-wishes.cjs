@@ -305,6 +305,16 @@ async function review({offers,request,conversation,rows,provider,signal,previous
   if(!reviewed.length)throw Error('wish_audit_unavailable');
   let shown=reviewed.filter(g=>!g.misses);
   if(!shown.length)shown=[reviewed.sort((a,b)=>a.misses-b.misses)[0]];
+  if(shown.length>1){
+    const [first]=shown;
+    const profile=require('./requirement-profile.cjs').resolveRequirements(request);
+    const {usefulAlternative}=require('./assembly-balance.cjs');
+    const met=group=>new Set(group.report.findings.filter(f=>f.status==='met').map(f=>f.wish));
+    const alreadyMet=met(first);
+    shown=shown.filter(group=>group===first||group.selected.offerRole==='performance'||
+      usefulAlternative(first.selected,group.selected,index,request,profile)||
+      [...met(group)].some(wish=>!alreadyMet.has(wish)));
+  }
   const changed=shown.length!==offers.length||shown.some((g,j)=>g.report.changes.length||
     JSON.stringify(g.report.composition)!==JSON.stringify(composition(offers[j])));
   if(changed)for(const group of shown){

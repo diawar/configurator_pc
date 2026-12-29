@@ -355,7 +355,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const started=performance.now();
       // This transient cache belongs to one running job. Even on a hit the
       // worker loads current stock and the planner validates its chosen parts.
-      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v14',catalog.snapshotId,branches,
+      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v15',catalog.snapshotId,branches,
         require('./performance-evidence.cjs').getBenchmarkData(),require('./game-context.cjs').getPopularGames(),
         new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Almaty'})])).digest('hex');
       stages.reusedStart=preparedStart?.key===key;
@@ -443,6 +443,8 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       }
       if(verifiedOptions.length){
         const ranked=require('./requirement-profile.cjs').rankCandidates(verifiedOptions,rows,workload,request);
+        if(workload.mixed)require('./assembly-balance.cjs').reserveGraphicsChoice(
+          ranked,new Map(rows.map(r=>[r.skuOver,r])),workload,request);
         shortlistedOffers=workload.gaming&&workload.requiresGpu&&!workload.mixed?
           gamingShortlist(ranked,{rows,request,budget:budgetLimit,signal,verify,includeChoices:true}):ranked.slice(0,5);
         stages.profileCandidates=ranked.length;
@@ -756,7 +758,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   let performanceAlternative=false;
   if(showPerformanceAlternative&&!scope.minimumEstimate){
     onSearchStage('performance_alternative');
-    const upgrade=strongerGamingBuild(build,{data,branch,organizationId,request,signal,
+    const upgrade=strongerGamingBuild(build,{data,branch,organizationId,request,signal,candidates:variants,
       seedProbe:probeFor('performance_alternative',5000)});
     if(upgrade){
       performanceAlternative=true;
