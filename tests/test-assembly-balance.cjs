@@ -192,3 +192,27 @@ test('a flexible mixed-use buyer can see a preferred GPU from another warehouse 
   request.partPreferences.localStock=true;
   assert.equal((await pick([early,preferred])).selected[0],early);
 });
+test('joint audit promotes the verified choice with its report even without intake estimates',async()=>{
+  const {review}=require('../tools/customer-wishes.cjs');
+  const make=(skuOver,total,readyDate='2027-01-09')=>({total,readyDate,parts:[{skuOver,quantity:1}],choiceSummary:'old pair'});
+  async function run(offers,tasks){
+    const report=await review({offers,request:{budget:200,tasks},rows:[],batch:true,conversation:[{role:'user',text:tasks}],
+      provider:async({schema})=>{
+        assert.ok(schema.properties.findings.maxItems>12);
+        return {choice:1,reason:'Та же задача за меньшую цену.',findings:[{
+          wish:'Монтаж',priority:'required',interpretation:'Видео',checks:{
+            v0:{status:'met_with_limitations',evidence:'Базовые ресурсы.'},
+            v1:{status:'met',evidence:'Достаточно ресурсов.'}}}]};
+      }});
+    assert.deepEqual(report.composition,[[offers[0].parts[0].skuOver,1]]);
+    return offers[0];
+  }
+  const a=make('11',150),b=make('12',120);
+  const first=await run([a,b],'Монтаж видео');
+  assert.equal(first.total,120);
+  assert.equal(first.choiceSummary,undefined);
+  const late=make('13',110,'2027-01-11');
+  assert.equal((await run([a,late],'Монтаж видео')).total,150);
+  assert.equal((await run([a,late],'Монтаж видео, могу подождать')).total,110);
+  assert.equal((await run([{...a,offerRole:'earliest'},{...late,offerRole:'performance'}],'Могу подождать')).total,150);
+});
