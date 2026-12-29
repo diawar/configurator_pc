@@ -201,7 +201,8 @@ async function reportCalculation(organizationId,body,event,output){
    request.variant=body.variant;
    request.source={total:output.editorSource.total,parts:historyParts(output.editorSource)};
   }
-  result={status:output.status,payload:{build:quote,error,wishAudit:output.payload?.wishAudit}};
+  result={status:output.status,payload:{build:quote,error,wishAudit:output.payload?.wishAudit,
+    calculationIssue:output.payload?.calculationIssue}};
  }
  try{return (await internalPost('/api/v1/internal/orders/calculation',organizationId,{event,request,output:result},2500)).status===200;}
  catch{return false;}

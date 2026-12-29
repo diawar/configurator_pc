@@ -385,11 +385,14 @@ const customerQueue=customerQueueEnabled?createCustomerBuildQueue({
     const run=(profile,recovery={})=>queuedBuild(profile,organizationId,{...recovery,
       canCheckpoint:Boolean(recovery.onCheckpoint),signal,onProgress,
       referenceBuild:service.recordedBuild?.(request.sessionId)});
-    const hooks={resumeOnly:attempts>1};
+    let retryReason;
+    const hooks={resumeOnly:attempts>1,onPending:reason=>{retryReason=reason;},onImmediateRetry:reason=>{retryReason=reason;}};
     try{
       let output=await service.runBuild(request,run,hooks);
       if(attempts>1&&output.payload?.error==='build_receipt_not_found')
-        output=await service.runBuild(request,run);
+        output=await service.runBuild(request,run,{...hooks,resumeOnly:false});
+      if(retryReason&&!output.payload?.calculationIssue)
+        output={...output,payload:{...output.payload,calculationIssue:{reason:retryReason,phase:'retry'}}};
       if(output.status===200&&output.payload?.build){
         if(!service.recordBuild(request.sessionId,{...request,partPreferences:output.payload.partPreferences||request.partPreferences},output.payload.build))
           return {status:409,payload:{error:'session_expired'}};
@@ -895,8 +898,8 @@ const server=http.createServer(async (req,res)=>{
             if(!await report('result',output))
               setTimeout(()=>void report('result',output),5000).unref();
           }
-          if(output.payload?.wishAudit){
-            const {wishAudit,...payload}=output.payload;
+          if(output.payload?.wishAudit||output.payload?.calculationIssue){
+            const {wishAudit,calculationIssue,...payload}=output.payload;
             return {...output,payload};
           }
           return output;

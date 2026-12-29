@@ -53,6 +53,8 @@ const logWorkerError=(error,event='build_worker_error')=>console.warn(JSON.strin
       onDiagnostic:report=>console.info(JSON.stringify({event:'ai_build_result',traceId:runId,attempt:workerData.attempt,organizationId:workerData.organizationId,...report})),
       onCoolingDiagnostic:report=>console.info(JSON.stringify({event:'build_cooling_review',traceId:runId,attempt:workerData.attempt,...report}))});
   });
+  if(output.payload?.calculationIssue)console.warn(JSON.stringify({event:'build_calculation_issue',traceId:runId,
+    organizationId:workerData.organizationId,...output.payload.calculationIssue,status:output.status}));
   await recordRun(output.status===200?'completed':'failed').catch(error=>logWorkerError(error,'build_completion_log_error'));
   logStages();
   parentPort.postMessage({type:'result',...output});

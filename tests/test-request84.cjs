@@ -191,7 +191,10 @@ test('85: live queue path ranks only verified options then independently audits 
  assert.equal(response.payload.build.variants.length,1);
  assert.equal(used,2);
  const exhausted=await run(5);
- assert.equal(exhausted.payload.error,'build_call_limit');
+ assert.equal(exhausted.status,200,JSON.stringify(exhausted.payload));
+ assert.equal(exhausted.payload.build.catalogFallback,true);
+ assert.match(exhausted.payload.build.parts.find(part=>part.category==='Процессоры').name,/Core i7/);
+ assert.equal(exhausted.payload.calculationIssue.reason,'build_call_limit');
  assert.equal(used,2);
 });
 test('86: replace oversized PSU and audit 16/32 GB together even when AI ranks only one',async()=>{

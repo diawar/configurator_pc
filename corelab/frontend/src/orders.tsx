@@ -54,7 +54,7 @@ function CustomerPreferences({data}:{data:Preferences}){
   </details>}
  </section>
 }
-type Detail=Summary & {telegram_connected?:boolean;telegram_delivery?:string|null;telegram_retry_attempt?:number;telegram_calculation_id?:number|null;quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{cancellationReason?:string;journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
+type Detail=Summary & {telegram_connected?:boolean;telegram_delivery?:string|null;telegram_retry_attempt?:number;telegram_calculation_id?:number|null;quote_ref?:string|null;customer:{name:string;contact:string}|null;can_view_customer:boolean;consent_version?:string;snapshot:{cancellationReason?:string;journey?:{firstOfferMs?:number;totalMs?:number};tracking?:{preferences?:Preferences;attempt:number;lastFailure?:{reason:string;at:number;phase?:string}};purpose?:string;budget?:number|null;intercityDelivery?:boolean;deliveryCity?:string;checkoutUrl?:string;parts:{skuOver:string;name:string;quantity:number;price:number}[];pickupBranch:{name?:string;address?:string}}}
 const trackingLabels:Record<TrackingStatus,string>={
  build_running:'Расчёт выполняется',
  build_ready:'Расчёт готов',
@@ -69,6 +69,7 @@ const stepLabels:Record<string,string>={
  calculating:'Подбор комплектующих',ready:'Сборка сформирована',proposal:'Предложение показано',editing:'Редактор сборки',pickup:'Выбор филиала',
  payment:'Выбор оплаты',review:'Проверка условий',contact:'Форма контактов',saved:'Сохранение расчёта',submitted:'Отправка заявки',
 }
+const failurePhaseLabels:Record<string,string>={selection:'Подбор комплектующих',audit:'Аудит сборки',wish_audit:'Аудит пожеланий',retry:'Повтор расчёта'}
 const failureLabels:Record<string,string>={
  budget_too_low:'Бюджета не хватило',no_verified_build:'Подходящей сборки не найдено',
  requirements_unmet:'Не удалось подтвердить все обязательные параметры сборки',
@@ -77,6 +78,8 @@ const failureLabels:Record<string,string>={
  build_queue_expired:'Истекло время ожидания в очереди',build_queue_full:'Очередь подбора заполнена',
  ai_provider_unavailable:'Провайдер ИИ недоступен',ai_funds_exhausted:'Исчерпан лимит ИИ',
  build_request_interrupted:'Запрос расчёта прерван',build_receipt_not_found:'Результат запроса недоступен',
+ build_call_limit:'Достигнут лимит обращений к ИИ',ai_audit_incomplete:'Аудит пожеланий не завершился',
+ ai_temporarily_limited:'Провайдер ИИ временно ограничил запросы',ai_provider_retry:'Временная ошибка провайдера ИИ',
  session_expired:'Сеанс расчёта истёк',calculation_interrupted:'Сервер перестал получать обновления расчёта',
 }
 function failureLabel(reason:string){return failureLabels[reason]??('Сбой подбора ('+reason+')')}
@@ -178,8 +181,10 @@ export function OrdersPage(){
     {selected.last_step&&<section className="orders-detail-section"><h3>Ход расчёта</h3><dl className="orders-meta">
      <div><dt>Последний шаг</dt><dd>{stepLabels[selected.last_step]}{selected.last_step_at&&<small>{new Date(selected.last_step_at*1000).toLocaleString('ru-RU')}</small>}</dd></div>
      {selected.snapshot.tracking&&<div><dt>Попытка</dt><dd>{selected.snapshot.tracking.attempt}</dd></div>}
-     {selected.failure_reason?<div><dt>Причина</dt><dd>{failureLabel(selected.failure_reason)}</dd></div>:
-      selected.snapshot.tracking?.lastFailure&&<div><dt>Предыдущий сбой</dt><dd>{failureLabel(selected.snapshot.tracking.lastFailure.reason)}</dd></div>}
+     {selected.failure_reason&&<div><dt>Причина</dt><dd>{failureLabel(selected.failure_reason)}</dd></div>}
+     {selected.snapshot.tracking?.lastFailure&&(selected.snapshot.tracking.lastFailure.phase||!selected.failure_reason)&&
+      <div><dt>Сбой при расчёте</dt><dd>{failureLabel(selected.snapshot.tracking.lastFailure.reason)}
+       {selected.snapshot.tracking.lastFailure.phase&&<small>{failurePhaseLabels[selected.snapshot.tracking.lastFailure.phase]}</small>}</dd></div>}
      {selected.snapshot.budget!=null&&<div><dt>Бюджет</dt><dd>{money(selected.snapshot.budget)}</dd></div>}
      {selected.snapshot.purpose&&<div><dt>Цели</dt><dd>{selected.snapshot.purpose}</dd></div>}
     </dl></section>}

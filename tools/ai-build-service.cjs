@@ -17,7 +17,7 @@ const {isIntercityDelivery}=require('./organization-logistics.cjs');
 const wishReview=require('./customer-wishes.cjs');
 
 async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
-  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,catalogMinimum=false,allowCatalogMinimum=false}={}){
+  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,catalogMinimum=false,allowCatalogMinimum=false,restoreMinimum=false}={}){
   const buildStarted=performance.now();
   const openPrice=body?.budget===null&&body.partPreferences?.minimumCost===true;
   const minimize=(catalogMinimum||body?.partPreferences?.minimumCost===true)&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
@@ -43,6 +43,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const quote=await calculateAiBuildResponse({...body,changeRequest:null,proposalParts:parts,
         ...(saved.urgency?.branchCode?{pickupBranch:saved.urgency.branchCode}:{})},{
         organizationId,initialData:data,loadData:async()=>data,signal,referenceBuild:saved,includeCaseOptions:false,
+        restoreMinimum:saved.minimumEstimate===true,
         onCaseContext:context=>caseContexts.push({...context,preserveCase:true})
       });
       if(quote.status!==200)return quote;
@@ -74,6 +75,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
         }
       }
       restored.push({...fresh,choiceExplanation:saved.choiceExplanation,customerTradeoff:saved.customerTradeoff,
+        ...(saved.preferenceNotes?.length?{preferenceNotes:saved.preferenceNotes}:{}),
         ...(saved.choiceSummary?{choiceSummary:saved.choiceSummary}:{}),
         ...(saved.catalogFallback?{catalogFallback:true,catalogTradeoff:saved.catalogTradeoff}:{}),
         ...(saved.offerRole?{offerRole:saved.offerRole}:{}),createdAt:saved.createdAt,expiresAt:saved.expiresAt});
@@ -219,9 +221,10 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   }
   const deliveryPlan=urgencyPlan||earliestPlan;
   const deliveryPriority=earliestPlan?{branchCode:branch.code,readyBy:earliestPlan.readyBy}:null;
-  const scope={organizationId,city:body.city,pickupBranch:branch.code,request};
+  const scope={organizationId,city:body.city,pickupBranch:branch.code,request,
+    ...(restoreMinimum?{minimumEstimate:true}:{})};
   let proposal,decisionReport=null,coolingReviewContext=null,wishJournal=null,catalogFallback=false,cpuUpgrade,caseConflict=false;
-  let catalogSeeds=[],shortlistedOffers=null,shortlistRecovery=false;
+  let catalogSeeds=[],shortlistedOffers=null,shortlistRecovery=false,calculationIssue;
   const blockedCatalogSelections=new Set();
   if(minimize){
     onProgress({type:'progress',phase:'compare'});
@@ -435,6 +438,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
         selection=shortlistedOffers[0];
         shortlistRecovery=true;
         stages.shortlistRecoveryCount=shortlistedOffers.length;
+        calculationIssue={reason:result.code==='call_limit'?'build_call_limit':'ai_build_unavailable',phase:'selection'};
       }else shortlistedOffers=null;
     }
     if(!selection&&body.queuePolicy==='ai_required'){
@@ -727,7 +731,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     }finally{stages.wishAuditMs=performance.now()-started;}
   }
   const [main,...alternatives]=offers;
-  return {status:200,payload:{...(wishAudit?{wishAudit}:{}),partPreferences:request.partPreferences,
+  return {status:200,payload:{...(wishAudit?{wishAudit}:{}),...(calculationIssue?{calculationIssue}:{}),partPreferences:request.partPreferences,
     build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
 }
 // Remove only profile details that agree with the confirmed request. Keep other words
@@ -786,9 +790,10 @@ async function calculateAiBuildResponse(body,options={}){
     };
   }
   const request={...body,constraints:rules};
-  const budgetFailures=new Set(['budget_too_low','resolution_budget_unmet','no_verified_build','ai_quality_unresolved',
-    'ai_build_unavailable','ai_audit_incomplete','ai_review_request_failed','ai_provider_retry','ai_provider_unavailable',
-    'build_temporarily_unavailable','ai_temporarily_limited','ai_funds_exhausted','build_call_limit','requirements_unmet']);
+  const recoverableErrors=new Set(['budget_too_low','office_budget_example','no_verified_build','ai_quality_unresolved',
+    'ai_build_unavailable','ai_audit_incomplete','ai_audit_context_unavailable','ai_catalog_context_unavailable',
+    'ai_review_request_failed','ai_provider_retry','ai_provider_unavailable','ai_response_lost','build_waiting_for_service',
+    'build_temporarily_unavailable','ai_temporarily_limited','ai_funds_exhausted','build_call_limit','needs_review']);
   const {parseBuildIntake,stripBuildBudgets,buildResolutionMentions}=require('../app/build-intake.js');
   const {isStandardGamingRequest}=require('./game-context.cjs');
   const userTurns=(body.conversation||[]).filter(turn=>turn.role==='user').map(turn=>turn.text);
@@ -816,41 +821,72 @@ async function calculateAiBuildResponse(body,options={}){
   let result=await calculateAttempt(request,args);
   const exhausted=!result.payload.build&&(result.payload.error==='build_call_limit'||
     args.callBudget?.remaining()<=1&&['ai_quality_unresolved','ai_build_unavailable','ai_audit_incomplete'].includes(result.payload.error));
-  if(args.allowCatalogMinimum&&
-    (result.payload.build?.minimumEstimate||result.payload.wishAudit?.state==='unresolved'||budgetFailures.has(result.payload.error))){
-    const minimum=await calculateAttempt(minimumRequest,{...args,initialData:options.loadData?undefined:initialData,
-      catalogMinimum:exhausted?'recovery':'shortfall'});
-    if(minimum.status===200)return minimum;
-  }
-  if(exhausted)
-    return {status:422,payload:{error:'build_call_limit',reasons:['Не удалось подтвердить все условия подбора. Уточните пожелания.']}};
+  let issue;
+  const rememberIssue=(reason,phase)=>{issue={reason,phase};};
+  const completed=output=>{
+    if(issue)output.payload.calculationIssue=issue;
+    return output;
+  };
+  const catalogRecovery=async()=>{
+    // Conflicting resolutions and explicit FPS targets need evidence beyond
+    // the catalogue's general hardware and price checks.
+    const mixedWorkload=body.partPreferences?.workloadProfile?.tasks?.some(task=>task.application!=='gaming');
+    if(body.queuePolicy!=='ai_required'||resolutions.size>1||resolution==='unknown'||
+      body.purpose==='Для игр'&&!args.allowCatalogMinimum&&!mixedWorkload&&!rules.length||
+      requestTexts.some(text=>/\d\s*(?:fps|фпс|кадр(?:ов|а)?\s*(?:\/\s*с|в секунду))/iu.test(text||'')))return null;
+    const current=options.loadData?await args.loadData():initialData;
+    options.signal?.throwIfAborted();
+    const estimate=await calculateAttempt(minimumRequest,{...args,initialData:current,catalogMinimum:'recovery'});
+    if(estimate.status!==200)return null;
+    if(!args.allowCatalogMinimum)
+      estimate.payload.build.preferenceNotes=['Сборка проверена по каталогу. Индивидуальные пожелания, для которых нужна отдельная проверка, пока не подтверждены.'];
+    return completed(estimate);
+  };
   const first=result.payload.wishAudit;
   if(first?.state==='unresolved'){
-    if(args.callBudget&&args.callBudget.remaining()<4)
-      return stop(first.findings.filter(wishReview.missing).map(f=>f.wish),first);
-    options.signal?.throwIfAborted();
-    // One fresh search without rejected seeds. Keep the original audit criteria.
-    const retry=await calculateAttempt({...request,repairWishes:first.findings},{
-      ...args,preparedStart:null,initialRepair:null,checkpoint:[],onPreparedStart:null,onRepair:null,onCheckpoint:null});
-    if(retry.status>=500||retry.status===429||retry.status===202)return retry;
-    if(retry.payload.wishAudit?.state!=='reviewed'){
-      const audit=retry.payload.wishAudit?.state==='unresolved'?retry.payload.wishAudit:first;
-      return stop(audit.findings.filter(wishReview.missing).map(f=>f.wish),audit);
+    rememberIssue('requirements_unmet','wish_audit');
+    let audit=first;
+    if(!(args.callBudget&&args.callBudget.remaining()<4)){
+      options.signal?.throwIfAborted();
+      // One fresh search without rejected seeds. Keep the original audit criteria.
+      const retry=await calculateAttempt({...request,repairWishes:first.findings},{
+        ...args,preparedStart:null,initialRepair:null,checkpoint:[],onPreparedStart:null,onRepair:null,onCheckpoint:null});
+      if(body.queuePolicy!=='ai_required'&&(retry.status>=500||retry.status===429||retry.status===202))return retry;
+      if(retry.payload.wishAudit?.state==='reviewed')result=retry;
+      else if(retry.payload.wishAudit?.state==='unresolved'){
+        result=retry;
+        audit=retry.payload.wishAudit;
+      }
     }
-    result=retry;
+    if(result.payload.wishAudit?.state!=='reviewed'){
+      const missing=audit.findings.filter(wishReview.missing);
+      const build=result.payload.build;
+      if(body.queuePolicy!=='ai_required'||!build||missing.some(finding=>finding.status!=='unknown'))
+        return stop(missing.map(finding=>finding.wish),audit);
+      // The exact composition passed price, quantity and compatibility checks.
+      // Make the limits of the independent wish audit visible on the quote.
+      build.preferenceNotes=['Сборка прошла проверку каталога. Часть пожеланий требует уточнения.',...(build.preferenceNotes||[])];
+    }
+  }else if(!result.payload.build&&body.queuePolicy==='ai_required'&&
+    (exhausted||recoverableErrors.has(result.payload.error))){
+    const reason=exhausted?'build_call_limit':result.payload.error;
+    rememberIssue(reason,reason.startsWith('ai_audit')?'audit':'selection');
+    const recovered=await catalogRecovery();
+    if(recovered)return recovered;
+    if(exhausted)result={status:422,payload:{error:reason,reasons:['Не удалось подтвердить все условия подбора. Уточните пожелания.']}};
   }
-  if(rules.length===0)return result;
+  if(rules.length===0)return completed(result);
   const reasons=rules.map(constraints.describe);
   if(['no_verified_build','catalog_fallback_no_build'].includes(result.payload.error))
     return stop(reasons);
   const build=result.payload.build;
-  if(!build)return result;
+  if(!build)return completed(result);
   const valid=offer=>constraints.satisfies(offer,index,rules);
   if(!valid(build))return stop(reasons,result.payload.wishAudit);
   if(build.variants)build.variants=build.variants.filter(valid);
   for(const offer of [build,...(build.variants||[])]){
     if(offer.caseOptions)offer.caseOptions=offer.caseOptions.filter(valid);
   }
-  return result;
+  return completed(result);
 }
 module.exports={calculateAiBuildResponse};

@@ -29,7 +29,10 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
         }
         const output=await execute({...body,changeRequest:undefined,proposalParts:previous.parts,
           partPreferences:previous.partPreferences},{restoreOffers:offers});
-        if(previous.catalogFallback&&output.status===200&&output.payload?.build)output.payload.build.catalogFallback=true;
+        if(output.status===200&&output.payload?.build){
+          if(previous.catalogFallback)output.payload.build.catalogFallback=true;
+          if(previous.calculationIssue)output.payload.calculationIssue=previous.calculationIssue;
+        }
         return output;
       }
     }
@@ -87,10 +90,13 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
       }
       receipts[body.requestId]={fingerprint,parts:build.parts.map(({skuOver,quantity})=>({skuOver,quantity})),partPreferences};
       if(build.catalogFallback)receipts[body.requestId].catalogFallback=true;
-      if((build.wishesChecked||build.variants?.length||build.caseOptions?.length)&&!body.proposalParts){
+      if(output.payload.calculationIssue)receipts[body.requestId].calculationIssue=output.payload.calculationIssue;
+      if((build.minimumEstimate||build.wishesChecked||build.preferenceNotes?.length||build.variants?.length||build.caseOptions?.length)&&!body.proposalParts){
         receipts[body.requestId].offers=[build,...(build.variants||[])].map(quote=>({
           parts:quote.parts.map(({skuOver,quantity,price,name})=>({skuOver,quantity,price,name})),
-          ...(quote.wishesChecked?{wishesChecked:true,preferenceNotes:quote.preferenceNotes,
+          ...(quote.minimumEstimate?{minimumEstimate:true}:{}),
+          ...(quote.preferenceNotes?.length?{preferenceNotes:quote.preferenceNotes}:{}),
+          ...(quote.wishesChecked?{wishesChecked:true,
             caseOptions:(quote.caseOptions||[]).map(c=>({parts:c.parts.map(({skuOver,quantity,price,name})=>({skuOver,quantity,price,name})),
               total:c.total,warnings:c.warnings,readyDate:c.readyDate,caseAppearance:c.caseAppearance,
               preferenceNotes:c.preferenceNotes,caseUpgradeBenefits:c.caseUpgradeBenefits}))}:{}),

@@ -72,6 +72,16 @@ def verified_result(output):
     return None
 
 
+def calculation_issue(payload, now):
+    issue = payload.get('calculationIssue')
+    if not isinstance(issue, dict):
+        return None
+    reason, phase = issue.get('reason'), issue.get('phase')
+    if isinstance(reason, str) and re.fullmatch(r'[a-z_]{1,64}', reason) and phase in ('selection', 'audit', 'wish_audit', 'retry'):
+        return {'reason': reason, 'phase': phase, 'at': now}
+    return None
+
+
 def record_calculation(db, org, request, event, *, output=None, active_until=None, now=None, telegram_chat=None):
     attempt = request.get('calculationAttempt')
     key = calculation_key(org, request.get('calculationId'))
@@ -117,7 +127,18 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
             row.snapshot = {**row.snapshot, 'tracking': {**old, 'step': step, 'stepVersion': sequence, 'updatedAt': now}}
         return
 
-    last_failure = old.get('lastFailure')
+    payload = (output or {}).get('payload') or {}
+    issue = calculation_issue(payload, now)
+    if event == 'retry':
+        if attempt == previous and row.status == 'build_running':
+            reason = payload.get('error')
+            if issue is None and isinstance(reason, str) and re.fullmatch(r'[a-z_]{1,64}', reason):
+                issue = {'reason': reason, 'phase': 'retry', 'at': now}
+            if issue:
+                row.snapshot = {**row.snapshot, 'tracking': {**old, 'lastFailure': issue}}
+        return
+
+    last_failure = issue or old.get('lastFailure')
     tracking = {'attempt': attempt, 'updatedAt': now, **dialogue_record(request, output)}
     if last_failure:
         tracking['lastFailure'] = last_failure
@@ -136,18 +157,17 @@ def record_calculation(db, org, request, event, *, output=None, active_until=Non
     if build:
         if build.get('minimumEstimate') is True:
             row.status = 'build_no_fit'
-            tracking.update(step='ready', reason='budget_too_low',
-                            lastFailure={'reason': 'budget_too_low', 'at': now})
+            tracking.update(step='ready', reason='budget_too_low')
+            tracking.setdefault('lastFailure', {'reason': 'budget_too_low', 'at': now})
         else:
             row.status = 'build_ready'
             tracking['step'] = 'ready'
             remember(row, attempt, event, build, request, now)
     else:
-        payload = (output or {}).get('payload') or {}
         error = payload.get('error')
         reason = error if isinstance(error, str) and re.fullmatch(r'[a-z_]{1,64}', error) else 'build_failed'
         row.status = 'build_no_fit' if reason in NO_FIT else 'build_unfinished' if reason in UNFINISHED else 'build_error'
-        tracking.update(step='calculating', reason=reason, lastFailure={'reason': reason, 'at': now})
+        tracking.update(step='calculating', reason=reason, lastFailure=issue or {'reason': reason, 'at': now})
     row.snapshot = {**clean_snapshot(request, build), **chat, 'tracking': tracking}
     if row.status in {'build_error', 'build_no_fit', 'build_unfinished'}:
         from .manager_telegram import queue_calculation_failure_notice

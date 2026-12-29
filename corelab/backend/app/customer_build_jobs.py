@@ -151,12 +151,16 @@ async def customer_jobs(action: Literal["enqueue", "status", "claim", "progress"
             db.commit()
             return {"ok": True}
         row.lease = row.lease_until = None
+        calculation_request = json.loads(row.request_data['wire'])
         if change.retryAfterMs and now + change.retryAfterMs / 1000 < row.deadline:
+            record_calculation(db, organization_id, calculation_request, 'retry',
+                               output={'status': change.status, 'payload': change.payload}, now=now)
             row.state, row.phase = "waiting", change.retryPhase
             row.next_attempt = now + max(1, (change.retryAfterMs + 999) // 1000)
             db.commit()
             return {"retrying": True}
         status, payload = change.status, change.payload
+        issue = payload.pop('calculationIssue', None)
         if change.retryAfterMs:
             status, payload = 409, {"error": "build_queue_expired"}
         row.state, row.phase, row.finished_at = "done", "done", now
@@ -164,8 +168,9 @@ async def customer_jobs(action: Literal["enqueue", "status", "claim", "progress"
         row.result = {"status": status, "payload": payload}
         row.elapsed_ms = change.elapsedMs if status == 200 else None
         recipient = row.recipient
-        record_calculation(db, organization_id, json.loads(row.request_data['wire']), 'result',
-                           output={'status': status, 'payload': {**payload, 'wishAudit': audit}}, now=now)
+        record_calculation(db, organization_id, calculation_request, 'result',
+                           output={'status': status, 'payload': {**payload, 'wishAudit': audit,
+                                                                 'calculationIssue': issue}}, now=now)
         db.commit()
         return {"recipient": recipient, "result": row.result}
 
