@@ -40,6 +40,12 @@ const cp=uniq(group('Процессоры',(s,c)=>(!pins[c.category]||pins[c.cat
  c=>c.name.replace(/ (OEM|BOX).*$/i,'')),byCpu=new Map();
 const cases=group('Корпуса',(s,c)=>!pins[c.category]||pins[c.category]===c.skuOver);
 const casesFor=enclosureSearch(cases,request.purpose,request);
+const style=tool('case-preferences'),pref=style.preferences(request);
+const allocation=tool('assembly-balance');
+const styled=pref.glass||pref.lighting;
+const looks=new Map(cases.map(c=>[c,style.enclosure(c.specifications,c.name)]));
+const exactCases=styled?cases.filter(c=>style.matches(looks.get(c),pref)):[];
+const preferredCases=exactCases.length?enclosureSearch(exactCases,request.purpose,request):null;
 const caseWidthLimits=[...new Set(cases.map(c=>c.specifications.maxMicroAtxBoardWidthMm).filter(width=>width>0))];
 const ss=uniq(group('Твердотельные',(s,c)=>s.capacityGB>=(policy.minSsdGB||request.requirements?.minSsdGB||1000)&&c.price<budget*.33),c=>Math.round(c.specifications.capacityGB/1000)+'-'+(/nvme/i.test(c.specifications.interface))).slice(0,9);
 const {allowedCpuChipsets}=tool('cpu-chipset-policy');
@@ -139,7 +145,11 @@ function seedFans(box,board,cooler){
  if(!boards)fanCache.set(box,boards=new Map());
  let coolers=boards.get(board);
  if(!coolers)boards.set(board,coolers=new Map());
- if(!coolers.has(cooler))coolers.set(cooler,caseFanOptions(request,fans,box.specifications,board.specifications,cooler.specifications)[0]);
+ if(!coolers.has(cooler)){
+   const kits=light=>caseFanOptions(request,fans,box.specifications,board.specifications,cooler.specifications,light);
+   const needLight=pref.lighting&&!style.matches(looks.get(box),{lighting:pref.lighting});
+   coolers.set(cooler,(needLight?kits(pref.lighting)[0]:null)||kits(null)[0]);
+ }
  return coolers.get(cooler);
 }
 const resolution=request.partPreferences?.gamingResolution;
@@ -151,13 +161,18 @@ const platformSearch={cat,request,budget,cards,index,catalogRows,platforms:byCpu
 // Check the strongest near-budget graphics candidates even if the sampled
 // whole builds did not produce any compatible platform for them.
 const checkedPlatforms=new Map();
-if(gaming){
- const ranked=gp.filter(g=>!unsuitableGpus.has(g)).sort((a,b)=>gpuRankingValue(b.performance.gaming)-gpuRankingValue(a.performance.gaming)||a.price-b.price);
+if(gaming||work&&styled){
+ // Compare complete platforms with money set aside for the requested case
+ // and its fans. Keep the unrestricted, validated search as a second path.
+ const brand=c=>Number(pref.nvidia&&allocation.isNvidia(c.specifications));
+ const ranked=gp.filter(g=>!unsuitableGpus.has(g)).sort((a,b)=>brand(b)-brand(a)||
+   (gaming?gpuRankingValue(b.performance.gaming)-gpuRankingValue(a.performance.gaming):0)||a.price-b.price);
  for(const gpu of ranked){
   if(platformProbe?.expired())break;
-  const options=cpuStorageOptions({...platformSearch,gamingGpu:gpu,supplies:suppliesFor(gpu)});
+  const options=cpuStorageOptions({...platformSearch,casesFor:preferredCases||casesFor,
+    gamingGpu:gpu,supplies:suppliesFor(gpu)});
   if(options.length)checkedPlatforms.set(gpu,options);
-  if(checkedPlatforms.size===2)break;
+  if(checkedPlatforms.size===(styled||policy.mixed?3:2))break;
  }
 }
 // Preserve sample count, random draws, group keys and first-winner tie breaks.
@@ -198,7 +213,7 @@ const diverse=(a,n)=>{let out=[],used=new Set();for(const get of [rank,r=>[r.cor
 const initial=diverse(all,10);
 if(!initial.length){
  const verified=[...checkedPlatforms.values()].flat().map(o=>o.build);
- return verified.length?timingPack(verified):noStart();
+ return verified.length?timingPack([...allocation.allocations(verified,catalogRows,policy,request,4),...verified]):noStart();
 }
 const locks=request.partPreferences?.skus||{},fitsLocks=(pp)=>Object.entries(locks).every(([cat,sku])=>pp.some(p=>p.skuOver===sku&&index.get(sku)?.category===cat));
 const seen=new Map();
@@ -329,7 +344,10 @@ const gamingCpuUpgrade=gaming&&Number.isFinite(chosen.cache)?peers.filter(r=>r.w
  .sort((a,b)=>b.cache-a.cache||a.total-b.total)[0]:null;
  const near=tool('budget-alternatives').budgetAlternatives(eligible,0,budget,index);
  const workGpu=work&&workloadGraphicsOption(eligible.filter(r=>r.w<=chosen.w&&r.ram>=Math.min(chosen.ram,64)&&r.ssd>=Math.min(chosen.ssd,1000)));
- const starts=pack([chosen,...platformChoices,gamingCpuUpgrade,workGpu,...near,...byCpuPeer.slice(0,3),...diverse(eligible,9),...initial]);
+ // Bring several different CPU/GPU platforms to the model even when the
+ // initial ten entries would otherwise be variations of one expensive GPU.
+ const balanced=allocation.allocations(eligible.filter(r=>!r.w&&r.total<=budget),catalogRows,policy,request,4);
+ const starts=pack([chosen,...balanced,...platformChoices,gamingCpuUpgrade,workGpu,...near,...byCpuPeer.slice(0,3),...diverse(eligible,9),...initial]);
  const withEndurance=require('./ssd-endurance.cjs').enduranceStarts(starts.options,{request,cards,index,cat,budget});
  const compared=[],covered=new Set();
  for(const start of withEndurance){
@@ -344,6 +362,6 @@ const gamingCpuUpgrade=gaming&&Number.isFinite(chosen.cache)?peers.filter(r=>r.w
  }
  // Reserve space for different core allocations, including the endurance alternative.
  // Re-evaluate both cooler choices in full on the final AI-selected platform.
- return timingPack([withEndurance[0],...platformChoices,gamingCpuUpgrade,workGpu,...compared.slice(0,2),...withEndurance.slice(1,5),...compared.slice(2),...withEndurance]);
+ return timingPack([withEndurance[0],...balanced,...platformChoices,gamingCpuUpgrade,workGpu,...compared.slice(0,2),...withEndurance.slice(1,5),...compared.slice(2),...withEndurance]);
 }
 module.exports={prepare};

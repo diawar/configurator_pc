@@ -199,15 +199,24 @@ function caseChoices(build,context){
     group.keepOfficeCase=true;
   }
   if(pinned)return group;
+  const style=require('./case-preferences.cjs');
+  const goals=style.preferences(request);
+  const appearanceRequested=!preserveCase&&!build.manualEdit&&!request.manualEdit&&
+    (goals.glass||goals.lighting)&&!requestedStyle;
+  const needsLight=appearanceRequested&&goals.lighting&&!style.matches(style.fromParts(build.parts,index),{lighting:goals.lighting});
   for(const row of source){
-    if(row.category!==enclosure||row.skuOver===main.skuOver||fixedPrice+row.offer.price>ceiling)continue;
+    if(row.category!==enclosure||row.skuOver===main.skuOver&&!needsLight||fixedPrice+row.offer.price>ceiling)continue;
     const meta=appearance(row);
     if(!meta)continue;
     const kind=meta.kind||(initial.dimensions&&volume(meta)<volume(initial)?'compact':
       meta.frontPanel==='Сплошная'?'solid':'other');
     const specs=row.component.facts.caseSpecifications.value;
     if(colorIssue(row,specs,requiredColors,request.partPreferences,request.tasks))continue;
-    for(const fan of caseFanOptions(request,fanRows,specs,board,cooler)){
+    const missingLight=appearanceRequested&&goals.lighting&&
+      !style.matches(style.enclosure(specs,meta.name),{lighting:goals.lighting});
+    const kits=missingLight?caseFanOptions(request,fanRows,specs,board,cooler,goals.lighting):[];
+    if(!kits.length&&row.skuOver===main.skuOver)continue;
+    for(const fan of kits.length?kits:caseFanOptions(request,fanRows,specs,board,cooler)){
       if(fixedPrice+row.offer.price+fan.cost>ceiling)break;
       const candidate=[...parts,{skuOver:row.skuOver,quantity:1},...fan.parts];
       const checked=check(branch.code,candidate);
@@ -239,6 +248,17 @@ function caseChoices(build,context){
       // upgrade as an improvement for a space-constrained build.
       const size=['deskArea','volume','widthMm','depthMm','heightMm'].includes(key);
       group.ranked=pool.filter(c=>size?c.rank[0]<=best*1.10:c.rank[0]===best);
+    }
+  }
+  if(appearanceRequested){
+    const pool=group.ranked||[original,...group.candidates.filter(c=>c.checked.schedule.readyDate<=build.readyDate)];
+    const matched=pool.filter(c=>style.matches(style.fromParts(c.original?build.parts:c.candidate,index),goals));
+    if(matched.length){
+      const price=c=>c.original?build.total:c.checked.total;
+      const fans=c=>installedFanCount((c.original?initial:c.meta).installedFans);
+      matched.sort((a,b)=>Number(fans(b)>=3)-Number(fans(a)>=3)||price(a)-price(b));
+      group.ranked=matched;
+      return group;
     }
   }
   const specsFor=sku=>index.get(sku)?.component?.facts?.caseSpecifications?.value;

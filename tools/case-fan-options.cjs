@@ -5,17 +5,21 @@ const {caseFanHeaderFit} = require('./pc-builder.cjs');
 const {coolingConnectionFit} = require('./cooling-connectors.cjs');
 
 const fanCategory = 'Охлаждение для корпусов ПК';
-function caseFanOptions(request, fans, enclosure, board, cooler) {
+function caseFanOptions(request, fans, enclosure, board, cooler, requestedLight=null) {
   const minimum = requiredCaseFans(enclosure.preinstalledFans, request.purpose);
   if (minimum === null) return [];
   const prefs = request.partPreferences || {};
   const pinned = prefs.skus?.[fanCategory];
-  if (!minimum && !pinned && !prefs.includeCaseFans && prefs.maxFanNoiseDba === undefined) {
+  if (!requestedLight && !minimum && !pinned && !prefs.includeCaseFans && prefs.maxFanNoiseDba === undefined) {
     return [{parts: [], cost: 0, warnings: []}];
   }
   const options = [];
   for (const card of fans) {
     const spec = card.specifications;
+    if(requestedLight){
+      const lighting=require('./case-preferences.cjs').lights(card.name);
+      if(!lighting||requestedLight==='argb'&&lighting!=='argb')continue;
+    }
     if (!spec || (pinned && card.skuOver !== pinned)) continue;
     if (prefs.maxFanNoiseDba !== undefined && !(spec.noiseDba > 0 && spec.noiseDba < prefs.maxFanNoiseDba)) continue;
     const motors = fansPerUnit(spec,card.name);

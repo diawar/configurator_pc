@@ -6,6 +6,7 @@
 const {auditProfile,resolveRequirements}=require('./requirement-profile.cjs');
 const {partKey}=require('./customer-offer-comparison.cjs');
 const {gameAuditEvidence}=require('./performance-evidence.cjs');
+const {evidence}=require('./assembly-balance.cjs');
 const fields=new Set(['socket','cores','threads','totalCacheMB','integratedGraphics','gpu','memoryGB',
   'memoryType','capacityGB','moduleCount','speedMTs','chipset','memorySlots','m2Slots','ratedPowerW',
   'efficiencyCertification','tdpW','type','interface','noiseDba','formFactor','color','frontPanel',
@@ -17,6 +18,8 @@ const instructions=[
   'В order верни id основной сборки с самой ранней доступностью, затем id одной содержательной альтернативы с улучшением или экономией. Второй id означает замену всех отличающихся позиций вместе.',
   'Соблюдай явные пожелания, приложения, разрешение, бренд, память, объём SSD и внешний вид. Оценки в requirements не являются цитатами клиента.',
   'В играх сравни CPU и GPU вместе, отдай предпочтение двум модулям подходящей частоты, избегай ухудшения видеокарты ради дорогих второстепенных деталей.',
+  'Сравни ресурсы всей сборки. В смешанных задачах сохраняй ограничения игр, но при заметно более слабом CPU рассмотри более доступную видеокарту с достаточной производительностью ради CPU, памяти и корпуса. Не трать остаток бюджета без пользы.',
+  'В hardware показаны суммарные объёмы, оборудование корпуса и сведения о процессоре. cpuComparison сравнивает процессор с эталоном на другом стенде, это не FPS системы. Для тихого ПК учитывай охлаждение без обещания общей громкости.',
   'Если есть пара earliest и performance, предпочти её при соответствии задачам. Более поздний performance допустим только вторым. Не выдумывай FPS.',
   'Для офиса выбирай выгодную конфигурацию без лишних расходов. В творческих и смешанных задачах учти все программы, GPU-ускорение, CPU, память и накопитель.',
   'В upgrades верни id из swaps для выбранных сборок, не больше одного на сборку. Предлагай только полезное именно покупателю. Если подходящих замен нет, верни пустой массив.',
@@ -52,7 +55,7 @@ function describe(offers,rows,request,upgrades){
     for(const [id,offer] of offers.entries()){
       const game=profile.gaming&&!concise?gameAuditEvidence(offer.parts,index,request.tasks,base.resolution):[];
       options.push({id,total:offer.total,date:offer.readyDate,role:offer.offerRole,
-        parts:offer.parts.map(pack),...(game.length?{gameEvidence:game}:{}),
+        hardware:evidence(offer.parts,index,request),parts:offer.parts.map(pack),...(game.length?{gameEvidence:game}:{}),
         ...(offer.minimumEstimate?{minimumEstimate:true}:{}),warnings:offer.warnings});
       for(const u of upgrades.get(offer)||[]){
         swaps.push({id:swaps.length,option:id,from:u.from,to:pack(u),total:u.total,date:u.readyDate,benefit:u.reason});

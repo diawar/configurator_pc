@@ -99,7 +99,7 @@ function auditProfile(p){
 }
 // Rank only complete prevalidated candidates. Keep the original hardware
 // ranking for ties; capacity beyond the target is not a reason to pay more.
-function rankCandidates(options,rows,profile){
+function rankCandidates(options,rows,profile,request){
   const index=new Map(rows.map(r=>[r.skuOver,r]));
   function score(o){
     let ram=0,ssd=0,cores=0;
@@ -113,7 +113,8 @@ function rankCandidates(options,rows,profile){
     return Math.min(ram/profile.targetMemoryGB,1)+Math.min(ssd/profile.targetSsdGB,1)+
       (profile.cpuHeavy?Math.min(cores/8,1):0);
   }
-  return options.map(o=>({o,score:score(o)})).sort((a,b)=>
+  const ranked=request?require('./assembly-balance.cjs').balance(options,index,profile,request):options;
+  return ranked.map(o=>({o,score:score(o)})).sort((a,b)=>
     a.o.schedule.readyDate.localeCompare(b.o.schedule.readyDate)||b.score-a.score||
     (profile.useOfficePool?a.o.total-b.o.total:0)).map(x=>x.o);
 }

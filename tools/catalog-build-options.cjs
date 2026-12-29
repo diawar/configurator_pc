@@ -224,13 +224,19 @@ function gamingShortlist(options,{rows,request,budget,verify,signal,includeChoic
     seen.add(key);
     const rating=gpuRankingValue(gpuEvidence(card,request.tasks,request.partPreferences?.gamingResolution));
     const proc=index.get(part(cpu)?.skuOver);
-    ranked.push({option,capacity,paired:modules>=2,rating,cores:processor.cores,card,proc});
+    const disk=option.parts.filter(p=>p.category===ssd).reduce((n,p)=>n+(spec(index.get(p.skuOver)).capacityGB||0)*p.quantity,0);
+    ranked.push({option,capacity,paired:modules>=2,rating,cores:processor.cores,card,proc,disk});
   }
   // A verified preview with a faster GPU can still have the cheapest paired
   // memory for that platform. Keep RAM, stock and date in the comparison.
+  // Memory normalization can turn different candidates into the same CPU,
+  // graphics and memory configuration. Price extra storage as an upgrade.
+  const diskTarget=require('./requirement-profile.cjs').resolveRequirements(request).targetSsdGB;
   ranked.sort((a,b)=>a.option.schedule.readyDate.localeCompare(b.option.schedule.readyDate)||
     Number(b.cores>=6)-Number(a.cores>=6)||Number(b.paired)-Number(a.paired)||
-    (a.rating&&b.rating?b.rating-a.rating:0));
+    (a.rating&&b.rating?b.rating-a.rating:0)||
+    (a.proc===b.proc&&a.capacity===b.capacity&&a.card.gpu===b.card.gpu&&a.disk>=diskTarget&&b.disk>=diskTarget&&
+      a.disk!==b.disk?a.option.total-b.option.total:0));
   if(!ranked.length)return [];
   const [base,...others]=ranked;
   if(!(request.variantCount>1))return [base.option];

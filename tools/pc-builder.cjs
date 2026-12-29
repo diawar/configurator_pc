@@ -509,6 +509,8 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
   const colors=new Map();
   const namedColor=row=>{if(!colors.has(row))colors.set(row,color.namedColor(row));return colors.get(row);};
   const requiredColors=color.colorCategories(preferred,tasks);
+  const style=require('./case-preferences.cjs'),appearanceGoal=style.preferences({tasks});
+  const allocation=require('./assembly-balance.cjs');
   const whiteBuild=requiredColors.length>0;
   const isWhite=row=>color.isWhite(fact(row?.component,CATEGORY_FACT[row?.category])?.color);
   const matchesColor=row=>!color.colorIssue(row,fact(row.component,CATEGORY_FACT[row.category]),requiredColors,preferred,tasks);
@@ -642,13 +644,14 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
     (gameContext.titles.length===0&&/киберспорт/iu.test(tasks)))&&
     !requests1440p(tasks,resolution)&&resolution!=='4K';
   const gpuFocused=gaming&&(requests1440p(tasks,resolution)||resolution==='4K')&&!competitive;
-  const cpuEvidenceBySku=new Map();
+  const cpuEvidenceBySku=new Map(),headroom=new Map();
   const cpuPriority = new Map(cpuRows.map(row=>{
     const assessment=assessWorkload(workloadProfile,'cpu',cpuModel(row.component.officialModel||row.product.name,row.product.manufacturer),null,workloadCohorts);
     workloadCpu.set(row.skuOver,assessment);
     const evidence=gaming?cpuEvidence(row.product,
       fact(row.component,CATEGORY_FACT['Процессоры']),row.component.officialModel):null;
     cpuEvidenceBySku.set(row.skuOver,evidence);
+    headroom.set(row.skuOver,allocation.cpuHeadroom(fact(row.component,CATEGORY_FACT['Процессоры']),evidence,policy));
     return [row.skuOver, (gaming?(cpuUtilityFromEvidence(evidence)??0):0)+workloadScore(assessment)];
   }));
   const gpuEvidenceBySku=new Map();
@@ -699,6 +702,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
     return caseRadiatorFits.get(key);
   }
   const wiringFits = new Map();
+  const looks=new Map(caseRows.map(r=>[r,style.enclosure(fact(r.component,CATEGORY_FACT['Корпуса']),r.product.name)]));
   function caseCooling(boardRow, caseRow, coolerRow) {
     const key = JSON.stringify([boardRow.skuOver,caseRow.skuOver,coolerRow.skuOver]);
     if (caseCoolingCache.has(key)) return caseCoolingCache.get(key);
@@ -767,7 +771,10 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
           availableFans.set(layoutKey,{fans,externalPower}); // Ordered by the cost of the entire required fan set.
         }
         const {fans,externalPower}=availableFans.get(layoutKey);
-        for(const {row,spec,quantity} of fans){
+        const preferLight=appearanceGoal.lighting&&!style.matches(looks.get(caseRow),{lighting:appearanceGoal.lighting});
+        const lit=fan=>style.matches({lighting:style.lights(fan.row.product.name)},{lighting:appearanceGoal.lighting});
+        const ordered=preferLight&&!minimizeCaseCost?[...fans].sort((a,b)=>Number(lit(b))-Number(lit(a))):fans;
+        for(const {row,spec,quantity} of ordered){
           const combined=wiring(row,spec,quantity);
           if(combined.fit==='review')reviewReasons.add(`Вентилятор ${row.skuOver}: требуется проверка общего подключения с охлаждением CPU и помпой`);
           if(combined.fit!=='yes')continue;
@@ -1198,8 +1205,10 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
                 workloadCpu.get(cpuRow.skuOver).tasks.filter(task=>task.priority==='primary'&&task.status!=='measured').length+
                 (measuredWorkloadGpu(gpuRow)?.tasks.filter(task=>task.priority==='primary'&&task.status!=='measured').length||0);
               if (gpu && !nonEmpty(board.pcieX16)) continue;
-              const baseUtility=cpuPriority.get(cpuRow.skuOver)*(competitive?1.5:gpuFocused?0.75:1)+
-                graphicsScore(gpuRow)*(competitive?0.75:gpuFocused?1.25:1)+
+              const resourceFit=headroom.get(cpuRow.skuOver);
+              const graphicsWeight=policy.creative||policy.cpuHeavy?1:competitive?0.75:gpuFocused?1.25:1;
+              const baseUtility=cpuPriority.get(cpuRow.skuOver)*(competitive?1.5:gpuFocused&&!policy.creative?0.75:1)+
+                graphicsScore(gpuRow)*graphicsWeight*resourceFit+
                 boardScore+drive.utility+ramUtility;
               // Only discard a branch when even its best possible tail cannot win.
               // Keep ties (and a rounding margin) for price and delivery tie-breaks.
@@ -1262,7 +1271,10 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
                   const gpuUtility = graphicsScore(gpuRow);
                   const caseColor=namedColor(caseRow),memoryColor=namedColor(memoryRow);
                   const colorMismatchPenalty=penalty+(!minimizeCaseCost&&caseColor&&memoryColor&&caseColor!==memoryColor?0.5:0);
-                  const utility=minimize?-(fixedPrice+price):baseUtility+efficiencyUtility+score+balance-colorMismatchPenalty;
+                  const look=caseFanRow&&appearanceGoal.lighting?
+                    style.enclosure(enclosure,caseRow.product.name,caseFanRow.product.name):looks.get(caseRow);
+                  const appearancePenalty=style.matches(look,appearanceGoal)?0:1000;
+                  const utility=minimize?-(fixedPrice+price):baseUtility+efficiencyUtility+score+balance-colorMismatchPenalty-appearancePenalty;
                   buildCount++;
                   const overBudget=total>budget;
                   if(singleMemoryFallback&&overBudget)continue;

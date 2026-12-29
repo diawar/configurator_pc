@@ -355,7 +355,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const started=performance.now();
       // This transient cache belongs to one running job. Even on a hit the
       // worker loads current stock and the planner validates its chosen parts.
-      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v12',catalog.snapshotId,branches,
+      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v13',catalog.snapshotId,branches,
         require('./performance-evidence.cjs').getBenchmarkData(),require('./game-context.cjs').getPopularGames(),
         new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Almaty'})])).digest('hex');
       stages.reusedStart=preparedStart?.key===key;
@@ -442,7 +442,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
         if(local.ok)consider(local.build);
       }
       if(verifiedOptions.length){
-        const ranked=require('./requirement-profile.cjs').rankCandidates(verifiedOptions,rows,workload);
+        const ranked=require('./requirement-profile.cjs').rankCandidates(verifiedOptions,rows,workload,request);
         shortlistedOffers=workload.gaming&&workload.requiresGpu&&!workload.mixed?
           gamingShortlist(ranked,{rows,request,budget:budgetLimit,signal,verify,includeChoices:true}):ranked.slice(0,5);
         stages.profileCandidates=ranked.length;
@@ -798,6 +798,20 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   const upgrades=callBudget&&auditWishes?new Map():null;
   let offers=catalogMinimum||(minimize&&build.purpose!=='Для игр')?[build]:shortlistRecovery?[build,...variants]:
     withCaseMenus([build,...variants],contexts,auditWishes?(performanceAlternative?1:4):2,upgrades);
+  if(preferCooling&&!minimize&&!catalogMinimum&&!body.manualEdit){
+    const style=require('./case-preferences.cjs'),goals=style.preferences(request);
+    if(goals.glass||goals.lighting){
+      const index=new Map(rows.map(r=>[r.skuOver,r]));
+      const matched=offers.filter(o=>style.matches(style.fromParts(o.parts,index),goals));
+      if(matched.length&&matched.length<offers.length){
+        // A trade-off only describes the original pair of offers.
+        offers=matched;
+        for(const o of offers){
+          delete o.offerRole;delete o.customerTradeoff;delete o.choiceExplanation;
+        }
+      }
+    }
+  }
   let wishAudit,proposed;
   if(selection){
     const started=performance.now();
