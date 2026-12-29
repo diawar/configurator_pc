@@ -196,8 +196,20 @@ function calculateLocalBuildResponse(body,localData,onProgress,organizationId,lo
     if(out.payload?.build)out.payload.build.budget=Math.ceil(out.payload.build.total);
     return out;
   }
-  if(!localCpuReplacement&&!deadline&&!(local&&body.proposalParts))
-    return calculateBuildResponse(body,localData,onProgress,organizationId);
+  if(!localCpuReplacement&&!deadline&&!(local&&body.proposalParts)){
+    const result=calculateBuildResponse(body,localData,onProgress,organizationId);
+    if(!local||body.changeRequest||body.proposalParts||body.previewReplacement||checkoutOnly||confirmedOnly||
+       !Number.isSafeInteger(body.budget)||!localData.getBranches||
+       require('./game-context.cjs').requiresFrameRate(body.tasks))return result;
+    const {build,error}=result.payload;
+    if(!build?.overBudget&&!['budget_too_low','resolution_budget_unmet'].includes(error)&&
+       !(error==='requested_part_no_build'&&body.partPreferences?.maxTotal))return result;
+    // An arithmetic floor is not a quote. Reuse the same compatible minimum
+    // and exact revalidation as the queued engine without calling a provider.
+    return require('./ai-build-service.cjs').calculateAiBuildResponse(body,{
+      organizationId,initialData:localData,loadData:async()=>prepareData(await loadData()),
+      onProgress,referenceBuild,catalogMinimum:'shortfall'}).then(estimate=>estimate.status===200?estimate:result);
+  }
   return require('./ai-build-service.cjs').calculateAiBuildResponse(body,{
     organizationId,initialData:localData,loadData:async()=>prepareData(await loadData()),onProgress,referenceBuild,
     localCpuReplacement:localCpuReplacement&&!deadline,includeCaseOptions:false,checkoutOnly,confirmedOnly
@@ -430,7 +442,7 @@ const server=http.createServer(async (req,res)=>{
   if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host)){res.writeHead(403);res.end('Forbidden');return;}
   if(requestedRoute==='/mini-app') {res.writeHead(308,{Location:'/mini-app/'});res.end();return;}
   function json(status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));}
-  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:4,p1LoanPricingVersion:2,telegramApprovalCoverVersion:3,minimumBudgetEstimateVersion:4,mixedWorkloadVersion:1,requirementProfileVersion:1});return;}
+  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:4,p1LoanPricingVersion:2,telegramApprovalCoverVersion:3,minimumBudgetEstimateVersion:5,mixedWorkloadVersion:1,requirementProfileVersion:1});return;}
   const rawOrganizationId=new URL(req.url||'/',`http://${host}`).searchParams.get('organization_id')||'1';
   const organizationId=Number(rawOrganizationId);
   if(!Number.isSafeInteger(organizationId)||organizationId<1){json(400,{error:'invalid_organization'});return;}

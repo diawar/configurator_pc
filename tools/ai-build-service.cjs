@@ -15,12 +15,13 @@ const {findDeadlineBuild,validDeliveryDate}=require('./delivery-deadline.cjs');
 const {catalogBuildOptions,strongerGamingBuild,verifiedGamingDetails}=require('./catalog-build-options.cjs');
 const {isIntercityDelivery}=require('./organization-logistics.cjs');
 const wishReview=require('./customer-wishes.cjs');
+const {isStandardGamingRequest,requiresFrameRate}=require('./game-context.cjs');
 
 async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
   restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,profileSearch=false,auditCatalog=false,catalogMinimum=false,allowCatalogMinimum=false,restoreMinimum=false}={}){
   const buildStarted=performance.now();
   const openPrice=body?.budget===null&&body.partPreferences?.minimumCost===true;
-  const minimize=(catalogMinimum||body?.partPreferences?.minimumCost===true)&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
+  let minimize=(catalogMinimum||body?.partPreferences?.minimumCost===true)&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
   // Use an unbounded search internally. Only the verified price can become a quote.
   if(openPrice)body={...body,budget:restoreOffers?.[0]?.budget||referenceBuild?.budget||Number.MAX_SAFE_INTEGER};
   const fixedComposition=checkoutOnly||confirmedOnly;
@@ -102,7 +103,14 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   let branch=branchCode?branches.find(b=>b.code===branchCode):branches[0];
   if(!branch)return {status:422,payload:{error:'invalid_build_request'}};
   const budgetError=!minimize&&!profileSearch&&require('./pc-builder.cjs').gamingBudgetError(body,data);
-  if(budgetError)return {status:422,payload:budgetError};
+  if(budgetError&&!body.queuePolicy&&!body.conversation?.length&&isStandardGamingRequest(body.tasks||'')&&
+     !requiresFrameRate(body.tasks)&&!manualEdit&&!fixedComposition){
+    // A direct, plain games request has no dialogue to audit. Do the same
+    // minimum search as the queue instead of quoting a sum of unrelated parts.
+    catalogMinimum='shortfall';
+    minimize=true;
+  }
+  if(budgetError&&!catalogMinimum)return {status:422,payload:budgetError};
   if(localCpuReplacement){
     const source=body.replacementSourceParts;
     const rows=data.getBuildCandidates(body.city,branch.code);
@@ -848,7 +856,6 @@ async function calculateAiBuildResponse(body,options={}){
     'ai_review_request_failed','ai_provider_retry','ai_provider_unavailable','ai_response_lost','build_waiting_for_service',
     'build_temporarily_unavailable','ai_temporarily_limited','ai_funds_exhausted','build_call_limit','needs_review']);
   const {parseBuildIntake,stripBuildBudgets,buildResolutionMentions}=require('../app/build-intake.js');
-  const {isStandardGamingRequest}=require('./game-context.cjs');
   const userTurns=(body.conversation||[]).filter(turn=>turn.role==='user').map(turn=>turn.text);
   const requestTexts=[body.tasks||'',...userTurns].map(value=>{
     if(typeof value!=='string')return value;
@@ -862,11 +869,11 @@ async function calculateAiBuildResponse(body,options={}){
     if(parseBuildIntake(text).gamingResolution==='unknown')resolutions.add('unknown');
   }
   const resolution=[...resolutions][0]??'1080p';
-  args.allowCatalogMinimum=body.queuePolicy==='ai_required'&&body.purpose==='Для игр'&&
+  const fps=requestTexts.some(requiresFrameRate);
+  args.allowCatalogMinimum=!fps&&body.queuePolicy==='ai_required'&&body.purpose==='Для игр'&&
     resolutions.size<=1&&resolution!=='unknown'&&requestTexts.every(isStandardGamingRequest);
   const minimumRequest={...request,partPreferences:{...body.partPreferences,skus:body.partPreferences?.skus||{},
     gamingResolution:resolution}};
-  const fps=requestTexts.some(text=>/\d\s*(?:fps|фпс|кадр(?:ов|а)?\s*(?:\/\s*с|в секунду))/iu.test(text||''));
   const profileMinimum=(workload.hasEstimates||workload.mixed&&workload.sized)&&body.queuePolicy==='ai_required'&&
     !fps&&resolutions.size<=1&&resolution!=='unknown'&&!body.partPreferences?.minimumCost;
   let result;
@@ -901,7 +908,7 @@ async function calculateAiBuildResponse(body,options={}){
     if(estimate.status!==200)return reject(estimate.payload.error);
     if(estimate.payload.wishAudit?.state==='unresolved'&&!budgetEstimate(estimate)){
       const missing=estimate.payload.wishAudit.findings.filter(wishReview.missing);
-      if(missing.some(f=>f.status!=='unknown')){
+      if(fps||missing.some(f=>f.status!=='unknown')){
         reject('requirements_unmet');
         return completed(stop(missing.map(f=>f.wish),estimate.payload.wishAudit));
       }
@@ -911,13 +918,16 @@ async function calculateAiBuildResponse(body,options={}){
     return completed(estimate);
   };
   const budgetEstimate=({payload:{build,wishAudit}})=>{
-    if(body.queuePolicy!=='ai_required'||wishAudit?.state!=='unresolved'||!build?.minimumEstimate||!build.overBudget)return false;
+    if(wishAudit?.state!=='unresolved'||!build?.minimumEstimate||!build.overBudget||
+      !(build.budgetDeficit>0&&build.budgetDeficit===build.total-build.effectiveBudget))return false;
     const missing=wishAudit.findings.filter(wishReview.missing);
     return missing.length>0&&missing.every(({wish})=>{
-      if(parseBuildIntake(wish).budget!==build.effectiveBudget)return false;
-      const priceOnly=stripBuildBudgets(wish,build.effectiveBudget);
-      const text=stripConfirmedProfileDetails(priceOnly,{budgetPayment:body.budgetPayment});
-      return !/[\p{L}\p{N}]/u.test(text);
+      // Price and its deficit are computed from the checked composition.
+      // Never discard a bundled hardware wish or a different payment basis.
+      const text=stripConfirmedProfileDetails(wish,{budgetPayment:body.budgetPayment});
+      if(/^\s*(?:бюджет|лимит бюджета|уложиться в бюджет)[ .!]*$/iu.test(text))return true;
+      return parseBuildIntake(text).budget===build.effectiveBudget&&
+        !/[\p{L}\p{N}]/u.test(stripBuildBudgets(text,build.effectiveBudget));
     });
   };
   const first=result.payload.wishAudit;
@@ -939,7 +949,7 @@ async function calculateAiBuildResponse(body,options={}){
     if(result.payload.wishAudit?.state!=='reviewed'&&!budgetEstimate(result)){
       const missing=audit.findings.filter(wishReview.missing);
       const build=result.payload.build;
-      if(body.queuePolicy!=='ai_required'||!build||missing.some(finding=>finding.status!=='unknown'))
+      if(body.queuePolicy!=='ai_required'||!build||fps||missing.some(finding=>finding.status!=='unknown'))
         return stop(missing.map(finding=>finding.wish),audit);
       // The exact composition passed price, quantity and compatibility checks.
       // Make the limits of the independent wish audit visible on the quote.
@@ -956,6 +966,10 @@ async function calculateAiBuildResponse(body,options={}){
   if(budgetEstimate(result)){
     const {build,wishAudit}=result.payload;
     rememberIssue('budget_too_low','wish_audit');
+    // Keep the true shortfall in the audit. The quote already displays the
+    // verified price difference, so omit duplicate model-generated amounts.
+    const priceNotes=new Set(wishAudit.findings.filter(wishReview.missing).map(f=>f.evidence));
+    if(build.preferenceNotes)build.preferenceNotes=build.preferenceNotes.filter(note=>!priceNotes.has(note));
     if(wishAudit.priceSearch?.lowestTotal===build.total){
       build.catalogFallback=true;
       build.buildEngine='validated';

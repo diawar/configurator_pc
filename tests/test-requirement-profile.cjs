@@ -115,6 +115,49 @@ for(const isOffice of [false,true])test('queue, local engine, audit and exact re
  assert.equal(checked.payload.build.total,build.total);
 });
 
+test('a verified minimum survives the original mixed game audit when only FPS evidence and funds are missing',async()=>{
+ const {body,data}=buildFixture(false);
+ const controls=[
+  ['вечером играю в CS2 и Dota 2 в Full HD','Игры в Full HD, конкретный FPS и пресет не заданы.','unknown',
+   'Есть дискретная видеокарта и 8 ГБ видеопамяти, но замеры в названных играх не предоставлены.'],
+  ['Бюджет 240 000 ₸ в рассрочку.','Предельный бюджет','unmet','Сумма выше лимита.'],
+  ['Компьютер для офиса и игр.','Общее назначение','unknown',
+   'Офисная пригодность подтверждена. Пригодность для названных игр по имеющимся данным установить нельзя.']
+ ];
+ for(const extra of [null,['Только карта RTX 5090','Модель карты','unmet','Нет нужной модели.'],
+    ['Тихий ПК','Акустика','unknown','Нет замеров шума.'],
+    ['CS2 с нужными функциями','Поддержка','unknown','Нет замеров, видеокарта не поддерживает нужные функции.']]){
+  let calls=0;
+  const r=await calculateAiBuildResponse(body,{organizationId:1,hybrid:true,loadData:async()=>data,
+   providerFactory:()=>async payload=>{
+    calls++;
+    const ctx=JSON.parse(payload.input[0].content);
+    assert.equal(ctx.requirements.frameRateRequired,false);
+    assert.equal(ctx.minimumEstimate,true);
+    assert.equal(ctx.priceSearch.customerLimit,240000);
+    return {choice:0,reason:'Проверка',findings:[...controls,...(extra?[extra]:[])].map(([wish,interpretation,status,evidence])=>({
+      wish,interpretation,priority:'required',checks:{v0:{status,evidence}}}))};
+   }});
+  if(extra){
+   assert.equal(r.status,422);
+   assert.equal(r.payload.build,undefined);
+   continue;
+  }
+  assert.equal(r.status,200,JSON.stringify(r.payload.error));
+  assert.equal(calls,1);
+  const {build,wishAudit,calculationIssue}=r.payload;
+  assert.equal(build.total,wishAudit.priceSearch.lowestTotal);
+  assert.equal(build.budget,body.budget);
+  assert.equal(build.budgetDeficit,build.total-body.budget);
+  assert.ok(build.budgetDeficit>0&&build.minimumEstimate&&build.overBudget);
+  assert.ok(build.parts.some(p=>p.skuOver==='999'));
+  assert.deepEqual(calculationIssue,{reason:'budget_too_low',phase:'wish_audit'});
+  assert.deepEqual(wishAudit.findings.map(f=>f.status),['met_with_limitations','unmet','met_with_limitations']);
+  assert.equal(build.preferenceNotes.length,1);
+  assert.match(build.preferenceNotes[0],/FPS/);
+ }
+});
+
 test('the same dialogue call produces the complete profile and the CPU button reuses it',async()=>{
  const {createChatService}=require('../tools/corelab-ai.cjs');
  for(const [text,needs,expected] of [[text164,[office,game],'not_required'],[text163,uses163,'required']]){

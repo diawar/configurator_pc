@@ -150,7 +150,7 @@ test('invalid confirmation profile is rejected before reading catalog or calling
   loadData:()=>{throw Error('must not load');}});
  assert.equal(result.status,400);
 });
-test('a gaming budget below the catalogue price floor stops both modes before selection',async()=>{
+test('a low gaming budget gets a validated local minimum instead of the individual price floor',async()=>{
  const {calculateLocalBuildResponse}=require('../tools/preview-app.cjs');
  const f=fixture();
  f.rows.push(createBuildFixture().getBuildCandidates().find(row=>row.category==='Видеокарты'));
@@ -158,10 +158,22 @@ test('a gaming budget below the catalogue price floor stops both modes before se
  const expected={status:422,payload:{error:'budget_too_low',
   priceFloor:f.rows.reduce((sum,row)=>sum+row.offer.price,0),budgetLimit:115500}};
  const smallSsd=structuredClone(f.rows.find(row=>row.category==='Твердотельные диски (SSD)'));
+ smallSsd.skuOver=smallSsd.product.skuOver='998';
  smallSsd.offer.price=5000;
  smallSsd.component.facts.solidStateDriveSpecifications.value.capacityGB=120;
  f.rows.push(smallSsd);
- assert.deepEqual(await calculateLocalBuildResponse({...body,buildEngine:'local'},f.data,undefined,1),expected);
+ const local=await calculateLocalBuildResponse({...body,buildEngine:'local'},f.data,undefined,1);
+ assert.equal(local.status,200,JSON.stringify(local.payload));
+ assert.ok(local.payload.build.minimumEstimate&&local.payload.build.overBudget);
+ assert.equal(local.payload.build.budgetDeficit,local.payload.build.total-body.budget);
+ assert.equal(local.payload.build.total,expected.payload.priceFloor);
+ assert.ok(local.payload.build.parts.every(p=>p.skuOver!==smallSsd.skuOver));
+ const direct=await productionCalculate({...body,tasks:'CS2'},{organizationId:1,initialData:f.data,hybrid:true,
+  providerFactory:()=>{throw Error('no need to call AI for a plain budget shortfall');}});
+ assert.equal(direct.status,200,JSON.stringify(direct.payload));
+ assert.equal(direct.payload.build.total,local.payload.build.total);
+ assert.equal(direct.payload.build.budgetDeficit,local.payload.build.budgetDeficit);
+ assert.deepEqual(await calculateLocalBuildResponse({...body,buildEngine:'local',tasks:'CS2 от 144 FPS'},f.data,undefined,1),expected);
  assert.deepEqual(await productionCalculate(body,{organizationId:1,hybrid:true,initialData:f.data,
   providerFactory:()=>{throw Error('budget must be checked before AI selection');}}),expected);
 });

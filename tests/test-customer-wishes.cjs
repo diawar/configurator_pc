@@ -213,6 +213,29 @@ test('mixed CS2 and 3ds Max requests get scoped evidence even if work is the pri
  assert.equal(maxGpuHardwareEvidence(offer,index,args.request),null);
 });
 
+test('only missing FPS measurements are advisory across game names, purposes and audit batches',async()=>{
+ const game='Cosmic Rally';
+ const request={budget:150,purpose:'Для работы и творчества',tasks:'Blender и '+game,
+  partPreferences:{workloadProfile:{version:1,tasks:[
+    {application:'blender',operation:'interactive',priority:'primary',complexity:'basic'},
+    {application:'gaming',operation:'interactive',priority:'secondary',complexity:'basic'}],
+   needs:[{name:game,application:'gaming',cpu:'balanced',graphics:'dedicated',memoryGB:16,spaceGB:50}]}}};
+ for(const [text,strict] of [['Full HD',false],['FPS не важен',false],['60+ FPS',true],['от 100 фпс',true],
+    ['FPS от 120',true],['60 кадров в секунду',true],['144 к/с',true]]){
+  const offers=[build('a'),build('b')];
+  const r=await review({offers,request,rows:[],batch:true,conversation:[{role:'user',text:game+' '+text},
+    {role:'assistant',text:'Нужно 144 FPS?'}],provider:async({input,schema})=>{
+    const d=JSON.parse(input[0].content);
+    assert.equal(d.requirements.frameRateRequired,strict,text);
+    assert.ok(schema.properties.findings.items.properties.checks.properties.v0.properties.status.enum.includes('fps_unmeasured'));
+    return {choice:0,reason:'Оценка',findings:[{wish:game,priority:'required',interpretation:'Игра',
+     checks:{v0:{status:'fps_unmeasured',evidence:'Нет данных FPS'},v1:{status:'unmet',evidence:'Видеокарта не поддерживает игру.'}}}]};
+   }});
+  assert.equal(r.state,strict?'unresolved':'reviewed',text);
+  assert.equal(r.findings[0].status,strict?'unknown':'met_with_limitations',text);
+  assert.equal(offers.length,1);
+ }
+});
 test('the reserved call audits both hardware builds before any optional cases',async()=>{
  const offers=[{...build('fast'),offerRole:'earliest',caseOptions:[build('fast-case')]},
    {...build('gpu',140),offerRole:'performance',caseOptions:[build('gpu-case',145)]}];

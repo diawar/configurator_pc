@@ -86,4 +86,11 @@ function isStandardGamingRequest(text){
   return rest.split(/\s+/u).every(word=>!word||words.has(word));
 }
 
-module.exports={analyzeGames,isStandardGamingRequest,setPopularGames,getPopularGames:()=>[...popularNames],refreshPopularGames};
+// A display resolution alone is not a frame-rate target. Do not let a
+// paraphrase (or an assistant question about FPS) introduce one.
+function requiresFrameRate(text){
+  const value=String(text||'').toLowerCase().replace(/ё/g,'е')
+    .replace(/(?:без (?:требований к |целевого |ограничений по )?|не\s*важен )(?:fps|фпс)(?!\s*\d)|(?:fps|фпс)\s+(?:не\s*важ\p{L}*|не принципиал\p{L}*|не имеет значения)/gu,' ');
+  return /(?:\d\s*[+]?\s*(?:кадр(?:ов|а)?(?!\p{L})|к\s*\/\s*с(?!\p{L}))|кадр\p{L}*\s*(?:\/\s*(?:с|сек)|в\s+секунд)|частот\p{L}*\s+кадров|frames?\s+per\s+second|(?<!\p{L})(?:fps|фпс)(?!\p{L}))/iu.test(value);
+}
+module.exports={analyzeGames,requiresFrameRate,isStandardGamingRequest,setPopularGames,getPopularGames:()=>[...popularNames],refreshPopularGames};

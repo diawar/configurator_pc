@@ -1934,7 +1934,7 @@ test('an above-budget quote closes through explicit price acceptance, exact reva
  await p.run('loadProposal()');
  const html=p.elements.get('#messages').children.map(x=>x.innerHTML||'').join('');
  assert.ok(!html.includes('Указанного бюджета недостаточно'));assert.ok(!html.includes('Для минимального подходящего варианта не хватает'));
- assert.ok(html.includes('Итог выше лимита подбора'));assert.equal(p.run('state.budget'),130000);assert.equal(bodies.length,1);
+ assert.ok(html.includes('Доплата к бюджету <strong>'+p.run('money(37784)')+'</strong>'));assert.equal(p.run('state.budget'),130000);assert.equal(bodies.length,1);
  p.choose('Перейти к оформлению');await new Promise(setImmediate);
  assert.equal(bodies.length,2);assert.equal(bodies[1].budget,167784);assert.equal(bodies[1].partPreferences.maxTotal,167784);assert.ok(bodies[1].proposalParts);
  assert.equal(p.run('state.step'),'pickup');assert.equal(p.run('state.budget'),167784);

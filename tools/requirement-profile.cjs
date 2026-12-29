@@ -1,6 +1,6 @@
 'use strict';
 
-const {analyzeGames}=require('./game-context.cjs');
+const {analyzeGames,requiresFrameRate}=require('./game-context.cjs');
 const {editingSsdFloor}=require('./storage-power-quality.cjs');
 const {profileFor,workloadRequirements}=require('./workload-profile.cjs');
 
@@ -67,7 +67,7 @@ function resolveRequirements(request){
   const minimum=part=>Math.max(0,...rules.filter(r=>r.part===part).map(r=>r.minimum||0));
   const heavy=tasks.some(t=>t.complexity==='heavy'||t.operation!=='interactive');
   const gamingFloor=gaming&&(!light||heavy||prefs.gamingResolution&&prefs.gamingResolution!=='1080p'||
-    /\d\s*(?:fps|фпс|кадр)/iu.test(text));
+    requiresFrameRate(text));
   const required=!!(hw.requiresGpu||prefs.includeGpu||prefs.skus?.['Видеокарты']||graphicsPreference||
     rules.some(r=>r.part==='gpu')||prefs.workloadGpu?.mode==='required'||prefs.workloadGpu?.technology||
     tasks.some(t=>t.operation==='gpu_render')||estimates.some(n=>n.graphics==='dedicated')||gamingFloor||
