@@ -355,7 +355,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const started=performance.now();
       // This transient cache belongs to one running job. Even on a hit the
       // worker loads current stock and the planner validates its chosen parts.
-      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v15',catalog.snapshotId,branches,
+      const key=crypto.createHash('sha256').update(JSON.stringify(['hybrid-seeds-v16',catalog.snapshotId,branches,
         require('./performance-evidence.cjs').getBenchmarkData(),require('./game-context.cjs').getPopularGames(),
         new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Almaty'})])).digest('hex');
       stages.reusedStart=preparedStart?.key===key;
@@ -755,18 +755,24 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     ...(editedComposition?{manualEdit:true}:{}),buildEngine:body.proposalParts||catalogFallback||localCpuReplacement?'validated':'ai'};
   const caseContext={scope:{...scope,request:{...request,coolingReserve:true}},data,searchData,branch,urgencyPlan};
   onCaseContext?.(caseContext);
-  let performanceAlternative=false;
-  if(showPerformanceAlternative&&!scope.minimumEstimate){
+  const canComparePerformance=showPerformanceAlternative&&!scope.minimumEstimate;
+  const findUpgrade=(base,candidates,ms)=>{
     onSearchStage('performance_alternative');
-    const upgrade=strongerGamingBuild(build,{data,branch,organizationId,request,signal,candidates:variants,
-      seedProbe:probeFor('performance_alternative',5000)});
+    return strongerGamingBuild(base,{data,branch,organizationId,request,signal,candidates,
+      seedProbe:probeFor('performance_alternative',ms)});
+  };
+  const upgradeContext=()=>{
+    const {deliveryPriority,...unrestricted}=caseContext.scope.request;
+    return {...caseContext,scope:{...caseContext.scope,request:unrestricted},searchData:data,urgencyPlan:null};
+  };
+  let performanceAlternative=false;
+  if(canComparePerformance){
+    const upgrade=findUpgrade(build,variants,5000);
     if(upgrade){
       performanceAlternative=true;
       if(build.readyDate<=upgrade.readyDate)build.offerRole='earliest';
-      const {deliveryPriority,...unrestricted}=caseContext.scope.request;
-      const upgradeContext={...caseContext,scope:{...caseContext.scope,request:unrestricted},searchData:data,urgencyPlan:null};
       variants.splice(0,shortlistedOffers?0:variants.length,upgrade);
-      variantCaseContexts.splice(0,shortlistedOffers?0:variantCaseContexts.length,upgradeContext);
+      variantCaseContexts.splice(0,shortlistedOffers?0:variantCaseContexts.length,upgradeContext());
       delete build.choiceExplanation;
       build.variants=variants;
     }
@@ -840,6 +846,25 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       }
       offers=decision.selected;
       proposed=decision.proposed;
+      // Selection can change the baseline. Recompute the comparison against
+      // the chosen quote instead of dropping a verified, faster platform or
+      // showing it with the previous processor, price and performance delta.
+      const main=offers[0];
+      if(canComparePerformance&&!offers.some(o=>o.offerRole==='performance')&&
+         (performanceAlternative||partKey(main.parts)!==partKey(build.parts))){
+        const upgrade=findUpgrade(main,distinct,1800);
+        if(upgrade){
+          const [next]=withCaseMenus([upgrade],[{...upgradeContext(),preferCooling}],1);
+          const style=require('./case-preferences.cjs');
+          const index=new Map(rows.map(r=>[r.skuOver,r]));
+          if(next.total<=budgetLimit&&style.matches(style.fromParts(next.parts,index),style.preferences(request))){
+            if(main.readyDate<=next.readyDate)main.offerRole='earliest';
+            delete main.choiceExplanation;
+            offers=[main,next];
+            proposed=new Map([...proposed].filter(([offer])=>offer===main));
+          }
+        }
+      }
       stages.proposedSwaps=proposed.size;
     }catch(error){
       signal?.throwIfAborted();

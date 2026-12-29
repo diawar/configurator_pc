@@ -1263,7 +1263,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
                   if(cannotBeatUtility(baseUtility+efficiencyUtility+score+balance-penalty))continue;
                   const {caseFanRow,caseFanQuantity,coolingFit}=cooling;
                   const total=Math.round((fixedPrice+price)*100)/100;
-                  const maxTransferBusinessDays=Math.max(cpuRow.offer.days,boardRow.offer.days,memoryRow.offer.days,
+                  const maxTransferBusinessDays=Math.max(cpuRow.offer.days,boardRow.offer.days,memoryChoice.offer.days,
                     drive.days,hddRow?.offer.days||0,gpuRow?.offer.days||0,psuRow.offer.days,caseRow.offer.days,days);
                   // Treat 1000/1024, 2000/2048 GB as the same capacity class.
                   // Capacity beyond the useful target is not a reason to spend more.

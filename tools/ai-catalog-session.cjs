@@ -2,6 +2,7 @@
 const {allowsDrive}=require('./ssd-preference.cjs');
 const {editingSsdFloor,ssdCategory}=require('./storage-power-quality.cjs');
 const {ramPlatformFit}=require('./ram-platform-fit.cjs');
+const {offerForQuantity}=require('./urgent-build.cjs');
 // Server-owned catalog snapshot. The model cannot supply tenant or branch.
 const {supportSummary}=require('./cooler-thermal-fit.cjs');
 const {createExactBuildValidator}=require('./exact-build-validator.cjs');
@@ -123,7 +124,11 @@ function createAiCatalogSession({localData,organizationId,city,pickupBranch,requ
     const searchKey=JSON.stringify([category,tokens,minPrice,maxPrice,minStock,filters.map(f=>[f.field,f.op,f.value]),sort]);
     let result=searchResults.get(searchKey);
     if(!result){
-      const candidates=category?(byCategory.get(category)||[]):eligible;
+      const pool=category?(byCategory.get(category)||[]):eligible;
+      const candidates=minStock===1?pool:pool.flatMap(row=>{
+        const offer=offerForQuantity(row,minStock);
+        return !offer?[]:offer===row.offer?[row]:[{...row,offer}];
+      });
       const matchingRequirements=candidates.filter(r=>
         r.offer.quantity>=minStock&&tokens.every(token=>norm([r.skuOver,r.product?.name,r.product?.article,r.product?.manufacturer,...Object.values(spec(r)).flatMap(v=>typeof v==='string'||typeof v==='number'?[v]:Array.isArray(v)?v.filter(x=>typeof x==='string'||typeof x==='number'):[])].join(' ')).includes(token))&&
         filters.every(f=>{

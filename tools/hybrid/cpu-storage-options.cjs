@@ -3,6 +3,7 @@ const {isDesktopRamFormFactor,frontUsbWarnings,socketName,chipsetSocket}=require
 const {ramPlatformFit}=require('../ram-platform-fit.cjs');
 const {isCooler,liquid}=require('../cooler-load-evidence.cjs');
 const {ssdCategory}=require('../storage-power-quality.cjs');
+const {offerForQuantity}=require('../urgent-build.cjs');
 
 // Build complete comparisons around the same graphics card. Price only
 // selects a feasible witness for each CPU and SSD capacity band.
@@ -25,8 +26,9 @@ function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,pl
   const ram=cards.filter(c=>c.category==='Оперативная память'&&allowed(c)&&isDesktopRamFormFactor(c.specifications.formFactor))
     .flatMap(card=>{
       const {capacityGB,moduleCount}=card.specifications,quantity=targetRam/capacityGB;
-      return Number.isInteger(quantity)&&quantity>0&&quantity<=Math.min(card.stock,32)&&Number.isInteger(moduleCount)&&moduleCount>0
-        ?[{card,quantity,cost:card.price*quantity,modules:moduleCount*quantity}]:[];
+      if(!Number.isInteger(quantity)||quantity<1||quantity>32||!Number.isInteger(moduleCount)||moduleCount<1)return [];
+      const offer=offerForQuantity(catalogRows.get(card.skuOver),quantity);
+      return offer?[{card,quantity,cost:offer.price*quantity,modules:moduleCount*quantity}]:[];
     }).sort((a,b)=>a.cost-b.cost);
   const hdd='Жесткие диски 3.5" (для ПК)';
   const retained=anchorParts.filter(p=>index.get(p.skuOver).category===hdd);
@@ -129,7 +131,7 @@ function cpuStorageOptions({anchor,cat,request,budget,cards,index,catalogRows,pl
                   const parts=[part(candidate),part(board),part(kit.card,kit.quantity),part(cooler),part(gpu),
                     part(ssd),part(supply),part(box),...airflow.parts,...retained];
                   const checked=cat.validate({snapshotId:cat.snapshotId,parts});
-                  if(!checked.ok){
+                  if(!checked.ok||checked.total>budget){
                     // Leave budget for the other boards if catalog rules reject several
                     // provisionally compatible configurations on this platform.
                     if(++failures===24)continue boards;

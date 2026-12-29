@@ -184,7 +184,7 @@ function calculateLocalBuildResponse(body,localData,onProgress,organizationId,lo
     if(!local&&!budgetPayment)return data;
     const cached=new Map();
     return {...data,getBuildCandidates(city,branch,options){
-      const key=JSON.stringify([city,branch,options?.priceCity,options?.allOffers===true,options?.quantityOffers===true]);
+      const key=JSON.stringify([city,branch,options?.priceCity,options?.allOffers===true,options?.quantityOffers!==false]);
       if(!cached.has(key))cached.set(key,data.getBuildCandidates(city,branch,{...options,budgetPayment}));
       return cached.get(key);
     }};
@@ -442,7 +442,7 @@ const server=http.createServer(async (req,res)=>{
   if(!/^(127\.0\.0\.1|localhost):\d+$/.test(host)){res.writeHead(403);res.end('Forbidden');return;}
   if(requestedRoute==='/mini-app') {res.writeHead(308,{Location:'/mini-app/'});res.end();return;}
   function json(status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data));}
-  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:4,p1LoanPricingVersion:2,telegramApprovalCoverVersion:3,minimumBudgetEstimateVersion:5,mixedWorkloadVersion:1,requirementProfileVersion:1,gamingShortlistVersion:1,aiQuoteSelectionVersion:1,catalogSearchVersion:1,allocationVersion:6});return;}
+  if(route==='/healthz'&&req.method==='GET'){json(200,{ok:true,officeReviewVersion:4,p1LoanPricingVersion:2,telegramApprovalCoverVersion:3,minimumBudgetEstimateVersion:5,mixedWorkloadVersion:1,requirementProfileVersion:1,gamingShortlistVersion:1,aiQuoteSelectionVersion:1,catalogSearchVersion:1,allocationVersion:7});return;}
   const rawOrganizationId=new URL(req.url||'/',`http://${host}`).searchParams.get('organization_id')||'1';
   const organizationId=Number(rawOrganizationId);
   if(!Number.isSafeInteger(organizationId)||organizationId<1){json(400,{error:'invalid_organization'});return;}

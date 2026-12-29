@@ -67,7 +67,9 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
   }
   const branchWarehouses = new Map();
   const p1 = settings?.paymentPricing === 'p1';
-  function getBuildCandidates(city, branchCode, {allOffers=false,budgetPayment,priceCity=city,quantityOffers=false}={}){
+  // A local unit is not enough for a two-module build. Keep the first
+  // eligible single source for each larger quantity through checkout.
+  function getBuildCandidates(city, branchCode, {allOffers=false,budgetPayment,priceCity=city,quantityOffers=true}={}){
     const targets = getBranches(city);
     if (!branchCode && targets.length > 1) {
       const bySku = new Map();

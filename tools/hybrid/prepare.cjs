@@ -9,6 +9,7 @@ const {frequentWrites}=require('../storage-power-quality.cjs');
 const {gpuRankingValue,gpuResolutionReferenceFps,cpuUpgradeEvidence}=require('../performance-evidence.cjs');
 const {cpuModel}=require('../model-identity.cjs');
 const {cpuStorageOptions}=require('./cpu-storage-options.cjs');
+const {offerForQuantity}=require('../urgent-build.cjs');
 const {choose,measuredGamingPlatform}=require('./platform-choice.cjs');
 const tool=n=>require('../'+n+'.cjs');
 function prepare({cat,localData,scope,platformProbe}){
@@ -57,6 +58,8 @@ const otherPartsMinimum=gaming?['Процессоры','Материнские',
 const gp=graphicsPool(group('Видеокарты'),request,budget,otherPartsMinimum);
 const coolerModels=new Map(v.rows.map(r=>[r.skuOver,r.component?.officialModel]));
 const catalogRows=new Map(v.rows.map(r=>[r.skuOver,r]));
+const lineCost=(card,quantity)=>quantity===1?card.price:
+ (offerForQuantity(catalogRows.get(card.skuOver),quantity)?.price??Infinity)*quantity;
 for(const c of cp){
  const s=c.specifications,cpuRow=catalogRows.get(c.skuOver);
  const boards=boardPool(group('Материнские',(x,card)=>x.socket===s.socket&&allowedCpuChipsets(cpuRow,x.chipset)&&tool('platform-cpu-fit').platformCpuFit(c.name,x)&&
@@ -139,7 +142,7 @@ function suppliesFor(gpu){
    gpuPowerFit(gpu.specifications.powerConnectors,p.specifications)==='yes'));
  return eligiblePsus.get(gpu);
 }
-const fans=cards.filter(c=>c.category===fanCategory),fanCache=new Map();
+const fans=cards.filter(c=>c.category===fanCategory).map(c=>({...c,largerOffers:catalogRows.get(c.skuOver)?.largerOffers})),fanCache=new Map();
 function seedFans(box,board,cooler){
  let boards=fanCache.get(box);
  if(!boards)fanCache.set(box,boards=new Map());
@@ -187,7 +190,7 @@ for(let i=0;i<200000;i++){
 if(unsuitableGpus.has(g)||!canPowerBoard(b,p)||!canMountDrive(b,ssd)||!canWireCooler(b,cl))continue;
 const fits=casesFor(b,cl,g,p),box=pick(i%3===1?fits.all:fits.features);if(!box)continue;
 const q=pick(quantities),ram=m.specifications.capacityGB*q;if(ram<(work?32:16))continue;
-const baseCost=c.price+b.price+m.price*q+cl.price+g.price+ssd.price+p.price+box.price;
+const baseCost=c.price+b.price+lineCost(m,q)+cl.price+g.price+ssd.price+p.price+box.price;
 if(baseCost>budget)continue;
 const airflow=seedFans(box,b,cl);
 if(!airflow)continue;
@@ -223,7 +226,7 @@ function add(pp,why,checked){
  let key=sig(pp);if(!fitsLocks(pp)||seen.has(key))return;
  const items=pp.map(p=>index.get(p.skuOver));if(items.some(x=>!x))return;
  if(!checked){
-   if(items.reduce((t,c,i)=>t+c.price*pp[i].quantity,0)>budget)return;
+   if(items.reduce((t,c,i)=>t+lineCost(c,pp[i].quantity),0)>budget)return;
    const validation=validateCandidate({snapshotId:cat.snapshotId,parts:pp});
    if(!validation.ok)return;
    checked={total:validation.total,w:validation.warnings.length};
@@ -239,7 +242,10 @@ if(independent)add(independent.parts,'fresh platform');
 for(const anchor of [...seen.values()]){
  const ps=anchor.parts.map(p=>({...p})),items=ps.map(p=>index.get(p.skuOver)),at=n=>items.findIndex(x=>x.category.startsWith(n)),ci=at('Процессоры'),gi=at('Видеокарты'),mi=at('Оперативная'), board=items[at('Материнские')].specifications;
  const memory=group('Оперативная',(s,c)=>s.memoryType===board.memoryType&&isDesktopRamFormFactor(s.formFactor)&&!/Intel Only/i.test(c.name)&&s.capacityGB>=16);
- const kits=[{m:items[mi],q:ps[mi].quantity}];for(let n of [32,64])kits.push(...memory.flatMap(m=>[1,2].filter(q=>q*m.specifications.capacityGB===n&&q<=m.stock).map(q=>({m,q}))).sort((a,b)=>a.m.price*a.q-b.m.price*b.q).slice(0,2));
+ const kits=[{m:items[mi],q:ps[mi].quantity}];
+ for(const n of [32,64])kits.push(...memory.flatMap(m=>[1,2]
+   .filter(q=>q*m.specifications.capacityGB===n).map(q=>({m,q,cost:lineCost(m,q)})))
+   .filter(k=>Number.isFinite(k.cost)).sort((a,b)=>a.cost-b.cost).slice(0,2));
  const cpuPool=cp.filter(c=>c.specifications.socket===board.socket),gpuPool=work?[items[gi]]:gp;
  for(const c of cpuPool)for(const g of gpuPool)for(const {m,q} of kits){const pp=ps.slice();pp[mi]={skuOver:m.skuOver,quantity:q};pp[ci]={skuOver:c.skuOver,quantity:1};pp[gi]={skuOver:g.skuOver,quantity:1};add(pp,'catalogue combination');}
 }

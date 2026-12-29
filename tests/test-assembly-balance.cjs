@@ -265,6 +265,39 @@ test('mixed tasks keep the balanced system and audit a faster GPU with a differe
   }
 });
 
+test('compare the actual AI choice even when only a transfer supplies the full RAM kit',async()=>{
+  const {data,request,index}=tradeoffFixture(),calls=[];
+  const ram=index.get('3');
+  ram.offer.quantity=1;
+  ram.largerOffers=[{...ram.offer,quantity:2,local:false,supplier:'Remote',days:5,price:86000}];
+  const stock=data.getOperations();
+  data.getOperations=()=>({...stock,branches:[...stock.branches,
+    {code:'R',name:'Remote',source_label:'Remote',city:'Алматы',kind:'supplier_warehouse',active:true}],
+    routes:[{from_branch:'R',to_branch:'PAV',workdays:5}]});
+  const review=reviewBoth(calls)();
+  let pick;
+  const result=await calculateAiBuildResponse(request,{organizationId:1,hybrid:true,loadData:async()=>data,
+    providerFactory:()=>async input=>{
+      const answer=await review(input);
+      if(input.wishAudit)return answer;
+      const options=JSON.parse(input.input[0].content).options;
+      pick=options.find(o=>o.hardware.cores===6&&o.hardware.premiere?.vramGB===16);
+      return {order:[pick?.id??0],upgrades:[]};
+    }});
+  assert.ok(pick&&pick.id!==0,JSON.stringify(calls));
+  assert.equal(calls.length,2);
+  const main=result.payload.build,next=main?.variants?.[0];
+  assert.equal(main.total,pick.total);
+  assert.equal(next?.total,886000,JSON.stringify(calls));
+  assert.equal(next.offerRole,'performance');
+  assert.doesNotMatch(next.catalogTradeoff,/5700/);
+  for(const offer of [main,next]){
+    const part=offer.parts.find(p=>p.skuOver==='3');
+    assert.deepEqual([part.price,part.quantity,part.supplier,part.transferBusinessDays],[172000,2,'Remote',5]);
+    assert.ok(offer.wishesChecked);
+  }
+});
+
 test('the performance search respects explicit parts, actual stock, workload and final audit',async()=>{
   const {strongerGamingBuild}=require('../tools/catalog-build-options.cjs');
   const {request,data,index,parts}=tradeoffFixture(),branch=data.getBranches()[0];

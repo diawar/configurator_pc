@@ -92,6 +92,26 @@ test('editor can use a supplier with enough units without adding stock across wa
   assert.equal(offerForQuantity(row,5),undefined);
 });
 
+test('normal builds and the AI search price the full line at one eligible warehouse',()=>{
+  const {offerForQuantity}=require('../tools/urgent-build.cjs');
+  const {createAiCatalogSession}=require('../tools/ai-catalog-session.cjs');
+  const data=createCorelabData([{skuOver:'801',name:'RAM',category:'Оперативная память',
+    attributes:{memory_frequency:3200,memory_type:'DDR4',capacity:16},
+    offers:[{price:10000,dealersData:['OVER PAV (1)']},{price:11000,dealersData:['Azerti (2)']}]}]);
+  const [row]=data.getBuildCandidates('Павлодар','PAV');
+  assert.equal(offerForQuantity(row,1).supplier,'OVER PAV');
+  assert.equal(offerForQuantity(row,2).supplier,'Azerti');
+  assert.equal(offerForQuantity(row,3),undefined);
+  const session=createAiCatalogSession({localData:data,organizationId:1,city:'Павлодар',pickupBranch:'PAV',
+    request:{purpose:'Для игр',tasks:'Игры',budget:600000,cpu:'AMD'}});
+  const [pair]=session.search({minStock:2}).items;
+  assert.equal(pair.price,11000);
+  assert.equal(pair.transferBusinessDays,5);
+  assert.equal(session.search({minStock:2,maxPrice:10000}).total,0);
+  assert.equal(session.search({minStock:3}).total,0);
+  assert.equal(session.search({}).items[0].price,10000);
+});
+
 test('manufacturer Sone measurements never become dBA values in selection',()=>{
   const rows=createCorelabData([{skuOver:'803',name:'P8',category:'Охлаждение для корпусов ПК',
     offers:[{price:10000,dealersData:['OVER PAV (2)']}],attributes:{case_fan_noise_sone:0.3}}])

@@ -73,7 +73,7 @@ function scopeData(data,plan,createdAt=new Date().toISOString()){
     const matching=[...bySku.values()].map(offers=>{
       offers.sort((a,b)=>a.row.offer.price-b.row.offer.price||b.row.offer.quantity-a.row.offer.quantity||a.date.localeCompare(b.date));
       const {row}=offers[0];
-      if(!plan.earliest||offers.length===1)return row;
+      if(offers.length===1)return row;
       let stock=row.offer.quantity;
       const largerOffers=[];
       for(const {row:other} of offers.slice(1)){
