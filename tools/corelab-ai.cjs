@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const {calculationIdentity}=require('./calculation-identity.cjs');
 const {validatePartPreferences} = require('./part-preferences.cjs');
 const {analyzeGames}=require('./game-context.cjs');
-const {parseBuildIntake,skipsTaskQuestions}=require('../app/build-intake.js');
+const {parseBuildIntake,resolveBuildBudget,skipsTaskQuestions}=require('../app/build-intake.js');
 const {workloadSchema,validateWorkload}=require('./workload-profile.cjs');
 const {applyWorkloadPolicy,redundantTaskQuestion,taskAcknowledgement,taskClarification,smallFineTuningAssumption}=require('./dialogue-workload-policy.cjs');
 
@@ -410,7 +410,9 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       session.receipts[requestId]={fingerprint};
     }
     const statedBudget=['tasks','discussion'].includes(body.stage)&&!body.selection
-      ?parseBuildIntake(body.message).budget:undefined;
+      ?resolveBuildBudget(body.message):undefined;
+    const needsBudget=body.stage==='tasks'&&!profile.budget&&!statedBudget&&
+      (statedBudget===null||session.needsBudget);
     const skippedTaskQuestions=body.stage==='tasks'&&skipsTaskQuestions(body.message);
     const userMessages=session.history.filter(t=>t.role==='user').map(t=>{try{return JSON.parse(t.content).message||'';}catch{return '';}}).concat(body.message);
     const shortAutoCadAnswer=body.stage==='tasks'&&/^3\s*[dд][.!]*$/iu.test(body.message.trim())&&
@@ -460,6 +462,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       const verified=validateProfile(result.profile);
       if(isIntercityDelivery(body))verified.city=profile.city;
       if(statedBudget)verified.budget=statedBudget;
+      else if(statedBudget===null||needsBudget)verified.budget=profile.budget;
       if(typeof result.reply!=='string'||!result.reply.trim()||typeof result.tasksClear!=='boolean')throw new AIError('ai_invalid_response',502);
       const action=validateAction(result.action??{kind:'answer',platformSocket:null,changeRequest:null});
       if(action.kind==='delivery_options'){
@@ -520,7 +523,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         if(cpuRule)verified.cpu=/ryzen|amd|threadripper/i.test(cpuRule.model)?'AMD':
           /intel|core|^i[3579]/i.test(cpuRule.model)?'Intel':verified.cpu||'На усмотрение специалиста';
         else verified.cpu=verified.cpu||profile.cpu;
-        if(answers.minimumCost||action.intake?.minimumCost)partPreferences.minimumCost=true;
+        if(answers.minimumCost||action.intake?.minimumCost&&!needsBudget)partPreferences.minimumCost=true;
         if(partPreferences.minimumCost&&!statedBudget&&!profile.budget)verified.budget=null;
         const layout=answers.memory||action.intake?.memory;
         if(layout)partPreferences.memoryLayout=layout;
@@ -688,13 +691,14 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         safeResult={...safeResult,reply:taskAcknowledgement(verified.tasks,action.workloadGpu,profile.purpose,safeResult.reply)};
       else if(body.stage==='tasks')
         safeResult={...safeResult,reply:taskClarification(safeResult.reply,verified.tasks,action.workloadGpu,action.workloadProfile,profile.purpose)};
-      if((statedBudget&&body.stage==='tasks')||/₽|\bRUB\b|рубл/iu.test(safeResult.reply)){
+      const checkBudget=body.stage==='tasks'&&(statedBudget!==undefined||needsBudget);
+      if(checkBudget||/₽|\bRUB\b|рубл/iu.test(safeResult.reply)){
         const sentences=safeResult.reply.split(/(?<=[.!?？])\s+|\n+/u);
         const reply=sentences.filter(sentence=>!/₽|\bRUB\b|рубл/iu.test(sentence)&&
-          !(statedBudget&&body.stage==='tasks'&&/\d.*₸|бюджет[^.!?]*\d/iu.test(sentence))).join(' ').trim();
-        const budget=statedBudget&&body.stage==='tasks'?`Учту бюджет ${new Intl.NumberFormat('ru-RU').format(statedBudget)} ₸.`:'';
+          !(checkBudget&&(/\d.*₸|бюджет[^.!?]*\d/iu.test(sentence)||resolveBuildBudget(sentence)!==undefined))).join(' ').trim();
+        const budget=checkBudget&&verified.budget?`Учту бюджет ${new Intl.NumberFormat('ru-RU').format(verified.budget)} ₸.`:'';
         safeResult={...safeResult,reply:[budget,reply].filter(Boolean).join(' ')||
-          'Укажите бюджет в тенге (₸).'};
+          (needsBudget&&safeResult.tasksClear?'Учёл Ваши задачи.':'Укажите бюджет в тенге (₸).')};
       }
       if(skippedTaskQuestions){
         const amount=verified.budget&&new Intl.NumberFormat('ru-RU').format(verified.budget);
@@ -712,6 +716,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       if(action.constraints&&['tasks','discussion','initial_build'].includes(body.stage))session.constraints=action.constraints;
       if(action.rankBy&&['tasks','discussion','initial_build'].includes(body.stage))session.rankBy=action.rankBy;
       if(body.stage==='tasks')session.tasksComplete=safeResult.tasksClear&&!!verified.tasks.trim();
+      if(body.stage==='tasks')session.needsBudget=!!needsBudget;
       session.profile=verified;
       session.workloadProfile=partPreferences.workloadProfile;
       session.workloadGpu=partPreferences.workloadGpu;

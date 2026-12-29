@@ -123,6 +123,56 @@ test('temporary chat limit retries once, preserves payment and offers catalogue 
     assert.doesNotMatch(p.run("messages.children.map(m=>m.innerHTML).join('')"),/Предыдущее предложение/);
   }
 });
+test('without AI a reference price alone prompts for a PC budget and a clear request skips the prompt',()=>{
+  for(const [message,step] of [['Для CS2 показали сборку за 850 тысяч, это дорого','budget'],
+    ['Для CS2 друзья скинули за 850 тысяч. Тысяч за 500 получится?','cpu'],
+    ['Для CS2, 500 или 850 тысяч, пока думаю','budget']]){
+    const p=prototype();p.start();p.choose('Алматы');p.choose('Для игр');
+    p.run('submit('+JSON.stringify(message)+')');
+    assert.equal(p.run('state.step'),step,message);
+    if(step==='budget')p.run('submit("500000")');
+    assert.equal(p.run('state.budget'),500000);
+  }
+});
+test('a parent quoting a more expensive PC sends the requested budget through chat and into the queue',async()=>{
+  const message='Здравствуйте, подскажите по компу. Сын просит на день рождения игровой, скинул мне какой-то за 850 тысяч, говорит дешевле смысла нет брать 😅 Я сам в этом вообще не разбираюсь. Он в раст играет, кс, еще что-то там с друзьями. Хотелось бы конечно подешевле, но чтоб через год опять не пришлось что-то менять. Тысяч за 500 реально что-то хорошее взять? Монитор у него есть, не знаю правда подойдет ли.';
+  const {createChatService}=require('../tools/corelab-ai.cjs');
+  const requests=[],builds=[];
+  const service=createChatService({config:()=>({}),minInterval:0,provider:async()=>({
+    profile:{city:'Алматы',purpose:'Для игр',tasks:'Rust, CS2',budget:850000,cpu:'На усмотрение специалиста',graphicsPreference:null},
+    tasksClear:true,reply:'Подберу за 850 тысяч.',action:{kind:'answer',platformSocket:null,changeRequest:null}
+  })});
+  const p=prototype({search:'',fetcher:async(url,options)=>{
+    if(url.startsWith('api/status'))return {ok:true,json:async()=>({ready:true,catalogLoaded:true,builderAvailable:true,
+      cities:['Алматы'],customerBuildQueue:true})};
+    if(url.startsWith('api/chat')){
+      const body=JSON.parse(options.body);requests.push(body);
+      return {ok:true,json:async()=>service.chat(body)};
+    }
+    if(url.startsWith('api/pc-build')){
+      builds.push(JSON.parse(options.body));
+      return {ok:true,status:200,json:async()=>({state:'done',result:{status:422,payload:{error:'budget_too_low'}}})};
+    }
+    return {ok:true,json:async()=>({})};
+  }});
+  await p.run('statusPromise');p.start();
+  p.run('submit('+JSON.stringify(message)+')');
+  assert.equal(p.run('state.budget'),500000);
+  p.choose('Алматы');
+  await new Promise(setImmediate);
+  if(p.run('state.step')==='budget-payment')p.choose('Полная оплата');
+  if(p.run('state.step')==='cpu')p.choose('На усмотрение специалиста');
+  await new Promise(setImmediate);
+  assert.equal(p.run('state.step'),'build-ready');
+  assert.equal(p.run('state.budget'),500000);
+  assert.equal(requests[0].profile.budget,500000);
+  assert.equal(requests.at(-1).selection.budget,500000);
+  assert.doesNotMatch(p.elements.get('#messages').children.map(m=>m.innerHTML).join(' '),/Подберу за 850/);
+  assert.equal(builds.length,0);
+  p.choose('Рассчитать');
+  await new Promise(setImmediate);
+  assert.deepEqual(builds.map(b=>b.budget),[500000]);
+});
 test('AI intake asks for confirmation before the customer enters the durable queue',async()=>{
   const builds=[];
   const profile={city:'Павлодар',purpose:'Для игр',tasks:'Fallout 4',budget:600000,cpu:'AMD',graphicsPreference:null};

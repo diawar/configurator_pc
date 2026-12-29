@@ -2432,7 +2432,7 @@ function collectIntake(text){
   if(answers.budgetPayment)state.budgetPayment=answers.budgetPayment;
   if(answers.minimumCost||answers.memory)state.partPreferences={skus:{},...state.partPreferences,
     ...(answers.minimumCost?{minimumCost:true}:{}),...(answers.memory?{memoryLayout:answers.memory}:{})};
-  for(const [key,value] of Object.entries(profile))if(!state[key])state[key]=value;
+  for(const [key,value] of Object.entries(profile))if(key==='budget'||!state[key])state[key]=value;
   if(gamingResolution&&profile.purpose!=='Для работы и творчества'&&!state.partPreferences?.gamingResolution)
     state.partPreferences={skus:{},...state.partPreferences,gamingResolution};
   if(urgent!==undefined||localStock)state.partPreferences={skus:{},...state.partPreferences,...(urgent!==undefined?{urgent}:{}),...(localStock?{localStock}: {})};
@@ -3294,9 +3294,7 @@ function submit(text) {
     if(/^(?:нет|оставь(?:те)? прежн\p{L}*\s+сборку|отмена)[.!]?$/iu.test(text)){pending.decline();return;}
   }
   if(['intake','purpose','tasks'].includes(state.step)&&skipsTaskQuestions(text)){
-    const budget=parseBuildIntake(text).budget;
     collectIntake(text);
-    if(budget)state.budget=budget;
     state.pendingAI=null;
     state.skippedTaskQuestions=text;
     if(!state.purpose)state.purpose='Для офиса';

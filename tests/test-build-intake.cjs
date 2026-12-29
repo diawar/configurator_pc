@@ -92,6 +92,55 @@ test('conversational budget order and CPU indifference retain the detailed gamin
   ['до 700 000 ₸',700000],['700',700]])assert.equal(parseBuildIntake(s).budget,amount,s);
 });
 
+test('the requested PC budget wins over a reference price regardless of order or size',()=>{
+ const {stripBuildBudgets}=require('../app/build-intake.js');
+ for(const [message,expected] of [
+   ['Сын скинул ПК за 850 тысяч, тысяч за 500 реально взять?',500000],
+   ['Тыщ за 500 что-то можно собрать? Сын скинул вариант за 850к.',500000],
+   ['Видел за 320к, хочу уложиться в 550 тысяч',550000],
+   ['Готов отдать 620к, в магазине предложили за 380к.',620000],
+   ['За 850 тысяч дорого. Реально собрать за 500 тысяч?',500000],
+   ['Вариант за 850 тысяч, бюджет на ПК 500к.',500000],
+   ['Не за 850к, а за 500к',500000],
+   ['SSD до 35 тысяч, на весь ПК до 500 тысяч',500000],
+   ['Видеокарту до 150к, SSD до 35к',undefined],
+   ['ПК с RTX 5060 тысяч за 500',500000],
+   ['Предлагают за 850 тысяч. А за 500 000 реально собрать?',500000],
+   ['Предложили 850 тысяч или 900 тысяч, мой бюджет 500 тысяч',500000],
+   ['Могу только 500 тысяч, а сын просит за 850 тысяч',500000],
+   ['Плачу 35к в месяц, нужна сборка тысяч за 480.',480000],
+   ['Бюджет ПК 450к. 450 тысяч это потолок.',450000],
+   ['Предложили вариант за 850к, а за 450–500к получится?',500000],
+   ['ПК за 500к или за 850к?',undefined],
+   ['500 или 850 тысяч?',undefined],
+   ['500к, 850к',undefined],
+   ['Показали за 850к, хочется дешевле',undefined],
+   ['Отложил на SSD тысяч за 50',undefined],
+ ])assert.equal(parseBuildIntake(message).budget,expected,message);
+ const text='Сын скинул за 850 тысяч. Тысяч за 500 реально собрать?';
+ assert.equal(stripBuildBudgets(text,500000),'Сын скинул за 850 тысяч.   реально собрать?');
+});
+
+test('uncertain buying limits are clarified even if the model repeats a quoted price',async()=>{
+ const profile={city:'Алматы',purpose:'Для игр',tasks:'CS2',budget:null,cpu:null,graphicsPreference:null};
+ const chat=createChatService({config:()=>({}),minInterval:0,provider:async()=>({
+   profile:{...profile,budget:850000},tasksClear:true,reply:'Бюджет 850 000 ₸.',
+   action:{kind:'answer',platformSocket:null,changeRequest:null}
+ })});
+ const send=(message,sessionId)=>chat.chat({stage:'tasks',message,sessionId,profile,buildEngine:'ai'});
+ const first=await send('Для CS2, 500к или 850к, пока не знаю');
+ assert.equal(first.profile.budget,null);
+ assert.doesNotMatch(first.reply,/850/);
+ assert.equal(nextBuildQuestion({...first.profile,partPreferences:first.partPreferences}),'budget');
+ const second=await send('Играю с друзьями',first.sessionId);
+ assert.equal(second.profile.budget,null);
+ const answer=await send('Давайте тысяч за 500',first.sessionId);
+ assert.equal(answer.profile.budget,500000);
+ const followup=await send('Сын показал ещё один за 850 тысяч',first.sessionId);
+ assert.equal(followup.profile.budget,500000);
+ assert.doesNotMatch(followup.reply,/850/);
+});
+
 test('a complete first description skips all fixed questions',()=>{
   const profile=parse('Срочно нужен ПК в Павлодаре для Cyberpunk 2077 в 2К. Бюджет до 1 100 000 ₸, процессор AMD.');
   assert.equal(profile.city,'Павлодар');

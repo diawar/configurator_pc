@@ -8,11 +8,12 @@ const budgetLabel=String.raw`бюджет(?:\s+(?:на\s+)?(?:пк|сборк[а
 const budgetPrefix=String.raw`(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*(?:${budgetCeiling})?|(?<ceiling>${budgetCeiling}))\s*`;
 const budgetUnits=String.raw`(?:(?<scale>${budgetScale})(?:\s*(?<scaledCurrency>${budgetCurrency}))?|(?<currency>${budgetCurrency}))`;
 const budgetRange=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=]?\s*)?(?:от\s+)?(?<low>${budgetNumber})(?:\s*(?<lowScale>${budgetScale}))?(?:\s*(?:${budgetCurrency}))?\s*(?:[-–—]|до)\s*(?<high>${budgetNumber})(?:\s*(?<highScale>${budgetScale}))?(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}])`,'giu');
-// Разговорная форма «тысяч до 700» сохраняет исходные границы для stripBuildBudgets.
-const leadingScale=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*)?(?<scale>тыс(?:яч)?\.?|тыщ|млн\.?)\s+(?:(?<ceiling>${budgetCeiling})\s+)?(?<amount>\d{1,4}(?:[.,]\d{1,2})?)(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}]|[.,]\d|\s*(?:тыс|тыщ|млн|кадр|fps|фпс|гц|гб|мб|тб|вт|gb|tb|[0-9]))`,'giu');
+// «Тысяч до 700», «тысяч за 500» — единица относится к следующему числу.
+const leadingScale=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*)?(?<scale>тыс(?:яч)?\.?|тыщ|млн\.?)\s+(?:(?<ceiling>${budgetCeiling}|за)\s+)?(?<amount>\d{1,4}(?:[.,]\d{1,2})?)(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}]|[.,]\d|\s*(?:тыс|тыщ|млн|кадр|fps|фпс|гц|гб|мб|тб|вт|gb|tb|[0-9]))`,'giu');
 const budgetPatterns=[
   new RegExp(String.raw`(?<![\p{L}\p{N}])${budgetPrefix}(?<amount>${budgetNumber})\s*${budgetUnits}?(?![\p{L}\p{N}])`,'giu'),
   new RegExp(String.raw`(?<![\p{L}\p{N}+\-])(?<amount>${budgetNumber})\s*${budgetUnits}(?![\p{L}\p{N}])`,'giu'),
+  new RegExp(String.raw`(?<![\p{L}\p{N}])за\s+(?<amount>\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d{5,9})(?![\p{L}\p{N}])`,'giu'),
   new RegExp(String.raw`^\s*(?<amount>${budgetNumber})[.!?]?\s*$`,'giu'),
 ];
 
@@ -23,9 +24,11 @@ function budgetValue(amount,scale){
   return Number(digits.replace(',','.'))*multiplier;
 }
 
+const priceContext=text=>text.split(/[,;.!?\n]|\s+и\s+/iu).at(-1);
+const partPriceContext=context=>componentTypes(context).length>0&&
+  !/(?<!\p{L})(?:пк|компьютер|системник|сборк[ауи])(?!\p{L})/iu.test(context);
 function buildBudgetMentions(text){
   const mentions=[];
-  const partLimit=componentPriceLimit(text);
   // Match the whole range before single amounts so its lower bound cannot win.
   const ranges=[];
   for(const match of text.matchAll(budgetRange)){
@@ -37,35 +40,66 @@ function buildBudgetMentions(text){
     if(!label&&!currency&&!scale)continue;
     if(!label&&!currency&&/^[24]$/u.test(high)&&/^[kк]$/iu.test(scale||''))continue;
     ranges.push({start,end});
-    const context=text.slice(0,start).split(/[,;.!?]|\s+и\s+/iu).at(-1);
-    if(!label&&componentTypes(context).length)continue;
+    const context=priceContext(text.slice(0,start));
+    if(!label&&partPriceContext(context))continue;
     const upper=budgetValue(high,highScale||(budgetValue(high)<1000?lowScale:null));
     const lower=budgetValue(low,lowScale||(budgetValue(low)<1000?highScale:null));
     if(Number.isSafeInteger(lower)&&Number.isSafeInteger(upper)&&lower>0&&lower<=upper)
-      mentions.push({start,end,value:upper});
+      mentions.push({start,end,value:upper,label});
   }
   for(const match of text.matchAll(leadingScale)){
     const {label,scale,amount}=match.groups;
     const start=match.index,end=start+match[0].length;
-    const context=text.slice(0,start).split(/[,;.!?]|\s+и\s+/iu).at(-1);
-    if(ranges.some(r=>start<r.end&&end>r.start)||/\d\s*$/u.test(context))continue;
-    if(!label&&componentTypes(context).length){ranges.push({start,end});continue;}
+    const context=priceContext(text.slice(0,start));
+    if(ranges.some(r=>start<r.end&&end>r.start)||(/\d\s*$/u.test(context)&&!/^за$/iu.test(match.groups.ceiling)))continue;
+    if(!label&&partPriceContext(context)){ranges.push({start,end});continue;}
     const value=budgetValue(amount,scale);
-    if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value});
+    if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value,label,ceiling:match.groups.ceiling});
   }
-  for(const [index,pattern] of budgetPatterns.entries())for(const match of text.matchAll(pattern)){
+  for(const pattern of budgetPatterns)for(const match of text.matchAll(pattern)){
     const {amount,scale,label,ceiling,currency,scaledCurrency}=match.groups;
     const start=match.index,end=start+match[0].trimEnd().length;
     if(ranges.some(range=>start<range.end&&end>range.start))continue;
     if(mentions.some(mention=>start<mention.end&&end>mention.start))continue;
-    if(!label&&partLimit&&index!==2)continue;
     if(!label&&!ceiling&&!currency&&!scaledCurrency&&/^[24]$/u.test(amount)&&/^[kк]$/iu.test(scale||''))continue;
     const value=budgetValue(amount,scale);
+    if(!label){
+      const context=priceContext(text.slice(0,start));
+      if((ceiling||/за\s*$/iu.test(context)||/^за\s/iu.test(match[0]))&&partPriceContext(context)){
+        ranges.push({start,end});
+        continue;
+      }
+    }
     // An unlabeled number followed by words may be FPS, capacity or a date.
     if(ceiling&&!label&&!scale&&!currency&&!scaledCurrency&&!/^\s*(?:[,;.!?]|$)/u.test(text.slice(end)))continue;
-    if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value});
+    if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value,label,ceiling});
   }
   return mentions.sort((a,b)=>a.start-b.start);
+}
+
+// undefined = no stated amounts, null = a price was mentioned but the limit
+// is unclear. In the latter case a model must not guess the customer's budget.
+function resolveBuildBudget(text){
+  const mentions=buildBudgetMentions(text);
+  if(!mentions.length)return undefined;
+  const explicit=new Set(),requested=new Set(),other=new Set();
+  for(const [i,{start,end,value,label,ceiling}] of mentions.entries()){
+    const prefix=text.slice(mentions[i-1]?.end||0,start);
+    const before=prefix.split(/[,;.!?\n]|\s+(?:но|а|зато)\s+/iu).at(-1);
+    const after=text.slice(end,mentions[i+1]?.start).split(/[,;.!?\n]/u)[0];
+    if(/^\s*(?:в\s+месяц|ежемесячно|\/\s*мес)/iu.test(after)||/(?:^|\s)не\s+(?:за\s+)?$/iu.test(before))continue;
+    // «500 или 850 тысяч» gives two options, not a confirmed maximum.
+    if(/^\s*(?:или|либо)\s*(?:за\s+)?\d/iu.test(text.slice(end))||
+       /(?:^|\d\s+)(?:или|либо)(?:\s+за)?$/iu.test(prefix.trim()))continue;
+    if(label){explicit.add(value);continue;}
+    if(/(?<!\p{L})(?:скинул|прислал|показал|предложил|предлагают|посоветовал|наш[её]л|видел|смотрел|стоит|стоил|купил)\p{L}*/iu.test(before)||
+       /^\s*(?:[-–—]\s*)?(?:это\s+)?(?:слишком\s+)?(?:дорого|много|дороговато)/iu.test(after))continue;
+    if(ceiling||/(?:уложиться|мне бы|могу (?:потратить|только|выделить)|готов отдать|хочу|рассчитываю|можно|реально)/iu.test(before)||
+       /^\s*(?:реально|можно|получится|сможете|хватит)/iu.test(after))requested.add(value);
+    else other.add(value);
+  }
+  const amounts=explicit.size?explicit:requested.size?requested:other;
+  return amounts.size===1?[...amounts][0]:null;
 }
 
 function stripBuildBudgets(text,confirmedBudget){
@@ -112,8 +146,8 @@ function parseBuildIntake(text, cities = []) {
       (' '+message.replace(/[^\p{L}\p{N}-]+/gu,' ')+' ').includes(' '+name+' ');
   });
   if(locations.length===1)result.city=locations[0];
-  const budgets=buildBudgetMentions(message);
-  if(budgets.length)result.budget=budgets[0].value;
+  const budget=resolveBuildBudget(message);
+  if(budget)result.budget=budget;
   const resolutions=new Set(buildResolutionMentions(stripBuildBudgets(message)).map(({resolution})=>resolution));
   if(resolutions.size===1)result.gamingResolution=[...resolutions][0];
   else if(!resolutions.size&&/разрешени\p{L}*\s*(?:пока\s*)?не\s*знаю/u.test(message))result.gamingResolution='unknown';
@@ -281,4 +315,4 @@ function nextBuildQuestion(profile) {
 
 if(typeof module==='object'&&module.exports)module.exports={intakeChoices,parseBuildIntake,nextBuildQuestion,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
   componentPriceLimit,componentTypes,splitPartChanges,deliveryQuestion,deliveryChangeRequest,resolveDeliveryDate,
-  stripBuildBudgets,buildResolutionMentions};
+  resolveBuildBudget,stripBuildBudgets,buildResolutionMentions};
