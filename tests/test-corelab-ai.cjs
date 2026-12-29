@@ -684,3 +684,16 @@ test('a named comparison CPU survives the dialogue summary without pinning the p
  assert.equal(first.profile.cpu,null);
  assert.equal(first.partPreferences.platformPreference,undefined);
 });
+
+test('office plus FM 2016: normalised dialogue preserves both tasks without imposing a dedicated GPU',async()=>{
+ const office={...profile,purpose:'Для офиса'};
+ for(const tasks of ['1С и игры, включая Football Manager 2016','Для 1С и игр, например Football Manager 2016.']){
+  const service=createChatService({config:configuration,provider:async()=>result({
+   tasksClear:true,profile:{...office,tasks},action:{kind:'answer',platformSocket:null,changeRequest:null,
+    workloadGpu:{mode:'required',minVramGB:0,technology:null}}})});
+  const response=await service.chat({stage:'tasks',profile:office,message:'для 1с и игр, типа fm2016'});
+  assert.equal(response.partPreferences.workloadGpu.mode,'not_required');
+  assert.deepEqual(response.partPreferences.workloadProfile.tasks.map(t=>t.application),['office','gaming']);
+  assert.doesNotMatch(response.reply,/нужна дискретная/iu);
+ }
+});

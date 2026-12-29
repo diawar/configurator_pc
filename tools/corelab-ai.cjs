@@ -572,7 +572,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       const workloadPolicy=require('./mixed-workload.cjs');
       const currentTasks=verified.tasks||profile.tasks||body.message;
       const mixed=workloadPolicy.mixedPolicy(profile.purpose,{...partPreferences,workloadProfile:action.workloadProfile||partPreferences.workloadProfile},currentTasks);
-      if(mixed.integrated&&!action.constraints?.some(c=>c.part==='gpu')&&!['build_review','build_feedback'].includes(body.stage))
+      if(mixed.integrated&&!/дискретн|видеокарт|\bgpu\b/iu.test(body.message)&&!action.constraints?.some(c=>c.part==='gpu')&&!['build_review','build_feedback'].includes(body.stage))
         action.workloadGpu={mode:'not_required',minVramGB:0,technology:null};
       else if(profile.purpose==='Для игр'&&action.workloadGpu)
         action.workloadGpu={...action.workloadGpu,mode:'required'};
