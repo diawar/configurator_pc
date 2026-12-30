@@ -12,7 +12,9 @@ function preferences(request){
     !/(?:без|не (?:нуж\p{L}*|хочу))\s+(?:\S+\s+)?(?:подсвет|a?rgb|аргб)|(?:подсвет\p{L}*|a?rgb|аргб)\s+не/iu.test(box);
   const lighting=light?(/a[ -]?rgb\b|аргб|адресн\p{L}*\s+подсвет/iu.test(box)?'argb':'rgb'):null;
   const quiet=/(?:^|\s)(?:потише|тих(?:ий|ая|ое|ую|о)|малошумн\p{L}*|тиши[нт]\p{L}*)(?!\p{L})/iu.test(text);
-  return {glass,lighting,quiet};
+  const rules=require('./lighting-policy.cjs').policy(request);
+  const casing=[...rules].find(([scope])=>scope?.test('Корпуса'))?.[1]||rules.get(null);
+  return {glass,lighting,quiet,...(casing==='off'?{noLighting:true}:{})};
 }
 
 // External fan *support*, a header on the board, a photo or an illuminated
@@ -34,6 +36,7 @@ function enclosure(spec,name,fanName){
     ...(installed?{installedFanLighting:installed}:{}),...(spec?.color?{color:spec.color}:{})};
 }
 function matches(facts,prefs){
+  if(prefs.noLighting&&facts.lighting)return false;
   return (!prefs.glass||facts.glass===true)&&(!prefs.lighting||facts.lighting==='argb'||
     prefs.lighting==='rgb'&&facts.lighting==='rgb');
 }

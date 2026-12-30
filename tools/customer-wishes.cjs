@@ -93,7 +93,8 @@ const satisfied=f=>f.status==='met'||f.status==='met_with_limitations';
 const missing=f=>f.priority==='required'&&!satisfied(f);
 function reviewCard(build,findings){
   const {caseOptions,variants,...quote}=build;
-  const notes=findings.filter(f=>f.status!=='met').map(f=>f.evidence);
+  const notes=findings.filter(f=>f.status!=='met').map(f=>f.status==='unknown'
+    ?'Не удалось подтвердить пожелание «'+f.wish+'». '+f.evidence:f.evidence);
   if(notes.length)quote.preferenceNotes=[...new Set(notes)];
   return {...quote,wishesChecked:true};
 }

@@ -50,6 +50,8 @@ async function buildDataFromCorelab(organizationId=1,{timeoutMs=15000,closeConne
   }catch{throw new Error('corelab_catalog_unavailable');}
 }
 function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=1) {
+  const lighting=require('./lighting-policy.cjs');
+  if(!body?.manualEdit)localData=lighting.filterData(localData,lighting.policy(body));
   const minimizeOfficeCaseCost=body.buildEngine==='local'&&body.purpose==='Для офиса';
   let partPreferences;let referenceBuild=null;
   try{
@@ -166,6 +168,7 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
       previousName:previous.name,previousDba:partPreferences.maxFanNoiseDba??partPreferences.maxCoolerNoiseDba,
       selectedName:selected.name,selectedDba:noiseDba};
   }
+  lighting.annotate(build,lighting.policy(body));
   return {status:200,payload:{partPreferences:options.partPreferences,noiseComparison,
     build:{...build,parts:build.parts.map(({skuOver,category,name,productUrl,quantity,price,promotion,bonusPrice,loanPrice,transferBusinessDays})=>
       ({skuOver,category,name,productUrl:typeof productUrl==='string'&&/^https:\/\//i.test(productUrl)?productUrl:null,

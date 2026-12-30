@@ -957,6 +957,19 @@ function stripConfirmedProfileDetails(text,{city,cpu,budgetPayment}){
 
 const {resolveRequirements}=require('./requirement-profile.cjs');
 async function calculateAiBuildResponse(body,options={}){
+  const lighting=require('./lighting-policy.cjs');
+  const lights=lighting.policy(body);
+  if(lights.size&&!body?.manualEdit&&!options.manualEdit&&!options.checkoutOnly&&!options.confirmedOnly&&!options.restoreOffers?.length){
+    const {loadData,initialData}=options;
+    options={...options,initialData:lighting.filterData(initialData,lights),
+      ...(loadData?{loadData:async(...args)=>lighting.filterData(await loadData(...args),lights)}:{})};
+    const result=await calculateWithCatalog(body,options);
+    lighting.annotate(result.payload?.build,lights);
+    return result;
+  }
+  return calculateWithCatalog(body,options);
+}
+async function calculateWithCatalog(body,options){
   if(body?.budgetPayment!==undefined){
     const {loadData}=options;
     const initialData=options.initialData??await loadData();
@@ -1084,7 +1097,7 @@ async function calculateAiBuildResponse(body,options={}){
     if(estimate.status!==200)return reject(estimate.payload.error);
     if(estimate.payload.wishAudit?.state==='unresolved'&&!budgetEstimate(estimate)){
       const missing=estimate.payload.wishAudit.findings.filter(wishReview.missing);
-      if(fps||missing.some(f=>f.status!=='unknown')){
+      if(missing.some(f=>f.status!=='unknown')){
         reject('requirements_unmet');
         return completed(stop(missing.map(f=>f.wish),estimate.payload.wishAudit));
       }
@@ -1110,7 +1123,7 @@ async function calculateAiBuildResponse(body,options={}){
   if(first?.state==='unresolved'&&!budgetEstimate(result)){
     rememberIssue('requirements_unmet','wish_audit');
     let audit=first;
-    if(!args.callBudget||args.callBudget.remaining()>=1){
+    if(first.findings.some(f=>wishReview.missing(f)&&f.status!=='unknown')&&(!args.callBudget||args.callBudget.remaining()>=1)){
       options.signal?.throwIfAborted();
       // One fresh search without rejected seeds. Keep the original audit criteria.
       const retry=await calculateAttempt({...request,repairWishes:first.findings},{
@@ -1125,7 +1138,7 @@ async function calculateAiBuildResponse(body,options={}){
     if(result.payload.wishAudit?.state!=='reviewed'&&!budgetEstimate(result)){
       const missing=audit.findings.filter(wishReview.missing);
       const build=result.payload.build;
-      if(body.queuePolicy!=='ai_required'||!build||fps||missing.some(finding=>finding.status!=='unknown'))
+      if(!build||missing.some(finding=>finding.status!=='unknown'))
         return stop(missing.map(finding=>finding.wish),audit);
       // The exact composition passed price, quantity and compatibility checks.
       // Make the limits of the independent wish audit visible on the quote.

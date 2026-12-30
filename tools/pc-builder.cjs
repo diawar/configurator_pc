@@ -533,7 +533,8 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
       !['Для игр', 'Для офиса', 'Для работы и творчества'].includes(purpose)) {
     return {ok:false, code:'invalid_build_request'};
   }
-  const available = localData.getBuildCandidates(destinationCity);
+  const lights=require('./lighting-policy.cjs');
+  const available = lights.filterData(localData,lights.policy({tasks})).getBuildCandidates(destinationCity);
   for(const [category,sku] of Object.entries(preferred.skus)){
     if(!available.some(row=>row.category===category&&row.skuOver===sku))
       return {ok:false,code:'requested_part_unavailable',city:destinationCity};
