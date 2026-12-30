@@ -829,7 +829,8 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   // that passed fresh exact validation, never a seed or an unaudited swap.
   function technicalFallback(reason,phase,error){
     const primary=offers[0];
-    if(reason!=='ai_provider_retry'||!allowVerifiedFallback||body.repairWishes||catalogFallback||
+    if(!['ai_provider_retry','ai_provider_unavailable','ai_temporarily_limited','ai_funds_exhausted'].includes(reason)||
+       !allowVerifiedFallback||body.repairWishes||catalogFallback||
        !primary?.pickupOptions?.length||primary.total>budgetLimit)return null;
     const location=primary.pickupOptions.find(p=>p.total===primary.total);
     if(!location)return null;
@@ -840,7 +841,8 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     const {variants,caseOptions,offerRole,choiceExplanation,customerTradeoff,choiceSummary,wishesChecked,...quote}=primary;
     onProgress({type:'progress',phase:'catalog_fallback',catalogFallback:true});
     const failure=error.cause||error;
-    const aiIssue=require('./ai-transport.cjs').diagnostic(failure.diagnostic||failure.message);
+    const aiIssue=reason==='ai_provider_retry'
+      ?require('./ai-transport.cjs').diagnostic(failure.diagnostic||failure.message):reason;
     return {status:200,payload:{partPreferences:request.partPreferences,calculationIssue:{reason,phase},aiIssue,
       wishAudit:{state:'unavailable',reason:'Проверка пожеланий ИИ недоступна.'},
       build:{...quote,buildEngine:'validated',catalogFallback:true,preferenceNotes:[

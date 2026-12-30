@@ -2,6 +2,13 @@ import pytest
 from fastapi import HTTPException
 from app.dialogue_views import _decode_openai
 
+
+def test_failed_response_with_explicit_billing_error_is_not_a_generic_502(caplog):
+    with pytest.raises(HTTPException) as exc:
+        _decode_openai({"status": "failed", "error": {"code": "credit_balance_exhausted", "message": "private"}})
+    assert exc.value.status_code == 402
+    assert "credit_balance_exhausted" in caplog.text and "private" not in caplog.text
+
 @pytest.mark.parametrize('status,reason,tokens,expected', [
     ('incomplete', 'max_output_tokens', 2400, 'reason=max_output_tokens output_tokens=2400'),
     ('private status', 'private reason', 'private usage', 'reason=unknown output_tokens=None'),

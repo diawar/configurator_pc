@@ -17,6 +17,21 @@ OPENAI_MODEL_DEFAULT = "gpt-5.5"
 logger = logging.getLogger(__name__)
 
 
+def check_openai_quota(body: object) -> None:
+    """Map only explicit billing errors, never guess from latency or a 5xx."""
+    error = body.get("error") if isinstance(body, dict) else None
+    if not isinstance(error, dict):
+        return
+    codes = ("insufficient_quota", "credit_balance_exhausted", "billing_limit_reached",
+             "billing_hard_limit_reached", "organization_usage_limit_exceeded",
+             "organization_spend_limit_exceeded", "project_spend_limit_exceeded",
+             "api_key_spend_limit_exceeded")
+    for value in (error.get("code"), error.get("type")):
+        if value in codes:
+            logger.warning("OpenAI quota failure code=%s", value)
+            raise HTTPException(402, "OpenAI: исчерпан баланс API или лимит расходов. Проверьте оплату и лимиты аккаунта")
+
+
 def encrypt_key(api_key: str) -> str:
     return encrypt(api_key.encode(), "corelab-ai-settings-v1")
 
@@ -77,18 +92,13 @@ def openai_request(api_key: str, payload: dict | None = None, *, method: str = "
             raise HTTPException(403, "OpenAI API unavailable")
         if response.status_code in (401, 403):
             raise HTTPException(422, "OpenAI отклонил ключ или у ключа нет доступа к модели")
-        if response.status_code == 429:
+        if response.status_code == 429 or response.status_code >= 500:
             try:
                 body = response.json()
-                error = body.get("error") if isinstance(body, dict) else None
             except ValueError:
-                error = None
-            quota_codes = ("insufficient_quota", "credit_balance_exhausted",
-                           "billing_limit_reached", "billing_hard_limit_reached",
-                           "organization_usage_limit_exceeded")
-            if isinstance(error, dict) and (error.get("code") in quota_codes
-                                           or error.get("type") == "insufficient_quota"):
-                raise HTTPException(402, "OpenAI: исчерпан баланс API или лимит расходов. Проверьте оплату и лимиты аккаунта")
+                body = None
+            check_openai_quota(body)
+        if response.status_code == 429:
             raise HTTPException(429, "OpenAI ограничил запрос: проверьте лимит или баланс аккаунта")
         if response.status_code == 404:
             raise HTTPException(404, "OpenAI не нашёл указанную модель")

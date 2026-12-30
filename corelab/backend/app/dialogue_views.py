@@ -11,7 +11,7 @@ from jsonschema import ValidationError, validate
 from sqlalchemy.orm import Session
 from fastapi.responses import JSONResponse
 
-from .ai_research import decrypt_key, openai_request
+from .ai_research import check_openai_quota, decrypt_key, openai_request
 from .app_brand import APP_NAME
 from .config import get_settings
 from .db import get_db
@@ -92,6 +92,7 @@ def _provider(db, organization_id):
 
 def _decode_openai(result):
     if result.get("status") != "completed":
+        check_openai_quota(result)
         status = result.get("status")
         status = status if status in ("incomplete", "failed", "cancelled", "queued", "in_progress") else "unknown"
         details = result.get("incomplete_details") or {}

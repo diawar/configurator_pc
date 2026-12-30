@@ -1206,13 +1206,13 @@ function midrangeGaming(){
 test('transport failure in selection or audit keeps an exact budget-checked estimate, never a false audit',async()=>{
  const {body,data}=midrangeGaming();
  const message='Сын скинул игровой ПК за 850 тысяч. Он в раст играет, кс, с друзьями. Тысяч за 500 реально что-то хорошее взять?';
- const run=async(phase,extra='')=>{
+ const run=async(phase,extra='',failure=null)=>{
    const calls=[],text=message+extra;
    const output=await productionCalculate({...body,budget:500000,tasks:text,conversation:[{role:'user',text}]},
     {organizationId:1,loadData:async()=>data,hybrid:true,providerFactory:()=>async input=>{
      const stage=input.wishAudit?'wish_audit':'selection';
      calls.push(stage);
-     if(stage===phase)throw Object.assign(Error(input.wishAudit?'ai_http_502':'ai_response_lost'),
+     if(stage===phase)throw Object.assign(Error(failure||(input.wishAudit?'ai_http_502':'ai_response_lost')),
        {diagnostic:input.wishAudit?'sensitive upstream error text':undefined});
      return {order:[0],upgrades:[]};
     }});
@@ -1231,6 +1231,11 @@ test('transport failure in selection or audit keeps an exact budget-checked esti
    assert.equal(payload.wishAudit.state,'unavailable');
    assert.match(payload.build.preferenceNotes.join(' '),/ИИ не смог/);
  }
+ const quota=await run('wish_audit','','ai_http_402');
+ assert.equal(quota.status,200);
+ assert.deepEqual(quota.payload.calculationIssue,{reason:'ai_funds_exhausted',phase:'wish_audit'});
+ assert.equal(quota.payload.aiIssue,'ai_funds_exhausted');
+ assert.equal(quota.payload.build.catalogFallback,true);
  for(const constraint of [' Строго 240 FPS',' Только RTX 5090',' В 4K',' Хочу 64 ГБ памяти']){
    assert.equal((await run('wish_audit',constraint)).payload.build,undefined,constraint);
  }

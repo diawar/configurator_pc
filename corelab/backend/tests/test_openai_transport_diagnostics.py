@@ -45,6 +45,13 @@ def test_connect_error_has_only_one_safe_retry_and_does_not_log_exception(monkey
 @pytest.mark.parametrize("status,body,expected", [
     (401, {"error": "private"}, 422),
     (429, {"error": {"code": "insufficient_quota", "message": "private"}}, 402),
+    (429, {"error": {"code": "credit_balance_exhausted"}}, 402),
+    (429, {"error": {"code": "project_spend_limit_exceeded"}}, 402),
+    (429, {"error": {"code": "organization_spend_limit_exceeded"}}, 402),
+    (429, {"error": {"code": "api_key_spend_limit_exceeded"}}, 402),
+    (502, {"error": {"type": "insufficient_quota", "message": "private"}}, 402),
+    (502, {"error": {"message": "private insufficient_quota"}}, 502),
+    (429, {"error": {"code": "slow_down"}}, 429),
     (429, {"error": {"message": "private"}}, 429),
     (504, {"error": "private"}, 502),
 ])

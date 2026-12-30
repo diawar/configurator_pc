@@ -451,7 +451,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
           // Continue a self-contained request through the real selection queue.
           // Retain the customer's words, never invent a successful AI answer.
           if(body.stage!=='tasks'||session.history.length||body.buildEngine!=='ai'||!statedBudget||
-             !['ai_unavailable','ai_timeout'].includes(error.code)||profile.purpose!=='Для игр'||
+             !['ai_unavailable','ai_timeout','ai_quota_exceeded'].includes(error.code)||profile.purpose!=='Для игр'||
              !analyzeGames(body.message).titles.length)throw error;
           dialogueIssue=require('./ai-transport.cjs').diagnostic(error.reason||error.code);
           result={...catalogueStart,profile:{...profile,tasks:body.message}};
