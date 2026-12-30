@@ -134,6 +134,50 @@ test('without AI a reference price alone prompts for a PC budget and a clear req
     assert.equal(p.run('state.budget'),500000);
   }
 });
+test('repair before city, then a new PC, then a side question preserves the exact intake step',async()=>{
+  const {createChatService}=require('../tools/corelab-ai.cjs');
+  const turns=[],requests=[];
+  const service=createChatService({config:()=>({}),minInterval:0,provider:async(_,input)=>{
+    const turn=JSON.parse(input.at(-1).content);
+    turns.push(turn);
+    const build=turns.length===2;
+    return {intent:build?'build':'repair',reply:build?'Учёл игры.':'По поводу выезда уточните у менеджера.',
+      tasksClear:true,profile:build?{...turn.currentProfile,tasks:'Dota 2',budget:450000}:
+        {city:'Астана',purpose:'Для офиса',tasks:'ремонт',budget:150000,cpu:'Intel'},
+      action:{kind:'answer',platformSocket:null,changeRequest:null}};
+  }});
+  const p=prototype({search:'',fetcher:async(url,options)=>{
+    if(url.startsWith('api/status'))return {ok:true,json:async()=>({ready:true,catalogLoaded:true,builderAvailable:true,
+      cities:['Алматы','Павлодар'],customerBuildQueue:true})};
+    if(url.startsWith('api/chat')){
+      const body=JSON.parse(options.body);requests.push(body);
+      return {ok:true,json:async()=>service.chat(body)};
+    }
+    return {ok:true,json:async()=>({})};
+  }});
+  await p.run('statusPromise');p.start();
+  const send=async text=>{p.run('submit('+JSON.stringify(text)+')');await new Promise(setImmediate);};
+  await send('А вы можете приехать домой, посмотреть мой компьютер? Он сильно шумит и выключается в играх.');
+  assert.equal(requests[0].profile.city,null);
+  assert.equal(p.run('state.step'),'tasks');
+  assert.equal(p.run('state.budget??null'),null);
+  assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/выезда/);
+  p.run('reset(true)');p.start();p.choose('Павлодар');p.choose('Для игр');
+  await send('Хочу новый компьютер для Dota 2 за 450 тысяч');
+  if(p.run('state.step')==='budget-payment')p.choose('Полная оплата');
+  assert.equal(p.run('state.step'),'cpu');
+  assert.equal(p.run('form.hidden'),false);
+  await send('А вы ремонтируете старый ПК? За ремонт просят 150 тысяч.');
+  assert.equal(turns.at(-1).intakeStep,'cpu');
+  p.choose('Вернуться к подбору');
+  assert.equal(p.run('state.step'),'cpu');
+  assert.equal(p.run('state.budget'),450000);
+  assert.equal(p.run('state.tasks'),'Dota 2');
+  assert.equal(p.run('state.city'),'Павлодар');
+  assert.equal(p.run('state.purpose'),'Для игр');
+  assert.equal(requests.length,3);
+});
+
 test('AI clarifies games, UI asks for missing budget and accepts a conversational answer',async()=>{
   const {createChatService}=require('../tools/corelab-ai.cjs');
   let calls=0;
@@ -168,7 +212,7 @@ test('a parent quoting a more expensive PC sends the requested budget through ch
   const {createChatService}=require('../tools/corelab-ai.cjs');
   const requests=[],builds=[];
   const service=createChatService({config:()=>({}),minInterval:0,provider:async()=>({
-    profile:{city:'Алматы',purpose:'Для игр',tasks:'Rust, CS2',budget:850000,cpu:'На усмотрение специалиста',graphicsPreference:null},
+    profile:{city:null,purpose:'Для игр',tasks:'Rust, CS2',budget:850000,cpu:'На усмотрение специалиста',graphicsPreference:null},
     tasksClear:true,reply:'Подберу за 850 тысяч.',action:{kind:'answer',platformSocket:null,changeRequest:null}
   })});
   const p=prototype({search:'',fetcher:async(url,options)=>{
@@ -187,6 +231,7 @@ test('a parent quoting a more expensive PC sends the requested budget through ch
   await p.run('statusPromise');p.start();
   p.run('submit('+JSON.stringify(message)+')');
   assert.equal(p.run('state.budget??null'),null);
+  await new Promise(setImmediate);
   p.choose('Алматы');
   await new Promise(setImmediate);
   if(p.run('state.step')==='budget-payment')p.choose('Полная оплата');

@@ -627,7 +627,8 @@ async function aiTurn(message, selection, stageOverride=null) {
     const request=state.pendingAI?.message===message?state.pendingAI:{
       requestId:globalThis.crypto?.getRandomValues?Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join(''):undefined,
       sessionId:state.sessionId,stage:stageOverride||(state.step==='tasks'?'tasks':'discussion'),message,
-      profile:{city:state.city,purpose:state.purpose,tasks:state.tasks||'',budget:state.budget||null,cpu:state.cpu||null,graphicsPreference:state.graphicsPreference||null},
+      profile:{city:state.city||null,purpose:state.purpose||null,tasks:state.tasks||'',budget:state.budget||null,cpu:state.cpu||null,graphicsPreference:state.graphicsPreference||null},
+      ...(state.step==='tasks'?{intakeCities:organizationCities,intakeStep:state.intakeStep||'tasks'}:{}),
       partPreferences:state.partPreferences||null,selection,buildEngine:noAiMode?'local':'ai',
       ...(isIntercityDelivery(state)?{intercityDelivery:true}:{}),...(state.deliveryCity?{deliveryCity:state.deliveryCity}:{}),
       ...(stageOverride==='initial_build'&&state.catalogOnly?{catalogOnly:true}:{})};
@@ -659,14 +660,42 @@ async function aiTurn(message, selection, stageOverride=null) {
     state.pendingAI=null;
     removeMessage(pending);
     state.sessionId=result.sessionId;
+    if(request.stage==='tasks'&&result.intent&&result.intent!=='build'){
+      state.step='tasks';
+      bot('<p>'+escapeHTML(result.reply).replace(/\n/g,'<br>')+'</p>');
+      if(request.intakeStep!=='intake'){
+        choices('Продолжить с сохранёнными ответами?',['Вернуться к подбору'],()=>{
+          const step=request.intakeStep;
+          delete state.intakeStep;
+          if(step==='build-ready')showBuildReady();
+          else if(step==='budget')askBudget();
+          else if(step==='budget-payment')askBudgetPayment();
+          else if(step==='tasks'&&state.tasks){
+            state.step='tasks';
+            textMode('Опишите задачи…','Продолжите обсуждение Ваших задач.');
+          }else continueIntake();
+        });
+      }
+      textMode('Напишите сообщение…','Можно продолжить разговор или попросить подобрать новый ПК.');
+      return;
+    }
+    if(request.stage==='tasks'){
+      delete state.intakeStep;
+      collectIntake(message,true);
+      if(!result.profile.tasks&&result.tasksClear&&state.tasks)result.profile.tasks=state.tasks;
+      if(!result.profile.cpu&&state.cpu)result.profile.cpu=state.cpu;
+      if(result.partPreferences)result.partPreferences={...state.partPreferences,...result.partPreferences};
+    }
     if(selection)state.aiSelectionSent=true;
     if(state.step==='proposal'&&state.currentBuild&&result.action?.kind==='delivery_options'){
       await offerDeliveryDates(deliveryQuestion(message),currentGeneration,deliveryChangeRequest(message));
       return;
     }
     const profile=result.profile;
-    if(request.stage==='tasks')
-      for(const key of ['city','purpose'])profile[key]=request.profile[key];
+    if(request.stage==='tasks'){
+      for(const key of ['city','purpose'])if(request.profile[key])profile[key]=request.profile[key];
+      if(!request.profile.city&&!organizationCities?.includes(profile.city))profile.city=null;
+    }
     if(request.stage==='tasks'&&result.budgetPayment)state.budgetPayment=result.budgetPayment;
     Object.assign(state,profile);
     if(result.skippedTaskQuestions)state.skippedTaskQuestions=message;
@@ -2313,6 +2342,8 @@ function choices(question, options, next, grid = false, preface = '') {
     group.append(button);
   }
   box.append(group);
+  if(['city','cpu','budget-payment','build-ready'].includes(state.step)&&canInterpretIntake())
+    textMode('Или задайте вопрос…','Ответы для подбора сохранятся.',false,false,false);
   scrollLatest();
   return group;
 }
@@ -2336,11 +2367,11 @@ function askCity(opening=false) {
     const firstName=telegram?.initData?telegram.initDataUnsafe?.user?.first_name:null;
     const name=typeof firstName==='string'?firstName.trim().slice(0,100):'';
     const greeting=name?`Здравствуйте, ${escapeHTML(name)}!`:'Здравствуйте!';
-    question=`${greeting} ${cityQuestion}`;
+    question=canInterpretIntake()?`${greeting} Чем могу помочь? Напишите вопрос или выберите город для подбора нового ПК.`:`${greeting} ${cityQuestion}`;
   }
   const options=intercityAssembly?[...cities,'Другой город']:cities;
   choices(question,options,chooseCity,true);
-  if(opening&&!demoMode)textMode('Или опишите задачу сразу…','Можно указать город, задачи, комплектующие и бюджет.',false,false,false);
+  if(opening&&!demoMode)textMode('Напишите вопрос или опишите задачу…','Можно указать город, задачи, комплектующие и бюджет.',false,false,false);
 }
 
 function publicDeliveryUrl(value){
@@ -2438,7 +2469,7 @@ function collectIntake(text,interpret=false){
   if(answers.minimumCost||answers.memory)state.partPreferences={skus:{},...state.partPreferences,
     ...(answers.minimumCost?{minimumCost:true}:{}),...(answers.memory?{memoryLayout:answers.memory}:{})};
   for(const [key,value] of Object.entries(profile))if(key==='budget'||!state[key])state[key]=value;
-  if(gamingResolution&&profile.purpose!=='Для работы и творчества'&&!state.partPreferences?.gamingResolution)
+  if(gamingResolution&&profile.purpose!=='Для работы и творчества'&&(!state.partPreferences?.gamingResolution||interpret))
     state.partPreferences={skus:{},...state.partPreferences,gamingResolution};
   if(urgent!==undefined||localStock)state.partPreferences={skus:{},...state.partPreferences,...(urgent!==undefined?{urgent}:{}),...(localStock?{localStock}: {})};
   state.intakeText=[state.intakeText,text].filter(Boolean).join('\n').slice(0,1900);
@@ -3264,8 +3295,8 @@ function submit(text) {
     if(canInterpretIntake()&&/\p{L}/u.test(text)&&!state.currentBuild){
       input.removeAttribute('aria-invalid');
       user(text);input.value='';resizeAnswer();
+      state.intakeStep='budget';
       state.step='tasks';
-      collectIntake(text,true);
       void aiTurn(text);
       return;
     }
@@ -3316,6 +3347,12 @@ function submit(text) {
     refreshBrief();
     return;
   }
+  if(canInterpretIntake()&&['intake','city','purpose','tasks','budget-payment','cpu','build-ready'].includes(state.step)){
+    state.intakeStep||=state.step;
+    state.step='tasks';
+    void aiTurn(text);
+    return;
+  }
   switch(state.step) {
     case 'deliverycity':
       void saveDeliveryCity(text);
@@ -3323,14 +3360,11 @@ function submit(text) {
     case 'intake':
     case 'purpose':
       input.maxLength=500;
-      collectIntake(text,canInterpretIntake());
-      if(text.trim()!==state.city&&canInterpretIntake()){
-        state.pendingIntake=[state.pendingIntake,text].filter(Boolean).join('\n').slice(0,1900);
-      }
+      collectIntake(text);
       continueIntake();
       break;
     case 'tasks':
-      collectIntake(text,canInterpretIntake());
+      collectIntake(text);
       if(isBelowMinimumBudget(state.budget)){
         state.tasks=parseBuildIntake(text).tasks||state.tasks;
         askForMinimumBudget(state.budget);

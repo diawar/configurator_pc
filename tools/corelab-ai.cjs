@@ -51,7 +51,7 @@ function dialogueInput(history,context){
     if(bytes>180000)break;
     turns.unshift(...pair);
   }
-  return [...turns,{role:'user',content}];
+  return [...turns.map(({role,content})=>({role,content})),{role:'user',content}];
 }
 const GRAPHICS_PREFERENCES = ['RTX 5060','RTX 5060 Ti','RTX 5070','RTX 5080'];
 const profileSchema = {
@@ -92,8 +92,9 @@ function requestedResolutionChange(message){
   return last?(/^(?:4k|4к|2160p)$/.test(last)?'4K':
     /^(?:qhd|wqhd|2k|2к|1440p)$/.test(last)?'1440p':'1080p'):null;
 }
-const instructions = `Ты ИИ-помощник компьютерного магазина. Говори по-русски, обращайся на Вы, отвечай кратко и содержательно. Клиент уже выбрал новый системный блок и город. Не называй имя магазина, если оно не передано в проверенном контексте. Уточни выпуск игры, если клиент назвал только серию и её выпуски существенно различаются по требованиям.
-rankBy — актуальные пожелания по приоритету, [] если нет. Место на столе — deskArea, компактность — volume, тишина — noiseDba. Сохраняй в profile.tasks все пожелания клиента, включая стиль, запреты и приоритеты. Не путай оформление с игрой. Если смысл существенно меняет выбор и неясен, задай один вопрос с tasksClear=false. Цель диалога — собрать все данные для расчёта. Извлекай из каждого ответа сразу все пожелания и исправления с учётом истории. Не спрашивай повторно известное. Суммы в тенге (₸). 300к = 300 000 ₸. В profile.budget запиши личный предел клиента на весь системный блок. Вычисляй однозначные относительные суммы, включая доли от цены чужого ПК, разницу и остаток после вычета периферии. Не переноси цену примера, детали или ежемесячный платёж в бюджет. Если смысл неоднозначен, оставь budget=null и дай интерфейсу уточнить сумму. При ответе на вопрос о бюджете сохрани ранее собранные задачи и пожелания.
+const taskGoal="Цель диалога — собрать все данные для расчёта. Извлекай из каждого ответа сразу все пожелания и исправления с учётом истории. Не спрашивай повторно известное. Суммы в тенге (₸). 300к = 300 000 ₸. В profile.budget запиши личный предел клиента на весь системный блок. Вычисляй однозначные относительные суммы, включая доли от цены чужого ПК, разницу и остаток после вычета периферии. Не переноси цену примера, детали или ежемесячный платёж в бюджет. Если смысл неоднозначен, оставь budget=null и дай интерфейсу уточнить сумму. При ответе на вопрос о бюджете сохрани ранее собранные задачи и пожелания.";
+const instructions = `Ты ИИ-помощник компьютерного магазина. Говори по-русски, обращайся на Вы, отвечай кратко и содержательно. Не называй имя магазина, если оно не передано в проверенном контексте. Уточни выпуск игры, если клиент назвал только серию и её выпуски существенно различаются по требованиям.
+rankBy — актуальные пожелания по приоритету, [] если нет. Место на столе — deskArea, компактность — volume, тишина — noiseDba. Сохраняй в profile.tasks все пожелания клиента, включая стиль, запреты и приоритеты. Не путай оформление с игрой. Если смысл существенно меняет выбор и неясен, задай один вопрос с tasksClear=false. Суммы в тенге (₸).
 Blender Cycles GPU поддерживает NVIDIA CUDA/OptiX, AMD HIP и Intel oneAPI: без явно выбранного движка не ограничивай подбор CUDA. Это верно и для смешанных задач с играми и Photoshop. Явный OptiX требует NVIDIA; CPU-рендеринг не превращай в GPU-рендеринг. Premiere допускает разные GPU: рекомендуемые 8 ГБ для 4K не превращай в обязательный минимум без обоснованного требования. Слово «желательна» соответствует preferred, «обязательна» — required. Не требуй вторую программу. При достаточных задачах передай tasksClear=true и не спрашивай бюджет: его запросит интерфейс.
 Не добавляй полей сверх схемы. Несколько игр — одна группа gaming в tasks и отдельные записи в needs. Сохраняй названия в profile.tasks.
 Интерфейс сам показывает доступные элементы управления. Никогда не предлагай нажать кнопки и не придумывай кнопки FPS или производительности. Если нужен ответ клиента, задай вопрос обычным текстом, tasksClear=false и action.kind=clarify. Если tasksClear=true, не задавай уточняющих вопросов и не проси дополнительных действий: только кратко подтверди задачи. Обычные Word и 1С достаточны для перехода дальше; сложность уточняй лишь при явно неоднозначной тяжёлой нагрузке.
@@ -115,7 +116,26 @@ class AIError extends Error {
 function loadConfig() {
   return {provider:'corelab',organizationId:1};
 }
-function validateProfile(p) {
+const intents=['build','upgrade','repair','consultation','other'];
+const intakeSchema={...schema,properties:{...schema.properties,
+  intent:{type:'string',enum:intents},
+  profile:{...profileSchema,properties:{...profileSchema.properties,
+    city:{type:['string','null']},purpose:{type:['string','null'],enum:[...PURPOSES,null]}}}},
+  required:[...schema.required,'intent']};
+function isIntake(input){
+  try{return JSON.parse(input.at(-1).content).stage==='tasks';}catch{return false;}
+}
+function dialogueSpec(input,usb=false){
+  if(!isIntake(input))return {instructions:instructions+(usb?usbWarningInstruction:'')+buildStageInstruction+performanceEvidenceInstruction+workloadInstruction+advantagesInstruction,schema};
+  return {schema:intakeSchema,instructions:taskGoal+'\n'+instructions.split('Когда backend')[0]+workloadInstruction+
+    '\nНа любом шаге, даже после выбора города, задач и бюджета, возможен отдельный вопрос. Определи намерение последней реплики. Если это отступление, ответь на него с intent consultation, repair, upgrade или other, не изменяй условия сборки. Короткие ответы на текущий вопрос анкеты относятся к build.'+
+    '\nДо любых правил подбора определи intent. build — хочет подобрать новый ПК, узнать стоимость сборки или продолжает её подбор. upgrade — модернизация имеющегося ПК. repair — неисправность, диагностика, выезд. consultation — вопрос без запроса сборки. other — остальное. Упоминание игр при поломке не означает заказ нового ПК. Если намерение неясно, уточни его. Для всех intent кроме build отвечай по существу, tasksClear=false, kind=answer, не запускай анкету и не требуй город, бюджет или назначение. Не обещай выезд и не выдумывай услуги или контакты, при необходимости предложи обратиться к менеджеру. Не ставь диагноз дистанционно. Если клиент затем попросит новую сборку, перейди к build. Не переноси характеристики старого ПК в требования без просьбы. Для build неизвестные city и purpose оставляй null, город, назначение, бюджет и CPU уточнит интерфейс. Используй все уже полученные ответы.'};
+}
+function validateProfile(p,partial=false) {
+  if(partial&&p){
+    const checked=validateProfile({...p,city:p.city??'—',purpose:p.purpose??PURPOSES[0]});
+    return {...checked,city:p.city??null,purpose:p.purpose??null};
+  }
   if(!p||(typeof p.city!=='string'||!p.city.trim()||p.city.length>120)||!PURPOSES.includes(p.purpose)||typeof p.tasks!=='string'||p.tasks.length>4000||!(p.budget===null||(Number.isSafeInteger(p.budget)&&p.budget>0))||!(p.cpu===null||CPUS.includes(p.cpu))||!(p.graphicsPreference==null||GRAPHICS_PREFERENCES.includes(p.graphicsPreference)))throw new AIError('invalid_profile');
   return {city:p.city,purpose:p.purpose,tasks:p.tasks,budget:p.budget,cpu:p.cpu,graphicsPreference:p.graphicsPreference??null};
 }
@@ -165,7 +185,7 @@ function verifiedReply(message,build) {
     return `Состав прошёл автоматическую проверку совместимости${build.warnings?.length?`; есть предупреждения: ${build.warnings.join('; ')}`:''}. Детали указаны в карточке сборки.`;
   return 'Текущее проверенное предложение показано в карточке сборки. Можете уточнить состав, стоимость, сроки или попросить пересчёт.';
 }
-function decodeResponse(data) {
+function decodeResponse(data,partial=false) {
   if(data.status!=='completed')throw new AIError('ai_incomplete',502);
   const messages=(data.output||[]).filter(item=>item.type==='message');
   const content=messages.flatMap(item=>item.content||[]);
@@ -173,10 +193,11 @@ function decodeResponse(data) {
   let result;
   try{result=JSON.parse(content.filter(item=>item.type==='output_text').map(item=>item.text).join(''));}catch{throw new AIError('ai_invalid_response',502);}
   if(typeof result.reply!=='string'||!result.reply.trim()||result.reply.length>8000||typeof result.tasksClear!=='boolean')throw new AIError('ai_invalid_response',502);
-  try{result.profile=validateProfile(result.profile);result.action=validateAction(result.action);}catch{throw new AIError('ai_invalid_response',502);}
-  return {reply:result.reply,tasksClear:result.tasksClear,profile:result.profile,action:result.action};
+  try{result.profile=validateProfile(result.profile,partial);result.action=validateAction(result.action);}catch{throw new AIError('ai_invalid_response',502);}
+  return {reply:result.reply,tasksClear:result.tasksClear,profile:result.profile,action:result.action,...(partial?{intent:result.intent}:{})};
 }
 async function callOpenAI(config, input, fetcher=fetch, {signal}={}) {
+  const spec=dialogueSpec(input,true);
   if(config.provider!=='openai')throw new AIError('unsupported_provider',503);
   if(!config.apiKey||!config.model)throw new AIError('ai_not_configured',503);
   let response;
@@ -184,7 +205,7 @@ async function callOpenAI(config, input, fetcher=fetch, {signal}={}) {
     response=await fetcher('https://api.openai.com/v1/responses',{
       method:'POST',redirect:'error',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(45000)]):AbortSignal.timeout(45000),
       headers:{Authorization:`Bearer ${config.apiKey}`,'Content-Type':'application/json'},
-      body:JSON.stringify({model:config.model,reasoning:{effort:config.reasoningEffort||'medium'},store:false,instructions:instructions+usbWarningInstruction+buildStageInstruction+performanceEvidenceInstruction+workloadInstruction+advantagesInstruction,input,max_output_tokens:2400,text:{format:{type:'json_schema',name:'corelab_dialogue',strict:true,schema}}})
+      body:JSON.stringify({model:config.model,reasoning:{effort:config.reasoningEffort||'medium'},store:false,instructions:spec.instructions,input,max_output_tokens:2400,text:{format:{type:'json_schema',name:'corelab_dialogue',strict:true,schema:spec.schema}}})
     });
   }catch{throw new AIError('ai_unavailable',502);}
   if(!response.ok){
@@ -192,7 +213,7 @@ async function callOpenAI(config, input, fetcher=fetch, {signal}={}) {
     throw new AIError(response.status===401?'ai_auth_failed':rateLimited?'ai_rate_limited':'ai_unavailable',rateLimited?429:502);
   }
   let data;try{data=await response.json();}catch{throw new AIError('ai_invalid_response',502);}
-  return decodeResponse(data);
+  return decodeResponse(data,isIntake(input));
 }
 function internalHeaders(secret, organizationId, body) {
   const timestamp=String(Math.floor(Date.now()/1000));
@@ -204,7 +225,7 @@ async function callCorelabAI(config, input, fetcher=fetch, {signal}={}) {
   const base=process.env.CORELAB_INTERNAL_API;
   const secret=process.env.CORELAB_INTERNAL_SECRET||process.env.SESSION_SECRET;
   if(!base||!secret||!Number.isSafeInteger(config.organizationId)||config.organizationId<1)throw new AIError('ai_not_configured',503);
-  const body=JSON.stringify({instructions:instructions+buildStageInstruction+performanceEvidenceInstruction+workloadInstruction+advantagesInstruction,input,schema});
+  const body=JSON.stringify({...dialogueSpec(input),input});
   let response;
   try{response=await fetcher(`${base}/api/v1/internal/ai/dialogue?organization_id=${config.organizationId}`,{
     method:'POST',redirect:'error',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(245000)]):AbortSignal.timeout(245000),
@@ -233,7 +254,7 @@ async function callCorelabAI(config, input, fetcher=fetch, {signal}={}) {
     throw Object.assign(new AIError('ai_unavailable',502),{reason});
   }
   let data;try{data=await response.json();}catch{throw new AIError('ai_invalid_response',502);}
-  try{return {reply:data.reply,tasksClear:data.tasksClear,profile:validateProfile(data.profile),action:validateAction(data.action)};}
+  try{return {reply:data.reply,tasksClear:data.tasksClear,profile:validateProfile(data.profile,isIntake(input)),action:validateAction(data.action),...(isIntake(input)?{intent:data.intent}:{})};}
   catch{throw new AIError('ai_invalid_response',502);}
 }
 async function corelabAIStatus(organizationId,fetcher=fetch,{detail=false}={}) {
@@ -373,7 +394,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     if(id){if(typeof id!=='string'||!sessions.has(id))throw new AIError('session_expired',409);session=sessions.get(id);}
     else {
       if(sessions.size>=100)throw new AIError('server_busy',503);
-      session={profile:validateProfile(body.profile),history:[],touched:now(),busy:false,lastCall:-Infinity};
+      session={profile:validateProfile(body.profile,body.stage==='tasks'),history:[],touched:now(),busy:false,lastCall:-Infinity};
       id=firstId||crypto.randomBytes(24).toString('hex');
     }
     if(session.busy||(!isButtonTurn(body)&&!['build_review','build_feedback'].includes(body.stage)&&now()-session.lastCall<minInterval))throw new AIError('request_in_progress',429);
@@ -397,6 +418,12 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     const previousWorkload=partPreferences.workloadProfile;
     // Frontend profile is accepted only at initialization or the structured budget/CPU step.
     let profile=session.profile;
+    if(!profile.city||!profile.purpose){
+      profile=validateProfile({...profile,city:profile.city||body.profile?.city,purpose:profile.purpose||body.profile?.purpose},body.stage==='tasks');
+    }
+    if(body.stage==='tasks'&&['budget-payment','cpu','build-ready'].includes(body.intakeStep)&&!session.discussionStarted){
+      profile=validateProfile({...profile,budget:profile.budget??body.profile?.budget??null,cpu:profile.cpu??body.profile?.cpu??null});
+    }
     const hasSelection=['discussion','initial_build'].includes(body.stage)&&Boolean(body.selection);
     const firstSelection=hasSelection&&!session.discussionStarted;
     const revisingBudget=hasSelection&&body.stage==='initial_build'&&body.buildEngine==='ai'&&
@@ -418,11 +445,13 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     const needsBudget=body.stage==='tasks'&&!profile.budget&&!statedBudget&&
       (statedBudget===null||session.needsBudget);
     const skippedTaskQuestions=body.stage==='tasks'&&skipsTaskQuestions(body.message);
-    const userMessages=session.history.filter(t=>t.role==='user').map(t=>{try{return JSON.parse(t.content).message||'';}catch{return '';}}).concat(body.message);
+    const buildHistory=session.history.filter(turn=>!turn.consultation);
+    const userMessages=buildHistory.filter(t=>t.role==='user').map(t=>{try{return JSON.parse(t.content).message||'';}catch{return '';}}).concat(body.message);
     const shortAutoCadAnswer=body.stage==='tasks'&&/^3\s*[dд][.!]*$/iu.test(body.message.trim())&&
       /\bautocad\b|автокад/iu.test([userMessages.at(-2),profile.tasks].join(' '));
     const dialogueMessage=shortAutoCadAnswer?'В AutoCAD работаю с 3D-моделями.':body.message;
     const context={stage:body.stage,currentProfile:profile,
+      ...(['intake','city','purpose','tasks','budget','cpu','budget-payment','build-ready'].includes(body.intakeStep)?{intakeStep:body.intakeStep}:{}),
       partPreferences,message:dialogueMessage,
       verifiedBuild:['discussion','build_review','build_feedback'].includes(body.stage)?session.verifiedBuild??null:null,
       previousBuild:body.stage==='build_feedback'?session.previousBuild??null:null,
@@ -474,7 +503,17 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       }
       if(signal?.aborted)throw new AIError('request_interrupted',409);
       // Validate injected adapters too, and never grant a payment/build capability from model text.
-      const verified=validateProfile(result.profile);
+      if(body.stage==='tasks'&&result.intent!=null&&result.intent!=='build'){
+        if(!intents.includes(result.intent)||typeof result.reply!=='string'||!result.reply.trim())throw new AIError('ai_invalid_response',502);
+        const response={intent:result.intent,reply:result.reply.slice(0,2000),tasksClear:false,
+          profile,partPreferences,action:{kind:'answer',platformSocket:null,changeRequest:null},sessionId:id,buildsReady:false};
+        session.history.push({...historyTurn,consultation:true},{role:'assistant',consultation:true,content:JSON.stringify({intent:response.intent,reply:response.reply})});
+        session.profile=profile;
+        session.touched=now();
+        if(requestId)session.receipts[requestId]={fingerprint,response};
+        return response;
+      }
+      const verified=validateProfile(result.profile,body.stage==='tasks');
       if(isIntercityDelivery(body))verified.city=profile.city;
       if(['tasks','discussion'].includes(body.stage)&&!body.selection){
         const mentions=buildBudgetMentions(body.message);
@@ -541,8 +580,9 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         if(!userMessages.some(t=>/\b(?:AMD|Intel|Ryzen|Celeron|Pentium|Core\s+i[3579])\b/iu.test(t)))verified.cpu=profile.cpu;
       }
       if(body.stage==='tasks'){
-        verified.city=profile.city;
-        verified.purpose=profile.purpose;
+        verified.city=profile.city||verified.city;
+        if(!profile.city&&Array.isArray(body.intakeCities)&&!body.intakeCities.includes(verified.city))verified.city=null;
+        verified.purpose=profile.purpose||verified.purpose;
         if(!verified.tasks.trim())verified.tasks=profile.tasks;
         verified.graphicsPreference??=profile.graphicsPreference;
         const answers=require('../app/build-intake.js').intakeChoices(body.message);
@@ -567,7 +607,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
           action.constraints=rules;
         }
         if(answers.budgetPayment||action.intake?.payment)session.budgetPayment=action.intake?.payment||answers.budgetPayment;
-        if(profile.purpose==='Для игр')partPreferences.gamingResolution=parseBuildIntake(body.message).gamingResolution||partPreferences.gamingResolution||'1080p';
+        if(verified.purpose==='Для игр')partPreferences.gamingResolution=parseBuildIntake(body.message).gamingResolution||partPreferences.gamingResolution||'1080p';
       }
       // Summarizing the workload must preserve an explicit comparison request.
       // A comparison reference is never a pinned CPU or a socket requirement.
@@ -760,6 +800,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       session.touched=now();
       session.discussionStarted=['initial_build','discussion','build_review','build_feedback'].includes(body.stage)||session.discussionStarted;
       const response={...safeResult,action,profile:verified,partPreferences,sessionId:id,buildsReady:false,
+        ...(body.stage==='tasks'?{intent:'build'}:{}),
         ...(session.budgetPayment&&body.stage==='tasks'?{budgetPayment:session.budgetPayment}:{}),
         ...(catalogFallback?{catalogFallback:true}:{}),
         ...(dialogueIssue?{dialogueIssue}:{}),
@@ -811,7 +852,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
   },dialogueForBuild(request){
     const session=sessions.get(request?.sessionId);
     if(!session||!matchesBuildProfile(session.profile,request))return [];
-    return require('./customer-wishes.cjs').dialogue(session.history);
+    return require('./customer-wishes.cjs').dialogue(session.history.filter(turn=>!turn.consultation));
   },recordBuild,recordLocalBuild,recordBuildError,recordedBudgetIssue,runBuild,prepareQueuedBuild,restoreQueuedResult,
     recordDeliveryCity(sessionId,createdAt,city){
       const session=sessions.get(sessionId);

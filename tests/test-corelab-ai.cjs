@@ -273,6 +273,25 @@ test('Mini App uses CoreLab settings without reading a local key file',async()=>
     if(oldSecret===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=oldSecret;
   }
 });
+test('consultation keeps dialogue context but does not leak into the new PC requirements',async()=>{
+ const blank={city:null,purpose:null,tasks:'',budget:null,cpu:null};
+ const service=createChatService({config:configuration,minInterval:0,provider:async(_,input)=>{
+   if(input.length===1)return {...result(),intent:'repair',reply:'Уточните возможность выезда у менеджера.',profile:blank};
+   assert.match(input[0].content,/гудит/);
+   assert.ok(input.every(t=>!('consultation' in t)));
+   return {...result(),intent:'build',tasksClear:true,reply:'Подберу офисный ПК.',profile:{...blank,
+     city:'Алматы',purpose:'Для офиса',tasks:'Word',budget:250000}};
+ }});
+ const first=await service.chat({stage:'tasks',message:'Старый компьютер гудит. Есть выезд?',profile:blank});
+ assert.equal(first.intent,'repair');
+ const next=await service.chat({stage:'tasks',sessionId:first.sessionId,profile:blank,message:'Тогда новый для Word в Алматы до 250 тысяч'});
+ assert.equal(next.profile.city,'Алматы');
+ assert.equal(next.profile.budget,250000);
+ const dialogue=service.dialogueForBuild({...next.profile,sessionId:next.sessionId});
+ assert.match(JSON.stringify(dialogue),/Word/);
+ assert.doesNotMatch(JSON.stringify(dialogue),/гудит/);
+});
+
 test('Responses adapter sends key only to fixed endpoint, schema and store:false',async()=>{
   const answer=await callOpenAI(configuration(),[{role:'user',content:'Игры'}],async(url,opts)=>{
     assert.equal(url,'https://api.openai.com/v1/responses');assert.equal(opts.redirect,'error');
@@ -280,6 +299,7 @@ test('Responses adapter sends key only to fixed endpoint, schema and store:false
     const body=JSON.parse(opts.body);assert.equal(body.store,false);assert.equal(body.text.format.strict,true);
     assert.deepEqual(body.reasoning,{effort:'medium'});
     assert.ok(body.instructions.includes('verifiedBuild'));
+    assert.ok(body.instructions.length<=12000);
     return {ok:true,json:async()=>({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(result())}]}]})};
   });
   assert.equal(answer.tasksClear,false);
