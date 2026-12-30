@@ -34,7 +34,7 @@ function lighting(row){
   // https://1stplayer.com/wp-content/uploads/2025/12/Mi2-A-specifications-1.pdf
   const label=[row.product?.manufacturer,row.product?.name,row.product?.article,row.name].join(' ');
   if(row.category==='Корпуса'&&/1st\s*player/iu.test(label)&&
-    /(?:^|[-\s])[1-9]F[17]R?(?:[-\s]|$)/iu.test(label))return 'on';
+    /(?:^|[-\s])[1-9]FA?[17]R?(?:[-\s]|$)/iu.test(label))return 'on';
   const names=[row.product?.name,row.product?.article,row.name,...specs.flatMap(s=>[s.preinstalledFans,s.lighting,s.backlight])];
   let off=false;
   for(const value of names){

@@ -14,6 +14,7 @@ const select=request=>filterData({getBuildCandidates:()=>rows},policy(request)).
 test('186 excludes onboard and factory fan lights for local and AI intake',()=>{
   assert.equal(lighting(row('Корпуса','1stPlayer T7-P T7-P-WH-4F7-W White')),'on');
   assert.equal(lighting(row('Корпуса','1stPlayer Mi2-A-WH-2F1R-W-1F1-W')),'on');
+  assert.equal(lighting(row('Корпуса','1stPlayer WD7 WD7-WH-4FA7-W-2FA7R-W White')),'on');
   assert.equal(lighting(row('Корпуса','1stPlayer Mi2-A-WH')),'unknown');
   for(const request of [{tasks},{tasks:'без подсветки'},{tasks:'ПК',conversation:[{role:'user',text:tasks}]}])
     assert.deepEqual(select(request),rows.slice(-2));
