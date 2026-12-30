@@ -109,7 +109,11 @@ export function SettingsPage() {
 
   async function testConnection() {
     setBusy(true); setError(''); setMessage('')
-    try { await api(`/${provider}/test`, 'POST', {}); setMessage(`Подключение работает. Модель ${state?.model_id} доступна.`) }
+    try {
+      const result = await api(`/${provider}/test`, 'POST', {})
+      if (result?.status !== 'success' || !result.model_id) throw new Error('Не удалось подтвердить ответ модели.')
+      setMessage(`Модель ${result.model_id} ответила на тестовый запрос.`)
+    }
     catch (e) { setError(e instanceof Error ? e.message : 'Не удалось проверить подключение') }
     finally { setBusy(false) }
   }

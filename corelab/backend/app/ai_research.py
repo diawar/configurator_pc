@@ -5,7 +5,6 @@ import logging
 import re
 from time import monotonic
 from urllib.parse import urlsplit
-from urllib.parse import quote
 
 import httpx
 from cryptography.fernet import InvalidToken
@@ -110,16 +109,6 @@ def openai_request(api_key: str, payload: dict | None = None, *, method: str = "
         return response.json()
     except ValueError as exc:
         raise HTTPException(502, {"code": "ai_response_unreadable"}) from exc
-
-
-def verify_model_access(api_key: str, model_id: str) -> bool:
-    try:
-        openai_request(api_key, method="GET", url=f"https://api.openai.com/v1/models/{quote(model_id, safe='._-')}")
-    except HTTPException as exc:
-        if exc.status_code == 404:
-            raise HTTPException(422, "Ключ работает, но указанная модель недоступна этому аккаунту") from exc
-        raise
-    return True
 
 
 def _domain(url: str) -> str:

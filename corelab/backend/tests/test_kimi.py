@@ -28,7 +28,11 @@ def test_kimi_credentials_selection_and_deletion(catalog_client, monkeypatch):
     assert client.get("/api/v1/admin/settings/ai/active").json()["provider"] == "kimi"
     assert client.get("/api/v1/admin/settings/kimi").json()["model_id"] == "kimi-k2.5"
     called = []
-    monkeypatch.setattr(kimi, "verify_model_access", lambda key, model: called.append((key, model)))
+    def generate(key, path, payload):
+        assert path == "/chat/completions"
+        called.append((key, payload["model"]))
+        return {"choices": [{"finish_reason": "stop", "message": {"content": '{"reply":"OK"}'}}]}
+    monkeypatch.setattr("app.dialogue_views.kimi_request", generate)
     assert client.post("/api/v1/admin/settings/kimi/test", json={}, headers=headers).status_code == 200
     assert called == [(secret, "kimi-k2.5")]
     assert client.post("/api/v1/admin/settings/ai/openai/activate", json={}, headers=headers).status_code == 200

@@ -115,6 +115,25 @@ def _decode_openai(result):
         raise HTTPException(502, "ИИ вернул некорректный ответ") from exc
 
 
+def verify_model_response(row):
+    """Use the Mini App's inference path without creating a customer session."""
+    schema = {"type": "object", "properties": {"reply": {"type": "string"}},
+              "required": ["reply"], "additionalProperties": False}
+    try:
+        data = _dialogue(row, "Return a JSON object with the requested reply.",
+                         [{"role": "user", "content": "Set reply to OK."}], schema, mode="connection_test")
+    except HTTPException as exc:
+        if exc.status_code in (401, 403, 404):
+            raise HTTPException(422, "Провайдер отклонил запрос. Проверьте ключ и доступ к выбранной модели.") from exc
+        if isinstance(exc.detail, dict):
+            raise HTTPException(exc.status_code, "Не получен полный ответ модели. Повторите проверку.") from exc
+        raise
+    except (AttributeError, KeyError, TypeError):
+        raise HTTPException(502, "Не удалось прочитать ответ модели.") from None
+    if data["reply"].strip().upper() != "OK":
+        raise HTTPException(502, "Модель не вернула ожидаемый тестовый ответ.")
+
+
 def _dialogue(row, instructions, turns, schema, mode="dialogue", observe=None):
     audit_recovery = mode == "audit_recovery"
     if audit_recovery:
@@ -124,13 +143,13 @@ def _dialogue(row, instructions, turns, schema, mode="dialogue", observe=None):
     key = decrypt_key(row.encrypted_api_key)
     if row.provider == "openai":
         # Leave more of the short interactive budget for the structured reply.
-        low_reasoning_modes = ("dialogue", "explanation", "planner_fast", "audit_fast", "selection_recovery")
+        low_reasoning_modes = ("dialogue", "connection_test", "explanation", "planner_fast", "audit_fast", "selection_recovery")
         result = openai_request(key, {
             "model": row.model_id, "reasoning": {"effort": "low" if mode in low_reasoning_modes else "medium"}, "store": False,
             "instructions": instructions, "input": turns,
             # Responses includes reasoning in this limit. A complete selection
             # and its alternatives need more room than a short chat reply.
-            "max_output_tokens": 16384 if audit_recovery or mode == "selection_recovery" else 8192 if mode in ("planner", "planner_review", "audit_fast") else 4800 if mode == "explanation" else 4096 if mode == "planner_fast" else 2400,
+            "max_output_tokens": 512 if mode == "connection_test" else 16384 if audit_recovery or mode == "selection_recovery" else 8192 if mode in ("planner", "planner_review", "audit_fast") else 4800 if mode == "explanation" else 4096 if mode == "planner_fast" else 2400,
             "text": {"format": {"type": "json_schema", "name": "corelab_dialogue",
                                 "strict": True, "schema": schema}},
         })
@@ -144,7 +163,7 @@ def _dialogue(row, instructions, turns, schema, mode="dialogue", observe=None):
             instructions + " Верни JSON по схеме: " + json.dumps(schema, ensure_ascii=False))
         messages = [{"role": "system", "content": system_text}] + turns
         payload = {"model": row.model_id, "messages": messages,
-                   "response_format": {"type": "json_object"}, "max_tokens": 3200 if mode == "explanation" else 2400}
+                   "response_format": {"type": "json_object"}, "max_tokens": 512 if mode == "connection_test" else 3200 if mode == "explanation" else 2400}
         if row.provider == "kimi":
             if row.model_id == "kimi-k3":
                 # K3 always reasons. Bound the combined reasoning/final output budget;

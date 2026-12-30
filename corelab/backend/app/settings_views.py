@@ -15,7 +15,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from PIL import Image, UnidentifiedImageError
 
-from .ai_research import OPENAI_MODEL_DEFAULT, decrypt_key, encrypt_key, verify_model_access
+from .ai_research import OPENAI_MODEL_DEFAULT, encrypt_key
+from .dialogue_views import verify_model_response
 from .db import get_db
 from .models import AIProviderSetting, AuditLog, Organization, User
 from .platform_admin import require_replacement_company_admin
@@ -176,7 +177,7 @@ def settings_router(admin_dependency, chief_dependency, csrf_dependency, *, cata
         row = db.get(AIProviderSetting, (current_organization_id(db, user), "openai"))
         if row is None:
             raise HTTPException(409, "Сначала сохраните API-ключ OpenAI")
-        verify_model_access(decrypt_key(row.encrypted_api_key), row.model_id)
+        verify_model_response(row)
         db.add(AuditLog(user_id=user.id, action="settings.openai_connection_tested", object_type="ai_provider", object_id="openai",
                         details={"model_id": row.model_id, "status": "success"}))
         db.commit()
@@ -222,7 +223,7 @@ def settings_router(admin_dependency, chief_dependency, csrf_dependency, *, cata
         row = db.get(AIProviderSetting, (current_organization_id(db, user), "kimi"))
         if row is None:
             raise HTTPException(409, "Сначала сохраните API-ключ Kimi")
-        kimi.verify_model_access(decrypt_key(row.encrypted_api_key), row.model_id)
+        verify_model_response(row)
         db.add(AuditLog(user_id=user.id, action="settings.kimi_connection_tested", object_type="ai_provider", object_id="kimi",
                         details={"model_id": row.model_id, "status": "success"}))
         db.commit()
@@ -269,7 +270,7 @@ def settings_router(admin_dependency, chief_dependency, csrf_dependency, *, cata
         row = db.get(AIProviderSetting, (current_organization_id(db, user), "openrouter"))
         if row is None:
             raise HTTPException(409, "Сначала сохраните API-ключ OpenRouter")
-        openrouter.verify_model_access(decrypt_key(row.encrypted_api_key), row.model_id)
+        verify_model_response(row)
         db.add(AuditLog(user_id=user.id, action="settings.openrouter_connection_tested", object_type="ai_provider",
                         object_id="openrouter", details={"model_id": row.model_id, "status": "success"}))
         db.commit()

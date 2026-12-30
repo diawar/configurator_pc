@@ -111,7 +111,10 @@ def test_openrouter_settings_are_private_and_used_by_internal_dialogue(catalog_c
     assert client.get("/api/v1/admin/settings/ai/active").json()["provider"] == "openrouter"
     assert client.get("/api/v1/admin/settings/openrouter").json() == {
         "provider": "OpenRouter", "configured": True, "model_id": "moonshotai/kimi-k2.5"}
-    monkeypatch.setattr(openrouter, "verify_model_access", lambda secret, model: secret == key and model == row.model_id)
+    def generate(secret, path, payload):
+        assert secret == key and path == "/chat/completions" and payload["model"] == row.model_id
+        return {"choices": [{"finish_reason": "stop", "message": {"content": '{"reply":"OK"}'}}]}
+    monkeypatch.setattr(dialogue_views, "openrouter_request", generate)
     assert client.post("/api/v1/admin/settings/openrouter/test", headers=headers).status_code == 200
     body = json.dumps({"instructions": "Answer", "input": [{"role": "user", "content": "hello"}],
                        "schema": {"type": "object"}}).encode()
