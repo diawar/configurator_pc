@@ -7,6 +7,7 @@ const build=(sku,total=100,day=10)=>({total,readyDate:'2026-12-'+day,caseAppeara
 const input=offers=>({offers,rows:[],request:{budget:150},conversation:[{role:'user',text:'стиль киберпанк'}]});
 test('external requests survive an incorrect hard rejection but required PC outputs stay binding',async()=>{
  for(const [wish,scope,blocked] of [['с клавой и мышкой',undefined,false],['можно пока к нему подключить?',undefined,false],
+   ['Спрашивает стоимость с клавиатурой и мышью, но бюджет пока не указан.','external',false],
    ['Нужен сканер','external',false],['Два выхода HDMI для мониторов','external',true],['32 ГБ памяти','system',true]]){
    const offers=[build('box')];
    const result=await review({...input(offers),provider:async()=>({choice:0,reason:'Проверка',findings:[

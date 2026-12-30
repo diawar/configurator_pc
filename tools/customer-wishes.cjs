@@ -95,8 +95,8 @@ function assess(findings,i,wishes){
     const item=wishes?.[n]||{wish,priority,interpretation};
     // Also handle older checkpoints and short follow-up questions without a named device.
     const external=/клав(?:иатур|[аоуы]й?(?!\p{L}))|мыш(?:к|ь|и)|монитор|телевиз|наушник|веб.?камер|перифери|к нему подключить/iu.test(wish);
-    const system=/hdmi|displayport|usb|type.?c|bluetooth|wi.?fi|порт[а-я]*\s|разъ[её]м|выход|видеокарт|процессор|памят|блок питания|корпус|накопител|ssd|fps|фпс|герц|\d+\s*(?:гц|hz|к|₸|тг)|бюджет/iu;
-    if((scope==='external'||external)&&!system.test(wish+' '+item.interpretation)&&
+    const system=/hdmi|displayport|usb|type.?c|bluetooth|wi.?fi|порт[а-я]*\s|разъ[её]м|выход|видеокарт|процессор|памят|блок питания|корпус|накопител|ssd|fps|фпс|герц|\d+\s*(?:гц|hz|к|₸|тг)|бюджет(?!\s+(?:пока\s+)?не\s+(?:указан|задан|определ))/iu;
+    if((scope==='external'||external)&&!system.test(wish)&&
        !/нет (?:нужного )?(?:выхода|разъёма|порта)|отсутствует (?:выход|порт|разъём)/iu.test(report.evidence)){
       return {...item,priority:'preferred',status:'met_with_limitations',
         evidence:/подключ|экран|телевиз|монитор/iu.test(wish+' '+item.interpretation)

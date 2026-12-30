@@ -64,9 +64,11 @@ function annotate(offers,rows,request){
     if(!gpu)continue;
     const proof=evidence(index.get(gpu.skuOver),request);
     const notes=new Set(offer.preferenceNotes||[]);
-    if(encode&&proof?.encoder)notes.add('Для трансляции доступно аппаратное кодирование '+proof.encoder+'. Частота кадров при трансляции не измерялась.');
+    if(encode&&proof?.encoder&&![...notes].some(n=>n.includes(proof.encoder.split(' ')[1])&&/FPS|кадр/iu.test(n)))
+      notes.add('Для трансляции доступно аппаратное кодирование '+proof.encoder+'. Частота кадров при трансляции не измерялась.');
     if(encode&&!proof?.encoder)notes.add('Аппаратное кодирование для трансляции не подтверждено.');
     if(level&&!proof?.adequate)notes.add('Не удалось подтвердить рекомендуемый уровень производительности видеокарты для вашей нагрузки.');
+    if(display)notes.delete('Для подключения внешнего устройства нужно сверить его разъёмы с разъёмами ПК.');
     if(display)notes.add(proof?.hdmi?'У видеокарты есть HDMI. Проверьте наличие входа HDMI на вашем экране.':
       'Перед покупкой сверьте выходы видеокарты и входы экрана. Наличие HDMI у этой модели не подтверждено.');
     if(notes.size)offer.preferenceNotes=[...notes];
