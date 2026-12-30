@@ -411,9 +411,21 @@ function disableMessageActions(){
   quoteActions=null;
   activeChoice=null;
 }
+function consultationReply(reply,intent){
+  if(organizationId!==1||!['upgrade','repair'].includes(intent))return reply;
+  // Older responses may still invite customers to send details to the assistant.
+  return reply.split(/(?<=[.!?])(?=\s)|(?=\n)/u).filter(sentence=>
+    !/^\s*(?:если\s+(?:вы\s+)?(?:пришл[её]те|отправите|укажете|напишете)|пришлите|присылайте|отправьте|напишите|укажите|поделитесь|я помогу|помогу оценить)/iu.test(sentence)||
+    /менеджер|консультант/iu.test(sentence)).join('').trim();
+}
 function managerContact(reply,intent){
   if(organizationId!==1||(!['repair','upgrade'].includes(intent)&&!/менеджер|консультант|связаться с магазином/iu.test(reply)))return '';
-  return '<p><a class="manager-whatsapp" href="https://wa.me/77710130020" target="_blank" rel="noopener noreferrer">Написать менеджеру в WhatsApp</a></p>';
+  const guidance=intent==='upgrade'
+    ?'По вопросам модернизации ПК обратитесь к нашему менеджеру в WhatsApp. Отправьте ему список комплектующих или фото характеристик вашего ПК.'
+    :intent==='repair'?'По вопросам ремонта и выезда мастера обратитесь к нашему менеджеру в WhatsApp.'
+    :'По этому вопросу обратитесь к нашему менеджеру в WhatsApp.';
+  const intro=/менеджер|консультант/iu.test(reply)?'':'<p>'+guidance+'</p>';
+  return intro+'<p><a class="manager-whatsapp" href="https://wa.me/77710130020" target="_blank" rel="noopener noreferrer">Написать менеджеру в WhatsApp</a></p>';
 }
 function bot(html, pending=false) {
   disableMessageActions();
@@ -667,7 +679,8 @@ async function aiTurn(message, selection, stageOverride=null) {
     state.sessionId=result.sessionId;
     if(request.stage==='tasks'&&result.intent&&result.intent!=='build'){
       state.step='tasks';
-      bot('<p>'+escapeHTML(result.reply).replace(/\n/g,'<br>')+'</p>'+managerContact(result.reply,result.intent));
+      const answer=consultationReply(result.reply,result.intent);
+      bot((answer?'<p>'+escapeHTML(answer).replace(/\n/g,'<br>')+'</p>':'')+managerContact(answer,result.intent));
       if(request.intakeStep!=='intake'){
         choices('Продолжить с сохранёнными ответами?',['Вернуться к подбору'],()=>{
           const step=request.intakeStep;

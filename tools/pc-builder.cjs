@@ -434,6 +434,26 @@ function buildPc(options) {
     if(withoutGpu.ok)withoutGpu.build.warnings.push('Желательная дискретная видеокарта не вошла в бюджет; выбран вариант со встроенной графикой.');
     return withoutGpu;
   }
+  // Price minimisation happens inside the workload tier. A missing tier
+  // must not erase a compatible quote or weaken an explicit customer rule.
+  const goal=policy.resourceTargets;
+  if(goal.memoryGB>policy.minMemoryGB||goal.ssdGB>policy.minSsdGB||
+     goal.cores>0||goal.vramGB>policy.minVramGB){
+    const sized={...policy,minMemoryGB:Math.max(policy.minMemoryGB,goal.memoryGB),
+      minSsdGB:Math.max(policy.minSsdGB,goal.ssdGB),recommendedCores:goal.cores,
+      hw:{...policy.hw,minVramGB:Math.max(policy.hw.minVramGB,goal.vramGB)}};
+    const fit=searchCapacity({...options,policy:sized},preferences,sized);
+    if(fit.ok||fit.code==='catalog_probe_limit')return fit;
+    // An unavailable CPU, GPU or drive tier should not also halve the RAM.
+    if(sized.minMemoryGB>policy.minMemoryGB&&(goal.cores||goal.vramGB||goal.ssdGB)){
+      const memory={...policy,minMemoryGB:sized.minMemoryGB};
+      const partial=searchCapacity({...options,policy:memory},preferences,memory);
+      if(partial.ok||partial.code==='catalog_probe_limit')return partial;
+    }
+  }
+  return searchCapacity(options,preferences,policy);
+}
+function searchCapacity(options,preferences,policy){
   // Search the recommended capacity first. Economical estimates use the
   // admission floor, never an arbitrary higher recommendation.
   const floor=policy.minSsdGB||(policy.officeOnly?1:480);
@@ -1002,6 +1022,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
     }
     if (!gpuRequired && !cpuSpec.integratedGraphics) continue;
     if (gaming && (!Number.isFinite(cpuSpec.cores) || cpuSpec.cores < 6)) continue;
+    if(policy.recommendedCores&&!(cpuSpec.cores>=policy.recommendedCores))continue;
     const boardRows = motherboardRows.filter(row => {
       const spec = fact(row.component, CATEGORY_FACT['Материнские платы']);
       if(!socketName(spec?.socket)||!socketName(cpuSpec.socket)||!spec?.memoryType||

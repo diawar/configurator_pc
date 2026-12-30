@@ -27,9 +27,12 @@ const object=properties=>({type:'object',additionalProperties:false,properties,r
 const string={type:'string',maxLength:240};
 // fps_unmeasured is a wire value only. Persist the approved public statuses.
 const wishStatuses=['met','met_with_limitations','partial','unmet','unknown','fps_unmeasured'];
-const verdict=object({status:{type:'string',enum:wishStatuses},evidence:{type:'string',maxLength:320}});
+const verdict=object({status:{type:'string',enum:wishStatuses},evidence:{type:'string',maxLength:320},
+  verifiedConflict:{type:'boolean'}});
+const conflictPolicy=' Если нагрузка требует больше ресурсов, чем в выбранной сборке, в resourceUpgrade укажи рекомендуемые общие объёмы memoryGB, cores, vramGB, ssdGB, 0 для остальных. Если улучшение не нужно или не обосновано, верни null. Для каждой проверки verifiedConflict=true только при доказанном несоответствии конкретному обязательному условию. В evidence укажи требование и противоречащий ему факт сборки. Если не хватает данных, замеров, сведений о нагрузке или нельзя гарантировать скорость, ставь verifiedConflict=false. Описание проблем старого ПК и желание работать без задержек не означают обязательного порога производительности. При отсутствии подтверждения объясни ограничение без обещаний.';
 function auditSchema(count,wishes){
   return object({
+    resourceUpgrade:require('./workload-profile.cjs').resourceSchema,
     choice:{type:'integer',minimum:0,maximum:count-1},reason:{type:'string',maxLength:480},
     findings:{type:'array',minItems:1,maxItems:20,items:object({
       wish:wishes?{type:'string',enum:[...new Set(wishes.map(w=>w.wish))]}:string,priority:{type:'string',enum:['required','preferred']},interpretation:string,
@@ -86,7 +89,11 @@ function assess(findings,i,wishes){
     const check=checks?.['v'+i];
     if(!check||!wishStatuses.includes(check.status)||!check.evidence?.trim())
       throw Error('incomplete_wish_audit');
-    return {...(wishes?.[n]||{wish,priority,interpretation}),...check};
+    // Preserve the existing report format and support replay of older checks.
+    const {verifiedConflict,...report}=check;
+    if((report.status==='partial'||report.status==='unmet')&&verifiedConflict===false)
+      report.status='unknown';
+    return {...(wishes?.[n]||{wish,priority,interpretation}),...report};
   });
 }
 const satisfied=f=>f.status==='met'||f.status==='met_with_limitations';
@@ -148,7 +155,7 @@ async function reviewGroup({offer,request,options,cards,photos,data},provider,si
     if(!Number.isInteger(result?.choice)||!cards[result.choice])throw Error('invalid_wish_choice');
     checkedFindings=cards.map((_,i)=>assess(result.findings,i,wishes));
   };
-  const result=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+' Формулируй каждое пожелание один раз. В evidence укажи один короткий факт без повтора названия товара и текста пожелания.',
+  const result=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+conflictPolicy+' Формулируй каждое пожелание один раз. В evidence укажи один короткий факт без повтора названия товара и текста пожелания.',
     schema:auditSchema(cards.length,wishes),wishAudit:true,
     input:[{role:'user',content:JSON.stringify(data)}],photos,signal,validateAnswer});
   if(!checkedFindings)validateAnswer(result);
@@ -232,7 +239,7 @@ async function reviewTogether(groups,provider,signal,wishes,proposed,index){
     if(!Number.isInteger(result?.choice)||!options[result.choice])throw Error('invalid_wish_choice');
     options.forEach((_,i)=>assess(result.findings,i,wishes));
   };
-  const answer=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+' Поле group связывает сборку и варианты корпуса. replacementFor — отдельная проверка предложенной замены, её нельзя выбирать основной. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
+  const answer=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+conflictPolicy+' Поле group связывает сборку и варианты корпуса. replacementFor — отдельная проверка предложенной замены, её нельзя выбирать основной. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
     input:[{role:'user',content:JSON.stringify(data)}],schema:auditSchema(options.length,wishes),photos,signal,wishAudit:true,validateAnswer});
   validateAnswer(answer);
   const reviewed=await Promise.all(groups.map((g,i)=>{

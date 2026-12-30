@@ -28,11 +28,11 @@ function providerIssue(code,fallback){
   return fallback;
 }
 
-async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
+async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
   restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onSearchStage=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,profileSearch=false,auditCatalog=false,catalogMinimum=false,allowCatalogMinimum=false,allowVerifiedFallback=false,restoreMinimum=false}={}){
   const buildStarted=performance.now();
   const openPrice=body?.budget===null&&body.partPreferences?.minimumCost===true;
-  let minimize=(catalogMinimum||body?.partPreferences?.minimumCost===true)&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
+  let minimize=(catalogMinimum||body?.partPreferences?.minimumCost===true||resourceRetry)&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
   // Use an unbounded search internally. Only the verified price can become a quote.
   if(openPrice)body={...body,budget:restoreOffers?.[0]?.budget||referenceBuild?.budget||Number.MAX_SAFE_INTEGER};
   const fixedComposition=checkoutOnly||confirmedOnly;
@@ -299,13 +299,19 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     if(!preferred.ok)return {status:422,payload:{error:'requirements_unmet',
       reasons:preferred.reasons?.slice(0,4)||['Нет совместимой сборки с заданными требованиями.']}};
     const best=preferred.build;
+    if(resourceRetry){
+      const index=new Map(searchData.getBuildCandidates(body.city,body.pickupBranch).map(r=>[r.skuOver,r]));
+      if(require('./requirement-profile.cjs').resourceGaps(best,index,workload.resourceTargets).length||
+         !openPrice&&best.total>budgetLimit)return {status:422,payload:{error:'no_verified_build'}};
+    }
     if(catalogMinimum==='shortfall'&&best.total<=budgetLimit)return {status:422,payload:{error:'minimum_not_above_budget'}};
     if(catalogMinimum){
       catalogFallback=true;
       onProgress({type:'progress',phase:'catalog_fallback',catalogFallback:true});
     }
     const {considered,checked,earlyCuts}=best.searchStats;
-    request.priceSearch={considered,pruned:considered-checked,earlyCuts,evaluated:checked,lowestTotal:best.total,customerLimit:openPrice?null:budgetLimit};
+    if(!resourceRetry||preferences.minimumCost)
+      request.priceSearch={considered,pruned:considered-checked,earlyCuts,evaluated:checked,lowestTotal:best.total,customerLimit:openPrice?null:budgetLimit};
     const target=best.pickupOptions?.find(p=>p.total===best.total);
     branch=branches.find(b=>b.code===target?.code)||branch;
     scope.pickupBranch=branch.code;
@@ -921,8 +927,13 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const provider=providerFactory({organizationId,runId,comparisonMode:true});
       onProgress({type:'progress',phase:'verifying'});
       onSearchStage('wish_audit');
+      const invoke=wishJournal?wishJournal.wrap('wish_audit',provider):provider;
       wishAudit=await wishReview.review({offers,request,batch:Boolean(callBudget),conversation:body.conversation,rows,signal,previous:body.repairWishes,proposed,
-        provider:wishJournal?wishJournal.wrap('wish_audit',provider):provider});
+        provider:async input=>{
+          const answer=await invoke(input);
+          if(answer.resourceUpgrade&&onSizing)onSizing(require('./workload-profile.cjs').validateResources(answer.resourceUpgrade));
+          return answer;
+        }});
       if(request.priceSearch)wishAudit.priceSearch=request.priceSearch;
     }catch(error){
       if(signal?.aborted)throw error;
@@ -1006,6 +1017,10 @@ async function calculateWithCatalog(body,options){
   const absent=rules.filter(rule=>rule.part==='ram'&&rule.minimum>128||!constraints.satisfies(inventory,index,[rule]));
   if(absent.length)return stop(absent.map(constraints.describe));
   const args={...options,initialData,loadData:async()=>scoped(await options.loadData())};
+  const targets={...workload.resourceTargets};
+  args.onSizing=advice=>{
+    for(const key of Object.keys(targets))targets[key]=Math.max(targets[key],advice[key]);
+  };
   if(body.queuePolicy==='ai_required'||options.hybrid&&body.conversation?.length){
     // One choice with substitutions, one separate audit, at most one repair.
     // Replayed steps and button-only confirmations do not spend the budget.
@@ -1103,7 +1118,8 @@ async function calculateWithCatalog(body,options){
       }
     }
     if(!args.allowCatalogMinimum&&estimate.payload.wishAudit?.state!=='reviewed')
-      estimate.payload.build.preferenceNotes=['Сборка проверена по каталогу. Индивидуальные пожелания, для которых нужна отдельная проверка, пока не подтверждены.'];
+      estimate.payload.build.preferenceNotes=['Сборка проверена по каталогу. Индивидуальные пожелания, для которых нужна отдельная проверка, пока не подтверждены.',
+        ...(estimate.payload.build.preferenceNotes||[])];
     return completed(estimate);
   };
   const budgetEstimate=({payload:{build,wishAudit}})=>{
@@ -1119,11 +1135,30 @@ async function calculateWithCatalog(body,options){
         !/[\p{L}\p{N}]/u.test(stripBuildBudgets(text,build.effectiveBudget));
     });
   };
+  // Reuse the reserved repair call. Rebuild the complete compatible platform,
+  // not just the flagged SKU. A failed recommendation cannot erase a quote.
+  const original=result.payload.build;
+  const resourceIndex=original&&Object.values(targets).some(Boolean)?
+    new Map(initialData.getBuildCandidates(body.city,body.pickupBranch).map(r=>[r.skuOver,r])):null;
+  const gaps=offer=>require('./requirement-profile.cjs').resourceGaps(offer,resourceIndex,targets);
+  let sizedRetry=false;
+  if(resourceIndex&&result.payload.wishAudit?.findings&&gaps(original).length&&
+      (!args.callBudget||args.callBudget.remaining()>0)){
+    options.signal?.throwIfAborted();
+    const sized={...request,partPreferences:{...preferences,workloadProfile:{...workload.workload,resources:{...targets}}}};
+    const retry=await calculateAttempt({...sized,repairWishes:result.payload.wishAudit.findings},
+      {...args,resourceRetry:true,onSizing:null,preparedStart:null,initialRepair:null,checkpoint:[],
+        onPreparedStart:null,onRepair:null,onCheckpoint:null});
+    sizedRetry=true;
+    if(retry.status===200&&retry.payload.wishAudit?.state==='reviewed'&&!gaps(retry.payload.build).length&&
+      (body.budget===null||!retry.payload.build.overBudget&&retry.payload.build.total<=body.budget))
+      result=retry;
+  }
   const first=result.payload.wishAudit;
   if(first?.state==='unresolved'&&!budgetEstimate(result)){
     rememberIssue('requirements_unmet','wish_audit');
     let audit=first;
-    if(first.findings.some(f=>wishReview.missing(f)&&f.status!=='unknown')&&(!args.callBudget||args.callBudget.remaining()>=1)){
+    if(!sizedRetry&&first.findings.some(f=>wishReview.missing(f)&&f.status!=='unknown')&&(!args.callBudget||args.callBudget.remaining()>=1)){
       options.signal?.throwIfAborted();
       // One fresh search without rejected seeds. Keep the original audit criteria.
       const retry=await calculateAttempt({...request,repairWishes:first.findings},{
@@ -1162,6 +1197,14 @@ async function calculateWithCatalog(body,options){
     if(wishAudit.priceSearch?.lowestTotal===build.total){
       build.catalogFallback=true;
       build.buildEngine='validated';
+    }
+  }
+  if(resourceIndex&&result.payload.build){
+    const labels={cores:'ядра процессора',vramGB:'видеопамять, ГБ',memoryGB:'оперативная память, ГБ',ssdGB:'SSD, ГБ'};
+    for(const offer of [result.payload.build,...(result.payload.build.variants||[])]){
+      const missing=gaps(offer);
+      if(missing.length)(offer.preferenceNotes??=[]).push('Для вашей нагрузки рекомендуем больше ресурсов ('+
+        missing.map(k=>labels[k]+' — '+targets[k]).join(', ')+'). В этой сборке их меньше.');
     }
   }
   if(rules.length===0)return completed(result);

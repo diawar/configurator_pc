@@ -77,16 +77,25 @@ function resolveRequirements(request){
   const integrated=gaming&&!required;
   const compact=sized&&!heavy&&(!creative||estimates.length>0)&&spaceGB+200<=480;
   const minMemoryGB=Math.max(officeOnly?8:16,hw.minMemoryGB,prefs.minMemoryGB||0,minimum('ram'));
-  const targetMemoryGB=Math.max(minMemoryGB,16,...estimates.map(n=>n.memoryGB));
+  const resources=profile.resources||{};
+  const concurrent=/(?:одновременно|параллельно|многозадач|одновременн\p{L}* работ|(?:много|множеств\p{L}*|куч\p{L}*|десят\p{L}*) (?:открытых )?вклад)/iu.test(text)&&
+    !/(?:не |не нужно |не буду )(?:одновременно|параллельно)|по очереди/iu.test(text);
+  const resourceTargets={
+    memoryGB:Math.max(resources.memoryGB||0,...estimates.map(n=>n.memoryGB),concurrent||heavy?16:0),
+    cores:resources.cores||(cpuHeavy?6:0),
+    vramGB:required?resources.vramGB||0:0,
+    ssdGB:resources.ssdGB||0
+  };
+  const targetMemoryGB=Math.max(minMemoryGB,16,resourceTargets.memoryGB);
   const explicitDisk=minimum('ssd');
   const selectedDisk=prefs.ssdCapacityGB;
   const editing=editingSsdFloor(request);
   const diskClass=spaceGB+200>1000?2000:spaceGB+200>480?1000:480;
   const minSsdGB=Math.max(explicitDisk,editing,gaming?(compact||selectedDisk>=480&&selectedDisk<1000?480:1000):0);
-  const targetSsdGB=Math.max(minSsdGB,selectedDisk||diskClass,creative&&!estimates.length?1000:0);
+  const targetSsdGB=Math.max(minSsdGB,selectedDisk||diskClass,creative&&!estimates.length?1000:0,resourceTargets.ssdGB);
   const useOfficePool=!required;
   return {version:1,workload,hw,officeOnly,gaming,mixed,creative,integrated,requiresGpu:required,
-    useOfficePool,cpuHeavy,minMemoryGB,targetMemoryGB,minSsdGB,targetSsdGB,
+    useOfficePool,cpuHeavy,minMemoryGB,targetMemoryGB,minSsdGB,targetSsdGB,resourceTargets,
     minVramGB:Math.max(hw.minVramGB,prefs.workloadGpu?.minVramGB||0),technology:prefs.workloadGpu?.technology||null,
     estimatedSpaceGB:spaceGB||null,hasEstimates:estimates.length>0,sized};
 }
@@ -94,7 +103,7 @@ function resolveRequirements(request){
 function auditProfile(p){
   const {workload,requiresGpu,minMemoryGB,targetMemoryGB,minSsdGB,targetSsdGB,estimatedSpaceGB,
     minVramGB,technology,cpuHeavy}=p;
-  return {tasks:workload.tasks,estimates:workload.needs,requiresGpu,minMemoryGB,targetMemoryGB,minSsdGB,
+  return {tasks:workload.tasks,estimates:workload.needs,resourceTargets:p.resourceTargets,requiresGpu,minMemoryGB,targetMemoryGB,minSsdGB,
     targetSsdGB,estimatedSpaceGB,minVramGB,technology,cpuHeavy};
 }
 // Rank only complete prevalidated candidates. Keep the original hardware
@@ -120,4 +129,16 @@ function rankCandidates(options,rows,profile,request){
     a.o.schedule.readyDate.localeCompare(b.o.schedule.readyDate)||b.score-a.score||
     (profile.useOfficePool?a.o.total-b.o.total:0)).map(x=>x.o);
 }
-module.exports={resolveRequirements,auditProfile,rankCandidates};
+function resourceGaps(build,index,targets){
+  const actual={memoryGB:0,cores:0,vramGB:0,ssdGB:0};
+  for(const part of build.parts){
+    const facts=index.get(part.skuOver)?.component?.facts;
+    if(!facts)continue;
+    actual.memoryGB+=(facts.memorySpecifications?.value?.capacityGB||0)*(part.quantity||1);
+    actual.ssdGB+=(facts.solidStateDriveSpecifications?.value?.capacityGB||0)*(part.quantity||1);
+    actual.cores+=facts.processorSpecifications?.value?.cores||0;
+    actual.vramGB+=facts.graphicsCardSpecifications?.value?.memoryGB||0;
+  }
+  return Object.keys(actual).filter(key=>targets[key]>actual[key]);
+}
+module.exports={resolveRequirements,auditProfile,rankCandidates,resourceGaps};

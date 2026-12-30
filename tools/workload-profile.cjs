@@ -30,14 +30,25 @@ function validateNeeds(values){
   }
   return [...distinct.values()];
 }
+// Sizing advice is distinct from hard constraints/pinned SKUs.
+const resourceFields={memoryGB:[0,8,16,32,64,128],cores:[0,4,6,8,12,16],
+  vramGB:[0,4,6,8,10,12,16,20,24,32],ssdGB:[0,240,480,1000,2000,4000]};
+const resourceSchema={type:['object','null'],additionalProperties:false,required:Object.keys(resourceFields),
+  properties:Object.fromEntries(Object.entries(resourceFields).map(([k,values])=>[k,{type:'integer',enum:values}]))};
+function validateResources(value){
+  if(value==null)return null;
+  if(Object.entries(resourceFields).some(([k,values])=>!values.includes(value[k])))throw Error('invalid_workload_profile');
+  return Object.fromEntries(Object.keys(resourceFields).map(k=>[k,value[k]]));
+}
 const workloadSchema={type:['object','null'],additionalProperties:false,properties:{
+  resources:resourceSchema,
   version:{type:'integer',enum:[1]},needs:needsSchema,
   tasks:{type:'array',minItems:1,maxItems:8,items:{type:'object',additionalProperties:false,properties:{
     application:{type:'string',enum:APPLICATIONS},operation:{type:'string',enum:OPERATIONS},
     priority:{type:'string',enum:['primary','secondary']},
     complexity:{type:'string',enum:['unknown','basic','heavy']}
   },required:['application','operation','priority','complexity']}}
-},required:['version','tasks','needs']};
+},required:['version','tasks','needs','resources']};
 function validateWorkload(value){
   if(value==null)return null;
   if(value.version!==1||!Array.isArray(value.tasks)||!value.tasks.length||value.tasks.length>8)
@@ -58,7 +69,8 @@ function validateWorkload(value){
   }).filter(Boolean);
   if(!tasks.some(task=>task.priority==='primary'))throw Error('invalid_workload_profile');
   const needs=validateNeeds(value.needs??[]);
-  return {version:1,tasks,...(needs.length?{needs}:{})};
+  const resources=validateResources(value.resources);
+  return {version:1,tasks,...(needs.length?{needs}:{}),...(resources?{resources}:{})};
 }
 function profileFor(purpose,preferences,tasks=''){
   const stored=validateWorkload(preferences.workloadProfile);
@@ -126,4 +138,4 @@ function workloadGpuIssue(gpu,requirements,requestedMinVram=0){
 function requiresDiscreteGpu(purpose,preferences={},tasks=''){
  return require('./requirement-profile.cjs').resolveRequirements({purpose,partPreferences:preferences,tasks}).requiresGpu;
 }
-module.exports={workloadSchema,validateWorkload,profileFor,assessWorkload,workloadRequirements,workloadGpuIssue,workloadGaps,requiresDiscreteGpu};
+module.exports={workloadSchema,resourceSchema,validateResources,validateWorkload,profileFor,assessWorkload,workloadRequirements,workloadGpuIssue,workloadGaps,requiresDiscreteGpu};

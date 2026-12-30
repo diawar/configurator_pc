@@ -16,6 +16,27 @@ const text163='Компьютер для офиса и игр. Днём рабо
 const text164='для 1с и игр, типа fm2016';
 const prefs=needs=>({skus:{},workloadProfile:profile(needs)});
 const req=(tasks,needs,purpose='Для офиса')=>({tasks,purpose,partPreferences:needs?prefs(needs):{skus:{}}});
+test('resource sizing works across purposes without requiring a particular application name',()=>{
+ const data=createBuildFixture();
+ const rows=data.getBuildCandidates();
+ data.getBuildCandidates=()=>structuredClone(rows);
+ const spec=rows.find(r=>r.category==='Оперативная память').component.facts.memorySpecifications.value;
+ spec.capacityGB=8;
+ for(const purpose of ['Для игр','Для работы и творчества','Для офиса']){
+   const request=req('New app',[need('New app',purpose==='Для игр'?'gaming':purpose==='Для офиса'?'office':'other',
+     purpose==='Для игр'?'dedicated':'integrated',10,8)],purpose);
+   request.partPreferences.minimumCost=true;
+   request.partPreferences.workloadProfile.resources={cores:6,memoryGB:32,ssdGB:1000,vramGB:purpose==='Для игр'?12:0};
+   const result=buildPc({...request,city:'Алматы',cpu:'AMD',budget:1500000,localData:data});
+   assert.ok(result.ok,JSON.stringify(result));
+   const parts=result.build.parts;
+   assert.equal(parts.find(p=>p.category==='Оперативная память').quantity,4);
+   if(purpose==='Для игр')assert.match(parts.find(p=>p.category==='Видеокарты').name,/5070/);
+   request.partPreferences.workloadProfile.resources.cores=16;
+   const limited=buildPc({...request,city:'Алматы',cpu:'AMD',budget:1500000,localData:data});
+   assert.equal(limited.build.parts.find(p=>p.category==='Оперативная память').quantity,4);
+ }
+});
 test('identical workload, arbitrary wording, new titles and categories',()=>{
  for(const tasks of [text164,'Веду бухгалтерию в 1С, вечером запускаю FM2016','1С и Football Manager 2016 после работы']){
   for(const needs of [null,[office,game]]){

@@ -127,6 +127,53 @@ test('original wishes reach selection and independent final review without leaki
  assert.equal(result.payload.wishAudit.state,'reviewed');
  assert.equal(JSON.stringify(result.payload.build).includes('Хочу тихий ПК'),false);
 });
+test('195: simultaneous office tasks change the price search before audit, simple tasks stay cheap',async()=>{
+ const f=fixture();
+ const ram=f.rows.find(row=>row.category==='Оперативная память');
+ ram.component.facts.memorySpecifications.value.capacityGB=8;
+ ram.product.name='DDR5 8 GB DIMM';
+ const tasks='Одновременно открыты две базы 1С, эксель, браузер с кучей вкладок, еще удаленно подключаюсь к рабочему столу.';
+ const quote=async(text,advice)=>{
+   let calls=0;
+   const response=await productionCalculate({...f.body,tasks:text,queuePolicy:'ai_required',budget:null,
+     partPreferences:{skus:{},minimumCost:true},conversation:[{role:'user',text}]},
+    {organizationId:1,loadData:async()=>f.data,providerFactory:()=>async input=>{
+     assert.ok(input.wishAudit);
+     const upgrade=advice&&++calls===1;
+     return {choice:0,reason:'Проверено',resourceUpgrade:upgrade?{memoryGB:32,ssdGB:0,vramGB:0,cores:0}:null,
+       findings:[{wish:text,priority:'required',interpretation:text,
+         checks:{v0:{status:upgrade?'partial':'met',verifiedConflict:false,evidence:upgrade?'Нужно больше ОЗУ':'Памяти хватает'}}}]};
+    }});
+   assert.equal(response.status,200,JSON.stringify(response.payload));
+   return {qty:response.payload.build.parts.find(p=>p.skuOver===ram.skuOver).quantity,calls,notes:response.payload.build.preferenceNotes||[]};
+ };
+ assert.equal((await quote('Документы')).qty,1);
+ assert.equal((await quote(tasks)).qty,2);
+ assert.deepEqual(await quote(tasks,true),{qty:4,calls:2,notes:[]});
+ ram.offer.quantity=2;
+ const limited=await quote(tasks,true);
+ assert.equal(limited.qty,2);
+ assert.equal(limited.calls,1);
+ assert.match(limited.notes.join(' '),/оперативная память.*32/);
+});
+for(const status of ['partial','unmet'])test('unverified multitasking speed leaves the checked quote visible: '+status,async()=>{
+ const f=fixture();
+ const text='Одновременно открыты две базы 1С, Excel, браузер с кучей вкладок, ещё удалённо подключаюсь к рабочему столу. Сейчас всё ужасно тормозит.';
+ let checks=0;
+ const response=await calculateAiBuildResponse({...f.body,tasks:text,conversation:[{role:'user',text}],
+   ...(status==='partial'?{queuePolicy:'ai_required',partPreferences:{skus:{},minimumCost:true}}:{})},
+  {organizationId:1,loadData:async()=>f.data,providerFactory:o=>o.decisionAuditMode?async()=>({accepted:true,findings:[]}):
+   o.comparisonMode?async({input,instructions})=>{
+    assert.match(instructions,/verifiedConflict/);
+    checks++;
+    return {choice:0,reason:'проверка',findings:[{wish:text,priority:'required',interpretation:'Многозадачность',
+      checks:Object.fromEntries(JSON.parse(input[0].content).options.map((_,i)=>['v'+i,{status,verifiedConflict:false,evidence:'Скорость зависит от размера баз 1С.'}]))}]};
+   }:reviewedProvider(f)});
+ assert.equal(checks,1);
+ assert.equal(response.status,200);
+ assert.ok(response.payload.build.total>0);
+ assert.match(response.payload.build.preferenceNotes.join(' '),/Скорость зависит от размера баз 1С/);
+});
 for(const recovered of [true,false])test('required miss triggers exactly one repair, recovered='+recovered,async()=>{
  const f=fixture();
  let checks=0;

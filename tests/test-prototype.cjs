@@ -134,6 +134,14 @@ test('without AI a reference price alone prompts for a PC budget and a clear req
     assert.equal(p.run('state.budget'),500000);
   }
 });
+test('upgrade directs the customer to the manager instead of requesting specs in chat',()=>{
+  const p=prototype({search:''});
+  const answer=p.run('consultationReply("RTX 3060 обычно можно оставить. Если пришлёте модели, помогу оценить варианты.","upgrade")');
+  assert.equal(answer,'RTX 3060 обычно можно оставить.');
+  const html=p.run('managerContact("RTX 3060 обычно можно оставить.","upgrade")');
+  assert.match(html,/модернизации ПК обратитесь к нашему менеджеру в WhatsApp.*wa.me\/77710130020/);
+  assert.match(p.run('managerContact("Возможность выезда нужно уточнить.","repair")'),/обратитесь к нашему менеджеру/);
+});
 test('repair before city, then a new PC, then a side question preserves the exact intake step',async()=>{
   const {createChatService}=require('../tools/corelab-ai.cjs');
   const turns=[],requests=[];
