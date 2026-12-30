@@ -162,6 +162,10 @@ test('repair before city, then a new PC, then a side question preserves the exac
   assert.equal(p.run('state.step'),'tasks');
   assert.equal(p.run('state.budget??null'),null);
   assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/выезда/);
+  assert.ok(p.elements.get('#messages').lastElementChild.innerHTML.includes('href="https://wa.me/77710130020"'));
+  assert.equal(p.run('managerContact("Подберу компьютер.","build")'),'');
+  assert.ok(p.run('managerContact("Уточните у менеджера.","consultation")').includes('Написать менеджеру в WhatsApp'));
+  assert.equal(prototype({search:'?organization_id=2'}).run('managerContact("Уточните у менеджера.","repair")'),'');
   p.run('reset(true)');p.start();p.choose('Павлодар');p.choose('Для игр');
   await send('Хочу новый компьютер для Dota 2 за 450 тысяч');
   if(p.run('state.step')==='budget-payment')p.choose('Полная оплата');

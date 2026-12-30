@@ -431,6 +431,19 @@ main:has(:is(#order-panel, #build-editor):not([hidden])) :is(#conversation, #com
 .checkout-name-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .checkout-name-summary > div { display: grid; gap: 4px; overflow-wrap: anywhere; }
 .checkout-card .checkout-contact-button { border: 1px solid #899183; color: var(--ink, #30382e); font-weight: 600; }
+.message.assistant a.manager-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #116449;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+}
 .checkout-card .checkout-contact-link { justify-self: start; padding: 6px 0; text-decoration: underline; }
 .checkout-contact-status { margin: 0; font-size: 13px; }
 .checkout-field[hidden], .checkout-name-summary[hidden], .checkout-card button[hidden], .checkout-contact-status:empty { display: none; }

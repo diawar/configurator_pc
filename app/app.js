@@ -410,6 +410,10 @@ function disableMessageActions(){
   quoteActions=null;
   activeChoice=null;
 }
+function managerContact(reply,intent){
+  if(organizationId!==1||(!['repair','upgrade'].includes(intent)&&!/менеджер|консультант|связаться с магазином/iu.test(reply)))return '';
+  return '<p><a class="manager-whatsapp" href="https://wa.me/77710130020" target="_blank" rel="noopener noreferrer">Написать менеджеру в WhatsApp</a></p>';
+}
 function bot(html, pending=false) {
   disableMessageActions();
   if(!pending&&!restoringChat)transcript.push({role:'assistant',html});
@@ -662,7 +666,7 @@ async function aiTurn(message, selection, stageOverride=null) {
     state.sessionId=result.sessionId;
     if(request.stage==='tasks'&&result.intent&&result.intent!=='build'){
       state.step='tasks';
-      bot('<p>'+escapeHTML(result.reply).replace(/\n/g,'<br>')+'</p>');
+      bot('<p>'+escapeHTML(result.reply).replace(/\n/g,'<br>')+'</p>'+managerContact(result.reply,result.intent));
       if(request.intakeStep!=='intake'){
         choices('Продолжить с сохранёнными ответами?',['Вернуться к подбору'],()=>{
           const step=request.intakeStep;
@@ -701,7 +705,7 @@ async function aiTurn(message, selection, stageOverride=null) {
     if(result.skippedTaskQuestions)state.skippedTaskQuestions=message;
     if(result.partPreferences)state.partPreferences=result.partPreferences;
     if(isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
-    const replyHtml=`<p>${escapeHTML(result.reply).replace(/\n/g,'<br>')}</p>`;
+    const replyHtml=`<p>${escapeHTML(result.reply).replace(/\n/g,'<br>')}</p>`+managerContact(result.reply,result.intent);
     const advanceFromTasks=state.step==='tasks'&&result.tasksClear;
     if(!advanceFromTasks&&!((stageOverride==='initial_build'||state.step==='proposal')&&
          ['rebuild','change_part'].includes(result.action?.kind)))
