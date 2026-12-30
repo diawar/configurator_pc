@@ -127,6 +127,35 @@ test('original wishes reach selection and independent final review without leaki
  assert.equal(result.payload.wishAudit.state,'reviewed');
  assert.equal(JSON.stringify(result.payload.build).includes('Хочу тихий ПК'),false);
 });
+test('open price with concurrent game capture compares measured graphics and audits both options',async()=>{
+ const {data,body}=fixture();
+ const rows=createBuildFixture().getBuildCandidates();
+ const old=structuredClone(rows.find(r=>r.category==='Видеокарты'));
+ old.skuOver=old.product.skuOver='99';
+ old.component.facts.graphicsCardSpecifications.value.gpu=old.product.name='Radeon RX 580 2048SP';
+ old.offer.price=60000;
+ rows.push(old);
+ data.getBuildCandidates=()=>rows;
+ const tasks='Хочу играть и стримить игровой процесс на YouTube';
+ const request={...body,tasks,purpose:'Для игр',budget:null,partPreferences:{skus:{},minimumCost:true,
+   gamingResolution:'1080p'},queuePolicy:'ai_required',conversation:[{role:'user',text:tasks}]};
+ let audits=0;
+ const response=await productionCalculate(request,{organizationId:1,loadData:async()=>data,
+   providerFactory:()=>async input=>{
+    audits++;
+    const {options}=JSON.parse(input.input[0].content);
+    assert.equal(options.length,2);
+    assert.ok(options.every(o=>o.graphicsEvidence.encoder.includes('NVENC')));
+    return {choice:0,reason:'Проверено',findings:[{wish:tasks,priority:'required',interpretation:tasks,
+      checks:Object.fromEntries(options.map((_,i)=>['v'+i,{status:'unknown',evidence:'Нет замера готовой системы'}]))}]};
+   }});
+ assert.equal(response.status,200,JSON.stringify(response.payload).slice(0,300));
+ assert.equal(audits,1);
+ const main=response.payload.build,alt=main.variants?.[0];
+ assert.ok(main.parts.some(p=>p.name.includes('RTX 5060')));
+ assert.ok(alt?.parts.some(p=>p.name.includes('RTX 5070')));
+ assert.ok(alt.total>main.total&&alt.total<=main.total*1.30);
+});
 test('195: simultaneous office tasks change the price search before audit, simple tasks stay cheap',async()=>{
  const f=fixture();
  const ram=f.rows.find(row=>row.category==='Оперативная память');

@@ -195,6 +195,8 @@ function componentFromAttributes(category, attrs){
         moduleCount:n('module_count'),formFactor:s('memory_form_factor'),speedMTs:n('memory_frequency'),timings:s('memory_timings'),profiles:list('memory_profiles')};break;
     case 'Видеокарты':
       key='graphicsCardSpecifications';value={color:s('component_color'),gpu:s('gpu_graphics_processor'),memoryType:s('gpu_memory_type'),
+        ...(Array.isArray(attrs.gpu_video_outputs)&&attrs.gpu_video_outputs.some(port=>
+          /^hdmi$/i.test(port?.type)&&Number.isInteger(port.count)&&port.count>0)?{hdmi:true}:{}),
         memoryGB:n('gpu_memory_gb'),
         dimensions:{lengthMm:n('gpu_length_mm')},recommendedPsuW:n('gpu_recommended_psu_w'),
         boardPowerW:n('gpu_board_power_w'),pcieInterface:s('gpu_pcie_interface'),

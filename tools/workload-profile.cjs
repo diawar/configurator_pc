@@ -42,13 +42,15 @@ function validateResources(value){
 }
 const workloadSchema={type:['object','null'],additionalProperties:false,properties:{
   resources:resourceSchema,
+  graphicsTier:{type:['string','null'],enum:['basic','mainstream','high',null]},
+  liveEncoding:{type:['boolean','null']},
   version:{type:'integer',enum:[1]},needs:needsSchema,
   tasks:{type:'array',minItems:1,maxItems:8,items:{type:'object',additionalProperties:false,properties:{
     application:{type:'string',enum:APPLICATIONS},operation:{type:'string',enum:OPERATIONS},
     priority:{type:'string',enum:['primary','secondary']},
     complexity:{type:'string',enum:['unknown','basic','heavy']}
   },required:['application','operation','priority','complexity']}}
-},required:['version','tasks','needs','resources']};
+},required:['version','tasks','needs','resources','graphicsTier','liveEncoding']};
 function validateWorkload(value){
   if(value==null)return null;
   if(value.version!==1||!Array.isArray(value.tasks)||!value.tasks.length||value.tasks.length>8)
@@ -70,7 +72,11 @@ function validateWorkload(value){
   if(!tasks.some(task=>task.priority==='primary'))throw Error('invalid_workload_profile');
   const needs=validateNeeds(value.needs??[]);
   const resources=validateResources(value.resources);
-  return {version:1,tasks,...(needs.length?{needs}:{}),...(resources?{resources}:{})};
+  const {graphicsTier,liveEncoding}=value;
+  if(graphicsTier!=null&&!['basic','mainstream','high'].includes(graphicsTier)||
+     liveEncoding!=null&&typeof liveEncoding!=='boolean')throw Error('invalid_workload_profile');
+  return {version:1,tasks,...(needs.length?{needs}:{}),...(resources?{resources}:{}),
+    ...(graphicsTier?{graphicsTier}:{}),...(liveEncoding!=null?{liveEncoding}:{})};
 }
 function profileFor(purpose,preferences,tasks=''){
   const stored=validateWorkload(preferences.workloadProfile);

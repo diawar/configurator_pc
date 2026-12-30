@@ -36,6 +36,7 @@ test('ARGB is never satisfied by RGB; insufficient lighting warns without reject
   b.lightingHeaders=[{kind:'rgb_4pin_12v',count:3}];
   assert.equal(fit(b,c).fit,'yes');
   assert.match(fit(b,c).warnings.join(' '),/нет разъёма ARGB 3-pin 5V/);
+  assert.equal(fit(b,c).missingLightingHeader,true);
   assert.doesNotMatch(fit(b,c).warnings.join(' '),/разветвитель/);
   b.lightingHeaders=[{kind:'argb_3pin_5v',count:1}];
   assert.deepEqual(fit(b,c).warnings,[]);

@@ -116,6 +116,9 @@ function prepareGroup({offer,request,conversation,index,wishes,includeCases=true
   const cards=[],photos=[],known=new Set();
   for(const build of options){
     const card=describe(build,index,request);
+    const gpu=build.parts.find(p=>p.category==='Видеокарты');
+    const graphics=require('./graphics-workload.cjs').evidence(index.get(gpu?.skuOver),request);
+    if(graphics)card.graphicsEvidence={...graphics,scope:'Поддержка кодирования означает возможность трансляции, не гарантирует FPS. HDMI означает выход на карте, не вход на экране клиента.'};
     const gameEvidence=gameAuditEvidence(build.parts,index,request.tasks,request.partPreferences?.gamingResolution);
     if(gameEvidence.length)card.gameEvidence=gameEvidence;
     const maxGpuEvidence=maxGpuHardwareEvidence(build,index,request);
@@ -312,6 +315,10 @@ async function review({offers,request,conversation,rows,provider,signal,previous
   }
   if(!reviewed.length)throw Error('wish_audit_unavailable');
   let shown=reviewed.filter(g=>!g.misses);
+  if(request.partPreferences?.minimumCost&&reviewed.some(g=>g.selected.offerRole==='performance')){
+    const eligible=reviewed.filter(g=>!g.report.findings.some(f=>missing(f)&&f.status!=='unknown'));
+    if(eligible.length)shown=eligible.sort((a,b)=>a.selected.total-b.selected.total);
+  }
   if(!shown.length)shown=[reviewed.sort((a,b)=>a.misses-b.misses)[0]];
   if(shown.length>1){
     const [first]=shown;

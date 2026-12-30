@@ -36,7 +36,7 @@ function caseFanOptions(request, fans, enclosure, board, cooler, requestedLight=
     if (price===undefined || !size || availableFanMounts(enclosure, size, cooler?.radiatorSizeMm) < quantity * motors) continue;
     if (caseFanHeaderFit(spec.connector, quantity, board.fanHeaders, board.usb2Headers) !== 'yes') continue;
     const wiring = cooler && coolingConnectionFit(board, cooler, {liquid: !!cooler.radiatorSizeMm, caseFan: spec, quantity});
-    if (wiring && wiring.fit !== 'yes') continue;
+    if (wiring && (wiring.fit !== 'yes'||wiring.missingLightingHeader&&!pinned)) continue;
     options.push({parts: [{skuOver: card.skuOver, quantity}], cost: price * quantity, warnings: wiring?.warnings || []});
   }
   return options.sort((a,b) => a.cost - b.cost || a.warnings.length - b.warnings.length);

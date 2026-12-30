@@ -486,6 +486,9 @@ function createExactBuildValidator({localData,organizationId,city,pickupBranch,r
           coolerFanConnectors:cooler.fanConnectors??null,coolerPumpConnectors:liquid?(cooler.pumpConnectors??null):null};
       }
     }
+    if(fan&&wiring.missingLightingHeader&&!manualEdit&&!preferences.skus?.['Охлаждение для корпусов ПК']&&
+        !coolingWiring(board,cooling.row)(null,0).missingLightingHeader)
+      issue('cooling_lighting_header_missing','Для подсветки не хватает совместимых разъёмов на плате');
     warnings.push(...(wiring.warnings||[]),...frontUsbWarnings(enclosure.frontUsbHeaders,board.internalUsbHeaders,wiring.usb2));
     const parts=[...selected.values(),...drives.slice(1)].map(({row,offer,quantity})=>({skuOver:row.skuOver,category:row.category,name:row.product.name,
       quantity,price:Math.round(offer.price*quantity*100)/100,...bonusPriceForQuantity(offer.bonusPrice,quantity,offer.promotion),...loanPriceForQuantity(offer,quantity),

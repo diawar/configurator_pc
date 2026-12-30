@@ -45,7 +45,8 @@ function coolingConnectionFit(board,cooler,{liquid=false,caseFan=null,quantity=1
   const availableUsb2=usb2Required?usb2Availability(board):null;
   const usb2=usb2Required?{required:usb2Required,available:availableUsb2,
     fit:availableUsb2===null?'review':availableUsb2>=usb2Required?'yes':'no'}:null;
-  const result=fit=>({fit,warnings:[...new Set(warnings)],...(usb2?{usb2}:{})});
+  let missingLightingHeader=false;
+  const result=fit=>({fit,warnings:[...new Set(warnings)],...(missingLightingHeader?{missingLightingHeader}:{}),...(usb2?{usb2}:{})});
   const headers=inventory(board.coolingHeaders);
   if(!headers||headers.some(row=>row.kind==='unresolved'))return result(usb2?.fit==='no'?'no':'review');
   const slots=headers.flatMap(row=>Array.from({length:row.count},()=>row));
@@ -100,6 +101,7 @@ function coolingConnectionFit(board,cooler,{liquid=false,caseFan=null,quantity=1
       warnings.push(`Разъёмы платы для ${label} требуют проверки`);
     else {
       const available=lights.filter(row=>row.kind===kind).reduce((sum,row)=>sum+row.count,0);
+      if(available<count)missingLightingHeader=true;
       if(!available)warnings.push(`На плате нет разъёма ${label} для подсветки охлаждения; для подключения нужен совместимый автономный контроллер`);
       else if(available<count)warnings.push(`Не хватает разъёмов ${label} для подсветки охлаждения; нужен подтверждённый контроллер или разветвитель с учётом допустимой нагрузки`);
     }

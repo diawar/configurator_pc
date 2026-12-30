@@ -766,10 +766,12 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
     ...(editedComposition?{manualEdit:true}:{}),buildEngine:body.proposalParts||catalogFallback||localCpuReplacement?'validated':'ai'};
   const caseContext={scope:{...scope,request:{...request,coolingReserve:true}},data,searchData,branch,urgencyPlan};
   onCaseContext?.(caseContext);
-  const canComparePerformance=showPerformanceAlternative&&!scope.minimumEstimate;
+  const openAlternative=openPrice&&minimize&&workload.gaming&&workload.requiresGpu&&
+    !catalogMinimum&&!prioritizeLocal&&!body.repairWishes;
+  const canComparePerformance=(showPerformanceAlternative||openAlternative)&&!scope.minimumEstimate;
   const findUpgrade=(base,candidates,ms)=>{
     onSearchStage('performance_alternative');
-    return strongerGamingBuild(base,{data,branch,organizationId,request,signal,candidates,
+    return strongerGamingBuild(base,{data,branch,organizationId,request:openAlternative?{...request,budget:Number.MAX_SAFE_INTEGER}:request,signal,candidates,
       seedProbe:probeFor('performance_alternative',ms)});
   };
   const upgradeContext=()=>{
@@ -781,7 +783,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
     const upgrade=findUpgrade(build,variants,5000);
     if(upgrade){
       performanceAlternative=true;
-      if(build.readyDate<=upgrade.readyDate)build.offerRole='earliest';
+      if(!openAlternative&&build.readyDate<=upgrade.readyDate)build.offerRole='earliest';
       variants.splice(0,shortlistedOffers?0:variants.length,upgrade);
       variantCaseContexts.splice(0,shortlistedOffers?0:variantCaseContexts.length,upgradeContext());
       delete build.choiceExplanation;
@@ -950,6 +952,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
     }finally{stages.wishAuditMs=performance.now()-started;}
   }
   const [main,...alternatives]=offers;
+  if(!body.proposalParts&&!manualEdit)require('./graphics-workload.cjs').annotate(offers,rows,request);
   return {status:200,payload:{...(wishAudit?{wishAudit}:{}),...(calculationIssue?{calculationIssue}:{}),partPreferences:request.partPreferences,
     build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
 }
@@ -1008,7 +1011,8 @@ async function calculateWithCatalog(body,options){
   const constraints=require('./customer-constraints.cjs');
   const rules=body.conversation?.length?constraints.fromRequest(body):[];
   const scoped=data=>rules.length?constraints.restrict(data,rules):data;
-  const initialData=scoped(options.initialData??await options.loadData());
+  const sizedData=data=>require('./graphics-workload.cjs').scope(scoped(data),{...body,constraints:rules});
+  const initialData=sizedData(options.initialData??await options.loadData());
   const stop=(reasons,wishAudit)=>({status:422,payload:{error:'requirements_unmet',reasons,
     ...(wishAudit?{wishAudit}:{})}});
   const rows=rules.length?initialData.getBuildCandidates(body.city,body.pickupBranch):[];
@@ -1016,7 +1020,7 @@ async function calculateWithCatalog(body,options){
   const inventory={parts:rows.map(row=>({skuOver:row.skuOver,quantity:row.offer.quantity}))};
   const absent=rules.filter(rule=>rule.part==='ram'&&rule.minimum>128||!constraints.satisfies(inventory,index,[rule]));
   if(absent.length)return stop(absent.map(constraints.describe));
-  const args={...options,initialData,loadData:async()=>scoped(await options.loadData())};
+  const args={...options,initialData,loadData:async()=>sizedData(await options.loadData())};
   const targets={...workload.resourceTargets};
   args.onSizing=advice=>{
     for(const key of Object.keys(targets))targets[key]=Math.max(targets[key],advice[key]);

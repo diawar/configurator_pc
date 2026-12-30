@@ -130,9 +130,9 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
     const branch=branches.find(b=>b.code===selected?.code);
     const searchData=scopeData(localData,urgentPlan||earliestPlan);
     const request={...body,tasks:body.tasks||'',partPreferences:options.partPreferences};
-    const comparePerformance=policy.gaming&&policy.requiresGpu&&!urgentPlan&&!cheapestGaming&&!body.changeRequest;
+    const comparePerformance=policy.gaming&&policy.requiresGpu&&!urgentPlan&&(!cheapestGaming||body.budget===Number.MAX_SAFE_INTEGER)&&!body.changeRequest;
     const performanceOffer=comparePerformance?strongerGamingBuild(build,{data:localData,branch,organizationId,request}):null;
-    const variants=cheapestGaming?[]:performanceOffer?[performanceOffer]:catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
+    const variants=performanceOffer?[performanceOffer]:cheapestGaming?[]:catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
       officeCpuAlternatives:minimizeOfficeCaseCost,request,urgencyPlan:urgentPlan});
     if(branch){
       const scope={organizationId,city:build.city,pickupBranch:branch.code,request};
@@ -148,7 +148,7 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
         memoryTradeoff:memoryTradeoff(offer.parts,inventory,verify,offer.warnings,offer.readyDate)}));
       const context={scope:{organizationId,city:build.city,pickupBranch:branch.code,request},
         data:localData,searchData,branch,urgencyPlan:urgentPlan,optimizeOffice:!body.changeRequest,preferCooling:!body.changeRequest};
-      if(performanceOffer)offers[0].offerRole='earliest';
+      if(performanceOffer&&!cheapestGaming)offers[0].offerRole='earliest';
       const contexts=offers.map(offer=>offer.offerRole==='performance'?{...context,searchData:localData}:context);
       const [main,...alternatives]=withCaseMenus(offers,contexts);
       build={...main,...(alternatives.length?{variants:alternatives}:{})};
@@ -169,6 +169,8 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
       selectedName:selected.name,selectedDba:noiseDba};
   }
   lighting.annotate(build,lighting.policy(body));
+  if(!body.proposalParts&&!body.manualEdit)require('./graphics-workload.cjs').annotate(
+    [build,...(build.variants||[])],localData.getBuildCandidates(body.city,body.pickupBranch),body);
   return {status:200,payload:{partPreferences:options.partPreferences,noiseComparison,
     build:{...build,parts:build.parts.map(({skuOver,category,name,productUrl,quantity,price,promotion,bonusPrice,loanPrice,transferBusinessDays})=>
       ({skuOver,category,name,productUrl:typeof productUrl==='string'&&/^https:\/\//i.test(productUrl)?productUrl:null,

@@ -67,7 +67,7 @@ const CHECKED_ATTRIBUTES = new Set([
 const NON_BLOCKING_ATTRIBUTES = new Set([
   'base_clock_ghz','cpu_p_core_base_clock_ghz','cpu_e_core_base_clock_ghz','psu_atx_version','psu_efficiency_rating','storage_tbw','psu_cybenetics_noise_230v_dba',
   'aio_radiator_dimensions_mm','memory_frequency','memory_timings','memory_profiles','motherboard_memory_profiles',
-  'gpu_board_power_w','gpu_memory_gb','gpu_pcie_interface',
+  'gpu_board_power_w','gpu_memory_gb','gpu_pcie_interface','gpu_video_outputs',
   'cpu_cooler_fan_noise_dba','aio_fan_noise_dba','case_fan_noise_dba','component_color'
 ]);
 function uncheckedRules(rules,categories){
@@ -554,7 +554,8 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
     return {ok:false, code:'invalid_build_request'};
   }
   const lights=require('./lighting-policy.cjs');
-  const available = lights.filterData(localData,lights.policy({tasks})).getBuildCandidates(destinationCity);
+  const stock=lights.filterData(localData,lights.policy({tasks}));
+  const available = require('./graphics-workload.cjs').scope(stock,{tasks,purpose,graphicsPreference,partPreferences:preferred}).getBuildCandidates(destinationCity);
   for(const [category,sku] of Object.entries(preferred.skus)){
     if(!available.some(row=>row.category===category&&row.skuOver===sku))
       return {ok:false,code:'requested_part_unavailable',city:destinationCity};
@@ -770,7 +771,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
           ? `Нужно подтвердить внутренний разъём USB 2.0 на плате ${boardRow.skuOver} для дисплея СЖО ${coolerRow.skuOver}`
           : `Плата ${boardRow.skuOver} / охлаждение ${coolerRow.skuOver}: требуется проверка разъёмов вентиляторов CPU, помпы, управления или допустимого тока`);
       }
-      if(coolerFit.fit!=='yes')return null;
+      if(coolerFit.fit!=='yes'||coolerFit.missingLightingHeader&&!preferred.skus[coolerRow.category])return null;
       let coolingFit=coolerFit;
       if (needCaseFans) {
 
@@ -809,7 +810,7 @@ function buildForBranch({policy,searchStats,localData, city, destinationBranch, 
         for(const {row,spec,quantity} of ordered){
           const combined=wiring(row,spec,quantity);
           if(combined.fit==='review')reviewReasons.add(`Вентилятор ${row.skuOver}: требуется проверка общего подключения с охлаждением CPU и помпой`);
-          if(combined.fit!=='yes')continue;
+          if(combined.fit!=='yes'||combined.missingLightingHeader&&!preferred.skus[row.category])continue;
           caseFanRow=row;
           caseFanQuantity=quantity;
           coolingFit=combined;

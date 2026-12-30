@@ -293,6 +293,14 @@ function gamingShortlist(options,{rows,request,budget,verify,signal,includeChoic
 }
 
 function strongerGamingBuild(primary,context){
+  // No customer ceiling: keep the minimum first, offer only a nearby step up.
+  if(context.request.partPreferences?.minimumCost){
+    const budget=Math.min(context.request.budget,Math.floor(primary.total*1.30));
+    const request={...context.request,budget};
+    const upgrade=strongerGraphicsBuild(primary,{...context,request});
+    if(!upgrade||upgrade.total<=primary.total||upgrade.total>budget)return null;
+    return {...upgrade,budget:upgrade.total,effectiveBudget:upgrade.total};
+  }
   const graphics=strongerGraphicsBuild(primary,context);
   const cs2=analyzeGames(context.request.tasks).singleTitle==='Counter-Strike 2';
   return strongerProcessorBuild(primary,graphics,context,cs2)||graphics;
@@ -420,7 +428,9 @@ function strongerGraphicsBuild(primary,{data,branch,organizationId,request,signa
   const graphics=rows.filter(row=>row.category===gpu&&row.offer.quantity>0&&row.offer.price<budget)
     .filter(row=>!brand||gpuBrand(spec(row).gpu)===brand)
     .map(row=>({row,measurement:evidence(row)}))
-    .filter(({measurement})=>measurement?.metric.startsWith(resolution+' ')&&
+    .filter(({row,measurement})=>measurement?.metric.startsWith(resolution+' ')&&
+      spec(row).memoryGB>=profile.resourceTargets.vramGB&&
+      require('./graphics-workload.cjs').evidence(row,request)?.adequate!==false&&
       gpuRankingValue(measurement)>=score*(1+minimumGpuGain))
     .sort((a,b)=>gpuRankingValue(b.measurement)-gpuRankingValue(a.measurement)||
       a.row.offer.days-b.row.offer.days||a.row.offer.price-b.row.offer.price);
