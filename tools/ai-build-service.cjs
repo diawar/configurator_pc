@@ -50,6 +50,8 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
   let data=initialData??await loadData();
   if(restoreOffers?.length){
     const restored=[],caseContexts=[];
+    // A promotion can now end earlier than the deadline on a saved receipt.
+    const restoredExpiry=(saved,fresh)=>Date.parse(fresh.expiresAt)<Date.parse(saved.expiresAt)?fresh.expiresAt:saved.expiresAt;
     for(const saved of restoreOffers){
       const parts=saved.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
       const quote=await calculateAiBuildResponse({...body,changeRequest:null,proposalParts:parts,
@@ -83,14 +85,14 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
             option.parts.some(p=>candidate.parts.find(q=>q.skuOver===p.skuOver)?.name!==p.name))continue;
           (fresh.caseOptions??=[]).push({...candidate,wishesChecked:true,caseAppearance:option.caseAppearance,
             preferenceNotes:option.preferenceNotes,caseUpgradeBenefits:option.caseUpgradeBenefits,
-            createdAt:saved.createdAt,expiresAt:saved.expiresAt,offerRole:saved.offerRole});
+            createdAt:saved.createdAt,expiresAt:restoredExpiry(saved,candidate),offerRole:saved.offerRole});
         }
       }
       restored.push({...fresh,choiceExplanation:saved.choiceExplanation,customerTradeoff:saved.customerTradeoff,
         ...(saved.preferenceNotes?.length?{preferenceNotes:saved.preferenceNotes}:{}),
         ...(saved.choiceSummary?{choiceSummary:saved.choiceSummary}:{}),
         ...(saved.catalogFallback?{catalogFallback:true,catalogTradeoff:saved.catalogTradeoff}:{}),
-        ...(saved.offerRole?{offerRole:saved.offerRole}:{}),createdAt:saved.createdAt,expiresAt:saved.expiresAt});
+        ...(saved.offerRole?{offerRole:saved.offerRole}:{}),createdAt:saved.createdAt,expiresAt:restoredExpiry(saved,fresh)});
     }
     const audited=restored.every(o=>o.wishesChecked),renewed=new Map();
     const [main,...variants]=audited?addAdvice(restored,caseContexts,renewed):withCaseMenus(restored,caseContexts);

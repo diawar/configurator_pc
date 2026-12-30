@@ -25,7 +25,8 @@ function checkoutRequest(original,saved,deliveryCity){
 }
 function orderSnapshot(build,original,verified,deliveryCity){
  const {city,purpose,tasks,budget,total,pickupBranch,rulesVersion,calendarVersion,createdAt}=build;
- return {city,purpose,tasks,budget,total,urgent:original.urgent===true||build.urgent===true,parts:orderParts(build),pickupBranch,rulesVersion,calendarVersion,createdAt,expiresAt:original.expiresAt,calculatedAt:original.calculatedAt||original.createdAt,
+ const expiresAt=Date.parse(verified.expiresAt)<Date.parse(original.expiresAt)?verified.expiresAt:original.expiresAt;
+ return {city,purpose,tasks,budget,total,urgent:original.urgent===true||build.urgent===true,parts:orderParts(build),pickupBranch,rulesVersion,calendarVersion,createdAt,expiresAt,calculatedAt:original.calculatedAt||original.createdAt,
    ...(build.manualEdit===true?{manualEdit:true}:{}),
    ...(original.memoryTradeoff?{memoryTradeoff:original.memoryTradeoff}:{}),
    ...(build.budgetPayment?{budgetPayment:build.budgetPayment}:{}),
@@ -168,6 +169,7 @@ async function submitOrder(body,{organizationId,chatService,revalidate,post=inte
    return {status:409,payload:{error:'quote_changed'}};
  }
  const snapshot=orderSnapshot(build,original,verified,deliveryCity);
+ if(now()>=Date.parse(snapshot.expiresAt))return {status:409,payload:{error:'quote_changed'}};
  const journey=journeyTiming(body.journey,receivedAt,now());
  if(journey)snapshot.journey=journey;
  if(calculationOnly&&organizationId===1){

@@ -51,6 +51,23 @@ def test_club_promotion_is_per_unit_and_does_not_change_loan():
     assert result == {"available": True, "club_price": "213454", "loan_price": "236000.00"}
 
 
+def test_post_pricing_uses_astana_cutoff_to_the_minute():
+    from datetime import datetime
+    settings = operations([]).model_dump()
+    settings["promotion"] = dict(name="Зима", enabled=True, start="2026-12-10", start_time="10:00",
+                                 end="2026-12-30", end_time="19:00", percent=7)
+    config = Operations.model_validate(settings)
+    stock = [("ram", offer(["PAV (3)"], price=118000, price_bonus=114760))]
+
+    def prices(at):
+        return catalogue_price(Counter(ram=2), stock, config, "Павлодар", p1=True, now=datetime.fromisoformat(at))
+
+    before, after = prices("2026-12-30T13:59:59Z"), prices("2026-12-30T14:00:00Z")
+    assert before["loan_price"] == after["loan_price"] == "236000.00"
+    assert float(before["club_price"]) == 213454
+    assert float(after["club_price"]) == 229520
+
+
 def test_ignores_stock_that_has_no_route_or_not_enough_units():
     stock = [
         ("cpu", offer(["ALP (5)"], price_bonus=40000)),

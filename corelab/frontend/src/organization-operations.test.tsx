@@ -218,6 +218,28 @@ it('does not apply a draft to another organization, preserves stale version and 
   expect(screen.getByLabelText('Время на сборку, рабочих дней')).toHaveValue(2)
   expect(sessionStorage.getItem(key)).toBeNull()
 })
+it('edits a legacy promotion in Astana time and rejects an empty interval', async () => {
+  const current = {...initial, promotion:{enabled:true, name:'Зима', percent:7, theme:'new_year', start:'2026-12-10', end:'2026-12-30'}}
+  const fetcher = vi.fn(async (_url:string, init:RequestInit) => ({ok:true,json:async()=>init.method==='PUT'?JSON.parse(String(init.body)):current}))
+  vi.stubGlobal('fetch', fetcher)
+  render(<OrganizationOperations editable />)
+  const start = await screen.findByLabelText('Время начала')
+  const end = screen.getByLabelText('Время окончания')
+  expect(end).toHaveValue('')
+  fireEvent.change(start, {target:{value:'10:00'}})
+  fireEvent.change(end, {target:{value:'10:00'}})
+  fireEvent.change(screen.getByLabelText('Окончание'), {target:{value:'2026-12-10'}})
+  fireEvent.click(screen.getByText('Сохранить акцию и настройки филиалов'))
+  await screen.findByText('Акция должна закончиться позже начала. Проверьте даты и время по Астане.')
+  expect(fetcher.mock.calls.some(([,init])=>init.method==='PUT')).toBe(false)
+  fireEvent.change(screen.getByLabelText('Окончание'), {target:{value:'2026-12-30'}})
+  fireEvent.change(end, {target:{value:'19:00'}})
+  fireEvent.click(screen.getByText('Сохранить акцию и настройки филиалов'))
+  await screen.findByText('Настройки акции и филиалов сохранены.')
+  const saved = JSON.parse(String(fetcher.mock.calls.find(([,init])=>init.method==='PUT')?.[1].body))
+  expect(saved).toEqual({...current, promotion:{...current.promotion, start_time:'10:00', end_time:'19:00'}})
+})
+
 it('saves a club promotion without changing routes', async () => {
   const fetcher = vi.fn(async (_url: string, init: RequestInit) => ({ok:true,json:async()=>init.method==='PUT'?JSON.parse(String(init.body)):initial}))
   vi.stubGlobal('fetch', fetcher)

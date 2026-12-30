@@ -2,7 +2,7 @@
 
 const path = require('node:path');
 const {validSku}=require('./catalog-sku.cjs');
-const {getOffers} = require('./pc-builder.cjs');
+const {getOffers,activePromotion} = require('./pc-builder.cjs');
 const {organizationWarehouses,transferPriority} = require('./organization-logistics.cjs');
 const {boardEvidence}=require('./board-bios-evidence.cjs');
 const caseSpecs=require('./case-reference-specs.json');
@@ -83,9 +83,7 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
     const destinationWarehouses = branchCode ? branchWarehouses.get(branchCode) : warehouses;
     const result=[];
     const promo=settings?.operations?.promotion;
-    const day=new Date(Date.now()+5*3600000).toISOString().slice(0,10);
-    const active=promo?.enabled===true && promo.start<=day && day<=promo.end &&
-      Number.isInteger(promo.percent) && promo.percent>0 && promo.percent<100;
+    const active=activePromotion(promo);
     for(const {item,component} of products){
       let offers=item.offers.flatMap(source=>{
         const cityPrice=source?.cityPrices?.[priceCity];
@@ -103,6 +101,7 @@ function createCorelabData(items, root=path.join(__dirname,'..'), settings=null)
         const discounted=Math.max(1,Math.round(Math.round(base*100)*(100-promo.percent)/10000));
         if(discounted>base)continue;
         offer.promotion={name:promo.name,percent:promo.percent,start:promo.start,end:promo.end,base,
+          ...(promo.start_time?{start_time:promo.start_time}:{}),...(promo.end_time?{end_time:promo.end_time}:{}),
           ...(promo.theme==='new_year'?{theme:'new_year'}:{})};
         offer.bonusPrice=discounted;
       }

@@ -108,7 +108,8 @@ test('Telegram shows promotion separately from installments',async()=>{
  assert.ok(notifications.subscribe(1,{ticket:job.ticket,alias:'shop',initData:signed()}));
  await notifications.finish(job,{status:200,payload:{build:{city:'Астана',total:236000,
    parts:[{name:'RAM',quantity:2,price:236000,bonusPrice:213454,
-     promotion:{name:'Зима',percent:7,start:'2026-12-01',end:'2026-12-30',base:229520}}]}}});
+     promotion:{name:'Зима',percent:7,start:'2026-12-01',end:'2026-12-30',end_time:'19:00',base:229520}}]}}});
+ assert.match(messages[0],/до 30\.12\.2026 19:00 по времени Астаны/);
  assert.match(messages[0],/213\s454 ₸[\s\S]*Зима · −7%[\s\S]*30\.12\.2026[\s\S]*229\s520/);
 });
 

@@ -1,5 +1,5 @@
 """Validated per-organization logistics and working-day calendar."""
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StrictInt, field_validator, model_validator
 from fastapi import APIRouter, Depends, HTTPException
@@ -65,6 +65,7 @@ class IntercityDelivery(Input):
 
 
 KAZAKHSTAN = timezone(timedelta(hours=5))
+PROMO_TIME = r"^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
 
 
 class Promotion(Input):
@@ -74,25 +75,46 @@ class Promotion(Input):
     percent: StrictInt = Field(ge=1, le=99)
     start: date
     end: date
+    start_time: str | None = Field(default=None, pattern=PROMO_TIME)
+    end_time: str | None = Field(default=None, pattern=PROMO_TIME)
+
+    @property
+    def starts_at(self) -> datetime:
+        return datetime.combine(self.start, time.fromisoformat(self.start_time or "00:00"), KAZAKHSTAN)
+
+    @property
+    def ends_at(self) -> datetime:
+        # Legacy promotions include the entire last day. An explicit 00:00
+        # instead means the beginning of that day.
+        if self.end_time is None:
+            return datetime.combine(self.end, time.min, KAZAKHSTAN) + timedelta(days=1)
+        return datetime.combine(self.end, time.fromisoformat(self.end_time), KAZAKHSTAN)
 
     @model_validator(mode="after")
     def interval(self):
-        if self.start > self.end:
-            raise ValueError("Дата окончания акции раньше начала")
+        if self.end == date.max and self.end_time is None:
+            raise ValueError("Укажите время окончания акции для этой даты")
+        if self.starts_at >= self.ends_at:
+            raise ValueError("Акция должна закончиться позже начала")
         return self
 
 
 def active_promotion(promo, now=None):
-    today = (now or datetime.now(KAZAKHSTAN)).astimezone(KAZAKHSTAN).date()
-    return promo if promo and promo.enabled and promo.start <= today <= promo.end else None
+    current = now or datetime.now(KAZAKHSTAN)
+    return promo if promo and promo.enabled and promo.starts_at <= current < promo.ends_at else None
+
+
+def promotion_deadline_text(promo):
+    day = ".".join(reversed(promo["end"].split("-")))
+    return f'{day} {promo["end_time"]} по времени Астаны' if promo.get("end_time") else f"{day} включительно"
 
 
 def festive_theme(promo, now=None):
     promo = active_promotion(promo, now)
     if promo and promo.theme == "new_year":
-        until = datetime.combine(promo.end, datetime.min.time(), KAZAKHSTAN)
         return {"name": promo.name, "percent": promo.percent, "end": promo.end.isoformat(),
-                "until": int(until.timestamp()) + 86400}
+                **({"end_time": promo.end_time} if promo.end_time else {}),
+                "until": int(promo.ends_at.timestamp())}
 
 
 class Operations(Input):

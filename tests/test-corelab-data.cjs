@@ -9,6 +9,32 @@ const operations={branches:[{code:'PAV',name:'PAV',city:'Павлодар',kind:
   routes:[{from_branch:'AZ',to_branch:'PAV',workdays:5},{from_branch:'AZ',to_branch:'ALP',workdays:1},{from_branch:'AZ',to_branch:'AS',workdays:5}]};
 const createCorelabData=(items,root,settings)=>createData(items,root,{operations,...settings});
 
+test('Astana timed discount and quote expire at the exact minute without a catalogue reload',t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-10T04:59:59.999Z')});
+  const promotion={enabled:true,theme:'new_year',name:'Зима',percent:7,
+    start:'2026-12-10',start_time:'10:00',end:'2026-12-30',end_time:'19:00'};
+  const data=createData([{skuOver:'801',name:'RAM',category:'Оперативная память',attributes:{memory_frequency:6000},
+    offers:[{price:118000,priceBonus:114760,dealersData:['OVER PAV (2)']}]}],
+    undefined,{paymentPricing:'p1',operations:{...operations,promotion}});
+  const read=budgetPayment=>data.getBuildCandidates('Павлодар','PAV',{budgetPayment})[0].offer;
+  const {quoteExpiry}=require('../tools/pc-builder.cjs');
+  assert.equal(read('full').price,114760);
+  t.mock.timers.tick(1);
+  assert.equal(read('full').price,106727);
+  assert.equal(quoteExpiry(new Date().toISOString(),[read()]),'2026-12-11T05:00:00.000Z');
+  t.mock.timers.setTime(Date.parse('2026-12-30T13:59:59.999Z'));
+  const discounted=read('full');
+  assert.equal(discounted.price,106727);
+  assert.equal(discounted.promotion.end_time,'19:00');
+  assert.equal(quoteExpiry(new Date().toISOString(),[discounted]),'2026-12-30T14:00:00.000Z');
+  assert.equal(quoteExpiry(new Date().toISOString(),[read()]),'2026-12-30T14:00:00.000Z');
+  assert.equal(read().price,118000);
+  t.mock.timers.tick(1);
+  assert.equal(read().price,118000);
+  assert.equal(read('full').price,114760);
+  assert.equal(read().promotion,undefined);
+});
+
 test('promotion discounts city bonus per unit, inclusive Kazakhstan dates, preserves loan',t=>{
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-16T18:59:59Z')});
   const promotion={enabled:true,theme:'new_year',name:'Зимняя акция',percent:7,start:'2026-12-17',end:'2026-12-17'};

@@ -20,6 +20,11 @@
 .operations-card .operations-section { margin: 16px 0 24px; padding: 16px; border: 1px solid var(--line); border-radius: 9px; background: #fafaf8; }
 .operations-card .operations-section > h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14px; }
 .operations-card .operations-section > label { max-width: 360px; }
+.operations-card .promotion-period { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 12px; max-width: 360px; }
+.operations-card .promotion-period :is(label, input) { min-width: 0; width: 100%; }
+@media (max-width: 420px) {
+  .operations-card .promotion-period { grid-template-columns: minmax(0, 1fr); }
+}
 .operations-card .operations-subtitle { margin-top: 14px; }
 .operations-routes > h2 { display: flex; align-items: center; gap: 8px; }
 .operations-card .branch-calendar { margin-top: 20px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fafaf8; }

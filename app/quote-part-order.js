@@ -110,7 +110,8 @@ function clubQuotePricing(build){
   const result={total};
   const promo=build.parts[0].promotion;
   if(promo && build.parts.every(p=>p.promotion?.name===promo.name&&p.promotion.percent===promo.percent&&
-      p.promotion.start===promo.start&&p.promotion.end===promo.end&&Number.isFinite(p.promotion.base))){
+      p.promotion.start===promo.start&&p.promotion.end===promo.end&&
+      p.promotion.start_time===promo.start_time&&p.promotion.end_time===promo.end_time&&Number.isFinite(p.promotion.base))){
     const base=build.parts.reduce((sum,p)=>sum+Math.round(p.promotion.base*100),0)/100;
     result.promotion={...promo,base};
   }
@@ -182,5 +183,10 @@ function overShopConfiguration(parts){
   return {url,remaining};
 }
 
-if(typeof module!=='undefined')module.exports={orderedQuoteParts,quotePartInstalledFans,distinctCaseQuotes,uniqueBenefitPoints,
+function promotionDeadlineText(promo){
+  const date=promo.end.split('-').reverse().join('.');
+  return date+(promo.end_time?' '+promo.end_time+' по времени Астаны':' включительно');
+}
+
+if(typeof module!=='undefined')module.exports={promotionDeadlineText,orderedQuoteParts,quotePartInstalledFans,distinctCaseQuotes,uniqueBenefitPoints,
   bonusQuoteTotal,clubQuotePricing,paymentPricedBuild,paymentQuoteIdentity,overShopConfiguration,isOverShopQuote,managerDeliveryTerms,warehouseAddress};

@@ -78,6 +78,23 @@ def test_save_reload_conflict_tenant_and_csrf(catalog_client):
     assert template.status_code == 200
     assert template.content[:8] == bytes.fromhex('D0CF11E0A1B11AE1')
 
+def test_timed_promotion_roundtrip_does_not_change_logistics(catalog_client):
+    client, db = catalog_client
+    user = db.scalar(select(User))
+    main.app.dependency_overrides[main.chief_admin_user] = lambda: user
+    url = '/api/v1/admin/settings/organization/operations'
+    headers = csrf(client)
+    promo = dict(enabled=True, theme="new_year", name="Новогодняя акция", percent=7,
+                 start="2026-12-10", start_time="10:00", end="2026-12-30", end_time="19:00")
+    body = settings(promotion=promo).model_dump(mode='json')
+    assert client.put(url, json=body, headers=headers).status_code == 200
+    saved = client.get(url).json()
+    assert saved == {**body, "version": body["version"] + 1}
+    invalid = {**saved, "promotion": {**promo, "end": promo["start"], "end_time": "09:59"}}
+    assert client.put(url, json=invalid, headers=headers).status_code == 422
+    assert client.get(url).json() == saved
+
+
 def test_manager_cannot_save_operations(catalog_client):
     client, db = catalog_client
     user = db.scalar(select(User))

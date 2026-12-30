@@ -31,6 +31,39 @@ def test_winter_boundaries():
     assert festive_theme(promo, start) is None
 
 
+def test_timed_winter_boundaries_and_labels():
+    from datetime import datetime
+    from app.organization_operations import Promotion, active_promotion, festive_theme, promotion_deadline_text
+    from app.telegram_posts import check_theme
+    from fastapi import HTTPException
+
+    promo = Promotion(enabled=True, theme="new_year", name="Зима", percent=7,
+                      start="2026-12-10", start_time="10:00", end="2026-12-30", end_time="19:00")
+    start = datetime.fromisoformat("2026-12-10T05:00:00Z")
+    stop = datetime.fromisoformat("2026-12-30T14:00:00Z")
+    assert active_promotion(promo, datetime.fromisoformat("2026-12-10T04:59:59Z")) is None
+    assert active_promotion(promo, start) is promo
+    theme = festive_theme(promo, datetime.fromisoformat("2026-12-30T13:59:59Z"))
+    assert theme["until"] == stop.timestamp()
+    assert promotion_deadline_text(theme) == "30.12.2026 19:00 по времени Астаны"
+    assert active_promotion(promo, stop) is None
+    assert festive_theme(promo, stop) is None
+    with pytest.raises(HTTPException):
+        check_theme(theme["until"], {"new_year": theme}, stop.timestamp())
+    midnight = Promotion(**{**promo.model_dump(), "end_time": "00:00"})
+    assert midnight.ends_at == datetime.fromisoformat("2026-12-29T19:00:00Z")
+
+
+@pytest.mark.parametrize("start_time, end_time", [("10:00", "10:00"), ("10:00", "09:59"),
+                                                ("21:00", "24:00"), ("00:60", "01:00"),
+                                                ("1:00", "19:00"), ("10:00", "19:00:01")])
+def test_reject_invalid_promotion_times(start_time, end_time):
+    from app.organization_operations import Promotion
+    with pytest.raises(ValueError):
+        Promotion(enabled=True, name="Зима", percent=7, start="2026-12-30",
+                  end="2026-12-30", start_time=start_time, end_time=end_time)
+
+
 def test_public_winter(catalog_client):
     client, db = catalog_client
     for enabled in (True, False):

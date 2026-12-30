@@ -138,8 +138,8 @@ def render_order_pdf(row,organization,*,customer=None,resume_link=None,calculati
                 club_label += f' · скидка {discount["percent"]} · экономия {money(discount["amount"])}'
             totals.extend([Spacer(1, 5), P(club_label, 'BoldRU')])
             if promo:
-                end = ".".join(reversed(promo["end"].split("-")))
-                label = (f'{promo["name"]} · −{promo["percent"]}% от клубной цены до {end} включительно. '
+                from .organization_operations import promotion_deadline_text
+                label = (f'{promo["name"]} · −{promo["percent"]}% от клубной цены до {promotion_deadline_text(promo)}. '
                          f'Без акции {money(promo["base"])}. Скидка уже учтена в клубной цене.')
                 totals.append(P(label, 'BodyRU'))
         story.append(KeepTogether(totals))

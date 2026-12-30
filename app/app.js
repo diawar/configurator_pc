@@ -44,7 +44,7 @@ function updateWelcomeStart(){
 }
 const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₸';
 function promotionText(promo){
-  return promo.name+' · −'+promo.percent+'% от клубной цены до '+promo.end.split('-').reverse().join('.')+' включительно';
+  return promo.name+' · −'+promo.percent+'% от клубной цены до '+promotionDeadlineText(promo);
 }
 function promotionMarkup(promo){
   return promo?'<span class="budget-alert club-offer"><strong>'+escapeHTML(promotionText(promo))+'</strong><br>Без акции <s>'+money(promo.base)+'</s> · скидка уже учтена</span>':'';
@@ -68,12 +68,12 @@ function welcomeHeading(){
 }
 function holidayBanner(){
   if(!holiday)return '';
-  const end=holiday.end.split('-').reverse().join('.');
+  const end=escapeHTML(promotionDeadlineText(holiday));
   return `<div class="winter-offer"><strong>${escapeHTML(holiday.name)}</strong>
-    <span>До ${end} включительно</span><b>−${holiday.percent}%</b>
+    <span>До ${end}</span><b>−${holiday.percent}%</b>
     <small>От клубной цены при полной оплате</small></div>`;
 }
-function applyHoliday(value){
+function applyHoliday(value,startsAt){
   clearTimeout(holidayTimer);
   const now=Date.now();
   holiday=value?.until*1000>now && typeof value.name==='string' && Number.isInteger(value.percent)
@@ -85,7 +85,8 @@ function applyHoliday(value){
   if(banner)banner.innerHTML=holidayBanner();
   if(!document.addEventListener||demoMode)return;
   const day=86400000, midnight=day-((now+5*3600000)%day);
-  const delay=holiday?Math.min(holiday.until*1000-now,midnight):midnight;
+  const boundary=holiday?holiday.until:startsAt;
+  const delay=boundary*1000>now?Math.min(boundary*1000-now,midnight):midnight;
   holidayTimer=setTimeout(refreshHoliday,delay+50);
 }
 async function refreshHoliday(){
@@ -95,7 +96,7 @@ async function refreshHoliday(){
     const response=await fetch(apiUrl('api/branding'),{cache:'no-store',signal:AbortSignal.timeout(6000)});
     if(!response.ok)throw new Error('branding_unavailable');
     const data=await response.json();
-    if(seq===holidayRequest)applyHoliday(data.new_year);
+    if(seq===holidayRequest)applyHoliday(data.new_year,data.new_year_starts_at);
   }catch{
     if(seq===holidayRequest){
       clearTimeout(holidayTimer);
@@ -120,7 +121,7 @@ async function loadBranding(){
     const name=branding.short_name?.trim()||branding.name?.trim()||'Магазин';
     organizationName=name==='pc_configurator'?appName:name;
     if(Array.isArray(branding.welcome_headline)&&branding.welcome_headline.length===3&&branding.welcome_headline.every(line=>typeof line==='string'&&line.trim())) welcomeHeadline=branding.welcome_headline;
-    applyHoliday(branding.new_year);
+    applyHoliday(branding.new_year,branding.new_year_starts_at);
     document.title=appName;
     const color=/^#[0-9a-fA-F]{6}$/.test(branding.primary_color)?branding.primary_color:'#ff416c';
     if(globalThis.corelabTheme)globalThis.corelabTheme.apply(color);

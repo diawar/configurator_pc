@@ -359,10 +359,21 @@ function getOffers(product, warehouses, destinationCity, options = {}) {
   return offers;
 }
 
+// Operations are configured in Astana time. The end minute is exclusive.
+// Without an end time, legacy promotions run through the entire last day.
+function promotionDeadline(promo){
+  if(promo.end_time)return Date.parse(promo.end+'T'+promo.end_time+':00+05:00');
+  return Date.parse(promo.end+'T00:00:00+05:00')+86400000;
+}
+
+function activePromotion(promo,now=Date.now()){
+  return promo?.enabled===true && Number.isInteger(promo.percent) && promo.percent>0 && promo.percent<100 &&
+    Date.parse(promo.start+'T'+(promo.start_time||'00:00')+':00+05:00')<=now && now<promotionDeadline(promo);
+}
+
 function quoteExpiry(createdAt,parts){
   let until=Date.parse(createdAt)+86400000;
-  const end=parts.find(part=>part.promotion)?.promotion.end;
-  if(end)until=Math.min(until,Date.parse(end+'T00:00:00+05:00')+86400000);
+  for(const {promotion} of parts)if(promotion)until=Math.min(until,promotionDeadline(promotion));
   return new Date(until).toISOString();
 }
 
@@ -1409,5 +1420,5 @@ function compareBuilds(a,b) {
     a.build.parts.map(p=>p.skuOver).join(':').localeCompare(b.build.parts.map(p=>p.skuOver).join(':'));
 }
 
-module.exports = {quoteExpiry,loanPriceForQuantity,buildPc, getOffer, getOffers, bonusPriceForQuantity, driveBayFit, cpuPowerConnectorFit, gpuPowerFit, caseFanHeaderFit, fanMountCount, m2MountFit, motherboardCaseFit, CATEGORY_FACT,
+module.exports = {activePromotion,quoteExpiry,loanPriceForQuantity,buildPc, getOffer, getOffers, bonusPriceForQuantity, driveBayFit, cpuPowerConnectorFit, gpuPowerFit, caseFanHeaderFit, fanMountCount, m2MountFit, motherboardCaseFit, CATEGORY_FACT,
   socketName,chipsetSocket,caseSupportsRadiator,frontUsbWarnings,isDesktopRamFormFactor,uncheckedRules,resolutionRequirements,gamingBudgetError};

@@ -25,6 +25,24 @@ for(const method of ['Удалённая оплата Kaspi','Рассрочка
  assert.equal(stored.clubPricing.promotion.base,229520);
 });
 
+test('a shorter promotional deadline applies even when the original price has not changed yet',async t=>{
+ const old=process.env.SESSION_SECRET; process.env.SESSION_SECRET='test-only';
+ t.after(()=>{if(old===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=old;});
+ const {build,body,chatService}=setup();
+ build.expiresAt='2026-12-30T19:00:00Z';
+ const deadline='2026-12-30T14:00:00Z';
+ let stored;
+ const send=now=>submitOrder(body,{organizationId:1,chatService,now:()=>now,
+   revalidate:async()=>({status:200,payload:{build:{...build,expiresAt:deadline}}}),
+   post:async(path,org,data)=>{if(path.endsWith('/receipt'))return {status:404};stored=data.snapshot;return {status:200};}});
+ const expired=await send(Date.parse(deadline));
+ assert.equal(expired.status,409);
+ assert.equal(expired.payload.error,'quote_changed');
+ assert.equal(stored,undefined);
+ await send(Date.parse(deadline)-1);
+ assert.equal(stored.expiresAt,deadline);
+});
+
 test('an intercity calculation cannot be submitted as a pickup order',async()=>{
  const {build,body,chatService}=setup();
  build.deliveryCity='Шымкент';

@@ -1577,6 +1577,11 @@ test('winter expires in an open Mini App even if branding is stale',async()=>{
   assert.match(p.run('welcomeHeading()'),/Новый год/);
   assert.match(p.run('holidayBanner()'),/Зима &amp; OVER/);
   assert.match(p.run('holidayBanner()'),/−7%/);
+  assert.match(p.run('holidayBanner()'),/30\.12\.2026 включительно/);
+  theme.end_time='19:00';
+  await p.run('refreshHoliday()');
+  assert.match(p.run('holidayBanner()'),/До 30\.12\.2026 19:00 по времени Астаны/);
+  assert.match(p.run('promotionText(holiday)'),/до 30\.12\.2026 19:00 по времени Астаны/);
   theme.until=1;
   await p.run('refreshHoliday()');
   assert.equal(p.run('holidayBanner()'),'');

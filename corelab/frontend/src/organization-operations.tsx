@@ -9,7 +9,10 @@ type Branch = Calendar & { code: string; name: string; city: string; address: st
 type Route = { from_branch: string; to_branch: string; workdays: number; arrival_not_before?: string | null }
 type Exception = { date: string; working: boolean; note: string }
 type IntercityDelivery = { terms: string; terms_url: string | null; contact_url: string | null }
-type Promotion = { enabled: boolean; name: string; percent: number; start: string; end: string; theme?: 'standard' | 'new_year' }
+type Promotion = {
+  enabled: boolean; name: string; percent: number; start: string; end: string
+  start_time?: string | null; end_time?: string | null; theme?: 'standard' | 'new_year'
+}
 export type Operations = { promotion?: Promotion | null; version: number; assembly_workdays: number; intercity_branch_code?: string | null; intercity_delivery?: IntercityDelivery | null; branches: Branch[]; routes: Route[] }
 const canAssembleIntercity = (branch: Branch) => branch.active && (branch.kind ?? 'branch') === 'branch' && Boolean(branch.code.trim() && branch.city.trim())
 const weekdays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье']
@@ -142,6 +145,12 @@ export function OrganizationOperations({ editable, requiredFields = false, onSav
   }
   async function save(event: FormEvent) {
     event.preventDefault(); setError(''); setMessage('')
+    const promo = value?.promotion
+    if (promo && (promo.start > promo.end ||
+        (promo.start === promo.end && (promo.start_time || '00:00') >= (promo.end_time || '24:00')))) {
+      setError('Акция должна закончиться позже начала. Проверьте даты и время по Астане.')
+      return
+    }
     if (value?.intercity_delivery) {
       if (!value.intercity_delivery.terms.trim()) { setError('Заполните условия междугородней доставки.'); return }
       const branchCities = new Set(value.branches.filter(canAssembleIntercity).map(branch => branch.city.trim()))
@@ -167,17 +176,22 @@ export function OrganizationOperations({ editable, requiredFields = false, onSav
         <fieldset disabled={!editable || busy}>
           <section className="operations-section">
             <h3>Акция на клубную цену</h3>
-            <p className="settings-help">При полной оплате во всех городах. Даты включительно по времени Казахстана. Цена в рассрочку сохраняется.</p>
+            <p className="settings-help">Скидка действует при полной оплате во всех городах. Цена в рассрочку сохраняется.</p>
             {value.promotion ? <>
               <label><input type="checkbox" checked={value.promotion.enabled} onChange={e => change({promotion:{...value.promotion!,enabled:e.target.checked}})} /> Включить акцию в указанный период</label>
               <label>Название акции<input required maxLength={60} value={value.promotion.name} onChange={e => change({promotion:{...value.promotion!,name:e.target.value}})} /></label>
               <label>Оформление акции<select value={value.promotion.theme ?? 'standard'} onChange={e => change({promotion:{...value.promotion!,theme:e.target.value === 'new_year' ? 'new_year' : 'standard'}})}>
                 <option value="standard">Обычное</option><option value="new_year">Новогоднее</option>
               </select></label>
-              {value.promotion.theme === 'new_year' && <p className="settings-help">Праздничная тема Mini App, PDF и обложек Telegram действует по последний день акции включительно. Затем вернётся обычное оформление.</p>}
+              {value.promotion.theme === 'new_year' && <p className="settings-help">Праздничное оформление Mini App, PDF и обложек Telegram отключится вместе со скидкой.</p>}
               <label>Скидка от клубной цены, %<input required type="number" min={1} max={99} step={1} value={value.promotion.percent || ''} onChange={e => change({promotion:{...value.promotion!,percent:Number(e.target.value)}})} /></label>
-              <label>Начало<input required type="date" value={value.promotion.start} onChange={e => change({promotion:{...value.promotion!,start:e.target.value}})} /></label>
-              <label>Окончание<input required type="date" min={value.promotion.start} value={value.promotion.end} onChange={e => change({promotion:{...value.promotion!,end:e.target.value}})} /></label>
+              <div className="promotion-period">
+                <label>Начало<input required type="date" value={value.promotion.start} onChange={e => change({promotion:{...value.promotion!,start:e.target.value}})} /></label>
+                <label>Время начала<input type="time" step={60} value={value.promotion.start_time ?? ''} onChange={e => change({promotion:{...value.promotion!,start_time:e.target.value || null}})} /></label>
+                <label>Окончание<input required type="date" min={value.promotion.start} value={value.promotion.end} onChange={e => change({promotion:{...value.promotion!,end:e.target.value}})} /></label>
+                <label>Время окончания<input type="time" step={60} value={value.promotion.end_time ?? ''} onChange={e => change({promotion:{...value.promotion!,end_time:e.target.value || null}})} /></label>
+              </div>
+              <p className="settings-help">Время Астаны (UTC+5). Скидка отключится ровно в указанное время. Если оставить время пустым, акция начнётся в 00:00 и продлится до конца последнего дня.</p>
               <button className="catalog-button" type="button" onClick={() => change({promotion:null})}>Убрать акцию</button>
             </> : <button className="catalog-button" type="button" onClick={() => change({promotion:{enabled:false,name:'',percent:0,start:'',end:''}})}>Добавить акцию</button>}
             {editable && (value.promotion || savedValue?.promotion) && <button type="submit" className="catalog-button button-cta" disabled={!dirty}>Сохранить акцию и настройки филиалов</button>}

@@ -31,7 +31,7 @@ READY_TRACKING = ("build_ready", "calculation_only", "website_handoff", "website
 PURPOSES = {"Для игр": "gaming", "Для офиса": "office", "Для работы и творчества": "creative"}
 
 
-def catalogue_price(quantities, offers, operations, city, *, p1):
+def catalogue_price(quantities, offers, operations, city, *, p1, now=None):
     """Require an eligible supply route and enough stock for each SKU."""
     active = {branch.code: branch for branch in operations.branches if branch.active and branch.city}
     destinations = [b.code for b in active.values() if b.kind == "branch" and b.city == city]
@@ -39,7 +39,7 @@ def catalogue_price(quantities, offers, operations, city, *, p1):
     for route in operations.routes:
         incoming[route.to_branch].add(route.from_branch)
 
-    promo = active_promotion(operations.promotion)
+    promo = active_promotion(operations.promotion, now)
     percent = promo.percent if promo else 0
     totals = {"club_price": [], "loan_price": []}
     available = False
@@ -119,12 +119,13 @@ def price_snapshot(db, org_id, order_id, snapshot, city):
     keys = {f"p1:{sku}" if p1 else sku: sku for sku in quantities}
     query = builder_offers(select(Product.sku, SupplierOffer), org_id).where(Product.sku.in_(keys))
     offers = [(keys[sku], offer) for sku, offer in db.execute(query)]
+    checked_at = datetime.now(timezone.utc)
     return {
         "id": order_id, "city": city, "cities": cities, "parts": parts,
         "purpose": PURPOSES.get(str(snapshot.get("purpose"))),
-        "checked_at": datetime.now(timezone.utc),
-        "new_year": festive_theme(operations.promotion),
-        **catalogue_price(quantities, offers, operations, city, p1=p1),
+        "checked_at": checked_at,
+        "new_year": festive_theme(operations.promotion, checked_at),
+        **catalogue_price(quantities, offers, operations, city, p1=p1, now=checked_at),
     }
 
 def telegram_posts_router(admin_user, verify_csrf):

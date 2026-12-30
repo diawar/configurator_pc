@@ -1,5 +1,5 @@
 'use strict';
-const {orderedQuoteParts,uniqueBenefitPoints,clubQuotePricing,managerDeliveryTerms,warehouseAddress}=require('../app/quote-part-order.js');
+const {orderedQuoteParts,uniqueBenefitPoints,clubQuotePricing,managerDeliveryTerms,warehouseAddress,promotionDeadlineText}=require('../app/quote-part-order.js');
 const crypto=require('node:crypto');
 const {isIntercityDelivery}=require('./organization-logistics.cjs');
 const {zeroDayAssemblyText}=require('./branch-calendar.cjs');
@@ -188,7 +188,7 @@ function quoteMessages(offer,index,count,city,baseTotal,organizationId){
     const discount=club.discount?` · скидка ${club.discount.percent} · экономия ${money(club.discount.amount)}`:'';
     const promo=club.promotion;
     line('Клубная цена (при оплате сразу) — '+money(club.total)+(promo?'':discount),true);
-    if(promo)line((promo.theme==='new_year'?'🎄 ':'')+promo.name+' · −'+promo.percent+'% от клубной цены до '+day(promo.end)+' включительно. Без акции '+money(promo.base)+'. Скидка уже учтена.',true);
+    if(promo)line((promo.theme==='new_year'?'🎄 ':'')+promo.name+' · −'+promo.percent+'% от клубной цены до '+promotionDeadlineText(promo)+'. Без акции '+money(promo.base)+'. Скидка уже учтена.',true);
   }
   if(offer.overBudget&&Number.isFinite(offer.budgetDeficit)&&offer.budgetDeficit>0)
     line('Сумма выше бюджета на '+money(offer.budgetDeficit));
