@@ -16,6 +16,31 @@ const text163='Компьютер для офиса и игр. Днём рабо
 const text164='для 1с и игр, типа fm2016';
 const prefs=needs=>({skus:{},workloadProfile:profile(needs)});
 const req=(tasks,needs,purpose='Для офиса')=>({tasks,purpose,partPreferences:needs?prefs(needs):{skus:{}}});
+test('capture tiers survive varying AI estimates, paraphrases and local selection',()=>{
+ const expected={memoryGB:32,cores:6,vramGB:8,ssdGB:1000};
+ for(const memoryGB of [0,16,32]){
+   const input=req('Играю в новую игру и стримлю на YouTube',[need('New title','gaming','dedicated',60,memoryGB)],'Для игр');
+   const p=input.partPreferences.workloadProfile;
+   p.resources={memoryGB,cores:4,vramGB:4,ssdGB:480};
+   assert.deepEqual(resolveRequirements(input).resourceTargets,expected);
+   p.liveEncoding=true;
+   input.tasks='Игра и собственная трансляция';
+   assert.deepEqual(resolveRequirements(input).resourceTargets,expected);
+   p.resources.memoryGB=64;
+   assert.equal(resolveRequirements(input).resourceTargets.memoryGB,64);
+ }
+ assert.deepEqual(resolveRequirements(req('Игры и стриминг',null,'Для игр')).resourceTargets,expected);
+ for(const text of ['Играю и смотрю стримы','Играю без стриминга','Не буду стримить','Две игры по очереди']){
+   assert.ok(resolveRequirements(req(text,null,'Для игр')).resourceTargets.memoryGB<32,text);
+ }
+});
+test('concurrent rendering, office multitasking and sequential use have distinct resource tiers',()=>{
+ const project=req('Одновременно работаю с проектом и рендерю',[need('App','other','dedicated',10,8,'heavy')],'Для работы и творчества');
+ project.partPreferences.workloadProfile.tasks[0].operation='gpu_render';
+ assert.equal(resolveRequirements(project).resourceTargets.memoryGB,32);
+ assert.equal(resolveRequirements(req('Одновременно почта и много вкладок',[office])).resourceTargets.memoryGB,16);
+ assert.equal(resolveRequirements(req('Днём офис, вечером игры',[office,game])).resourceTargets.memoryGB,16);
+});
 test('resource sizing works across purposes without requiring a particular application name',()=>{
  const data=createBuildFixture();
  const rows=data.getBuildCandidates();

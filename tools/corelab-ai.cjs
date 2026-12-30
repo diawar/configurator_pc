@@ -658,6 +658,11 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       }
       const currentTasks=verified.tasks||profile.tasks||body.message;
       if(!['build_review','build_feedback'].includes(body.stage)){
+        // Preserve live capture across short intake replies, even if the
+        // assistant drops that detail when paraphrasing the customer's text.
+        const {liveIntent}=require('./graphics-workload.cjs');
+        const live=liveIntent(body.message)??liveIntent(currentTasks)??partPreferences.workloadProfile?.liveEncoding;
+        if(action.workloadProfile&&live!=null)action.workloadProfile={...action.workloadProfile,liveEncoding:live};
         if(action.workloadProfile)partPreferences=validatePartPreferences({...partPreferences,workloadProfile:action.workloadProfile});
         const {resolveRequirements}=require('./requirement-profile.cjs');
         const input={purpose:verified.purpose,tasks:currentTasks,graphicsPreference:verified.graphicsPreference,

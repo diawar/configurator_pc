@@ -154,6 +154,11 @@ test('open price with concurrent game capture compares measured graphics and aud
  const main=response.payload.build,alt=main.variants?.[0];
  assert.ok(main.parts.some(p=>p.name.includes('RTX 5060')));
  assert.ok(alt?.parts.some(p=>p.name.includes('RTX 5070')));
+ for(const offer of [main,alt]){
+   const memory=offer.parts.find(p=>p.category==='Оперативная память');
+   const dimm=rows.find(r=>r.skuOver===memory.skuOver);
+   assert.equal(dimm.component.facts.memorySpecifications.value.capacityGB*memory.quantity,32);
+ }
  assert.ok(alt.total>main.total&&alt.total<=main.total*1.30);
 });
 test('195: simultaneous office tasks change the price search before audit, simple tasks stay cheap',async()=>{

@@ -4,12 +4,16 @@
 // benchmark at the requested resolution, never a model-number comparison.
 const {gpuEvidence,gpuRankingValue}=require('./performance-evidence.cjs');
 const tiers=['basic','mainstream','high'];
-const streaming=/(?:стрим(?:ить|лю|им|инг|ят|а|ов|ы)?(?!\p{L})|вести трансляци|прям\p{L}* эфир|live[ -]?stream|streaming|транслирова)/iu;
+const streaming=/(?:стрим(?:ить|лю|им|инг|ят|а|ов|ы)?(?!\p{L})|(?:вести|веду|вести свою|собственн\p{L}*|прям\p{L}*) трансляци|прям\p{L}* эфир|live[ -]?stream|streaming|транслирова)/iu;
+function liveIntent(text){
+  if(!streaming.test(text)&&!/(?:без |не буду |не планирую )стрим/iu.test(text))return null;
+  if(/(?:без |не |не буду |не планирую |смотр\p{L}* )(?:чужие |только )?(?:стрим|трансляц|прям\p{L}* эфир)|стрим\p{L}* (?:не |смотр)|только просмотр/iu.test(text))return false;
+  return true;
+}
 function intent(request){
   const profile=request?.partPreferences?.workloadProfile;
   const text=String(request?.tasks||'');
-  const encode=profile?.liveEncoding===true||(streaming.test(text)&&
-    !/(?:без |не |не буду |не планирую |смотр\p{L}* )(?:стрим|трансляц)|стрим\p{L}* (?:не |смотр)/iu.test(text));
+  const encode=liveIntent(text)??(profile?.liveEncoding===true);
   const game=request?.purpose==='Для игр'||profile?.tasks?.some(t=>t.application==='gaming');
   const tier=profile?.graphicsTier;
   return {encode,display:/телевизор|(?:^|\s)тв\b|\bhdmi\b/iu.test(text),
@@ -74,4 +78,4 @@ function annotate(offers,rows,request){
     if(notes.size)offer.preferenceNotes=[...notes];
   }
 }
-module.exports={intent,encoder,evidence,scope,annotate};
+module.exports={intent,liveIntent,encoder,evidence,scope,annotate};

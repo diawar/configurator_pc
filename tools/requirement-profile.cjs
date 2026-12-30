@@ -80,11 +80,19 @@ function resolveRequirements(request){
   const resources=profile.resources||{};
   const concurrent=/(?:одновременно|параллельно|многозадач|одновременн\p{L}* работ|(?:много|множеств\p{L}*|куч\p{L}*|десят\p{L}*) (?:открытых )?вклад)/iu.test(text)&&
     !/(?:не |не нужно |не буду )(?:одновременно|параллельно)|по очереди/iu.test(text);
+  // Stable recommendations for a workload, independent of the titles and
+  // whether the model split simultaneous work into one or several tasks.
+  // Explicit hardware constraints remain separate from these search targets.
+  const broadcast=require('./graphics-workload.cjs').intent(request).encode;
+  const render=tasks.some(t=>t.operation==='cpu_render'||t.operation==='gpu_render');
+  const simultaneous=broadcast&&(gaming||render)||concurrent&&(gaming||render||cpuHeavy);
+  const sustained=simultaneous||render&&heavy&&cpuHeavy;
   const resourceTargets={
-    memoryGB:Math.max(resources.memoryGB||0,...estimates.map(n=>n.memoryGB),concurrent||heavy?16:0),
-    cores:resources.cores||(cpuHeavy?6:0),
-    vramGB:required?resources.vramGB||0:0,
-    ssdGB:resources.ssdGB||0
+    memoryGB:Math.max(resources.memoryGB||0,...estimates.map(n=>n.memoryGB),
+      sustained?32:concurrent||heavy||broadcast?16:0),
+    cores:Math.max(resources.cores||0,cpuHeavy||sustained?6:0),
+    vramGB:required?Math.max(resources.vramGB||0,broadcast&&gaming?8:0):0,
+    ssdGB:Math.max(resources.ssdGB||0,sustained?1000:0)
   };
   const targetMemoryGB=Math.max(minMemoryGB,16,resourceTargets.memoryGB);
   const explicitDisk=minimum('ssd');
