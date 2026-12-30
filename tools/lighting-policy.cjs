@@ -29,6 +29,12 @@ function policy(request){
 function lighting(row){
   const facts=row.component?.facts||{};
   const specs=Object.values(facts).map(f=>f?.value).filter(v=>v&&typeof v==='object');
+  // 1stPlayer encodes factory F1 (multi-colour) and F7 (ARGB) fans in
+  // the part number even when the listing only specifies count and size.
+  // https://1stplayer.com/wp-content/uploads/2025/12/Mi2-A-specifications-1.pdf
+  const label=[row.product?.manufacturer,row.product?.name,row.product?.article,row.name].join(' ');
+  if(row.category==='Корпуса'&&/1st\s*player/iu.test(label)&&
+    /(?:^|[-\s])[1-9]F[17]R?(?:[-\s]|$)/iu.test(label))return 'on';
   const names=[row.product?.name,row.product?.article,row.name,...specs.flatMap(s=>[s.preinstalledFans,s.lighting,s.backlight])];
   let off=false;
   for(const value of names){
