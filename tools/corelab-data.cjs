@@ -12,6 +12,7 @@ const caseSpecs=require('./case-reference-specs.json');
 function applyCaseReference(item,enclosure){
   const ref=caseSpecs[item.skuOver];
   if(!ref||!['manufacturer','article','name'].every(key=>item[key]===ref[key]))return;
+  if(ref.lighting&&enclosure.lighting==null)enclosure.lighting=ref.lighting;
   if(ref.maxGpuLengthMm>0&&enclosure.maxGpuLengthMm>ref.maxGpuLengthMm)
     enclosure.maxGpuLengthMm=ref.maxGpuLengthMm;
   if(ref.confirmedLayout&&ref.preinstalledFans&&enclosure.preinstalledFans===ref.confirmedLayout)
