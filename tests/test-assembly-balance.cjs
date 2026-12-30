@@ -228,6 +228,23 @@ test('joint audit promotes the verified choice with its report even without inta
 
 // Both graphics cards fit the case. The faster one cannot be paired with
 // the eight-core CPU inside the limit. No GPU model is requested.
+test('open minimum compares the processor alongside the GPU and honours CPU locks',()=>{
+  const {strongerGamingBuild}=require('../tools/catalog-build-options.cjs');
+  const {request,data,index,parts}=sample();
+  request.partPreferences.minimumCost=true;
+  request.budget=Number.MAX_SAFE_INTEGER;
+  const primary={...request,parts:parts('1','4','202').map(p=>({...p,category:index.get(p.skuOver).category,
+    name:index.get(p.skuOver).product.name,price:index.get(p.skuOver).offer.price*p.quantity,transferBusinessDays:0}))};
+  primary.total=primary.parts.reduce((sum,p)=>sum+p.price,0);
+  const find=()=>strongerGamingBuild(primary,{request,data,organizationId:1,branch:data.getBranches()[0]});
+  const upgrade=find();
+  assert.ok(upgrade?.parts.some(p=>p.skuOver==='5'));
+  assert.ok(upgrade.parts.some(p=>p.skuOver==='201'));
+  assert.ok(upgrade.total<=primary.total*1.30);
+  request.partPreferences.skus={'Процессоры':'1'};
+  assert.ok(find().parts.some(p=>p.skuOver==='1'));
+});
+
 function tradeoffFixture(){
   const f=sample(),get=sku=>f.index.get(sku);
   get('1').product.name=get('1').component.officialModel='AMD Ryzen 5 5500';

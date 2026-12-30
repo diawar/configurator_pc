@@ -292,12 +292,48 @@ function gamingShortlist(options,{rows,request,budget,verify,signal,includeChoic
   return pool(base.option);
 }
 
+// Keep the rest of the validated offer intact. Rank by comparable measurements,
+// including relative charts which have no absolute reference FPS.
+function balancedProcessor(primary,donor,{data,branch,organizationId,request,signal}){
+  if(!branch||request.partPreferences?.skus?.[cpu]||primary.overBudget)return null;
+  const rows=data.getBuildCandidates(primary.city,branch.code);
+  const index=new Map(rows.map(row=>[row.skuOver,row]));
+  const part=donor.parts.find(p=>p.category===cpu),original=index.get(part?.skuOver);
+  if(!original)return null;
+  const base=spec(original),gaming=require('./requirement-profile.cjs').resolveRequirements(request).gaming;
+  const evidence=r=>({model:r.component?.officialModel||r.product.name,
+    gaming:cpuEvidence(r.product,spec(r),r.component?.officialModel)});
+  const before=evidence(original),budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
+  const choices=rows.filter(r=>r.category===cpu&&r.offer.quantity>0&&r.skuOver!==part.skuOver&&
+    spec(r).socket===base.socket&&spec(r).cores>=base.cores&&spec(r).threads>=base.threads&&
+    donor.total-part.price+r.offer.price<=budget&&
+    (!['AMD','Intel'].includes(request.cpu)||r.product.manufacturer===request.cpu))
+    .map(row=>({row,gain:cpuUpgradeEvidence(before,evidence(row),{gaming})?.gain}))
+    .filter(o=>o.gain>=0.15)
+    .sort((a,b)=>b.gain-a.gain||a.row.offer.price-b.row.offer.price||a.row.offer.days-b.row.offer.days);
+  const verify=buildVerifier({organizationId,city:primary.city,request,localData:data});
+  for(const {row} of choices){
+    signal?.throwIfAborted();
+    const option=verify(branch.code,donor.parts.map(p=>({skuOver:p.category===cpu?row.skuOver:p.skuOver,quantity:p.quantity})));
+    if(!option.ok||option.total>budget||option.total<=primary.total||option.schedule.readyDate>donor.readyDate||
+       !option.warnings.every(w=>(donor.warnings||[]).includes(w)))continue;
+    const swap=[cpu,gpu].flatMap(category=>{
+      const old=primary.parts.find(p=>p.category===category),next=option.parts.find(p=>p.category===category);
+      return old&&next&&old.skuOver!==next.skuOver?[next.name+' вместо '+old.name+'.']:[];
+    });
+    return {...catalogOffer(primary,{data,branch,request,option,rows,index,verify,budget,tradeoff:swap.join(' ')}),offerRole:'performance'};
+  }
+  return null;
+}
+
 function strongerGamingBuild(primary,context){
   // No customer ceiling: keep the minimum first, offer only a nearby step up.
   if(context.request.partPreferences?.minimumCost){
     const budget=Math.min(context.request.budget,Math.floor(primary.total*1.30));
     const request={...context.request,budget};
-    const upgrade=strongerGraphicsBuild(primary,{...context,request});
+    const scoped={...context,request};
+    const graphics=strongerGraphicsBuild(primary,scoped);
+    const upgrade=balancedProcessor(primary,graphics||primary,scoped)||graphics;
     if(!upgrade||upgrade.total<=primary.total||upgrade.total>budget)return null;
     return {...upgrade,budget:upgrade.total,effectiveBudget:upgrade.total};
   }

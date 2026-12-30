@@ -130,7 +130,8 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
     const branch=branches.find(b=>b.code===selected?.code);
     const searchData=scopeData(localData,urgentPlan||earliestPlan);
     const request={...body,tasks:body.tasks||'',partPreferences:options.partPreferences};
-    const comparePerformance=policy.gaming&&policy.requiresGpu&&!urgentPlan&&(!cheapestGaming||body.budget===Number.MAX_SAFE_INTEGER)&&!body.changeRequest;
+    const openMinimum=partPreferences.minimumCost&&body.budget===Number.MAX_SAFE_INTEGER;
+    const comparePerformance=(openMinimum||policy.gaming&&policy.requiresGpu&&!cheapestGaming)&&!urgentPlan&&!body.changeRequest;
     const performanceOffer=comparePerformance?strongerGamingBuild(build,{data:localData,branch,organizationId,request}):null;
     const variants=performanceOffer?[performanceOffer]:cheapestGaming?[]:catalogBuildOptions(build,{data:localData,searchData,branch,organizationId,
       officeCpuAlternatives:minimizeOfficeCaseCost,request,urgencyPlan:urgentPlan});

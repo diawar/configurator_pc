@@ -5,6 +5,17 @@ const {review,dialogue}=require('../tools/customer-wishes.cjs');
 const {analyzeGames}=require('../tools/game-context.cjs');
 const build=(sku,total=100,day=10)=>({total,readyDate:'2026-12-'+day,caseAppearance:{sku},parts:[{skuOver:sku,quantity:1,name:sku}]});
 const input=offers=>({offers,rows:[],request:{budget:150},conversation:[{role:'user',text:'стиль киберпанк'}]});
+test('external requests survive an incorrect hard rejection but required PC outputs stay binding',async()=>{
+ for(const [wish,scope,blocked] of [['с клавой и мышкой',undefined,false],['можно пока к нему подключить?',undefined,false],
+   ['Нужен сканер','external',false],['Два выхода HDMI для мониторов','external',true],['32 ГБ памяти','system',true]]){
+   const offers=[build('box')];
+   const result=await review({...input(offers),provider:async()=>({choice:0,reason:'Проверка',findings:[
+     {wish,priority:'required',interpretation:wish,checks:{v0:{scope,status:'unmet',verifiedConflict:true,evidence:'Нет в сборке'}}}
+   ]})});
+   assert.equal(result.state,blocked?'unresolved':'reviewed',wish);
+   if(!blocked)assert.ok(offers[0].preferenceNotes?.length);
+ }
+});
 test('style and game are distinct, sensitive fields and contacts stay out',()=>{
  assert.deepEqual(analyzeGames('в стиле киберпанк').titles,[]);
  assert.deepEqual(analyzeGames('играю в Cyberpunk 2077').titles,['Cyberpunk 2077']);

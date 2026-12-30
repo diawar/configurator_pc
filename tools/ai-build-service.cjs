@@ -766,7 +766,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
     ...(editedComposition?{manualEdit:true}:{}),buildEngine:body.proposalParts||catalogFallback||localCpuReplacement?'validated':'ai'};
   const caseContext={scope:{...scope,request:{...request,coolingReserve:true}},data,searchData,branch,urgencyPlan};
   onCaseContext?.(caseContext);
-  const openAlternative=openPrice&&minimize&&workload.gaming&&workload.requiresGpu&&
+  const openAlternative=openPrice&&minimize&&
     !catalogMinimum&&!prioritizeLocal&&!body.repairWishes;
   const canComparePerformance=(showPerformanceAlternative||openAlternative)&&!scope.minimumEstimate;
   const findUpgrade=(base,candidates,ms)=>{

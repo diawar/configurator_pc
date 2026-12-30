@@ -28,8 +28,9 @@ const string={type:'string',maxLength:240};
 // fps_unmeasured is a wire value only. Persist the approved public statuses.
 const wishStatuses=['met','met_with_limitations','partial','unmet','unknown','fps_unmeasured'];
 const verdict=object({status:{type:'string',enum:wishStatuses},evidence:{type:'string',maxLength:320},
-  verifiedConflict:{type:'boolean'}});
+  scope:{type:'string',enum:['system','external']},verifiedConflict:{type:'boolean'}});
 const conflictPolicy=' Если нагрузка требует больше ресурсов, чем в выбранной сборке, в resourceUpgrade укажи рекомендуемые общие объёмы memoryGB, cores, vramGB, ssdGB, 0 для остальных. Если улучшение не нужно или не обосновано, верни null. Для каждой проверки verifiedConflict=true только при доказанном несоответствии конкретному обязательному условию. В evidence укажи требование и противоречащий ему факт сборки. Если не хватает данных, замеров, сведений о нагрузке или нельзя гарантировать скорость, ставь verifiedConflict=false. Описание проблем старого ПК и желание работать без задержек не означают обязательного порога производительности. При отсутствии подтверждения объясни ограничение без обещаний.';
+const externalPolicy=' В каждой проверке scope=external для покупки и цены периферии, имеющегося экрана и вопросов о подключении внешних устройств. Они вне цены системного блока, укажи ограничение без отказа. Отдельно проверяй обязательные характеристики самого ПК, включая конкретные порты и их количество, scope=system. Не объединяй их с внешними устройствами.';
 function auditSchema(count,wishes){
   return object({
     resourceUpgrade:require('./workload-profile.cjs').resourceSchema,
@@ -90,10 +91,21 @@ function assess(findings,i,wishes){
     if(!check||!wishStatuses.includes(check.status)||!check.evidence?.trim())
       throw Error('incomplete_wish_audit');
     // Preserve the existing report format and support replay of older checks.
-    const {verifiedConflict,...report}=check;
+    const {verifiedConflict,scope,...report}=check;
+    const item=wishes?.[n]||{wish,priority,interpretation};
+    // Also handle older checkpoints and short follow-up questions without a named device.
+    const external=/клав(?:иатур|[аоуы]й?(?!\p{L}))|мыш(?:к|ь|и)|монитор|телевиз|наушник|веб.?камер|перифери|к нему подключить/iu.test(wish);
+    const system=/hdmi|displayport|usb|type.?c|bluetooth|wi.?fi|порт[а-я]*\s|разъ[её]м|выход|видеокарт|процессор|памят|блок питания|корпус|накопител|ssd|fps|фпс|герц|\d+\s*(?:гц|hz|к|₸|тг)|бюджет/iu;
+    if((scope==='external'||external)&&!system.test(wish+' '+item.interpretation)&&
+       !/нет (?:нужного )?(?:выхода|разъёма|порта)|отсутствует (?:выход|порт|разъём)/iu.test(report.evidence)){
+      return {...item,priority:'preferred',status:'met_with_limitations',
+        evidence:/подключ|экран|телевиз|монитор/iu.test(wish+' '+item.interpretation)
+          ?'Для подключения внешнего устройства нужно сверить его разъёмы с разъёмами ПК.'
+          :'В стоимость входит только системный блок. Периферия и внешние устройства оплачиваются отдельно.'};
+    }
     if((report.status==='partial'||report.status==='unmet')&&verifiedConflict===false)
       report.status='unknown';
-    return {...(wishes?.[n]||{wish,priority,interpretation}),...report};
+    return {...item,...report};
   });
 }
 const satisfied=f=>f.status==='met'||f.status==='met_with_limitations';
@@ -158,7 +170,7 @@ async function reviewGroup({offer,request,options,cards,photos,data},provider,si
     if(!Number.isInteger(result?.choice)||!cards[result.choice])throw Error('invalid_wish_choice');
     checkedFindings=cards.map((_,i)=>assess(result.findings,i,wishes));
   };
-  const result=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+conflictPolicy+' Формулируй каждое пожелание один раз. В evidence укажи один короткий факт без повтора названия товара и текста пожелания.',
+  const result=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+conflictPolicy+externalPolicy+' Формулируй каждое пожелание один раз. В evidence укажи один короткий факт без повтора названия товара и текста пожелания.',
     schema:auditSchema(cards.length,wishes),wishAudit:true,
     input:[{role:'user',content:JSON.stringify(data)}],photos,signal,validateAnswer});
   if(!checkedFindings)validateAnswer(result);
@@ -242,7 +254,7 @@ async function reviewTogether(groups,provider,signal,wishes,proposed,index){
     if(!Number.isInteger(result?.choice)||!options[result.choice])throw Error('invalid_wish_choice');
     options.forEach((_,i)=>assess(result.findings,i,wishes));
   };
-  const answer=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+conflictPolicy+' Поле group связывает сборку и варианты корпуса. replacementFor — отдельная проверка предложенной замены, её нельзя выбирать основной. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
+  const answer=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+conflictPolicy+externalPolicy+' Поле group связывает сборку и варианты корпуса. replacementFor — отдельная проверка предложенной замены, её нельзя выбирать основной. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
     input:[{role:'user',content:JSON.stringify(data)}],schema:auditSchema(options.length,wishes),photos,signal,wishAudit:true,validateAnswer});
   validateAnswer(answer);
   const reviewed=await Promise.all(groups.map((g,i)=>{
