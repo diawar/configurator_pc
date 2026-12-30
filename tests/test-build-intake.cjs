@@ -133,7 +133,7 @@ test('the model can infer a relative limit or leave it open for the next questio
    const answer=await chat.chat({stage:'tasks',message,profile,buildEngine:'ai'});
    assert.equal(answer.profile.budget,budget);
    assert.doesNotMatch(answer.reply,/900/);
-   assert.equal(nextBuildQuestion({...answer.profile,partPreferences:answer.partPreferences}),budget?'cpu':'budget');
+   assert.equal(nextBuildQuestion({...answer.profile,partPreferences:answer.partPreferences}),budget?'build':'budget');
  }
 });
 
@@ -172,7 +172,7 @@ test('partial input retains supplied answers and asks the missing ones',()=>{
   const profile=parse('Для Fortnite в Full HD в Алматы. Процессор на усмотрение специалиста.');
   assert.equal(nextBuildQuestion(profile),'budget');
   assert.equal(nextBuildQuestion({...profile,budget:550000}),'build');
-  assert.equal(nextBuildQuestion(parse('Word и 1С, 130 тысяч, Алматы')),'cpu');
+  assert.equal(nextBuildQuestion(parse('Word и 1С, 130 тысяч, Алматы')),'build');
   assert.equal(nextBuildQuestion(parse('Premiere 2К в Павлодаре, бюджет 1,49 млн, Intel')),'build');
   assert.equal(nextBuildQuestion(parse('В Астане для GTA 5, на Ryzen и в 4К')),'budget');
   assert.equal(nextBuildQuestion(parse('В Алматы для GTA 5, бюджет 900k, процессор любой')),'resolution');

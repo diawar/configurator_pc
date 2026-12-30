@@ -125,7 +125,7 @@ test('temporary chat limit retries once, preserves payment and offers catalogue 
 });
 test('without AI a reference price alone prompts for a PC budget and a clear request skips the prompt',()=>{
   for(const [message,step] of [['Для CS2 показали сборку за 850 тысяч, это дорого','budget'],
-    ['Для CS2 друзья скинули за 850 тысяч. Тысяч за 500 получится?','cpu'],
+    ['Для CS2 друзья скинули за 850 тысяч. Тысяч за 500 получится?','proposal'],
     ['Для CS2, 500 или 850 тысяч, пока думаю','budget']]){
     const p=prototype();p.start();p.choose('Алматы');p.choose('Для игр');
     p.run('submit('+JSON.stringify(message)+')');
@@ -168,18 +168,83 @@ test('repair before city, then a new PC, then a side question preserves the exac
   assert.equal(prototype({search:'?organization_id=2'}).run('managerContact("Уточните у менеджера.","repair")'),'');
   p.run('reset(true)');p.start();p.choose('Павлодар');p.choose('Для игр');
   await send('Хочу новый компьютер для Dota 2 за 450 тысяч');
-  if(p.run('state.step')==='budget-payment')p.choose('Полная оплата');
-  assert.equal(p.run('state.step'),'cpu');
+
+  assert.equal(p.run('state.step'),'budget-payment');
   assert.equal(p.run('form.hidden'),false);
   await send('А вы ремонтируете старый ПК? За ремонт просят 150 тысяч.');
-  assert.equal(turns.at(-1).intakeStep,'cpu');
+  assert.equal(turns.at(-1).intakeStep,'budget-payment');
   p.choose('Вернуться к подбору');
-  assert.equal(p.run('state.step'),'cpu');
+  assert.equal(p.run('state.step'),'budget-payment');
   assert.equal(p.run('state.budget'),450000);
   assert.equal(p.run('state.tasks'),'Dota 2');
   assert.equal(p.run('state.city'),'Павлодар');
   assert.equal(p.run('state.purpose'),'Для игр');
   assert.equal(requests.length,3);
+});
+
+test('a complete workload only needs missing city and payment, regardless of a model follow-up',async()=>{
+  for(const [purpose,tasks,cpu] of [
+    ['Для игр','Cyberpunk 2077, монтаж видео, тихий белый компактный ПК без подсветки',null],
+    ['Для офиса','Word и Excel','Intel'],
+    ['Для работы и творчества','Монтаж в Premiere','AMD']
+  ]){
+    const {createChatService}=require('../tools/corelab-ai.cjs');
+    let calls=0;
+    const service=createChatService({config:()=>({}),minInterval:0,provider:async()=>{
+      calls++;
+      return {intent:'build',tasksClear:false,reply:'Какого разрешения исходные видео — Full HD или 4K?',
+        profile:{city:null,purpose,tasks,budget:600000,cpu},
+        action:{kind:'clarify',platformSocket:null,changeRequest:null}};
+    }});
+    const p=prototype({search:'',fetcher:async(url,options)=>{
+      if(url.startsWith('api/status'))return {ok:true,json:async()=>({ready:true,catalogLoaded:true,builderAvailable:true,cities:['Алматы'],customerBuildQueue:true})};
+      if(url.startsWith('api/chat'))return {ok:true,json:async()=>service.chat(JSON.parse(options.body))};
+      return {ok:true,json:async()=>({})};
+    }});
+    await p.run('statusPromise');p.start();
+    p.run('submit('+JSON.stringify(tasks+', до 600 тысяч'+(cpu?', процессор '+cpu:''))+')');
+    await new Promise(setImmediate);
+    assert.equal(p.run('state.step'),'city');
+    p.choose('Алматы');
+    assert.equal(p.run('state.step'),'budget-payment');
+    p.choose('В рассрочку');
+    await new Promise(setImmediate);
+    assert.equal(p.run('state.step'),'build-ready');
+    assert.equal(p.run('state.cpu'),cpu||'На усмотрение специалиста');
+    assert.equal(p.run('state.budget'),600000);
+    assert.equal(p.run('state.tasks'),tasks);
+    assert.equal(calls,1);
+    assert.doesNotMatch(p.run('JSON.stringify(transcript)'),/Какого разрешения|производителя процессора/);
+  }
+});
+
+test('video clarification remains available while budget is unknown',async()=>{
+  for(const answer of ['4K','Не знаю, подберите сами']){
+    const {createChatService}=require('../tools/corelab-ai.cjs');
+    let calls=0;
+    const service=createChatService({config:()=>({}),minInterval:0,provider:async()=>({
+      intent:'build',tasksClear:++calls>1,
+      reply:calls===1?'Какого разрешения обычно исходные видео — Full HD или 4K?':'Подберу ПК.',
+      profile:{city:null,purpose:'Для игр',tasks:'Cyberpunk 2077 и монтаж видео',budget:null,cpu:null},
+      action:{kind:calls===1?'clarify':'answer',platformSocket:null,changeRequest:null}
+    })});
+    const p=prototype({search:'',fetcher:async(url,options)=>{
+      if(url.startsWith('api/status'))return {ok:true,json:async()=>({ready:true,catalogLoaded:true,builderAvailable:true,cities:['Алматы'],customerBuildQueue:true})};
+      if(url.startsWith('api/chat'))return {ok:true,json:async()=>service.chat(JSON.parse(options.body))};
+      return {ok:true,json:async()=>({})};
+    }});
+    await p.run('statusPromise');p.start();
+    p.run('submit("Хочу небольшой белый тихий компьютер для Cyberpunk и монтажа видео")');
+    await new Promise(setImmediate);
+    const box=p.elements.get('#messages').lastElementChild;
+    assert.match(box.innerHTML,/<strong>В каком разрешении вы снимаете видео/);
+    assert.ok(box.lastElementChild.children.some(b=>b.innerHTML.includes('Full HD')));
+    p.choose(answer);await new Promise(setImmediate);
+    assert.equal(p.run('state.step'),'city');
+    assert.equal(p.run('state.budget'),null);
+    assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
+    assert.equal(calls,answer==='4K'?2:1);
+  }
 });
 
 test('AI clarifies games, UI asks for missing budget and accepts a conversational answer',async()=>{
@@ -207,7 +272,7 @@ test('AI clarifies games, UI asks for missing budget and accepts a conversationa
   await send('Друг собрал за 900 тысяч, я могу потратить половину этой суммы');
   assert.equal(p.run('state.budget'),450000);
   assert.equal(p.run('state.tasks'),'Dota 2');
-  assert.ok(['budget-payment','cpu'].includes(p.run('state.step')));
+  assert.equal(p.run('state.step'),'budget-payment');
   assert.equal(calls,3);
 });
 
@@ -239,7 +304,7 @@ test('a parent quoting a more expensive PC sends the requested budget through ch
   p.choose('Алматы');
   await new Promise(setImmediate);
   if(p.run('state.step')==='budget-payment')p.choose('Полная оплата');
-  if(p.run('state.step')==='cpu')p.choose('На усмотрение специалиста');
+
   await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'build-ready');
   assert.equal(p.run('state.budget'),500000);
@@ -295,7 +360,7 @@ function toProposal(p, city='Алматы') {
   p.run('submit("Игры и работа в QHD")');p.run('submit("-1")');
   assert.equal(p.run('state.step'),'budget');
   assert.equal(p.run('state.partPreferences.gamingResolution'),'1440p');
-  p.run('submit("500 000")');p.choose('На усмотрение специалиста');
+  p.run('submit("500 000")');
   assert.equal(p.run('state.step'),'proposal');assert.equal(p.run('state.budget'),500000);
 }
 
@@ -1225,16 +1290,16 @@ test('reload restores the price choice before queue status arrives',async()=>{
   assert.equal(resumed.run('state.tasks'),'Fortnite');
   resumed.choose('Полная оплата');
   assert.equal(resumed.run('state.budgetPayment'),'full');
-  assert.equal(resumed.run('state.step'),'cpu');
+  assert.equal(resumed.run('state.step'),'proposal');
 });
-test('reload restores conversation, draft and working CPU selection without replaying submissions',()=>{
+test('reload restores conversation, draft and pending budget without replaying submissions',()=>{
   const storage=chatStorage();const p=prototype({storage});
   p.start();p.choose('Алматы');p.choose('Для офиса');
-  p.run('submit("Word");submit("150000");input.value="Черновик";saveChat()');
+  p.run('submit("Word");input.value="Черновик";saveChat()');
   const next=prototype({storage});
-  assert.equal(next.run('state.step'),'cpu');assert.equal(next.run('state.city'),'Алматы');
-  assert.equal(next.run('input.value'),'Черновик');assert.equal(next.run('state.budget'),150000);
-  next.choose('AMD');assert.equal(next.run('state.step'),'proposal');
+  assert.equal(next.run('state.step'),'budget');assert.equal(next.run('state.city'),'Алматы');
+  assert.equal(next.run('input.value'),'Черновик');
+  next.run('submit("150000")');assert.equal(next.run('state.step'),'proposal');
   assert.ok(next.run('transcript.some(row=>row.text==="Word")'));
 });
 test('reload keeps old quote as history but clears acceptance and requires recalculation',()=>{
@@ -1514,7 +1579,7 @@ test('a legacy delivery policy asks for the destination and restores the deliver
   assert.equal(p.run('state.deliveryCity'),undefined);
   p.choose('Для офиса');
   p.run('submit("Word и Excel");submit("450000");state.sessionId="test-session"');
-  p.choose('AMD');
+
   for(let i=0;i<10&&p.run('busy');i++)await new Promise(setImmediate);
   assert.equal(requests[0].body.intercityDelivery,true);
   assert.equal(requests[0].body.deliveryCity,undefined);
@@ -1593,7 +1658,7 @@ test('another seller can calculate a delivery quote from the branch in its only 
   p.choose('Другой город');
   p.choose('Для офиса');
   p.run('submit("Word и Excel");submit("300000")');
-  p.choose('AMD');
+
   for(let i=0;i<10&&p.run('busy');i++)await new Promise(setImmediate);
   assert.equal(requests[0].city,'Караганда');
   assert.equal(requests[0].intercityDelivery,true);
@@ -1680,7 +1745,7 @@ test('AI asks clarification, proceeds only when ready, escapes response and keep
   assert.ok(p.elements.get('#messages').lastElementChild.innerHTML.includes('&lt;img'));
   p.run('submit("CS2")');await new Promise(setImmediate);assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
   assert.equal(p.run('state.step'),'budget');
-  p.run('submit("500000")');p.choose('Intel');await new Promise(setImmediate);
+  p.run('submit("500000")');p.choose('В рассрочку');await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'proposal');
   p.run('submit("Сборка устраивает")');await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'proposal');assert.equal(p.run('state.method'),undefined);
@@ -1710,6 +1775,7 @@ test('requesting AM5 after a proposal sends the socket preference to one new bui
   assert.equal(p.run('state.partPreferences.gamingResolution'),'unknown');
   assert.equal(p.run('state.cpu'),'AMD');
   p.run('submit("1200000")');
+  p.choose('В рассрочку');
   for(let i=0;i<10&&p.run('busy');i++)await new Promise(setImmediate);
   assert.equal(builds.length,1);
   assert.deepEqual(chatBodies.find(body=>body.stage==='initial_build').selection,{budget:1200000,cpu:'AMD'});
@@ -1741,7 +1807,7 @@ test('AI action routes a part replacement through the verified builder',async()=
   }});
   await p.run('statusPromise');p.start();
   await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Игры")');await new Promise(setImmediate);assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
-  p.run('submit("500000")');p.choose('AMD');await new Promise(setImmediate);
+  p.run('submit("500000")');p.choose('В рассрочку');await new Promise(setImmediate);
   p.run('submit("Замени кулер")');await new Promise(setImmediate);
   assert.equal(chats.findLast(body=>body.stage==='discussion').message,'Замени кулер');
   assert.equal(builds.at(-1).changeRequest,'Замените кулер на воздушный');
@@ -1837,7 +1903,7 @@ test('changed rule version requires a new proposal and a second explicit consent
   }});
   await p.run('statusPromise');p.start();
   await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("CS2")');await new Promise(setImmediate);assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
-  p.run('submit("500000")');p.choose('AMD');await new Promise(setImmediate);
+  p.run('submit("500000")');p.choose('В рассрочку');await new Promise(setImmediate);
   assert.equal(p.run('state.currentBuild.rulesVersion'),'v1');
   version='v2';p.run('submit("Сборка устраивает")');await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'proposal');
@@ -1858,7 +1924,7 @@ test('without AI the customer still reaches a calculated build',async()=>{
   }});
   await p.run('statusPromise');p.start();await new Promise(setImmediate);p.choose('Алматы');p.choose('Для офиса');
   p.run('submit("Документы")');assert.equal(p.run('state.step'),'budget');
-  p.run('submit("500000")');p.choose('В рассрочку');p.choose('Intel');await new Promise(setImmediate);
+  p.run('submit("500000")');p.choose('В рассрочку');await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'proposal');assert.equal(p.run('state.currentBuild.total'),490000);
   assert.equal(chats,0);assert.equal(builds,1);
 });
@@ -1879,7 +1945,7 @@ test('straight to calculation with AI explains the budget refusal and accepts a 
   }});
   await p.run('statusPromise');p.start();await new Promise(setImmediate);
   p.choose('Павлодар');p.choose('Для игр');p.run('submit("Без уточнений")');
-  p.run('submit("111111")');await new Promise(setImmediate);
+  p.run('submit("111111")');p.choose('В рассрочку');await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'budget');
   const refusal=p.elements.get('#messages').lastElementChild.innerHTML;
   assert.match(refusal,/Игровая сборка не укладывается в бюджет 111\s*111/);
@@ -1911,7 +1977,7 @@ test('a budget below 100,000 is corrected before any calculation',async()=>{
     assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/Укажите бюджет на системный блок от 100\s*000/);
   }
   assert.deepEqual(requests,[]);
-  p.run('submit("100 000")');await new Promise(setImmediate);
+  p.run('submit("100 000")');p.choose('В рассрочку');await new Promise(setImmediate);
   assert.deepEqual(requests,[100000,100000]);
 });
 
@@ -1928,7 +1994,7 @@ test('an unconfirmed office build shows the catalog example and asks for a new b
   }});
   await p.run('statusPromise');p.start();await new Promise(setImmediate);
   p.choose('Павлодар');p.choose('Для офиса');p.run('submit("Без уточнений")');
-  p.run('submit("130000")');await new Promise(setImmediate);
+  p.run('submit("130000")');p.choose('В рассрочку');await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'budget');
   assert.equal(p.run('state.currentBuild'),null);
   const refusal=p.elements.get('#messages').lastElementChild.innerHTML;
@@ -1953,7 +2019,7 @@ test('a repeated low gaming budget can be corrected in the same dialogue',async(
   await p.run('statusPromise');p.start();
   await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Dota 2")');
   assert.equal(p.run('state.partPreferences.gamingResolution'),'1080p');
-  p.run('submit("110000")');p.choose('В рассрочку');p.choose('AMD');
+  p.run('submit("110000")');p.choose('В рассрочку');
   await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'budget');
   assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/300\s*000/);
@@ -1963,7 +2029,7 @@ test('a repeated low gaming budget can be corrected in the same dialogue',async(
   assert.equal(p.run('state.currentBuild.total'),390000);
   assert.deepEqual(requests.map(({city,tasks,budget,cpu,budgetPayment,partPreferences})=>
     [city,tasks,budget,cpu,budgetPayment,partPreferences.gamingResolution]),
-    [110000,120000,400000].map(budget=>['Алматы','Dota 2',budget,'AMD','installment','1080p']));
+    [110000,120000,400000].map(budget=>['Алматы','Dota 2',budget,'На усмотрение специалиста','installment','1080p']));
 });
 
 test('unaffordable 4K keeps consent closed and explains the minimum cost',async()=>{
@@ -1978,7 +2044,7 @@ test('unaffordable 4K keeps consent closed and explains the minimum cost',async(
   await p.run('statusPromise');p.start();
   await new Promise(setImmediate);p.choose('Алматы');p.choose('Для игр');p.run('submit("Cyberpunk 2077 в 4K")');
   assert.equal(p.run('state.partPreferences.gamingResolution'),'4K');
-  p.run('submit("900000")');p.choose('В рассрочку');p.choose('AMD');
+  p.run('submit("900000")');p.choose('В рассрочку');
   await new Promise(setImmediate);
   assert.equal(p.run('state.currentBuild'),null);
   assert.match(p.elements.get('#messages').lastElementChild.innerHTML,/1\s*206\s*905/);
@@ -2007,7 +2073,7 @@ test('customer part change updates the proposal and a rejected change keeps the 
   }});
   await p.run('statusPromise');p.start();
   await new Promise(setImmediate);p.choose('Алматы');p.choose('Для офиса');p.run('submit("Документы")');
-  p.run('submit("500000")');p.choose('В рассрочку');p.choose('AMD');await new Promise(setImmediate);
+  p.run('submit("500000")');p.choose('В рассрочку');await new Promise(setImmediate);
   assert.equal(p.run('state.currentBuild.total'),490000);
   p.run('submit("Замените СЖО на воздушный кулер")');await new Promise(setImmediate);
   assert.equal(requests.at(-1).changeRequest,'Замените СЖО на воздушный кулер');
@@ -2059,7 +2125,7 @@ test('disabled AI status uses the local builder path',async()=>{
   }});
   await new Promise(setImmediate);
   await p.run('statusPromise');p.start();await new Promise(setImmediate);p.choose('Алматы');p.choose('Для офиса');
-  p.run('submit("Документы")');p.run('submit("500000")');p.choose('AMD');await new Promise(setImmediate);
+  p.run('submit("Документы")');p.run('submit("500000")');p.choose('В рассрочку');await new Promise(setImmediate);
   assert.equal(p.run('state.currentBuild.total'),470000);
   assert.equal(chats,0);assert.equal(builds,1);
 });
@@ -2823,6 +2889,8 @@ test('a detailed message at the tasks step starts urgent calculation and shows i
   p.choose('Павлодар');p.choose('Для игр');
   assert.equal(p.run('form.hidden'),false);
   p.run('submit("Срочно нужен ПК для Cyberpunk 2077 в 2К, бюджет 1 100 000 ₸, CPU AMD")');
+  await new Promise(setImmediate);
+  p.choose('В рассрочку');
   for(let i=0;i<10&&p.run('busy');i++)await new Promise(setImmediate);
   assert.deepEqual(requests.map(({body})=>body.stage||'build'),['tasks','initial_build','build']);
   assert.equal(requests[2].body.budget,1100000);

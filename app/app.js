@@ -373,11 +373,12 @@ function restoreChat(saved){
   else if(step==='city')askCity();
   else if(step==='intercity')askCity();
   else if(step==='purpose')choices(purposeQuestion,purposeOptions,choosePurpose);
-  else if(step==='cpu')choices('Какого производителя процессора Вы предпочитаете?', ['AMD','Intel','На усмотрение специалиста'],chooseCpu);
+  else if(step==='cpu')continueIntake();
   else if(step==='budget-payment')askBudgetPayment();
   else if(step==='resolution')askResolution();
   else if(step==='budget-confirm')askBudget();
   else if(step==='budget')textMode('Введите сумму в ₸','Например, 500 000 ₸',!canInterpretIntake());
+  else if(step==='tasks'&&state.clarification&&last?.role==='assistant')clarificationButtons(messages.lastElementChild,state.clarification);
   else textMode('Напишите сообщение…','Продолжите обсуждение Ваших задач.');
   if(saved.interrupted&&!resume&&!hasOrderReceipt)bot('<p>Страница была обновлена во время запроса. При необходимости отправьте сообщение повторно.</p>');
   input.value=!resume&&!hasOrderReceipt&&step!=='name'&&typeof saved.draft==='string'?saved.draft.slice(0,2000):'';
@@ -707,6 +708,18 @@ async function aiTurn(message, selection, stageOverride=null) {
     if(isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
     const replyHtml=`<p>${escapeHTML(result.reply).replace(/\n/g,'<br>')}</p>`+managerContact(result.reply,result.intent);
     const advanceFromTasks=state.step==='tasks'&&result.tasksClear;
+    delete state.clarification;
+    if(state.step==='tasks'&&!result.tasksClear&&result.clarification?.question){
+      const details=result.clarification;
+      const rest=result.reply.replace(details.question,'').trim();
+      const question=details.video?'В каком разрешении вы снимаете видео?':details.question;
+      const box=bot((rest?'<p>'+escapeHTML(rest)+'</p>':'')+managerContact(result.reply,result.intent)+
+        '<p><strong>'+escapeHTML(question)+'</strong></p>');
+      state.clarification=details;
+      clarificationButtons(box,details);
+      refreshBrief();
+      return;
+    }
     if(!advanceFromTasks&&!((stageOverride==='initial_build'||state.step==='proposal')&&
          ['rebuild','change_part'].includes(result.action?.kind)))
       bot(replyHtml);
@@ -2323,6 +2336,27 @@ async function loadProposal(requestGeneration=generation,changeRequest=null,orig
 function choices(question, options, next, grid = false, preface = '') {
   noInput();
   const box = bot(`${preface}<p>${question}</p>`);
+  return appendChoices(box,question,options,next,grid,preface);
+}
+function clarificationButtons(box,details){
+  const options=details.answers.map(label=>({label,silent:true,value:details.video?'Исходные видео для монтажа — '+label:label}));
+  if(state.tasks)options.push({label:'Не знаю, подберите сами',silent:true,value:false});
+  if(options.length)appendChoices(box,details.question,options,value=>{
+    if(busy)return;
+    delete state.clarification;
+    if(value===false){
+      user('Не знаю, подберите сами');
+      if(!state.cpu)state.cpu='На усмотрение специалиста';
+      state.skippedTaskQuestions='Без уточнений';
+      continueIntake();
+      refreshBrief();
+      return;
+    }
+    submit(value);
+  },false,'');
+  textMode('Или напишите свой ответ…',options.length?'Выберите вариант или ответьте своими словами.':'Ответьте своими словами.',false,false,false);
+}
+function appendChoices(box,question,options,next,grid,preface){
   const choice=activeChoice={question,options,grid,preface,step:state.step};
   const group = document.createElement('div');
   group.className = 'choices' + (grid ? ' grid' : '');
@@ -2449,7 +2483,6 @@ async function saveDeliveryCity(city){
 }
 const purposeQuestion='Для каких целей нужен компьютер?';
 const purposeOptions=['Для игр','Для офиса','Для работы и творчества'];
-const cpuOptions=['AMD','Intel','На усмотрение специалиста'];
 const taskPrompts={
   'Для игр':{
     question:'Для каких игр и других занятий Вы подбираете компьютер?',
@@ -2473,7 +2506,7 @@ function collectIntake(text,interpret=false){
   if(answers.minimumCost||answers.memory)state.partPreferences={skus:{},...state.partPreferences,
     ...(answers.minimumCost?{minimumCost:true}:{}),...(answers.memory?{memoryLayout:answers.memory}:{})};
   for(const [key,value] of Object.entries(profile))if(key==='budget'||!state[key])state[key]=value;
-  if(gamingResolution&&profile.purpose!=='Для работы и творчества'&&(!state.partPreferences?.gamingResolution||interpret))
+  if(gamingResolution&&!/исходные видео для монтажа/iu.test(text)&&profile.purpose!=='Для работы и творчества'&&(!state.partPreferences?.gamingResolution||interpret))
     state.partPreferences={skus:{},...state.partPreferences,gamingResolution};
   if(urgent!==undefined||localStock)state.partPreferences={skus:{},...state.partPreferences,...(urgent!==undefined?{urgent}:{}),...(localStock?{localStock}: {})};
   state.intakeText=[state.intakeText,text].filter(Boolean).join('\n').slice(0,1900);
@@ -2493,9 +2526,9 @@ function continueIntake(preface=''){
     state.step='tasks';void aiTurn(message);return;
   }
   if(state.partPreferences?.minimumCost&&!state.budget)state.budget=null;
-  if(state.partPreferences?.minimumCost&&!state.cpu)state.cpu='На усмотрение специалиста';
+  if(hasBuildBrief(state)||state.skippedTaskQuestions)state.cpu||='На усмотрение специалиста';
   const question=nextBuildQuestion(state);
-  if((noAiMode||customerBuildQueue)&&!demoMode&&organizationId===1&&(state.budget||state.partPreferences?.minimumCost)&&!state.budgetPayment&&(question==='cpu'||question==='build')){
+  if(!demoMode&&organizationId===1&&!state.budgetPayment&&question==='build'){
     askBudgetPayment(preface);
     return;
   }
@@ -2525,10 +2558,6 @@ function continueIntake(preface=''){
       state.partPreferences={skus:{},...state.partPreferences,gamingResolution:'1080p'};
       continueIntake(preface);break;
     case 'budget':askBudget(preface);break;
-    case 'cpu':
-      state.step='cpu';
-      choices('Какого производителя процессора Вы предпочитаете?',cpuOptions,chooseCpu,false,preface);
-      break;
     case 'build':chooseCpu(state.cpu||'На усмотрение специалиста');break;
   }
 }

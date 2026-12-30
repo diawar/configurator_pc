@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const {calculationIdentity}=require('./calculation-identity.cjs');
 const {validatePartPreferences} = require('./part-preferences.cjs');
 const {analyzeGames}=require('./game-context.cjs');
-const {parseBuildIntake,resolveBuildBudget,buildBudgetMentions,skipsTaskQuestions}=require('../app/build-intake.js');
+const {parseBuildIntake,resolveBuildBudget,buildBudgetMentions,skipsTaskQuestions,hasBuildBrief}=require('../app/build-intake.js');
 const {workloadSchema,validateWorkload}=require('./workload-profile.cjs');
 const {applyWorkloadPolicy,redundantTaskQuestion,taskAcknowledgement,taskClarification,smallFineTuningAssumption}=require('./dialogue-workload-policy.cjs');
 
@@ -119,15 +119,26 @@ function loadConfig() {
 const intents=['build','upgrade','repair','consultation','other'];
 const intakeSchema={...schema,properties:{...schema.properties,
   intent:{type:'string',enum:intents},
+  suggestedAnswers:{type:'array',items:{type:'string'},description:'Только для build при tasksClear=false. Дай 2–3 коротких понятных варианта ответа на последний вопрос, если они известны. Для открытого вопроса верни []. Не добавляй «не знаю», эту кнопку добавляет интерфейс.'},
   profile:{...profileSchema,properties:{...profileSchema.properties,
     city:{type:['string','null']},purpose:{type:['string','null'],enum:[...PURPOSES,null]}}}},
-  required:[...schema.required,'intent']};
+  required:[...schema.required,'intent','suggestedAnswers']};
+function clarificationOptions(reply,options){
+  const question=reply.match(/[^.!?？\n]*[?？]/gu)?.at(-1)?.trim();
+  if(!question)return null;
+  const video=/видео|ролик|снима|камер|дрон/iu.test(question)&&/full\s*hd|1080/iu.test(question)&&/4[кk]|2160/iu.test(question);
+  const answers=video?['Full HD','4K']:[...new Set((Array.isArray(options)?options:[])
+    .filter(s=>typeof s==='string').map(s=>s.trim())
+    .filter(s=>s&&s.length<=55&&!/[<>\n?？]|https?:|не знаю|затрудняюсь|на ваше усмотрение/iu.test(s)))].slice(0,3);
+  return {question,answers:answers.length>1?answers:[],video};
+}
 function isIntake(input){
   try{return JSON.parse(input.at(-1).content).stage==='tasks';}catch{return false;}
 }
 function dialogueSpec(input,usb=false){
   if(!isIntake(input))return {instructions:instructions+(usb?usbWarningInstruction:'')+buildStageInstruction+performanceEvidenceInstruction+workloadInstruction+advantagesInstruction,schema};
   return {schema:intakeSchema,instructions:taskGoal+'\n'+instructions.split('Когда backend')[0]+workloadInstruction+
+    '\nДля build заполни purpose по смыслу задач. Если известно только описание внешности, бюджет или город и неясно, для чего нужен ПК, оставь tasks пустым и уточни основную задачу. Когда понятны задачи и бюджет, всегда tasksClear=true, kind=answer. Не требуй уточнять разрешение, FPS, процессор, сложность проектов, программы, объём памяти, внешний вид или другие необязательные детали. Сохрани все явные требования, остальные решения делегируй подбору. Не придумывай ограничений. Город и способ оплаты, если отсутствуют, запросит интерфейс.'+
     '\nНа любом шаге, даже после выбора города, задач и бюджета, возможен отдельный вопрос. Определи намерение последней реплики. Если это отступление, ответь на него с intent consultation, repair, upgrade или other, не изменяй условия сборки. Короткие ответы на текущий вопрос анкеты относятся к build.'+
     '\nДо любых правил подбора определи intent. build — хочет подобрать новый ПК, узнать стоимость сборки или продолжает её подбор. upgrade — модернизация имеющегося ПК. repair — неисправность, диагностика, выезд. consultation — вопрос без запроса сборки. other — остальное. Упоминание игр при поломке не означает заказ нового ПК. Если намерение неясно, уточни его. Для всех intent кроме build отвечай по существу, tasksClear=false, kind=answer, не запускай анкету и не требуй город, бюджет или назначение. Не обещай выезд и не выдумывай услуги или контакты, при необходимости предложи обратиться к менеджеру. Не ставь диагноз дистанционно. Если клиент затем попросит новую сборку, перейди к build. Не переноси характеристики старого ПК в требования без просьбы. Для build неизвестные city и purpose оставляй null, город, назначение, бюджет и CPU уточнит интерфейс. Используй все уже полученные ответы.'};
 }
@@ -194,7 +205,7 @@ function decodeResponse(data,partial=false) {
   try{result=JSON.parse(content.filter(item=>item.type==='output_text').map(item=>item.text).join(''));}catch{throw new AIError('ai_invalid_response',502);}
   if(typeof result.reply!=='string'||!result.reply.trim()||result.reply.length>8000||typeof result.tasksClear!=='boolean')throw new AIError('ai_invalid_response',502);
   try{result.profile=validateProfile(result.profile,partial);result.action=validateAction(result.action);}catch{throw new AIError('ai_invalid_response',502);}
-  return {reply:result.reply,tasksClear:result.tasksClear,profile:result.profile,action:result.action,...(partial?{intent:result.intent}:{})};
+  return {reply:result.reply,tasksClear:result.tasksClear,profile:result.profile,action:result.action,...(partial?{intent:result.intent,suggestedAnswers:result.suggestedAnswers}:{})};
 }
 async function callOpenAI(config, input, fetcher=fetch, {signal}={}) {
   const spec=dialogueSpec(input,true);
@@ -254,7 +265,7 @@ async function callCorelabAI(config, input, fetcher=fetch, {signal}={}) {
     throw Object.assign(new AIError('ai_unavailable',502),{reason});
   }
   let data;try{data=await response.json();}catch{throw new AIError('ai_invalid_response',502);}
-  try{return {reply:data.reply,tasksClear:data.tasksClear,profile:validateProfile(data.profile,isIntake(input)),action:validateAction(data.action),...(isIntake(input)?{intent:data.intent}:{})};}
+  try{return {reply:data.reply,tasksClear:data.tasksClear,profile:validateProfile(data.profile,isIntake(input)),action:validateAction(data.action),...(isIntake(input)?{intent:data.intent,suggestedAnswers:data.suggestedAnswers}:{})};}
   catch{throw new AIError('ai_invalid_response',502);}
 }
 async function corelabAIStatus(organizationId,fetcher=fetch,{detail=false}={}) {
@@ -582,7 +593,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       if(body.stage==='tasks'){
         verified.city=profile.city||verified.city;
         if(!profile.city&&Array.isArray(body.intakeCities)&&!body.intakeCities.includes(verified.city))verified.city=null;
-        verified.purpose=profile.purpose||verified.purpose;
+        verified.purpose=profile.purpose||verified.purpose||parseBuildIntake(verified.tasks||body.message).purpose||null;
         if(!verified.tasks.trim())verified.tasks=profile.tasks;
         verified.graphicsPreference??=profile.graphicsPreference;
         const answers=require('../app/build-intake.js').intakeChoices(body.message);
@@ -607,7 +618,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
           action.constraints=rules;
         }
         if(answers.budgetPayment||action.intake?.payment)session.budgetPayment=action.intake?.payment||answers.budgetPayment;
-        if(verified.purpose==='Для игр')partPreferences.gamingResolution=parseBuildIntake(body.message).gamingResolution||partPreferences.gamingResolution||'1080p';
+        if(verified.purpose==='Для игр')partPreferences.gamingResolution=(!session.videoQuestion&&parseBuildIntake(body.message).gamingResolution)||partPreferences.gamingResolution||'1080p';
       }
       // Summarizing the workload must preserve an explicit comparison request.
       // A comparison reference is never a pinned CPU or a socket requirement.
@@ -714,7 +725,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         safeResult={...safeResult,reply:filtered,tasksClear:filtered?safeResult.tasksClear:Boolean(verified.tasks.trim())};
         if(!filtered&&!safeResult.tasksClear)safeResult.reply='В какие игры Вы планируете играть?';
       }
-      if(body.stage==='tasks'&&profile.purpose==='Для игр'&&asksResolution(safeResult.reply)){
+      if(body.stage==='tasks'&&profile.purpose==='Для игр'&&asksResolution(safeResult.reply)&&!/видео|ролик|снима|камер|дрон/iu.test(safeResult.reply)){
         const gamesNamed=analyzeGames(verified.tasks||body.message).titles.length>0;
         if(gamesNamed&&!verified.tasks)verified.tasks=body.message;
         safeResult={...safeResult,tasksClear:gamesNamed,reply:gamesNamed
@@ -757,8 +768,13 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
          !/противореч|несовместим|уточните модель/iu.test(safeResult.reply)){
         safeResult={...safeResult,tasksClear:true,reply:'Учёл Ваши требования.'};action.kind='answer';
       }
+      if(body.stage==='tasks'&&hasBuildBrief(verified,partPreferences)){
+        verified.cpu||='На усмотрение специалиста';
+        if(!safeResult.tasksClear||/[?？]/u.test(safeResult.reply))safeResult={...safeResult,tasksClear:true,reply:''};
+        action.kind='answer';
+      }
       if(body.stage==='tasks'&&safeResult.tasksClear)
-        safeResult={...safeResult,reply:taskAcknowledgement(verified.tasks,action.workloadGpu,profile.purpose,safeResult.reply)};
+        safeResult={...safeResult,reply:taskAcknowledgement(verified.tasks,action.workloadGpu,verified.purpose,safeResult.reply)};
       else if(body.stage==='tasks')
         safeResult={...safeResult,reply:taskClarification(safeResult.reply,verified.tasks,action.workloadGpu,action.workloadProfile,profile.purpose)};
       const checkBudget=body.stage==='tasks'&&(statedBudget!==undefined||needsBudget||verified.budget!==profile.budget);
@@ -800,11 +816,13 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       session.touched=now();
       session.discussionStarted=['initial_build','discussion','build_review','build_feedback'].includes(body.stage)||session.discussionStarted;
       const response={...safeResult,action,profile:verified,partPreferences,sessionId:id,buildsReady:false,
+        ...(body.stage==='tasks'&&!safeResult.tasksClear?{clarification:clarificationOptions(safeResult.reply,result.suggestedAnswers)}:{}),
         ...(body.stage==='tasks'?{intent:'build'}:{}),
         ...(session.budgetPayment&&body.stage==='tasks'?{budgetPayment:session.budgetPayment}:{}),
         ...(catalogFallback?{catalogFallback:true}:{}),
         ...(dialogueIssue?{dialogueIssue}:{}),
         ...(skippedTaskQuestions?{skippedTaskQuestions:true}:{})};
+      if(body.stage==='tasks')session.videoQuestion=!!response.clarification?.video;
       if(requestId)session.receipts[requestId]={fingerprint,response};
       return response;
     }catch(error){

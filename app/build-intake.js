@@ -302,6 +302,9 @@ function intakeChoices(text){
   return {minimumCost,budgetPayment:full===loan?null:full?'full':'installment',memory};
 }
 
+function hasBuildBrief(profile,preferences=profile.partPreferences){
+  return Boolean(profile.purpose&&profile.tasks?.trim()&&(profile.budget||preferences?.minimumCost));
+}
 function nextBuildQuestion(profile) {
   if(!profile.city)return 'city';
   if(!profile.purpose)return 'purpose';
@@ -310,10 +313,9 @@ function nextBuildQuestion(profile) {
   if((profile.purpose==='Для игр'||profile.partPreferences?.workloadProfile?.tasks?.some(task=>task.application==='gaming'))&&
     !profile.partPreferences?.gamingResolution)return 'resolution';
   if(!profile.budget&&!profile.partPreferences?.minimumCost)return 'budget';
-  if(!profile.cpu)return 'cpu';
   return 'build';
 }
 
-if(typeof module==='object'&&module.exports)module.exports={intakeChoices,parseBuildIntake,nextBuildQuestion,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
+if(typeof module==='object'&&module.exports)module.exports={intakeChoices,parseBuildIntake,nextBuildQuestion,hasBuildBrief,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
   componentPriceLimit,componentTypes,splitPartChanges,deliveryQuestion,deliveryChangeRequest,resolveDeliveryDate,
   resolveBuildBudget,buildBudgetMentions,stripBuildBudgets,buildResolutionMentions};
