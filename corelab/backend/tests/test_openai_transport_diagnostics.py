@@ -90,7 +90,17 @@ def test_ambiguous_post_errors_are_never_retried(monkeypatch, kind):
     with pytest.raises(HTTPException) as error:
         ai.openai_request("private key", {"input": "private prompt"})
     assert error.value.status_code == 502
-    if kind is httpx.ReadError:
-        assert error.value.detail == {'code': 'ai_response_lost'}
+    expected = {httpx.ReadError: "ai_response_lost", httpx.WriteError: "ai_send_failed",
+                httpx.RemoteProtocolError: "ai_response_interrupted"}
+    assert error.value.detail == {"code": expected[kind]}
     assert not error.value.headers
     assert calls == [1]
+
+
+@pytest.mark.parametrize("status,expected", [(400, "ai_upstream_rejected"), (502, "ai_upstream_unavailable")])
+def test_response_provider_failure_is_categorised_without_forwarding_details(monkeypatch, status, expected):
+    monkeypatch.setattr(ai.httpx, "request", lambda *a, **kw: httpx.Response(status, json={"error": "private"}))
+    with pytest.raises(HTTPException) as error:
+        ai.openai_request("private key", {"input": "private"})
+    assert error.value.status_code == 502
+    assert error.value.detail == {"code": expected}

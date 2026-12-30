@@ -974,11 +974,12 @@ const server=http.createServer(async (req,res)=>{
       if(error instanceof AIError&&error.retryAfter)res.setHeader('Retry-After',String(error.retryAfter));
       const status=error instanceof AIError?error.status:500;
       const code=error instanceof AIError?error.code:'internal_error';
+      const reason=code==='ai_unavailable'?error.reason:undefined;
       if(status>=500||code==='request_interrupted')
-        console.warn(JSON.stringify({event:'miniapp_dialogue_failed',traceId,organizationId,stage,status,code,elapsedMs:Date.now()-started}));
+        console.warn(JSON.stringify({event:'miniapp_dialogue_failed',traceId,organizationId,stage,status,code,reason,elapsedMs:Date.now()-started}));
       if(status===429)console.warn(JSON.stringify({event:'miniapp_dialogue_limited',traceId,organizationId,stage,source:'service',code,retryAfter:error.retryAfter}));
       const fallback=customerQueue&&['ai_rate_limited','ai_daily_limit','ai_unavailable','ai_timeout','ai_not_configured','configuration_invalid','unsupported_provider','ai_auth_failed','ai_quota_exceeded'].includes(code);
-      json(status,{error:code,...(fallback?{catalogFallbackToken:issueCatalogFallback(organizationId)}:{})});
+      json(status,{error:code,reason,...(fallback?{catalogFallbackToken:issueCatalogFallback(organizationId)}:{})});
     }
     return;
   }

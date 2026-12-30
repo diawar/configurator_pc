@@ -281,6 +281,15 @@ test('CoreLab quota and rate limits remain distinct without exposing provider de
         ok:false,status:502,json:async()=>({detail:{code}})
       })),{status:502,code:expected});
     }
+    for(const [code,interrupted,reason] of [
+      ['ai_response_lost',false,'ai_response_lost'],['ai_upstream_unavailable',false,'ai_upstream_unavailable'],
+      ['private exception text',true,'ai_connect_failed'],['private exception text',false,'ai_service_failed']
+    ]){
+      await assert.rejects(callCorelabAI({organizationId:1},[],async()=>({
+        ok:false,status:502,headers:new Headers(interrupted?{'X-CoreLab-AI-Transport':'interrupted'}:{}),
+        json:async()=>({detail:{code}})
+      })),{status:502,code:'ai_unavailable',reason});
+    }
     await assert.rejects(callCorelabAI({organizationId:1},[],async()=>{
       const error=new Error('private transport details');error.name='TimeoutError';throw error;
     }),{status:504,code:'ai_timeout'});

@@ -62,7 +62,11 @@ def openai_request(api_key: str, payload: dict | None = None, *, method: str = "
                                 headers={"X-CoreLab-AI-Transport": "interrupted"}) from exc
         if isinstance(exc, httpx.ReadError):
             raise HTTPException(502, {"code": "ai_response_lost"}) from exc
-        raise HTTPException(502, "Не удалось связаться с OpenAI") from exc
+        if isinstance(exc, httpx.RemoteProtocolError):
+            raise HTTPException(502, {"code": "ai_response_interrupted"}) from exc
+        if isinstance(exc, httpx.WriteError):
+            raise HTTPException(502, {"code": "ai_send_failed"}) from exc
+        raise HTTPException(502, {"code": "ai_transport_failed"}) from exc
     if response.status_code >= 400:
         logger.warning("OpenAI HTTP error status=%d elapsed_seconds=%.3f",
                        response.status_code, monotonic() - started)
@@ -88,11 +92,14 @@ def openai_request(api_key: str, payload: dict | None = None, *, method: str = "
             raise HTTPException(429, "OpenAI ограничил запрос: проверьте лимит или баланс аккаунта")
         if response.status_code == 404:
             raise HTTPException(404, "OpenAI не нашёл указанную модель")
+        if method == "POST" and url == "https://api.openai.com/v1/responses":
+            code = "ai_upstream_rejected" if response.status_code < 500 else "ai_upstream_unavailable"
+            raise HTTPException(502, {"code": code})
         raise HTTPException(502, f"OpenAI вернул ошибку ({response.status_code})")
     try:
         return response.json()
     except ValueError as exc:
-        raise HTTPException(502, "OpenAI вернул некорректный ответ") from exc
+        raise HTTPException(502, {"code": "ai_response_unreadable"}) from exc
 
 
 def verify_model_access(api_key: str, model_id: str) -> bool:

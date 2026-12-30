@@ -208,10 +208,10 @@ async function callCorelabAI(config, input, fetcher=fetch, {signal}={}) {
   let response;
   try{response=await fetcher(`${base}/api/v1/internal/ai/dialogue?organization_id=${config.organizationId}`,{
     method:'POST',redirect:'error',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(245000)]):AbortSignal.timeout(245000),
-    headers:{...internalHeaders(secret,config.organizationId,body),'Content-Type':'application/json'},body
+    headers:{...internalHeaders(secret,config.organizationId,body),'Content-Type':'application/json','Connection':'close'},body
   });}catch(error){
     if(error?.name==='TimeoutError')throw new AIError('ai_timeout',504);
-    throw new AIError('ai_unavailable',502);
+    throw Object.assign(new AIError('ai_unavailable',502),{reason:'ai_service_connection'});
   }
   if(!response.ok){
     if(response.status===409)throw new AIError('ai_not_configured',503);
@@ -223,10 +223,16 @@ async function callCorelabAI(config, input, fetcher=fetch, {signal}={}) {
     }
     if(response.status===504)throw new AIError('ai_timeout',504);
     if(response.status===413||response.status===422)throw new AIError('ai_context_rejected',502);
-    const failure=await response.json().catch(()=>null);
+    const failure=await Promise.resolve().then(()=>response.json()).catch(()=>null);
     const code=failure?.detail?.code;
     if(response.status===502&&['ai_output_limit','ai_invalid_response'].includes(code))throw new AIError(code,502);
-    throw new AIError('ai_unavailable',502);
+    // Keep the public error contract. Only fixed diagnostic categories cross
+    // this boundary, never a provider's response, headers or exception text.
+    const reason=response.headers?.get?.('X-CoreLab-AI-Transport')==='interrupted'?'ai_connect_failed':
+      ['ai_response_lost','ai_response_interrupted','ai_send_failed','ai_transport_failed',
+        'ai_upstream_rejected','ai_upstream_unavailable','ai_response_unreadable','ai_response_incomplete'].includes(code)
+        ?code:'ai_service_failed';
+    throw Object.assign(new AIError('ai_unavailable',502),{reason});
   }
   let data;try{data=await response.json();}catch{throw new AIError('ai_invalid_response',502);}
   try{return {reply:data.reply,tasksClear:data.tasksClear,profile:validateProfile(data.profile),action:validateAction(data.action)};}
