@@ -121,6 +121,22 @@ test('the requested PC budget wins over a reference price regardless of order or
  assert.equal(stripBuildBudgets(text,500000),'Сын скинул за 850 тысяч.   реально собрать?');
 });
 
+test('the model can infer a relative limit or leave it open for the next question',async()=>{
+ const profile={city:'Алматы',purpose:'Для игр',tasks:'',budget:null,cpu:null};
+ const message='Друг собрал себе комп за 900 тысяч, говорит дешевле брать смысла нет. А мне только в танки гонять и иногда в доту. Реально за половину этой суммы собрать?';
+ assert.equal(parseBuildIntake(message).budget,undefined);
+ for(const budget of [450000,null]){
+   const chat=createChatService({config:()=>({}),minInterval:0,provider:async()=>({
+     profile:{...profile,tasks:'Танки и Dota 2',budget},tasksClear:true,reply:'Учёл игры.',
+     action:{kind:'answer',platformSocket:null,changeRequest:null}
+   })});
+   const answer=await chat.chat({stage:'tasks',message,profile,buildEngine:'ai'});
+   assert.equal(answer.profile.budget,budget);
+   assert.doesNotMatch(answer.reply,/900/);
+   assert.equal(nextBuildQuestion({...answer.profile,partPreferences:answer.partPreferences}),budget?'cpu':'budget');
+ }
+});
+
 test('uncertain buying limits are clarified even if the model repeats a quoted price',async()=>{
  const profile={city:'Алматы',purpose:'Для игр',tasks:'CS2',budget:null,cpu:null,graphicsPreference:null};
  const chat=createChatService({config:()=>({}),minInterval:0,provider:async()=>({

@@ -134,6 +134,35 @@ test('without AI a reference price alone prompts for a PC budget and a clear req
     assert.equal(p.run('state.budget'),500000);
   }
 });
+test('AI clarifies games, UI asks for missing budget and accepts a conversational answer',async()=>{
+  const {createChatService}=require('../tools/corelab-ai.cjs');
+  let calls=0;
+  const service=createChatService({config:()=>({}),minInterval:0,provider:async()=>{
+    calls++;
+    return {profile:{city:'Алматы',purpose:'Для игр',tasks:calls===2?'Dota 2':'',
+      budget:calls===3?450000:null,cpu:null,graphicsPreference:null},
+      tasksClear:calls>1,reply:calls===1?'В какие игры Вы играете?':'Учёл Ваш ответ.',
+      action:{kind:calls===1?'clarify':'answer',platformSocket:null,changeRequest:null}};
+  }});
+  const p=prototype({search:'',fetcher:async(url,options)=>{
+    if(url.startsWith('api/status'))return {ok:true,json:async()=>({ready:true,catalogLoaded:true,
+      builderAvailable:true,cities:['Алматы'],customerBuildQueue:true})};
+    if(url.startsWith('api/chat'))return {ok:true,json:async()=>service.chat(JSON.parse(options.body))};
+    return {ok:true,json:async()=>({})};
+  }});
+  await p.run('statusPromise');p.start();p.choose('Алматы');p.choose('Для игр');
+  const send=async text=>{p.run('submit('+JSON.stringify(text)+')');await new Promise(setImmediate);};
+  await send('Хочу поиграть после работы');
+  assert.equal(p.run('state.step'),'tasks');
+  await send('Играю в Dota 2');
+  assert.equal(p.run('state.step'),'budget');
+  await send('Друг собрал за 900 тысяч, я могу потратить половину этой суммы');
+  assert.equal(p.run('state.budget'),450000);
+  assert.equal(p.run('state.tasks'),'Dota 2');
+  assert.ok(['budget-payment','cpu'].includes(p.run('state.step')));
+  assert.equal(calls,3);
+});
+
 test('a parent quoting a more expensive PC sends the requested budget through chat and into the queue',async()=>{
   const message='Здравствуйте, подскажите по компу. Сын просит на день рождения игровой, скинул мне какой-то за 850 тысяч, говорит дешевле смысла нет брать 😅 Я сам в этом вообще не разбираюсь. Он в раст играет, кс, еще что-то там с друзьями. Хотелось бы конечно подешевле, но чтоб через год опять не пришлось что-то менять. Тысяч за 500 реально что-то хорошее взять? Монитор у него есть, не знаю правда подойдет ли.';
   const {createChatService}=require('../tools/corelab-ai.cjs');
@@ -157,7 +186,7 @@ test('a parent quoting a more expensive PC sends the requested budget through ch
   }});
   await p.run('statusPromise');p.start();
   p.run('submit('+JSON.stringify(message)+')');
-  assert.equal(p.run('state.budget'),500000);
+  assert.equal(p.run('state.budget??null'),null);
   p.choose('Алматы');
   await new Promise(setImmediate);
   if(p.run('state.step')==='budget-payment')p.choose('Полная оплата');
@@ -165,7 +194,7 @@ test('a parent quoting a more expensive PC sends the requested budget through ch
   await new Promise(setImmediate);
   assert.equal(p.run('state.step'),'build-ready');
   assert.equal(p.run('state.budget'),500000);
-  assert.equal(requests[0].profile.budget,500000);
+  assert.equal(requests[0].profile.budget,null);
   assert.equal(requests.at(-1).selection.budget,500000);
   assert.doesNotMatch(p.elements.get('#messages').children.map(m=>m.innerHTML).join(' '),/Подберу за 850/);
   assert.equal(builds.length,0);
@@ -2732,7 +2761,7 @@ test('a detailed message at the tasks step starts urgent calculation and shows i
     if(url.startsWith('api/branding'))return {ok:true,json:async()=>({short_name:'Магазин'})};
     if(url.startsWith('api/status'))return {ok:true,json:async()=>({catalogLoaded:true,builderAvailable:true,ready:true,cities:['Павлодар','Алматы']})};
     const body=JSON.parse(options.body);requests.push({url,body});
-    if(url.startsWith('api/chat'))return {ok:true,json:async()=>({sessionId:'offline-session',profile:body.profile,
+    if(url.startsWith('api/chat'))return {ok:true,json:async()=>({sessionId:'offline-session',profile:{...body.profile,budget:1100000},
       partPreferences:body.partPreferences,reply:'Условия приняты.',tasksClear:true,action:{kind:'rebuild'}})};
     return {ok:true,json:async()=>({build:{city:body.city,total:1095000,budget:body.budget,readyDate:'2026-11-25',
       parts:[{skuOver:'ssd',category:'Твердотельные диски (SSD)',name:'SSD NVMe 2 ТБ',quantity:1,price:45000,transferBusinessDays:1}],

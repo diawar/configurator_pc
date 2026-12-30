@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const {calculationIdentity}=require('./calculation-identity.cjs');
 const {validatePartPreferences} = require('./part-preferences.cjs');
 const {analyzeGames}=require('./game-context.cjs');
-const {parseBuildIntake,resolveBuildBudget,skipsTaskQuestions}=require('../app/build-intake.js');
+const {parseBuildIntake,resolveBuildBudget,buildBudgetMentions,skipsTaskQuestions}=require('../app/build-intake.js');
 const {workloadSchema,validateWorkload}=require('./workload-profile.cjs');
 const {applyWorkloadPolicy,redundantTaskQuestion,taskAcknowledgement,taskClarification,smallFineTuningAssumption}=require('./dialogue-workload-policy.cjs');
 
@@ -93,7 +93,7 @@ function requestedResolutionChange(message){
     /^(?:qhd|wqhd|2k|2к|1440p)$/.test(last)?'1440p':'1080p'):null;
 }
 const instructions = `Ты ИИ-помощник компьютерного магазина. Говори по-русски, обращайся на Вы, отвечай кратко и содержательно. Клиент уже выбрал новый системный блок и город. Не называй имя магазина, если оно не передано в проверенном контексте. Уточни выпуск игры, если клиент назвал только серию и её выпуски существенно различаются по требованиям.
-rankBy — актуальные пожелания по приоритету, [] если нет. Место на столе — deskArea, компактность — volume, тишина — noiseDba. Сохраняй в profile.tasks все пожелания клиента, включая стиль, запреты и приоритеты. Не путай оформление с игрой. Если смысл существенно меняет выбор и неясен, задай один вопрос с tasksClear=false. Суммы в тенге (₸). 300к = 300 000 ₸.
+rankBy — актуальные пожелания по приоритету, [] если нет. Место на столе — deskArea, компактность — volume, тишина — noiseDba. Сохраняй в profile.tasks все пожелания клиента, включая стиль, запреты и приоритеты. Не путай оформление с игрой. Если смысл существенно меняет выбор и неясен, задай один вопрос с tasksClear=false. Цель диалога — собрать все данные для расчёта. Извлекай из каждого ответа сразу все пожелания и исправления с учётом истории. Не спрашивай повторно известное. Суммы в тенге (₸). 300к = 300 000 ₸. В profile.budget запиши личный предел клиента на весь системный блок. Вычисляй однозначные относительные суммы, включая доли от цены чужого ПК, разницу и остаток после вычета периферии. Не переноси цену примера, детали или ежемесячный платёж в бюджет. Если смысл неоднозначен, оставь budget=null и дай интерфейсу уточнить сумму. При ответе на вопрос о бюджете сохрани ранее собранные задачи и пожелания.
 Blender Cycles GPU поддерживает NVIDIA CUDA/OptiX, AMD HIP и Intel oneAPI: без явно выбранного движка не ограничивай подбор CUDA. Это верно и для смешанных задач с играми и Photoshop. Явный OptiX требует NVIDIA; CPU-рендеринг не превращай в GPU-рендеринг. Premiere допускает разные GPU: рекомендуемые 8 ГБ для 4K не превращай в обязательный минимум без обоснованного требования. Слово «желательна» соответствует preferred, «обязательна» — required. Не требуй вторую программу. При достаточных задачах передай tasksClear=true и не спрашивай бюджет: его запросит интерфейс.
 Не добавляй полей сверх схемы. Несколько игр — одна группа gaming в tasks и отдельные записи в needs. Сохраняй названия в profile.tasks.
 Интерфейс сам показывает доступные элементы управления. Никогда не предлагай нажать кнопки и не придумывай кнопки FPS или производительности. Если нужен ответ клиента, задай вопрос обычным текстом, tasksClear=false и action.kind=clarify. Если tasksClear=true, не задавай уточняющих вопросов и не проси дополнительных действий: только кратко подтверди задачи. Обычные Word и 1С достаточны для перехода дальше; сложность уточняй лишь при явно неоднозначной тяжёлой нагрузке.
@@ -422,7 +422,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     const shortAutoCadAnswer=body.stage==='tasks'&&/^3\s*[dд][.!]*$/iu.test(body.message.trim())&&
       /\bautocad\b|автокад/iu.test([userMessages.at(-2),profile.tasks].join(' '));
     const dialogueMessage=shortAutoCadAnswer?'В AutoCAD работаю с 3D-моделями.':body.message;
-    const context={stage:body.stage,currentProfile:statedBudget?{...profile,budget:statedBudget}:profile,
+    const context={stage:body.stage,currentProfile:profile,
       partPreferences,message:dialogueMessage,
       verifiedBuild:['discussion','build_review','build_feedback'].includes(body.stage)?session.verifiedBuild??null:null,
       previousBuild:body.stage==='build_feedback'?session.previousBuild??null:null,
@@ -476,8 +476,20 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       // Validate injected adapters too, and never grant a payment/build capability from model text.
       const verified=validateProfile(result.profile);
       if(isIntercityDelivery(body))verified.city=profile.city;
-      if(statedBudget)verified.budget=statedBudget;
-      else if(statedBudget===null||needsBudget)verified.budget=profile.budget;
+      if(['tasks','discussion'].includes(body.stage)&&!body.selection){
+        const mentions=buildBudgetMentions(body.message);
+        const explicit=resolveBuildBudget(body.message,{confirmedOnly:true});
+        const quoted=mentions.some(m=>m.value===verified.budget);
+        // A computed amount can differ from every literal number in the message.
+        if(dialogueIssue||catalogFallback||skippedTaskQuestions)verified.budget=statedBudget||profile.budget;
+        else if(explicit&&(!verified.budget||quoted||verified.budget===profile.budget||
+          session.rejectedPrices?.includes(verified.budget)))verified.budget=explicit;
+        else if(statedBudget&&verified.budget&&/₽|\bRUB\b|рубл/iu.test(result.reply))verified.budget=statedBudget;
+        else if(!verified.budget||quoted&&statedBudget===null||
+          needsBudget&&!mentions.length&&session.rejectedPrices?.includes(verified.budget))verified.budget=profile.budget;
+        if(body.stage==='tasks'&&!verified.budget&&mentions.length)
+          session.rejectedPrices=mentions.map(m=>m.value);
+      }
       if(typeof result.reply!=='string'||!result.reply.trim()||typeof result.tasksClear!=='boolean')throw new AIError('ai_invalid_response',502);
       const action=validateAction(result.action??{kind:'answer',platformSocket:null,changeRequest:null});
       if(action.kind==='delivery_options'){
@@ -531,16 +543,19 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       if(body.stage==='tasks'){
         verified.city=profile.city;
         verified.purpose=profile.purpose;
-        verified.budget=statedBudget||profile.budget||verified.budget;
+        if(!verified.tasks.trim())verified.tasks=profile.tasks;
+        verified.graphicsPreference??=profile.graphicsPreference;
         const answers=require('../app/build-intake.js').intakeChoices(body.message);
         const rules=action.constraints||[];
         const cpuRule=rules.find(r=>r.part==='cpu'&&r.model);
         if(cpuRule)verified.cpu=/ryzen|amd|threadripper/i.test(cpuRule.model)?'AMD':
           /intel|core|^i[3579]/i.test(cpuRule.model)?'Intel':verified.cpu||'На усмотрение специалиста';
         else verified.cpu=verified.cpu||profile.cpu;
-        if(answers.minimumCost||action.intake?.minimumCost&&!needsBudget)partPreferences.minimumCost=true;
-        if(partPreferences.minimumCost&&!statedBudget&&!profile.budget)verified.budget=null;
-        const layout=answers.memory||action.intake?.memory;
+        if(action.intake?.minimumCost??answers.minimumCost){
+          partPreferences.minimumCost=true;
+          if(!statedBudget&&!profile.budget&&answers.minimumCost)verified.budget=null;
+        }
+        const layout=action.intake?.memory||answers.memory;
         if(layout)partPreferences.memoryLayout=layout;
         if(partPreferences.memoryLayout){
           const {type,modules,eachGB}=partPreferences.memoryLayout;
@@ -551,7 +566,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
           }else rules.push({part:'ram',model:type||'',minimum:modules*eachGB});
           action.constraints=rules;
         }
-        if(answers.budgetPayment||action.intake?.payment)session.budgetPayment=answers.budgetPayment||action.intake.payment;
+        if(answers.budgetPayment||action.intake?.payment)session.budgetPayment=action.intake?.payment||answers.budgetPayment;
         if(profile.purpose==='Для игр')partPreferences.gamingResolution=parseBuildIntake(body.message).gamingResolution||partPreferences.gamingResolution||'1080p';
       }
       // Summarizing the workload must preserve an explicit comparison request.
@@ -706,7 +721,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         safeResult={...safeResult,reply:taskAcknowledgement(verified.tasks,action.workloadGpu,profile.purpose,safeResult.reply)};
       else if(body.stage==='tasks')
         safeResult={...safeResult,reply:taskClarification(safeResult.reply,verified.tasks,action.workloadGpu,action.workloadProfile,profile.purpose)};
-      const checkBudget=body.stage==='tasks'&&(statedBudget!==undefined||needsBudget);
+      const checkBudget=body.stage==='tasks'&&(statedBudget!==undefined||needsBudget||verified.budget!==profile.budget);
       if(checkBudget||/₽|\bRUB\b|рубл/iu.test(safeResult.reply)){
         const sentences=safeResult.reply.split(/(?<=[.!?？])\s+|\n+/u);
         const reply=sentences.filter(sentence=>!/₽|\bRUB\b|рубл/iu.test(sentence)&&
@@ -735,7 +750,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       if(action.constraints&&['tasks','discussion','initial_build'].includes(body.stage))session.constraints=action.constraints;
       if(action.rankBy&&['tasks','discussion','initial_build'].includes(body.stage))session.rankBy=action.rankBy;
       if(body.stage==='tasks')session.tasksComplete=safeResult.tasksClear&&!!verified.tasks.trim();
-      if(body.stage==='tasks')session.needsBudget=!!needsBudget;
+      if(body.stage==='tasks')session.needsBudget=!verified.budget&&!partPreferences.minimumCost;
       session.profile=verified;
       session.workloadProfile=partPreferences.workloadProfile;
       session.workloadGpu=partPreferences.workloadGpu;

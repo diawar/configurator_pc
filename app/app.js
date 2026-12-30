@@ -377,7 +377,7 @@ function restoreChat(saved){
   else if(step==='budget-payment')askBudgetPayment();
   else if(step==='resolution')askResolution();
   else if(step==='budget-confirm')askBudget();
-  else if(step==='budget')textMode('Введите сумму в ₸','Например, 500 000 ₸',true);
+  else if(step==='budget')textMode('Введите сумму в ₸','Например, 500 000 ₸',!canInterpretIntake());
   else textMode('Напишите сообщение…','Продолжите обсуждение Ваших задач.');
   if(saved.interrupted&&!resume&&!hasOrderReceipt)bot('<p>Страница была обновлена во время запроса. При необходимости отправьте сообщение повторно.</p>');
   input.value=!resume&&!hasOrderReceipt&&step!=='name'&&typeof saved.draft==='string'?saved.draft.slice(0,2000):'';
@@ -470,7 +470,7 @@ function askBudget(preface='',question='На какой бюджет Вы рас
     });
     box.append(btn);messageActions.add(btn);
   }
-  textMode('Введите сумму в ₸','Например, 500 000 ₸',true);
+  textMode('Введите сумму в ₸','Например, 500 000 ₸',!canInterpretIntake());
 }
 const minimumBuildBudget=100000;
 function isBelowMinimumBudget(amount){
@@ -2426,10 +2426,14 @@ const taskPrompts={
   }
 };
 
-function collectIntake(text){
+function canInterpretIntake(){
+  return !demoMode&&!noAiMode&&(aiAvailable||customerBuildQueue&&!aiFallbackReason);
+}
+function collectIntake(text,interpret=false){
   const cities=demoMode?['Павлодар','Алматы','Астана']:organizationCities||[];
   const {gamingResolution,urgent,localStock,...profile}=parseBuildIntake(text,cities);
   const answers=intakeChoices(text);
+  if(interpret)delete profile.budget;
   if(answers.budgetPayment)state.budgetPayment=answers.budgetPayment;
   if(answers.minimumCost||answers.memory)state.partPreferences={skus:{},...state.partPreferences,
     ...(answers.minimumCost?{minimumCost:true}:{}),...(answers.memory?{memoryLayout:answers.memory}:{})};
@@ -2449,7 +2453,7 @@ function askBudgetPayment(preface=''){
 }
 function continueIntake(preface=''){
   if(isBelowMinimumBudget(state.budget)){askForMinimumBudget(state.budget);return;}
-  if(state.pendingIntake&&state.city&&state.purpose&&!demoMode&&!noAiMode&&(aiAvailable||customerBuildQueue&&!aiFallbackReason)){
+  if(state.pendingIntake&&state.city&&state.purpose&&canInterpretIntake()){
     const message=state.pendingIntake;delete state.pendingIntake;
     state.step='tasks';void aiTurn(message);return;
   }
@@ -3257,6 +3261,14 @@ function submit(text) {
   }
   if(state.step==='budget') {
     const digits=text.replace(/[\s\u00a0\u202f]/g,'');
+    if(canInterpretIntake()&&/\p{L}/u.test(text)&&!state.currentBuild){
+      input.removeAttribute('aria-invalid');
+      user(text);input.value='';resizeAnswer();
+      state.step='tasks';
+      collectIntake(text,true);
+      void aiTurn(text);
+      return;
+    }
     const amount=/^\d+$/.test(digits)?Number(digits):parseBuildIntake(text).budget;
     if(!Number.isSafeInteger(amount)||amount<=0) {
       $('#input-hint').textContent='Введите положительную целую сумму в тенге, например 500 000.';
@@ -3311,14 +3323,14 @@ function submit(text) {
     case 'intake':
     case 'purpose':
       input.maxLength=500;
-      collectIntake(text);
-      if(text.trim().length>12&&text.trim()!==state.city){
+      collectIntake(text,canInterpretIntake());
+      if(text.trim()!==state.city&&canInterpretIntake()){
         state.pendingIntake=[state.pendingIntake,text].filter(Boolean).join('\n').slice(0,1900);
       }
       continueIntake();
       break;
     case 'tasks':
-      collectIntake(text);
+      collectIntake(text,canInterpretIntake());
       if(isBelowMinimumBudget(state.budget)){
         state.tasks=parseBuildIntake(text).tasks||state.tasks;
         askForMinimumBudget(state.budget);

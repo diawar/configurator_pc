@@ -79,7 +79,7 @@ function buildBudgetMentions(text){
 
 // undefined = no stated amounts, null = a price was mentioned but the limit
 // is unclear. In the latter case a model must not guess the customer's budget.
-function resolveBuildBudget(text){
+function resolveBuildBudget(text,{confirmedOnly=false}={}){
   const mentions=buildBudgetMentions(text);
   if(!mentions.length)return undefined;
   const explicit=new Set(),requested=new Set(),other=new Set();
@@ -98,6 +98,7 @@ function resolveBuildBudget(text){
        /^\s*(?:реально|можно|получится|сможете|хватит)/iu.test(after))requested.add(value);
     else other.add(value);
   }
+  if(!explicit.size&&!requested.size&&(confirmedOnly||/половин|вдвое|в\s+\d+\s+раз[а]?\s+(?:дешевле|меньше)/iu.test(text)))return null;
   const amounts=explicit.size?explicit:requested.size?requested:other;
   return amounts.size===1?[...amounts][0]:null;
 }
@@ -315,4 +316,4 @@ function nextBuildQuestion(profile) {
 
 if(typeof module==='object'&&module.exports)module.exports={intakeChoices,parseBuildIntake,nextBuildQuestion,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
   componentPriceLimit,componentTypes,splitPartChanges,deliveryQuestion,deliveryChangeRequest,resolveDeliveryDate,
-  resolveBuildBudget,stripBuildBudgets,buildResolutionMentions};
+  resolveBuildBudget,buildBudgetMentions,stripBuildBudgets,buildResolutionMentions};
