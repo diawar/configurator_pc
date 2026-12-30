@@ -156,6 +156,12 @@ test('verified enclosure data applies only to the exact catalog item and does no
     attributes:{case_preinstalled_fans:confirmedLayout,case_gpu_max_length_mm:310,...attributes}}],undefined,{operations})
     .getBuildCandidates('Павлодар')[0].component.facts.caseSpecifications.value;
   const stock=inspect();
+  for(const id of ['88948179','88948180','88948134','88948135','88941276']){
+    const item=require('../tools/case-reference-specs.json')[id];
+    const specs=inspect({case_preinstalled_fans:item.confirmedLayout},{...item,skuOver:id});
+    assert.equal(specs.preinstalledFans,item.preinstalledFans);
+    assert.equal(require('../tools/lighting-policy.cjs').lighting({category:'Корпуса',component:{facts:{caseSpecifications:{value:specs}}}}),'on');
+  }
   assert.equal(enclosure(stock,name).installedFanLighting,'argb');
   assert.equal(stock.sidePanel,'Стекло');
   assert.equal(stock.maxGpuLengthMm,290);

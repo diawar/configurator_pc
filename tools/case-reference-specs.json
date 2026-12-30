@@ -1,4 +1,44 @@
 {
+  "88941276": {
+    "manufacturer": "1stPlayer",
+    "article": "T7-P-WH-4F7-W",
+    "name": "Корпус 1stPlayer T7-P T7-P-WH-4F7-W White",
+    "source": "https://kaspi.kz/shop/p/1stplayer-t7-p-t7-p-wh-4f7-w-belyi-160330206/",
+    "confirmedLayout": "3 х 120 мм на передней панели; 1 х 120 мм на задней панели",
+    "preinstalledFans": "3 х 120 мм на передней панели; 1 х 120 мм на задней панели (с подсветкой RGB)"
+  },
+  "88948134": {
+    "manufacturer": "Montech",
+    "article": "X5M -W",
+    "name": "Корпус Montech X5M (W) White",
+    "source": "https://www.montechpc.com/news-x5-x5m",
+    "confirmedLayout": "Front: 3 x 120 mm; Rear: 1 x 120 mm",
+    "preinstalledFans": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB"
+  },
+  "88948135": {
+    "manufacturer": "Montech",
+    "article": "X5M -B",
+    "name": "Корпус Montech X5M (B) Black",
+    "source": "https://www.montechpc.com/news-x5-x5m",
+    "confirmedLayout": "Front: 3 x 120 mm; Rear: 1 x 120 mm",
+    "preinstalledFans": "Front: 3 x 120 mm ARGB; Rear: 1 x 120 mm ARGB"
+  },
+  "88948179": {
+    "manufacturer": "Montech",
+    "article": "X5 -W",
+    "name": "Корпус Montech X5 (W) White",
+    "source": "https://www.montechpc.com/news-x5-x5m",
+    "confirmedLayout": "Front: 3 x 140 mm; Rear: 1 x 120 mm",
+    "preinstalledFans": "Front: 3 x 140 mm ARGB; Rear: 1 x 120 mm ARGB"
+  },
+  "88948180": {
+    "manufacturer": "Montech",
+    "article": "X5 -B",
+    "name": "Корпус Montech X5 (B) Black",
+    "source": "https://www.montechpc.com/news-x5-x5m",
+    "confirmedLayout": "Front: 3 x 140 mm; Rear: 1 x 120 mm",
+    "preinstalledFans": "Front: 3 x 140 mm ARGB; Rear: 1 x 120 mm ARGB"
+  },
   "88956167": {
     "manufacturer": "Wintek",
     "article": "L204-W-M TG",
