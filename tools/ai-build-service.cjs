@@ -19,6 +19,9 @@ const {isStandardGamingRequest,requiresFrameRate}=require('./game-context.cjs');
 
 function providerIssue(code,fallback){
   if(code==='build_call_limit')return code;
+  if(['ai_http_502','ai_http_503','ai_http_504','ai_transport_interrupted','ai_response_lost',
+      'ai_response_interrupted','ai_send_failed','ai_transport_failed','ai_upstream_unavailable'].includes(code))
+    return 'ai_provider_retry';
   if(['ai_not_configured','ai_http_401','ai_http_403','ai_http_409'].includes(code))return 'ai_provider_unavailable';
   if(['ai_http_402','ai_quota_exceeded'].includes(code))return 'ai_funds_exhausted';
   if(['ai_daily_limit','ai_cooldown','ai_http_429','ai_rate_limited'].includes(code))return 'ai_temporarily_limited';
@@ -26,7 +29,7 @@ function providerIssue(code,fallback){
 }
 
 async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organizationId,loadData,initialData,providerFactory=createPlannerProvider,
-  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onSearchStage=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,profileSearch=false,auditCatalog=false,catalogMinimum=false,allowCatalogMinimum=false,restoreMinimum=false}={}){
+  restoreOffers=null,stages={},preparedStart=null,onPreparedStart=null,initialRepair=null,onRepair=null,checkpoint=[],onCheckpoint=null,hybrid=false,disputesOnly=true,signal,onProgress=()=>{},onSearchStage=()=>{},onDiagnostic=()=>{},onCoolingDiagnostic=()=>{},referenceBuild=null,localCpuReplacement=false,includeCaseOptions=!body?.proposalParts,onCaseContext,intercityReviewBudgetMs=55000,manualEdit=false,checkoutOnly=false,confirmedOnly=false,profileSearch=false,auditCatalog=false,catalogMinimum=false,allowCatalogMinimum=false,allowVerifiedFallback=false,restoreMinimum=false}={}){
   const buildStarted=performance.now();
   const openPrice=body?.budget===null&&body.partPreferences?.minimumCost===true;
   let minimize=(catalogMinimum||body?.partPreferences?.minimumCost===true)&&!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&!manualEdit;
@@ -822,6 +825,27 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
     }
   }
   let wishAudit,proposed;
+  // An unavailable reviewer is not a rejection. Use only the primary quote
+  // that passed fresh exact validation, never a seed or an unaudited swap.
+  function technicalFallback(reason,phase,error){
+    const primary=offers[0];
+    if(reason!=='ai_provider_retry'||!allowVerifiedFallback||body.repairWishes||catalogFallback||
+       !primary?.pickupOptions?.length||primary.total>budgetLimit)return null;
+    const location=primary.pickupOptions.find(p=>p.total===primary.total);
+    if(!location)return null;
+    const validation=check(location.code,primary.parts.map(({skuOver,quantity})=>({skuOver,quantity})));
+    if(!validation.ok||validation.total!==primary.total)return null;
+    const index=new Map(rows.map(row=>[row.skuOver,row]));
+    if(!require('./customer-constraints.cjs').satisfies(primary,index,body.constraints||[]))return null;
+    const {variants,caseOptions,offerRole,choiceExplanation,customerTradeoff,choiceSummary,wishesChecked,...quote}=primary;
+    onProgress({type:'progress',phase:'catalog_fallback',catalogFallback:true});
+    const failure=error.cause||error;
+    const aiIssue=require('./ai-transport.cjs').diagnostic(failure.diagnostic||failure.message);
+    return {status:200,payload:{partPreferences:request.partPreferences,calculationIssue:{reason,phase},aiIssue,
+      wishAudit:{state:'unavailable',reason:'Проверка пожеланий ИИ недоступна.'},
+      build:{...quote,buildEngine:'validated',catalogFallback:true,preferenceNotes:[
+        'Цена, наличие и совместимость проверены по каталогу. ИИ не смог проверить все пожелания.']}}};
+  }
   if(selection){
     const started=performance.now();
     try{
@@ -871,7 +895,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
       const code=error.cause?.message||error.message;
       const reason=providerIssue(code,'ai_build_unavailable');
       onDiagnostic({code:'selection_unavailable',reason,phase:'selection'});
-      return {status:503,payload:{error:reason,calculationIssue:{reason,phase:'selection'}}};
+      return technicalFallback(reason,'selection',error)??{status:503,payload:{error:reason,calculationIssue:{reason,phase:'selection'}}};
     }finally{stages.selectionMs=performance.now()-started;}
   }else if(callBudget&&auditWishes&&!minimize&&!catalogFallback&&!body.repairWishes&&callBudget.remaining()<=1){
     if(!callBudget.remaining())return {status:422,payload:{error:'build_call_limit'}};
@@ -905,7 +929,7 @@ async function calculateAttempt(body,{callBudget,runId=crypto.randomUUID(),organ
         wishAudit={state:'unavailable',reason:'Проверка пожеланий не завершена.'};
         build.preferenceNotes=['Совместимость проверена по каталогу. Проверка пожеланий ИИ недоступна.'];
         calculationIssue={reason,phase:'wish_audit'};
-      }else return {status:503,payload:{error:reason,calculationIssue:{reason,phase:'wish_audit'},
+      }else return technicalFallback(reason,'wish_audit',error)??{status:503,payload:{error:reason,calculationIssue:{reason,phase:'wish_audit'},
         reasons:['Не удалось проверить пожелания для предложенных сборок. Повторите расчёт.'],
         wishAudit:{state:'unavailable',reason:'Проверка пожеланий не завершена. Предложения не показаны.'}}};
     }finally{stages.wishAuditMs=performance.now()-started;}
@@ -1006,6 +1030,20 @@ async function calculateAiBuildResponse(body,options={}){
   const fps=requestTexts.some(requiresFrameRate);
   args.allowCatalogMinimum=!fps&&body.queuePolicy==='ai_required'&&body.purpose==='Для игр'&&
     resolutions.size<=1&&resolution!=='unknown'&&requestTexts.every(isStandardGamingRequest);
+  // Conversational context is not enough to assert a minimum configuration.
+  // In an outage it can still qualify for a labelled, in-budget estimate.
+  const texts=[body.tasks||'',...userTurns];
+  const casualGames=()=>texts.some(t=>require('./game-context.cjs').analyzeGames(t).titles.length)&&
+    texts.every(t=>{
+      if(typeof t!=='string')return false;
+      const amount=parseBuildIntake(t).budget;
+      let rest=stripConfirmedProfileDetails(stripBuildBudgets(t,amount===body.budget?undefined:body.budget),body);
+      if(isStandardGamingRequest(rest))return true;
+      for(const {start,end} of buildResolutionMentions(rest).reverse())rest=rest.slice(0,start)+' '+rest.slice(end);
+      return !/[\d]|обязатель|только|строго|минимум|ультра|высоких|настройк|пресет|модами|шейдер|без\s|не ниже|разгон|срок|корпус|видеокарт|процессор|памят|накопител|тихи|белый|(?:amd|intel|radeon|geforce|rtx|gtx|ssd|ddr|cuda)\b/iu.test(rest);
+    });
+  args.allowVerifiedFallback=body.queuePolicy==='ai_required'&&!fps&&resolutions.size<=1&&resolution!=='unknown'&&
+    !workload.mixed&&body.purpose==='Для игр'&&(args.allowCatalogMinimum||casualGames());
   const minimumRequest={...request,partPreferences:{...body.partPreferences,skus:body.partPreferences?.skus||{},
     gamingResolution:resolution}};
   const profileMinimum=(workload.hasEstimates||workload.mixed&&workload.sized)&&body.queuePolicy==='ai_required'&&

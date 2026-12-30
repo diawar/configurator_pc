@@ -26,6 +26,8 @@ const TITLES = [
   ['Grand Theft Auto V',/\bgta\s*(?:5|v)\b|гта\s*5/iu,'general'],
   ['Minecraft',/minecraft|майнкрафт/iu,'general'],
   ['World of Tanks',/world of tanks|мир танков|\bwot\b/iu,'general'],
+  ['Rust',/(?<![\p{L}\p{N}])раст(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])rust(?![\p{L}\p{N}])/iu,'general'],
+  ['Counter-Strike',/(?<![\p{L}\p{N}])(?:кс|cs)(?![\p{L}\p{N}]|\s*[\d.:])/iu,'competitive'],
 ];
 const CHART_URL='https://api.steampowered.com/ISteamChartsService/GetMostPlayedGames/v1/';
 let popularNames=[];
@@ -59,7 +61,8 @@ async function refreshPopularGames(fetcher=fetch){
 
 function analyzeGames(tasks){
   const text=String(tasks||'').replace(/(?:в\s+стиле|стиль|дизайн|оформление)\s*[:—-]?\s*["«]?(?:киберпанк[а-я]*|cyberpunk)|(?:киберпанк[а-я]*|cyberpunk)[ -]+(?:стил[ьяе]|дизайн|корпус)/giu,'');
-  const matches=TITLES.filter(([,pattern])=>pattern.test(text));
+  const matches=TITLES.filter(([title,pattern])=>pattern.test(text)&&
+    !(title==='Rust'&&/программир|компил|разработ|язык|cargo\b/iu.test(text)&&!/игр/iu.test(text)));
   const dynamic=popularNames.filter(name=>text.toLocaleLowerCase('ru-RU').includes(name.toLocaleLowerCase('ru-RU'))&&
     !TITLES.some(([,pattern])=>pattern.test(name)));
   const listed=text.split(/[,;\n]|\s+и\s+/iu).map(part=>part.trim()).filter(Boolean);

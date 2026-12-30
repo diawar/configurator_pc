@@ -22,6 +22,26 @@ test('queue intake buttons bypass provider and do not wait for the dialogue inte
  assert.equal(service.isButtonTurn({...body,message:'Подбери ПК для игр'}),false);
 });
 
+test('a failed intake keeps the personal budget, original words and real selection queue',async()=>{
+ const message='Сын скинул ПК за 850 тысяч. Он в раст играет, кс. Тысяч за 500 реально что-то взять?';
+ const service=createChatService({config:configuration,provider:async()=>{
+   throw Object.assign(Error(),{code:'ai_unavailable',reason:'ai_response_lost'});
+ }});
+ const body={stage:'tasks',message,profile,buildEngine:'ai',queuePolicy:'ai_required'};
+ const reply=await service.chat(body);
+ assert.equal(reply.dialogueIssue,'ai_response_lost');
+ assert.equal(reply.profile.budget,500000);
+ assert.equal(reply.profile.tasks,message);
+ assert.equal(reply.tasksClear,true);
+ assert.equal(reply.catalogFallback,undefined);
+ const next=await service.chat({...body,stage:'initial_build',message:'AMD',sessionId:reply.sessionId,
+   selection:{cpu:'AMD',budget:500000}});
+ assert.equal(next.action.kind,'rebuild');
+ assert.equal(next.profile.tasks,message);
+ assert.equal(service.dialogueForBuild({...next.profile,sessionId:reply.sessionId})[0].text,message);
+ await assert.rejects(service.chat({...body,message:'Сын показал ПК за 850 тысяч для Rust'}),{code:'ai_unavailable'});
+});
+
 test('gaming intake confirms the personal brief without offering integrated graphics',async()=>{
  const tasks='Компактный ПК для GTA V, приоритет — максимальная производительность';
  const confirmation='Подберу компактный игровой ПК для GTA V с приоритетом максимальной производительности.';

@@ -229,9 +229,7 @@ async function callCorelabAI(config, input, fetcher=fetch, {signal}={}) {
     // Keep the public error contract. Only fixed diagnostic categories cross
     // this boundary, never a provider's response, headers or exception text.
     const reason=response.headers?.get?.('X-CoreLab-AI-Transport')==='interrupted'?'ai_connect_failed':
-      ['ai_response_lost','ai_response_interrupted','ai_send_failed','ai_transport_failed',
-        'ai_upstream_rejected','ai_upstream_unavailable','ai_response_unreadable','ai_response_incomplete'].includes(code)
-        ?code:'ai_service_failed';
+      require('./ai-transport.cjs').diagnostic(code);
     throw Object.assign(new AIError('ai_unavailable',502),{reason});
   }
   let data;try{data=await response.json();}catch{throw new AIError('ai_invalid_response',502);}
@@ -444,14 +442,25 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
           workloadGpu:partPreferences.workloadGpu||null}};
       let result;
       let catalogFallback=knownCatalogOnly;
+      let dialogueIssue;
       if(structuredStart||revisingBudget||skippedTaskQuestions)result=catalogueStart;
       else try{
         result=await provider(config(),dialogueInput(session.history,context),undefined,{signal});
       }catch(error){
-        if(body.queuePolicy==='ai_required'||error.code!=='ai_daily_limit'||!(body.stage==='initial_build'&&firstSelection||body.stage==='tasks'))throw error;
-        catalogFallback=true;
-        result=body.stage==='initial_build'?catalogueStart:{...catalogueStart,
-          profile:{...profile,tasks:parseBuildIntake(body.message).tasks||profile.tasks||body.message}};
+        if(body.queuePolicy==='ai_required'){
+          // Continue a self-contained request through the real selection queue.
+          // Retain the customer's words, never invent a successful AI answer.
+          if(body.stage!=='tasks'||session.history.length||body.buildEngine!=='ai'||!statedBudget||
+             !['ai_unavailable','ai_timeout'].includes(error.code)||profile.purpose!=='Для игр'||
+             !analyzeGames(body.message).titles.length)throw error;
+          dialogueIssue=require('./ai-transport.cjs').diagnostic(error.reason||error.code);
+          result={...catalogueStart,profile:{...profile,tasks:body.message}};
+        }else{
+          if(error.code!=='ai_daily_limit'||!(body.stage==='initial_build'&&firstSelection||body.stage==='tasks'))throw error;
+          catalogFallback=true;
+          result=body.stage==='initial_build'?catalogueStart:{...catalogueStart,
+            profile:{...profile,tasks:parseBuildIntake(body.message).tasks||profile.tasks||body.message}};
+        }
       }
       if(signal?.aborted)throw new AIError('request_interrupted',409);
       if(result.action?.kind==='search_catalog'){
@@ -706,6 +715,10 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         safeResult={...safeResult,reply:[budget,reply].filter(Boolean).join(' ')||
           (needsBudget&&safeResult.tasksClear?'Учёл Ваши задачи.':'Укажите бюджет в тенге (₸).')};
       }
+      if(dialogueIssue){
+        safeResult={...safeResult,tasksClear:true,reply:'ИИ не ответил в чате. Сохранил Ваш запрос и бюджет '+
+          new Intl.NumberFormat('ru-RU').format(verified.budget)+' ₸. Попробую подключить ИИ при подборе комплектующих.'};
+      }
       if(skippedTaskQuestions){
         const amount=verified.budget&&new Intl.NumberFormat('ru-RU').format(verified.budget);
         safeResult={...safeResult,tasksClear:true,reply:amount?`Подберу сборку под бюджет ${amount} ₸.`:'Подберу сборку по Вашему бюджету.'};
@@ -734,6 +747,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       const response={...safeResult,action,profile:verified,partPreferences,sessionId:id,buildsReady:false,
         ...(session.budgetPayment&&body.stage==='tasks'?{budgetPayment:session.budgetPayment}:{}),
         ...(catalogFallback?{catalogFallback:true}:{}),
+        ...(dialogueIssue?{dialogueIssue}:{}),
         ...(skippedTaskQuestions?{skippedTaskQuestions:true}:{})};
       if(requestId)session.receipts[requestId]={fingerprint,response};
       return response;

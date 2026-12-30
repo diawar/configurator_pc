@@ -229,6 +229,8 @@ function createPlannerProvider({organizationId,runId,fetcher=fetch,minIntervalMs
       if(response.status===502&&error?.detail?.code==='ai_response_lost')throw Error('ai_response_lost');
       if(response.status===502&&error?.detail?.code==='ai_output_limit')throw Error('ai_output_limit');
       if(error?.detail?.code==='ai_invalid_response')throw Error('ai_invalid_response');
+      if(response.status===502)throw Object.assign(Error('ai_http_502'),{
+        diagnostic:require('./ai-transport.cjs').diagnostic(error?.detail?.code)});
       throw Object.assign(Error(`ai_http_${response.status}`),{retryAfterMs,retryHandled:response.headers?.get('X-CoreLab-AI-Retry-Handled')==='1'});
     }
     const data=await response.json();

@@ -13,6 +13,12 @@ test('mixed named games do not inherit the CS2-only CPU emphasis',()=>{
   assert.equal(analyzeGames('Cyberpunk 2077, Starfield, Hogwarts Legacy').titles.length,3);
 });
 
+test('understands colloquial game names without inventing a Counter-Strike version',()=>{
+  assert.deepEqual(analyzeGames('Он в раст играет, кс, с друзьями.').titles,['Rust','Counter-Strike']);
+  assert.deepEqual(analyzeGames('разработка на языке Rust').titles,[]);
+  assert.deepEqual(analyzeGames('кс 2 и раст').titles,['Counter-Strike 2','Rust']);
+});
+
 test('selected resolution takes precedence over text and enables QHD evidence',()=>{
   assert.equal(requests1440p('CS2','1440p'),true);
   assert.equal(requests1440p('CS2 1440p','1080p'),false);

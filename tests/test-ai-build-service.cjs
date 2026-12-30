@@ -1203,6 +1203,39 @@ function midrangeGaming(){
  return {data,rows,body,cpu,memory,twin,fast,card};
 }
 
+test('transport failure in selection or audit keeps an exact budget-checked estimate, never a false audit',async()=>{
+ const {body,data}=midrangeGaming();
+ const message='Сын скинул игровой ПК за 850 тысяч. Он в раст играет, кс, с друзьями. Тысяч за 500 реально что-то хорошее взять?';
+ const run=async(phase,extra='')=>{
+   const calls=[],text=message+extra;
+   const output=await productionCalculate({...body,budget:500000,tasks:text,conversation:[{role:'user',text}]},
+    {organizationId:1,loadData:async()=>data,hybrid:true,providerFactory:()=>async input=>{
+     const stage=input.wishAudit?'wish_audit':'selection';
+     calls.push(stage);
+     if(stage===phase)throw Object.assign(Error(input.wishAudit?'ai_http_502':'ai_response_lost'),
+       {diagnostic:input.wishAudit?'sensitive upstream error text':undefined});
+     return {order:[0],upgrades:[]};
+    }});
+   return {...output,calls};
+ };
+ for(const phase of ['selection','wish_audit']){
+   const {status,payload,calls}=await run(phase);
+   assert.equal(status,200,JSON.stringify([phase,calls,payload.error]));
+   assert.deepEqual(calls,phase==='selection'?[phase]:['selection',phase]);
+   assert.deepEqual(payload.calculationIssue,{reason:'ai_provider_retry',phase});
+   assert.equal(payload.aiIssue,phase==='selection'?'ai_response_lost':'ai_service_failed');
+   assert.ok(payload.build.total<=500000);
+   assert.equal(payload.build.catalogFallback,true);
+   assert.equal(payload.build.buildEngine,'validated');
+   assert.ok(!payload.build.wishesChecked);
+   assert.equal(payload.wishAudit.state,'unavailable');
+   assert.match(payload.build.preferenceNotes.join(' '),/ИИ не смог/);
+ }
+ for(const constraint of [' Строго 240 FPS',' Только RTX 5090',' В 4K',' Хочу 64 ГБ памяти']){
+   assert.equal((await run('wish_audit',constraint)).payload.build,undefined,constraint);
+ }
+});
+
 test('gaming CPU gain compares only relative benchmarks from the same source and system',()=>{
  const {cpuEvidence,cpuUpgradeEvidence}=require('../tools/performance-evidence.cjs');
  const from=name=>cpuEvidence({manufacturer:'AMD',name:'AMD Ryzen 5 '+name},{socket:'AM4',cores:6});
