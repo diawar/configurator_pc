@@ -36,9 +36,10 @@ function requestedColorScope(message,interpreted){
   const text=String(message||'').toLowerCase();
   if(!/(?<![а-яёa-z])(?:бел(?:ый|ая|ое|ые|ого|ую|ым|ом|ых|ыми|ой)|white)(?![а-яёa-z])/u.test(text))return null;
   if(/не\s+(?:хочу\s+)?бел|не\s+нуж\S*\s+бел|\bnot white\b/u.test(text))return null;
+  if(/(?:желательно|по возможности|если (?:позволит бюджет|получится))[^.!?]{0,45}(?:видим|детал|комплектующ)/u.test(text)&&/бел\S*\s+(?:корпус|компьютер|пк|сборк)/u.test(text))return 'case';
   if(/(?:все|всё|вся|all)\s+(?:видим|visible)|бел\S*\s+видим|видим\S*\s+(?:детал|комплект)|на виду|visible parts/u.test(text))return 'visible';
   if(/(?:строго|полностью|целиком|абсолютно)\s+бел\S*\s+корпус/u.test(text))return 'case';
-  if(/(?:строго|полностью|целиком|абсолютно|все детали|все комплектующие|включая (?:бп|блок питания)|including the psu|all.white)/u.test(text))return 'strict';
+  if(/(?:(?:строго|полностью|целиком|абсолютно)\s+бел|все детали|все комплектующие|включая (?:бп|блок питания)|including the psu|all.white)/u.test(text))return 'strict';
   if(/бел\S*\s+корпус|корпус\S*\s+(?:(?:хочу|нужен|желательно|предпочитаю)\s+)?(?:в\s+)?бел|white case|case in white/u.test(text))return 'case';
   if(/сборк|компьютер|системн|(?<![а-я])пк(?![а-я])|\bpc\b/u.test(text))return 'case';
   return ['case','visible','strict'].includes(interpreted)?interpreted:null;

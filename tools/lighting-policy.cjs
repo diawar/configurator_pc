@@ -19,7 +19,7 @@ function policy(request){
     if(!terms.test(part)||/не важн|не принципиальн|не обязательн|без разницы|по желанию|клавиатур|мышк/iu.test(part))continue;
     const source=part.split(/(?:без|с)\s+(?:всяких\s+)?(?:подсвет|светящ|[af]?rgb)/iu)[0];
     const targets=scopes.filter(([pattern])=>pattern.test(source)).map(([,category])=>category);
-    const mode=negative.test(part)?'off':/подсвет|аргб|\ba?rgb\b/iu.test(part)?'on':null;
+    const mode=negative.test(part)?'off':/подсвет|светил|аргб|\ba?rgb\b/iu.test(part)?'on':null;
     if(!mode)continue;
     if(targets.length)for(const target of targets)rules.set(target,mode);
     else rules.set(null,mode);

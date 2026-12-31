@@ -1764,3 +1764,24 @@ test('automatic earliest slot yields to resource fit, explicit urgency does not'
  assert.equal(await fit({...body,partPreferences:{urgent:true}}),base);
  assert.equal(await fit({...body,deliveryDeadline:'2027-01-01'}),base);
 });
+
+test('conditional budget keeps the base while the auditor sees the upgrade ceiling',async()=>{
+ const {data,body}=fixture();
+ const rows=createBuildFixture().getBuildCandidates();
+ data.getBuildCandidates=()=>rows;
+ const tasks='Игры Fortnite';
+ const request={...body,tasks,purpose:'Для игр',budget:450000,partPreferences:{skus:{},gamingResolution:'1080p'},
+  queuePolicy:'ai_required',buildEngine:'ai',conversation:[{role:'user',text:'Игры Fortnite, бюджет 450 тысяч, если есть за что доплатить, то до 550 потяну'}]};
+ const events=[];
+ const out=await productionCalculate(request,{organizationId:1,loadData:async()=>data,onDiagnostic:e=>events.push(e),
+  providerFactory:()=>async input=>{
+    if(!input.wishAudit)return {order:[0],upgrades:[]};
+    const {options}=JSON.parse(input.input[0].content);
+    return {choice:0,reason:'Проверено',findings:[{wish:tasks,priority:'required',interpretation:tasks,
+      checks:Object.fromEntries(options.map((_,i)=>['v'+i,{status:'met',evidence:'Подходит'}]))}]};
+  }});
+ const main=out.payload.build,alt=main?.variants?.[0];
+ assert.ok(main?.total<=450000&&alt?.optionalBudget===550000&&alt.total>450000&&alt.total<=550000,
+  JSON.stringify([main?.total,alt?.total,out.payload.error,events]));
+ assert.ok(alt.wishesChecked);
+});

@@ -10,7 +10,7 @@ function preferences(request){
   const glass=/стекл|\bglass\b/iu.test(box)&&!/(?:без|не (?:нуж\p{L}*|хочу))\s+стекл|стекл\p{L}* не/iu.test(box);
   const light=/подсвет|(?:a[ -]?)?rgb\b|аргб/iu.test(box)&&
     !/(?:без|не (?:нуж\p{L}*|хочу))\s+(?:\S+\s+)?(?:подсвет|a?rgb|аргб)|(?:подсвет\p{L}*|a?rgb|аргб)\s+не/iu.test(box);
-  const lighting=light?(/a[ -]?rgb\b|аргб|адресн\p{L}*\s+подсвет/iu.test(box)?'argb':'rgb'):null;
+  const lighting=(light||/внутри (?:вс[её] )?светил/iu.test(text)&&!/не светил/iu.test(text))?(/a[ -]?rgb\b|аргб|адресн\p{L}*\s+подсвет/iu.test(box)?'argb':'rgb'):null;
   const quiet=/(?:^|\s)(?:потише|тих(?:ий|ая|ое|ую|о)|малошумн\p{L}*|тиши[нт]\p{L}*)(?!\p{L})/iu.test(text);
   const rules=require('./lighting-policy.cjs').policy(request);
   const casing=[...rules].find(([scope])=>scope?.test('Корпуса'))?.[1]||rules.get(null);

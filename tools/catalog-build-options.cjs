@@ -566,7 +566,7 @@ function buildVerifier(scope){
 }
 
 function catalogBuildOptions(primary,{data,searchData=data,branch,organizationId,request,seeds=[],check,urgencyPlan,signal,
-  officeCpuAlternatives=false}){
+  officeCpuAlternatives=false,above=0}){
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
   if(!branch||primary.overBudget||primary.total>budget)return [];
   const scope={organizationId,city:primary.city,request,localData:searchData};
@@ -584,8 +584,10 @@ function catalogBuildOptions(primary,{data,searchData=data,branch,organizationId
     if(seen.has(key))return;
     seen.add(key);
     const option=verify(branch.code,parts);
-    if(!option.ok||option.total>budget||!option.warnings.every(w=>main.warnings.includes(w)))return;
+    if(!option.ok||option.total<=above||option.total>budget||!option.warnings.every(w=>main.warnings.includes(w)))return;
     const comparison=compare(base,main,option,index);
+    if(above&&option.schedule.readyDate<main.schedule.readyDate&&
+       !usefulAlternative(main,{...option,readyDate:main.schedule.readyDate},index,request,profile))return;
     if(comparison&&(usefulAlternative(main,option,index,request,profile)||
        officeCpuAlternatives&&profile.officeOnly&&comparison.processorChanged&&
        option.parts.every(p=>p.category===cpu||main.parts.some(q=>p.skuOver===q.skuOver&&p.quantity===q.quantity))))
