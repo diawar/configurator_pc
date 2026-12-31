@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const {calculationIdentity}=require('./calculation-identity.cjs');
 const {validatePartPreferences} = require('./part-preferences.cjs');
 const {analyzeGames}=require('./game-context.cjs');
-const {parseBuildIntake,resolveBuildBudget,buildBudgetMentions,skipsTaskQuestions,hasBuildBrief}=require('../app/build-intake.js');
+const {parseBuildIntake,conditionalCeiling,resolveBuildBudget,buildBudgetMentions,skipsTaskQuestions,hasBuildBrief}=require('../app/build-intake.js');
 const {workloadSchema,validateWorkload}=require('./workload-profile.cjs');
 const {applyWorkloadPolicy,redundantTaskQuestion,taskAcknowledgement,taskClarification,smallFineTuningAssumption}=require('./dialogue-workload-policy.cjs');
 
@@ -455,6 +455,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     }
     const statedBudget=['tasks','discussion'].includes(body.stage)&&!body.selection
       ?resolveBuildBudget(body.message):undefined;
+    const optionalBudget=conditionalCeiling(body.message,statedBudget);
     const needsBudget=body.stage==='tasks'&&!profile.budget&&!statedBudget&&
       (statedBudget===null||session.needsBudget);
     const skippedTaskQuestions=body.stage==='tasks'&&skipsTaskQuestions(body.message);
@@ -534,7 +535,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         const quoted=mentions.some(m=>m.value===verified.budget);
         // A computed amount can differ from every literal number in the message.
         if(dialogueIssue||catalogFallback||skippedTaskQuestions)verified.budget=statedBudget||profile.budget;
-        else if(explicit&&(!verified.budget||quoted||verified.budget===profile.budget||
+        else if(explicit&&(!verified.budget||optionalBudget||mentions.some(m=>m.leading&&m.value===explicit&&m.ceiling?.toLowerCase()==='в')||quoted||verified.budget===profile.budget||
           session.rejectedPrices?.includes(verified.budget)))verified.budget=explicit;
         else if(statedBudget&&verified.budget&&/₽|\bRUB\b|рубл/iu.test(result.reply))verified.budget=statedBudget;
         else if(!verified.budget||quoted&&statedBudget===null||
@@ -802,6 +803,11 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         safeResult={...safeResult,tasksClear:true,reply:amount?`Подберу сборку под бюджет ${amount} ₸.`:'Подберу сборку по Вашему бюджету.'};
       }
       if(signal?.aborted)throw new AIError('request_interrupted',409);
+      if(body.stage==='tasks'&&optionalBudget&&verified.budget===statedBudget){
+        session.optionalBudget={base:verified.budget,limit:optionalBudget};
+        safeResult={...safeResult,reply:safeResult.reply+' Если улучшение оправдает доплату, Вы готовы рассмотреть вариант до '+
+          new Intl.NumberFormat('ru-RU').format(optionalBudget)+' ₸. Основной бюджет не увеличиваю.'};
+      }else if(session.optionalBudget?.base!==verified.budget||statedBudget)delete session.optionalBudget;
       if(partPreferences.urgent!==undefined)session.urgent=partPreferences.urgent;
       if(partPreferences.localStock)session.localStock=true;
       if(partPreferences.allowSataSsd!==undefined)session.allowSataSsd=partPreferences.allowSataSsd;
@@ -823,6 +829,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
       session.touched=now();
       session.discussionStarted=['initial_build','discussion','build_review','build_feedback'].includes(body.stage)||session.discussionStarted;
       const response={...safeResult,action,profile:verified,partPreferences,sessionId:id,buildsReady:false,
+        ...(session.optionalBudget?{optionalBudget:session.optionalBudget.limit}:{}),
         ...(body.stage==='tasks'&&!safeResult.tasksClear?{clarification:clarificationOptions(safeResult.reply,result.suggestedAnswers)}:{}),
         ...(body.stage==='tasks'?{intent:'build'}:{}),
         ...(session.budgetPayment&&body.stage==='tasks'?{budgetPayment:session.budgetPayment}:{}),

@@ -9,7 +9,7 @@ const {resolveRequirements,auditProfile}=require('./requirement-profile.cjs');
 
 // Only the server's pre-checkout dialogue. Do not persist profiles, HTML, account
 // details, tool responses, Telegram identifiers or the internal conversation JSON.
-const clean=text=>String(text??'').replace(/https?:\/\/\S+|\S+@\S+\.\S+|(?:\+?[78][\s()-]*)?(?:\d[\s()-]*){10,12}|@[a-z0-9_]{4,}/giu,'[скрыто]').trim().slice(0,850);
+const clean=text=>String(text??'').replace(/https?:\/\/\S+|\S+@\S+\.\S+|(?:\+?[78][\s()-]*)?(?:\d[\s()-]*){10,12}|@[a-z0-9_]{4,}/giu,'[скрыто]').trim().slice(0,2000);
 function dialogue(history=[]){
   const turns=[];
   for(const {role,content} of history){

@@ -460,12 +460,13 @@ function removeMessage(box) {
   const index=Array.from(messages.children||[]).indexOf(box);
   if(index>=0)messages.children.splice(index,1);
 }
+const chatMessageLimit=2000;
 function textMode(placeholder, hint, numeric = false, preserveDraft = false, focusInput = true) {
   form.hidden = false;
   if(!preserveDraft)input.value = '';
   input.placeholder = placeholder;
   input.inputMode = numeric ? 'numeric' : 'text';
-  input.maxLength = numeric ? 14 : 500;
+  input.maxLength = numeric ? 14 : chatMessageLimit;
   resizeAnswer();
   $('#input-hint').textContent = hint;
   if(focusInput&&!busy)focusAnswer();
@@ -2591,7 +2592,7 @@ function chooseCity(value){
     delete state.deliveryCity;
     state.city=value;
   }
-  input.maxLength=500;
+  input.maxLength=chatMessageLimit;
   continueIntake();
 }
 function showBuildReady(){
@@ -3405,7 +3406,7 @@ function submit(text) {
       break;
     case 'intake':
     case 'purpose':
-      input.maxLength=500;
+      input.maxLength=chatMessageLimit;
       collectIntake(text);
       continueIntake();
       break;
@@ -3550,7 +3551,7 @@ function reset(clearSavedCalculation=false) {
   savedEditorDrafts.clear();
   editorDraftQuote=null;
   $('#order-panel').hidden=true;clearOrderContact();$('#order-name').value='';
-  transcript=[];pendingProposalAction=null;disableMessageActions();input.maxLength=500;
+  transcript=[];pendingProposalAction=null;disableMessageActions();input.maxLength=chatMessageLimit;
   try{
     sessionStorage.removeItem(chatStorageKey());
     localStorage.removeItem(queuedBuildStorageKey());
@@ -3581,6 +3582,14 @@ form.addEventListener('submit',event=>{
   if(form.hidden)return;
   if(touchInput())input.blur();
   submit(input.value);
+});
+input.addEventListener('paste',event=>{
+  if(input.maxLength!==chatMessageLimit||!event.clipboardData)return;
+  const pasted=event.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n');
+  const size=input.value.length-(input.selectionEnd-input.selectionStart)+pasted.length;
+  if(size<=chatMessageLimit)return;
+  event.preventDefault();
+  $('#input-hint').textContent='Текст не вставлен. Сократите сообщение на '+(size-chatMessageLimit)+' симв. или отправьте его частями (до '+chatMessageLimit+' символов).';
 });
 input.addEventListener('keydown',event=>{
   if(event.key!=='Enter'||event.shiftKey||event.isComposing||event.keyCode===229)return;

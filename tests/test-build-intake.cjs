@@ -215,3 +215,24 @@ test('transfer preference is based on arrival calendars and assembly date, not r
   assert.equal(plan.seed.skuOver,'FAST');
   assert.equal(plan.readyBy,'2026-11-24');
 });
+
+test('long brief keeps city and primary budget before a conditional top-up',async()=>{
+ const message='Добрый день. Сыну 14 лет, хочет компьютер на день рождения. Сейчас играет в основном в Роблокс, Фортнайт и Майнкрафт с какими-то шейдерами, но говорит, что хочет попробовать и более серьёзные игры. Ещё начал интересоваться созданием 3D-моделей. Хочется взять с запасом года на четыре, чтобы через год опять ничего не покупать. Монитор уже есть, Samsung 165 герц, модель не помню. Сам он хочет белый компьютер, чтобы внутри всё светилось. Я бы хотел уложиться тысяч в 650, но если действительно есть за что доплатить, то до 750 потяну. Мы из Астаны, брать будем в рассрочку. Что посоветуете?';
+ assert.equal(message.length,590);
+ assert.equal(parseBuildIntake(message,cities).city,'Астана');
+ assert.equal(parseBuildIntake(message,cities).budget,650000);
+ assert.equal(parseBuildIntake('Нужен SSD тысяч в 60',cities).budget,undefined);
+ const profile={city:'Астана',purpose:'Для игр',tasks:'Майнкрафт',budget:null,cpu:null,graphicsPreference:null};
+ const chat=createChatService({config:()=>({}),minInterval:0,provider:async()=>({
+   profile:{...profile,budget:750000},tasksClear:true,reply:'Бюджет 750 000 ₸.',
+   action:{kind:'answer',platformSocket:null,changeRequest:null}
+ })});
+ const answer=await chat.chat({stage:'tasks',message,profile,buildEngine:'ai'});
+ assert.equal(answer.profile.budget,650000);
+ assert.equal(answer.optionalBudget,750000);
+ assert.match(answer.reply,/650\s000/);
+ assert.match(answer.reply,/до 750\s000/);
+ const {conditionalCeiling}=require('../app/build-intake.js');
+ for(const tail of ['но если надо, до 750 Гц','но не готов доплатить до 750','но если до 750 в месяц потяну','если доплатить до 600 потяну'])
+   assert.equal(conditionalCeiling('тысяч в 650, '+tail,650000),undefined);
+});

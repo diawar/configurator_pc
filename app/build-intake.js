@@ -9,7 +9,7 @@ const budgetPrefix=String.raw`(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*(?:${
 const budgetUnits=String.raw`(?:(?<scale>${budgetScale})(?:\s*(?<scaledCurrency>${budgetCurrency}))?|(?<currency>${budgetCurrency}))`;
 const budgetRange=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=]?\s*)?(?:от\s+)?(?<low>${budgetNumber})(?:\s*(?<lowScale>${budgetScale}))?(?:\s*(?:${budgetCurrency}))?\s*(?:[-–—]|до)\s*(?<high>${budgetNumber})(?:\s*(?<highScale>${budgetScale}))?(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}])`,'giu');
 // «Тысяч до 700», «тысяч за 500» — единица относится к следующему числу.
-const leadingScale=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*)?(?<scale>тыс(?:яч)?\.?|тыщ|млн\.?)\s+(?:(?<ceiling>${budgetCeiling}|за)\s+)?(?<amount>\d{1,4}(?:[.,]\d{1,2})?)(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}]|[.,]\d|\s*(?:тыс|тыщ|млн|кадр|fps|фпс|гц|гб|мб|тб|вт|gb|tb|[0-9]))`,'giu');
+const leadingScale=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*)?(?<scale>тыс(?:яч)?\.?|тыщ|млн\.?)\s+(?:(?<ceiling>${budgetCeiling}|за|в)\s+)?(?<amount>\d{1,4}(?:[.,]\d{1,2})?)(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}]|[.,]\d|\s*(?:тыс|тыщ|млн|кадр|fps|фпс|гц|гб|мб|тб|вт|gb|tb|[0-9]))`,'giu');
 const budgetPatterns=[
   new RegExp(String.raw`(?<![\p{L}\p{N}])${budgetPrefix}(?<amount>${budgetNumber})\s*${budgetUnits}?(?![\p{L}\p{N}])`,'giu'),
   new RegExp(String.raw`(?<![\p{L}\p{N}+\-])(?<amount>${budgetNumber})\s*${budgetUnits}(?![\p{L}\p{N}])`,'giu'),
@@ -54,7 +54,7 @@ function buildBudgetMentions(text){
     if(ranges.some(r=>start<r.end&&end>r.start)||(/\d\s*$/u.test(context)&&!/^за$/iu.test(match.groups.ceiling)))continue;
     if(!label&&partPriceContext(context)){ranges.push({start,end});continue;}
     const value=budgetValue(amount,scale);
-    if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value,label,ceiling:match.groups.ceiling});
+    if(Number.isSafeInteger(value)&&value>0)mentions.push({start,end,value,label,ceiling:match.groups.ceiling,leading:true});
   }
   for(const pattern of budgetPatterns)for(const match of text.matchAll(pattern)){
     const {amount,scale,label,ceiling,currency,scaledCurrency}=match.groups;
@@ -101,6 +101,19 @@ function resolveBuildBudget(text,{confirmedOnly=false}={}){
   if(!explicit.size&&!requested.size&&(confirmedOnly||/половин|вдвое|в\s+\d+\s+раз[а]?\s+(?:дешевле|меньше)/iu.test(text)))return null;
   const amounts=explicit.size?explicit:requested.size?requested:other;
   return amounts.size===1?[...amounts][0]:null;
+}
+
+// An optional ceiling is not permission to increase the starting budget.
+function conditionalCeiling(text,primary){
+  if(!primary)return;
+  const first=buildBudgetMentions(text).find(m=>m.value===primary);
+  if(!first)return;
+  const tail=text.slice(first.end,first.end+180);
+  const match=tail.match(/^[^.!?;\d]{0,100}?(?:если|при необходимости|готов[аы]? доплатить|могу доплатить)[^.!?;\d]{0,75}?(?<!\p{L})до\s+(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)\s*(тыс(?:яч)?|тыщ|к|k)?(?![\p{L}\d]|[.,]\d)/iu);
+  if(!match||/не (?:готов|хочу|могу|буду)|не доплач|в месяц|ежемесячно|\d\s*(?:гц|вт|fps|гб|тб)/iu.test(tail))return;
+  if(!/доплат|потяну|расширить бюджет|увеличить бюджет/iu.test(tail))return;
+  const value=budgetValue(match[1],match[2]||(+match[1]<1000&&primary>=100000?'тыс':null));
+  if(Number.isSafeInteger(value)&&value>primary)return value;
 }
 
 function stripBuildBudgets(text,confirmedBudget){
@@ -318,4 +331,4 @@ function nextBuildQuestion(profile) {
 
 if(typeof module==='object'&&module.exports)module.exports={intakeChoices,parseBuildIntake,nextBuildQuestion,hasBuildBrief,skipsTaskQuestions,requestsLargerSsd,catalogBuildChange,
   componentPriceLimit,componentTypes,splitPartChanges,deliveryQuestion,deliveryChangeRequest,resolveDeliveryDate,
-  resolveBuildBudget,buildBudgetMentions,stripBuildBudgets,buildResolutionMentions};
+  conditionalCeiling,resolveBuildBudget,buildBudgetMentions,stripBuildBudgets,buildResolutionMentions};
