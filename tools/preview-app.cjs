@@ -43,11 +43,11 @@ async function buildDataFromCorelab(organizationId=1,{timeoutMs=15000,closeConne
     if(catalogSnapshot&&!skus)url.searchParams.set('catalog_snapshot','true');
     const response=await fetch(url.href,{
       headers:{'X-CoreLab-Builder-Auth':signature,...(closeConnection?{Connection:'close'}:{})},signal:AbortSignal.timeout(timeoutMs),cache:'no-store'});
-    if(!response.ok)throw new Error('corelab_catalog_unavailable');
+    if(!response.ok)throw Object.assign(new Error('corelab_catalog_unavailable'),{status:response.status});
     const data=await response.json();
     return createCorelabData(data.items, undefined, {rules:data.rules, rulesVersion:data.rulesVersion, operations:data.operations,
       paymentPricing:organizationId===1?'p1':null});
-  }catch{throw new Error('corelab_catalog_unavailable');}
+  }catch(cause){throw new Error('corelab_catalog_unavailable',{cause});}
 }
 function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=1) {
   const lighting=require('./lighting-policy.cjs');
@@ -340,7 +340,7 @@ async function queuedBuild(body,organizationId,options={}){
   if(providedBuildDataProvider)return withIntercityBuild(body,await buildDataProvider(organizationId),organizationId,
     (request,data)=>calculateLocalBuildResponse(request,data,undefined,organizationId));
   return buildQueue.run({body,organizationId,callsUsed:options.callsUsed,traceId:options.traceId,attempt:options.attempt,referenceBuild:options.referenceBuild,restoreOffers:options.restoreOffers,checkpoint:options.checkpoint,initialRepair:options.initialRepair,canCheckpoint:Boolean(options.onCheckpoint),preparedStart:options.preparedStart,canSaveStart:Boolean(options.onPreparedStart),
-    popularGames:getPopularGames(),benchmarkData:getBenchmarkData()},options);
+    catalogRecoveryIssue:options.catalogRecoveryIssue,popularGames:getPopularGames(),benchmarkData:getBenchmarkData()},options);
 }
 function sweepChatSessions(){
   const directory=process.env.CHAT_SESSION_DIRECTORY;
@@ -418,7 +418,9 @@ const customerQueue=customerQueueEnabled?createCustomerBuildQueue({
       }else if(output.status>=400)service.recordBuildError?.(request.sessionId,request,output.payload);
       return output;
     }catch(error){
-      return {status:503,payload:{error:error.code||'corelab_catalog_unavailable'}};
+      console.warn(JSON.stringify({event:'queued_build_error',attempts,type:error?.name,
+        frames:String(error?.stack||'').match(/[A-Za-z0-9_-]+\.cjs:\d+:\d+/g)?.slice(0,4)}));
+      return {status:503,payload:{error:'build_worker_failed',calculationIssue:{reason:'build_worker_failed',phase:'retry'}}};
     }
   },
   notify:deliverQueuedBuild,

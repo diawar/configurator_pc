@@ -23,8 +23,10 @@ async function recordRun(status){
 
 const stages={catalogLoadMs:0,prepareMs:0,replayMs:0,replayedSteps:0,finalValidationMs:0};
 const logStages=()=>console.info(JSON.stringify({event:'build_stage_timings',traceId:runId,attempt:workerData.attempt,...stages}));
-const logWorkerError=(error,event='build_worker_error')=>console.warn(JSON.stringify({event,traceId:runId,type:error?.name,
-  code:/^[A-Z0-9_]+$/.test(error?.cause?.code||'')?error.cause.code:undefined,
+let phase='accounting';
+const logWorkerError=(error,event='build_worker_error')=>console.warn(JSON.stringify({event,traceId:runId,phase,type:error?.name,
+  cause:error?.cause?.name,httpStatus:error?.cause?.status,
+  code:[error?.cause?.cause?.code,error?.cause?.code,error?.code,error?.message].find(s=>/^[a-zA-Z_]{2,60}$/.test(s||'')),
   frames:String(error?.stack||'').match(/[A-Za-z0-9_-]+\.cjs:\d+:\d+/g)?.slice(0,4)}));
 
 (async()=>{
@@ -37,13 +39,16 @@ const logWorkerError=(error,event='build_worker_error')=>console.warn(JSON.strin
     try{return await buildDataFromCorelab(workerData.organizationId,{timeoutMs:30000,closeConnection:true,catalogSnapshot});}
     finally{stages.catalogLoadMs+=performance.now()-start;}
   }
+  phase='catalog';
   const catalog=await loadData(true);
+  phase='selection';
   const progress=event=>parentPort.postMessage({type:'progress',...event});
   const output=await withIntercityBuild(workerData.body,catalog,workerData.organizationId,(body,initialData,scope)=>{
     progress({type:'progress',phase:'inventory',candidates:initialData.getBuildCandidates(body.city,body.pickupBranch).length});
     if(body.buildEngine==='local')return calculateLocalBuildResponse(body,initialData,progress,workerData.organizationId,
       scope?async()=>scope(await loadData()):loadData,workerData.referenceBuild);
     return require('./ai-build-service.cjs').calculateAiBuildResponse(body,{
+      catalogRecoveryIssue:workerData.catalogRecoveryIssue,
       callsUsed:workerData.callsUsed,onCall:()=>parentPort.postMessage({type:'build_call'}),
       hybrid:process.env.MINI_APP_HYBRID!=='0',runId,organizationId:workerData.organizationId,
       loadData:scope?async()=>scope(await loadData()):loadData,stages,preparedStart:workerData.preparedStart,
@@ -51,7 +56,7 @@ const logWorkerError=(error,event='build_worker_error')=>console.warn(JSON.strin
       initialRepair:workerData.initialRepair,onRepair:workerData.canCheckpoint?start=>parentPort.postMessage({type:'repair_start',start}):null,checkpoint:workerData.checkpoint||[],onCheckpoint:workerData.canCheckpoint?steps=>parentPort.postMessage({type:'checkpoint',steps}):null,
       initialData,restoreOffers:workerData.restoreOffers,referenceBuild:workerData.referenceBuild,onProgress:progress,
       // Emit before CPU-bound work. A hard worker timeout cannot flush final timings.
-      onSearchStage:phase=>console.info(JSON.stringify({event:'build_search_stage',traceId:runId,phase})),
+      onSearchStage:stage=>{phase=stage;console.info(JSON.stringify({event:'build_search_stage',traceId:runId,phase}));},
       onDiagnostic:report=>console.info(JSON.stringify({event:'ai_build_result',traceId:runId,attempt:workerData.attempt,organizationId:workerData.organizationId,...report})),
       onCoolingDiagnostic:report=>console.info(JSON.stringify({event:'build_cooling_review',traceId:runId,attempt:workerData.attempt,...report}))});
   });
@@ -64,6 +69,11 @@ const logWorkerError=(error,event='build_worker_error')=>console.warn(JSON.strin
   logWorkerError(error);
   await recordRun("failed").catch(()=>{});
   logStages();
-  parentPort.postMessage({type:'result',status:503,
-    payload:{error:error?.message==='request_too_large'?'request_too_large':'corelab_catalog_unavailable'}});
+  const catalog=error?.message==='corelab_catalog_unavailable';
+  const reason=catalog?'corelab_catalog_unavailable':phase==='accounting'?'build_accounting_unavailable':
+    error instanceof TypeError?'build_type_error':error instanceof ReferenceError?'build_reference_error':'build_worker_failed';
+  const stage=catalog?'catalog':['accounting','audit','wish_audit','finalization','resource_review','recovery'].includes(phase)?phase:'selection';
+  parentPort.postMessage({type:'result',status:503,payload:{
+    error:error?.message==='request_too_large'?'request_too_large':catalog?reason:'build_worker_failed',
+    calculationIssue:{reason,phase:stage}}});
 });

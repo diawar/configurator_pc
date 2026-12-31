@@ -73,7 +73,7 @@ test('expired delivery and price probes still lead to selection and wish audit w
   assert.ok(pc.buildPc.mock.calls.some(call=>call.arguments[0].seedProbe));
   assert.deepEqual(calls,['selection','audit']);
   assert.ok(stages.includes('earliest_delivery')&&stages.includes('hybrid_candidates'));
-  assert.deepEqual(stages.slice(-2),['selection','wish_audit']);
+  assert.deepEqual(stages.slice(-3),['selection','wish_audit','finalization']);
   const {build,wishAudit}=response.payload;
   assert.equal(wishAudit.state,'reviewed');
   assert.equal(build.parts.find(p=>p.category==='Корпуса').skuOver,box.skuOver);

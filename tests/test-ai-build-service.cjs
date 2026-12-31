@@ -15,6 +15,44 @@ function fixture(){
  const body={city:'Алматы',budget:500000,cpu:'AMD',purpose:'Для офиса',tasks:'Документы'};
  return {rows,data,parts,body};
 }
+test('late presentation errors preserve checked parts and expose only safe diagnostics',async t=>{
+ const {body,data}=fixture(),events=[];
+ t.mock.method(require('../tools/graphics-workload.cjs'),'annotate',()=>{throw new ReferenceError('private text');});
+ const out=await productionCalculate({...body,queuePolicy:'ai_required',buildEngine:'ai',budget:null,
+   partPreferences:{minimumCost:true,skus:{}}},{organizationId:1,loadData:async()=>data,onDiagnostic:e=>events.push(e),
+   providerFactory:()=>async()=>({choice:0,reason:'ok',findings:[{wish:'office',priority:'required',
+     interpretation:'office',checks:{v0:{status:'met',evidence:'ok'}}}]})});
+ assert.equal(out.status,200);
+ assert.ok(out.payload.build.wishesChecked&&out.payload.build.parts.length);
+ assert.deepEqual(out.payload.calculationIssue,{reason:'build_reference_error',phase:'finalization'});
+ assert.ok(events.some(e=>e.phase==='finalization'));
+ assert.ok(!JSON.stringify([events,out]).includes('private text'));
+});
+test('server recovery uses a fresh verified quote with no new model calls',async()=>{
+ const {body,data}=fixture();
+ const issue={reason:'build_reference_error',phase:'finalization'};
+ const out=await productionCalculate({...body,queuePolicy:'ai_required',buildEngine:'ai'},
+   {organizationId:1,initialData:data,catalogRecoveryIssue:issue,providerFactory:()=>assert.fail('paid retry')});
+ assert.equal(out.status,200,JSON.stringify(out.payload));
+ assert.ok(out.payload.build.catalogFallback&&out.payload.build.parts.length);
+ assert.deepEqual(out.payload.calculationIssue,issue);
+});
+test('failure of an optional resource search keeps the original reviewed build',async()=>{
+ const {body,data}=fixture();
+ let audited=false;
+ const out=await productionCalculate({...body,queuePolicy:'ai_required',buildEngine:'ai',budget:null,
+   partPreferences:{minimumCost:true,skus:{}}},{organizationId:1,initialData:data,
+   loadData:async()=>{if(audited)throw new TypeError('private');return data;},
+   providerFactory:()=>async()=>{
+     audited=true;
+     return {choice:0,reason:'ok',resourceUpgrade:{memoryGB:32,ssdGB:0,vramGB:0,cores:0},
+       findings:[{wish:'office',priority:'required',interpretation:'office',checks:{v0:{status:'met',evidence:'ok'}}}]};
+   }});
+ assert.equal(out.status,200);
+ assert.ok(out.payload.build.wishesChecked);
+ assert.deepEqual(out.payload.calculationIssue,{reason:'build_type_error',phase:'resource_review'});
+ assert.ok(!JSON.stringify(out).includes('private'));
+});
 function reviewedProvider(f){
  let calls=0;
  return async()=>{

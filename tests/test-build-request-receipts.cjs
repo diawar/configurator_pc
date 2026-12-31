@@ -2,6 +2,32 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {createBuildRequestReceipts}=require('../tools/build-request-receipts.cjs');
 const body={sessionId:'s',requestId:'a'.repeat(48),buildEngine:'ai',budget:650000};
+test('repeated worker failure uses one clean catalogue attempt and persists the result',async()=>{
+ const session={},run=createBuildRequestReceipts({sessions:new Map([['s',session]])});
+ const issue={reason:'build_type_error',phase:'finalization'};
+ const request={...body,queuePolicy:'ai_required'};
+ let calls=0;
+ const out=await run(request,async(_,ctx)=>{
+   if(++calls<3){
+     ctx.onCheckpoint([{stage:'selection'}]);
+     return {status:503,payload:{error:'build_worker_failed',calculationIssue:issue}};
+   }
+   assert.deepEqual(ctx,{catalogRecoveryIssue:issue});
+   return {status:200,payload:{build:{catalogFallback:true,parts:[{skuOver:'1',quantity:1}]}}};
+ });
+ assert.equal(calls,3);
+ assert.deepEqual(out.payload.calculationIssue,issue);
+ assert.deepEqual(session.buildReceipts[body.requestId].parts,[{skuOver:'1',quantity:1}]);
+});
+test('an unavailable catalogue stops even without checkpoints',async()=>{
+ const run=createBuildRequestReceipts({sessions:new Map([['s',{}]])});
+ const request={...body,queuePolicy:'ai_required'};
+ let count=0;
+ const fail=async()=>{count++;return {status:503,payload:{error:'corelab_catalog_unavailable'}};};
+ assert.equal((await run(request,fail)).status,202);
+ for(let i=0;i<3;i++)assert.equal((await run(request,fail,{resumeOnly:true})).status,503);
+ assert.equal(count,3);
+});
 test('completed replay revalidates exact parts and persists before any paid execution',async()=>{
  let saved=null,paid=0,checked=0;
  const session={};const store={save:(_,s)=>{saved=structuredClone(s);}};

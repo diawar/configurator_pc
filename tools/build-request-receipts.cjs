@@ -44,7 +44,7 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
       r.repairStart&&!r.parts&&r.fingerprint===createHash('sha256').update(JSON.stringify({...body,requestId:id})).digest('hex'));
     const receipt=previous||(receipts[body.requestId]={fingerprint,canResume:true,...(predecessor?{repairStart:predecessor[1].repairStart}:{})});
     const persist=()=>{session.touched=now();sessionStore?.save(body.sessionId,session);};
-    const temporary=new Set(['build_temporarily_unavailable','ai_response_lost','corelab_catalog_unavailable','build_timeout','build_failed','build_queue_full']);
+    const temporary=new Set(['build_temporarily_unavailable','ai_response_lost','corelab_catalog_unavailable','build_timeout','build_failed','build_queue_full','build_worker_failed']);
     const recovery=()=>({callsUsed:receipt.callsUsed||0,onCall:()=>{receipt.callsUsed=(receipt.callsUsed||0)+1;persist();},checkpoint:receipt.steps||[],initialRepair:receipt.repairStart,onRepair:start=>{receipt.repairStart=start;delete receipt.steps;persist();},onCheckpoint:steps=>{
       receipt.steps=steps;persist();onSavedStep?.();
     }});
@@ -58,7 +58,31 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
           if(!temporary.has(error.code))throw error;
           output={status:503,payload:{error:error.code}};
         }
-        if(attempt||!receipt.steps?.length||!(temporary.has(output.payload?.error)||output.payload?.error==='needs_review'))break;
+        const code=output.payload?.error;
+        if(temporary.has(code)&&code!=='build_timeout'&&body.queuePolicy==='ai_required'&&
+           !body.changeRequest&&!body.proposalParts&&!body.deliveryDeadline&&!body.manualEdit){
+          receipt.failures=(receipt.failures||0)+1;
+          receipt.issue=output.payload.calculationIssue||{reason:code,phase:'retry'};
+          persist();
+          if(receipt.failures>=2){
+            // Never replay a failed checkpoint or call the model on the last attempt.
+            try{output=await execute(body,{catalogRecoveryIssue:receipt.issue});}
+            catch(error){
+              if(!temporary.has(error.code))throw error;
+              output={status:503,payload:{error:error.code}};
+            }
+            output.payload.calculationIssue??=receipt.issue;
+            if(output.status!==200&&temporary.has(output.payload.error))
+              output.payload.error='catalog_recovery_failed';
+            if(output.status!==200){
+              receipts[body.requestId]={fingerprint,result:output};
+              persist();
+              return output;
+            }
+            break;
+          }
+        }
+        if(attempt||!receipt.steps?.length||!(temporary.has(code)||code==='needs_review'))break;
         onImmediateRetry?.(output.payload.error);
       }
     }finally{running.delete(receipt);}
@@ -81,7 +105,8 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
         if(lastChoice>=0)receipt.steps=receipt.steps.slice(0,lastChoice);
       }
       receipt.canResume=true;persist();onPending?.(output.payload.error);
-      return {status:202,payload:{status:'build_pending',phase:awaitingReview?'review_recovery':serviceUnavailable?'service_pending':'build_pending',...(serviceUnavailable?{retryAfterMs:300000}:{})}};
+      return {status:202,payload:{status:'build_pending',phase:awaitingReview?'review_recovery':serviceUnavailable?'service_pending':'build_pending',...(serviceUnavailable?{retryAfterMs:300000}:{}),
+        ...(output.payload.calculationIssue?{calculationIssue:output.payload.calculationIssue}:{})}};
     }
     if(reviewExhausted||['build_call_limit','budget_too_low','ai_review_request_failed'].includes(output.payload?.error)){
       receipts[body.requestId]={fingerprint,result:output};

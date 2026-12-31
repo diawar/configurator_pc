@@ -17,6 +17,13 @@ const {isIntercityDelivery}=require('./organization-logistics.cjs');
 const wishReview=require('./customer-wishes.cjs');
 const {isStandardGamingRequest,requiresFrameRate}=require('./game-context.cjs');
 
+function lateIssue(error,phase,onDiagnostic){
+  const reason=error?.message==='corelab_catalog_unavailable'?'corelab_catalog_unavailable':
+    error instanceof TypeError?'build_type_error':error instanceof ReferenceError?'build_reference_error':'build_worker_failed';
+  onDiagnostic?.({code:reason,phase,type:error?.name,frames:String(error?.stack||'').match(/[A-Za-z0-9_-]+\.cjs:\d+:\d+/g)?.slice(0,4)});
+  return {reason,phase};
+}
+
 function providerIssue(code,fallback){
   if(code==='build_call_limit')return code;
   if(['ai_http_502','ai_http_503','ai_http_504','ai_transport_interrupted','ai_response_lost',
@@ -952,7 +959,14 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
     }finally{stages.wishAuditMs=performance.now()-started;}
   }
   const [main,...alternatives]=offers;
-  if(!body.proposalParts&&!manualEdit)require('./graphics-workload.cjs').annotate(offers,rows,request);
+  onSearchStage('finalization');
+  if(!body.proposalParts&&!manualEdit){
+    try{require('./graphics-workload.cjs').annotate(offers,rows,request);}
+    catch(error){
+      signal?.throwIfAborted();
+      calculationIssue=lateIssue(error,'finalization',onDiagnostic);
+    }
+  }
   return {status:200,payload:{...(wishAudit?{wishAudit}:{}),...(calculationIssue?{calculationIssue}:{}),partPreferences:request.partPreferences,
     build:{...main,...(alternatives.length?{variants:alternatives}:{})}}};
 }
@@ -1085,7 +1099,11 @@ async function calculateWithCatalog(body,options){
   const profileMinimum=(workload.hasEstimates||workload.mixed&&workload.sized)&&body.queuePolicy==='ai_required'&&
     !fps&&resolutions.size<=1&&resolution!=='unknown'&&!body.partPreferences?.minimumCost;
   let result;
-  if(args.allowCatalogMinimum&&!workload.mixed||profileMinimum){
+  // Server-only recovery, after a fresh catalogue load. Do not reuse an
+  // unsuccessful AI journal or weaken restrictions on unverified FPS.
+  if(options.catalogRecoveryIssue){
+    result={status:503,payload:{error:'build_temporarily_unavailable',calculationIssue:options.catalogRecoveryIssue}};
+  }else if(args.allowCatalogMinimum&&!workload.mixed||profileMinimum){
     // For a known shortfall, verify the least expensive composition and send
     // only that offer to the wish audit, without iterative AI selection.
     const minimum=await calculateAttempt(minimumRequest,{...args,catalogMinimum:'shortfall',auditCatalog:profileMinimum});
@@ -1110,7 +1128,7 @@ async function calculateWithCatalog(body,options){
     if(body.queuePolicy!=='ai_required'||resolutions.size>1||resolution==='unknown'||
       body.purpose==='Для игр'&&!args.allowCatalogMinimum&&!mixedWorkload&&!workload.hasEstimates&&!rules.length||
       fps)return reject(fps?'fps_evidence_required':resolutions.size>1||resolution==='unknown'?'resolution_unclear':'unsupported_request');
-    const current=options.loadData?await args.loadData():initialData;
+    const current=options.catalogRecoveryIssue?initialData:options.loadData?await args.loadData():initialData;
     options.signal?.throwIfAborted();
     const estimate=await calculateAttempt(minimumRequest,{...args,initialData:current,catalogMinimum:'recovery',auditCatalog:(workload.mixed||workload.hasEstimates)&&exhausted&&!result.payload.calculationIssue});
     if(estimate.status!==200)return reject(estimate.payload.error);
@@ -1150,9 +1168,18 @@ async function calculateWithCatalog(body,options){
       (!args.callBudget||args.callBudget.remaining()>0)){
     options.signal?.throwIfAborted();
     const sized={...request,partPreferences:{...preferences,workloadProfile:{...workload.workload,resources:{...targets}}}};
+    options.onSearchStage?.('resource_review');
     const retry=await calculateAttempt({...sized,repairWishes:result.payload.wishAudit.findings},
       {...args,resourceRetry:true,onSizing:null,preparedStart:null,initialRepair:null,checkpoint:[],
-        onPreparedStart:null,onRepair:null,onCheckpoint:null});
+        onPreparedStart:null,onRepair:null,onCheckpoint:null}).catch(error=>{
+          options.signal?.throwIfAborted();
+          // The optional second search cannot invalidate a verified, reviewed PC.
+          if(result.payload.wishAudit.state!=='reviewed')throw error;
+          issue=lateIssue(error,'resource_review',options.onDiagnostic);
+          return {status:503,payload:{}};
+        });
+    if(retry.status>=500&&result.payload.wishAudit.state==='reviewed')
+      issue??=retry.payload.calculationIssue||{reason:retry.payload.error||'build_worker_failed',phase:'resource_review'};
     sizedRetry=true;
     if(retry.status===200&&retry.payload.wishAudit?.state==='reviewed'&&!gaps(retry.payload.build).length&&
       (body.budget===null||!retry.payload.build.overBudget&&retry.payload.build.total<=body.budget))
@@ -1186,7 +1213,7 @@ async function calculateWithCatalog(body,options){
   }else if(!result.payload.build&&body.queuePolicy==='ai_required'&&
     (exhausted||recoverableErrors.has(result.payload.error))){
     const reason=result.payload.calculationIssue?.reason||(exhausted?'build_call_limit':result.payload.error);
-    rememberIssue(reason,result.payload.calculationIssue?.phase||(reason.startsWith('ai_audit')?'audit':'selection'));
+    rememberIssue(options.catalogRecoveryIssue?.reason||reason,result.payload.calculationIssue?.phase||(reason.startsWith('ai_audit')?'audit':'selection'));
     const recovered=await catalogRecovery();
     if(recovered)return recovered;
     if(exhausted)result={status:422,payload:{error:reason,reasons:['Не удалось подтвердить все условия подбора. Уточните пожелания.']}};

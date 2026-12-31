@@ -64,9 +64,13 @@ function createCustomerBuildQueue({execute,notify,request=post,interval=3000}){
         if(job.attempts>=3&&['ai_provider_retry','ai_temporarily_limited'].includes(payload.error))
           payload={error:'ai_provider_unavailable',calculationIssue:payload.calculationIssue||{reason:payload.error,phase:'retry'}};
         const temporary=['build_queue_full','corelab_catalog_unavailable','build_temporarily_unavailable','ai_temporarily_limited','ai_provider_retry'];
-        const retry=output.status===202||temporary.includes(payload.error);
-        const delay=Math.min(300000,Math.max(5000,payload.retryAfterMs||5000*2**Math.min(job.attempts,5)));
-        const finished=await request('finish',job.organizationId,{...ref,status:output.status,payload,
+        const pending=output.status===202||temporary.includes(payload.error);
+        // Bound retries even after a session restart or loss of a worker receipt.
+        const retry=pending&&job.attempts<3;
+        if(pending&&!retry)payload={error:payload.error||payload.calculationIssue?.reason||'build_failed',
+          calculationIssue:payload.calculationIssue||{reason:'build_failed',phase:'retry'}};
+        const delay=Math.min(30000,Math.max(5000,payload.retryAfterMs||5000*2**Math.min(job.attempts,5)));
+        const finished=await request('finish',job.organizationId,{...ref,status:pending&&!retry?503:output.status,payload,
           elapsedMs:Math.min(3600000,Date.now()-now),...(retry?{retryAfterMs:delay,
             retryPhase:payload.error==='ai_temporarily_limited'?'provider_wait':'retry_wait'}:{})});
         drain=finished.status===200;

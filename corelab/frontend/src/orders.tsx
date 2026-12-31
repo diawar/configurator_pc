@@ -69,8 +69,12 @@ const stepLabels:Record<string,string>={
  calculating:'Подбор комплектующих',ready:'Сборка сформирована',proposal:'Предложение показано',editing:'Редактор сборки',pickup:'Выбор филиала',
  payment:'Выбор оплаты',review:'Проверка условий',contact:'Форма контактов',saved:'Сохранение расчёта',submitted:'Отправка заявки',
 }
-const failurePhaseLabels:Record<string,string>={selection:'Подбор комплектующих',audit:'Аудит сборки',wish_audit:'Аудит пожеланий',retry:'Повтор расчёта'}
+const failurePhaseLabels:Record<string,string>={selection:'Подбор комплектующих',audit:'Аудит сборки',wish_audit:'Аудит пожеланий',retry:'Повтор расчёта',
+ catalog:'Загрузка каталога',accounting:'Регистрация расчёта',finalization:'Подготовка предложения',resource_review:'Проверка запаса ресурсов',recovery:'Резервный подбор по каталогу'}
 const failureLabels:Record<string,string>={
+ catalog_recovery_failed:'Не удалось завершить резервный подбор',
+ build_type_error:'Ошибка обработки данных сборки',build_reference_error:'Ошибка обращения к данным сборки',
+ build_accounting_unavailable:'Не удалось зарегистрировать расчёт',build_worker_failed:'Внутренняя ошибка подбора',
  budget_too_low:'Бюджета не хватило',no_verified_build:'Подходящей сборки не найдено',
  requirements_unmet:'Не удалось подтвердить все обязательные параметры сборки',
  catalog_fallback_no_build:'В каталоге нет подходящих деталей',delivery_deadline_no_build:'Нет сборки с нужным сроком готовности',

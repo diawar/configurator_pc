@@ -77,7 +77,9 @@ def calculation_issue(payload, now):
     if not isinstance(issue, dict):
         return None
     reason, phase = issue.get('reason'), issue.get('phase')
-    if isinstance(reason, str) and re.fullmatch(r'[a-z_]{1,64}', reason) and phase in ('selection', 'audit', 'wish_audit', 'retry'):
+    if isinstance(reason, str) and re.fullmatch(r'[a-z_]{1,64}', reason) and phase in (
+        'selection', 'audit', 'wish_audit', 'retry', 'catalog', 'accounting', 'finalization', 'resource_review', 'recovery'
+    ):
         return {'reason': reason, 'phase': phase, 'at': now}
     return None
 

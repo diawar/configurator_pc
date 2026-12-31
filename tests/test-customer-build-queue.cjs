@@ -4,6 +4,30 @@ const assert=require('node:assert/strict');
 const {once,EventEmitter}=require('node:events');
 const {createCustomerBuildQueue,issueCatalogFallback,allowsCatalogFallback}=require('../tools/customer-build-queue.cjs');
 
+test('a third pending response cannot schedule another cycle',async t=>{
+ const bus=new EventEmitter();
+ let claimed=false;
+ const queue=createCustomerBuildQueue({
+   async request(action,org,data){
+     if(action==='claim'){
+       if(claimed)return {status:204};
+       claimed=true;
+       return {status:200,payload:{job:{id:1,organizationId:1,attempts:3,request:{wire:'{}'}}}};
+     }
+     if(action==='finish')bus.emit('finish',data);
+     return {status:200,payload:{}};
+   },
+   async execute(){return {status:202,payload:{calculationIssue:{reason:'build_type_error',phase:'finalization'}}};}
+ });
+ t.after(()=>queue.close());
+ const done=once(bus,'finish',{signal:AbortSignal.timeout(3000)});
+ queue.kick();
+ const [result]=await done;
+ assert.equal(result.retryAfterMs,undefined);
+ assert.equal(result.status,503);
+ assert.equal(result.payload.calculationIssue.phase,'finalization');
+});
+
 test('a temporary provider limit returns the same calculation to the queue',async t=>{
   const bus=new EventEmitter();
   const job={id:1,organizationId:1,lease:'a'.repeat(48),attempts:1,
