@@ -87,12 +87,17 @@ function resolveRequirements(request){
   const render=tasks.some(t=>t.operation==='cpu_render'||t.operation==='gpu_render');
   const simultaneous=broadcast&&(gaming||render)||concurrent&&(gaming||render||cpuHeavy);
   const sustained=simultaneous||render&&heavy&&cpuHeavy;
+  // High-resolution editing needs space for source media, proxies and cache.
+  // A soft target, never a reason to reject an affordable build.
+  const mediaText=[text,...estimates.map(n=>n.name),...(request.conversation||[]).filter(t=>t.role==='user').map(t=>t.text)].join(' ');
+  const editingVideo=roles.has('premiere')||/давинчи|da\s*vinci|монтаж.{0,15}видео|монтирую|видеомонтаж/iu.test(mediaText);
+  const largeMedia=editingVideo&&/(?:[48]\s*[кk]|uhd|мультикам|нескольк\p{L}* камер)/iu.test(mediaText)&&!prefs.ssdCapacityGB&&!prefs.skus?.['Твердотельные диски (SSD)'];
   const resourceTargets={
     memoryGB:Math.max(resources.memoryGB||0,...estimates.map(n=>n.memoryGB),
       sustained?32:concurrent||heavy||broadcast?16:0),
     cores:Math.max(resources.cores||0,cpuHeavy||sustained?6:0),
     vramGB:required?Math.max(resources.vramGB||0,broadcast&&gaming?8:0):0,
-    ssdGB:Math.max(resources.ssdGB||0,sustained?1000:0)
+    ssdGB:Math.max(resources.ssdGB||0,sustained?1000:0,largeMedia?2000:0)
   };
   const targetMemoryGB=Math.max(minMemoryGB,16,resourceTargets.memoryGB);
   const explicitDisk=minimum('ssd');

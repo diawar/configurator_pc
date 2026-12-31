@@ -925,7 +925,33 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
     calculationIssue={reason:'build_call_limit',phase:'selection'};
     offers=offers.slice(0,2);
   }
+  async function fitOffer(offer,targets){
+    const code=offer.pickupBranch?.code||offer.caseAppearance?.branchCode||branch.code;
+    try{
+      return await require('./resource-fit.cjs').fitResources(offer,{
+        rows:data.getBuildCandidates(body.city,code),targets,request:openPrice?{...body,budget:null}:body,signal,
+        quote:async proposalParts=>{
+          const result=await calculateAttempt({...body,...(openPrice?{budget:null}:{}),proposalParts,pickupBranch:code},{
+            organizationId,initialData:data,loadData:async()=>data,signal,includeCaseOptions:false});
+          return result.payload.build;
+        }
+      });
+    }catch(error){
+      signal?.throwIfAborted();
+      calculationIssue=lateIssue(error,'resource_review',onDiagnostic);
+      return offer;
+    }
+  }
+  // Known sizing requirements belong in the actual cards sent to the auditor.
   if(auditWishes){
+    const goals=resolveRequirements(body).resourceTargets;
+    for(const [i,offer] of offers.entries()){
+      const next=await fitOffer(offer,goals);
+      if(next!==offer){
+        if(openPrice)next.budget=next.effectiveBudget=next.total;
+        offers[i]=next;proposed?.delete(offer);
+      }
+    }
     if(callBudget){
       // Spend the repair call on different compositions when available.
       if(body.repairWishes){
@@ -960,6 +986,19 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
         reasons:['Не удалось проверить пожелания для предложенных сборок. Повторите расчёт.'],
         wishAudit:{state:'unavailable',reason:'Проверка пожеланий не завершена. Предложения не показаны.'}}};
     }finally{stages.wishAuditMs=performance.now()-started;}
+  }
+  // A final audit may itself supply new targets. No more model calls are
+  // needed to check an exact substitution against the current snapshot.
+  if(wishAudit?.state==='reviewed'&&onSizing&&(callBudget?.remaining()===0||offers.length>1)){
+    for(const [i,offer] of offers.entries()){
+      const next=await fitOffer(offer,onSizing());
+      if(next===offer)continue;
+      if(openPrice)next.budget=next.effectiveBudget=next.total;
+      const group=wishAudit.groups[i];
+      group.catalogAdjustment={composition:next.parts.map(p=>[p.skuOver,p.quantity]),total:next.total};
+      offers[i]={...next,preferenceNotes:[...(offer.preferenceNotes||[]),
+        'После проверки ИИ конфигуратор увеличил ресурсы по рекомендации и проверил совместимость и стоимость по каталогу.']};
+    }
   }
   const [main,...alternatives]=offers;
   onSearchStage('finalization');
@@ -1040,7 +1079,8 @@ async function calculateWithCatalog(body,options){
   const args={...options,initialData,loadData:async()=>sizedData(await options.loadData())};
   const targets={...workload.resourceTargets};
   args.onSizing=advice=>{
-    for(const key of Object.keys(targets))targets[key]=Math.max(targets[key],advice[key]);
+    if(advice)for(const key of Object.keys(targets))targets[key]=Math.max(targets[key],advice[key]);
+    return targets;
   };
   if(body.queuePolicy==='ai_required'||options.hybrid&&body.conversation?.length){
     // One choice with substitutions, one separate audit, at most one repair.
@@ -1168,6 +1208,7 @@ async function calculateWithCatalog(body,options){
   const gaps=offer=>require('./requirement-profile.cjs').resourceGaps(offer,resourceIndex,targets);
   let sizedRetry=false;
   if(resourceIndex&&result.payload.wishAudit?.findings&&gaps(original).length&&
+      (!original.variants?.length||result.payload.wishAudit.state!=='reviewed')&&
       (!args.callBudget||args.callBudget.remaining()>0)){
     options.signal?.throwIfAborted();
     const sized={...request,partPreferences:{...preferences,workloadProfile:{...workload.workload,resources:{...targets}}}};

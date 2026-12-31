@@ -1685,3 +1685,63 @@ test('mixed workload conserves named GPU requirements and unknown game storage',
  assert.equal(policy('1С и CS2').integrated,false);
  assert.equal(policy('1С без игр').gaming,false);
 });
+
+test('last model call can still size both platforms without another audit',async()=>{
+ const {data,body}=fixture();
+ const rows=createBuildFixture().getBuildCandidates();
+ const disk=structuredClone(rows.find(r=>r.category.includes('SSD')));
+ disk.skuOver=disk.product.skuOver='997';
+ disk.component.facts.solidStateDriveSpecifications.value.capacityGB=2000;
+ disk.offer.price+=35000;
+ disk.product.name='NVMe 2 TB';
+ rows.push(disk);
+ data.getBuildCandidates=()=>rows;
+ const tasks='Хочу играть и стримить игровой процесс на YouTube';
+ const request={...body,tasks,purpose:'Для игр',budget:null,partPreferences:{skus:{},minimumCost:true,
+   gamingResolution:'1080p'},queuePolicy:'ai_required',conversation:[{role:'user',text:tasks}]};
+ let calls=0;
+ const out=await productionCalculate(request,{organizationId:1,callsUsed:2,loadData:async()=>data,
+   providerFactory:()=>async input=>{
+     calls++;
+     const {options}=JSON.parse(input.input[0].content);
+     return {choice:0,reason:'ok',resourceUpgrade:{memoryGB:32,ssdGB:2000,vramGB:0,cores:0},
+       findings:[{wish:tasks,priority:'required',interpretation:tasks,
+         checks:Object.fromEntries(options.map((_,i)=>['v'+i,{status:'met',evidence:'ok'}]))}]};
+   }});
+ assert.equal(calls,1);
+ assert.equal(out.status,200);
+ const offers=[out.payload.build,...(out.payload.build.variants||[])];
+ assert.equal(offers.length,2);
+ for(const offer of offers){
+   assert.ok(offer.parts.some(p=>p.skuOver==='997'),JSON.stringify(offer.parts.map(p=>p.name)));
+   assert.equal(offer.total,offer.parts.reduce((s,p)=>s+p.price,0));
+   assert.equal(offer.pickupOptions[0].total,offer.total);
+ }
+});
+test('4K editing has a soft 2 TB goal unless customer selected storage',()=>{
+ const {resolveRequirements}=require('../tools/requirement-profile.cjs');
+ const req={purpose:'Для работы и творчества',tasks:'монтирую в да винчи с трех камер в 4к'};
+ assert.equal(resolveRequirements(req).resourceTargets.ssdGB,2000);
+ assert.ok(resolveRequirements(req).minSsdGB<2000);
+ assert.equal(resolveRequirements({...req,partPreferences:{ssdCapacityGB:1000}}).resourceTargets.ssdGB,0);
+});
+test('resource advice never overrides price, stock or an explicit part selection',async()=>{
+ const {fitResources}=require('../tools/resource-fit.cjs');
+ const {rows,body}=fixture();
+ const disk=rows.find(r=>r.category.includes('SSD'));
+ const bigger=structuredClone(disk);
+ bigger.skuOver='998';
+ bigger.component.facts.solidStateDriveSpecifications.value.capacityGB=2000;
+ rows.push(bigger);
+ const base={total:490000,warnings:[],parts:[{category:disk.category,quantity:1,skuOver:disk.skuOver}]};
+ let calls=0;
+ const fit=request=>fitResources(base,{rows,targets:{ssdGB:2000},request,quote:async parts=>{
+   calls++;return {...base,parts,total:500001};
+ }});
+ assert.equal(await fit(body),base);
+ assert.equal(calls,1);
+ assert.equal(await fit({...body,partPreferences:{skus:{[disk.category]:disk.skuOver}}}),base);
+ bigger.offer.quantity=0;
+ assert.equal(await fit(body),base);
+ assert.equal(calls,1);
+});
