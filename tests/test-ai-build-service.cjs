@@ -1797,3 +1797,19 @@ for(const purpose of ['Для работы и творчества','Для иг
  assert.ok(out.payload.build.catalogFallback);
  assert.equal(out.payload.calculationIssue.reason,'ai_provider_unavailable');
 });
+
+test('a recommended SSD does not create a false shortfall during catalog recovery',async()=>{
+ const {body,data,rows}=fixture();
+ const disk=structuredClone(rows.find(r=>r.category.includes('SSD')));
+ disk.product.skuOver=disk.skuOver='850';
+ disk.component.facts.solidStateDriveSpecifications.value.capacityGB=2000;
+ disk.offer.price=350000;
+ rows.push(disk);
+ const req={...body,budget:300000,queuePolicy:'ai_required',buildEngine:'ai',tasks:'Монтаж видео в 4К',partPreferences:{skus:{}}};
+ const run=budget=>productionCalculate({...req,budget},{organizationId:1,initialData:data,
+   catalogRecoveryIssue:{reason:'ai_provider_unavailable',phase:'selection'}});
+ const first=(await run(300000)).payload.build;
+ assert.ok(first?.total<=300000);
+ const low=(await run(100000)).payload.build;
+ assert.equal(low.budgetDeficit,first.total-100000);
+});

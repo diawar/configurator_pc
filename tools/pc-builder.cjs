@@ -437,21 +437,32 @@ function buildPc(options) {
   // Price minimisation happens inside the workload tier. A missing tier
   // must not erase a compatible quote or weaken an explicit customer rule.
   const goal=policy.resourceTargets;
+  // A minimum search lifts the validation ceiling to compute a shortfall.
+  // Retain the customer's real limit when testing soft recommendations.
+  const ceiling=options.recommendationLimit??Math.min(options.budget,preferences.maxTotal??Infinity);
+  let cheapest;
+  function accept(result){
+    if(result.code==='catalog_probe_limit')return true;
+    if(!result.ok)return false;
+    if(!cheapest||result.build.total<cheapest.build.total)cheapest=result;
+    return result.build.total<=ceiling;
+  }
   if(goal.memoryGB>policy.minMemoryGB||goal.ssdGB>policy.minSsdGB||
      goal.cores>0||goal.vramGB>policy.minVramGB){
     const sized={...policy,minMemoryGB:Math.max(policy.minMemoryGB,goal.memoryGB),
       minSsdGB:Math.max(policy.minSsdGB,goal.ssdGB),recommendedCores:goal.cores,
       hw:{...policy.hw,minVramGB:Math.max(policy.hw.minVramGB,goal.vramGB)}};
     const fit=searchCapacity({...options,policy:sized},preferences,sized);
-    if(fit.ok||fit.code==='catalog_probe_limit')return fit;
+    if(accept(fit))return fit;
     // An unavailable CPU, GPU or drive tier should not also halve the RAM.
     if(sized.minMemoryGB>policy.minMemoryGB&&(goal.cores||goal.vramGB||goal.ssdGB)){
       const memory={...policy,minMemoryGB:sized.minMemoryGB};
       const partial=searchCapacity({...options,policy:memory},preferences,memory);
-      if(partial.ok||partial.code==='catalog_probe_limit')return partial;
+      if(accept(partial))return partial;
     }
   }
-  return searchCapacity(options,preferences,policy);
+  const basic=searchCapacity(options,preferences,policy);
+  return accept(basic)?basic:cheapest||basic;
 }
 function searchCapacity(options,preferences,policy){
   // Search the recommended capacity first. Economical estimates use the
@@ -464,7 +475,7 @@ function searchCapacity(options,preferences,policy){
     const smaller=buildPcWithStorage(options,480);
     if(smaller.ok && smaller.build.total<=options.budget)return smaller;
   }
-  if(target===floor||recommended.ok&&!recommended.build.overBudget)return recommended;
+  if(target===floor||recommended.ok&&!recommended.build.overBudget&&recommended.build.total<=(options.recommendationLimit??Infinity))return recommended;
   const smaller=buildPcWithStorage(options,floor);
   return smaller.ok?smaller:recommended;
 }

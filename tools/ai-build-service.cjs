@@ -302,7 +302,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
       // same price-only preference into exact validation and quote rechecks.
       request.partPreferences={...request.partPreferences,minimumCost:true};
       const {maxTotal,...preferences}=request.partPreferences;
-      searchRequest={...request,budget:Number.MAX_SAFE_INTEGER,partPreferences:preferences};
+      searchRequest={...request,budget:Number.MAX_SAFE_INTEGER,recommendationLimit:budgetLimit,partPreferences:preferences};
     }
     onSearchStage(catalogMinimum||'minimum');
     const preferred=require('./pc-builder.cjs').buildPc({...searchRequest,localData:searchData,requestedModels,
@@ -1123,7 +1123,7 @@ async function calculateWithCatalog(body,options){
     };
   }
   const request={...body,constraints:rules};
-  const recoverableErrors=new Set(['budget_too_low','office_budget_example','no_verified_build','ai_quality_unresolved',
+  const recoverableErrors=new Set(['budget_too_low','office_budget_example','no_verified_build','resolution_budget_unmet','catalog_fallback_no_build','ai_quality_unresolved',
     'ai_build_unavailable','ai_audit_incomplete','ai_audit_context_unavailable','ai_catalog_context_unavailable',
     'ai_review_request_failed','ai_provider_retry','ai_provider_unavailable','ai_response_lost','build_waiting_for_service',
     'build_temporarily_unavailable','ai_temporarily_limited','ai_funds_exhausted','build_call_limit','needs_review']);
