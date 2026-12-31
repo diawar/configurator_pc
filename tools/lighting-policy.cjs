@@ -35,7 +35,7 @@ function lighting(row){
   const label=[row.product?.manufacturer,row.product?.name,row.product?.article,row.name].join(' ');
   if(row.category==='Корпуса'&&/1st\s*player/iu.test(label)&&
     /(?:^|[-\s])[1-9]FA?[17]R?(?:[-\s]|$)/iu.test(label))return 'on';
-  const names=[row.product?.name,row.product?.article,row.name,...specs.flatMap(s=>[s.preinstalledFans,s.lighting,s.backlight])];
+  const names=[row.product?.name,row.product?.article,row.name,row.installedFans,...specs.flatMap(s=>[s.preinstalledFans,s.lighting,s.backlight])];
   let off=false;
   for(const value of names){
     if(typeof value!=='string')continue;
@@ -73,7 +73,8 @@ function annotate(build,rules){
   for(const quote of [build,...(build.variants||[])]){
     const notes=new Set(quote.preferenceNotes||[]);
     for(const [scope,mode] of rules){
-      const parts=(quote.parts||[]).filter(p=>!scope||scope.test(p.category));
+      const parts=(quote.parts||[]).filter(p=>!scope||scope.test(p.category))
+        .map(p=>p.category==='Корпуса'&&quote.caseAppearance?.installedFans?{...p,installedFans:quote.caseAppearance.installedFans}:p);
       if(mode==='off'&&parts.some(p=>lighting(p)==='unknown'))
         notes.add('Для части комплектующих в каталоге нет точных данных о подсветке. Перед заказом уточните её отсутствие у менеджера.');
       if(mode==='on'&&!parts.some(p=>lighting(p)==='on'))

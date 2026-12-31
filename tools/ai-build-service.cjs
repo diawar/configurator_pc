@@ -942,6 +942,17 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
       return offer;
     }
   }
+  function addUpgrade(){
+    if(manualEdit||preview||checkoutOnly||fixedComposition||openPrice||restoreOffers?.length)return;
+    try{
+      const next=require('./optional-budget.cjs').upgrade(offers[0],body,{data,branch,organizationId,request,signal});
+      if(next)offers=[offers[0],next];
+    }catch(error){
+      signal?.throwIfAborted();
+      onDiagnostic({code:'optional_upgrade_unavailable',phase:'performance_alternative'});
+    }
+  }
+  if(!auditWishes)addUpgrade();
   // Known sizing requirements belong in the actual cards sent to the auditor.
   if(auditWishes){
     const goals=resolveRequirements(body).resourceTargets;
@@ -952,6 +963,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
         offers[i]=next;proposed?.delete(offer);
       }
     }
+    addUpgrade();
     if(callBudget){
       // Spend the repair call on different compositions when available.
       if(body.repairWishes){
@@ -991,6 +1003,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
   // needed to check an exact substitution against the current snapshot.
   if(wishAudit?.state==='reviewed'&&onSizing&&(callBudget?.remaining()===0||offers.length>1)){
     for(const [i,offer] of offers.entries()){
+      if(offer.optionalBudget)continue;
       const next=await fitOffer(offer,onSizing());
       if(next===offer)continue;
       if(openPrice)next.budget=next.effectiveBudget=next.total;

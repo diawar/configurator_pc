@@ -119,7 +119,7 @@ function reviewCard(build,findings){
 }
 function prepareGroup({offer,request,conversation,index,wishes,includeCases=true}){
   const openMinimum=request.partPreferences?.minimumCost&&request.priceSearch?.customerLimit===null;
-  const ceiling=Math.min(openMinimum?Infinity:request.budget,request.partPreferences?.maxTotal||Infinity);
+  const ceiling=Math.min(openMinimum?Infinity:offer.optionalBudget||request.budget,request.partPreferences?.maxTotal||Infinity);
   // Each hardware configuration has its own release date, including the performance offer.
   const options=[offer,...(includeCases&&offer.caseOptions||[])].filter(build=>
     (build===offer&&build.minimumEstimate||build.total<=ceiling&&!build.overBudget)&&caseWithinSchedule(offer,build)&&
@@ -222,7 +222,7 @@ async function reviewTogether(groups,provider,signal,wishes,proposed,index){
     const card=g.cards[j],url=g.photos[card.photo-1];
     if(url&&!photos.includes(url)&&photos.length>=4)return false;
     const parts=card.parts.map(p=>known.has(p.sku)?{sku:p.sku,qty:p.qty,price:p.price}:p);
-    const packed={...card,group:i,parts,photo:url?(photos.includes(url)?photos.indexOf(url)+1:photos.length+1):undefined};
+    const packed={...card,group:i,...(g.offer.optionalBudget?{allowedBudget:g.offer.optionalBudget}:{}),parts,photo:url?(photos.includes(url)?photos.indexOf(url)+1:photos.length+1):undefined};
     if(Buffer.byteLength(JSON.stringify({...data,options:[...options,packed]}))>26000)return false;
     if(url&&!photos.includes(url))photos.push(url);
     for(const p of parts)known.add(p.sku);
@@ -254,7 +254,7 @@ async function reviewTogether(groups,provider,signal,wishes,proposed,index){
     if(!Number.isInteger(result?.choice)||!options[result.choice])throw Error('invalid_wish_choice');
     options.forEach((_,i)=>assess(result.findings,i,wishes));
   };
-  const answer=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+conflictPolicy+externalPolicy+' Поле group связывает сборку и варианты корпуса. replacementFor — отдельная проверка предложенной замены, её нельзя выбирать основной. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
+  const answer=await provider({instructions:instructions+assessmentPolicy+resourcePolicy+conflictPolicy+externalPolicy+' Для белого ПК достаточно белого корпуса, если цвет других деталей явно не оговорён. allowedBudget разрешает доплату только для данного варианта. Поле group связывает сборку и варианты корпуса. replacementFor — отдельная проверка предложенной замены, её нельзя выбирать основной. Оцени все индексы v0…vN независимо по всем требованиям. В доказательстве пиши один короткий факт.',
     input:[{role:'user',content:JSON.stringify(data)}],schema:auditSchema(options.length,wishes),photos,signal,wishAudit:true,validateAnswer});
   validateAnswer(answer);
   const reviewed=await Promise.all(groups.map((g,i)=>{
@@ -338,7 +338,7 @@ async function review({offers,request,conversation,rows,provider,signal,previous
     const {usefulAlternative}=require('./assembly-balance.cjs');
     const met=group=>new Set(group.report.findings.filter(f=>f.status==='met').map(f=>f.wish));
     const alreadyMet=met(first);
-    shown=shown.filter(group=>group===first||group.selected.offerRole==='performance'||
+    shown=shown.filter(group=>group===first||group.selected.optionalBudget||group.selected.offerRole==='performance'||
       usefulAlternative(first.selected,group.selected,index,request,profile)||
       [...met(group)].some(wish=>!alreadyMet.has(wish)));
   }

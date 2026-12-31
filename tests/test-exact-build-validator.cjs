@@ -371,7 +371,7 @@ test('a refreshed benchmark dataset invalidates a cached missing GPU observation
   assert.equal(missing(),true);
 });
 
-test('white parts require a customer request for their own category',()=>{
+test('white PC permits optional white components alongside a white case',()=>{
  const paint=rows=>{
   rows.find(row=>row.category==='Корпуса').component.facts.caseSpecifications.value.color='Белый';
   rows.find(row=>row.category==='Кулеры для процессоров').product.name+=' White';
@@ -379,7 +379,7 @@ test('white parts require a customer request for their own category',()=>{
  for(const request of [defaultRequest,{...defaultRequest,tasks:'Нужен белый корпус'}]){
   const {validator,proposal}=setup(paint,1,request);
   const blocked=validator.validate(proposal).violations.filter(x=>x.code==='white_not_requested').map(x=>x.detail);
-  assert.ok(blocked.includes('Кулеры для процессоров'));
+  assert.equal(blocked.includes('Кулеры для процессоров'),request===defaultRequest);
   assert.equal(blocked.includes('Корпуса'),request===defaultRequest);
  }
 });

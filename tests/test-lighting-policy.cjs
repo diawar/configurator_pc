@@ -31,3 +31,23 @@ test('neutral and component specific requirements stay scoped',()=>{
   assert.ok(select({tasks:'корпус без подсветки'}).includes(rows[3]));
   assert.ok(!select({tasks:'корпус с ARGB'}).includes(rows.at(-1)));
 });
+
+test('factory ARGB survives public quote serialization',()=>{
+ const build={parts:[{category:'Корпуса'}],caseAppearance:{installedFans:'3 х 120 мм ARGB на передней панели'}};
+ annotate(build,policy({tasks:'корпус с подсветкой'}));
+ assert.equal(build.preferenceNotes,undefined);
+});
+test('a white PC allows mixed internals unless explicitly restricted',()=>{
+ const {requestedColorScope,colorIssue}=require('../tools/build-color.cjs');
+ assert.equal(requestedColorScope('белый компьютер','visible'),'case');
+ assert.equal(requestedColorScope('полностью белый компьютер'),'strict');
+ assert.equal(requestedColorScope('белые видимые детали'),'visible');
+ for(const color of ['white','black'])assert.equal(colorIssue(row('Видеокарты','GPU'),{color},['Корпуса']),null);
+});
+test('optional ceiling follows the latest confirmed budget only',()=>{
+ const {ceiling}=require('../tools/optional-budget.cjs');
+ const body={budget:650000,conversation:[{role:'user',text:'Бюджет 650 тысяч, если есть за что доплатить, то до 750 потяну'}]};
+ assert.equal(ceiling(body),750000);
+ body.conversation.push({role:'user',text:'без доплаты'});
+ assert.equal(ceiling(body),undefined);
+});

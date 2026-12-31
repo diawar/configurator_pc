@@ -154,6 +154,8 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
       const [main,...alternatives]=withCaseMenus(offers,contexts);
       build={...main,...(alternatives.length?{variants:alternatives}:{})};
     }else if(variants.length)build.variants=variants;
+    const upgrade=require('./optional-budget.cjs').upgrade(build,body,{data:localData,branch,organizationId,request});
+    if(upgrade)build.variants=[upgrade];
   }
   let noiseComparison;
   if(isQuietRequest(body.changeRequest)&&referenceBuild){

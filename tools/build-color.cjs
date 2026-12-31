@@ -28,6 +28,7 @@ function colorIssue(row,spec,requiredColors,preferences,tasks=''){
   const verifiedWhite=isWhite(spec?.color);
   if(requiredColors.includes(row.category))
     return !spec?.color?'color_unknown':verifiedWhite?null:'color_mismatch';
+  if(requiredColors.includes('Корпуса'))return null;
   if(verifiedWhite||namedColor(row)==='white')return 'white_not_requested';
   return null;
 }
@@ -39,7 +40,7 @@ function requestedColorScope(message,interpreted){
   if(/(?:строго|полностью|целиком|абсолютно)\s+бел\S*\s+корпус/u.test(text))return 'case';
   if(/(?:строго|полностью|целиком|абсолютно|все детали|все комплектующие|включая (?:бп|блок питания)|including the psu|all.white)/u.test(text))return 'strict';
   if(/бел\S*\s+корпус|корпус\S*\s+(?:(?:хочу|нужен|желательно|предпочитаю)\s+)?(?:в\s+)?бел|white case|case in white/u.test(text))return 'case';
-  if(['case','visible','strict'].includes(interpreted))return interpreted;
-  return /сборк|компьютер|системн|(?<![а-я])пк(?![а-я])|\bpc\b/u.test(text)?'visible':null;
+  if(/сборк|компьютер|системн|(?<![а-я])пк(?![а-я])|\bpc\b/u.test(text))return 'case';
+  return ['case','visible','strict'].includes(interpreted)?interpreted:null;
 }
 module.exports={requestedColorScope,colorCategories,colorIssue,namedColor,isWhite};
