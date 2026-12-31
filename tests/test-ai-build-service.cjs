@@ -1745,3 +1745,22 @@ test('resource advice never overrides price, stock or an explicit part selection
  assert.equal(await fit(body),base);
  assert.equal(calls,1);
 });
+test('automatic earliest slot yields to resource fit, explicit urgency does not',async()=>{
+ const {fitResources}=require('../tools/resource-fit.cjs');
+ const {rows,body}=fixture();
+ const disk=rows.find(r=>r.category.includes('SSD'));
+ const bigger=structuredClone(disk);
+ bigger.skuOver='998';
+ bigger.component.facts.solidStateDriveSpecifications.value.capacityGB=2000;
+ rows.push(bigger);
+ const base={total:400000,warnings:[],readyDate:'2027-01-01',offerRole:'earliest',
+   deliveryPriority:{readyBy:'2027-01-01',branchCode:'PAV'},
+   parts:[{category:disk.category,quantity:1,skuOver:disk.skuOver}]};
+ const fit=request=>fitResources(base,{rows,targets:{ssdGB:2000},request,
+   quote:async parts=>({...base,parts,total:450000,readyDate:'2027-01-02'})});
+ const next=await fit(body);
+ assert.equal(next.parts[0].skuOver,'998');
+ assert.equal(next.deliveryPriority.readyBy,next.readyDate);
+ assert.equal(await fit({...body,partPreferences:{urgent:true}}),base);
+ assert.equal(await fit({...body,deliveryDeadline:'2027-01-01'}),base);
+});

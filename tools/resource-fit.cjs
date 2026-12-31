@@ -19,6 +19,10 @@ async function fitResources(base,{rows,targets,request,quote,signal}){
   const prefs=request.partPreferences||{};
   const ceiling=Math.min(request.budget??Infinity,prefs.maxTotal||Infinity);
   const brand=desiredGpu(request);
+  // An automatically computed earliest slot is not a customer deadline.
+  const strict=base.urgent||base.urgency||request.deliveryDeadline||
+    require('./urgent-build.cjs').prioritizesLocalStock(request,prefs)||
+    /сегодня|завтра|не позднее|не (?:хочу|могу|готов) ждать|до \d{1,2}[./]\d{1,2}/iu.test(request.tasks||'');
   let current=base;
   for(const key of resourceGaps(base,index,targets)){
     const [field,metric]=fields[key];
@@ -43,16 +47,17 @@ async function fitResources(base,{rows,targets,request,quote,signal}){
          !(row.offer.price>0))continue;
       candidates.push({skuOver:row.skuOver,quantity,cost:quantity*row.offer.price,days:row.offer.days||0});
     }
-    candidates.sort((a,b)=>a.cost-b.cost||a.days-b.days);
+    candidates.sort((a,b)=>base.deliveryPriority&&a.days-b.days||a.cost-b.cost||a.days-b.days);
     for(const {skuOver,quantity} of candidates.slice(0,16)){
       signal?.throwIfAborted();
       const parts=current.parts.map(p=>p===part?{skuOver,quantity}:{skuOver:p.skuOver,quantity:p.quantity});
       if(!satisfies({parts},index,request.constraints||[]))continue;
       const next=await quote(parts);
       if(!next||next.overBudget||next.total>ceiling||next.warnings.some(w=>!base.warnings.includes(w))||
-         (base.urgent||base.deliveryPriority||base.offerRole==='earliest')&&next.readyDate>base.readyDate||
+         strict&&next.readyDate>base.readyDate||
          resourceGaps(next,index,targets).includes(key))continue;
-      current={...next,buildEngine:base.buildEngine,offerRole:base.offerRole,deliveryPriority:base.deliveryPriority};
+      current={...next,buildEngine:base.buildEngine,offerRole:base.offerRole,deliveryPriority:base.deliveryPriority?
+        {...base.deliveryPriority,readyBy:next.readyDate}:undefined};
       break;
     }
   }
