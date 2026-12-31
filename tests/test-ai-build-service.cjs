@@ -1852,3 +1852,39 @@ test('primary editing and secondary gaming combine CPU and storage without chang
  assert.equal(paired.total,total+70000);
  for(const sku of ['20','21','23','4'])assert.ok(paired.parts.some(p=>p.skuOver===sku));
 });
+
+test('skipping task questions is not a hardware restriction when only a minimum fits',async()=>{
+ const {data,body}=fixture();
+ const rows=createBuildFixture().getBuildCandidates();
+ const cheap=structuredClone(rows[3]);
+ cheap.skuOver=cheap.product.skuOver='222';
+ cheap.offer.price=50000;
+ cheap.component.facts.graphicsCardSpecifications.value.dimensions.lengthMm=590;
+ data.getBuildCandidates=()=>[...rows,cheap];
+ for(const text of ['Без уточнений','Сразу к расчёту','Не знаю, подберите сами','На усмотрение специалиста']){
+   const conversation=[{role:'user',text},{role:'assistant',text:'Учёл Ваши ответы.'}];
+   const out=await productionCalculate({...body,tasks:text,purpose:'Для игр',budget:300000,
+     cpu:'На усмотрение специалиста',buildEngine:'ai',queuePolicy:'ai_required',conversation},
+     {organizationId:1,loadData:async()=>data,providerFactory:()=>assert.fail('no selection for shortfall')});
+   assert.equal(out.status,200,JSON.stringify(out.payload.reasons));
+   const b=out.payload.build;
+   assert.ok(b.overBudget&&b.minimumEstimate&&b.parts.length);
+   assert.equal(b.total,390000);
+   assert.equal(b.budgetDeficit,b.total-300000);
+   assert.equal(conversation[0].text,text);
+ }
+});
+for(const purpose of ['Для игр','Для офиса','Для работы и творчества']){
+ test('skip preserves earlier constraints and mixed replies for '+purpose,async()=>{
+   const {data,body}=fixture();
+   for(const replies of [['Нужно минимум 256 ГБ оперативной памяти','Без уточнений'],
+     ['Без уточнений, нужно минимум 256 ГБ оперативной памяти']]){
+     const out=await productionCalculate({...body,purpose,tasks:'',budget:300000,
+       constraints:[{part:'ram',model:'',minimum:256}],
+       buildEngine:'ai',queuePolicy:'ai_required',conversation:replies.map(text=>({role:'user',text}))},
+       {organizationId:1,loadData:async()=>data,providerFactory:()=>assert.fail('no suitable RAM')});
+     assert.equal(out.payload.error,'requirements_unmet');
+     assert.match(out.payload.reasons.join(' '),/256/);
+   }
+ });
+}

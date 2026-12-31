@@ -1067,7 +1067,32 @@ function stripConfirmedProfileDetails(text,{city,cpu,budgetPayment}){
 }
 
 const {resolveRequirements}=require('./requirement-profile.cjs');
+// Navigation labels from the task form are not hardware constraints.
+// Match whole replies only: "без подсветки" and mixed instructions must survive.
+function requirementInput(body){
+  if(!body)return body;
+  const neutral=text=>typeof text==='string'&&/^(?:без (?:уточнений|вопросов|опроса|подробностей)|сразу к расч[её]ту|не знаю,? подберите сами|на усмотрение специалиста)[.!?]*$/iu.test(text.trim().replace(/\s+/gu,' '));
+  const tasks=neutral(body.tasks)?'':body.tasks;
+  const conversation=body.conversation;
+  if(!Array.isArray(conversation)||!conversation.some(t=>t.role==='user'&&neutral(t.text)))
+    return tasks===body.tasks?body:{...body,tasks};
+  const kept=[];
+  let skipReply=false;
+  for(const turn of conversation){
+    if(turn.role==='user'){
+      skipReply=neutral(turn.text);
+      if(skipReply)continue;
+    }else if(skipReply&&turn.role==='assistant'){
+      skipReply=false;
+      continue;
+    }
+    kept.push(turn);
+  }
+  return {...body,tasks,conversation:kept.some(t=>t.role==='user')?kept:[]};
+}
+
 async function calculateAiBuildResponse(body,options={}){
+  body=requirementInput(body);
   const lighting=require('./lighting-policy.cjs');
   const lights=lighting.policy(body);
   if(lights.size&&!body?.manualEdit&&!options.manualEdit&&!options.checkoutOnly&&!options.confirmedOnly&&!options.restoreOffers?.length){
