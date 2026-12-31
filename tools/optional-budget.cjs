@@ -13,7 +13,7 @@ function ceiling(body){
   }
 }
 // Score progress towards the workload, not the amount of money spent.
-// Keep the graphics card and platform intact for CPU / storage upgrades.
+// Preserve graphics capability for CPU / storage upgrades.
 function workloadUpgrade(primary,search,above){
   const {request,data,branch}=search;
   const profile=require('./requirement-profile.cjs').resolveRequirements(request);
@@ -58,16 +58,50 @@ function workloadUpgrade(primary,search,above){
     }
     if(options.length)groups.push({part,options:options.sort((a,b)=>a.delta-b.delta).slice(0,5)});
   }
-  if(!groups.length)return;
+  if(!groups.length&&old.cores>=cores)return;
   let seeds=[{parts:primary.parts}];
   for(const {part,options} of groups){
     seeds=seeds.flatMap(seed=>[seed,...options.map(({skuOver,quantity})=>({
       parts:seed.parts.map(p=>p===part?{skuOver,quantity}:p)
     }))]);
   }
+  const board=primary.parts.find(p=>p.category==='Материнские платы');
+  if(board&&!prefs.skus?.[board.category]&&old.cores<cores){
+    const {allowedCpuChipsets}=require('./cpu-chipset-policy.cjs');
+    const motherboard=r=>spec(r,'motherboardSpecifications');
+    const original=motherboard(index.get(board.skuOver));
+    const boards=rows.filter(r=>r.category===board.category&&r.offer.quantity>0&&
+      motherboard(r)?.socket===old.socket&&motherboard(r)?.memoryType===original?.memoryType)
+      .sort((a,b)=>a.offer.price-b.offer.price);
+    for(const seed of [...seeds]){
+      const row=index.get(seed.parts.find(p=>spec(index.get(p.skuOver),cpu))?.skuOver);
+      if(!row||row===start.cpu||allowedCpuChipsets(row,original?.chipset))continue;
+      for(const b of boards.filter(b=>allowedCpuChipsets(row,motherboard(b).chipset)).slice(0,3))
+        seeds.push({parts:seed.parts.map(p=>p===board?{skuOver:b.skuOver,quantity:1}:p)});
+    }
+  }
+  // A higher CPU tier may require a different chipset or cooler. Search
+  // complete platforms too, without sacrificing the original graphics card.
+  if(old.cores<cores&&!prefs.skus?.[start.cpu.category]){
+    const skus={...prefs.skus};
+    if(start.gpu)skus[start.gpu.category]=start.gpu.skuOver;
+    const until=performance.now()+1300;
+    const result=require('./pc-builder.cjs').buildPc({...request,localData:data,pickupBranch:branch.code,
+      signal:search.signal,partPreferences:{...prefs,minimumCost:true,skus},
+      seedProbe:{ceiling:request.budget,expired:()=>performance.now()>until}});
+    if(result.ok&&!result.build.overBudget)seeds.push({parts:result.build.parts.map(({skuOver,quantity})=>({skuOver,quantity}))});
+  }
   const progress=(a,b,goal)=>goal>a?(Math.min(b,goal)-a)/(goal-a):0;
   const rank=option=>{
     const next=components(option.parts,index);
+    const processor=spec(next.cpu,cpu);
+    if(!processor||processor.cores<old.cores||processor.threads<old.threads||
+       next.ramGB<start.ramGB||next.ssdGB<start.ssdGB||start.nvmeGB&&!next.nvmeGB||
+       next.gpu?.skuOver!==start.gpu?.skuOver||next.modules<Math.min(2,start.modules)||
+       (primary.urgent||prefs.localStock)&&option.schedule.readyDate>primary.readyDate||
+       !require('./customer-constraints.cjs').satisfies(option,index,request.constraints||[]))return 0;
+    const evidence=r=>({model:require('./model-identity.cjs').cpuModel(r.component.officialModel,r.product.manufacturer)});
+    if(require('./performance-evidence.cjs').cpuUpgradeEvidence(evidence(next.cpu),evidence(start.cpu)))return 0;
     return 3*progress(start.ramGB,next.ramGB,profile.targetMemoryGB)+
       2*progress(old.cores,spec(next.cpu,cpu).cores,cores)+progress(start.ssdGB,next.ssdGB,profile.targetSsdGB);
   };

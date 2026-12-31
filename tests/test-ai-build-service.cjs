@@ -1846,4 +1846,9 @@ test('primary editing and secondary gaming combine CPU and storage without chang
  assert.equal(alt.caseOptions?.[0].total,alt.total-1000);
  assert.equal(alt.caseOptions[0].caseAppearance.sku,'22');
  assert.equal(alt.caseOptions[0].optionalBudget,alt.optionalBudget);
+ rows[1].component.facts.motherboardSpecifications.value.chipset='A620A';
+ add(1,'23','Board B',55000,{chipset:'B650'});
+ const paired=run({});
+ assert.equal(paired.total,total+70000);
+ for(const sku of ['20','21','23','4'])assert.ok(paired.parts.some(p=>p.skuOver===sku));
 });
