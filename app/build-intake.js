@@ -9,7 +9,7 @@ const budgetPrefix=String.raw`(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*(?:${
 const budgetUnits=String.raw`(?:(?<scale>${budgetScale})(?:\s*(?<scaledCurrency>${budgetCurrency}))?|(?<currency>${budgetCurrency}))`;
 const budgetRange=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=]?\s*)?(?:от\s+)?(?<low>${budgetNumber})(?:\s*(?<lowScale>${budgetScale}))?(?:\s*(?:${budgetCurrency}))?\s*(?:[-–—]|до)\s*(?<high>${budgetNumber})(?:\s*(?<highScale>${budgetScale}))?(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}])`,'giu');
 // «Тысяч до 700», «тысяч за 500» — единица относится к следующему числу.
-const leadingScale=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*)?(?<scale>тыс(?:яч)?\.?|тыщ|млн\.?)\s+(?:(?<ceiling>${budgetCeiling}|за|в)\s+)?(?<amount>\d{1,4}(?:[.,]\d{1,2})?)(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}]|[.,]\d|\s*(?:тыс|тыщ|млн|кадр|fps|фпс|гц|гб|мб|тб|вт|gb|tb|[0-9]))`,'giu');
+const leadingScale=new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(?<label>${budgetLabel})\s*[:=–—-]?\s*)?(?<scale>тыс(?:яч)?\.?|тыщ|млн\.?)\s+(?:(?<ceiling>${budgetCeiling}|за|в|на)\s+)?(?<amount>\d{1,4}(?:[.,]\d{1,2})?)(?:\s*(?<currency>${budgetCurrency}))?(?![\p{L}\p{N}]|[.,]\d|\s*(?:тыс|тыщ|млн|кадр|fps|фпс|гц|гб|мб|тб|вт|gb|tb|[0-9]))`,'giu');
 const budgetPatterns=[
   new RegExp(String.raw`(?<![\p{L}\p{N}])${budgetPrefix}(?<amount>${budgetNumber})\s*${budgetUnits}?(?![\p{L}\p{N}])`,'giu'),
   new RegExp(String.raw`(?<![\p{L}\p{N}+\-])(?<amount>${budgetNumber})\s*${budgetUnits}(?![\p{L}\p{N}])`,'giu'),
@@ -109,6 +109,14 @@ function conditionalCeiling(text,primary){
   const first=buildBudgetMentions(text).find(m=>m.value===primary);
   if(!first)return;
   const tail=text.slice(first.end,first.end+180);
+  // Incremental amounts follow the units of a confirmed PC budget.
+  const extra=tail.match(/^[^.!?;\d]{0,110}?(?:могу|можно|готов[аы]?|если|добавить|доплатить)[^.!?;\d]{0,55}?(?:ещ[её]|плюс|добавить|доплатить|накинуть)\s*(сотню|полтинник|\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)\s*(тыс(?:яч)?|тыщ|к|k)?(?![\p{L}\d]|[.,]\d)/iu);
+  if(extra&&!/не (?:готов|хочу|могу|буду)|не доплач|в месяц|ежемесячно|\d\s*(?:гц|вт|fps|гб|тб)|кредит на/iu.test(tail)&&
+     /добав|доплат|накину|плюс/iu.test(tail)){
+    const amount=({сотню:'100',полтинник:'50'})[extra[1].toLowerCase()]||extra[1];
+    const delta=budgetValue(amount,extra[2]||(+amount<1000&&primary>=100000?'тыс':null));
+    if(delta>0&&Number.isSafeInteger(primary+delta))return primary+delta;
+  }
   const match=tail.match(/^[^.!?;\d]{0,100}?(?:если|при необходимости|готов[аы]? доплатить|могу доплатить)[^.!?;\d]{0,75}?(?<!\p{L})до\s+(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+)\s*(тыс(?:яч)?|тыщ|к|k)?(?![\p{L}\d]|[.,]\d)/iu);
   if(!match||/не (?:готов|хочу|могу|буду)|не доплач|в месяц|ежемесячно|\d\s*(?:гц|вт|fps|гб|тб)/iu.test(tail))return;
   if(!/доплат|потяну|расширить бюджет|увеличить бюджет/iu.test(tail))return;
@@ -132,16 +140,24 @@ function buildResolutionMentions(text){
   const mentions=buildResolutionPatterns.flatMap(([resolution,pattern])=>[...text.matchAll(pattern)].map(match=>({
     start:match.index,end:match.index+match[0].length,resolution
   })));
-  if(mentions.length<2)return mentions;
+  if(!mentions.length)return mentions;
   // Keep editing resolution in the original workload text. When a separate
   // sentence explicitly identifies the monitor, only use display targets
   // for the gaming floor. Ambiguous gaming targets still require a check.
   const sentence=({start,end})=>text.slice(0,start).split(/[.!?;\n]/u).at(-1)+' '+text.slice(end).split(/[.!?;\n]/u)[0];
   const display=/монитор|экран|диспле[йя]|monitor/iu;
   const video=/видеомонтаж|монтаж|монтир|premiere|davinci|видеоролик/iu;
-  if(!mentions.some(m=>display.test(sentence(m))&&!video.test(sentence(m))))return mentions;
+  // No monitor mention is required to identify footage.
   return mentions.filter(m=>{
     const context=sentence(m);
+    const local=context.split(/[,;]/u);
+    const clause=text.slice(0,m.start).split(/[.!?;,\n]/u).at(-1)+' '+text.slice(m.end).split(/[.!?;,\n]/u)[0];
+    const media=/видео|снима|камер|ролик|исходник|рендер|монтаж|монтир|premiere|davinci/iu;
+    const before=text.slice(0,m.start).split(/[.!?;,\n]/u).at(-1);
+    const after=text.slice(m.end).split(/[.!?;,\n]/u)[0];
+    if(media.test(before)&&!display.test(before)&&/^\s*(?:и|а|плюс)\s+(?:игр|гейм)/iu.test(after))return false;
+    if(media.test(clause)&&!display.test(clause)&&!/игр|гейм|gaming|fps|фпс/iu.test(clause))return false;
+    if(local.length>1&&/игр|гейм|gaming|fps|фпс/iu.test(clause))return true;
     return !video.test(context)||display.test(context)||/игр|гейм|gaming|fps|фпс/iu.test(context);
   });
 }

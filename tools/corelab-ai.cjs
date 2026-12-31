@@ -62,12 +62,13 @@ const profileSchema = {
 const actionSchema={type:'object',additionalProperties:false,properties:{
   constraints:{...require('./customer-constraints.cjs').schema,description:"constraints — все действующие обязательные параметры из слов покупателя. Сохраняй их при уточнениях, снимай при явной отмене. По одной записи на деталь. model — точное обозначение серии или модели как в каталоге (например i7, RTX 5060 Ti), без бренда, либо пустая строка. minimum — минимум ядер cpu, ГБ ram/ssd/hdd/gpu, Вт psu или TDP cooler, слотов ОЗУ board, длины поддерживаемой видеокарты case в мм, радиатора aio или вентилятора fan в мм, иначе 0. Не включай условия и характеристики в model. «Core i7 не менее 10 ядер» → cpu, model=i7, minimum=10. Не превращай альтернативы, предпочтения или свои рекомендации в ограничения. Остальные требования сохраняй в tasks."},
   intake:{description:"В action.intake сохраняй актуальные ответы из всей переписки. minimumCost=true для просьбы собрать максимально дёшево, payment только при явном выборе полной оплаты или рассрочки, memory только для точной конфигурации модулей (1×16 DDR5 → modules=1, eachGB=16, type=DDR5, constraints.ram.model=DDR5). Не придумывай бюджет. Учитывай названные модели даже без бренда. Если комплектующие уже определены и остальное на усмотрение магазина, не навязывай уточнений об играх. Пропускай известные вопросы. Без явного разрешения экрана считай Full HD.",type:'object',additionalProperties:false,properties:{
+    optionalBudget:{type:['integer','null'],description:'Полный верхний предел в тенге только при явном разрешении доплаты. Основную сумму сохрани в profile.budget. При условной доплате сложи суммы. Иначе null. Разрешение видео для монтажа не является разрешением игры.'},
     minimumCost:{type:'boolean'},payment:{type:['string','null'],enum:['full','installment',null]},
     memory:{type:['object','null'],additionalProperties:false,properties:{
       modules:{type:'integer',minimum:1,maximum:8},eachGB:{type:'integer',minimum:1,maximum:256},
       type:{type:['string','null'],enum:['DDR3','DDR4','DDR5',null]}
     },required:['modules','eachGB','type']}
-  },required:['minimumCost','payment','memory']},
+  },required:['minimumCost','payment','memory','optionalBudget']},
   rankBy:require('./candidate-priorities.cjs').schema,
   colorScope:{type:['string','null'],enum:['case','visible','strict',null]},
   workloadProfile:workloadSchema,
@@ -167,7 +168,7 @@ function validateAction(value){
   if(value.intake){
     const {payment,memory,minimumCost}=value.intake;
     if(typeof minimumCost!=='boolean'||![null,'full','installment'].includes(payment))throw new AIError('ai_invalid_response',502);
-    intake={minimumCost,payment,memory:memory?validatePartPreferences({skus:{},memoryLayout:memory}).memoryLayout:null};
+    intake={minimumCost,payment,...(Number.isSafeInteger(value.intake.optionalBudget)?{optionalBudget:value.intake.optionalBudget}:{}),memory:memory?validatePartPreferences({skus:{},memoryLayout:memory}).memoryLayout:null};
   }
   return {...(intake?{intake}:{}),...(Array.isArray(value.constraints)?{constraints:require('./customer-constraints.cjs').normalize(value.constraints)}:{}),...(Array.isArray(value.rankBy)?{rankBy:require('./candidate-priorities.cjs').normalize(value.rankBy)}:{}),...(value.colorScope?{colorScope:value.colorScope}:{}),kind:value.kind,platformSocket:value.platformSocket,changeRequest:value.changeRequest,...(workloadGpu?{workloadGpu}:{}),...(workloadProfile?{workloadProfile}:{})};
 }
@@ -455,7 +456,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
     }
     const statedBudget=['tasks','discussion'].includes(body.stage)&&!body.selection
       ?resolveBuildBudget(body.message):undefined;
-    const optionalBudget=conditionalCeiling(body.message,statedBudget);
+    let optionalBudget=conditionalCeiling(body.message,statedBudget);
     const needsBudget=body.stage==='tasks'&&!profile.budget&&!statedBudget&&
       (statedBudget===null||session.needsBudget);
     const skippedTaskQuestions=body.stage==='tasks'&&skipsTaskQuestions(body.message);
@@ -594,7 +595,13 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         if(!userMessages.some(t=>/\b(?:AMD|Intel|Ryzen|Celeron|Pentium|Core\s+i[3579])\b/iu.test(t)))verified.cpu=profile.cpu;
       }
       if(body.stage==='tasks'){
-        verified.city=profile.city||verified.city;
+        const named=Array.isArray(body.intakeCities)&&body.intakeCities.every(c=>typeof c==='string')?
+          parseBuildIntake(body.message,body.intakeCities).city:null;
+        verified.city=(!isIntercityDelivery(body)&&named)||profile.city||verified.city;
+        const extra=action.intake?.optionalBudget;
+        if(!optionalBudget&&verified.budget&&extra>verified.budget&&extra<=100000000&&
+          /доплат|добавить|накину|потяну|увеличить бюджет/iu.test(body.message)&&
+          !/не (готов|буду|хочу|могу)|без доплат|не доплач/iu.test(body.message))optionalBudget=extra;
         if(!profile.city&&Array.isArray(body.intakeCities)&&!body.intakeCities.includes(verified.city))verified.city=null;
         verified.purpose=profile.purpose||verified.purpose||parseBuildIntake(verified.tasks||body.message).purpose||null;
         if(!verified.tasks.trim())verified.tasks=profile.tasks;
@@ -803,7 +810,7 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
         safeResult={...safeResult,tasksClear:true,reply:amount?`Подберу сборку под бюджет ${amount} ₸.`:'Подберу сборку по Вашему бюджету.'};
       }
       if(signal?.aborted)throw new AIError('request_interrupted',409);
-      if(body.stage==='tasks'&&optionalBudget&&verified.budget===statedBudget){
+      if(body.stage==='tasks'&&optionalBudget>verified.budget&&verified.budget&&(!statedBudget||verified.budget===statedBudget)){
         session.optionalBudget={base:verified.budget,limit:optionalBudget};
         safeResult={...safeResult,reply:safeResult.reply+' Если улучшение оправдает доплату, Вы готовы рассмотреть вариант до '+
           new Intl.NumberFormat('ru-RU').format(optionalBudget)+' ₸. Основной бюджет не увеличиваю.'};
@@ -873,6 +880,10 @@ function createChatService({config=loadConfig,provider=callCorelabAI,now=Date.no
   return {status,chat,isButtonTurn,constraintsForBuild(request){
     const session=sessions.get(request?.sessionId);
     return session&&matchesBuildProfile(session.profile,request)?session.constraints:undefined;
+  },optionalBudgetForBuild(request){
+    const session=sessions.get(request?.sessionId);
+    if(session?.optionalBudget?.base===request?.budget&&session?.optionalBudget&&matchesBuildProfile(session.profile,request))
+      return session.optionalBudget.limit;
   },workloadForBuild(request){
     const session=sessions.get(request?.sessionId);
     if(!session||!matchesBuildProfile(session.profile,request))return;

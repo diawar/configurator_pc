@@ -712,7 +712,9 @@ async function aiTurn(message, selection, stageOverride=null) {
     }
     const profile=result.profile;
     if(request.stage==='tasks'){
-      for(const key of ['city','purpose'])if(request.profile[key])profile[key]=request.profile[key];
+      if(request.profile.purpose)profile.purpose=request.profile.purpose;
+      const namedCity=parseBuildIntake(message,organizationCities||[]).city;
+      profile.city=namedCity&&profile.city===namedCity?namedCity:request.profile.city||profile.city;
       if(!request.profile.city&&!organizationCities?.includes(profile.city))profile.city=null;
     }
     if(request.stage==='tasks'&&result.budgetPayment)state.budgetPayment=result.budgetPayment;

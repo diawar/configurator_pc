@@ -660,6 +660,7 @@ const server=http.createServer(async (req,res)=>{
       if(body&&typeof body==='object'){
         if(size>8192&&(!body.telegramContext||Buffer.byteLength(JSON.stringify({...body,telegramContext:undefined}))>8192))throw new Error('request_too_large');
         delete body.conversation;
+        delete body.optionalBudget;
         delete body.rankBy;
         delete body.constraints;
         delete body.repairWishes;
@@ -669,6 +670,8 @@ const server=http.createServer(async (req,res)=>{
           typeof body.partPreferences==='object'&&!Array.isArray(body.partPreferences)))
           body.partPreferences={skus:{},...body.partPreferences,...workload};
         if(!body.proposalParts&&!body.changeRequest&&!body.deliveryDeadline&&body.city){
+          const limit=chatService.optionalBudgetForBuild?.(body);
+          if(limit)body.optionalBudget=limit;
           const turns=chatService.dialogueForBuild?.(body);
           if(turns?.length)body.conversation=turns;
           const constraints=chatService.constraintsForBuild?.(body);

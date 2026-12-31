@@ -1785,3 +1785,15 @@ for(const status of ['met','unknown'])test('conditional budget keeps both audite
   JSON.stringify([main?.total,alt?.total,out.payload.error,events]));
  assert.ok(alt.wishesChecked);
 });
+
+for(const purpose of ['Для работы и творчества','Для игр','Для офиса'])test('provider failure preserves catalogue quote and issue for '+purpose,async()=>{
+ const {body,data}=fixture();
+ data.getBuildCandidates=()=>createBuildFixture().getBuildCandidates();
+ const tasks='Монтаж видео в 4К и игры Fortnite';
+ const out=await productionCalculate({...body,purpose,tasks,queuePolicy:'ai_required',buildEngine:'ai',
+  conversation:[{role:'user',text:tasks}]},{organizationId:1,hybrid:true,initialData:data,
+  catalogRecoveryIssue:{reason:'ai_provider_unavailable',phase:'selection'},providerFactory:()=>assert.fail('no paid retry')});
+ assert.equal(out.status,200,JSON.stringify(out.payload).slice(0,200));
+ assert.ok(out.payload.build.catalogFallback);
+ assert.equal(out.payload.calculationIssue.reason,'ai_provider_unavailable');
+});

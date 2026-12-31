@@ -746,3 +746,15 @@ test('office plus FM 2016: normalised dialogue preserves both tasks without impo
   assert.doesNotMatch(response.reply,/нужна дискретная/iu);
  }
 });
+
+test('224: explicit delivery city and base budget override an old selection and AI maximum',async()=>{
+ const message='Здравствуйте! Я фотограф, работаю в основном в Lightroom и Photoshop. После свадьбы бывает по 2000–3000 фотографий, пока всё обработаешь, можно состариться 😅 Ещё начала снимать видео в 4К, хочу освоить монтаж. Муж иногда играет в танки и просит, чтобы ему тоже хватало. Компьютер будет стоять в спальне, поэтому желательно потише и без этой цветомузыки. Монитор у меня уже есть. Живём в Павлодаре. Рассчитывала тысяч на 550, но если будет ощутимая разница, могу ещё сотню добавить. Оплачивать буду сразу. Что посоветуете?';
+ const prior={...profile,purpose:'Для работы и творчества',city:'Алматы'};
+ const service=createChatService({config:configuration,minInterval:0,provider:async()=>result({
+  profile:{...prior,budget:650000,tasks:message},tasksClear:true,reply:'Учёл пожелания.'})});
+ const out=await service.chat({stage:'tasks',profile:prior,intakeCities:['Алматы','Павлодар'],message});
+ assert.equal(out.profile.city,'Павлодар');
+ assert.equal(out.profile.budget,550000);
+ assert.equal(out.optionalBudget,650000);
+ assert.equal(require('../app/build-intake.js').parseBuildIntake(message).gamingResolution,undefined);
+});

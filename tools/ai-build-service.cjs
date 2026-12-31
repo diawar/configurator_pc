@@ -24,6 +24,13 @@ function lateIssue(error,phase,onDiagnostic){
   return {reason,phase};
 }
 
+function selectionIssue(result){
+  const code=result.providerError||result.trace?.at(-1)?.error||result.code;
+  const reason=providerIssue(code,({no_progress:'planner_stalled',no_proposal:'planner_no_proposal',
+    proposal_limit:'planner_proposal_limit',call_limit:'build_call_limit',timeout:'build_timeout',
+    ai_invalid_response:'ai_invalid_response',ai_output_limit:'ai_output_limit'})[code]||'no_verified_build');
+  return {reason,phase:result.trace?.at(-1)?.action==='decision_audit'?'audit':'selection'};
+}
 function providerIssue(code,fallback){
   if(code==='build_call_limit')return code;
   if(['ai_http_502','ai_http_503','ai_http_504','ai_transport_interrupted','ai_response_lost',
@@ -535,7 +542,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
         selection=shortlistedOffers[0];
         shortlistRecovery=true;
         stages.shortlistRecoveryCount=shortlistedOffers.length;
-        calculationIssue={reason:result.code==='call_limit'?'build_call_limit':'ai_build_unavailable',phase:'selection'};
+        calculationIssue=selectionIssue(result);
       }else shortlistedOffers=null;
     }
     if(!selection&&body.queuePolicy==='ai_required'){
@@ -602,7 +609,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
       return {status:422,payload:{error:'build_call_limit'}};
     if(!selection&&['call_limit','no_progress'].includes(result.code)&&result.lastAuditFindings?.length)return {status:422,payload:{error:'ai_quality_unresolved',
       reasons:['В этот раз не удалось подготовить предложение. Ваши условия сохранены.']}};
-    if(!selection)return {status:422,payload:{error:'ai_build_unavailable',
+    if(!selection)return {status:422,payload:{error:'ai_build_unavailable',calculationIssue:selectionIssue(result),
       reasons:['Не удалось получить проверенную сборку. Попробуйте уточнить условия подбора.']}};
     proposal=selection.parts.map(({skuOver,quantity})=>({skuOver,quantity}));
     decisionReport=catalogFallback||shortlistRecovery?null:result.decisionReport;
@@ -916,8 +923,9 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
       signal?.throwIfAborted();
       const code=error.cause?.message||error.message;
       const reason=providerIssue(code,'ai_build_unavailable');
+      onDiagnostic({code:'selection_failure',phase:'selection',reason:/^[a-z_]{1,64}$/.test(code)?code:'invalid_selection'});
       onDiagnostic({code:'selection_unavailable',reason,phase:'selection'});
-      return technicalFallback(reason,'selection',error)??{status:503,payload:{error:reason,calculationIssue:{reason,phase:'selection'}}};
+      return technicalFallback(reason,'selection',error)??{status:503,payload:{error:reason,calculationIssue:{reason:reason==='ai_build_unavailable'?'ai_invalid_response':reason,phase:'selection'}}};
     }finally{stages.selectionMs=performance.now()-started;}
   }else if(callBudget&&auditWishes&&!minimize&&!catalogFallback&&!body.repairWishes&&callBudget.remaining()<=1){
     if(!callBudget.remaining())return {status:422,payload:{error:'build_call_limit'}};
@@ -1149,7 +1157,15 @@ async function calculateWithCatalog(body,options){
       return !/[\d]|обязатель|только|строго|минимум|ультра|высоких|настройк|пресет|модами|шейдер|без\s|не ниже|разгон|срок|корпус|видеокарт|процессор|памят|накопител|тихи|белый|(?:amd|intel|radeon|geforce|rtx|gtx|ssd|ddr|cuda)\b/iu.test(rest);
     });
   args.allowVerifiedFallback=body.queuePolicy==='ai_required'&&!fps&&resolutions.size<=1&&resolution!=='unknown'&&
-    !workload.mixed&&body.purpose==='Для игр'&&(args.allowCatalogMinimum||casualGames());
+    (body.purpose!=='Для игр'||workload.mixed||args.allowCatalogMinimum||casualGames());
+  // Do not treat a technical failure as permission to ignore an unparsed
+  // model, amount, or conflicting city/payment answer from a legacy session.
+  const unresolvedInput=!rules.length&&requestTexts.some(text=>{
+    let rest=text;
+    for(const {start,end} of buildResolutionMentions(text).reverse())rest=rest.slice(0,start)+' '+rest.slice(end);
+    rest=rest.replace(/(?:[248]\s*[кk]|2160p|1440p|1080p)(?!\p{L})/giu,' ');
+    return /\d|обязатель|строго|только|без\s|не ниже|рассроч|оплат|город\s|процессор\s/iu.test(rest)&&!isStandardGamingRequest(rest);
+  });
   const minimumRequest={...request,partPreferences:{...body.partPreferences,skus:body.partPreferences?.skus||{},
     gamingResolution:resolution}};
   const profileMinimum=(workload.hasEstimates||workload.mixed&&workload.sized)&&body.queuePolicy==='ai_required'&&
@@ -1167,7 +1183,15 @@ async function calculateWithCatalog(body,options){
     else if(!['minimum_not_above_budget','catalog_probe_limit'].includes(minimum.payload.error))
       options.onDiagnostic?.({code:'catalog_rejected',phase:'shortfall',reason:minimum.payload.error});
   }
-  result??=await calculateAttempt(request,args);
+  if(!result){
+    try{result=await calculateAttempt(request,args);}
+    catch(error){
+      options.signal?.throwIfAborted();
+      if(body.queuePolicy!=='ai_required'||!/^ai_|^build_call_limit$/.test(error?.message||''))throw error;
+      const reason=providerIssue(error.message,'ai_build_unavailable');
+      result={status:503,payload:{error:reason,calculationIssue:{reason,phase:'selection'}}};
+    }
+  }
   const exhausted=!result.payload.build&&(result.payload.error==='build_call_limit'||
     args.callBudget?.remaining()<=1&&['ai_quality_unresolved','ai_build_unavailable','ai_audit_incomplete'].includes(result.payload.error));
   let issue;
@@ -1181,13 +1205,26 @@ async function calculateWithCatalog(body,options){
     // the catalogue's general hardware and price checks.
     const reject=reason=>{options.onDiagnostic?.({code:'catalog_rejected',phase:'recovery',reason});return null;};
     const mixedWorkload=workload.mixed||body.partPreferences?.workloadProfile?.tasks?.some(task=>task.application!=='gaming');
-    if(body.queuePolicy!=='ai_required'||resolutions.size>1||resolution==='unknown'||
-      body.purpose==='Для игр'&&!args.allowCatalogMinimum&&!mixedWorkload&&!workload.hasEstimates&&!rules.length||
-      fps)return reject(fps?'fps_evidence_required':resolutions.size>1||resolution==='unknown'?'resolution_unclear':'unsupported_request');
+    if(body.queuePolicy!=='ai_required')return reject('unsupported_request');
+    const unverified=fps?'fps_evidence_required':resolutions.size>1||resolution==='unknown'?'resolution_unclear':
+      body.purpose==='Для игр'&&!args.allowCatalogMinimum&&!mixedWorkload&&!workload.hasEstimates&&unresolvedInput?'unverified_constraints':null;
     const current=options.catalogRecoveryIssue?initialData:options.loadData?await args.loadData():initialData;
     options.signal?.throwIfAborted();
     const estimate=await calculateAttempt(minimumRequest,{...args,initialData:current,catalogMinimum:'recovery',auditCatalog:(workload.mixed||workload.hasEstimates)&&exhausted&&!result.payload.calculationIssue});
-    if(estimate.status!==200)return reject(estimate.payload.error);
+    if(unverified){
+      reject(unverified);
+      return {status:422,payload:{error:'requirements_unmet',calculationIssue:issue,
+        reasons:[unverified==='fps_evidence_required'?'Не удалось подтвердить заданную частоту кадров.':
+          unverified==='resolution_unclear'?'Уточните разрешение для игр.':'Не удалось проверить все обязательные характеристики по каталогу.']}};
+    }
+    if(estimate.status!==200){
+      reject(estimate.payload.error);
+      if(['requirements_unmet','catalog_fallback_no_build'].includes(estimate.payload.error)){
+        estimate.payload.calculationIssue=issue;
+        return estimate;
+      }
+      return null;
+    }
     if(estimate.payload.wishAudit?.state==='unresolved'&&!budgetEstimate(estimate)){
       const missing=estimate.payload.wishAudit.findings.filter(wishReview.missing);
       if(missing.some(f=>f.status!=='unknown')){
@@ -1271,6 +1308,7 @@ async function calculateWithCatalog(body,options){
     (exhausted||recoverableErrors.has(result.payload.error))){
     const reason=result.payload.calculationIssue?.reason||(exhausted?'build_call_limit':result.payload.error);
     rememberIssue(options.catalogRecoveryIssue?.reason||reason,result.payload.calculationIssue?.phase||(reason.startsWith('ai_audit')?'audit':'selection'));
+    options.onDiagnostic?.({code:'catalog_recovery_started',...issue});
     const recovered=await catalogRecovery();
     if(recovered)return recovered;
     if(exhausted)result={status:422,payload:{error:reason,reasons:['Не удалось подтвердить все условия подбора. Уточните пожелания.']}};

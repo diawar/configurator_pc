@@ -3,6 +3,7 @@ const {conditionalCeiling,buildBudgetMentions}=require('../app/build-intake.js')
 const {catalogBuildOptions,strongerGamingBuild}=require('./catalog-build-options.cjs');
 function ceiling(body){
   if(!body?.budget||body.proposalParts||body.changeRequest||body.deliveryDeadline||body.manualEdit)return;
+  if(Number.isSafeInteger(body.optionalBudget)&&body.optionalBudget>body.budget)return body.optionalBudget;
   const turns=(body.conversation||[]).filter(t=>t.role==='user').map(t=>t.text);
   for(const text of (turns.length?turns:[body.tasks]).reverse()){
     if(!text)continue;

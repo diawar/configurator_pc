@@ -90,7 +90,7 @@ function resolveRequirements(request){
   // High-resolution editing needs space for source media, proxies and cache.
   // A soft target, never a reason to reject an affordable build.
   const mediaText=[text,...estimates.map(n=>n.name),...(request.conversation||[]).filter(t=>t.role==='user').map(t=>t.text)].join(' ');
-  const editingVideo=roles.has('premiere')||/давинчи|da\s*vinci|монтаж.{0,15}видео|монтирую|видеомонтаж/iu.test(mediaText);
+  const editingVideo=roles.has('premiere')||/давинчи|da\s*vinci|монтаж.{0,15}видео|монтирую|видеомонтаж|видео.{0,40}монтаж/iu.test(mediaText);
   const largeMedia=editingVideo&&/(?:[48]\s*[кk]|uhd|мультикам|нескольк\p{L}* камер)/iu.test(mediaText)&&!prefs.ssdCapacityGB&&!prefs.skus?.['Твердотельные диски (SSD)'];
   const resourceTargets={
     memoryGB:Math.max(resources.memoryGB||0,...estimates.map(n=>n.memoryGB),

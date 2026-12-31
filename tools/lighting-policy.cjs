@@ -2,7 +2,7 @@
 
 // Only actual lighting on a part matters. A motherboard header or a case
 // compatible with optional RGB fans says nothing about installed lights.
-const terms=/(?:подсвет|иллюминац|светящ|светил|светит|свечен|огоньк|радужн|аргб|ргб|\b(?:a[ -]?rgb|frgb|rgb|led)\b)/iu;
+const terms=/(?:цветомузык|подсвет|иллюминац|светящ|светил|светит|свечен|огоньк|радужн|аргб|ргб|\b(?:a[ -]?rgb|frgb|rgb|led)\b)/iu;
 const negative=/(?:^|[^\p{L}])(?:без|никак\p{L}*|не хочу|не надо|не нужна?|не должно|исключи\p{L}*|чтобы не|не свет|не мига)|не нуж|не хочу|не должно/iu;
 const scopes=[
   [/корпус(?!н)/iu,/^Корпуса$/u],[/вентилятор|вертушк/iu,/охлаждение для корпусов/iu],
