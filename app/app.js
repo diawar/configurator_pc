@@ -933,11 +933,11 @@ function benefitText(value){
     .filter(sentence=>!volume.test(sentence)&&!usbCount.test(sentence)&&!dimmSlots.test(sentence)&&!bundledFans.test(sentence)).join(' ').trim();
 }
 function offerSwitchLabel(offer,index,primary){
-  const labels={earliest:'Самая ранняя выдача',performance:'Мощнее для игр'};
+  const labels={upgrade:'Для основных задач',earliest:'Самая ранняя выдача',performance:'Мощнее для игр'};
   const label=offer.optionalBudget?'С доплатой до '+money(offer.optionalBudget):labels[offer.offerRole]||('Вариант '+(index+1));
   const date=offer.offerRole&&offer.readyDate?formatDeliveryDate(offer.readyDate):'';
   let difference='';
-  if(offer.optionalBudget||offer.offerRole==='performance'){
+  if(offer.optionalBudget||offer.offerRole==='performance'||offer.offerRole==='upgrade'){
     const amount=offer.total-primary.total;
     const dateDelta=offer.readyDate&&primary.readyDate
       ?Math.round((Date.parse(offer.readyDate)-Date.parse(primary.readyDate))/86400000):null;

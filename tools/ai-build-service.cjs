@@ -1021,6 +1021,16 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
         'После проверки ИИ конфигуратор увеличил ресурсы по рекомендации и проверил совместимость и стоимость по каталогу.']};
     }
   }
+  if(!manualEdit&&!preview&&!checkoutOnly&&!fixedComposition&&!restoreOffers?.length&&
+      offers.some(o=>o.optionalBudget||['upgrade','performance'].includes(o.offerRole))){
+    for(const offer of offers){
+      try{require('./case-quote-options.cjs').restoreCaseChoices(offer,{organizationId,branch,data,request});}
+      catch(error){
+        signal?.throwIfAborted();
+        onDiagnostic({code:'case_choices_unavailable',phase:'finalization'});
+      }
+    }
+  }
   const [main,...alternatives]=offers;
   onSearchStage('finalization');
   if(!body.proposalParts&&!manualEdit){

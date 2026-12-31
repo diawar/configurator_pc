@@ -566,7 +566,7 @@ function buildVerifier(scope){
 }
 
 function catalogBuildOptions(primary,{data,searchData=data,branch,organizationId,request,seeds=[],check,urgencyPlan,signal,
-  officeCpuAlternatives=false,above=0}){
+  officeCpuAlternatives=false,above=0,rank}){
   const budget=Math.min(request.budget,request.partPreferences?.maxTotal??Infinity);
   if(!branch||primary.overBudget||primary.total>budget)return [];
   const scope={organizationId,city:primary.city,request,localData:searchData};
@@ -586,6 +586,11 @@ function catalogBuildOptions(primary,{data,searchData=data,branch,organizationId
     const option=verify(branch.code,parts);
     if(!option.ok||option.total<=above||option.total>budget||!option.warnings.every(w=>main.warnings.includes(w)))return;
     const comparison=compare(base,main,option,index);
+    if(rank){
+      const score=comparison&&rank(option);
+      if(score>0)candidates.push({...comparison,score});
+      return;
+    }
     if(above&&option.schedule.readyDate<main.schedule.readyDate&&
        !usefulAlternative(main,{...option,readyDate:main.schedule.readyDate},index,request,profile))return;
     if(comparison&&(usefulAlternative(main,option,index,request,profile)||
@@ -594,6 +599,11 @@ function catalogBuildOptions(primary,{data,searchData=data,branch,organizationId
       candidates.push(comparison);
   }
   for(const seed of seeds)consider(seed.parts);
+  if(rank){
+    const best=candidates.sort((a,b)=>b.score-a.score||b.saving-a.saving||
+      a.option.schedule.readyDate.localeCompare(b.option.schedule.readyDate))[0];
+    return best?[catalogOffer(primary,{data,branch,request,rows,index,verify,budget,urgencyPlan,...best})]:[];
+  }
   for(const parts of singlePartOptions(main,rows,index,budget))consider(parts);
   if(officeCpuAlternatives&&request.purpose==='Для офиса'&&!urgencyPlan){
     for(const parts of officeProcessorOptions(main,rows,index,budget,request,searchData,branch,signal))consider(parts);

@@ -1813,3 +1813,37 @@ test('a recommended SSD does not create a false shortfall during catalog recover
  const low=(await run(100000)).payload.build;
  assert.equal(low.budgetDeficit,first.total-100000);
 });
+
+test('primary editing and secondary gaming combine CPU and storage without changing GPU or pinned parts',()=>{
+ const {data,body}=fixture();
+ const rows=createBuildFixture().getBuildCandidates();
+ data.getBuildCandidates=()=>rows;
+ const branch=data.getBranches()[0];
+ const parts=rows.filter(r=>r.skuOver!=='5').map(r=>({skuOver:r.skuOver,category:r.category,quantity:1,price:r.offer.price}));
+ function add(i,sku,name,price,values){
+   const r=structuredClone(rows[i]);
+   r.product.skuOver=r.skuOver=sku;r.product.name=r.component.officialModel=name;
+   r.offer.price=price;Object.assign(Object.values(r.component.facts)[0].value,values);
+   rows.push(r);
+ }
+ add(0,'20','AMD Ryzen 7 7700',80000,{cores:8,threads:16});
+ add(5,'21','NVMe 2 TB',65000,{capacityGB:2000});
+ add(7,'22','Case B',29000,{});
+ const tasks='Монтаж видео 4К, иногда игры';
+ const profile={version:1,tasks:[{application:'premiere',priority:'primary',operation:'interactive',complexity:'heavy'},
+   {application:'gaming',priority:'secondary',operation:'interactive',complexity:'basic'}]};
+ const total=parts.reduce((s,p)=>s+p.price,0);
+ const primary={...body,tasks,purpose:'Для работы и творчества',parts,total,budget:total+5000,optionalBudget:total+100000};
+ const run=skus=>{
+   const request={...primary,partPreferences:{workloadProfile:profile,skus}};
+   return require('../tools/optional-budget.cjs').upgrade(primary,request,{data,branch,request,organizationId:1});
+ };
+ const alt=run({});
+ assert.equal(alt?.total,total+65000);
+ for(const sku of ['20','21','4'])assert.ok(alt.parts.some(p=>p.skuOver===sku));
+ assert.equal(run({'Процессоры':'1'}).total,total+35000);
+ require('../tools/case-quote-options.cjs').restoreCaseChoices(alt,{organizationId:1,branch,data,request:primary});
+ assert.equal(alt.caseOptions?.[0].total,alt.total-1000);
+ assert.equal(alt.caseOptions[0].caseAppearance.sku,'22');
+ assert.equal(alt.caseOptions[0].optionalBudget,alt.optionalBudget);
+});

@@ -477,4 +477,22 @@ function findQuotedComposition(offers,parts){
   }
   return null;
 }
-module.exports={CASE_MENU_VERSION,withCaseMenus,addAdvice,quoteWithCase,findQuotedComposition,caseAppearance:appearance,requestedArgbPanoramicCase};
+// Auditing hardware pairs excludes optional cases from the model's input.
+// Rebuild only manual choices, keeping the audited default and its price.
+function restoreCaseChoices(offer,{organizationId,branch,data,request}){
+  if(!branch||offer.caseOptions?.length||offer.manualEdit||offer.overBudget||!offer.caseAppearance?.sku)return;
+  const budget=offer.effectiveBudget??offer.budget;
+  const scope={organizationId,city:offer.city,pickupBranch:branch.code,request:{...request,budget}};
+  const style=require('./case-preferences.cjs');
+  const goals=style.preferences(request);
+  const index=new Map(data.getBuildCandidates(offer.city,branch.code).map(row=>[row.skuOver,row]));
+  const [menu]=assembleMenus([offer],[{scope,branch,data,preserveCase:true}],8);
+  const choices=(menu.caseOptions||[]).filter(o=>o.caseAppearance.sku!==offer.caseAppearance.sku&&
+    o.total<=budget&&style.matches(style.fromParts(o.parts,index),goals)).slice(0,2);
+  if(!choices.length)return;
+  offer.caseMenuVersion=CASE_MENU_VERSION;
+  offer.caseOptions=choices.map(o=>({...o,...(offer.optionalBudget?{optionalBudget:offer.optionalBudget}:{}),
+    preferenceNotes:[...(offer.preferenceNotes||[]),'Замена корпуса проверена по каталогу.']}));
+}
+
+module.exports={restoreCaseChoices,CASE_MENU_VERSION,withCaseMenus,addAdvice,quoteWithCase,findQuotedComposition,caseAppearance:appearance,requestedArgbPanoramicCase};
