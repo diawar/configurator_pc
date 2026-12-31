@@ -316,9 +316,12 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
       catalogFallback=true;
       onProgress({type:'progress',phase:'catalog_fallback',catalogFallback:true});
     }
-    const {considered,checked,earlyCuts}=best.searchStats;
-    if(!resourceRetry||preferences.minimumCost)
+    // A fixed-budget resource retry ranks candidates by utility. Only
+    // minimum-price searches collect counters or establish a price floor.
+    if(!resourceRetry||preferences.minimumCost){
+      const {considered,checked,earlyCuts}=best.searchStats;
       request.priceSearch={considered,pruned:considered-checked,earlyCuts,evaluated:checked,lowestTotal:best.total,customerLimit:openPrice?null:budgetLimit};
+    }
     const target=best.pickupOptions?.find(p=>p.total===best.total);
     branch=branches.find(b=>b.code===target?.code)||branch;
     scope.pickupBranch=branch.code;

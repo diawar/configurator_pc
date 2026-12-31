@@ -37,6 +37,30 @@ test('server recovery uses a fresh verified quote with no new model calls',async
  assert.ok(out.payload.build.catalogFallback&&out.payload.build.parts.length);
  assert.deepEqual(out.payload.calculationIssue,issue);
 });
+test('fixed budget resource review does not require minimum-price search statistics',async()=>{
+ const {body,data,rows}=fixture();
+ const ram=rows.find(r=>r.category==='Оперативная память');
+ ram.component.facts.memorySpecifications.value.capacityGB=8;
+ ram.offer.quantity=4;
+ const reports=[];
+ let audits=0;
+ const out=await productionCalculate({...body,queuePolicy:'ai_required',buildEngine:'ai',budget:2500000,
+   partPreferences:{skus:{},workloadProfile:{version:1,tasks:[{application:'office',priority:'primary',operation:'interactive',complexity:'basic'}],
+     needs:[{name:'Excel',application:'office',cpu:'basic',graphics:'integrated',spaceGB:5,memoryGB:8}]}}},
+   {organizationId:1,hybrid:true,initialData:data,loadData:async()=>data,onDiagnostic:e=>reports.push(e),
+   providerFactory:()=>async input=>{
+     if(!input.wishAudit)return {order:[0],upgrades:[]};
+     audits++;
+     const {options}=JSON.parse(input.input[0].content);
+     return {choice:0,reason:'ok',resourceUpgrade:{memoryGB:32,ssdGB:0,vramGB:0,cores:0},
+       findings:[{wish:'office',priority:'required',interpretation:'office',
+         checks:Object.fromEntries(options.map((_,i)=>['v'+i,{status:'met',evidence:'ok'}]))}]};
+   }});
+ assert.equal(out.status,200,JSON.stringify(out.payload));
+ assert.equal(out.payload.calculationIssue,undefined,JSON.stringify(reports));
+ assert.equal(audits,2);
+ assert.equal(out.payload.build.parts.find(p=>p.category==='Оперативная память').quantity,4);
+});
 test('failure of an optional resource search keeps the original reviewed build',async()=>{
  const {body,data}=fixture();
  let audited=false;
