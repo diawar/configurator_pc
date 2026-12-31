@@ -297,7 +297,7 @@ async function review({offers,request,conversation,rows,provider,signal,previous
   if(batch&&(offers.length>1||proposed?.size)){
     try{
       // Spend the reserved audit call on the two hardware offers before optional cases.
-      const comparePerformance=offers.some(offer=>offer.offerRole==='performance');
+      const comparePerformance=offers.some(offer=>offer.optionalBudget||offer.offerRole==='performance');
       combined=await reviewTogether(offers.map(offer=>
         prepareGroup({offer,request,conversation,index,wishes,includeCases:!comparePerformance})),provider,timeout,wishes,proposed,index);
       if(!combined){
@@ -327,6 +327,12 @@ async function review({offers,request,conversation,rows,provider,signal,previous
   }
   if(!reviewed.length)throw Error('wish_audit_unavailable');
   let shown=reviewed.filter(g=>!g.misses);
+  // Unverifiable future performance or external peripherals are caveats,
+  // not grounds to discard either otherwise verified price tier.
+  if(reviewed.some(g=>g.selected.optionalBudget)){
+    const compatible=reviewed.filter(g=>!g.report.findings.some(f=>missing(f)&&f.status!=='unknown'));
+    if(compatible.length&&compatible[0].selected.total<=request.budget)shown=compatible;
+  }
   if(request.partPreferences?.minimumCost&&reviewed.some(g=>g.selected.offerRole==='performance')){
     const eligible=reviewed.filter(g=>!g.report.findings.some(f=>missing(f)&&f.status!=='unknown'));
     if(eligible.length)shown=eligible.sort((a,b)=>a.selected.total-b.selected.total);
