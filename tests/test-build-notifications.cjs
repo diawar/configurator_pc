@@ -177,7 +177,7 @@ test('Telegram shows verified case choices with their total and opens the exact 
  const offer={total:497076,parts:[],expiresAt,caseAppearance:{sku:'88908813'},caseOptions:[option]};
  await notifications.deliver(1,{id:123,alias:'shop'},{status:200,payload:{build:offer}},'a'.repeat(48));
  const [, ,text,markup]=sent[0];
- assert.match(text,/Варианты корпуса[\s\S]*X-Game Dark Shadow · итог сборки 499\s445 ₸/);
+ assert.match(text,/Варианты корпуса[\s\S]*X-Game Dark Shadow · доплата 2\s369 ₸ · итог сборки 499\s445 ₸/);
  assert.doesNotMatch(text,/\p{Extended_Pictographic}/u);
  const [button]=markup.inline_keyboard[2];
  assert.match(button.text,/Корпус 1/);

@@ -816,3 +816,38 @@ test('a server-quoted case is selectable for PDF and checkout and an unknown cas
   assert.equal(chatService.recordedCheckout(id).build.pickupBranch.readyDate,selected.readyDate);
   assert.equal(chatService.recordBuild(id,{...request,proposalParts:[{skuOver:'invented',quantity:1}]},confirmed.payload.build),false);
 });
+
+test('paid cases keep the initial budget, include fans and require an exact quoted selection',async()=>{
+ const {request,proposalParts,context}=fixture();
+ const rows=context.initialData.getBuildCandidates();
+ const base=rows.find(r=>r.skuOver==='8');
+ const glass=rows.find(r=>r.skuOver==='glass');
+ glass.offer={...base.offer,price:45000};
+ rows.splice(0,rows.length,...rows.filter(r=>r.category!=='Корпуса'||['8','glass','too-short'].includes(r.skuOver)));
+ const result=await calculateAiBuildResponse({...request,proposalParts},{...context,includeCaseOptions:true});
+ const build=result.payload.build;
+ const budget=build.total+100;
+ request.budget=build.budget=build.effectiveBudget=budget;
+ delete build.caseOptions;
+ const branch=context.initialData.getBranches()[0];
+ const add=()=>require('../tools/case-quote-options.cjs').restoreCaseChoices(build,
+   {organizationId:1,branch,data:context.initialData,request});
+ add();add();
+ assert.equal(build.caseOptions.length,1);
+ const paid=build.caseOptions[0];
+ assert.equal(paid.total,build.total+11000);
+ assert.equal(paid.budgetDeficit,10900);
+ assert.equal(paid.budget,budget);
+ assert.equal(paid.overBudget,true);
+ assert.equal(build.overBudget,false);
+ assert.equal(distinctCaseQuotes([build])[0].quote,build);
+ assert.equal(distinctCaseQuotes([build],{0:'glass'})[0].quote,paid);
+ const body={...request,pickupBranch:'PAV',proposalParts:paid.parts.map(({skuOver,quantity})=>({skuOver,quantity}))};
+ assert.equal((await calculateAiBuildResponse(body,context)).status,422);
+ const confirm=()=>calculateAiBuildResponse(body,{...context,referenceBuild:build});
+ const confirmed=await confirm();
+ assert.equal(confirmed.status,200,JSON.stringify(confirmed.payload.reasons));
+ assert.equal(confirmed.payload.build.total,paid.total);
+ glass.offer.price+=100;
+ assert.equal((await confirm()).status,422);
+});

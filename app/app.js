@@ -1044,11 +1044,13 @@ function caseChoicesMarkup(original,selected){
     const label=upgrade?'Корпус получше':type(box)||'Исходный';
     const active=box.sku===meta.sku;
     const delta=option.total-original.total;
-    const price=delta===0?(option===original?'Исходная цена':'Та же цена'):(delta>0?'+':'−')+money(Math.abs(delta));
+    const price=delta===0?(option===original?'Исходная цена':'Та же цена'):
+      (delta>0?'Доплата ':'Экономия ')+money(Math.abs(delta));
+    const excess=option.total-(original.effectiveBudget??original.budget);
     const [width,,depth]=box.dimensions||[];
     const footprint=width&&depth?`<small>На столе ${Number(width)} × ${Number(depth)} мм</small>`:'';
-    const details=upgrade?`<small>${escapeHTML(box.name)} · ${escapeHTML(benefits.join(' · '))}</small>`:'';
-    return `<button type="button"${upgrade?' class="case-switch-upgrade"':''} data-case-sku="${escapeHTML(box.sku)}" aria-pressed="${active}"><strong>${escapeHTML(label)}</strong><small>${price}${upgrade?' · Срок тот же':''}</small>${footprint}${details}</button>`;
+    const details=upgrade?`<small>${escapeHTML(benefits.join(' · '))}</small>`:'';
+    return `<button type="button"${upgrade?' class="case-switch-upgrade"':''} data-case-sku="${escapeHTML(box.sku)}" aria-pressed="${active}"><strong>${escapeHTML(box.name||label)}</strong><small>${escapeHTML(label)} · ${price}${upgrade?' · Срок тот же':''}</small><strong>Итого ${money(option.total)}</strong>${excess>0?'<small>Выше бюджета на '+money(excess)+'</small>':''}${footprint}${details}</button>`;
   }).join(''):'';
   const dimensions=meta.dimensions?.length===3?` · ${meta.dimensions.map(escapeHTML).join(' × ')} мм (Ш × В × Г)`:'';
   const installed=installedCaseFans(meta);

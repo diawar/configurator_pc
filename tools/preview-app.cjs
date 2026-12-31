@@ -155,9 +155,10 @@ function calculateBuildResponse(body,localData,onProgress=()=>{},organizationId=
       build={...main,...(alternatives.length?{variants:alternatives}:{})};
     }else if(variants.length)build.variants=variants;
     const upgrade=require('./optional-budget.cjs').upgrade(build,body,{data:localData,branch,organizationId,request});
-    if(upgrade){
-      require('./case-quote-options.cjs').restoreCaseChoices(upgrade,{organizationId,branch,data:localData,request});
-      build.variants=[upgrade];
+    if(upgrade)build.variants=[upgrade];
+    for(const offer of [build,...(build.variants||[])]){
+      require('./case-quote-options.cjs').restoreCaseChoices(offer,{organizationId,branch,data:localData,request,
+        searchData:urgentPlan||offer.offerRole==='earliest'?searchData:localData,urgencyPlan:urgentPlan});
     }
   }
   let noiseComparison;

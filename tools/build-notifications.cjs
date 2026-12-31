@@ -229,7 +229,7 @@ function quoteMessages(offer,index,count,city,baseTotal,organizationId){
   if(options.length){
     line('Варианты корпуса',true);
     for(const [i,option] of options.entries())
-      line(`${i+1}. ${option.caseAppearance.name} · итог сборки ${money(option.total)}`);
+      line(`${i+1}. ${option.caseAppearance.name}${option.total>offer.total?' · доплата '+money(option.total-offer.total):''} · итог сборки ${money(option.total)}`);
     line('');
   }
   if(offer.assemblyFree)line('Сборка ПК — бесплатно');

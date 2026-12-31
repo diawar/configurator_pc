@@ -126,12 +126,13 @@ function createBuildRequestReceipts({sessions,sessionStore,now=Date.now}){
       if((build.minimumEstimate||build.wishesChecked||build.preferenceNotes?.length||build.variants?.length||build.caseOptions?.length)&&!body.proposalParts){
         receipts[body.requestId].offers=[build,...(build.variants||[])].map(quote=>({
           parts:quote.parts.map(({skuOver,quantity,price,name})=>({skuOver,quantity,price,name})),
+          ...(quote.optionalBudget?{optionalBudget:quote.optionalBudget}:{}),
           ...(quote.minimumEstimate?{minimumEstimate:true}:{}),
           ...(quote.preferenceNotes?.length?{preferenceNotes:quote.preferenceNotes}:{}),
           ...(quote.wishesChecked?{wishesChecked:true,
             ...(quote.suggestedUpgrade?{suggestedUpgrade:quote.suggestedUpgrade}:{}),
             caseOptions:(quote.caseOptions||[]).map(c=>({parts:c.parts.map(({skuOver,quantity,price,name})=>({skuOver,quantity,price,name})),
-              total:c.total,warnings:c.warnings,readyDate:c.readyDate,caseAppearance:c.caseAppearance,
+              ...(c.manualCaseChoice?{manualCaseChoice:true}:{}),total:c.total,warnings:c.warnings,readyDate:c.readyDate,caseAppearance:c.caseAppearance,
               preferenceNotes:c.preferenceNotes,caseUpgradeBenefits:c.caseUpgradeBenefits}))}:{}),
           total:quote.total,warnings:quote.warnings,choiceExplanation:quote.choiceExplanation,customerTradeoff:quote.customerTradeoff,
           ...(quote.choiceSummary?{choiceSummary:quote.choiceSummary}:{}),

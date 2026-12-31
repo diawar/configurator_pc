@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .case-switch{min-width:0;margin:0 0 .65rem;padding:.55rem .65rem .65rem;border:1px solid var(--line);border-radius:.75rem}
 .case-switch legend{padding:0 .3rem;font-size:.8125rem;font-weight:650}
 .case-switch-options{display:flex;flex-wrap:wrap;gap:.35rem}
-.case-switch-options button{display:grid;gap:.15rem;align-content:center;min-width:0;min-height:44px;padding:.35rem .55rem;border:1px solid var(--line);border-radius:.55rem;background:#fff;color:inherit;text-align:left;font:inherit;font-size:.75rem;cursor:pointer}
+.case-switch-options button{flex:1 1 100%;overflow-wrap:anywhere;display:grid;gap:.15rem;align-content:center;min-width:0;min-height:44px;padding:.35rem .55rem;border:1px solid var(--line);border-radius:.55rem;background:#fff;color:inherit;text-align:left;font:inherit;font-size:.75rem;cursor:pointer}
 .case-switch-options .case-switch-upgrade{flex:1 0 100%;overflow-wrap:anywhere}
 .case-switch-options small{font-size:.6875rem;color:var(--muted)}
 .case-switch-options button:disabled{cursor:default;background:var(--paper);color:var(--muted);opacity:.75}

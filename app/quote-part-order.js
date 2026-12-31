@@ -65,7 +65,7 @@ function distinctCaseQuotes(offers,selections={},confirmedIndex=-1){
     for(const quote of options){
       const sku=quoteCaseSku(quote);
       const explicitSwap=quote!==offer&&sku===selections[index];
-      if(quote!==offer&&(offer.wishesChecked||quote.caseUpgradeBenefits?.length||
+      if(quote!==offer&&(quote.manualCaseChoice||offer.wishesChecked||quote.caseUpgradeBenefits?.length||
         offer.caseAppearance?.preferredCooling&&!quote.caseAppearance?.preferredCooling)&&!explicitSwap)continue;
       const key=explicitSwap&&!quote.parts?.length?null:caseQuoteKey(quote);
       if(key&&used.has(key))continue;

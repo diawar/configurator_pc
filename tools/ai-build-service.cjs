@@ -76,6 +76,8 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
       });
       if(quote.status!==200)return quote;
       const fresh=quote.payload.build;
+      if(saved.optionalBudget)Object.assign(fresh,{budget:saved.optionalBudget,effectiveBudget:saved.optionalBudget,
+        optionalBudget:saved.optionalBudget,overBudget:fresh.total>saved.optionalBudget});
       if(fresh.total!==saved.total||(saved.sameDayAssembly&&fresh.readyDate!==saved.readyDate)||partKey(fresh.parts)!==partKey(saved.parts)||
         !require('node:util').isDeepStrictEqual(fresh.warnings||[],saved.warnings||[])||
         saved.parts.some(p=>fresh.parts.find(q=>q.skuOver===p.skuOver)?.name!==p.name))
@@ -88,7 +90,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
         // Revalidate only previously audited swaps. Rebuilding a menu from the
         // entire catalogue here could expose new, unchecked cases on reconnect.
         for(const option of saved.caseOptions||[]){
-          const recheck=await calculateAiBuildResponse({...body,changeRequest:null,
+          const recheck=await calculateAiBuildResponse({...body,budget:fresh.budget,changeRequest:null,
             proposalParts:option.parts.map(({skuOver,quantity})=>({skuOver,quantity})),
             pickupBranch:saved.urgency?.branchCode||body.pickupBranch},
             {organizationId,initialData:data,loadData:async()=>data,signal,referenceBuild:option,includeCaseOptions:false});
@@ -97,7 +99,8 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
             partKey(candidate.parts)!==partKey(option.parts)||
             !require('node:util').isDeepStrictEqual(candidate.warnings||[],option.warnings||[])||
             option.parts.some(p=>candidate.parts.find(q=>q.skuOver===p.skuOver)?.name!==p.name))continue;
-          (fresh.caseOptions??=[]).push({...candidate,wishesChecked:true,caseAppearance:option.caseAppearance,
+          (fresh.caseOptions??=[]).push({...candidate,...(option.manualCaseChoice?{manualCaseChoice:true}:{wishesChecked:true}),
+            ...(saved.optionalBudget?{optionalBudget:saved.optionalBudget}:{}),caseAppearance:option.caseAppearance,
             preferenceNotes:option.preferenceNotes,caseUpgradeBenefits:option.caseUpgradeBenefits,
             createdAt:saved.createdAt,expiresAt:restoredExpiry(saved,candidate),offerRole:saved.offerRole});
         }
@@ -625,16 +628,22 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
     if(editedComposition)data=withQuantityOffers(data);
   }
   searchData=scopeData(data,deliveryPlan);
+  const quotedLimit=referenceQuote?.manualCaseChoice?Math.ceil(referenceQuote.total):referenceQuote?.optionalBudget;
+  const validationRequest=quotedLimit>budgetLimit?{...request,budget:quotedLimit,
+    partPreferences:{...request.partPreferences,maxTotal:Math.ceil(quotedLimit)}}:request;
   const validators=new Map();
   const check=(code,candidate=proposal)=>{
     const start=performance.now();
     try{
-      if(!validators.has(code))validators.set(code,createExactBuildValidator({...scope,pickupBranch:code,localData:searchData}));
+      if(!validators.has(code))validators.set(code,createExactBuildValidator({...scope,request:validationRequest,pickupBranch:code,localData:searchData}));
       const validator=validators.get(code);
       return validator.validate({snapshotId:validator.snapshotId,parts:candidate});
     }finally{stages.finalValidationMs=(stages.finalValidationMs||0)+performance.now()-start;}
   };
+  // Only an exact, server-quoted selection may exceed the original limit.
+  const paidCase=referenceQuote?.manualCaseChoice;
   const verified=check(branch.code);
+  if(paidCase&&verified.total!==referenceQuote.total)return {status:422,payload:{error:'needs_review'}};
   if(catalogMinimum&&!verified.ok)onDiagnostic({code:'catalog_rejected',phase:'validation',reasons:[...verified.violations,...verified.unknowns].map(v=>v.code)});
   if(catalogMinimum&&verified.ok&&body.constraints?.length){
     const rows=searchData.getBuildCandidates(body.city,branch.code);
@@ -780,6 +789,7 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
     ...(enclosure?{caseAppearance:{...enclosure,branchCode:branch.code,
       ...(referenceQuote?.caseAppearance?.verifiedSwap?{verifiedSwap:true}:{})}}:{}),
     ...(variants.length?{variants}:{}),...(catalogFallback||body.buildEngine==='local'?{catalogFallback:true}:{}),
+    ...(matchingQuote?.manualCaseChoice?{manualCaseChoice:true,budgetDeficit:Math.max(0,verified.total-budgetLimit)}:{}),
     ...(editedComposition?{manualEdit:true}:{}),buildEngine:body.proposalParts||catalogFallback||localCpuReplacement?'validated':'ai'};
   const caseContext={scope:{...scope,request:{...request,coolingReserve:true}},data,searchData,branch,urgencyPlan};
   onCaseContext?.(caseContext);
@@ -1021,10 +1031,10 @@ async function calculateAttempt(body,{callBudget,onSizing,resourceRetry=false,ru
         'После проверки ИИ конфигуратор увеличил ресурсы по рекомендации и проверил совместимость и стоимость по каталогу.']};
     }
   }
-  if(!manualEdit&&!preview&&!checkoutOnly&&!fixedComposition&&!restoreOffers?.length&&
-      offers.some(o=>o.optionalBudget||['upgrade','performance'].includes(o.offerRole))){
+  if(!manualEdit&&!preview&&!fixedComposition&&!restoreOffers?.length&&!body.proposalParts){
     for(const offer of offers){
-      try{require('./case-quote-options.cjs').restoreCaseChoices(offer,{organizationId,branch,data,request});}
+      try{require('./case-quote-options.cjs').restoreCaseChoices(offer,{organizationId,branch,data,request,urgencyPlan,
+        searchData:offer.offerRole==='earliest'||urgent?searchData:data});}
       catch(error){
         signal?.throwIfAborted();
         onDiagnostic({code:'case_choices_unavailable',phase:'finalization'});

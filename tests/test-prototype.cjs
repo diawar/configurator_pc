@@ -2665,7 +2665,7 @@ test('the case section identifies the installed case when there is only one veri
 });
 test('the optional case upgrade identifies its model, premium and benefit before selection',()=>{
  const p=prototype();
- const original={total:530000,caseAppearance:{sku:'base',name:'Case A',kind:'mesh'}};
+ const original={budget:532000,total:530000,caseAppearance:{sku:'base',name:'Case A',kind:'mesh'}};
  const upgraded={total:536000,caseAppearance:{sku:'upgrade',name:'Case B',kind:'mesh'},
    caseUpgradeBenefits:['Вентиляторов в сборке — 3 вместо 2']};
  const render=selected=>p.run('caseChoicesMarkup('+JSON.stringify({...original,caseOptions:[upgraded]})+','+JSON.stringify(selected)+')');
@@ -2673,8 +2673,10 @@ test('the optional case upgrade identifies its model, premium and benefit before
  assert.match(base,/data-case-sku="base" aria-pressed="true"/);
  assert.match(base,/data-case-sku="upgrade" aria-pressed="false"/);
  assert.match(base,/Корпус получше/);
- assert.match(base,/\+6\s000\s₸ · Срок тот же/);
- assert.match(base,/Case B · Вентиляторов в сборке — 3 вместо 2/);
+ assert.match(base,/Доплата 6\s000\s₸ · Срок тот же/);
+ assert.match(base,/Итого 536\s000\s₸/);
+ assert.match(base,/Выше бюджета на 4\s000\s₸/);
+ assert.match(base,/Case B[\s\S]*Вентиляторов в сборке — 3 вместо 2/);
  assert.match(render(upgraded),/data-case-sku="upgrade" aria-pressed="true"/);
 });
 

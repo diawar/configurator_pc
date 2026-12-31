@@ -477,22 +477,41 @@ function findQuotedComposition(offers,parts){
   }
   return null;
 }
-// Auditing hardware pairs excludes optional cases from the model's input.
-// Rebuild only manual choices, keeping the audited default and its price.
-function restoreCaseChoices(offer,{organizationId,branch,data,request}){
-  if(!branch||offer.caseOptions?.length||offer.manualEdit||offer.overBudget||!offer.caseAppearance?.sku)return;
-  const budget=offer.effectiveBudget??offer.budget;
-  const scope={organizationId,city:offer.city,pickupBranch:branch.code,request:{...request,budget}};
+// Manual case choices are independent quotes. Never move a paid choice
+// into the default selection or change the customer's budget.
+function restoreCaseChoices(offer,{organizationId,branch,data,request,searchData=data,urgencyPlan}){
+  const prior=offer.caseOptions||[];
+  if(!branch||prior.length>=2||offer.manualEdit||!offer.caseAppearance?.sku)return;
+  const budget=Math.min(offer.effectiveBudget??offer.budget,request.partPreferences?.maxTotal??Infinity);
+  const {maxTotal,...prefs}=request.partPreferences||{skus:{}};
+  const scope={organizationId,city:offer.city,pickupBranch:branch.code,
+    request:{...request,budget:Number.MAX_SAFE_INTEGER,partPreferences:prefs}};
   const style=require('./case-preferences.cjs');
   const goals=style.preferences(request);
-  const index=new Map(data.getBuildCandidates(offer.city,branch.code).map(row=>[row.skuOver,row]));
-  const [menu]=assembleMenus([offer],[{scope,branch,data,preserveCase:true}],8);
-  const choices=(menu.caseOptions||[]).filter(o=>o.caseAppearance.sku!==offer.caseAppearance.sku&&
-    o.total<=budget&&style.matches(style.fromParts(o.parts,index),goals)).slice(0,2);
+  const index=new Map(searchData.getBuildCandidates(offer.city,branch.code).map(row=>[row.skuOver,row]));
+  const group=caseChoices({...offer,budget:Number.MAX_SAFE_INTEGER,effectiveBudget:Number.MAX_SAFE_INTEGER,
+    minimumEstimate:false,overBudget:false},{scope,branch,data,searchData,urgencyPlan,preserveCase:true});
+  const used=new Set([offer,...prior].map(o=>o.caseAppearance?.sku));
+  const choices=group.candidates.filter(c=>!used.has(c.sku)&&
+    (!group.requestedStyle||c.matchesRequestedStyle)&&
+    (!offer.overBudget||c.checked.total>offer.total)&&
+    require('./organization-logistics.cjs').caseWithinSchedule(offer,{...c.checked.schedule,
+      maxTransferBusinessDays:Math.max(...c.checked.parts.map(p=>p.transferBusinessDays))})&&
+    style.matches(style.fromParts(c.checked.parts,index),goals)&&
+    require('./customer-constraints.cjs').satisfies(c.checked,index,request.constraints||[]))
+    .sort((a,b)=>Number(a.checked.total>budget)-Number(b.checked.total>budget)||
+      a.late-b.late||a.checked.total-b.checked.total);
   if(!choices.length)return;
+  const options=choices.slice(0,2-prior.length).map(choice=>{
+    const o=group.quote(choice);
+    const deficit=Math.max(0,o.total-budget);
+    return {...o,budget:offer.budget,effectiveBudget:budget,overBudget:deficit>0,
+      ...(deficit?{budgetDeficit:deficit}:{}),manualCaseChoice:true,
+      ...(offer.optionalBudget?{optionalBudget:offer.optionalBudget}:{}),
+      expiresAt:offer.createdAt?require('./pc-builder.cjs').quoteExpiry(offer.createdAt,o.parts):offer.expiresAt,
+      preferenceNotes:['Замена корпуса проверена по каталогу.']};
+  });
   offer.caseMenuVersion=CASE_MENU_VERSION;
-  offer.caseOptions=choices.map(o=>({...o,...(offer.optionalBudget?{optionalBudget:offer.optionalBudget}:{}),
-    preferenceNotes:[...(offer.preferenceNotes||[]),'Замена корпуса проверена по каталогу.']}));
+  offer.caseOptions=[...prior,...options];
 }
-
 module.exports={restoreCaseChoices,CASE_MENU_VERSION,withCaseMenus,addAdvice,quoteWithCase,findQuotedComposition,caseAppearance:appearance,requestedArgbPanoramicCase};
